@@ -5858,9 +5858,60 @@ export const GET_STARTED_WITH_GEMINI_TRACKS = [
 
 export const GEMINI_VIDEO_SHOWCASE = [
   {
+    id: 'vid-peter-yang-antigravity-neon-17min',
+    videoId: '7I8B7CQky0Y',
+    featuredOfTheDay: true,
+    category: 'Antigravity & Gemini 4 Neon',
+    badge: 'FEATURED VIDEO OF THE DAY • CREATOR DEEP-DIVE',
+    title: 'Learn 95% of Google Antigravity in 17 Minutes (with Gemini 4 Neon)',
+    creatorName: 'Peter Yang',
+    creatorHandle: '@PeterYangYT',
+    creatorUrl: 'https://www.youtube.com/@PeterYangYT',
+    watchUrl: 'https://www.youtube.com/watch?v=7I8B7CQky0Y',
+    thumbnailUrl: 'https://i.ytimg.com/vi/7I8B7CQky0Y/hqdefault.jpg',
+    geminiSummary:
+      'Published November 24, 2026 (Google-sponsored creator walkthrough, 147K+ views)—takes developers from beginner to advanced in five steps with Gemini 4 Neon inside Google Antigravity while building and publishing an open-source /video-explainer skill on GitHub using Orchestrator, voice mode, /grill-me, /swarm, /btw, remote control, browser use, and scheduled automations.',
+    whyFeatured:
+      'Verified HTTP 200 oEmbed (147K+ views): Google-sponsored 17-minute engineering course demonstrating Gemini 4 Neon inside Google Antigravity across Orchestrator, /grill-me, /swarm, /btw, browser use, and open-source skill publishing.',
+  },
+  {
+    id: 'vid-ai-with-surya-antigravity-neon-launch',
+    videoId: 'ER9PnsVuUwg',
+    featuredOfTheDay: false,
+    category: 'Business Automation & Gemini 4 Neon',
+    badge: 'CREATOR BUILD • AI WITH SURYA',
+    title: 'Antigravity + Gemini 4 Neon Built My Entire Product Launch (6 Levels)',
+    creatorName: 'AI with Surya',
+    creatorHandle: '@suryakunju',
+    creatorUrl: 'https://www.youtube.com/@suryakunju',
+    watchUrl: 'https://www.youtube.com/watch?v=ER9PnsVuUwg',
+    thumbnailUrl: 'https://i.ytimg.com/vi/ER9PnsVuUwg/hqdefault.jpg',
+    geminiSummary:
+      'Published November 25, 2026 (20:42 EST, 21.8K+ views)—demonstrates six escalating agent workflows using Google Antigravity and Gemini 4 Neon for an e-bike launch: a 5-agent 3D Blender model, an Orchestrator reservation site verified by a simulated customer agent, a Google 3D Maps route fixed with /boost, a multi-agent race, Gemini-scored ads, and /teamwork social posts.',
+    whyFeatured:
+      'Verified HTTP 200 oEmbed creator showcase (21.8K+ views) demonstrating Orchestrator, /boost, /teamwork, Blender, and Google 3D Maps end-to-end with Gemini 4 Neon.',
+  },
+  {
+    id: 'vid-james-nocode-antigravity-20min-update',
+    videoId: 'KUtFranDRaw',
+    featuredOfTheDay: false,
+    category: 'Antigravity Workspace & Models',
+    badge: 'CREATOR GUIDE • JAMES NOCODE',
+    title: 'Learn 90% of the NEW Google Antigravity in 20 Minutes (2026 Update)',
+    creatorName: 'James NoCode',
+    creatorHandle: '@jamesnocode',
+    creatorUrl: 'https://www.youtube.com/@jamesnocode',
+    watchUrl: 'https://www.youtube.com/watch?v=KUtFranDRaw',
+    thumbnailUrl: 'https://i.ytimg.com/vi/KUtFranDRaw/hqdefault.jpg',
+    geminiSummary:
+      'Published November 26, 2026 (14:55 UTC, 5.6K+ views)—walks through Google Antigravity’s Software Engineering and Knowledge Work layouts, Gemini 4 Carbon, Hydrogen, and Neon model selection, thinking levels, Orchestrator, Swarm, Marketplace plugins, /migrate-agent-settings, and /schedule automations.',
+    whyFeatured:
+      'Verified HTTP 200 oEmbed Nov 26 creator walkthrough covering the redesigned Google Antigravity layouts, Gemini 4 tiers, plugins, and scheduled automations.',
+  },
+  {
     id: 'vid-google-devs-five-tips-gemini-4',
     videoId: 'WN5O4vWCa54',
-    featuredOfTheDay: true,
+    featuredOfTheDay: false,
     category: 'Gemini 4 Engineering Playbook',
     badge: 'FEATURED VIDEO OF THE DAY • GOOGLE FOR DEVELOPERS',
     title: '5 developer tips for working with Gemini 4',
