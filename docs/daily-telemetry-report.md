@@ -25,6 +25,15 @@
 
 ---
 
+## 0m. 12:45 PM ET Mountain View 9 AM PT Embargo Curation Check (Round 60 — Nov 29, 2026)
+
+| Source Stream | Verification Status | Curated Finding & Action Taken |
+| :--- | :--- | :--- |
+| **GitHub Official Google Antigravity CLI (`github.com/google-antigravity/antigravity-cli/releases` — `v1.5.20` & `v1.5.19`)** | **VERIFIED NEW PRIMARY RELEASES (`NOV 28–29, 2026 UTC`, UNCURATED UNTIL ROUND 60)** | **Google Antigravity CLI (`agy`) `v1.5.20` (`2026-11-29T03:17:42Z`) & `v1.5.19` (`2026-11-28T08:03:00Z`)**: Adds `agy conversations compact` (deduplicating repeated turn metadata inside idle threads while retaining original files as backups via `--dry-run`, `--yes`, `--undo`, `--delete-backups`), `agy conversations list` (reporting active + backup disk usage), and `agy conversations clean` (`--dry-run`, `--older-than`, `--keep-recent`, `--min-size`, explicit IDs); updates `customModels` and `gemini-api://` URLs to accept `xhigh` and `max` reasoning efforts via `--effort` and `thinkingLevel` with `max` mapped in the Gemini Developer API request codec; adds fullscreen double-`Esc` transcript mode (`/` search, `[`/`]` prompt jumps, `r` chat-only rewind leaving workspace files untouched), full-text `/resume` and `@conversation:` matching for Gemini API key sessions, auto-resumption for quiet sessions with running subagents/tasks, nested `/config` sub-pages (`Editor Mode`, `Voice`), admin policy revocation enforcement over saved `Always allow` entries, strict `agy acp` cross-app isolation (`-32002`), and non-zero headless `-p` exit on unknown `--conversation` IDs. Added to `PULSE_INTELLIGENCE_FEED`, authored Star 02 (`ε Mebsuta`) Dual-Lens Flagship Essay in `CONSTELLATION_ESSAYS` (`/articles/antigravity-cli-v1-5-20-compact-effort-transcript.html`), published 3-part series (`/series/antigravity-cli-v1-5-20/*`), and built `/labs/gemini-antigravity-cli-v1-5-studio.html` `[SIMULATED DEMO]`. |
+| **Official Google Blogs, Changelogs & Companion SDKs (`blog.google/rss/`, `deepmind.google/blog/`, `research.google/blog/rss/`, `developers.googleblog.com/rss/`, `ai.google.dev/gemini-api/docs/changelog`, `antigravity.google/docs/changelog`, `docs.cloud.google.com/vertex-ai/generative-ai/docs/release-notes`, `workspaceupdates.googleblog.com`, `firebase.blog/rss.xml`, `js-genai` `v3.6.1`, `python-genai` `v3.6.1`, `gemini-api-cli` `v0.5.0`, `gemini-cli` `v0.71.1`, `adk-python` `v2.15.1`, `adk-js` `integrations-v2.5.0`)** | **VERIFIED UP-TO-DATE (`2026-11-29 12:47 EST`)** | Confirmed zero newer blog posts, Gemini API/Vertex AI/Antigravity desktop changelog entries, or SDK releases published since Round 59 (`blog.google` Nov 26 Colombia philanthropy; `antigravity.google/docs/changelog` `v2.36.0` Nov 27; `ai.google.dev/gemini-api/docs/changelog` Nov 19; `firebase.blog` Nov 19). |
+
+---
+
 ## 0l. 5:45 PM ET West Coast SDK & YouTube Curation Check (Round 59 — Nov 28, 2026)
 
 | Source Stream | Verification Status | Curated Finding & Action Taken |

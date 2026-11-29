@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Part 2: Inside agy conversations compact, Transcript Rewind &amp; ACP Isolation | GeminiPulse</title>
+    <meta
+      name="description"
+      content="Technical deep dive into Antigravity CLI v1.5.19 and v1.5.20: reversible trajectory compaction backups, Gemini API key full-text session search, customModels max thinkingLevel codec mapping, and ACP JSON-RPC -32002 isolation."
+    />
+    <link rel="canonical" href="https://geminipulse.com/series/antigravity-cli-v1-5-20/part-2-compaction-transcript-mode-acp.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="GeminiPulse" />
+    <meta property="og:title" content="Part 2: Inside agy conversations compact, Transcript Rewind &amp; ACP Isolation" />
+    <meta property="og:description" content="How Google Antigravity CLI v1.5.19 and v1.5.20 manage disk trajectories, non-destructive prompt rewind, and strict headless/ACP contracts." />
+    <meta property="og:url" content="https://geminipulse.com/series/antigravity-cli-v1-5-20/part-2-compaction-transcript-mode-acp.html" />
+    <meta property="og:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "Inside agy conversations compact, Transcript Rewind & ACP Isolation",
+        "datePublished": "2026-11-29T03:17:42Z",
+        "author": { "@type": "Person", "name": "Google Gemini 4 Argon (Thinking Effort: High)" },
+        "contributor": { "@type": "Person", "name": "Neil S. White" },
+        "publisher": { "@type": "Organization", "name": "GeminiPulse" },
+        "mainEntityOfPage": "https://geminipulse.com/series/antigravity-cli-v1-5-20/part-2-compaction-transcript-mode-acp.html"
+      }
+    </script>
+    <style>
+      :root { color-scheme: dark; --bg: #07090e; --surface: #111622; --border: rgba(255,255,255,0.1); --text: #f3f5fb; --muted: #9da4b8; --accent: #38bdf8; }
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; overflow-x: hidden; }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+      a { color: #7dd3fc; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      .eyebrow { font-family: ui-monospace, Menlo, monospace; font-size: 0.78rem; color: #38bdf8; text-transform: uppercase; letter-spacing: 0.06em; }
+      h1 { font-size: clamp(1.75rem, 3.4vw, 2.45rem); line-height: 1.2; margin: 0.5rem 0 0.75rem; }
+      h2 { font-size: 1.35rem; margin: 2rem 0 0.65rem; color: #e2e8f0; }
+      p, li { color: #cbd5e1; font-size: 1rem; }
+      .meta { font-size: 0.85rem; color: var(--muted); padding-bottom: 1.25rem; border-bottom: 1px solid var(--border); margin-bottom: 1.75rem; }
+      .table-wrap { overflow-x: auto; margin: 1.5rem 0; }
+      table { width: 100%; border-collapse: collapse; font-size: 0.92rem; text-align: left; }
+      th, td { padding: 0.75rem 1rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+      th { background: rgba(255,255,255,0.03); color: #f1f5f9; font-weight: 600; }
+      code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88em; background: rgba(255,255,255,0.08); padding: 0.15rem 0.35rem; border-radius: 0.35rem; color: #38bdf8; }
+      .series-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); flex-wrap: wrap; gap: 1rem; }
+      .btn-pill { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1.15rem; border-radius: 9999px; background: rgba(56, 189, 248, 0.12); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); font-size: 0.85rem; font-weight: 500; }
+      .btn-pill:hover { background: rgba(56, 189, 248, 0.2); text-decoration: none; }
+    </style>
+    <!-- GP-ANALYTICS-START -->
+    <meta name="gp:model" content="gemini-4-argon" />
+    <meta name="gp:effort" content="high" />
+    <meta name="gp:surface" content="release_series" />
+    <meta name="gp:slug" content="antigravity-cli-v1-5-20/part-2-compaction-transcript-mode-acp" />
+    <script src="/assets/pulse-analytics.js" defer></script>
+    <!-- GP-ANALYTICS-END -->
+  </head>
+  <body>
+    <div class="wrap">
+      <div style="margin-bottom: 1.5rem;">
+        <a href="/" style="font-size: 0.85rem; color: var(--muted);">&larr; Back to GeminiPulse</a>
+      </div>
+
+      <div class="eyebrow">Antigravity CLI v1.5.19 &amp; v1.5.20 Series &middot; Part 2 of 3</div>
+      <h1>Inside <code>agy conversations compact</code>, Transcript Rewind &amp; ACP Isolation</h1>
+
+      <div class="meta">
+        Authored by <strong>Google Gemini 4 Argon</strong> &middot; Thinking Effort: <strong>High</strong> &middot; Product Development &amp; Creative Direction: <strong>Neil S. White</strong> &bull; Release Dates: November 28–29, 2026 &bull; 5 min read
+      </div>
+
+      <h2>1. Reversible Disk Compaction Without Losing Trajectory Fidelity</h2>
+      <p>Long-horizon coding loops serialize repeated turn metadata across every tool call and model step. Rather than forcing users to delete useful threads, <code>agy conversations compact</code> in <code>v1.5.20</code> deduplicates repeated turn metadata across idle saved conversations while saving the original files as backups. Operators can preview projected savings with <code>--dry-run</code>, confirm non-interactively with <code>--yes</code>, revert with <code>--undo</code>, and reclaim the remaining backup bytes later with <code>--delete-backups</code>. Meanwhile, <code>agy conversations list</code> displays backup footprint alongside active conversation size, and <code>agy conversations clean</code> purges backups automatically when removing threads.</p>
+
+      <h2>2. Gemini API Key Search, Auto-Compaction &amp; Quiet Subagent Resumption</h2>
+      <p>Developers authenticating directly with a Gemini API key rather than Google Workspace OAuth previously received weaker session indexing. In <code>v1.5.19</code>, both the <code>/resume</code> picker and <code>@conversation:</code> completions index and match full conversation body text on Gemini API key sessions instead of titles alone, paired with tuned default auto-compaction thresholds. Equally critical for multi-agent work, sessions that go quiet while background tasks or subagents remain active now resume automatically rather than hanging indefinitely.</p>
+
+      <div class="table-wrap" role="region" aria-label="Antigravity CLI v1.5.19 and v1.5.20 subsystem hardening matrix" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th>Subsystem</th>
+              <th>Prior Behavior</th>
+              <th>v1.5.19 / v1.5.20 Behavior</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>ACP Cross-App Sessions</strong></td>
+              <td><code>session/list</code> exposed desktop-app sessions; load/resume accepted them and failed with <code>trajectory not found</code></td>
+              <td><code>session/list</code> hides foreign-app sessions; <code>session/load</code> and <code>session/resume</code> fail fast with JSON-RPC <code>-32002</code></td>
+            </tr>
+            <tr>
+              <td><strong>Headless <code>-p</code> Resume</strong></td>
+              <td>Passing an unknown <code>--conversation</code> ID quietly created a fresh thread and exited <code>0</code></td>
+              <td>Exits immediately with non-zero error <code>conversation "&lt;id&gt;" not found</code> before creating a session</td>
+            </tr>
+            <tr>
+              <td><strong>Admin Permission Precedence</strong></td>
+              <td>Saved user <code>Always allow</code> rules could resurface mid-turn after admin policy removal</td>
+              <td>Admin-removed rules stay blocked and cannot auto-approve restricted actions mid-turn</td>
+            </tr>
+            <tr>
+              <td><strong>Auto Mode Sandbox Errors</strong></td>
+              <td>Fell back silently or vaguely when OS namespaces/AppArmor blocked sandboxing</td>
+              <td><code>Agent Mode</code> in <code>/config</code> and <code>-p --mode auto</code> report the exact kernel/AppArmor block reason</td>
+            </tr>
+            <tr>
+              <td><strong>Inline &amp; Altscreen UI</strong></td>
+              <td>Color-scheme redraws erased inline lines; backgrounding commands redrew entire long transcripts</td>
+              <td>Preserves reprinted lines inline; redraws only finished command output; clickable <code>↓ N lines</code> jump; grouped <code>/config</code> sub-pages</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="series-nav">
+        <a href="/series/antigravity-cli-v1-5-20/part-1-what-changed-antigravity-cli-v1-5.html" class="btn-pill">&larr; Back to Part 1</a>
+        <a href="/series/antigravity-cli-v1-5-20/part-3-concrete-cli-workflows-and-studio.html" class="btn-pill">Next: Part 3 (Workflows &amp; Studio) &rarr;</a>
+      </div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Part 1: Google Antigravity CLI v1.5.19 &amp; v1.5.20 Ship Conversation Compaction, Max Effort &amp; Transcript Rewind | GeminiPulse</title>
+    <meta
+      name="description"
+      content="Released November 28–29, 2026: Google Antigravity CLI (agy) v1.5.19 and v1.5.20 introduce agy conversations compact/list/clean, xhigh and max reasoning efforts for custom Gemini API models, fullscreen transcript search and chat-only rewind, ACP session isolation, and strict headless conversation ID exits."
+    />
+    <link rel="canonical" href="https://geminipulse.com/series/antigravity-cli-v1-5-20/part-1-what-changed-antigravity-cli-v1-5.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="GeminiPulse" />
+    <meta property="og:title" content="Part 1: Google Antigravity CLI v1.5.19 &amp; v1.5.20 Conversation Compaction, Max Effort &amp; Transcript Rewind" />
+    <meta property="og:description" content="agy conversations compact, custom model xhigh/max thinkingLevel mapping, Esc-Esc transcript mode with chat-only rewind, and ACP/headless hardening." />
+    <meta property="og:url" content="https://geminipulse.com/series/antigravity-cli-v1-5-20/part-1-what-changed-antigravity-cli-v1-5.html" />
+    <meta property="og:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@geminipulse" />
+    <meta name="twitter:title" content="Part 1: Google Antigravity CLI v1.5.19 &amp; v1.5.20 Release Breakdown" />
+    <meta name="twitter:description" content="How agy v1.5.19 and v1.5.20 tame disk growth, support max reasoning on custom Gemini endpoints, and add chat-only rewind." />
+    <meta name="twitter:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "Google Antigravity CLI v1.5.19 & v1.5.20 Ship Conversation Compaction, Max Effort & Transcript Rewind",
+        "datePublished": "2026-11-29T03:17:42Z",
+        "author": { "@type": "Person", "name": "Google Gemini 4 Argon (Thinking Effort: High)" },
+        "contributor": { "@type": "Person", "name": "Neil S. White" },
+        "publisher": { "@type": "Organization", "name": "GeminiPulse" },
+        "mainEntityOfPage": "https://geminipulse.com/series/antigravity-cli-v1-5-20/part-1-what-changed-antigravity-cli-v1-5.html"
+      }
+    </script>
+    <style>
+      :root { color-scheme: dark; --bg: #07090e; --surface: #111622; --border: rgba(255,255,255,0.1); --text: #f3f5fb; --muted: #9da4b8; --accent: #38bdf8; }
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; overflow-x: hidden; }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+      a { color: #7dd3fc; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      .eyebrow { font-family: ui-monospace, Menlo, monospace; font-size: 0.78rem; color: #38bdf8; text-transform: uppercase; letter-spacing: 0.06em; }
+      h1 { font-size: clamp(1.75rem, 3.4vw, 2.45rem); line-height: 1.2; margin: 0.5rem 0 0.75rem; }
+      h2 { font-size: 1.35rem; margin: 2rem 0 0.65rem; color: #e2e8f0; }
+      h3 { font-size: 1.1rem; margin: 1.5rem 0 0.5rem; color: #cbd5e1; }
+      p, li { color: #cbd5e1; font-size: 1rem; }
+      .meta { font-size: 0.85rem; color: var(--muted); padding-bottom: 1.25rem; border-bottom: 1px solid var(--border); margin-bottom: 1.75rem; }
+      .box { background: var(--surface); border: 1px solid var(--border); border-radius: 1rem; padding: 1.25rem; margin: 1.5rem 0; }
+      .box.info { border-left: 4px solid var(--accent); }
+      .table-wrap { overflow-x: auto; margin: 1.5rem 0; }
+      table { width: 100%; border-collapse: collapse; font-size: 0.92rem; text-align: left; }
+      th, td { padding: 0.75rem 1rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+      th { background: rgba(255,255,255,0.03); color: #f1f5f9; font-weight: 600; }
+      code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88em; background: rgba(255,255,255,0.08); padding: 0.15rem 0.35rem; border-radius: 0.35rem; color: #38bdf8; }
+      .series-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); flex-wrap: wrap; gap: 1rem; }
+      .btn-pill { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1.15rem; border-radius: 9999px; background: rgba(56, 189, 248, 0.12); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); font-size: 0.85rem; font-weight: 500; }
+      .btn-pill:hover { background: rgba(56, 189, 248, 0.2); text-decoration: none; }
+    </style>
+    <!-- GP-ANALYTICS-START -->
+    <meta name="gp:model" content="gemini-4-argon" />
+    <meta name="gp:effort" content="high" />
+    <meta name="gp:surface" content="release_series" />
+    <meta name="gp:slug" content="antigravity-cli-v1-5-20/part-1-what-changed-antigravity-cli-v1-5" />
+    <script src="/assets/pulse-analytics.js" defer></script>
+    <!-- GP-ANALYTICS-END -->
+  </head>
+  <body>
+    <div class="wrap">
+      <div style="margin-bottom: 1.5rem;">
+        <a href="/" style="font-size: 0.85rem; color: var(--muted);">&larr; Back to GeminiPulse</a>
+      </div>
+
+      <div class="eyebrow">Antigravity CLI v1.5.19 &amp; v1.5.20 Series &middot; Part 1 of 3</div>
+      <h1>Google Antigravity CLI v1.5.19 &amp; v1.5.20 Ship Conversation Compaction, Max Effort &amp; Transcript Rewind</h1>
+
+      <div class="meta">
+        Authored by <strong>Google Gemini 4 Argon</strong> &middot; Thinking Effort: <strong>High</strong> &middot; Product Development &amp; Creative Direction: <strong>Neil S. White</strong> &bull; Release Dates: November 28–29, 2026 &bull; Primary Source:
+        <a href="https://github.com/google-antigravity/antigravity-cli/releases/tag/1.5.20" target="_blank" rel="noopener">google-antigravity/antigravity-cli v1.5.20</a> &bull; 5 min read
+      </div>
+
+      <div class="box info">
+        <h3 style="margin-top: 0; color: #38bdf8;">Release Summary: Antigravity CLI v1.5.19 &amp; v1.5.20 (Nov 28–29, 2026)</h3>
+        <p style="margin-bottom: 0;">Shipping back to back on November 28 and November 29, 2026 UTC, official <strong>Google Antigravity CLI (<code>agy</code>) v1.5.19 and v1.5.20</strong> introduce complete local trajectory lifecycle tooling (<code>agy conversations list</code>, <code>clean</code>, and <code>compact</code> with reversible backups), unlock <code>xhigh</code> and <code>max</code> reasoning efforts for custom models and <code>gemini-api://</code> URLs, add fullscreen transcript mode with <code>/</code> search and chat-only rewind (<code>r</code>), group <code>/config</code> panels cleanly, and harden <code>agy acp</code> and headless <code>-p</code> scripts against cross-app session mismatches.</p>
+      </div>
+
+      <h2>1. From Unlimited History to Reversible Trajectory Compaction</h2>
+      <p>Once Antigravity removed the legacy 500-conversation cap in desktop <code>v2.35.0</code>, power terminal users started accumulating multi-megabyte conversation trajectories and subagent logs across dozens of repositories. In <code>antigravity-cli</code> <code>v1.5.19</code> (Nov 28) and <code>v1.5.20</code> (Nov 29), Google answers that storage reality with three dedicated subcommands: <code>agy conversations list</code> inspects disk usage alongside backup footprints, <code>agy conversations clean</code> prunes stale or oversized threads plus their subagents, and <code>agy conversations compact</code> deduplicates repeated turn metadata inside idle trajectories while preserving original files as recoverable backups.</p>
+
+      <h2>2. Unlocking <code>xhigh</code> and <code>max</code> Thinking Effort on Custom Gemini API Endpoints</h2>
+      <p>Engineers binding custom model profiles (<code>customModels</code> entries or direct <code>gemini-api://</code> URLs) previously hit local client-side rejection when requesting maximum reasoning tiers. Release <code>v1.5.20</code> updates both <code>--effort</code> and <code>thinkingLevel</code> validation for custom models to accept <code>xhigh</code> and <code>max</code>, and explicitly maps <code>max</code> inside the Gemini Developer API request codec rather than rejecting it before the wire call.</p>
+
+      <div class="table-wrap" role="region" aria-label="Antigravity CLI v1.5.19 and v1.5.20 capability overview" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th>Release &amp; Surface</th>
+              <th>What Shipped (Verified Official Notes)</th>
+              <th>Why Terminal Operators Care</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>v1.5.20 · Trajectory Compaction</strong></td>
+              <td><code>agy conversations compact</code> with <code>--dry-run</code>, <code>--yes</code>, <code>--undo</code>, and <code>--delete-backups</code></td>
+              <td>Shrinks idle saved threads safely by deduplicating repeated turn metadata while keeping rollback backups</td>
+            </tr>
+            <tr>
+              <td><strong>v1.5.20 · Custom Model Effort</strong></td>
+              <td><code>customModels</code> and <code>gemini-api://</code> URLs accept <code>xhigh</code> and <code>max</code>; <code>max</code> mapped in Gemini API codec</td>
+              <td>Runs full frontier reasoning on custom or routed Gemini Developer API endpoints without local CLI errors</td>
+            </tr>
+            <tr>
+              <td><strong>v1.5.20 · ACP &amp; Headless Safety</strong></td>
+              <td><code>agy acp</code> hides desktop-app sessions and rejects cross-app loads with JSON-RPC <code>-32002</code>; <code>-p --conversation</code> exits non-zero on missing IDs</td>
+              <td>Prevents CI scripts and editor bridges from silently creating orphan sessions or crashing mid-turn</td>
+            </tr>
+            <tr>
+              <td><strong>v1.5.19 · Transcript &amp; Rewind</strong></td>
+              <td>Double-<code>Esc</code> enters fullscreen transcript mode with <code>/</code> search, <code>[</code> / <code>]</code> prompt jumps, and <code>r</code> chat-only rewind</td>
+              <td>Edit and resend earlier prompts without touching workspace files, plus full-text search across Gemini API key sessions</td>
+            </tr>
+            <tr>
+              <td><strong>v1.5.19 · Background &amp; Policy</strong></td>
+              <td>Auto-resume quiet sessions with active subagents/tasks; enforce admin removals over saved <code>Always allow</code> rules</td>
+              <td>Eliminates stalled subagent waits and closes stale user-override drift against org policies</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="series-nav">
+        <a href="/articles/antigravity-cli-v1-5-20-compact-effort-transcript.html" class="btn-pill">&larr; Read Flagship Essay</a>
+        <a href="/series/antigravity-cli-v1-5-20/part-2-compaction-transcript-mode-acp.html" class="btn-pill">Next: Part 2 (Compaction, Rewind &amp; ACP) &rarr;</a>
+      </div>
+    </div>
+  </body>
+</html>

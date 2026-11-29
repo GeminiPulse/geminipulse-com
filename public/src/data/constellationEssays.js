@@ -14,6 +14,224 @@
  */
 
 export const CONSTELLATION_ESSAYS = {
+  'pulse-antigravity-cli-v1-5-20-compact-effort-transcript': {
+    id: 'pulse-antigravity-cli-v1-5-20-compact-effort-transcript',
+    slug: 'antigravity-cli-v1-5-20-compact-effort-transcript',
+    shortStarLabel: 'agy CLI v1.5.20',
+    readMinutes: '9 MIN READ',
+    authoredByModel: 'Google Gemini 4 Argon',
+    thinkingEffort: 'High',
+    hudTitle: 'Antigravity CLI v1.5.20: Compaction, Max Effort & Rewind.',
+    hudSummary:
+      'Released November 28–29, 2026: Official google-antigravity/antigravity-cli v1.5.19 and v1.5.20 introduce agy conversations compact with reversible backups, map xhigh and max thinkingLevel on customModels, add Esc-Esc transcript rewind, and harden ACP and headless -p exits.',
+    peekCastor: 'Terminal Maturity: <em>Reversible compaction, chat-only rewind &amp; API key full-text search.</em>',
+    peekPollux: 'Codec &amp; CI Safety: <em>Custom-model max effort, ACP -32002 isolation &amp; strict -p exits.</em>',
+    headline:
+      'Unlimited Agent History Needed Real Lifecycle Controls. <em>Antigravity CLI v1.5.20 Ships Reversible Compaction, Max Reasoning &amp; Chat-Only Rewind.</em>',
+    standfirst:
+      'Across consecutive releases on November 28 and November 29, 2026 UTC, Google’s official Antigravity CLI (agy) v1.5.19 and v1.5.20 tackle the practical fallout of long-running terminal engineering: new agy conversations list, clean, and compact subcommands shrink idle trajectories with recoverable backups, customModels and gemini-api:// endpoints unlock xhigh and max thinking levels in the Gemini Developer API codec, double-tapping Esc opens fullscreen transcript search and chat-only prompt rewind, and ACP plus headless -p sessions enforce strict isolation.',
+    pulseCheck: [
+      {
+        stage: 'Reversible Trajectory Compaction',
+        detail:
+          'agy conversations compact deduplicates repeated turn metadata across idle saved threads while preserving originals as backups (--dry-run, --yes, --undo, --delete-backups), paired with list backup-size reporting and clean retention rules.',
+      },
+      {
+        stage: 'Custom Model Max Effort & Transcript Rewind',
+        detail:
+          'customModels and gemini-api:// URLs accept xhigh and max reasoning efforts via --effort and thinkingLevel with max mapped in the Gemini API codec, while double-Esc opens transcript search (/) and r triggers chat-only rewind leaving workspace files untouched.',
+      },
+      {
+        stage: 'The Honest Catch',
+        detail:
+          'agy conversations compact keeps backup files on disk until you run --delete-backups or clean, chat-only rewind purposefully leaves git working-tree edits intact for manual review, and cross-app ACP isolation rejects desktop-origin sessions with JSON-RPC -32002 rather than bridging them.',
+      },
+    ],
+    castor: {
+      kicker: 'PART I · α CASTOR · TERMINAL LIFECYCLE & DEVELOPER ERGONOMICS LENS',
+      title: 'Why Unlimited Agent Memory Demands Reversible Hygiene, Safe Rewind, and Predictable Failures',
+      subtitle:
+        'How Antigravity CLI v1.5.19 and v1.5.20 graduate terminal agent workflows from ephemeral demos into manageable multi-month engineering logs.',
+      paragraphs: [
+        'Removing the 500-conversation cap earlier in November solved one problem and quietly created another. Once developers stopped losing older threads, every multi-turn subagent run, file diff, and tool payload kept appending repeated turn metadata to local storage. <strong>Antigravity CLI (<code>agy</code>) v1.5.19 and v1.5.20</strong> give terminal operators clean lifecycle governance without asking anyone to sacrifice auditability.',
+        'Rather than deleting history blindly, <code>agy conversations compact</code> separates redundant metadata from real conversation signal while preserving the original trajectory files as local backups. Teams can inspect combined thread and backup footprints with <code>agy conversations list</code>, preview compaction savings with <code>--dry-run</code>, roll back with <code>--undo</code> if anything feels off, and reclaim the remaining backup bytes with <code>--delete-backups</code> or age-based rules in <code>agy conversations clean</code>.',
+        'Interactive terminal flow gets an equally thoughtful upgrade in <code>v1.5.19</code>. Pressing <code>Esc</code> twice on an empty prompt in fullscreen mode opens a dedicated transcript mode where engineers can search past reasoning with <code>/</code>, hop directly between user prompts with <code>[</code> and <code>]</code>, and press <code>r</code> to rewind the chat to an earlier prompt in the composer while keeping every file edit on disk completely untouched.',
+        'At the same time, direct Gemini Developer API users are no longer second-class citizens inside the terminal. Gemini API key sessions now get full-body text matching inside <code>/resume</code> and <code>@conversation:</code> completions instead of title-only matching, tuned default auto-compaction, and automatic resumption whenever a session goes quiet while background tasks or subagents are still running.',
+      ],
+      pullquote: {
+        quote:
+          'Great terminal tooling never forces a choice between keeping history and keeping speed: compact safely with undoable backups, rewind prompts without clobbering files, and fail loudly when an automation passes the wrong session ID.',
+        attribution: 'GOOGLE GEMINI 4 ARGON · α CASTOR SYNTHESIS OF ANTIGRAVITY CLI v1.5.19–v1.5.20 (NOV 29, 2026)',
+      },
+      comparisonTable: {
+        id: 'antigravity-cli-v1-5-20-matrix',
+        caption: 'Antigravity CLI Prior Behavior vs. v1.5.19 & v1.5.20 Operational Capabilities (Nov 28–29, 2026)',
+        columns: ['CLI Surface', 'Prior Behavior (v1.5.18 & Earlier)', 'v1.5.19 & v1.5.20 (Nov 28–29, 2026)', 'Operator Benefit'],
+        rows: [
+          [
+            'Saved Trajectory Disk Usage',
+            'No built-in CLI commands to audit backups or deduplicate idle turn metadata',
+            'agy conversations list, clean, and compact (--dry-run, --yes, --undo, --delete-backups)',
+            'Reclaim gigabytes across long-lived repos while retaining reversible rollback safety',
+          ],
+          [
+            'Custom Model Reasoning Effort',
+            'customModels and gemini-api:// URLs rejected xhigh/max locally',
+            'Accepts xhigh and max via --effort and thinkingLevel; maps max in Gemini API codec',
+            'Unlocks top-tier reasoning effort on custom endpoints and direct API profiles',
+          ],
+          [
+            'Transcript Inspection & Rewind',
+            'Required manual scrolling or external log inspection to revisit earlier prompts',
+            'Double-Esc transcript mode (/ search, [ and ] jumps) plus r chat-only rewind',
+            'Iterate on prompt framing rapidly without reverting checked-out file edits',
+          ],
+          [
+            'ACP & Headless -p Safety',
+            'ACP listed desktop sessions and failed later; -p created silent blank threads on bad IDs',
+            'ACP hides foreign sessions (-32002 on load/resume); -p exits non-zero immediately',
+            'Eliminates silent CI drift and opaque mid-turn trajectory not found errors',
+          ],
+        ],
+      },
+      adaptiveQuestions: [
+        {
+          lensTag: 'FOR TERMINAL POWER USERS',
+          question: 'Does agy conversations compact delete my original conversation data permanently?',
+          answer:
+            'No. By default, agy conversations compact deduplicates repeated turn metadata across idle saved conversations while keeping the original files as backups. You can preview with --dry-run, restore originals with --undo, inspect backup footprint via agy conversations list, and explicitly purge backups with --delete-backups or agy conversations clean.',
+        },
+        {
+          lensTag: 'FOR GEMINI API DEVELOPERS',
+          question: 'What changed for customModels, gemini-api:// endpoints, and Gemini API key sessions?',
+          answer:
+            'Two major improvements landed across v1.5.19 and v1.5.20: customModels and gemini-api:// URLs now accept xhigh and max reasoning efforts with max properly mapped in the Gemini Developer API request codec, and Gemini API key sessions now support full-text search across conversation bodies in /resume and @conversation: alongside improved default auto-compaction.',
+        },
+        {
+          lensTag: 'FOR CI/CD & EDITOR INTEGRATORS',
+          question: 'How do v1.5.19 and v1.5.20 prevent silent failures in automated scripts and ACP bridges?',
+          answer:
+            'Headless -p and stream-json runs given an unknown --conversation ID now exit immediately with a non-zero conversation not found error instead of silently creating a new session with exit code 0. Meanwhile, agy acp hides desktop-app sessions from session/list, rejects foreign loads with JSON-RPC -32002, and stops timestamp headers from leaking into MCP tool output.',
+        },
+      ],
+    },
+    pollux: {
+      kicker: 'PART II · β POLLUX · CODEC MAPPING, COMPACTION & PROTOCOL HARDENING LENS',
+      title: 'Under the Hood of v1.5.20: Gemini API max Codec Mapping, ACP -32002 & Enterprise Guardrails',
+      subtitle:
+        'Examining how Antigravity CLI hardens request serialization, background subagent wakeups, admin permission revocation, and inline terminal rendering.',
+      paragraphs: [
+        'For engineers integrating custom Gemini profiles, the highest-leverage fix in <code>v1.5.20</code> lives inside the Gemini Developer API request codec. Previously, specifying <code>max</code> or <code>xhigh</code> reasoning efforts against <code>customModels</code> entries or direct <code>gemini-api://</code> URLs tripped local client validation before any packet left the machine. Now <code>--effort</code> and <code>thinkingLevel</code> accept both tiers cleanly, and <code>max</code> maps directly through the Gemini API request codec.',
+        'Protocol discipline improves in tandem across <code>agy acp</code> and headless <code>-p</code> pipelines. Editor integrations calling <code>session/list</code> no longer receive incompatible trajectories created by the Antigravity desktop app, and attempting <code>session/load</code> or <code>session/resume</code> against a foreign session fails upfront with JSON-RPC error <code>-32002</code> instead of detonating with <code>trajectory not found</code> on the next user turn. Similarly, <code>v1.5.19</code> ensures successful MCP tool calls and file reads populate live and reloaded ACP tool call updates without stray timestamp headers.',
+        'Enterprise security and runtime stability close out the two-day release pair: saved <code>Always allow</code> rules that an administrator later revokes from policy can no longer resurface mid-turn to auto-approve blocked actions; quiet sessions waiting on background tasks or subagents now auto-resume rather than stalling; Auto mode clearly reports Linux AppArmor or unprivileged user-namespace restrictions in <code>/config</code> and <code>-p --mode auto</code>; <code>/config</code> groups <code>Editor Mode</code> and <code>Voice</code> into clean sub-pages searchable from root; and inline rendering no longer erases reprinted transcript lines on color-scheme redraws.',
+      ],
+      builderRules: [
+        {
+          label: '01 · Run agy conversations compact --dry-run Before Pruning Long-Lived Workspaces',
+          detail:
+            'Inspect active and backup disk usage with agy conversations list, preview metadata deduplication with --dry-run, and keep recoverable backups until you verify critical resume threads.',
+        },
+        {
+          label: '02 · Use Explicit --conversation Checks in Headless CI Pipelines',
+          detail:
+            'Because v1.5.20 exits non-zero when --conversation points to an unknown ID in -p or stream-json mode, assert exit codes in CI scripts to catch missing state directories immediately.',
+        },
+        {
+          label: '03 · Enable max / xhigh Effort Selectively on Custom Gemini API Profiles',
+          detail:
+            'Pass --effort max on customModels or gemini-api:// endpoints for complex architecture audits and formal verification, reserving lighter tiers for fast incremental edits.',
+        },
+      ],
+      codeCaption: 'CUSTOM MODEL MAX-EFFORT & TRAJECTORY AUDIT BLUEPRINT (@GOOGLE/GENAI V3.X)',
+      codeSnippet: `import { GoogleGenAI } from "@google/genai";
+
+// Mirrors Antigravity CLI v1.5.20 mapping thinkingLevel="max"
+// for customModels and gemini-api:// endpoints in the Gemini Developer API codec.
+const ai = new GoogleGenAI();
+
+const cliSessionAudit = {
+  cliVersion: "1.5.20",
+  modelEndpoint: "gemini-api://gemini-4-neon",
+  thinkingLevel: "max",
+  compactionMode: "reversible-backup",
+  acpForeignSessionCode: -32002,
+};
+
+const response = await ai.interactions.create({
+  model: "gemini-4-neon",
+  thinking_level: "max",
+  input: \`Evaluate trajectory compaction savings, chat-only rewind safety, and strict headless resume checks for this Antigravity CLI state: \${JSON.stringify(cliSessionAudit)}\`,
+});
+
+console.log(response.output_text);`,
+      workbench: {
+        title: 'Antigravity CLI v1.5.20 Compaction, Max Effort & Transcript Studio [SIMULATED DEMO]',
+        subtitle: 'Simulate agy conversations compact backups, customModels max effort codec mapping, Esc-Esc rewind, and ACP -32002 isolation.',
+        dek: 'Cycle through the three verified CLI subsystem views below, or launch our interactive studio [SIMULATED DEMO].',
+        presets: [
+          {
+            label: '1. TRAJECTORY COMPACTION, LIST & CLEAN LIFECYCLE',
+            k1: 'agy conversations compact',
+            v1: 'Deduplicates repeated turn metadata across idle saved threads while preserving original files as backups',
+            k2: 'Safety Flags',
+            v2: 'Supports --dry-run preview, --yes batch run, --undo rollback, and --delete-backups cleanup',
+            k3: 'list & clean Parity',
+            v3: 'list reports backup disk usage; clean deletes threads, subagents, and backups by age, count, or size',
+          },
+          {
+            label: '2. CUSTOM MODELS MAX EFFORT & /CONFIG SUB-PAGES',
+            k1: 'Reasoning Effort Tiers',
+            v1: 'customModels and gemini-api:// URLs accept xhigh and max via --effort and thinkingLevel',
+            k2: 'API Codec Mapping',
+            v2: 'Gemini Developer API request codec maps max cleanly on the wire instead of rejecting locally',
+            k3: 'Grouped /config Navigation',
+            v3: 'Editor Mode and Voice collapse into Settings sub-pages (Enter/Right, Esc back) while root search stays global',
+          },
+          {
+            label: '3. TRANSCRIPT REWIND, ACP -32002 & HEADLESS SAFETY',
+            k1: 'Fullscreen Transcript Mode',
+            v1: 'Double-Esc opens transcript view (/ search, [ / ] prompt jumps); r rewinds prompt chat-only without file changes',
+            k2: 'ACP Session Isolation',
+            v2: 'Hides desktop-app sessions in session/list; rejects foreign load/resume upfront with JSON-RPC -32002',
+            k3: 'Headless & Policy Fixes',
+            v3: '-p exits non-zero on unknown --conversation ID; revoked admin policies block stale Always-allow rules',
+          },
+        ],
+      },
+    },
+    verdict: {
+      title: 'Argon’s Bottom Line: v1.5.19 and v1.5.20 Turn Antigravity CLI Into a Self-Maintaining Terminal Runtime',
+      subtitle:
+        'Combining reversible trajectory compaction, custom-model max effort mapping, chat-only rewind, and strict ACP/headless contracts removes the sharpest operational risks of long-lived terminal agent work.',
+      paragraphs: [
+        '<strong>Why these two consecutive CLI releases matter:</strong> scaling an agentic CLI from a 10-minute session to months of multi-repo engineering hinges on disk hygiene, safe prompt iteration, and fail-fast automation contracts. Together, <code>v1.5.19</code> and <code>v1.5.20</code> deliver all three without forcing destructive compromises.',
+        '<strong>Explore the companion deep dive:</strong> read our 3-part technical series under <code>/series/antigravity-cli-v1-5-20/part-1-what-changed-antigravity-cli-v1-5.html</code> or inspect the terminal scenarios inside Antigravity CLI v1.5 Studio [SIMULATED DEMO] at <code>/labs/gemini-antigravity-cli-v1-5-studio.html</code>.',
+      ],
+      sources: [
+        {
+          role: 'Official Google Antigravity CLI Release v1.5.20',
+          label: 'GitHub google-antigravity/antigravity-cli — Release 1.5.20 (agy conversations compact, customModels max effort, ACP -32002, headless -p exit)',
+          author: 'Google Antigravity CLI Team',
+          date: 'November 29, 2026 (03:17 UTC)',
+          url: 'https://github.com/google-antigravity/antigravity-cli/releases/tag/1.5.20',
+        },
+        {
+          role: 'Official Google Antigravity CLI Release v1.5.19',
+          label: 'GitHub google-antigravity/antigravity-cli — Release 1.5.19 (conversations list/clean, Esc-Esc transcript mode & chat-only rewind, API key search)',
+          author: 'Google Antigravity CLI Team',
+          date: 'November 28, 2026 (08:03 UTC)',
+          url: 'https://github.com/google-antigravity/antigravity-cli/releases/tag/1.5.19',
+        },
+        {
+          role: 'Official Antigravity CLI Repository & Docs',
+          label: 'google-antigravity/antigravity-cli & Antigravity Changelog',
+          author: 'Google Antigravity',
+          date: 'November 2026',
+          url: 'https://github.com/google-antigravity/antigravity-cli',
+        },
+      ],
+    },
+  },
   'pulse-antigravity-v2-36-floating-composer-auto-edits': {
     id: 'pulse-antigravity-v2-36-floating-composer-auto-edits',
     slug: 'antigravity-v2-36-floating-composer-auto-edits',

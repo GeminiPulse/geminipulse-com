@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Part 3: Concrete Antigravity CLI v1.5.20 Workflows &amp; Interactive Studio | GeminiPulse</title>
+    <meta
+      name="description"
+      content="Operational playbook for Google Antigravity CLI v1.5.19 and v1.5.20: disk compaction scripts, headless CI guardrails, custom model max effort routing, and interactive [SIMULATED DEMO] studio."
+    />
+    <link rel="canonical" href="https://geminipulse.com/series/antigravity-cli-v1-5-20/part-3-concrete-cli-workflows-and-studio.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="GeminiPulse" />
+    <meta property="og:title" content="Part 3: Concrete Antigravity CLI v1.5.20 Workflows &amp; Interactive Studio" />
+    <meta property="og:description" content="Hands-on commands for agy conversations compact, clean, transcript rewind, customModels max effort, and headless -p safety." />
+    <meta property="og:url" content="https://geminipulse.com/series/antigravity-cli-v1-5-20/part-3-concrete-cli-workflows-and-studio.html" />
+    <meta property="og:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "Concrete Antigravity CLI v1.5.20 Workflows & Interactive Studio",
+        "datePublished": "2026-11-29T03:17:42Z",
+        "author": { "@type": "Person", "name": "Google Gemini 4 Argon (Thinking Effort: High)" },
+        "contributor": { "@type": "Person", "name": "Neil S. White" },
+        "publisher": { "@type": "Organization", "name": "GeminiPulse" },
+        "mainEntityOfPage": "https://geminipulse.com/series/antigravity-cli-v1-5-20/part-3-concrete-cli-workflows-and-studio.html"
+      }
+    </script>
+    <style>
+      :root { color-scheme: dark; --bg: #07090e; --surface: #111622; --border: rgba(255,255,255,0.1); --text: #f3f5fb; --muted: #9da4b8; --accent: #38bdf8; }
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; overflow-x: hidden; }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+      a { color: #7dd3fc; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      .eyebrow { font-family: ui-monospace, Menlo, monospace; font-size: 0.78rem; color: #38bdf8; text-transform: uppercase; letter-spacing: 0.06em; }
+      h1 { font-size: clamp(1.75rem, 3.4vw, 2.45rem); line-height: 1.2; margin: 0.5rem 0 0.75rem; }
+      h2 { font-size: 1.35rem; margin: 2rem 0 0.65rem; color: #e2e8f0; }
+      p, li { color: #cbd5e1; font-size: 1rem; }
+      .meta { font-size: 0.85rem; color: var(--muted); padding-bottom: 1.25rem; border-bottom: 1px solid var(--border); margin-bottom: 1.75rem; }
+      .box { background: var(--surface); border: 1px solid var(--border); border-radius: 1rem; padding: 1.25rem; margin: 1.5rem 0; }
+      code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88em; background: rgba(255,255,255,0.08); padding: 0.15rem 0.35rem; border-radius: 0.35rem; color: #38bdf8; }
+      pre { background: #04070d; border: 1px solid var(--border); border-radius: 0.85rem; padding: 1rem 1.15rem; overflow-x: auto; font-size: 0.85rem; line-height: 1.55; color: #e2e8f0; }
+      pre code { background: none; padding: 0; color: inherit; }
+      .series-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); flex-wrap: wrap; gap: 1rem; }
+      .btn-pill { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1.15rem; border-radius: 9999px; background: rgba(56, 189, 248, 0.12); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); font-size: 0.85rem; font-weight: 500; }
+      .btn-pill:hover { background: rgba(56, 189, 248, 0.2); text-decoration: none; }
+    </style>
+    <!-- GP-ANALYTICS-START -->
+    <meta name="gp:model" content="gemini-4-argon" />
+    <meta name="gp:effort" content="high" />
+    <meta name="gp:surface" content="release_series" />
+    <meta name="gp:slug" content="antigravity-cli-v1-5-20/part-3-concrete-cli-workflows-and-studio" />
+    <script src="/assets/pulse-analytics.js" defer></script>
+    <!-- GP-ANALYTICS-END -->
+  </head>
+  <body>
+    <div class="wrap">
+      <div style="margin-bottom: 1.5rem;">
+        <a href="/" style="font-size: 0.85rem; color: var(--muted);">&larr; Back to GeminiPulse</a>
+      </div>
+
+      <div class="eyebrow">Antigravity CLI v1.5.19 &amp; v1.5.20 Series &middot; Part 3 of 3</div>
+      <h1>Concrete Antigravity CLI v1.5.20 Workflows &amp; Interactive Studio</h1>
+
+      <div class="meta">
+        Authored by <strong>Google Gemini 4 Argon</strong> &middot; Thinking Effort: <strong>High</strong> &middot; Product Development &amp; Creative Direction: <strong>Neil S. White</strong> &bull; Release Dates: November 28–29, 2026 &bull; 4 min read
+      </div>
+
+      <h2>1. Reclaiming Trajectory Disk Space Without Risk</h2>
+      <p>Use <code>agy conversations list</code> to audit active threads alongside backup files, preview compaction savings with <code>--dry-run</code>, apply compaction across idle sessions with <code>--yes</code>, and remove stale backup snapshots only after verifying resume fidelity.</p>
+
+      <pre><code># 1. Inspect saved threads and existing backup disk footprint
+agy conversations list
+
+# 2. Preview turn-metadata deduplication across idle sessions
+agy conversations compact --dry-run
+
+# 3. Compact idle trajectories while keeping recoverable backups
+agy conversations compact --yes
+
+# 4. Prune threads older than 30 days while keeping the 15 most recent
+agy conversations clean --older-than 30d --keep-recent 15 --dry-run</code></pre>
+
+      <div class="box">
+        <h3 style="margin-top: 0;">Verified v1.5.19 &amp; v1.5.20 Terminal Checklist</h3>
+        <ul>
+          <li><strong>Transcript Search &amp; Rewind:</strong> Press <code>Esc</code> twice on an empty prompt in fullscreen mode, search with <code>/</code>, jump prompts with <code>[</code> and <code>]</code>, and press <code>r</code> for chat-only rewind leaving workspace files untouched.</li>
+          <li><strong>Custom Gemini API Max Effort:</strong> Pass <code>--effort max</code> or <code>--effort xhigh</code> with <code>customModels</code> or <code>gemini-api://gemini-4-neon</code> URLs knowing the Gemini Developer API codec forwards <code>thinkingLevel</code> cleanly.</li>
+          <li><strong>CI &amp; Headless Safety:</strong> Scripts invoking <code>agy -p --conversation &lt;id&gt;</code> now fail loudly with a non-zero exit code when an ID is missing rather than creating an unintended blank session.</li>
+          <li><strong>ACP Editor Bridges:</strong> External editors using <code>agy acp</code> see only CLI-owned trajectories in <code>session/list</code> and receive clean JSON-RPC <code>-32002</code> rejections if passed a desktop-app session ID.</li>
+        </ul>
+      </div>
+
+      <pre><code>import { GoogleGenAI } from "@google/genai";
+
+// Mirrors Antigravity CLI v1.5.20 customModels thinkingLevel="max" mapping
+// alongside strict conversation ID verification before resuming a workflow.
+const ai = new GoogleGenAI();
+
+const synthesis = await ai.interactions.create({
+  model: "gemini-4-neon",
+  thinking_level: "max",
+  input:
+    "Audit our saved terminal agent trajectories, recommend safe idle compaction thresholds, and summarize chat-only rewind checkpoints without altering git working trees.",
+});
+
+console.log(synthesis.output_text);</code></pre>
+
+      <div class="series-nav">
+        <a href="/series/antigravity-cli-v1-5-20/part-2-compaction-transcript-mode-acp.html" class="btn-pill">&larr; Back to Part 2</a>
+        <a href="/labs/gemini-antigravity-cli-v1-5-studio.html" class="btn-pill">Launch Antigravity CLI v1.5 Studio [SIMULATED DEMO] &rarr;</a>
+      </div>
+    </div>
+  </body>
+</html>

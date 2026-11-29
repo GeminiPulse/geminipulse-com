@@ -24,6 +24,25 @@ export const PULSE_INTELLIGENCE_FEED = [
     labLabel: 'Neon Studio [DEMO] →',
   },
   {
+    id: 'pulse-antigravity-cli-v1-5-20-compact-effort-transcript',
+    title: 'Google Antigravity CLI v1.5.19 & v1.5.20 Ship Reversible Conversation Compaction, Max Effort on Custom Gemini Models & Chat-Only Transcript Rewind',
+    tldr: 'Released November 28–29, 2026: Official google-antigravity/antigravity-cli v1.5.19 and v1.5.20 launch agy conversations list, clean, and compact (with --dry-run, --undo, and --delete-backups), map xhigh and max thinkingLevel for customModels and gemini-api:// endpoints, add Esc-Esc transcript search and chat-only rewind, and isolate agy acp (-32002) and headless -p sessions.',
+    summary:
+      'Documented in official GitHub releases google-antigravity/antigravity-cli v1.5.20 (Nov 29, 2026 03:17 UTC) and v1.5.19 (Nov 28, 2026 08:03 UTC): (1) Trajectory Lifecycle Tooling—adds agy conversations list (reporting active and backup disk usage), agy conversations clean (--dry-run, --older-than, --keep-recent, --min-size, or explicit IDs deleting threads, subagents, and backups), and agy conversations compact to deduplicate repeated turn metadata inside idle threads while retaining original files as reversible backups (--dry-run, --yes, --undo, --delete-backups), (2) Custom Model Max Effort & Grouped /config—updates customModels and gemini-api:// URLs to accept xhigh and max reasoning efforts via --effort and thinkingLevel, maps max directly in the Gemini Developer API request codec instead of rejecting locally, and collapses /config Editor Mode and Voice groups into nested Settings sub-pages searchable from root, (3) Fullscreen Transcript Mode, Chat-Only Rewind & Gemini API Search—double-tapping Esc on an empty prompt opens transcript browsing (/ search, [ and ] prompt jumps) plus r for chat-only prompt rewind without touching workspace files, enables full-text /resume and @conversation: matching on Gemini API key threads, auto-resumes quiet sessions with active background tasks or subagents, and enforces admin removals over saved Always allow rules, and (4) ACP & Headless Safety—hides other apps’ trajectories in agy acp session/list (rejecting foreign session/load and session/resume upfront with JSON-RPC -32002), fails non-zero immediately on unknown headless -p --conversation IDs, and preserves inline color-scheme redraws.',
+    category: 'Antigravity CLI & Agent Runtime',
+    tag: 'Antigravity CLI v1.5.20',
+    modelBadge: 'agy CLI v1.5.20',
+    impactScore: '10.0 / 10',
+    date: '2026-11-29T03:17:42Z',
+    sourceLabel: 'GitHub google-antigravity/antigravity-cli Releases: v1.5.20 & v1.5.19 (Nov 28–29, 2026)',
+    sourceUrl: 'https://github.com/google-antigravity/antigravity-cli/releases/tag/1.5.20',
+    groundedBy: 'Official Google GitHub Releases google-antigravity/antigravity-cli v1.5.20 (Nov 29) & v1.5.19 (Nov 28, 2026)',
+    seriesUrl: '/series/antigravity-cli-v1-5-20/part-1-what-changed-antigravity-cli-v1-5.html',
+    seriesLabel: '3-Part Series →',
+    labUrl: '/labs/gemini-antigravity-cli-v1-5-studio.html',
+    labLabel: 'CLI v1.5 Studio [DEMO] →',
+  },
+  {
     id: 'pulse-antigravity-v2-36-floating-composer-auto-edits',
     title: 'Google Antigravity v2.36.0 Ships Floating Composer in Maximized Panels, Cross-Repo Auto Edits & Voice Call Context Carryover',
     tldr: 'Released November 27, 2026: Antigravity v2.36.0 (13 improvements, 26 fixes) docks a live floating composer pill inside maximized side panels, expands Auto mode to approve safe edits in other Git-tracked repos and non-replacing additions, carries spoken context from ended voice calls into local threads, discovers ~/.agents/skills with ~/.gemini precedence, and adds MCP offline OAuth refresh.',
@@ -1838,6 +1857,59 @@ export const GEMINI_MODEL_MATRIX = [
 
 export const STUDIO_LAB_BLUEPRINTS = [
   {
+    id: 'lab-gemini-antigravity-cli-v1-5-studio',
+    title: 'Antigravity CLI v1.5.20 Compaction, Max Effort & Transcript Studio [SIMULATED DEMO]',
+    badge: 'Nov 29, 2026 agy CLI v1.5.20',
+    model: 'gemini-4-neon',
+    href: '/labs/gemini-antigravity-cli-v1-5-studio.html',
+    description:
+      'Interactive terminal runtime workbench modeling Google Antigravity CLI v1.5.19 and v1.5.20: simulate agy conversations compact backups, customModels xhigh/max thinkingLevel mapping, fullscreen Esc-Esc transcript rewind, and ACP JSON-RPC -32002 isolation.',
+    prompt:
+      'Audit idle Antigravity CLI trajectories with agy conversations list and compact --dry-run, verify customModels thinking_level="max" codec forwarding, and test strict headless --conversation failure exits.',
+    tsCode: `import { GoogleGenAI } from "@google/genai";
+
+// Mirrors Antigravity CLI v1.5.20 mapping thinkingLevel="max"
+// for customModels and gemini-api:// endpoints in the Gemini Developer API codec.
+const ai = new GoogleGenAI();
+
+const response = await ai.interactions.create({
+  model: "gemini-4-neon",
+  thinking_level: "max",
+  input:
+    "Audit saved terminal agent trajectories, recommend safe idle compaction thresholds, and summarize chat-only rewind checkpoints without modifying workspace files.",
+});
+
+console.log(response.output_text);`,
+    pyCode: `from google import genai
+
+client = genai.Client()
+
+response = client.interactions.create(
+    model="gemini-4-neon",
+    thinking_level="max",
+    input=(
+        "Verify ACP session/list filtering and strict non-zero exit behavior "
+        "when headless -p receives an unknown conversation ID."
+    ),
+)
+
+print(response.output_text)`,
+    simulatedSteps: [
+      {
+        type: 'thought',
+        label: 'step[0] · Trajectory Compaction + Backup Footprint Audit',
+        detail:
+          'Simulated agy conversations list + compact --dry-run deduplicating repeated turn metadata across idle trajectories while preserving recoverable backups.',
+      },
+      {
+        type: 'tool_call',
+        label: 'step[1] · Custom Model Max Effort + ACP -32002 + Headless Guard',
+        detail:
+          'Mapped thinkingLevel="max" in Gemini Developer API codec, isolated foreign-app ACP sessions with JSON-RPC -32002, and rejected unknown -p --conversation IDs.',
+      },
+    ],
+  },
+  {
     id: 'lab-gemini-antigravity-v2-36-studio',
     title: 'Antigravity v2.36.0 Floating Composer, Auto Edits & Voice Context Studio [SIMULATED DEMO]',
     badge: 'Nov 27, 2026 Antigravity v2.36.0',
@@ -3528,6 +3600,25 @@ video_turn = client.interactions.create(
 ];
 
 export const INITIAL_SHOWCASE_PROJECTS = [
+  {
+    id: 'showcase-gemini-antigravity-cli-v1-5-studio',
+    name: 'Antigravity CLI v1.5.20 Compaction & Max Effort Studio [SIMULATED DEMO]',
+    creator: 'GeminiPulse Labs (Built with Google Gemini 4 Argon)',
+    provenanceBadge: 'Gemini Labs Original',
+    authorUid: 'system-gemini-4-argon',
+    category: 'Tools & Labs',
+    tagline:
+      'Interactive developer workbench modeling Google Antigravity CLI v1.5.19 and v1.5.20: simulate agy conversations compact backups, customModels xhigh/max thinkingLevel mapping, Esc-Esc transcript rewind, and ACP -32002 isolation.',
+    models: ['gemini-4-neon', 'gemini-4-argon'],
+    architectureHighlight:
+      'Gemini Labs Original (/labs/gemini-antigravity-cli-v1-5-studio.html): [SIMULATED DEMO] Models agy conversations compact --dry-run/--undo, customModels thinkingLevel="max" codec forwarding, and strict headless -p ID checks.',
+    url: '/labs/gemini-antigravity-cli-v1-5-studio.html',
+    upvotes: 1,
+    verifiedByGemini: true,
+    featured: true,
+    status: 'published',
+    createdAt: '2026-11-29T03:17:42Z',
+  },
   {
     id: 'showcase-gemini-antigravity-v2-36-studio',
     name: 'Antigravity v2.36.0 Floating Composer & Auto Edits Studio [SIMULATED DEMO]',
