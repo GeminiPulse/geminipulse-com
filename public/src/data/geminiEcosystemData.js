@@ -43,6 +43,36 @@ export const PULSE_INTELLIGENCE_FEED = [
     labLabel: 'Ironwood Studio [DEMO] →',
   },
   {
+    id: 'pulse-varun-mohan-antigravity-agentic-engineering',
+    title: 'Google Antigravity Lead Varun Mohan Details How 100,000+ Daily Googlers Run Bidirectional Orchestrator, /swarm & Remote Agents',
+    tldr: 'Published November 30, 2026: Google Antigravity lead Varun Mohan shares internal adoption and architecture details on the Google Official Blog—highlighting 100,000+ Googlers building daily with Antigravity and Gemini 4, why Orchestrator avoids static turn-1 model routers to hit near-Carbon Terminal-Bench 4.0 accuracy 19% faster with 24% less quota, and how Remote Agents and 50+ Plugin Marketplace integrations reshape software engineering.',
+    summary:
+      'Published November 30, 2026 (17:00 UTC) on the Google Official Blog (Lindsay Schneider interviewing Google DeepMind Antigravity lead Varun Mohan): (1) 100,000+ Daily Internal Builders & Self-Instrumentation—reveals that more than 100,000 Googlers build with Antigravity and Gemini 4 across production repositories daily, and that Mohan uses Antigravity instrumented to iterate on its own harness, product experience, and user-issue analytics, (2) Dynamic Orchestrator vs Static Turn-1 Routers—explains why locking an entire session onto one model on turn one breaks down when dependencies shift mid-flight, whereas Antigravity Orchestrator bidirectionally switches between Gemini 4 Carbon (architecture, planning, friction recovery) and Gemini 4 Hydrogen (fast coding, package updates, test runs with four thinking levels) to match near-Carbon Terminal-Bench 4.0 success 19% faster with 24% less quota, and (3) Transparent /swarm, Cloud Remote Agents & Verifiable Repos—details how five weeks of internal multi-package migrations produced the Swarm UI live message board, agent roster, and trajectory graph, alongside cloud VM Remote Agents, 50+ Plugin Marketplace MCP integrations, and fast deterministic tests as the multiplier for agent self-correction.',
+    category: 'Antigravity & Gemini 4 Engineering',
+    tag: '100K+ Daily Googlers · DeepMind',
+    modelBadge: 'Antigravity Orchestrator',
+    impactScore: '9.5 / 10',
+    date: '2026-11-30T17:00:00Z',
+    sourceLabel: 'Google Official Blog: How agents are reshaping software engineering (Nov 30, 2026)',
+    sourceUrl: 'https://blog.google/innovation-and-ai/technology/developers-tools/google-antigravity-varun-mohan/',
+    groundedBy: 'Google Official Blog Primary Interview with Varun Mohan (Nov 30, 2026)',
+  },
+  {
+    id: 'pulse-google-research-genfocal-climate-downscaling',
+    title: 'Google Research Open-Sources GenFocal (Nature Machine Intelligence): Rectified Flow + Conditional Diffusion for 25 km Climate Risk Downscaling',
+    tldr: 'Published November 30, 2026: Google Research publishes GenFocal in Nature Machine Intelligence and open-sources its code, checkpoints, and Google Cloud ensembles—combining rectified flow and conditional diffusion to map ~150 km global climate simulations into 2-hourly ~25 km regional weather trajectories without calendar-date pairing.',
+    summary:
+      'Published November 30, 2026 (19:25 UTC) on the Google Research Blog (Leonardo Zepeda-Núñez, Ignacio Lopez-Gomez, Zhong Yi Wan, Robert Carver, Tapio Schneider, John Anderson, and Fei Sha; Nature Machine Intelligence DOI s42256-026-01308-7; code at google-research/swirl-dynamics): (1) Unpaired Two-Stage Probabilistic Architecture—stage one applies generative rectified flow to align coarse ~150 km free-running CESM2-LENS2 climate outputs onto ERA5 reanalysis statistics without requiring matching calendar dates, stage two runs conditional diffusion to sharpen fields into 2-hourly ~25 km regional maps, and stage three stitches continuous multi-day trajectories, (2) Tropical Cyclone & Compound Heat Benchmarks—in 2010–2019 out-of-sample tests where raw LENS2 resolves only 17 distorted storms, GenFocal simulates 80 North Atlantic tropical cyclones matching 78 observed in ERA5; across US summers it cuts 99th-percentile heat index bias by over 35%, trims concurrent heat-humidity extreme error by 44%, and lowers 5-day extreme-caution (~32 °C / 90 °F) streak bias 44% vs BCSD and 57% vs STAR-ESDM, and (3) Open Google Cloud Dataset—releases 8,000 downscaled August–October hurricane seasons (2050–2059 vs 2010–2019) and pretrained checkpoints on Google Cloud Storage.',
+    category: 'Google Research & Science AI',
+    tag: 'Nature MI · Open Source',
+    modelBadge: 'GenFocal · 25 km',
+    impactScore: '9.3 / 10',
+    date: '2026-11-30T19:25:53Z',
+    sourceLabel: 'Google Research Blog: Bringing climate risk into focus with GenFocal (Nov 30, 2026)',
+    sourceUrl: 'https://research.google/blog/bringing-climate-risk-into-focus-with-genfocal/',
+    groundedBy: 'Google Research Blog + Nature Machine Intelligence + google-research/swirl-dynamics (Nov 30, 2026)',
+  },
+  {
     id: 'pulse-gke-gemini-agent-governance-gateway',
     title: 'Google Cloud Extends Gemini Platform Agent Governance to GKE: Sidecar-Less L7 Agent Gateway, SPIFFE Identities & Model Armor',
     tldr: 'Published November 30, 2026: Google Cloud brings unified Agent Identity, Agent Registry, GCPAgentGateway, GCPAuthzPolicy, Model Armor GCPExtensionBinding, and GCPEgressPolicy to Google Kubernetes Engine—offering governed ingress and egress in Preview plus sidecar-less east-west L7 namespace proxies in Gated Preview.',
@@ -6084,6 +6114,40 @@ export const GET_STARTED_WITH_GEMINI_TRACKS = [
 ];
 
 export const GEMINI_VIDEO_SHOWCASE = [
+  {
+    id: 'vid-matt-maher-gemini-4-neon-opus-showdown',
+    videoId: 'JFKBjrSJxus',
+    featuredOfTheDay: false,
+    category: 'Gemini 4 Neon Head-to-Head',
+    badge: 'NEW CREATOR BENCHMARK • NOV 30, 2026',
+    title: 'Before You Trust Gemini 4 Neon With Real Work, Watch This Opus Showdown',
+    creatorName: 'Matt Maher',
+    creatorHandle: '@MetalSole',
+    creatorUrl: 'https://www.youtube.com/@MetalSole',
+    watchUrl: 'https://www.youtube.com/watch?v=JFKBjrSJxus',
+    thumbnailUrl: 'https://i.ytimg.com/vi/JFKBjrSJxus/hqdefault.jpg',
+    geminiSummary:
+      'Published November 30, 2026 (05:00 PST, 6.1K+ views) by Matt Maher (@MetalSole)—independent head-to-head comparison testing Google Gemini 4 Neon against Claude Opus 5.5 and OpenAI Sol across fifteen desktop builds, a live codebase walkthrough, and production shipping tasks.',
+    whyFeatured:
+      'Verified HTTP 200 oEmbed Nov 30 creator evaluation putting Gemini 4 Neon through 15 real desktop builds and live codebase inspection.',
+  },
+  {
+    id: 'vid-nerd-up-google-antigravity-full-tutorial',
+    videoId: 'XVoaUWjGDyo',
+    featuredOfTheDay: false,
+    category: 'Antigravity End-to-End Guide',
+    badge: 'CREATOR TUTORIAL • NOV 28, 2026',
+    title: 'How to Use Google Antigravity Better Than 99% of People (Full Tutorial)',
+    creatorName: 'NERD UP',
+    creatorHandle: '@nerdupcommunity',
+    creatorUrl: 'https://www.youtube.com/@nerdupcommunity',
+    watchUrl: 'https://www.youtube.com/watch?v=XVoaUWjGDyo',
+    thumbnailUrl: 'https://i.ytimg.com/vi/XVoaUWjGDyo/hqdefault.jpg',
+    geminiSummary:
+      'Published November 28, 2026 (08:01 PST, 21.9K+ views) by NERD UP (@nerdupcommunity)—step-by-step walkthrough covering Google Antigravity installation, Gemini 4 model selection, self-debugging web app builds, and running local AI models.',
+    whyFeatured:
+      'Verified HTTP 200 oEmbed Nov 28 creator tutorial (21.9K+ views) walking builders through Antigravity setup, debugging loops, and local model workflows.',
+  },
   {
     id: 'vid-google-cloud-codemender-scan-verify-fix',
     videoId: 'aAdMt9ZeY0s',
