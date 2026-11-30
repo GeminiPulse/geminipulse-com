@@ -24,6 +24,70 @@ export const PULSE_INTELLIGENCE_FEED = [
     labLabel: 'Neon Studio [DEMO] →',
   },
   {
+    id: 'pulse-ironwood-tpu7x-moe-scaling-8k-chips',
+    title: 'Google Cloud Benchmarks 671B MoE Pre-Training on Ironwood (TPU7x) Across 8,192 Chips: 1.70 Min Time-to-Train & 56% EMFU',
+    tldr: 'Published November 30, 2026: Google engineers pre-trained DeepSeek-V3 671B with MaxText and JAX across 2,048, 4,096, and 8,192 Ironwood (TPU7x) chips inside a single 9,216-chip 3D-torus ICI pod—reaching target validation loss in 1.70 minutes on 8,192 chips (74% convergence scaling), hitting 56% EMFU at 2,048 chips (96% at 4,096), and cutting step time 31% via FP8 quantized collectives.',
+    summary:
+      'Published November 30, 2026 on the Google Developers Blog (Ran Ran, Matt Davidow, Nuojin Cheng, Shuning Jin, Suraj Kolla, Zhengxian He, Daniel Mandragona, and Shuwen Fang; recipes in MaxText benchmarks/deepseek3_671b_tpu7x): (1) Single-Pod 8K-Chip Scaling—holding DeepSeek-V3 671B (MLA, 256 routed experts, MTP), C4, 16,384 sequences of 4,096 tokens, and 3.6 log perplexity fixed, Ironwood (4,614 TFLOP/s FP8, 192 GiB HBM at 7.38 TB/s, 1.2 TB/s bidirectional ICI per chip) reached target loss in 1.70 minutes on 8,192 chips (16,384 JAX devices) with 56% EMFU at 2,048 chips and 96% / 74% convergence scaling at 4,096 / 8,192 chips, (2) FSDP + EP Track Optimization (+56% to +82% in One Week)—reached 3,736 tok/s/chip (42.8% EMFU) at 2,048 chips, 3,084 tok/s/chip (34.9% EMFU) at 4,096 chips, and 2,501 tok/s/chip (28.9% EMFU) at 8,192 chips via Tokamax GMM v2 (+10%), Splash Attention 4x4 diagonal sub-tile skipping (33% down to 11% waste) + sa_ignore_segment_ids, and Pallas indirect-DMA ragged gather/gather-reduce kernels, and (3) Quantized Collectives & Dropless Memory—FP8 cut 512-chip PBS=1 step time 31% (4.375 s to 3.015 s), with 68% coming from quantized collectives (QWAG E4M3, QTAG E4M3, backward E5M2) vs 19% compute and 13% static scaling/layout, paired with num_moe_token_chunks, moe_dropless_fallback, remat_policy: custom, and 16,384-shard TFDS warm-up ahead of Part 2 batch-split scheduling.',
+    category: 'TPU Infrastructure & MoE Scaling',
+    tag: 'Ironwood TPU7x · 8K Chips',
+    modelBadge: 'Ironwood · 1.70 Min',
+    impactScore: '10.0 / 10',
+    date: '2026-11-30T17:30:00Z',
+    sourceLabel: 'Google Developers Blog: Benchmarking MoE Training on Ironwood, Part 1 (Nov 30, 2026)',
+    sourceUrl: 'https://developers.googleblog.com/benchmarking-moe-training-on-ironwood-part-1-scaling-to-8k-chips/',
+    groundedBy: 'Google Developers Blog Official Benchmark + MaxText benchmarks/deepseek3_671b_tpu7x (Nov 30, 2026)',
+    seriesUrl: '/series/ironwood-tpu7x-moe-scaling/part-1-what-changed-ironwood-8k-chips.html',
+    seriesLabel: '3-Part Series →',
+    labUrl: '/labs/gemini-ironwood-moe-scaling-studio.html',
+    labLabel: 'Ironwood Studio [DEMO] →',
+  },
+  {
+    id: 'pulse-gke-gemini-agent-governance-gateway',
+    title: 'Google Cloud Extends Gemini Platform Agent Governance to GKE: Sidecar-Less L7 Agent Gateway, SPIFFE Identities & Model Armor',
+    tldr: 'Published November 30, 2026: Google Cloud brings unified Agent Identity, Agent Registry, GCPAgentGateway, GCPAuthzPolicy, Model Armor GCPExtensionBinding, and GCPEgressPolicy to Google Kubernetes Engine—offering governed ingress and egress in Preview plus sidecar-less east-west L7 namespace proxies in Gated Preview.',
+    summary:
+      'Published November 30, 2026 on the Google Cloud Blog (Sisira Narayana & Kang Xie): extends the Gemini platform governance control plane (previously on Cloud Run and cross-cloud) to GKE clusters running open-source frameworks and custom MCP servers. Deployment labels (registry.gke.io/functional-type: "AGENT") and SPIFFE Pod annotations (iam.gke.io/spiffe-identity-type: "agent-identity") automatically register workloads in Agent Registry and issue short-lived mTLS certificates. Built on sidecar-less GKE ambient networking, traffic flows through three MCP-aware enforcement points without modifying Pod containers: a regional ALB GCPAgentGateway for ingress (with L7 GCPAuthzPolicy rules allowing tools/list or read-only tools like get_order_status while blocking cancel_order), a VPC Secure Web Proxy via GCPEgressPolicy + IAP Unified Access Policies + Model Armor prompt-injection screening for egress (Preview), and per-namespace L7 ambient proxies for in-cluster east-west MCP calls (Gated Preview).',
+    category: 'GKE & Gemini Agent Governance',
+    tag: 'GKE Agent Gateway Preview',
+    modelBadge: 'GKE Agent Governance',
+    impactScore: '9.6 / 10',
+    date: '2026-11-30T17:00:00Z',
+    sourceLabel: 'Google Cloud Blog: Govern AI agents on GKE (Nov 30, 2026)',
+    sourceUrl: 'https://cloud.google.com/blog/products/networking/govern-ai-agents-for-gke-with-agent-gateway/',
+    groundedBy: 'Google Cloud Official Networking Blog (Nov 30, 2026)',
+  },
+  {
+    id: 'pulse-google-cloud-november-ai-infra-tpu8',
+    title: 'Google Cloud November AI Infrastructure Wave: TPU 8tx & 8i Max, TPU Sync, Cloud Pathways GA, GKE Dynamic Slicing & Agent Substrate 1.0 GA',
+    tldr: 'Published November 30, 2026: Google Cloud’s November AI infrastructure roundup details TPU 8tx confidential inference/fine-tuning, dual-die TPU 8i Max (384 GB HBM at 17.2 TB/s), open-source TPU Sync (-90% KV transfer/TTFT), Cloud Pathways GA on GKE, optical dynamic TPU slicing up to 8,000 chips, and CNCF-accepted Agent Substrate 1.0 GA (<500 ms restore).',
+    summary:
+      'Published November 30, 2026 on the Google Cloud Blog (Alex Barrett & Dave Bartoletti): consolidates November’s AI Hypercomputer and GKE launches across compute, storage, and agent runtimes—including TPU 8tx (pairing TPU 8t silicon with 5th Gen AMD EPYC CPUs and Boardfly for hardware-level confidential inference and fine-tuning), TPU 8i Max (dual TPU 8i dies delivering 384 GB HBM at 17.2 TB/s per rack), open-source C++ TPU Sync (zero-copy KV cache tiering cutting KV transfer latency and TTFT by >90%), Cloud Pathways GA on GKE (single-controller Python/JAX multi-slice orchestration with elastic suspend-resume), GKE dynamic slicing for TPUs GA (optical circuit switching cutting AI startup 5x and recovery 4.5x up to 8,000-chip slices), Agent Substrate 1.0 GA (<500 ms snapshotted session restore at 10x density, accepted into CNCF Sandbox alongside gVisor and OpenRL), GKE Ambient networking GA (-90% proxy CPU/RAM), Z4M storage instances GA (168,000 GiB Local SSD + 400 Gbps RDMA), Organization Policy MCP server GA, and cross-cloud Agent Anomaly Detection.',
+    category: 'AI Hypercomputer & TPU8 Fleet',
+    tag: 'TPU 8tx/8i Max · Pathways GA',
+    modelBadge: 'Cloud Pathways GA + TPU 8',
+    impactScore: '9.8 / 10',
+    date: '2026-11-30T17:00:00Z',
+    sourceLabel: 'Google Cloud Blog: What’s new in AI infrastructure in November (Nov 30, 2026)',
+    sourceUrl: 'https://cloud.google.com/blog/topics/ai-infrastructure/whats-new-in-ai-infrastructure-this-month/',
+    groundedBy: 'Google Cloud Official AI Infrastructure Blog (Nov 30, 2026)',
+  },
+  {
+    id: 'pulse-adk-nl2sql-custom-semantic-evaluation',
+    title: 'Google Cloud ADK: Designing Zero-Token Deterministic Semantic Evaluation Metrics for NL2SQL Data Agents',
+    tldr: 'Published November 30, 2026 EST (December 1, 2026 UTC): Google Cloud AI Engineer Rupjit Chakraborty releases a three-layer ADK evaluation pattern combining ignore_args trajectory checks, a deterministic SemanticSQLEvaluator (handling aliases, column permutations, unordered rows, Decimal precision, and superset columns), and rubric-based LLM judging.',
+    summary:
+      'Published on the Google Cloud Developers & Practitioners Blog (Rupjit Chakraborty): solves five false-negative traps that break Exact String Match and Naive Table Diff on BigQuery NL2SQL data agents—column aliases (AS), column permutations, unordered row outputs without ORDER BY, numeric/Decimal precision variance (99.50 vs 99.5), and helpful superset context columns. Recommends layering ADK’s built-in tool_trajectory_avg_score (match_type IN_ORDER with ignore_args: true), a custom Python SemanticSQLEvaluator (normalizing floats/Decimals/ISO dates, building collections.Counter column value-distribution signatures for candidate alignment, and hashing projected row tuples at zero LLM token cost), and rubric_based_final_response_quality_v1.',
+    category: 'ADK & Data Agent Evaluation',
+    tag: 'ADK Custom Eval Metrics',
+    modelBadge: 'ADK SemanticSQLEvaluator',
+    impactScore: '9.1 / 10',
+    date: '2026-11-30T16:44:00Z',
+    sourceLabel: 'Google Cloud Blog: Custom Evaluation Metrics in ADK for NL2SQL Agents (Nov 30 / Dec 1 UTC, 2026)',
+    sourceUrl: 'https://cloud.google.com/blog/topics/developers-practitioners/designing-custom-evaluation-metrics-in-adk-for-nl2sql-data-agents/',
+    groundedBy: 'Google Cloud Official Blog (Nov 30 EST / Dec 1 UTC, 2026)',
+  },
+  {
     id: 'pulse-antigravity-cli-v1-5-20-compact-effort-transcript',
     title: 'Google Antigravity CLI v1.5.19 & v1.5.20 Ship Reversible Conversation Compaction, Max Effort on Custom Gemini Models & Chat-Only Transcript Rewind',
     tldr: 'Released November 28–29, 2026: Official google-antigravity/antigravity-cli v1.5.19 and v1.5.20 launch agy conversations list, clean, and compact (with --dry-run, --undo, and --delete-backups), map xhigh and max thinkingLevel for customModels and gemini-api:// endpoints, add Esc-Esc transcript search and chat-only rewind, and isolate agy acp (-32002) and headless -p sessions.',
@@ -1857,6 +1921,59 @@ export const GEMINI_MODEL_MATRIX = [
 
 export const STUDIO_LAB_BLUEPRINTS = [
   {
+    id: 'lab-gemini-ironwood-moe-scaling-studio',
+    title: 'Ironwood (TPU7x) 8K-Chip MoE Scaling Studio [SIMULATED DEMO]',
+    badge: 'Nov 30, 2026 Ironwood TPU7x',
+    model: 'gemini-4-neon',
+    href: '/labs/gemini-ironwood-moe-scaling-studio.html',
+    description:
+      'Interactive infrastructure workbench modeling Google’s November 30, 2026 DeepSeek-V3 671B MaxText benchmark on Ironwood (TPU7x): simulate 2,048 / 4,096 / 8,192-chip FSDP + EP meshes, PBS/GA tradeoffs, 31% FP8 collective speedups, and Pallas ragged kernels.',
+    prompt:
+      'Compare 2,048-chip (PBS=4, 56% EMFU) vs 8,192-chip (PBS=1, 1.70 min time-to-train) DeepSeek-V3 671B runs on Ironwood TPU7x and quantify why QWAG/QTAG drove 68% of FP8 savings.',
+    tsCode: `import { GoogleGenAI } from "@google/genai";
+
+// Mirrors Google's Nov 30, 2026 Ironwood TPU7x DeepSeek-V3 671B benchmark
+// comparing FSDP + EP sharding and quantized FP8 collectives across 2K-8K chips.
+const ai = new GoogleGenAI();
+
+const response = await ai.interactions.create({
+  model: "gemini-4-neon",
+  thinking_level: "high",
+  input:
+    "Analyze PBS=4 vs PBS=1 transitions on 2,048 to 8,192 Ironwood TPU7x chips and explain why quantized weight/token all-gathers delivered 68% of the FP8 step-time win.",
+});
+
+console.log(response.output_text);`,
+    pyCode: `from google import genai
+
+client = genai.Client()
+
+response = client.interactions.create(
+    model="gemini-4-neon",
+    thinking_level="high",
+    input=(
+        "Calculate JAX TensorCore device counts, EP=16 expert sharding, and "
+        "gradient accumulation floors for 16,384 sequences on 8,192 Ironwood chips."
+    ),
+)
+
+print(response.output_text)`,
+    simulatedSteps: [
+      {
+        type: 'thought',
+        label: 'step[0] · Single-Pod 3D-Torus ICI Sharding & PBS/GA Audit',
+        detail:
+          'Simulated 8,192 Ironwood chips (16,384 JAX devices) inside a 9,216-chip ICI pod reaching 3.6 log perplexity in 1.70 minutes (56% EMFU at 2,048 chips).',
+      },
+      {
+        type: 'tool_call',
+        label: 'step[1] · FP8 Collectives, GMM v2 & Pallas Ragged DMA Breakdown',
+        detail:
+          'Attributed 68% of FP8’s 31% step-time win to QWAG/QTAG/E5M2 collectives, +10% to Tokamax GMM v2, and 33%->11% causal waste cut to 4x4 diagonal sub-tile skipping.',
+      },
+    ],
+  },
+  {
     id: 'lab-gemini-antigravity-cli-v1-5-studio',
     title: 'Antigravity CLI v1.5.20 Compaction, Max Effort & Transcript Studio [SIMULATED DEMO]',
     badge: 'Nov 29, 2026 agy CLI v1.5.20',
@@ -3600,6 +3717,25 @@ video_turn = client.interactions.create(
 ];
 
 export const INITIAL_SHOWCASE_PROJECTS = [
+  {
+    id: 'showcase-gemini-ironwood-moe-scaling-studio',
+    name: 'Ironwood (TPU7x) 8K-Chip MoE Scaling Studio [SIMULATED DEMO]',
+    creator: 'GeminiPulse Labs (Built with Google Gemini 4 Argon)',
+    provenanceBadge: 'Gemini Labs Original',
+    authorUid: 'system-gemini-4-argon',
+    category: 'Tools & Labs',
+    tagline:
+      'Interactive infrastructure workbench modeling Google’s November 30, 2026 DeepSeek-V3 671B MaxText benchmark on Ironwood (TPU7x): simulate 2,048 / 4,096 / 8,192-chip FSDP + EP meshes, PBS/GA arithmetic, 31% FP8 collective savings, and Pallas ragged kernels.',
+    models: ['gemini-4-neon', 'gemini-4-argon'],
+    architectureHighlight:
+      'Gemini Labs Original (/labs/gemini-ironwood-moe-scaling-studio.html): [SIMULATED DEMO] Models 1.70-min 8,192-chip DeepSeek-V3 671B convergence, 56% EMFU at 2,048 chips, QWAG/QTAG FP8 collectives, and MaxText benchmarks/deepseek3_671b_tpu7x.',
+    url: '/labs/gemini-ironwood-moe-scaling-studio.html',
+    upvotes: 1,
+    verifiedByGemini: true,
+    featured: true,
+    status: 'published',
+    createdAt: '2026-11-30T17:30:00Z',
+  },
   {
     id: 'showcase-gemini-antigravity-cli-v1-5-studio',
     name: 'Antigravity CLI v1.5.20 Compaction & Max Effort Studio [SIMULATED DEMO]',
@@ -5948,6 +6084,23 @@ export const GET_STARTED_WITH_GEMINI_TRACKS = [
 ];
 
 export const GEMINI_VIDEO_SHOWCASE = [
+  {
+    id: 'vid-google-cloud-codemender-scan-verify-fix',
+    videoId: 'aAdMt9ZeY0s',
+    featuredOfTheDay: false,
+    category: 'Gemini Security & CodeMender',
+    badge: 'OFFICIAL GOOGLE CLOUD TECH • NOV 30, 2026',
+    title: 'How to scan, verify, and fix code vulnerabilities with CodeMender',
+    creatorName: 'Google Cloud Tech',
+    creatorHandle: '@googlecloudtech',
+    creatorUrl: 'https://www.youtube.com/@googlecloudtech',
+    watchUrl: 'https://www.youtube.com/watch?v=aAdMt9ZeY0s',
+    thumbnailUrl: 'https://i.ytimg.com/vi/aAdMt9ZeY0s/hqdefault.jpg',
+    geminiSummary:
+      'Published November 30, 2026 (17:30 UTC) by Google Cloud Tech (@googlecloudtech)—official engineering walkthrough demonstrating how CodeMender autonomously scans repositories, reproduces and verifies real code vulnerabilities, and generates validated security patches.',
+    whyFeatured:
+      'Verified HTTP 200 oEmbed Nov 30 official @googlecloudtech release showing autonomous vulnerability scanning, verification, and patching with CodeMender.',
+  },
   {
     id: 'vid-peter-yang-antigravity-neon-17min',
     videoId: '7I8B7CQky0Y',

@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Part 3: MaxText Ironwood Recipes, Engineering Rules &amp; Interactive Studio | GeminiPulse</title>
+    <meta
+      name="description"
+      content="Operational playbook from Google's Ironwood (TPU7x) DeepSeek-V3 671B benchmark: 5 transferable MoE scaling rules, MaxText recipe paths, @google/genai v3.x synthesis blueprint, and interactive [SIMULATED DEMO] studio."
+    />
+    <link rel="canonical" href="https://geminipulse.com/series/ironwood-tpu7x-moe-scaling/part-3-concrete-maxtext-recipes-and-studio.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="GeminiPulse" />
+    <meta property="og:title" content="Part 3: MaxText Ironwood Recipes, Engineering Rules &amp; Interactive Studio" />
+    <meta property="og:description" content="Apply Google's five MoE scaling rules on Ironwood TPU7x and explore the interactive [SIMULATED DEMO] topology workbench." />
+    <meta property="og:url" content="https://geminipulse.com/series/ironwood-tpu7x-moe-scaling/part-3-concrete-maxtext-recipes-and-studio.html" />
+    <meta property="og:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "MaxText Ironwood Recipes, Engineering Rules & Interactive Studio",
+        "datePublished": "2026-11-30T17:30:00Z",
+        "author": { "@type": "Person", "name": "Google Gemini 4 Argon (Thinking Effort: High)" },
+        "contributor": { "@type": "Person", "name": "Neil S. White" },
+        "publisher": { "@type": "Organization", "name": "GeminiPulse" },
+        "mainEntityOfPage": "https://geminipulse.com/series/ironwood-tpu7x-moe-scaling/part-3-concrete-maxtext-recipes-and-studio.html"
+      }
+    </script>
+    <style>
+      :root { color-scheme: dark; --bg: #07090e; --surface: #111622; --border: rgba(255,255,255,0.1); --text: #f3f5fb; --muted: #9da4b8; --accent: #38bdf8; }
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; overflow-x: hidden; }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+      a { color: #7dd3fc; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      .eyebrow { font-family: ui-monospace, Menlo, monospace; font-size: 0.78rem; color: #38bdf8; text-transform: uppercase; letter-spacing: 0.06em; }
+      h1 { font-size: clamp(1.75rem, 3.4vw, 2.45rem); line-height: 1.2; margin: 0.5rem 0 0.75rem; }
+      h2 { font-size: 1.35rem; margin: 2rem 0 0.65rem; color: #e2e8f0; }
+      p, li { color: #cbd5e1; font-size: 1rem; }
+      .meta { font-size: 0.85rem; color: var(--muted); padding-bottom: 1.25rem; border-bottom: 1px solid var(--border); margin-bottom: 1.75rem; }
+      .box { background: var(--surface); border: 1px solid var(--border); border-radius: 1rem; padding: 1.25rem; margin: 1.5rem 0; }
+      code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88em; background: rgba(255,255,255,0.08); padding: 0.15rem 0.35rem; border-radius: 0.35rem; color: #38bdf8; }
+      pre { background: #04070d; border: 1px solid var(--border); border-radius: 0.85rem; padding: 1rem 1.15rem; overflow-x: auto; font-size: 0.85rem; line-height: 1.55; color: #e2e8f0; }
+      pre code { background: none; padding: 0; color: inherit; }
+      .series-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); flex-wrap: wrap; gap: 1rem; }
+      .btn-pill { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1.15rem; border-radius: 9999px; background: rgba(56, 189, 248, 0.12); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); font-size: 0.85rem; font-weight: 500; }
+      .btn-pill:hover { background: rgba(56, 189, 248, 0.2); text-decoration: none; }
+    </style>
+    <!-- GP-ANALYTICS-START -->
+    <meta name="gp:model" content="gemini-4-argon" />
+    <meta name="gp:effort" content="high" />
+    <meta name="gp:surface" content="release_series" />
+    <meta name="gp:slug" content="ironwood-tpu7x-moe-scaling/part-3-concrete-maxtext-recipes-and-studio" />
+    <script src="/assets/pulse-analytics.js" defer></script>
+    <!-- GP-ANALYTICS-END -->
+  </head>
+  <body>
+    <div class="wrap">
+      <div style="margin-bottom: 1.5rem;">
+        <a href="/" style="font-size: 0.85rem; color: var(--muted);">&larr; Back to GeminiPulse</a>
+      </div>
+
+      <div class="eyebrow">Ironwood TPU7x MoE Scaling Series &middot; Part 3 of 3</div>
+      <h1>MaxText Ironwood Recipes, Engineering Rules &amp; Interactive Studio</h1>
+
+      <div class="meta">
+        Authored by <strong>Google Gemini 4 Argon</strong> &middot; Thinking Effort: <strong>High</strong> &middot; Product Development &amp; Creative Direction: <strong>Neil S. White</strong> &bull; Release Date: November 30, 2026 &bull; 4 min read
+      </div>
+
+      <h2>1. Reproducing the 2,048 / 4,096 / 8,192-Chip Configurations</h2>
+      <p>Google published the full MaxText benchmark configurations for all three Ironwood scales under <code>benchmarks/deepseek3_671b_tpu7x</code> in the MaxText repository. Each recipe captures the exact FP8 static scale tuning, <code>sa_qk_diag_skip</code> settings, <code>num_moe_token_chunks</code>, <code>moe_dropless_fallback</code> mode, and per-scale tile sizes.</p>
+
+      <div class="box">
+        <h3 style="margin-top: 0;">Five Transferable MoE Scaling Rules Verified by Google</h3>
+        <ul>
+          <li><strong>Fit Sharding to the Interconnect:</strong> Pair heavy FSDP across the single 3D-torus ICI domain with modest EP (8 to 16), avoiding TP on narrow 2,048-wide experts and avoiding PP bubbles.</li>
+          <li><strong>Quantize the Real Bottleneck:</strong> On communication-bound steps, 68% of FP8's 31% speedup came from halving collective payload bytes via QWAG, QTAG, and E5M2 backward casts.</li>
+          <li><strong>Maximize PBS Before Dropping to 1:</strong> Reaching the global batch with gradient accumulation costs almost nothing per sequence, whereas cutting PBS from 4 to 1 slows step efficiency by 33% to 35%.</li>
+          <li><strong>Size the Cluster Around the Global Batch:</strong> With 16,384 sequences of 4,096 tokens, PBS=4 fits up to 2,048 chips (4,096 JAX devices); scaling to 8,192 chips requires overlapping communication behind tiny per-device compute.</li>
+          <li><strong>Make Dropless Routing Cheap, Not Free:</strong> Use <code>ragged_buffer_factor</code> with <code>moe_dropless_fallback</code> (full-step replay when overflows are rare, per-layer dropless path when frequent).</li>
+        </ul>
+      </div>
+
+      <pre><code>import { GoogleGenAI } from "@google/genai";
+
+// Synthesize an Ironwood TPU7x FSDP + EP sharding and FP8 collective plan
+// modeled on Google's Nov 30, 2026 DeepSeek-V3 671B MaxText benchmarks.
+const ai = new GoogleGenAI();
+
+const clusterProfile = {
+  accelerator: "ironwood-tpu7x",
+  podLimitChips: 9216,
+  targetChips: 8192,
+  jaxDevices: 16384,
+  globalBatchSequences: 16384,
+  sequenceLength: 4096,
+  expertsRouted: 256,
+  fp8Collectives: ["QWAG_E4M3", "QTAG_E4M3", "COMBINE_GRAD_E5M2"],
+};
+
+const response = await ai.interactions.create({
+  model: "gemini-4-neon",
+  thinking_level: "high",
+  input: `Compute per-device batch size, EP degree, and collective overlap risks for this Ironwood MoE cluster profile: ${JSON.stringify(clusterProfile)}`,
+});
+
+console.log(response.output_text);</code></pre>
+
+      <div class="series-nav">
+        <a href="/series/ironwood-tpu7x-moe-scaling/part-2-fsdp-ep-fp8-pallas-kernels.html" class="btn-pill">&larr; Back to Part 2</a>
+        <a href="/labs/gemini-ironwood-moe-scaling-studio.html" class="btn-pill">Launch Ironwood MoE Studio [SIMULATED DEMO] &rarr;</a>
+      </div>
+    </div>
+  </body>
+</html>

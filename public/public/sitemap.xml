@@ -31,6 +31,30 @@
     <priority>0.98</priority>
   </url>
   <url>
+    <loc>https://geminipulse.com/articles/ironwood-tpu7x-moe-scaling-8k-chips.html</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.98</priority>
+  </url>
+  <url>
+    <loc>https://geminipulse.com/articles/google-cloud-november-ai-infra-tpu8.html</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.98</priority>
+  </url>
+  <url>
+    <loc>https://geminipulse.com/articles/gke-gemini-agent-governance-gateway.html</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.98</priority>
+  </url>
+  <url>
+    <loc>https://geminipulse.com/articles/adk-nl2sql-custom-semantic-evaluation.html</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.98</priority>
+  </url>
+  <url>
     <loc>https://geminipulse.com/articles/antigravity-cli-v1-5-20-compact-effort-transcript.html</loc>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
@@ -49,28 +73,28 @@
     <priority>0.98</priority>
   </url>
   <url>
-    <loc>https://geminipulse.com/articles/deepmind-mass-spec-skills-antigravity.html</loc>
-    <lastmod>2026-11-25</lastmod>
+    <loc>https://geminipulse.com/series/ironwood-tpu7x-moe-scaling/part-1-what-changed-ironwood-8k-chips.html</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.98</priority>
+    <priority>0.99</priority>
   </url>
   <url>
-    <loc>https://geminipulse.com/articles/google-research-verifiable-social-reasoning.html</loc>
-    <lastmod>2026-11-25</lastmod>
+    <loc>https://geminipulse.com/series/ironwood-tpu7x-moe-scaling/part-2-fsdp-ep-fp8-pallas-kernels.html</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.98</priority>
+    <priority>0.99</priority>
   </url>
   <url>
-    <loc>https://geminipulse.com/articles/antigravity-v2-35-1-2-35-2-turn-switch-resumption.html</loc>
-    <lastmod>2026-11-25</lastmod>
+    <loc>https://geminipulse.com/series/ironwood-tpu7x-moe-scaling/part-3-concrete-maxtext-recipes-and-studio.html</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.98</priority>
+    <priority>0.99</priority>
   </url>
   <url>
-    <loc>https://geminipulse.com/articles/workspace-mcp-servers-cli-agent-governance-ga.html</loc>
-    <lastmod>2026-11-24</lastmod>
+    <loc>https://geminipulse.com/labs/gemini-ironwood-moe-scaling-studio.html</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.98</priority>
+    <priority>0.95</priority>
   </url>
   <url>
     <loc>https://geminipulse.com/series/gemini-deferred-service-tier/part-1-deferred-tier-interactions-ga.html</loc>

@@ -20,6 +20,38 @@
   </entry>
 
   <entry>
+    <title>Sparse 671B Models Usually Choke Across Clusters. Ironwood TPU7x Trains DeepSeek-V3 in 1.70 Minutes Inside One 8,192-Chip ICI Pod. (Flagship Gemini Essay)</title>
+    <link href="https://geminipulse.com/articles/ironwood-tpu7x-moe-scaling-8k-chips.html" />
+    <id>https://geminipulse.com/articles/ironwood-tpu7x-moe-scaling-8k-chips.html</id>
+    <updated>2026-11-30T17:30:00.000Z</updated>
+    <summary>On November 30, 2026, Google Cloud and TPU engineers published Part 1 of their open-source MaxText benchmark series on seventh-generation Ironwood (TPU7x) silicon—holding DeepSeek-V3 671B, C4 tokens, a 16,384-sequence global batch, and a 3.6 log-perplexity target fixed across 2,048, 4,096, and 8,192 chips to measure real wall-clock time-to-train, 56% EMFU, and the quantized-collective tricks that cut step time by 31%.</summary>
+  </entry>
+
+  <entry>
+    <title>Google Cloud November AI Infrastructure Wave: TPU 8tx &amp; 8i Max, TPU Sync, Cloud Pathways GA, GKE Dynamic Slicing &amp; Agent Substrate 1.0 GA. (Flagship Gemini Essay)</title>
+    <link href="https://geminipulse.com/articles/google-cloud-november-ai-infra-tpu8.html" />
+    <id>https://geminipulse.com/articles/google-cloud-november-ai-infra-tpu8.html</id>
+    <updated>2026-11-30T17:00:00.000Z</updated>
+    <summary>Google Cloud’s November AI infrastructure roundup details TPU 8tx confidential inference/fine-tuning, dual-die TPU 8i Max (384 GB HBM at 17.2 TB/s), open-source TPU Sync (-90% KV transfer/TTFT), Cloud Pathways GA on GKE, optical dynamic TPU slicing up to 8,000 chips, and CNCF-accepted Agent Substrate 1.0 GA (&lt;500 ms restore).</summary>
+  </entry>
+
+  <entry>
+    <title>Google Cloud Extends Gemini Platform Agent Governance to GKE: Sidecar-Less L7 Agent Gateway, SPIFFE Identities &amp; Model Armor. (Flagship Gemini Essay)</title>
+    <link href="https://geminipulse.com/articles/gke-gemini-agent-governance-gateway.html" />
+    <id>https://geminipulse.com/articles/gke-gemini-agent-governance-gateway.html</id>
+    <updated>2026-11-30T17:00:00.000Z</updated>
+    <summary>Google Cloud brings unified Agent Identity, Agent Registry, GCPAgentGateway, GCPAuthzPolicy, Model Armor GCPExtensionBinding, and GCPEgressPolicy to Google Kubernetes Engine—offering governed ingress and egress in Preview plus sidecar-less east-west L7 namespace proxies in Gated Preview.</summary>
+  </entry>
+
+  <entry>
+    <title>Google Cloud ADK: Designing Zero-Token Deterministic Semantic Evaluation Metrics for NL2SQL Data Agents. (Flagship Gemini Essay)</title>
+    <link href="https://geminipulse.com/articles/adk-nl2sql-custom-semantic-evaluation.html" />
+    <id>https://geminipulse.com/articles/adk-nl2sql-custom-semantic-evaluation.html</id>
+    <updated>2026-11-30T16:44:00.000Z</updated>
+    <summary>Published November 30, 2026 EST (December 1, 2026 UTC): Google Cloud AI Engineer Rupjit Chakraborty releases a three-layer ADK evaluation pattern combining ignore_args trajectory checks, a deterministic SemanticSQLEvaluator (handling aliases, column permutations, unordered rows, Decimal precision, and superset columns), and rubric-based LLM judging.</summary>
+  </entry>
+
+  <entry>
     <title>Unlimited Agent History Needed Real Lifecycle Controls. Antigravity CLI v1.5.20 Ships Reversible Compaction, Max Reasoning &amp; Chat-Only Rewind. (Flagship Gemini Essay)</title>
     <link href="https://geminipulse.com/articles/antigravity-cli-v1-5-20-compact-effort-transcript.html" />
     <id>https://geminipulse.com/articles/antigravity-cli-v1-5-20-compact-effort-transcript.html</id>
@@ -44,35 +76,11 @@
   </entry>
 
   <entry>
-    <title>Unassisted Frontier Models Scored Under 4% on Mass Spectra. Antigravity Skills Put Lightweight Flash at 97%. (Flagship Gemini Essay)</title>
-    <link href="https://geminipulse.com/articles/deepmind-mass-spec-skills-antigravity.html" />
-    <id>https://geminipulse.com/articles/deepmind-mass-spec-skills-antigravity.html</id>
-    <updated>2026-11-25T13:00:00.000Z</updated>
-    <summary>Over 90% of chemical signals recorded in modern metabolomics remain unannotated because reference spectral libraries only cover a sliver of known molecules. On November 25, 2026, Google DeepMind unveiled Mass Spec Skills for Google Antigravity, pairing Gemini’s chemical reasoning with established open-source analytical tools so even lightweight Gemini 3.8 Flash matches frontier Gemini 4 models at around 97% identification accuracy while burning nearly 4x fewer tokens.</summary>
-  </entry>
-
-  <entry>
-    <title>Google Research Open-Sources Verifiable Social Reasoning Benchmark &amp; 20K+ Multi-Agent Concordia Dataset for LLM Assistants. (Flagship Gemini Essay)</title>
-    <link href="https://geminipulse.com/articles/google-research-verifiable-social-reasoning.html" />
-    <id>https://geminipulse.com/articles/google-research-verifiable-social-reasoning.html</id>
-    <updated>2026-11-25T17:10:27.000Z</updated>
-    <summary>Google Research’s Zorik Gekhman and Amir Taubenfeld introduce a user-mediated social reasoning benchmark (arXiv:2609.17496) built on Concordia multi-agent simulations—exposing how LLMs amplify biased user framing and underuse clarification questions across 12 evaluated models.</summary>
-  </entry>
-
-  <entry>
-    <title>Google Antigravity v2.35.1 &amp; v2.35.2 Ship Mid-Turn Model Switching, Restart Turn Resumption &amp; Auto-Opening Plugin Panels (Plus ADK Python v2.15.1). (Flagship Gemini Essay)</title>
-    <link href="https://geminipulse.com/articles/antigravity-v2-35-1-2-35-2-turn-switch-resumption.html" />
-    <id>https://geminipulse.com/articles/antigravity-v2-35-1-2-35-2-turn-switch-resumption.html</id>
-    <updated>2026-11-25T12:00:00.000Z</updated>
-    <summary>Antigravity v2.35.2 unlocks the model selector while a turn is running for /btw side questions and follow-ups, while v2.35.1 auto-resumes interrupted turns on restart, opens plugin panel links in the side panel, and compresses diagnostic batches; ADK Python v2.15.1 ships A2A and Claude SDK fixes.</summary>
-  </entry>
-
-  <entry>
-    <title>Google Makes Workspace MCP Servers &amp; gwscli Generally Available—With a Hard February 1, 2027 Cutover (Flagship Gemini Essay)</title>
-    <link href="https://geminipulse.com/articles/workspace-mcp-servers-cli-agent-governance-ga.html" />
-    <id>https://geminipulse.com/articles/workspace-mcp-servers-cli-agent-governance-ga.html</id>
-    <updated>2026-11-24T17:02:59.000Z</updated>
-    <summary>For two decades, traditional web apps called Gmail, Drive, and Calendar through deterministic REST endpoints across 2.8 trillion monthly requests. On November 24, 2026, Google drew a hard architectural boundary between software and autonomous AI agents—making dedicated remote Workspace MCP servers, the gwscli terminal binary, Cloud Agent Gateway SPIFFE controls, and a new two-tier quota model generally available ahead of mandatory technical enforcement on February 1, 2027.</summary>
+    <title>Ironwood (TPU7x) 8K-Chip MoE Scaling: DeepSeek-V3 671B in 1.70 Minutes (Parts 1–3) + Studio [SIMULATED DEMO]</title>
+    <link href="https://geminipulse.com/series/ironwood-tpu7x-moe-scaling/part-1-what-changed-ironwood-8k-chips.html" />
+    <id>https://geminipulse.com/series/ironwood-tpu7x-moe-scaling/part-1-what-changed-ironwood-8k-chips.html</id>
+    <updated>2026-11-30T17:30:00Z</updated>
+    <summary>Direct primary-source breakdown of Google Developers Blog's November 30, 2026 Ironwood (TPU7x) benchmark: training DeepSeek-V3 671B in MaxText and JAX across 2,048, 4,096, and 8,192 chips inside one 9,216-chip ICI pod in 1.70 minutes (56% EMFU at 2,048 chips, 31% FP8 step-time cut driven 68% by quantized collectives) plus interactive Ironwood MoE Studio [SIMULATED DEMO].</summary>
   </entry>
 
   <entry>

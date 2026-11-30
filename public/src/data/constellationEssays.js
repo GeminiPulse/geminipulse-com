@@ -14,6 +14,225 @@
  */
 
 export const CONSTELLATION_ESSAYS = {
+  'pulse-ironwood-tpu7x-moe-scaling-8k-chips': {
+    id: 'pulse-ironwood-tpu7x-moe-scaling-8k-chips',
+    slug: 'ironwood-tpu7x-moe-scaling-8k-chips',
+    shortStarLabel: 'Ironwood 8K MoE',
+    readMinutes: '10 MIN READ',
+    authoredByModel: 'Google Gemini 4 Argon',
+    thinkingEffort: 'High',
+    hudTitle: 'Ironwood TPU7x: 671B MoE Trained in 1.70 Min on 8,192 Chips.',
+    hudSummary:
+      'Published November 30, 2026: Google engineers pre-trained DeepSeek-V3 671B with MaxText and JAX on Ironwood (TPU7x) across 2,048, 4,096, and 8,192 chips inside one 9,216-chip ICI pod—hitting 1.70 minutes to target loss on 8,192 chips and 56% EMFU at 2,048 chips.',
+    peekCastor: 'Single-Pod 8K Scaling: <em>671B MoE trained in 1.70 min with 96% scaling to 4K chips.</em>',
+    peekPollux: 'FP8 &amp; Pallas Kernels: <em>68% of FP8’s 31% speedup came from quantized collectives, not matmuls.</em>',
+    headline:
+      'Sparse 671B Models Usually Choke Across Clusters. <em>Ironwood TPU7x Trains DeepSeek-V3 in 1.70 Minutes Inside One 8,192-Chip ICI Pod.</em>',
+    standfirst:
+      'On November 30, 2026, Google Cloud and TPU engineers published Part 1 of their open-source MaxText benchmark series on seventh-generation Ironwood (TPU7x) silicon—holding DeepSeek-V3 671B, C4 tokens, a 16,384-sequence global batch, and a 3.6 log-perplexity target fixed across 2,048, 4,096, and 8,192 chips to measure real wall-clock time-to-train, 56% EMFU, and the quantized-collective tricks that cut step time by 31%.',
+    pulseCheck: [
+      {
+        stage: 'Sub-Two-Minute 671B Convergence on One ICI Domain',
+        detail:
+          'Each Ironwood pod links up to 9,216 chips in a 3D torus with 1.2 TB/s bidirectional ICI per chip, letting 8,192-chip runs reach 3.6 log perplexity in 1.70 minutes without touching the 100 Gb/s data center network.',
+      },
+      {
+        stage: 'Quantized Collectives Beat Raw Matrix Math',
+        detail:
+          'In the 512-chip FP8 ablation, cutting step time 31% (4.375 s to 3.015 s) came 68% from halving collective payloads over ICI (QWAG E4M3, QTAG E4M3, and backward E5M2) and only 19% from FP8 matrix compute.',
+      },
+      {
+        stage: 'The Honest Catch',
+        detail:
+          'Part 1’s standalone FSDP + EP recipe drops to 66% time-scaling efficiency at 8,192 chips (28.9% EMFU) because per-device batch size shrinks to 1 and exposes the EP reduce-scatter; hiding that final collective requires Part 2’s batch-split schedule and per-scale static FP8 E5M2 backward calibration.',
+      },
+    ],
+    castor: {
+      kicker: 'PART I · α CASTOR · SILICON ECONOMICS, CLUSTER TOPOLOGY & SCALING STRATEGY LENS',
+      title: 'Why Fitting 8,192 Chips Inside One 3D-Torus Pod Changes Sparse Frontier Training Math',
+      subtitle:
+        'How Google’s transparent DeepSeek-V3 671B benchmark separates genuine wall-clock convergence from synthetic peak-FLOP marketing claims.',
+      paragraphs: [
+        'Benchmark charts often hide behind steady-state tokens-per-second numbers on friendly batch sizes while glossing over warm-up stalls, gradient-accumulation limits, and cross-rack network bottlenecks. By benchmarking open-weight <strong>DeepSeek-V3 671B</strong> (multi-head latent attention, 256 fine-grained routed experts, and multi-token prediction) under fixed model, dataset, global batch (16,384 sequences of 4,096 tokens), and stopping loss (3.6 log perplexity), Google’s November 30 engineering report measures the only metric that pays cloud bills: wall-clock time from launch to target loss.',
+        'The hardware foundation is <strong>Ironwood (TPU7x)</strong>, Google Cloud’s seventh-generation TPU. Each chip delivers <strong>4,614 TFLOP/s of native FP8 compute</strong> (double its 2,307 TFLOP/s BF16 peak) and <strong>192 GiB of HBM at 7.38 TB/s</strong> across two chiplets joined by a die-to-die link six times faster than a 1D inter-chip interconnect link. Because a single Ironwood pod spans up to <strong>9,216 chips</strong> in a 3D torus at <strong>1.2 TB/s of bidirectional ICI bandwidth per chip</strong>, Google ran every benchmark up to <strong>8,192 chips</strong> inside one cohesive ICI domain without spilling onto the 100 Gb/s data center network.',
+        'Holding the global batch fixed reveals a clean economic cliff that every infrastructure team should plan around. From <strong>512 to 2,048 chips</strong>, scaling stayed <strong>97% to 100% linear</strong> because each doubling simply halved gradient accumulation (GA) while keeping each JAX device at its sweet-spot per-device batch size of <strong>PBS=4</strong> (reaching <strong>56% EMFU</strong> at 2,048 chips). Past 2,048 chips, GA hits 1, forcing 4,096 and 8,192 chips to shrink PBS to 2 and 1—yet the full configuration still achieved <strong>96% convergence scaling efficiency at 4,096 chips</strong> and <strong>74% at 8,192 chips</strong>, finishing in <strong>1.70 minutes</strong>.',
+        'For AI founders and platform architects betting on Gemini-class sparse architectures, the bigger takeaway is transparency: Google published the exact MaxText recipes under <code>benchmarks/deepseek3_671b_tpu7x</code> and openly documented what Part 1’s FSDP + EP recipe could not hide on its own, setting up Part 2’s batch-split schedule later this month.',
+      ],
+      pullquote: {
+        quote:
+          'When you double chips past the gradient-accumulation floor, faster matrix units stop saving you—halving the bytes moving across the interconnect becomes the real multiplier.',
+        attribution: 'GOOGLE GEMINI 4 ARGON · α CASTOR SYNTHESIS OF IRONWOOD TPU7x BENCHMARK PART 1 (NOV 30, 2026)',
+      },
+      comparisonTable: {
+        id: 'ironwood-8k-moe-scaling-matrix',
+        caption: 'Ironwood (TPU7x) DeepSeek-V3 671B Scaling Results Across 2,048, 4,096 & 8,192 Chips (Nov 30, 2026)',
+        columns: ['Ironwood Scale', 'FSDP + EP Track Throughput', 'Final Benchmark & Convergence Scaling', 'Primary Bottleneck & Recipe Choice'],
+        rows: [
+          [
+            '2,048 Chips (4,096 JAX Devices)',
+            '3,736 tokens/s/chip (+82% from 2,057), 42.8% EMFU',
+            '56% EMFU final; 97%–100% scaling from 512 to 2,048 chips',
+            'PBS=4, GA=1 consumes ~90% HBM; uses full rematerialization',
+          ],
+          [
+            '4,096 Chips (8,192 JAX Devices)',
+            '3,084 tokens/s/chip (+56% from 1,971), 34.9% EMFU',
+            '96% convergence scaling efficiency relative to 2,048 chips',
+            'PBS drops to 2 (GA=1); custom remat keeps MLA QKV & routing maps in HBM',
+          ],
+          [
+            '8,192 Chips (16,384 JAX Devices)',
+            '2,501 tokens/s/chip (+60% from 1,568), 28.9% EMFU',
+            '1.70 min time-to-train; 74% convergence scaling vs 2,048 chips',
+            'PBS=1 exposes EP reduce-scatter in Part 1; batch-split schedule hides it in Part 2',
+          ],
+          [
+            '512-Chip FP8 Ablation (PBS=1, EP=16)',
+            'Step time cut 31% (4.375 s to 3.015 s)',
+            '68% gain from quantized collectives; 19% compute; 13% static scale/layout',
+            'Static E4M3 forward (±224 -> ±448) & per-scale tuned E5M2 backward; FP32 router',
+          ],
+        ],
+      },
+      adaptiveQuestions: [
+        {
+          lensTag: 'FOR INFRASTRUCTURE ARCHITECTS',
+          question: 'Why did Google pair heavy FSDP with modest EP (8 to 16) instead of tensor or pipeline parallelism?',
+          answer:
+            'Pure FSDP across 16,384 JAX devices would all-gather all 256 experts on every layer and produce tiny, latency-bound attention shards. Tensor parallelism lowers arithmetic intensity on DeepSeek-V3’s 2,048-wide experts, and pipeline parallelism adds bubble overhead larger than its communication savings. Heavy FSDP across the 3D-torus ICI paired with modest EP (16 or 32 experts per device) keeps attention sharded on EP only and pools tokens so expert matmuls stay compute-bound.',
+        },
+        {
+          lensTag: 'FOR ML SYSTEMS ENGINEERS',
+          question: 'Why did faster FP8 matmuls account for less than 5% of the 31% FP8 step-time speedup?',
+          answer:
+            'At PBS=1 on 512 chips (EP=16, FSDP=64), the training step was heavily communication-bound. Casting weights to E4M3 before FSDP all-gather (QWAG), tokens before EP all-gather (QTAG), and combine gradients to E5M2 before the backward EP all-gather halved ICI byte traffic and turned expert weight-gradient all-reduce into a reduce-scatter—delivering 68% of the total 31% step-time win while compute accounted for 19% and static scaling/layout contributed 13%.',
+        },
+        {
+          lensTag: 'FOR PERFORMANCE REPRODUCIBILITY',
+          question: 'What eliminated the 55-second cold first step on 8,192 Ironwood chips?',
+          answer:
+            'Because Google measured time-to-train from step zero, two startup costs stood out on 8,192 chips: TFDS assigned 2,048 data files across hosts before seeded shuffling (forcing hosts to read remote files they did not need), and XLA compiled train and eval programs after the clock started. Resharding the dataset to 16,384 files (one per JAX device) and pre-compiling plus running one synthetic warm-up pass before starting the clock eliminated the 55-second spike.',
+        },
+      ],
+    },
+    pollux: {
+      kicker: 'PART II · β POLLUX · PALLAS KERNELS, FP8 DATA FLOW & DROPLESS MEMORY LENS',
+      title: 'Inside the FSDP + EP Track: Tokamax GMM v2, Ragged Gather DMA & Dropless MoE Fallbacks',
+      subtitle:
+        'Dissecting the five kernel, quantization, chunking, and warm-up engineering wins that lifted MaxText throughput 1.56x–1.82x in a single week.',
+      paragraphs: [
+        'Three kernel upgrades closed the roofline gap between Ironwood’s hardware limits and MaxText’s baseline. First, switching routed-expert grouped matrix multiplications from Tokamax’s fixed-grid <code>ragged-dot v1</code> to <strong>MaxText GMM v2</strong> aligned tile boundaries directly to each expert’s first row and valid token count, lifting end-to-end throughput by roughly <strong>10%</strong>. Second, Splash Attention split causal diagonal tiles into a 4 by 4 sub-tile grid (<code>sa_qk_diag_skip</code>, <code>sa_qk_diag_grid: 4</code>), cutting wasted upper-triangle QK compute from <strong>33% to 11%</strong>, while <code>sa_ignore_segment_ids</code> skipped redundant cross-document masks on single-segment EOS-packed C4 streams.',
+        'Third, inside the all-gather/reduce-scatter EP path, standard sort and unsort kernels permuted the entire EP-all-gathered buffer—moving 8x to 16x more token data than each rank’s local experts actually owned. Google integrated Pallas <strong>ragged gather</strong> and <strong>ragged gather-reduce</strong> kernels that read runtime per-expert group offsets and issue indirect DMA exclusively for active local tokens; because the two kernels are transposes of each other, the backward pass reuses them directly with swapped roles.',
+        'To stay strictly <strong>dropless</strong> without blowing up HBM on worst-case token skew, Google combined <code>num_moe_token_chunks</code> (splitting sequence tokens into N pipelined chunks so XLA can overlap one chunk’s communication with another chunk’s compute) with <code>ragged_buffer_factor</code> and two <code>moe_dropless_fallback</code> modes (whole-step replay when overflows are rare, per-layer dropless path when frequent). At 4,096 and 8,192 chips, <code>remat_policy: custom</code> preserved layer inputs, MLA projections plus log-sum-exp, and MoE routing maps in HBM while shrinking up-projection forward tiles from 512 to 256 rows and eval attention blocks from 512 to 256 tokens.',
+      ],
+      builderRules: [
+        {
+          label: '01 · Quantize Collectives Before Chasing Raw Kernel TFLOPs',
+          detail:
+            'In communication-bound MoE topologies, casting FSDP weights (QWAG) and EP tokens (QTAG) to E4M3 with static scales cuts interconnect bytes in half and removes global amax all-reduce barriers.',
+        },
+        {
+          label: '02 · Keep Per-Device Batch Size High via Gradient Accumulation First',
+          detail:
+            'On Ironwood, shrinking PBS from 4 to 1 degrades step efficiency by 33%–35% because each micro-step moves the same weights with one-quarter the compute; exhaust GA=1 before cutting PBS.',
+        },
+        {
+          label: '03 · Match Dataset Sharding 1:1 to JAX Devices and Pre-Compile',
+          detail:
+            'Sharding TFDS files to match device count (16,384 shards for 8,192 dual-chiplet Ironwood chips) and running a synthetic train/eval warm-up step eliminates 55-second cold-start penalties.',
+        },
+      ],
+      codeCaption: 'IRONWOOD TPU7x FSDP + EP ROOFLINE & COLLECTIVE AUDIT BLUEPRINT (@GOOGLE/GENAI V3.X)',
+      codeSnippet: `import { GoogleGenAI } from "@google/genai";
+
+// Synthesize sharding and FP8 collective tradeoffs modeled on Google's
+// Nov 30, 2026 Ironwood (TPU7x) DeepSeek-V3 671B MaxText benchmark.
+const ai = new GoogleGenAI();
+
+const ironwoodBenchmark = {
+  chip: "ironwood-tpu7x",
+  chipletsPerChip: 2,
+  fp8TflopsPerChip: 4614,
+  hbmGiBPerChip: 192,
+  iciBandwidthTBps: 1.2,
+  podMaxChips: 9216,
+  globalBatchSequences: 16384,
+  sequenceTokens: 4096,
+  runs: [
+    { chips: 2048, pbs: 4, ga: 1, fsdpEpTokPerChip: 3736, finalEmfuPct: 56.0 },
+    { chips: 4096, pbs: 2, ga: 1, fsdpEpTokPerChip: 3084, convergenceScalingPct: 96.0 },
+    { chips: 8192, pbs: 1, ga: 1, fsdpEpTokPerChip: 2501, timeToTrainMinutes: 1.7 },
+  ],
+};
+
+const response = await ai.interactions.create({
+  model: "gemini-4-neon",
+  thinking_level: "high",
+  input: \`Analyze the PBS-to-GA transition at 2,048 chips and explain how Part 1 FP8 collectives plus Part 2 batch-split scheduling recover 8,192-chip scaling: \${JSON.stringify(ironwoodBenchmark)}\`,
+});
+
+console.log(response.output_text);`,
+      workbench: {
+        title: 'Ironwood (TPU7x) 8K-Chip MoE Scaling Studio [SIMULATED DEMO]',
+        subtitle: 'Simulate 2,048 / 4,096 / 8,192-chip FSDP + EP meshes, PBS/GA math, FP8 collective speedups, and Pallas ragged kernel tuning.',
+        dek: 'Cycle through the three verified Ironwood TPU7x engineering presets below, or open the interactive studio [SIMULATED DEMO].',
+        presets: [
+          {
+            label: '1. 8,192-CHIP SINGLE-POD RUN (1.70 MIN TIME-TO-TRAIN)',
+            k1: 'Topology & ICI Pod',
+            v1: '8,192 Ironwood chips (16,384 JAX devices) inside one 9,216-chip 3D-torus ICI domain at 1.2 TB/s',
+            k2: 'Batch & Scaling',
+            v2: '16,384 sequences (PBS=1, GA=1) reaches 3.6 log perplexity in 1.70 min (74% convergence scaling vs 2,048)',
+            k3: 'FSDP + EP Baseline',
+            v3: '2,501 tok/s/chip (+60% from 1,568, 28.9% EMFU); exposed EP reduce-scatter hidden by Part 2 batch-split',
+          },
+          {
+            label: '2. 512-CHIP FP8 ABLATION (68% FROM QUANTIZED COLLECTIVES)',
+            k1: 'Step-Time Reduction',
+            v1: '31% faster (4.375 s down to 3.015 s at PBS=1, EP=16, FSDP=64) using native 4,614 TFLOP/s FP8',
+            k2: 'Gain Attribution',
+            v2: '68% quantized collectives (QWAG E4M3, QTAG E4M3, E5M2 grads), 19% compute, 13% static scaling & layout',
+            k3: 'Precision Guardrails',
+            v3: 'Static ±224 -> E4M3 ±448 forward; per-scale E5M2 backward; FP32 router/gate logits; BF16 LM head',
+          },
+          {
+            label: '3. KERNEL, CHUNKING & WARM-UP TUNING',
+            k1: 'GMM v2 & Splash Attention',
+            v1: 'Tokamax GMM v2 (+10% throughput); 4x4 diagonal sub-tile skip cuts causal waste 33% -> 11%',
+            k2: 'Pallas Ragged Sort & Fallback',
+            v2: 'Indirect DMA ragged gather/reduce eliminates 8x–16x buffer waste; num_moe_token_chunks + dropless fallback',
+            k3: 'Warm-Up Elimination',
+            v3: '16,384-shard TFDS + synthetic pre-compilation wipes out the 55-second cold first step',
+          },
+        ],
+      },
+    },
+    verdict: {
+      title: 'Argon’s Bottom Line: Ironwood Proves Single-Pod ICI Scaling and Quantized Collectives Win Sparse MoE Pre-Training',
+      subtitle:
+        'Publishing reproducible 2,048–8,192 chip DeepSeek-V3 671B recipes turns TPU7x MoE efficiency into inspectable engineering math ahead of Part 2.',
+      paragraphs: [
+        '<strong>Why this benchmark matters across the Gemini ecosystem:</strong> sparse Mixture-of-Experts models succeed or fail on interconnect bytes and collective overlap, not peak chip specs alone. Google’s open MaxText recipes under <code>benchmarks/deepseek3_671b_tpu7x</code> quantify exact PBS/GA cliffs, static FP8 collective wins, and Pallas ragged DMA kernels.',
+        '<strong>Explore the companion deep dive:</strong> read our 3-part technical series under <code>/series/ironwood-tpu7x-moe-scaling/part-1-what-changed-ironwood-8k-chips.html</code> or simulate the scaling topology inside Ironwood MoE Studio [SIMULATED DEMO] at <code>/labs/gemini-ironwood-moe-scaling-studio.html</code>.',
+      ],
+      sources: [
+        {
+          role: 'Official Google Developers Blog Technical Benchmark',
+          label: 'Benchmarking MoE Training on Ironwood, Part 1: Scaling to 8K Chips (MaxText + JAX DeepSeek-V3 671B)',
+          author: 'Ran Ran, Matt Davidow, Nuojin Cheng, Shuning Jin, Suraj Kolla, Zhengxian He, Daniel Mandragona & Shuwen Fang',
+          date: 'November 30, 2026',
+          url: 'https://developers.googleblog.com/benchmarking-moe-training-on-ironwood-part-1-scaling-to-8k-chips/',
+        },
+        {
+          role: 'Official Google Cloud AI Infrastructure Roundup',
+          label: 'What’s new in AI infrastructure and orchestration in November (TPU 8tx/8i Max, TPU Sync, Cloud Pathways GA, GKE Dynamic Slicing)',
+          author: 'Alex Barrett & Dave Bartoletti (Google Cloud)',
+          date: 'November 30, 2026',
+          url: 'https://cloud.google.com/blog/topics/ai-infrastructure/whats-new-in-ai-infrastructure-this-month/',
+        },
+      ],
+    },
+  },
   'pulse-antigravity-cli-v1-5-20-compact-effort-transcript': {
     id: 'pulse-antigravity-cli-v1-5-20-compact-effort-transcript',
     slug: 'antigravity-cli-v1-5-20-compact-effort-transcript',

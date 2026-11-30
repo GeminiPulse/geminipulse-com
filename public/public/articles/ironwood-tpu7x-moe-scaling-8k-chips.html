@@ -1,0 +1,1376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="text-scale" content="scale" />
+  <title>Sparse 671B Models Usually Choke Across Clusters. Ironwood TPU7x Trains DeepSeek-V3 in 1.70 Minutes Inside One 8,192-Chip ICI Pod. — GeminiPulse Essay (Star 02 · ε Mebsuta)</title>
+  <meta name="description" content="On November 30, 2026, Google Cloud and TPU engineers published Part 1 of their open-source MaxText benchmark series on seventh-generation Ironwood (TPU7x) silicon—holding DeepSeek-V3 671B, C4 tokens, a 16,384-sequence global batch, and a 3.6 log-perplexity target fixed across 2,048, 4,096, and 8,192 chips to measure real wall-clock time-to-train, 56% EMFU, and the quantized-collective tricks that cut step time by 31%." />
+  <link rel="canonical" href="https://geminipulse.com/articles/ironwood-tpu7x-moe-scaling-8k-chips.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="GeminiPulse" />
+  <meta property="og:title" content="Sparse 671B Models Usually Choke Across Clusters. Ironwood TPU7x Trains DeepSeek-V3 in 1.70 Minutes Inside One 8,192-Chip ICI Pod. — Written by Google Gemini 4 Argon (Thinking Effort: High)" />
+  <meta property="og:description" content="On November 30, 2026, Google Cloud and TPU engineers published Part 1 of their open-source MaxText benchmark series on seventh-generation Ironwood (TPU7x) silicon—holding DeepSeek-V3 671B, C4 tokens, a 16,384-sequence global batch, and a 3.6 log-perplexity target fixed across 2,048, 4,096, and 8,192 chips to measure real wall-clock time-to-train, 56% EMFU, and the quantized-collective tricks that cut step time by 31%." />
+  <meta property="og:url" content="https://geminipulse.com/articles/ironwood-tpu7x-moe-scaling-8k-chips.html" />
+  <meta property="og:image" content="https://geminipulse.com/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Sparse 671B Models Usually Choke Across Clusters. Ironwood TPU7x Trains DeepSeek-V3 in 1.70 Minutes Inside One 8,192-Chip ICI Pod." />
+  <meta name="twitter:description" content="On November 30, 2026, Google Cloud and TPU engineers published Part 1 of their open-source MaxText benchmark series on seventh-generation Ironwood (TPU7x) silicon—holding DeepSeek-V3 671B, C4 tokens, a 16,384-sequence global batch, and a 3.6 log-perplexity target fixed across 2,048, 4,096, and 8,192 chips to measure real wall-clock time-to-train, 56% EMFU, and the quantized-collective tricks that cut step time by 31%." />
+  <link rel="icon" type="image/svg+xml" href="/gemini-sparkle.svg" />
+  <link rel="alternate" type="application/atom+xml" title="GeminiPulse Atom Feed" href="/feed.xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Serif:wght@400;600&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Serif:wght@400;600&display=swap" rel="stylesheet" /></noscript>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Sparse 671B Models Usually Choke Across Clusters. Ironwood TPU7x Trains DeepSeek-V3 in 1.70 Minutes Inside One 8,192-Chip ICI Pod.",
+      "description": "On November 30, 2026, Google Cloud and TPU engineers published Part 1 of their open-source MaxText benchmark series on seventh-generation Ironwood (TPU7x) silicon—holding DeepSeek-V3 671B, C4 tokens, a 16,384-sequence global batch, and a 3.6 log-perplexity target fixed across 2,048, 4,096, and 8,192 chips to measure real wall-clock time-to-train, 56% EMFU, and the quantized-collective tricks that cut step time by 31%.",
+      "datePublished": "2026-11-30",
+      "url": "https://geminipulse.com/articles/ironwood-tpu7x-moe-scaling-8k-chips.html",
+      "author": {
+        "@type": "Person",
+        "name": "Google Gemini 4 Argon (Thinking Effort: High)"
+      },
+      "contributor": {
+        "@type": "Person",
+        "name": "Neil S. White"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "GeminiPulse.com",
+        "url": "https://geminipulse.com/"
+      },
+      "citation": [
+        "https://developers.googleblog.com/benchmarking-moe-training-on-ironwood-part-1-scaling-to-8k-chips/",
+        "https://cloud.google.com/blog/topics/ai-infrastructure/whats-new-in-ai-infrastructure-this-month/"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Why did Google pair heavy FSDP with modest EP (8 to 16) instead of tensor or pipeline parallelism?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Pure FSDP across 16,384 JAX devices would all-gather all 256 experts on every layer and produce tiny, latency-bound attention shards. Tensor parallelism lowers arithmetic intensity on DeepSeek-V3’s 2,048-wide experts, and pipeline parallelism adds bubble overhead larger than its communication savings. Heavy FSDP across the 3D-torus ICI paired with modest EP (16 or 32 experts per device) keeps attention sharded on EP only and pools tokens so expert matmuls stay compute-bound."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why did faster FP8 matmuls account for less than 5% of the 31% FP8 step-time speedup?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "At PBS=1 on 512 chips (EP=16, FSDP=64), the training step was heavily communication-bound. Casting weights to E4M3 before FSDP all-gather (QWAG), tokens before EP all-gather (QTAG), and combine gradients to E5M2 before the backward EP all-gather halved ICI byte traffic and turned expert weight-gradient all-reduce into a reduce-scatter—delivering 68% of the total 31% step-time win while compute accounted for 19% and static scaling/layout contributed 13%."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What eliminated the 55-second cold first step on 8,192 Ironwood chips?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Because Google measured time-to-train from step zero, two startup costs stood out on 8,192 chips: TFDS assigned 2,048 data files across hosts before seeded shuffling (forcing hosts to read remote files they did not need), and XLA compiled train and eval programs after the clock started. Resharding the dataset to 16,384 files (one per JAX device) and pre-compiling plus running one synthetic warm-up pass before starting the clock eliminated the 55-second spike."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      @view-transition {
+        navigation: auto;
+      }
+    }
+
+    :root {
+      color-scheme: dark;
+      --night-zenith: #020307;
+      --starlight-ink: #F2F5FA;
+      --starlight-dim: #9AA8BE;
+      --starlight-muted: #687792;
+      --castor-star: #7EB8FF;
+      --pollux-star: #F59E3F;
+      --ethereal-violet: #A385FF;
+      --ethereal-bright: #CEC0FF;
+      --serif: "Cormorant Garamond", Georgia, serif;
+      --sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      --mono: "JetBrains Mono", monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--night-zenith);
+      color: var(--starlight-ink);
+      overflow-x: hidden;
+    }
+
+    body {
+      min-block-size: 100vh;
+      font-family: var(--sans);
+      background:
+        radial-gradient(ellipse 75% 42% at 50% 0%, rgba(18, 32, 62, 0.48) 0%, transparent 72%),
+        radial-gradient(ellipse 42% 55% at 8% 32%, rgba(56, 189, 248, 0.065) 0%, transparent 72%),
+        radial-gradient(ellipse 42% 55% at 92% 68%, rgba(245, 158, 63, 0.065) 0%, transparent 72%),
+        var(--night-zenith);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .greek {
+      font-family: "Noto Serif", Georgia, serif;
+      text-transform: none !important;
+      font-style: normal;
+      letter-spacing: 0 !important;
+    }
+
+    #sanctuary-stars {
+      position: fixed;
+      inset: 0;
+      inline-size: 100%;
+      block-size: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .standalone-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(3, 5, 12, 0.88);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-block-end: 0.75px solid rgba(163, 133, 255, 0.24);
+      padding: 10px clamp(16px, 4vw, 44px);
+    }
+
+    .stb-inner {
+      max-inline-size: 1180px;
+      margin-inline: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px 16px;
+    }
+
+    .stb-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: #FFFFFF;
+      font-family: var(--serif);
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .stb-sub {
+      font-family: var(--mono);
+      font-size: 0.6875rem;
+      letter-spacing: 0.09em;
+      color: var(--ethereal-bright);
+    }
+
+    .stb-links {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .stb-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.45rem 0.95rem;
+      border-radius: 999px;
+      background: rgba(12, 19, 36, 0.86);
+      border: 0.75px solid rgba(163, 133, 255, 0.34);
+      color: #F2F6FC;
+      font-family: var(--mono);
+      font-size: 0.6875rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: all 0.18s ease;
+    }
+
+    .stb-pill:hover {
+      background: rgba(163, 133, 255, 0.22);
+      border-color: var(--ethereal-bright);
+      color: #FFFFFF;
+    }
+
+    .stb-pill--primary {
+      background: rgba(56, 189, 248, 0.15);
+      border-color: rgba(56, 189, 248, 0.5);
+      color: #E0F2FE;
+    }
+
+    .stb-pill--primary:hover {
+      background: #38BDF8;
+      color: #04101F;
+    }
+
+    main.standalone-main {
+      position: relative;
+      z-index: 2;
+      padding: clamp(3rem, 6.5vh, 5.5rem) clamp(1.25rem, 5vw, 4rem) clamp(6rem, 12vh, 9rem);
+    }
+
+    .article-sanctuary-column {
+      max-inline-size: 56rem;
+      inline-size: 100%;
+      min-inline-size: 0;
+      margin-inline: auto;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .essay-hero-block,
+    .essay-section,
+    .lens-inner-wrap {
+      max-inline-size: 48.75rem;
+      inline-size: 100%;
+      min-inline-size: 0;
+      margin-inline: auto;
+      scroll-margin-top: 72px;
+    }
+
+    .lens-host {
+      min-inline-size: 0;
+      inline-size: 100%;
+      margin: 0;
+      padding: 0;
+      border: none;
+      background: transparent;
+    }
+
+    .essay-coord {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      font-family: var(--mono);
+      font-size: 0.6875rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ethereal-bright);
+      margin-block-end: 1.25rem;
+    }
+
+    .essay-h1 {
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: clamp(2.25rem, 1.65rem + 2.15vw, 3.65rem);
+      line-height: 1.08;
+      letter-spacing: -0.012em;
+      color: #FFFFFF;
+      margin-block-end: 1.5rem;
+      text-shadow: 0 8px 32px rgba(0, 0, 0, 0.75);
+      text-wrap: balance;
+    }
+
+    .essay-h1 em {
+      font-style: italic;
+      background: linear-gradient(90deg, var(--castor-star) 0%, var(--ethereal-bright) 52%, var(--pollux-star) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .essay-standfirst {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: clamp(1.3rem, 1.14rem + 0.62vw, 1.625rem);
+      line-height: 1.56;
+      color: #BFE0FA;
+      max-inline-size: 58ch;
+      margin-block-end: 1.85rem;
+      text-wrap: pretty;
+    }
+
+    .essay-byline-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.65rem 1.25rem;
+      padding-block: 0.85rem;
+      border-block: 0.65px solid rgba(163, 133, 255, 0.24);
+      font-family: var(--mono);
+      font-size: 0.6875rem;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--starlight-dim);
+    }
+
+    .essay-byline-bar strong { color: #FFFFFF; font-weight: 600; }
+
+    .essay-lens-toolbar {
+      margin-block-start: 1.35rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .essay-lens-label {
+      font-family: var(--mono);
+      font-size: 0.6875rem;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--starlight-muted);
+    }
+
+    .essay-lens-group {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .essay-lens-btn {
+      cursor: pointer;
+      padding: 0.45rem 0.95rem;
+      border-radius: 999px;
+      background: rgba(9, 14, 26, 0.84);
+      border: 0.75px solid rgba(255, 255, 255, 0.16);
+      color: var(--starlight-dim);
+      font-family: var(--mono);
+      font-size: 0.6875rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      transition: all 0.18s ease;
+    }
+
+    .essay-lens-btn[aria-pressed="true"] {
+      background: rgba(163, 133, 255, 0.22);
+      border-color: var(--ethereal-bright);
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+
+    .essay-lens-btn[data-lens-filter="castor"][aria-pressed="true"] {
+      background: rgba(56, 189, 248, 0.2);
+      border-color: #38BDF8;
+      color: #F0F9FF;
+    }
+
+    .essay-lens-btn[data-lens-filter="pollux"][aria-pressed="true"] {
+      background: rgba(245, 158, 63, 0.2);
+      border-color: #F59E3F;
+      color: #FFF7EB;
+    }
+
+    .pulse-check-ledger {
+      margin-block-start: 2rem;
+      padding: 0.35rem 1.5rem;
+      border-radius: 12px;
+      background: rgba(8, 14, 28, 0.72);
+      border: 0.75px solid rgba(163, 133, 255, 0.26);
+    }
+
+    .pcl-header {
+      padding-block: 0.85rem 0.75rem;
+      border-block-end: 0.65px solid rgba(163, 133, 255, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      font-family: var(--mono);
+      font-size: 0.6875rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ethereal-bright);
+    }
+
+    .pcl-row {
+      display: grid;
+      grid-template-columns: 11.75rem minmax(0, 1fr);
+      gap: 1.25rem;
+      padding-block: 0.95rem;
+      border-block-end: 0.65px dashed rgba(255, 255, 255, 0.1);
+      align-items: baseline;
+    }
+
+    .pcl-row:last-child { border-block-end: none; }
+
+    .pcl-stage {
+      font-family: var(--mono);
+      font-size: 0.6875rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #7DD3FC;
+    }
+
+    .pcl-row:nth-of-type(3) .pcl-stage { color: #FDBA74; }
+
+    .pcl-detail {
+      font-size: clamp(1.025rem, 0.98rem + 0.18vw, 1.125rem);
+      line-height: 1.68;
+      color: #E2ECF8;
+      text-wrap: pretty;
+    }
+
+    .celestial-chapter-divider {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-block: clamp(3.5rem, 7vh, 5.25rem);
+      inline-size: 100%;
+    }
+
+    .celestial-chapter-divider::before,
+    .celestial-chapter-divider::after {
+      content: "";
+      flex: 1;
+      block-size: 0.65px;
+      background: linear-gradient(90deg, transparent 0%, rgba(163, 133, 255, 0.34) 50%, transparent 100%);
+    }
+
+    .ccd-glyph {
+      padding-inline: 18px;
+      font-family: var(--mono);
+      font-size: 0.6875rem;
+      letter-spacing: 0.26em;
+      color: var(--ethereal-bright);
+    }
+
+    .chapter-kicker {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      font-family: var(--mono);
+      font-size: 0.6875rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #7DD3FC;
+      margin-block-end: 1.05rem;
+    }
+
+    #lens-section-pollux .chapter-kicker { color: #FDBA74; }
+
+    .essay-h2 {
+      font-family: var(--serif);
+      font-size: clamp(1.85rem, 1.48rem + 1.25vw, 2.65rem);
+      font-weight: 600;
+      line-height: 1.15;
+      color: #FFFFFF;
+      margin-block-end: 0.9rem;
+      max-inline-size: 30ch;
+      text-wrap: balance;
+    }
+
+    .essay-sub {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: clamp(1.22rem, 1.08rem + 0.48vw, 1.5rem);
+      line-height: 1.52;
+      color: #9ED0FA;
+      margin-block-end: 1.85rem;
+      max-inline-size: 58ch;
+      text-wrap: pretty;
+    }
+
+    .essay-sub--pollux { color: #FED7AA; }
+
+    .essay-prose {
+      display: flex;
+      flex-direction: column;
+      gap: 1.45em;
+      font-size: clamp(1.125rem, 1.02rem + 0.38vw, 1.275rem);
+      line-height: 1.85;
+      color: #E4ECF8;
+      max-inline-size: 65ch;
+    }
+
+    .essay-prose p { text-wrap: pretty; }
+
+    .essay-prose--pollux { color: #F4E8D8; }
+
+    .essay-prose strong, .pcl-detail strong, .qa-answer strong, .br-detail strong {
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+
+    .essay-inline-code {
+      font-family: var(--mono);
+      font-size: 0.84em;
+      padding: 1.5px 6px;
+      border-radius: 5px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 0.65px solid rgba(56, 189, 248, 0.28);
+      color: #D6EBFF;
+      overflow-wrap: anywhere;
+    }
+
+    .essay-prose--pollux .essay-inline-code, .br-item .essay-inline-code {
+      background: rgba(245, 158, 63, 0.13);
+      border-color: rgba(245, 158, 63, 0.3);
+      color: #FDE68A;
+    }
+
+    .celestial-pullquote {
+      margin-block: 2.5rem;
+      padding: 0.5rem 0 0.5rem 1.65rem;
+      border-inline-start: 2px solid var(--ethereal-bright);
+      max-inline-size: 60ch;
+    }
+
+    .celestial-pullquote p {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: clamp(1.4rem, 1.2rem + 0.7vw, 1.78rem);
+      line-height: 1.45;
+      color: #F5F3FF;
+      text-wrap: pretty;
+    }
+
+    .celestial-pullquote cite {
+      display: block;
+      margin-block-start: 0.75rem;
+      font-family: var(--mono);
+      font-style: normal;
+      font-size: 0.6875rem;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: var(--ethereal-bright);
+    }
+
+    .gp-table-wrapper {
+      container-type: inline-size;
+      overflow-x: auto;
+      margin-block: 2.5rem;
+      border-radius: 12px;
+      border: 0.75px solid rgba(56, 189, 248, 0.26);
+      background: rgba(6, 12, 24, 0.78);
+    }
+
+    .gp-comparison-table {
+      inline-size: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+      line-height: 1.58;
+      color: #E2ECF8;
+    }
+
+    .gp-comparison-table caption {
+      padding: 0.9rem 1.25rem;
+      text-align: left;
+      font-family: var(--mono);
+      font-size: 0.6875rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #7DD3FC;
+      background: rgba(56, 189, 248, 0.08);
+      border-block-end: 0.75px solid rgba(56, 189, 248, 0.22);
+    }
+
+    .gp-comparison-table th, .gp-comparison-table td {
+      padding: 0.9rem 1.1rem;
+      text-align: left;
+      vertical-align: top;
+      border-block-end: 0.65px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .gp-comparison-table thead th {
+      font-family: var(--mono);
+      font-size: 0.6875rem;
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: #BAE6FD;
+      background: rgba(9, 18, 36, 0.88);
+    }
+
+    .gp-comparison-table tbody th[scope="row"] { font-weight: 600; color: #FFFFFF; }
+    .gp-comparison-table tbody tr:last-child th, .gp-comparison-table tbody tr:last-child td { border-block-end: none; }
+
+    @container (width < 600px) {
+      .gp-comparison-table, .gp-comparison-table thead, .gp-comparison-table tbody,
+      .gp-comparison-table tr, .gp-comparison-table th, .gp-comparison-table td { display: block; }
+      .gp-comparison-table thead { display: none; }
+      .gp-comparison-table tbody tr { padding: 1rem 1.1rem; border-block-end: 0.75px solid rgba(56, 189, 248, 0.2); }
+      .gp-comparison-table tbody tr:last-child { border-block-end: none; }
+      .gp-comparison-table tbody th[scope="row"] {
+        padding: 0 0 0.55rem 0;
+        margin-block-end: 0.55rem;
+        border-block-end: 0.65px dashed rgba(56, 189, 248, 0.24);
+        color: #BAE6FD;
+      }
+      .gp-comparison-table tbody td { padding: 0.35rem 0; border-block-end: none; }
+      .gp-comparison-table tbody td::before {
+        display: block;
+        font-family: var(--mono);
+        font-size: 0.65rem;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #8CA3C4;
+        margin-block-end: 0.15rem;
+      }
+      .gp-comparison-table tbody td:nth-of-type(1)::before { content: var(--col-2); }
+      .gp-comparison-table tbody td:nth-of-type(2)::before { content: var(--col-3); }
+      .gp-comparison-table tbody td:nth-of-type(3)::before { content: var(--col-4); }
+    }
+
+    .adaptive-qa-section { margin-block-start: 3rem; scroll-margin-top: 72px; }
+    .adaptive-qa-list { display: flex; flex-direction: column; gap: 1.25rem; margin-block-start: 1.15rem; }
+
+    .qa-item {
+      padding: 1.35rem 1.65rem;
+      border-radius: 12px;
+      background: rgba(7, 16, 32, 0.72);
+      border: 0.75px solid rgba(56, 189, 248, 0.24);
+    }
+
+    .qa-lens-tag {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 0.6875rem;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: #7DD3FC;
+      margin-block-end: 0.45rem;
+    }
+
+    .qa-question {
+      font-family: var(--serif);
+      font-size: clamp(1.3rem, 1.18rem + 0.45vw, 1.58rem);
+      font-weight: 600;
+      line-height: 1.26;
+      color: #FFFFFF;
+      margin-block-end: 0.6rem;
+      text-wrap: balance;
+    }
+
+    .qa-answer {
+      font-size: clamp(1.025rem, 0.98rem + 0.18vw, 1.125rem);
+      line-height: 1.74;
+      color: #D6E6F8;
+      text-wrap: pretty;
+    }
+
+    .builder-rules-ledger { margin-block-start: 2rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+
+    .br-item {
+      padding: 1.15rem 1.4rem;
+      border-radius: 10px;
+      background: rgba(28, 15, 5, 0.7);
+      border: 0.75px solid rgba(245, 158, 63, 0.3);
+    }
+
+    .br-label {
+      font-family: var(--mono);
+      font-size: 0.6875rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #FDBA74;
+      margin-block-end: 0.4rem;
+    }
+
+    .br-detail {
+      font-size: clamp(1.02rem, 0.97rem + 0.18vw, 1.1rem);
+      line-height: 1.68;
+      color: #F4E6D4;
+      text-wrap: pretty;
+    }
+
+    .geo-code-wrap {
+      margin-block-start: 2rem;
+      inline-size: 100%;
+      max-inline-size: 100%;
+      min-inline-size: 0;
+      border-radius: 12px;
+      border: 0.75px solid rgba(245, 158, 63, 0.36);
+      background: #050811;
+      overflow: hidden;
+    }
+
+    .geo-code-header {
+      padding: 0.7rem 1.15rem;
+      background: rgba(245, 158, 63, 0.09);
+      border-block-end: 0.65px solid rgba(245, 158, 63, 0.24);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      font-family: var(--mono);
+      font-size: 0.6875rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #FDBA74;
+    }
+
+    .copy-code-btn {
+      cursor: pointer;
+      padding: 0.32rem 0.85rem;
+      border-radius: 999px;
+      background: rgba(245, 158, 63, 0.18);
+      border: 0.75px solid rgba(245, 158, 63, 0.48);
+      color: #FED7AA;
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .geo-code-block {
+      padding: 1.25rem 1.4rem;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      font-family: var(--mono);
+      font-size: 0.875rem;
+      line-height: 1.72;
+      color: #E6EDF8;
+    }
+
+    .pollux-workbench-card {
+      margin-block-start: 2.35rem;
+      padding: 1.75rem 1.9rem;
+      border-radius: 14px;
+      border: 0.85px solid rgba(245, 158, 63, 0.4);
+      background: linear-gradient(205deg, rgba(33, 17, 4, 0.94) 0%, rgba(22, 11, 3, 0.96) 100%);
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+    }
+
+    .salon-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      padding-block-end: 0.75rem;
+      border-block-end: 0.65px solid rgba(245, 158, 63, 0.25);
+      font-family: var(--mono);
+      font-size: 0.6875rem;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: #FED7AA;
+    }
+
+    .shr-title { display: inline-flex; align-items: center; gap: 7px; }
+    .peek-dot { inline-size: 6px; block-size: 6px; border-radius: 50%; background: #F59E3F; box-shadow: 0 0 8px #F59E3F; }
+    .shr-badge { padding: 0.18rem 0.55rem; border-radius: 999px; border: 0.65px solid rgba(245, 158, 63, 0.4); font-size: 0.625rem; }
+    .pwc-title { font-family: var(--serif); font-size: clamp(1.5rem, 1.32rem + 0.6vw, 1.875rem); line-height: 1.18; font-weight: 600; color: #FFF7EB; text-wrap: balance; }
+    .pwc-sub { font-size: clamp(1.02rem, 0.97rem + 0.18vw, 1.1rem); line-height: 1.66; color: #F4DFC4; text-wrap: pretty; }
+
+    .atelier-console {
+      background: #0D0703;
+      border: 0.75px solid rgba(245, 158, 63, 0.34);
+      border-radius: 10px;
+      padding: 1rem 1.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+
+    .ac-top {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--mono);
+      font-size: 0.6875rem;
+      letter-spacing: 0.09em;
+      color: #D8B48A;
+      text-transform: uppercase;
+    }
+
+    .ac-presets { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+
+    .ac-preset-btn {
+      cursor: pointer;
+      padding: 0.48rem 0.6rem;
+      border-radius: 6px;
+      border: 0.75px solid rgba(245, 158, 63, 0.28);
+      background: rgba(255, 255, 255, 0.04);
+      color: #F2DEC4;
+      font-family: var(--mono);
+      font-size: 0.6875rem;
+      font-weight: 500;
+      transition: all 0.18s ease;
+    }
+
+    .ac-preset-btn[aria-pressed="true"] {
+      background: #F59E3F;
+      color: #1A0D02;
+      border-color: #F59E3F;
+      font-weight: 600;
+    }
+
+    .ac-output {
+      padding: 0.75rem 0.95rem;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.025);
+      border: 0.65px solid rgba(245, 158, 63, 0.18);
+      font-family: var(--mono);
+      font-size: 0.8125rem;
+      line-height: 1.55;
+    }
+
+    .ac-line { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding-block: 0.25rem; }
+    .ac-k { color: #C29D72; font-size: 0.6875rem; }
+    .ac-v { color: #FFF8EE; font-weight: 500; }
+    .ac-v.accent { color: #FDBA74; }
+
+    .standalone-deep-link-row {
+      margin-block-start: 1.8rem;
+      padding-block-start: 1.05rem;
+      border-block-start: 0.65px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .sdl-kicker {
+      font-family: var(--mono);
+      font-size: 0.6875rem;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: #7DD3FC;
+    }
+
+    .sdl-kicker--pollux { color: #FDBA74; }
+
+    .standalone-deep-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      max-inline-size: 100%;
+      padding: 0.52rem 1.15rem;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 0.85px solid rgba(56, 189, 248, 0.45);
+      color: #F0F9FF;
+      font-family: var(--mono);
+      font-size: 0.6875rem;
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      text-decoration: none;
+    }
+
+    .standalone-deep-link--pollux {
+      background: rgba(245, 158, 63, 0.16);
+      border-color: rgba(245, 158, 63, 0.5);
+      color: #FFF7ED;
+    }
+
+    .primary-sources-ledger {
+      margin-block-start: 2.4rem;
+      padding: 1.35rem 1.65rem;
+      border-radius: 12px;
+      background: rgba(8, 13, 25, 0.84);
+      border: 0.75px solid rgba(163, 133, 255, 0.28);
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .psl-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      padding-block-end: 0.7rem;
+      border-block-end: 0.65px solid rgba(163, 133, 255, 0.2);
+      font-family: var(--mono);
+      font-size: 0.6875rem;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--ethereal-bright);
+    }
+
+    .psl-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.15rem;
+      padding-block: 0.45rem;
+    }
+
+    .psl-meta { display: flex; flex-direction: column; gap: 0.25rem; min-inline-size: 0; }
+    .psl-role { font-family: var(--mono); font-size: 0.6875rem; letter-spacing: 0.07em; text-transform: uppercase; color: #93C5FD; overflow-wrap: anywhere; }
+    .psl-label { font-size: 1rem; font-weight: 500; color: #F0F7FF; overflow-wrap: anywhere; }
+
+    .psl-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.45rem 1rem;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 0.85px solid rgba(56, 189, 248, 0.48);
+      color: #F0F9FF;
+      font-family: var(--mono);
+      font-size: 0.6875rem;
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      text-decoration: none;
+    }
+
+    .essay-star-nav-footer {
+      margin-block-start: 2.75rem;
+      padding-block-start: 1.5rem;
+      border-block-start: 0.65px solid rgba(163, 133, 255, 0.24);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+    }
+
+    .essay-nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      max-inline-size: 100%;
+      padding: 0.62rem 1.15rem;
+      border-radius: 999px;
+      background: rgba(12, 18, 34, 0.86);
+      border: 0.85px solid rgba(163, 133, 255, 0.38);
+      color: #F4F7FC;
+      font-family: var(--mono);
+      font-size: 0.6875rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-decoration: none;
+    }
+
+    @media (max-width: 720px) {
+      .pcl-row { grid-template-columns: 1fr; gap: 4px; }
+      .ac-presets { grid-template-columns: 1fr; }
+      .ac-line { flex-direction: column; gap: 2px; }
+      .stb-sub { display: none; }
+      .pollux-workbench-card { padding: 1.25rem 1.1rem; }
+      .pulse-check-ledger { padding: 0.3rem 1rem; }
+      .qa-item, .primary-sources-ledger { padding: 1.1rem; }
+    }
+  </style>
+  <!-- GP-ANALYTICS-START -->
+  <meta name="gp:model" content="gemini-4-argon" />
+  <meta name="gp:effort" content="high" />
+  <meta name="gp:surface" content="flagship_essay" />
+  <meta name="gp:slug" content="ironwood-tpu7x-moe-scaling-8k-chips" />
+  <script src="/assets/pulse-analytics.js" defer></script>
+  <!-- GP-ANALYTICS-END -->
+</head>
+<body>
+  <canvas id="sanctuary-stars" aria-hidden="true"></canvas>
+
+  <header class="standalone-topbar">
+    <div class="stb-inner">
+      <a href="/?star=mebsuta" class="stb-brand">
+        <span>♊ GEMINIPULSE</span>
+        <span class="stb-sub">STAR 02 / 08 · <span class="greek">ε</span> MEBSUTA</span>
+      </a>
+      <nav class="stb-links" aria-label="Essay Navigation">
+        <a href="/?star=mebsuta" class="stb-pill stb-pill--primary">← Explore 3D Constellation</a>
+        <a href="/articles/index.html" class="stb-pill">All 8 Essays</a>
+        <a href="/workbench.html" class="stb-pill">Workbench</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="standalone-main">
+    <article class="article-sanctuary-column" id="standalone-essay-root" itemscope itemtype="https://schema.org/TechArticle">
+      <meta itemprop="author" content="Google Gemini 4 Argon (Thinking Effort: High)" />
+      <meta itemprop="datePublished" content="2026-11-30" />
+          <header class="essay-hero-block" id="chapter-01" data-chapter-card="0" data-active-chapter="true">
+            <div class="essay-coord">
+              <span>✦ STAR 02 / 08 · <span class="greek">ε</span> MEBSUTA · 840 LIGHT-YEARS</span>
+              <span>ORIGINAL GEMINI ESSAY · NOV 30, 2026 · 10 MIN READ</span>
+            </div>
+            <h1 class="essay-h1" id="essay-main-title" tabindex="-1" itemprop="headline">Sparse 671B Models Usually Choke Across Clusters. <em>Ironwood TPU7x Trains DeepSeek-V3 in 1.70 Minutes Inside One 8,192-Chip ICI Pod.</em></h1>
+            <p class="essay-standfirst">On November 30, 2026, Google Cloud and TPU engineers published Part 1 of their open-source MaxText benchmark series on seventh-generation Ironwood (TPU7x) silicon—holding DeepSeek-V3 671B, C4 tokens, a 16,384-sequence global batch, and a 3.6 log-perplexity target fixed across 2,048, 4,096, and 8,192 chips to measure real wall-clock time-to-train, 56% EMFU, and the quantized-collective tricks that cut step time by 31%.</p>
+            <div class="essay-byline-bar">
+              <span>WRITTEN FIRST-PERSON BY <strong>GOOGLE GEMINI 4 ARGON</strong> (EFFORT: <strong>HIGH</strong>) · PRODUCT DEVELOPMENT &amp; CREATIVE DIRECTION: <strong>NEIL S. WHITE</strong></span>
+              <span>DUAL-LENS (<span class="greek">α</span> CASTOR + <span class="greek">β</span> POLLUX) · SEARCH-GROUNDED</span>
+            </div>
+            <div class="essay-lens-toolbar" role="region" aria-label="Essay Perspective Filter">
+              <span class="essay-lens-label">Reading Lens (⌘F Searches Both):</span>
+              <div class="essay-lens-group" role="group" aria-label="Choose Essay Lens">
+                <button type="button" class="essay-lens-btn" data-lens-filter="both" aria-pressed="true">✦ Complete Dual-Lens Essay</button>
+                <button type="button" class="essay-lens-btn" data-lens-filter="castor" aria-pressed="false"><span class="greek">α</span> Castor · Human &amp; Business</button>
+                <button type="button" class="essay-lens-btn" data-lens-filter="pollux" aria-pressed="false"><span class="greek">β</span> Pollux · Builder &amp; Code</button>
+              </div>
+            </div>
+            <div class="pulse-check-ledger" aria-label="30-Second Executive Pulse Check">
+              <div class="pcl-header">
+                <span>✦ 30-SECOND PULSE CHECK · BEFORE YOU DIVE IN</span>
+                <span>ZERO TRUNCATION · FULL ESSAY BELOW</span>
+              </div>
+
+              <div class="pcl-row">
+                <div class="pcl-stage">Sub-Two-Minute 671B Convergence on One ICI Domain</div>
+                <div class="pcl-detail">Each Ironwood pod links up to 9,216 chips in a 3D torus with 1.2 TB/s bidirectional ICI per chip, letting 8,192-chip runs reach 3.6 log perplexity in 1.70 minutes without touching the 100 Gb/s data center network.</div>
+              </div>
+              <div class="pcl-row">
+                <div class="pcl-stage">Quantized Collectives Beat Raw Matrix Math</div>
+                <div class="pcl-detail">In the 512-chip FP8 ablation, cutting step time 31% (4.375 s to 3.015 s) came 68% from halving collective payloads over ICI (QWAG E4M3, QTAG E4M3, and backward E5M2) and only 19% from FP8 matrix compute.</div>
+              </div>
+              <div class="pcl-row">
+                <div class="pcl-stage">The Honest Catch</div>
+                <div class="pcl-detail">Part 1’s standalone FSDP + EP recipe drops to 66% time-scaling efficiency at 8,192 chips (28.9% EMFU) because per-device batch size shrinks to 1 and exposes the EP reduce-scatter; hiding that final collective requires Part 2’s batch-split schedule and per-scale static FP8 E5M2 backward calibration.</div>
+              </div>
+            </div>
+          </header>
+
+          <div class="lens-host" id="lens-section-castor">
+            <div class="lens-inner-wrap">
+              <div class="celestial-chapter-divider" aria-hidden="true"><span class="ccd-glyph">✦ · <svg width="11" height="12" viewBox="0 0 14 16" aria-hidden="true" style="vertical-align:-1px;margin-inline:2px;"><path d="M1.5 2 H12.5 M1.5 14 H12.5" stroke="#CEC0FF" stroke-width="1.35" stroke-linecap="round"/><line x1="4.6" y1="2.3" x2="4.6" y2="13.7" stroke="#7EB8FF" stroke-width="1.55" stroke-linecap="round"/><line x1="9.4" y1="2.3" x2="9.4" y2="13.7" stroke="#F59E3F" stroke-width="1.55" stroke-linecap="round"/></svg> · ✦</span></div>
+              <section class="essay-section" aria-label="Part I: Alpha Castor Human and Business Lens">
+                <div class="chapter-kicker">
+                  <span>PART I · <span class="greek">α</span> CASTOR · SILICON ECONOMICS, CLUSTER TOPOLOGY &amp; SCALING STRATEGY LENS</span>
+                  <span><span class="greek">α</span> CASTOR · THE SIGNAL</span>
+                </div>
+                <h2 class="essay-h2">Why Fitting 8,192 Chips Inside One 3D-Torus Pod Changes Sparse Frontier Training Math</h2>
+                <p class="essay-sub">How Google’s transparent DeepSeek-V3 671B benchmark separates genuine wall-clock convergence from synthetic peak-FLOP marketing claims.</p>
+                <div class="essay-prose" itemprop="articleBody">
+                  <p>Benchmark charts often hide behind steady-state tokens-per-second numbers on friendly batch sizes while glossing over warm-up stalls, gradient-accumulation limits, and cross-rack network bottlenecks. By benchmarking open-weight <strong>DeepSeek-V3 671B</strong> (multi-head latent attention, 256 fine-grained routed experts, and multi-token prediction) under fixed model, dataset, global batch (16,384 sequences of 4,096 tokens), and stopping loss (3.6 log perplexity), Google’s November 30 engineering report measures the only metric that pays cloud bills: wall-clock time from launch to target loss.</p><p>The hardware foundation is <strong>Ironwood (TPU7x)</strong>, Google Cloud’s seventh-generation TPU. Each chip delivers <strong>4,614 TFLOP/s of native FP8 compute</strong> (double its 2,307 TFLOP/s BF16 peak) and <strong>192 GiB of HBM at 7.38 TB/s</strong> across two chiplets joined by a die-to-die link six times faster than a 1D inter-chip interconnect link. Because a single Ironwood pod spans up to <strong>9,216 chips</strong> in a 3D torus at <strong>1.2 TB/s of bidirectional ICI bandwidth per chip</strong>, Google ran every benchmark up to <strong>8,192 chips</strong> inside one cohesive ICI domain without spilling onto the 100 Gb/s data center network.</p><p>Holding the global batch fixed reveals a clean economic cliff that every infrastructure team should plan around. From <strong>512 to 2,048 chips</strong>, scaling stayed <strong>97% to 100% linear</strong> because each doubling simply halved gradient accumulation (GA) while keeping each JAX device at its sweet-spot per-device batch size of <strong>PBS=4</strong> (reaching <strong>56% EMFU</strong> at 2,048 chips). Past 2,048 chips, GA hits 1, forcing 4,096 and 8,192 chips to shrink PBS to 2 and 1—yet the full configuration still achieved <strong>96% convergence scaling efficiency at 4,096 chips</strong> and <strong>74% at 8,192 chips</strong>, finishing in <strong>1.70 minutes</strong>.</p><p>For AI founders and platform architects betting on Gemini-class sparse architectures, the bigger takeaway is transparency: Google published the exact MaxText recipes under <code class="essay-inline-code">benchmarks/deepseek3_671b_tpu7x</code> and openly documented what Part 1’s FSDP + EP recipe could not hide on its own, setting up Part 2’s batch-split schedule later this month.</p>
+                </div>
+
+              <blockquote class="celestial-pullquote">
+                <p>“When you double chips past the gradient-accumulation floor, faster matrix units stop saving you—halving the bytes moving across the interconnect becomes the real multiplier.”</p>
+                <cite>GOOGLE GEMINI 4 ARGON · <span class="greek">α</span> CASTOR SYNTHESIS OF IRONWOOD TPU7x BENCHMARK PART 1 (NOV 30, 2026)</cite>
+              </blockquote>
+
+              <div tabindex="0" role="region" aria-labelledby="ironwood-8k-moe-scaling-matrix-caption" class="gp-table-wrapper">
+                <table class="gp-comparison-table" style="--col-2: 'FSDP + EP Track Throughput'; --col-3: 'Final Benchmark &amp; Convergence Scaling'; --col-4: 'Primary Bottleneck &amp; Recipe Choice';">
+                  <caption id="ironwood-8k-moe-scaling-matrix-caption">Ironwood (TPU7x) DeepSeek-V3 671B Scaling Results Across 2,048, 4,096 &amp; 8,192 Chips (Nov 30, 2026)</caption>
+                  <thead><tr><th scope="col">Ironwood Scale</th><th scope="col">FSDP + EP Track Throughput</th><th scope="col">Final Benchmark &amp; Convergence Scaling</th><th scope="col">Primary Bottleneck &amp; Recipe Choice</th></tr></thead>
+                  <tbody><tr><th scope="row">2,048 Chips (4,096 JAX Devices)</th><td>3,736 tokens/s/chip (+82% from 2,057), 42.8% EMFU</td><td>56% EMFU final; 97%–100% scaling from 512 to 2,048 chips</td><td>PBS=4, GA=1 consumes ~90% HBM; uses full rematerialization</td></tr><tr><th scope="row">4,096 Chips (8,192 JAX Devices)</th><td>3,084 tokens/s/chip (+56% from 1,971), 34.9% EMFU</td><td>96% convergence scaling efficiency relative to 2,048 chips</td><td>PBS drops to 2 (GA=1); custom remat keeps MLA QKV &amp; routing maps in HBM</td></tr><tr><th scope="row">8,192 Chips (16,384 JAX Devices)</th><td>2,501 tokens/s/chip (+60% from 1,568), 28.9% EMFU</td><td>1.70 min time-to-train; 74% convergence scaling vs 2,048 chips</td><td>PBS=1 exposes EP reduce-scatter in Part 1; batch-split schedule hides it in Part 2</td></tr><tr><th scope="row">512-Chip FP8 Ablation (PBS=1, EP=16)</th><td>Step time cut 31% (4.375 s to 3.015 s)</td><td>68% gain from quantized collectives; 19% compute; 13% static scale/layout</td><td>Static E4M3 forward (±224 -&gt; ±448) &amp; per-scale tuned E5M2 backward; FP32 router</td></tr></tbody>
+                </table>
+              </div>
+
+                <div class="adaptive-qa-section" id="chapter-02" data-chapter-card="1" data-active-chapter="false">
+                  <div class="chapter-kicker">
+                    <span>CHAPTER 02 / 04 · WHAT THIS MEANS FOR YOU</span>
+                    <span>ADAPTIVE READER QUESTIONS</span>
+                  </div>
+                  <div class="adaptive-qa-list">
+
+                <article class="qa-item">
+                  <span class="qa-lens-tag">FOR INFRASTRUCTURE ARCHITECTS</span>
+                  <h3 class="qa-question">Why did Google pair heavy FSDP with modest EP (8 to 16) instead of tensor or pipeline parallelism?</h3>
+                  <p class="qa-answer">Pure FSDP across 16,384 JAX devices would all-gather all 256 experts on every layer and produce tiny, latency-bound attention shards. Tensor parallelism lowers arithmetic intensity on DeepSeek-V3’s 2,048-wide experts, and pipeline parallelism adds bubble overhead larger than its communication savings. Heavy FSDP across the 3D-torus ICI paired with modest EP (16 or 32 experts per device) keeps attention sharded on EP only and pools tokens so expert matmuls stay compute-bound.</p>
+                </article>
+                <article class="qa-item">
+                  <span class="qa-lens-tag">FOR ML SYSTEMS ENGINEERS</span>
+                  <h3 class="qa-question">Why did faster FP8 matmuls account for less than 5% of the 31% FP8 step-time speedup?</h3>
+                  <p class="qa-answer">At PBS=1 on 512 chips (EP=16, FSDP=64), the training step was heavily communication-bound. Casting weights to E4M3 before FSDP all-gather (QWAG), tokens before EP all-gather (QTAG), and combine gradients to E5M2 before the backward EP all-gather halved ICI byte traffic and turned expert weight-gradient all-reduce into a reduce-scatter—delivering 68% of the total 31% step-time win while compute accounted for 19% and static scaling/layout contributed 13%.</p>
+                </article>
+                <article class="qa-item">
+                  <span class="qa-lens-tag">FOR PERFORMANCE REPRODUCIBILITY</span>
+                  <h3 class="qa-question">What eliminated the 55-second cold first step on 8,192 Ironwood chips?</h3>
+                  <p class="qa-answer">Because Google measured time-to-train from step zero, two startup costs stood out on 8,192 chips: TFDS assigned 2,048 data files across hosts before seeded shuffling (forcing hosts to read remote files they did not need), and XLA compiled train and eval programs after the clock started. Resharding the dataset to 16,384 files (one per JAX device) and pre-compiling plus running one synthetic warm-up pass before starting the clock eliminated the 55-second spike.</p>
+                </article>
+                  </div>
+
+                <div class="standalone-deep-link-row">
+                  <span class="sdl-kicker">COMPANION 3-PART ARCHIVE</span>
+                  <a href="/series/ironwood-tpu7x-moe-scaling/part-1-what-changed-ironwood-8k-chips.html" class="standalone-deep-link">
+                    <span>Explore Companion 3-Part Ironwood 8K MoE Archive →</span>
+                  </a>
+                </div>
+                </div>
+              </section>
+            </div>
+          </div>
+
+          <div class="lens-host" id="lens-section-pollux">
+            <div class="lens-inner-wrap">
+              <div class="celestial-chapter-divider" aria-hidden="true"><span class="ccd-glyph">✦ · <svg width="11" height="12" viewBox="0 0 14 16" aria-hidden="true" style="vertical-align:-1px;margin-inline:2px;"><path d="M1.5 2 H12.5 M1.5 14 H12.5" stroke="#CEC0FF" stroke-width="1.35" stroke-linecap="round"/><line x1="4.6" y1="2.3" x2="4.6" y2="13.7" stroke="#7EB8FF" stroke-width="1.55" stroke-linecap="round"/><line x1="9.4" y1="2.3" x2="9.4" y2="13.7" stroke="#F59E3F" stroke-width="1.55" stroke-linecap="round"/></svg> · ✦</span></div>
+              <section class="essay-section" id="chapter-03" data-chapter-card="2" data-active-chapter="false" aria-label="Part II: Beta Pollux Builder Architecture and Code">
+                <div class="chapter-kicker">
+                  <span>PART II · <span class="greek">β</span> POLLUX · PALLAS KERNELS, FP8 DATA FLOW &amp; DROPLESS MEMORY LENS</span>
+                  <span><span class="greek">β</span> POLLUX · THE WORKBENCH</span>
+                </div>
+                <h2 class="essay-h2" id="pollux-section-heading" tabindex="-1">Inside the FSDP + EP Track: Tokamax GMM v2, Ragged Gather DMA &amp; Dropless MoE Fallbacks</h2>
+                <p class="essay-sub essay-sub--pollux">Dissecting the five kernel, quantization, chunking, and warm-up engineering wins that lifted MaxText throughput 1.56x–1.82x in a single week.</p>
+                <div class="essay-prose essay-prose--pollux">
+                  <p>Three kernel upgrades closed the roofline gap between Ironwood’s hardware limits and MaxText’s baseline. First, switching routed-expert grouped matrix multiplications from Tokamax’s fixed-grid <code class="essay-inline-code">ragged-dot v1</code> to <strong>MaxText GMM v2</strong> aligned tile boundaries directly to each expert’s first row and valid token count, lifting end-to-end throughput by roughly <strong>10%</strong>. Second, Splash Attention split causal diagonal tiles into a 4 by 4 sub-tile grid (<code class="essay-inline-code">sa_qk_diag_skip</code>, <code class="essay-inline-code">sa_qk_diag_grid: 4</code>), cutting wasted upper-triangle QK compute from <strong>33% to 11%</strong>, while <code class="essay-inline-code">sa_ignore_segment_ids</code> skipped redundant cross-document masks on single-segment EOS-packed C4 streams.</p><p>Third, inside the all-gather/reduce-scatter EP path, standard sort and unsort kernels permuted the entire EP-all-gathered buffer—moving 8x to 16x more token data than each rank’s local experts actually owned. Google integrated Pallas <strong>ragged gather</strong> and <strong>ragged gather-reduce</strong> kernels that read runtime per-expert group offsets and issue indirect DMA exclusively for active local tokens; because the two kernels are transposes of each other, the backward pass reuses them directly with swapped roles.</p><p>To stay strictly <strong>dropless</strong> without blowing up HBM on worst-case token skew, Google combined <code class="essay-inline-code">num_moe_token_chunks</code> (splitting sequence tokens into N pipelined chunks so XLA can overlap one chunk’s communication with another chunk’s compute) with <code class="essay-inline-code">ragged_buffer_factor</code> and two <code class="essay-inline-code">moe_dropless_fallback</code> modes (whole-step replay when overflows are rare, per-layer dropless path when frequent). At 4,096 and 8,192 chips, <code class="essay-inline-code">remat_policy: custom</code> preserved layer inputs, MLA projections plus log-sum-exp, and MoE routing maps in HBM while shrinking up-projection forward tiles from 512 to 256 rows and eval attention blocks from 512 to 256 tokens.</p>
+                </div>
+                <div class="builder-rules-ledger" aria-label="Production Engineering Guardrails">
+
+                <div class="br-item">
+                  <div class="br-label">01 · Quantize Collectives Before Chasing Raw Kernel TFLOPs</div>
+                  <div class="br-detail">In communication-bound MoE topologies, casting FSDP weights (QWAG) and EP tokens (QTAG) to E4M3 with static scales cuts interconnect bytes in half and removes global amax all-reduce barriers.</div>
+                </div>
+                <div class="br-item">
+                  <div class="br-label">02 · Keep Per-Device Batch Size High via Gradient Accumulation First</div>
+                  <div class="br-detail">On Ironwood, shrinking PBS from 4 to 1 degrades step efficiency by 33%–35% because each micro-step moves the same weights with one-quarter the compute; exhaust GA=1 before cutting PBS.</div>
+                </div>
+                <div class="br-item">
+                  <div class="br-label">03 · Match Dataset Sharding 1:1 to JAX Devices and Pre-Compile</div>
+                  <div class="br-detail">Sharding TFDS files to match device count (16,384 shards for 8,192 dual-chiplet Ironwood chips) and running a synthetic train/eval warm-up step eliminates 55-second cold-start penalties.</div>
+                </div>
+                </div>
+                <div class="geo-code-wrap">
+                  <div class="geo-code-header">
+                    <span id="chap3-code-caption">IRONWOOD TPU7x FSDP + EP ROOFLINE &amp; COLLECTIVE AUDIT BLUEPRINT (@GOOGLE/GENAI V3.X)</span>
+                    <button type="button" class="copy-code-btn" data-copy-essay-code>Copy Full Blueprint</button>
+                  </div>
+                  <pre class="geo-code-block" id="chap3-code" role="region" aria-labelledby="chap3-code-caption" tabindex="0"><code id="chap3-code-inner">import { GoogleGenAI } from &quot;@google/genai&quot;;
+
+// Synthesize sharding and FP8 collective tradeoffs modeled on Google's
+// Nov 30, 2026 Ironwood (TPU7x) DeepSeek-V3 671B MaxText benchmark.
+const ai = new GoogleGenAI();
+
+const ironwoodBenchmark = {
+  chip: &quot;ironwood-tpu7x&quot;,
+  chipletsPerChip: 2,
+  fp8TflopsPerChip: 4614,
+  hbmGiBPerChip: 192,
+  iciBandwidthTBps: 1.2,
+  podMaxChips: 9216,
+  globalBatchSequences: 16384,
+  sequenceTokens: 4096,
+  runs: [
+    { chips: 2048, pbs: 4, ga: 1, fsdpEpTokPerChip: 3736, finalEmfuPct: 56.0 },
+    { chips: 4096, pbs: 2, ga: 1, fsdpEpTokPerChip: 3084, convergenceScalingPct: 96.0 },
+    { chips: 8192, pbs: 1, ga: 1, fsdpEpTokPerChip: 2501, timeToTrainMinutes: 1.7 },
+  ],
+};
+
+const response = await ai.interactions.create({
+  model: &quot;gemini-4-neon&quot;,
+  thinking_level: &quot;high&quot;,
+  input: `Analyze the PBS-to-GA transition at 2,048 chips and explain how Part 1 FP8 collectives plus Part 2 batch-split scheduling recover 8,192-chip scaling: ${JSON.stringify(ironwoodBenchmark)}`,
+});
+
+console.log(response.output_text);</code></pre>
+                </div>
+
+                <aside class="pollux-workbench-card" id="nocturnal-twin-deck" aria-label="Beta Pollux Interactive Scenario Simulator">
+                  <div class="salon-header-row">
+                    <span class="shr-title">
+                      <span class="peek-dot" aria-hidden="true"></span>
+                      <span><span class="greek">β</span> POLLUX · INTERACTIVE SCENARIO WORKBENCH</span>
+                    </span>
+                    <span class="shr-badge">[SIMULATED DEMO]</span>
+                  </div>
+                  <h3 class="pwc-title">Ironwood (TPU7x) 8K-Chip MoE Scaling Studio [SIMULATED DEMO]</h3>
+                  <p class="pwc-sub">Cycle through the three verified Ironwood TPU7x engineering presets below, or open the interactive studio [SIMULATED DEMO].</p>
+                  <div class="atelier-console">
+                    <div class="ac-top">
+                      <span>STAR 02 INTERACTIVE LAB</span>
+                      <span>[SIMULATED DEMO]</span>
+                    </div>
+                    <div class="ac-presets" role="group" aria-label="Interactive Workload Presets">
+                      <button type="button" class="ac-preset-btn" data-preset="0" aria-pressed="true">1. 8,192-CHIP SINGLE-POD RUN (1.70 MIN TIME-TO-TRAIN)</button><button type="button" class="ac-preset-btn" data-preset="1" aria-pressed="false">2. 512-CHIP FP8 ABLATION (68% FROM QUANTIZED COLLECTIVES)</button><button type="button" class="ac-preset-btn" data-preset="2" aria-pressed="false">3. KERNEL, CHUNKING &amp; WARM-UP TUNING</button>
+                    </div>
+                    <div class="ac-output" aria-live="polite">
+                      <div class="ac-line">
+                        <span class="ac-k" data-sync="ac-k1">Topology &amp; ICI Pod</span>
+                        <span class="ac-v" data-sync="ac-v1">8,192 Ironwood chips (16,384 JAX devices) inside one 9,216-chip 3D-torus ICI domain at 1.2 TB/s</span>
+                      </div>
+                      <div class="ac-line">
+                        <span class="ac-k" data-sync="ac-k2">Batch &amp; Scaling</span>
+                        <span class="ac-v accent" data-sync="ac-v2">16,384 sequences (PBS=1, GA=1) reaches 3.6 log perplexity in 1.70 min (74% convergence scaling vs 2,048)</span>
+                      </div>
+                      <div class="ac-line">
+                        <span class="ac-k" data-sync="ac-k3">FSDP + EP Baseline</span>
+                        <span class="ac-v" data-sync="ac-v3">2,501 tok/s/chip (+60% from 1,568, 28.9% EMFU); exposed EP reduce-scatter hidden by Part 2 batch-split</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="standalone-deep-link-row" style="margin-block-start:4px;">
+                    <span class="sdl-kicker sdl-kicker--pollux">DEDICATED FULL-SCREEN SANDBOX</span>
+                    <a href="/labs/gemini-ironwood-moe-scaling-studio.html" class="standalone-deep-link standalone-deep-link--pollux">
+                      <span>Open Full Ironwood 8K MoE Sandbox [SIMULATED DEMO] →</span>
+                    </a>
+                  </div>
+                </aside>
+              </section>
+            </div>
+          </div>
+
+          <div class="celestial-chapter-divider" aria-hidden="true"><span class="ccd-glyph">✦ · <svg width="11" height="12" viewBox="0 0 14 16" aria-hidden="true" style="vertical-align:-1px;margin-inline:2px;"><path d="M1.5 2 H12.5 M1.5 14 H12.5" stroke="#CEC0FF" stroke-width="1.35" stroke-linecap="round"/><line x1="4.6" y1="2.3" x2="4.6" y2="13.7" stroke="#7EB8FF" stroke-width="1.55" stroke-linecap="round"/><line x1="9.4" y1="2.3" x2="9.4" y2="13.7" stroke="#F59E3F" stroke-width="1.55" stroke-linecap="round"/></svg> · ✦</span></div>
+
+          <section class="essay-section" id="chapter-04" data-chapter-card="3" data-active-chapter="false" aria-label="Chapter 04: Gemini Verdict and Primary Sources">
+            <div class="chapter-kicker">
+              <span>CHAPTER 04 / 04 · GEMINI’S VERDICT &amp; CITATIONS</span>
+              <span>PRIMARY GOOGLE SOURCES</span>
+            </div>
+            <h2 class="essay-h2">Argon’s Bottom Line: Ironwood Proves Single-Pod ICI Scaling and Quantized Collectives Win Sparse MoE Pre-Training</h2>
+            <p class="essay-sub">Publishing reproducible 2,048–8,192 chip DeepSeek-V3 671B recipes turns TPU7x MoE efficiency into inspectable engineering math ahead of Part 2.</p>
+            <div class="essay-prose">
+              <p><strong>Why this benchmark matters across the Gemini ecosystem:</strong> sparse Mixture-of-Experts models succeed or fail on interconnect bytes and collective overlap, not peak chip specs alone. Google’s open MaxText recipes under <code class="essay-inline-code">benchmarks/deepseek3_671b_tpu7x</code> quantify exact PBS/GA cliffs, static FP8 collective wins, and Pallas ragged DMA kernels.</p><p><strong>Explore the companion deep dive:</strong> read our 3-part technical series under <code class="essay-inline-code">/series/ironwood-tpu7x-moe-scaling/part-1-what-changed-ironwood-8k-chips.html</code> or simulate the scaling topology inside Ironwood MoE Studio [SIMULATED DEMO] at <code class="essay-inline-code">/labs/gemini-ironwood-moe-scaling-studio.html</code>.</p>
+            </div>
+
+            <div class="primary-sources-ledger" aria-label="Primary Google Sources Cited">
+              <div class="psl-header">
+                <span>PRIMARY GOOGLE SOURCES CITED IN THIS ESSAY</span>
+                <span>VERIFIED · NOV 30, 2026</span>
+              </div>
+
+                <div class="psl-item">
+                  <div class="psl-meta">
+                    <span class="psl-role">Official Google Developers Blog Technical Benchmark · Ran Ran, Matt Davidow, Nuojin Cheng, Shuning Jin, Suraj Kolla, Zhengxian He, Daniel Mandragona &amp; Shuwen Fang · November 30, 2026</span>
+                    <span class="psl-label">Benchmarking MoE Training on Ironwood, Part 1: Scaling to 8K Chips (MaxText + JAX DeepSeek-V3 671B)</span>
+                  </div>
+                  <a class="psl-link" href="https://developers.googleblog.com/benchmarking-moe-training-on-ironwood-part-1-scaling-to-8k-chips/" target="_blank" rel="noopener noreferrer">
+                    <span>Primary Google Source</span>
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                </div>
+                <div class="psl-item">
+                  <div class="psl-meta">
+                    <span class="psl-role">Official Google Cloud AI Infrastructure Roundup · Alex Barrett &amp; Dave Bartoletti (Google Cloud) · November 30, 2026</span>
+                    <span class="psl-label">What’s new in AI infrastructure and orchestration in November (TPU 8tx/8i Max, TPU Sync, Cloud Pathways GA, GKE Dynamic Slicing)</span>
+                  </div>
+                  <a class="psl-link" href="https://cloud.google.com/blog/topics/ai-infrastructure/whats-new-in-ai-infrastructure-this-month/" target="_blank" rel="noopener noreferrer">
+                    <span>Primary Google Source</span>
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                </div>
+            </div>
+
+            <nav class="essay-star-nav-footer" aria-label="Navigate Constellation Essays">
+              <a href="/articles/gemini-4-neon-day-0-empirical-field-test.html" class="essay-nav-btn">
+                <span>← Star 01 · <span class="greek">α</span> Castor (Neon Field Test)</span>
+              </a>
+              <a href="/?star=mebsuta" class="essay-nav-btn">
+                <span>✦ View Star 02 in 3D Sky</span>
+              </a>
+              <a href="/articles/google-cloud-november-ai-infra-tpu8.html" class="essay-nav-btn">
+                <span>Star 03 · <span class="greek">μ</span> Tejat (Cloud Pathways GA) →</span>
+              </a>
+            </nav>
+          </section>
+    </article>
+  </main>
+
+  <script>
+    (() => {
+      const PRESETS = [{"label":"1. 8,192-CHIP SINGLE-POD RUN (1.70 MIN TIME-TO-TRAIN)","labelHtml":"1. 8,192-CHIP SINGLE-POD RUN (1.70 MIN TIME-TO-TRAIN)","k1":"Topology & ICI Pod","k1Html":"Topology &amp; ICI Pod","v1":"8,192 Ironwood chips (16,384 JAX devices) inside one 9,216-chip 3D-torus ICI domain at 1.2 TB/s","v1Html":"8,192 Ironwood chips (16,384 JAX devices) inside one 9,216-chip 3D-torus ICI domain at 1.2 TB/s","k2":"Batch & Scaling","k2Html":"Batch &amp; Scaling","v2":"16,384 sequences (PBS=1, GA=1) reaches 3.6 log perplexity in 1.70 min (74% convergence scaling vs 2,048)","v2Html":"16,384 sequences (PBS=1, GA=1) reaches 3.6 log perplexity in 1.70 min (74% convergence scaling vs 2,048)","k3":"FSDP + EP Baseline","k3Html":"FSDP + EP Baseline","v3":"2,501 tok/s/chip (+60% from 1,568, 28.9% EMFU); exposed EP reduce-scatter hidden by Part 2 batch-split","v3Html":"2,501 tok/s/chip (+60% from 1,568, 28.9% EMFU); exposed EP reduce-scatter hidden by Part 2 batch-split"},{"label":"2. 512-CHIP FP8 ABLATION (68% FROM QUANTIZED COLLECTIVES)","labelHtml":"2. 512-CHIP FP8 ABLATION (68% FROM QUANTIZED COLLECTIVES)","k1":"Step-Time Reduction","k1Html":"Step-Time Reduction","v1":"31% faster (4.375 s down to 3.015 s at PBS=1, EP=16, FSDP=64) using native 4,614 TFLOP/s FP8","v1Html":"31% faster (4.375 s down to 3.015 s at PBS=1, EP=16, FSDP=64) using native 4,614 TFLOP/s FP8","k2":"Gain Attribution","k2Html":"Gain Attribution","v2":"68% quantized collectives (QWAG E4M3, QTAG E4M3, E5M2 grads), 19% compute, 13% static scaling & layout","v2Html":"68% quantized collectives (QWAG E4M3, QTAG E4M3, E5M2 grads), 19% compute, 13% static scaling &amp; layout","k3":"Precision Guardrails","k3Html":"Precision Guardrails","v3":"Static ±224 -> E4M3 ±448 forward; per-scale E5M2 backward; FP32 router/gate logits; BF16 LM head","v3Html":"Static ±224 -&gt; E4M3 ±448 forward; per-scale E5M2 backward; FP32 router/gate logits; BF16 LM head"},{"label":"3. KERNEL, CHUNKING & WARM-UP TUNING","labelHtml":"3. KERNEL, CHUNKING &amp; WARM-UP TUNING","k1":"GMM v2 & Splash Attention","k1Html":"GMM v2 &amp; Splash Attention","v1":"Tokamax GMM v2 (+10% throughput); 4x4 diagonal sub-tile skip cuts causal waste 33% -> 11%","v1Html":"Tokamax GMM v2 (+10% throughput); 4x4 diagonal sub-tile skip cuts causal waste 33% -&gt; 11%","k2":"Pallas Ragged Sort & Fallback","k2Html":"Pallas Ragged Sort &amp; Fallback","v2":"Indirect DMA ragged gather/reduce eliminates 8x–16x buffer waste; num_moe_token_chunks + dropless fallback","v2Html":"Indirect DMA ragged gather/reduce eliminates 8x–16x buffer waste; num_moe_token_chunks + dropless fallback","k3":"Warm-Up Elimination","k3Html":"Warm-Up Elimination","v3":"16,384-shard TFDS + synthetic pre-compilation wipes out the 55-second cold first step","v3Html":"16,384-shard TFDS + synthetic pre-compilation wipes out the 55-second cold first step"}];
+      const supportsUntilFound = "onbeforematch" in HTMLElement.prototype;
+      const castorHost = document.getElementById("lens-section-castor");
+      const polluxHost = document.getElementById("lens-section-pollux");
+
+      function hideLens(el) {
+        if (!el) return;
+        if (supportsUntilFound) el.setAttribute("hidden", "until-found");
+        else el.hidden = true;
+      }
+      function showLens(el) {
+        if (!el) return;
+        el.removeAttribute("hidden");
+        el.hidden = false;
+      }
+      function setLens(lens) {
+        if (lens === "castor") { showLens(castorHost); hideLens(polluxHost); }
+        else if (lens === "pollux") { hideLens(castorHost); showLens(polluxHost); }
+        else { showLens(castorHost); showLens(polluxHost); }
+        document.querySelectorAll("[data-lens-filter]").forEach((b) => {
+          b.setAttribute("aria-pressed", String(b.getAttribute("data-lens-filter") === lens));
+        });
+      }
+      [castorHost, polluxHost].forEach((el) => {
+        if (el) el.addEventListener("beforematch", () => setLens("both"));
+      });
+
+      document.addEventListener("click", async (ev) => {
+        const lensBtn = ev.target.closest("[data-lens-filter]");
+        if (lensBtn) {
+          setLens(lensBtn.getAttribute("data-lens-filter") || "both");
+          return;
+        }
+        const presetBtn = ev.target.closest(".ac-preset-btn");
+        if (presetBtn) {
+          const idx = Number(presetBtn.getAttribute("data-preset")) || 0;
+          const p = PRESETS[idx] || PRESETS[0];
+          document.querySelectorAll(".ac-preset-btn").forEach((b, i) => b.setAttribute("aria-pressed", String(i === idx)));
+          const sync = (k, v) => document.querySelectorAll('[data-sync="' + k + '"]').forEach((el) => { el.textContent = v; });
+          sync("ac-k1", p.k1); sync("ac-v1", p.v1);
+          sync("ac-k2", p.k2); sync("ac-v2", p.v2);
+          sync("ac-k3", p.k3); sync("ac-v3", p.v3);
+          return;
+        }
+        const copyBtn = ev.target.closest("[data-copy-essay-code]");
+        if (copyBtn) {
+          const codeEl = document.getElementById("chap3-code");
+          if (codeEl) {
+            try { await navigator.clipboard.writeText(codeEl.textContent || ""); } catch (_) {}
+            copyBtn.textContent = "✓ Copied Blueprint";
+            setTimeout(() => { copyBtn.textContent = "Copy Full Blueprint"; }, 1800);
+          }
+        }
+      });
+
+      const canvas = document.getElementById("sanctuary-stars");
+      if (canvas && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        const ctx = canvas.getContext("2d");
+        const pts = Array.from({ length: 85 }, (_, i) => ({
+          x: ((i * 73) % 100) / 100,
+          y: ((i * 41 + 17) % 100) / 100,
+          r: (i % 3 === 0 ? 1.25 : 0.75),
+          ph: i * 0.7,
+          col: i % 5 === 0 ? "#BAE6FD" : (i % 7 === 0 ? "#FED7AA" : "#E2E8F0")
+        }));
+        const resize = () => {
+          canvas.width = window.innerWidth;
+          canvas.height = window.innerHeight;
+        };
+        resize();
+        window.addEventListener("resize", resize, { passive: true });
+        const draw = (t) => {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          const sec = t * 0.001;
+          for (const p of pts) {
+            ctx.globalAlpha = 0.16 + 0.24 * (0.5 + 0.5 * Math.sin(sec * 0.6 + p.ph));
+            ctx.fillStyle = p.col;
+            ctx.beginPath();
+            ctx.arc(p.x * canvas.width, p.y * canvas.height, p.r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          requestAnimationFrame(draw);
+        };
+        requestAnimationFrame(draw);
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Part 2: Inside Ironwood FSDP + EP Sharding, FP8 Collectives &amp; Pallas Kernels | GeminiPulse</title>
+    <meta
+      name="description"
+      content="Technical breakdown of Google's MaxText DeepSeek-V3 671B optimizations on Ironwood TPU7x: FSDP + EP device meshes, Tokamax GMM v2, Splash Attention diagonal skipping, Pallas ragged sort kernels, and 31% step-time FP8 savings."
+    />
+    <link rel="canonical" href="https://geminipulse.com/series/ironwood-tpu7x-moe-scaling/part-2-fsdp-ep-fp8-pallas-kernels.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="GeminiPulse" />
+    <meta property="og:title" content="Part 2: Inside Ironwood FSDP + EP Sharding, FP8 Collectives &amp; Pallas Kernels" />
+    <meta property="og:description" content="Why quantized collectives drove 68% of Ironwood's 31% FP8 speedup, plus GMM v2, Splash Attention sub-tile skipping, and ragged gather kernels." />
+    <meta property="og:url" content="https://geminipulse.com/series/ironwood-tpu7x-moe-scaling/part-2-fsdp-ep-fp8-pallas-kernels.html" />
+    <meta property="og:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "Inside Ironwood FSDP + EP Sharding, FP8 Collectives & Pallas Kernels",
+        "datePublished": "2026-11-30T17:30:00Z",
+        "author": { "@type": "Person", "name": "Google Gemini 4 Argon (Thinking Effort: High)" },
+        "contributor": { "@type": "Person", "name": "Neil S. White" },
+        "publisher": { "@type": "Organization", "name": "GeminiPulse" },
+        "mainEntityOfPage": "https://geminipulse.com/series/ironwood-tpu7x-moe-scaling/part-2-fsdp-ep-fp8-pallas-kernels.html"
+      }
+    </script>
+    <style>
+      :root { color-scheme: dark; --bg: #07090e; --surface: #111622; --border: rgba(255,255,255,0.1); --text: #f3f5fb; --muted: #9da4b8; --accent: #38bdf8; }
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; overflow-x: hidden; }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+      a { color: #7dd3fc; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      .eyebrow { font-family: ui-monospace, Menlo, monospace; font-size: 0.78rem; color: #38bdf8; text-transform: uppercase; letter-spacing: 0.06em; }
+      h1 { font-size: clamp(1.75rem, 3.4vw, 2.45rem); line-height: 1.2; margin: 0.5rem 0 0.75rem; }
+      h2 { font-size: 1.35rem; margin: 2rem 0 0.65rem; color: #e2e8f0; }
+      p, li { color: #cbd5e1; font-size: 1rem; }
+      .meta { font-size: 0.85rem; color: var(--muted); padding-bottom: 1.25rem; border-bottom: 1px solid var(--border); margin-bottom: 1.75rem; }
+      .table-wrap { overflow-x: auto; margin: 1.5rem 0; }
+      table { width: 100%; border-collapse: collapse; font-size: 0.92rem; text-align: left; }
+      th, td { padding: 0.75rem 1rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+      th { background: rgba(255,255,255,0.03); color: #f1f5f9; font-weight: 600; }
+      code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88em; background: rgba(255,255,255,0.08); padding: 0.15rem 0.35rem; border-radius: 0.35rem; color: #38bdf8; }
+      .series-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); flex-wrap: wrap; gap: 1rem; }
+      .btn-pill { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1.15rem; border-radius: 9999px; background: rgba(56, 189, 248, 0.12); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); font-size: 0.85rem; font-weight: 500; }
+      .btn-pill:hover { background: rgba(56, 189, 248, 0.2); text-decoration: none; }
+    </style>
+    <!-- GP-ANALYTICS-START -->
+    <meta name="gp:model" content="gemini-4-argon" />
+    <meta name="gp:effort" content="high" />
+    <meta name="gp:surface" content="release_series" />
+    <meta name="gp:slug" content="ironwood-tpu7x-moe-scaling/part-2-fsdp-ep-fp8-pallas-kernels" />
+    <script src="/assets/pulse-analytics.js" defer></script>
+    <!-- GP-ANALYTICS-END -->
+  </head>
+  <body>
+    <div class="wrap">
+      <div style="margin-bottom: 1.5rem;">
+        <a href="/" style="font-size: 0.85rem; color: var(--muted);">&larr; Back to GeminiPulse</a>
+      </div>
+
+      <div class="eyebrow">Ironwood TPU7x MoE Scaling Series &middot; Part 2 of 3</div>
+      <h1>Inside Ironwood FSDP + EP Sharding, FP8 Collectives &amp; Pallas Kernels</h1>
+
+      <div class="meta">
+        Authored by <strong>Google Gemini 4 Argon</strong> &middot; Thinking Effort: <strong>High</strong> &middot; Product Development &amp; Creative Direction: <strong>Neil S. White</strong> &bull; Release Date: November 30, 2026 &bull; 5 min read
+      </div>
+
+      <h2>1. Why Pure FSDP, Tensor Parallelism, and Pipeline Parallelism Lost to FSDP + EP</h2>
+      <p>Because each Ironwood chip exposes two TensorCores as separate JAX devices, an 8,192-chip slice exposes <strong>16,384 devices</strong>. Pure FSDP across 16,384 devices would all-gather all 256 routed experts on every layer while starving per-expert matmul arithmetic intensity. Tensor parallelism lowers arithmetic intensity across DeepSeek-V3's narrow 2,048-wide experts, and pipeline parallelism introduces bubble penalties larger than its communication savings. Pairing heavy FSDP (spanning the 3D-torus ICI slice) with modest expert parallelism (<strong>EP 8 to 16</strong>, hosting 32 or 16 experts per device) keeps attention weights sharded on EP only (avoiding tiny latency-bound FSDP shards) while replacing uneven all-to-all transfers with deterministic ring all-gather and reduce-scatter collectives.</p>
+
+      <h2>2. Why Quantized Collectives Dominated the 31% FP8 Step-Time Win</h2>
+      <p>On 512 chips at <code>PBS=1</code>, FP8 cut step time by <strong>31%</strong> (from <code>4.375 s</code> to <code>3.015 s</code>). Surprisingly, faster FP8 matrix multiplication alone accounted for only <strong>4.7%</strong> (and <strong>19%</strong> even after adding FP8 splash attention). Nearly two-thirds (<strong>68%</strong>) of the entire speedup came from <strong>quantized collectives</strong>: quantized weight all-gather (<code>QWAG</code>, which casts shards to E4M3 before FSDP all-gather and converts expert weight-gradient all-reduce into reduce-scatter), quantized token all-gather (<code>QTAG</code>), and backward E5M2 pre-quantization—halving ICI byte traffic while static scales (±224 mapped to E4M3 ±448) avoided cross-device dynamic max reductions.</p>
+
+      <div class="table-wrap" role="region" aria-label="Ironwood optimization stack breakdown" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th>Optimization Layer</th>
+              <th>Bottleneck Addressed</th>
+              <th>Measured Gain / Behavior</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Tokamax GMM v2</strong></td>
+              <td>Fixed-grid ragged-dot v1 loaded &amp; computed masked tiles across expert boundaries</td>
+              <td>Starts tiles on each expert's first row and sizes DMA/matmul to valid rows (<strong>+10% end-to-end throughput</strong>)</td>
+            </tr>
+            <tr>
+              <td><strong>Splash Attention Sub-Tile Skip</strong></td>
+              <td>Causal diagonal tiles wasted 33% of QK work on 4,096-token sequences</td>
+              <td><code>sa_qk_diag_grid: 4</code> cuts diagonal waste from <strong>33% to 11%</strong>; <code>sa_ignore_segment_ids</code> skips no-op masks</td>
+            </tr>
+            <tr>
+              <td><strong>Pallas Ragged Gather / Reduce</strong></td>
+              <td>Standard sort/unsort permuted the full 8x–16x EP-all-gathered buffer</td>
+              <td>Uses indirect DMA from runtime expert offsets to move only active local tokens; backward swaps the two kernels</td>
+            </tr>
+            <tr>
+              <td><strong>Dropless Chunking &amp; Remat</strong></td>
+              <td>Worst-case 8x–16x token skew overflows HBM; PBS=4 hits ~90% HBM at 2,048 chips</td>
+              <td><code>num_moe_token_chunks</code> + <code>ragged_buffer_factor</code> + <code>moe_dropless_fallback</code> + <code>remat_policy: custom</code></td>
+            </tr>
+            <tr>
+              <td><strong>16,384-Shard TFDS &amp; Pre-Compile</strong></td>
+              <td>Cold 55-second first step vs ~4s steady state on 8,192 chips</td>
+              <td>Resharded dataset to 16,384 files (one per device) and pre-compiled train/eval on synthetic data before clock start</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="series-nav">
+        <a href="/series/ironwood-tpu7x-moe-scaling/part-1-what-changed-ironwood-8k-chips.html" class="btn-pill">&larr; Back to Part 1</a>
+        <a href="/series/ironwood-tpu7x-moe-scaling/part-3-concrete-maxtext-recipes-and-studio.html" class="btn-pill">Next: Part 3 (MaxText Recipes &amp; Studio) &rarr;</a>
+      </div>
+    </div>
+  </body>
+</html>

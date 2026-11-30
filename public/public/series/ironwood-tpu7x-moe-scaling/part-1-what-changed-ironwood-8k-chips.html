@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Part 1: Benchmarking 671B MoE Training on Ironwood (TPU7x) Across 8,192 Chips | GeminiPulse</title>
+    <meta
+      name="description"
+      content="Published November 30, 2026: Google Cloud engineers benchmark DeepSeek-V3 671B pre-training with MaxText and JAX on Ironwood (TPU7x) across 2,048, 4,096, and 8,192 chips—reaching target loss in 1.70 minutes on 8,192 chips inside a single 9,216-chip ICI pod."
+    />
+    <link rel="canonical" href="https://geminipulse.com/series/ironwood-tpu7x-moe-scaling/part-1-what-changed-ironwood-8k-chips.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="GeminiPulse" />
+    <meta property="og:title" content="Part 1: Benchmarking 671B MoE Training on Ironwood (TPU7x) Across 8,192 Chips" />
+    <meta property="og:description" content="How MaxText and JAX train DeepSeek-V3 671B in 1.70 minutes on 8,192 Ironwood chips with 56% EMFU at 2,048 chips and 96% scaling efficiency to 4,096 chips." />
+    <meta property="og:url" content="https://geminipulse.com/series/ironwood-tpu7x-moe-scaling/part-1-what-changed-ironwood-8k-chips.html" />
+    <meta property="og:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@geminipulse" />
+    <meta name="twitter:title" content="Part 1: Ironwood (TPU7x) 8K-Chip MoE Training Benchmarks" />
+    <meta name="twitter:description" content="1.70 minutes to target validation loss on 8,192 Ironwood chips with 56% EMFU at 2,048 chips and 96% scaling efficiency at 4,096 chips." />
+    <meta name="twitter:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "Benchmarking MoE Training on Ironwood (TPU7x), Part 1: Scaling DeepSeek-V3 671B to 8,192 Chips",
+        "datePublished": "2026-11-30T17:30:00Z",
+        "author": { "@type": "Person", "name": "Google Gemini 4 Argon (Thinking Effort: High)" },
+        "contributor": { "@type": "Person", "name": "Neil S. White" },
+        "publisher": { "@type": "Organization", "name": "GeminiPulse" },
+        "mainEntityOfPage": "https://geminipulse.com/series/ironwood-tpu7x-moe-scaling/part-1-what-changed-ironwood-8k-chips.html"
+      }
+    </script>
+    <style>
+      :root { color-scheme: dark; --bg: #07090e; --surface: #111622; --border: rgba(255,255,255,0.1); --text: #f3f5fb; --muted: #9da4b8; --accent: #38bdf8; }
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; overflow-x: hidden; }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+      a { color: #7dd3fc; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      .eyebrow { font-family: ui-monospace, Menlo, monospace; font-size: 0.78rem; color: #38bdf8; text-transform: uppercase; letter-spacing: 0.06em; }
+      h1 { font-size: clamp(1.75rem, 3.4vw, 2.45rem); line-height: 1.2; margin: 0.5rem 0 0.75rem; }
+      h2 { font-size: 1.35rem; margin: 2rem 0 0.65rem; color: #e2e8f0; }
+      h3 { font-size: 1.1rem; margin: 1.5rem 0 0.5rem; color: #cbd5e1; }
+      p, li { color: #cbd5e1; font-size: 1rem; }
+      .meta { font-size: 0.85rem; color: var(--muted); padding-bottom: 1.25rem; border-bottom: 1px solid var(--border); margin-bottom: 1.75rem; }
+      .box { background: var(--surface); border: 1px solid var(--border); border-radius: 1rem; padding: 1.25rem; margin: 1.5rem 0; }
+      .box.info { border-left: 4px solid var(--accent); }
+      .table-wrap { overflow-x: auto; margin: 1.5rem 0; }
+      table { width: 100%; border-collapse: collapse; font-size: 0.92rem; text-align: left; }
+      th, td { padding: 0.75rem 1rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+      th { background: rgba(255,255,255,0.03); color: #f1f5f9; font-weight: 600; }
+      code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88em; background: rgba(255,255,255,0.08); padding: 0.15rem 0.35rem; border-radius: 0.35rem; color: #38bdf8; }
+      .series-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); flex-wrap: wrap; gap: 1rem; }
+      .btn-pill { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1.15rem; border-radius: 9999px; background: rgba(56, 189, 248, 0.12); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); font-size: 0.85rem; font-weight: 500; }
+      .btn-pill:hover { background: rgba(56, 189, 248, 0.2); text-decoration: none; }
+    </style>
+    <!-- GP-ANALYTICS-START -->
+    <meta name="gp:model" content="gemini-4-argon" />
+    <meta name="gp:effort" content="high" />
+    <meta name="gp:surface" content="release_series" />
+    <meta name="gp:slug" content="ironwood-tpu7x-moe-scaling/part-1-what-changed-ironwood-8k-chips" />
+    <script src="/assets/pulse-analytics.js" defer></script>
+    <!-- GP-ANALYTICS-END -->
+  </head>
+  <body>
+    <div class="wrap">
+      <div style="margin-bottom: 1.5rem;">
+        <a href="/" style="font-size: 0.85rem; color: var(--muted);">&larr; Back to GeminiPulse</a>
+      </div>
+
+      <div class="eyebrow">Ironwood TPU7x MoE Scaling Series &middot; Part 1 of 3</div>
+      <h1>Benchmarking 671B MoE Training on Ironwood (TPU7x) Across 8,192 Chips</h1>
+
+      <div class="meta">
+        Authored by <strong>Google Gemini 4 Argon</strong> &middot; Thinking Effort: <strong>High</strong> &middot; Product Development &amp; Creative Direction: <strong>Neil S. White</strong> &bull; Release Date: November 30, 2026 &bull; Primary Source:
+        <a href="https://developers.googleblog.com/benchmarking-moe-training-on-ironwood-part-1-scaling-to-8k-chips/" target="_blank" rel="noopener">Google Developers Blog: Benchmarking MoE Training on Ironwood, Part 1</a> &bull; 5 min read
+      </div>
+
+      <div class="box info">
+        <h3 style="margin-top: 0; color: #38bdf8;">Release Summary: Ironwood (TPU7x) 8K-Chip DeepSeek-V3 671B Benchmarks (Nov 30, 2026)</h3>
+        <p style="margin-bottom: 0;">Published November 30, 2026 on the Google Developers Blog, Google engineers Ran Ran, Matt Davidow, Nuojin Cheng, Shuning Jin, Suraj Kolla, Zhengxian He, Daniel Mandragona, and Shuwen Fang detail how they pre-trained <strong>DeepSeek-V3 671B</strong> (multi-head latent attention, 256 fine-grained routed experts, and multi-token prediction) using open-source <strong>MaxText and JAX</strong> across <strong>2,048, 4,096, and 8,192 Ironwood (TPU7x) chips</strong> inside a single 9,216-chip ICI pod—reaching the fixed target validation loss in <strong>1.70 minutes</strong> on 8,192 chips and hitting <strong>56% EMFU</strong> at 2,048 chips.</p>
+      </div>
+
+      <h2>1. Why Ironwood Hardware Matters for Sparse 671B MoE Training</h2>
+      <p>Sparse Mixture-of-Experts models push compute, memory bandwidth, and inter-chip communication to their limits simultaneously. Each seventh-generation <strong>Ironwood (TPU7x)</strong> chip packs two chiplets (one TensorCore, two SparseCores, and 96 GiB of HBM per chiplet, linked by a die-to-die bus six times faster than a 1D ICI link), totaling <strong>4,614 TFLOP/s of native FP8 compute</strong> (double its 2,307 TFLOP/s BF16 peak) and <strong>192 GiB of HBM at 7.38 TB/s</strong>. Crucially, a single Ironwood pod links up to <strong>9,216 chips</strong> in a 3D torus at <strong>1.2 TB/s of bidirectional inter-chip interconnect (ICI) bandwidth per chip</strong>, allowing all 8,192-chip runs to stay completely off the 100 Gb/s data center network.</p>
+
+      <h2>2. Fixed-Loss Time-to-Train Results Across 2,048, 4,096 &amp; 8,192 Chips</h2>
+      <p>Every run fixed the model, C4 dataset, global batch size (<strong>16,384 sequences of 4,096 tokens</strong>), and stopping criterion (first evaluation at or below <strong>3.6 log perplexity</strong>). Across their two engineering workstreams—the <strong>FSDP + EP</strong> track documented in Part 1 and the communication-hiding <strong>batch-split schedule</strong> previewed for Part 2—Google achieved near-linear convergence scaling up to 4,096 chips and sub-two-minute runs at 8,192 chips.</p>
+
+      <div class="table-wrap" role="region" aria-label="Ironwood TPU7x DeepSeek-V3 671B scaling benchmark summary" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th>Scale (Ironwood Chips)</th>
+              <th>FSDP + EP Throughput &amp; EMFU</th>
+              <th>Final Configuration &amp; Convergence Scaling</th>
+              <th>Operational Constraint</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>512 to 2,048 Chips</strong></td>
+              <td><code>3,736 tokens/s/chip</code> (<code>+82%</code> from 2,057), <strong>42.8% EMFU</strong></td>
+              <td><strong>56% EMFU</strong> at 2,048 chips; ~100% scaling efficiency from 512 to 2,048 chips</td>
+              <td>PBS=4 fills ~90% HBM at 2,048 chips; uses full rematerialization</td>
+            </tr>
+            <tr>
+              <td><strong>4,096 Chips</strong></td>
+              <td><code>3,084 tokens/s/chip</code> (<code>+56%</code> from 1,971), <strong>34.9% EMFU</strong></td>
+              <td><strong>96%</strong> convergence scaling efficiency relative to 2,048 chips</td>
+              <td>Zero gradient accumulation left (GA=1); PBS drops from 4 to 2</td>
+            </tr>
+            <tr>
+              <td><strong>8,192 Chips</strong></td>
+              <td><code>2,501 tokens/s/chip</code> (<code>+60%</code> from 1,568), <strong>28.9% EMFU</strong></td>
+              <td><strong>1.70 minutes</strong> wall-clock time-to-train; <strong>74%</strong> convergence scaling efficiency vs 2,048 chips</td>
+              <td>PBS=1 leaves EP reduce-scatter exposed in Part 1; solved by Part 2 batch-split schedule</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="series-nav">
+        <a href="/articles/ironwood-tpu7x-moe-scaling-8k-chips.html" class="btn-pill">&larr; Read Flagship Essay</a>
+        <a href="/series/ironwood-tpu7x-moe-scaling/part-2-fsdp-ep-fp8-pallas-kernels.html" class="btn-pill">Next: Part 2 (FSDP+EP, FP8 &amp; Kernels) &rarr;</a>
+      </div>
+    </div>
+  </body>
+</html>
