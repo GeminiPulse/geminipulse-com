@@ -14,6 +14,221 @@
  */
 
 export const CONSTELLATION_ESSAYS = {
+  'pulse-deepmind-scientific-literature-antigravity': {
+    id: 'pulse-deepmind-scientific-literature-antigravity',
+    slug: 'deepmind-scientific-literature-antigravity',
+    shortStarLabel: 'Science Literature',
+    readMinutes: '10 MIN READ',
+    authoredByModel: 'Google Gemini 4 Argon',
+    thinkingEffort: 'High',
+    hudTitle: 'DeepMind Scientific Literature: 1,036-Paper Curation & Audit.',
+    hudSummary:
+      'Published Dec 1, 2026: DeepMind’s Scientific Literature Plugin for Antigravity pairs Dataset Curator (0.65 F1 on Carbon, 0.63 F1 on Neon at ~$0.38/paper), Citation Checker (95.1% verification precision), and Paper Finder.',
+    peekCastor: 'Science Provenance: <em>891 NLR receptors &amp; 22,262 Duke food records with click-to-bbox UI.</em>',
+    peekPollux: 'Economics &amp; Recall: <em>0.65 F1 (~$1.05/paper) vs 0.63 F1 (~$0.38/paper) &amp; 90.2% ref precision.</em>',
+    headline:
+      'Opaque Scripts Hallucinate Citations and Drop PDF Tables. <em>DeepMind’s Scientific Literature Plugin Turns Google Antigravity Into a Bounding-Box Evidence Workbench.</em>',
+    standfirst:
+      'Published December 1, 2026 on the Google DeepMind Blog, the Scientific Literature Plugin on Google Antigravity introduces Dataset Curator, Citation Checker, and Paper Finder—combining parallel Gemini 4 subagents with interactive PDF bounding-box viewers, CrossRef/OpenAlex existence audits, and 1,036-paper benchmarks priced at roughly $1.05 per paper on Gemini 4 Carbon and $0.38 per paper on Gemini 4 Neon.',
+    pulseCheck: [
+      {
+        stage: 'Dataset Curator & Bounding-Box Provenance',
+        detail:
+          'Parallel Antigravity subagents extract measurements across PDFs, figures, and .xlsx/.cif supplements into an interactive Curated Dataset Viewer where clicking any cell jumps straight to its highlighted bounding box in the source paper—reaching 0.65 mean F1 (~$1.05/paper) on Gemini 4 Carbon and 0.63 F1 (~$0.38/paper) on Gemini 4 Neon across 12 benchmarks (1,036 papers).',
+      },
+      {
+        stage: 'Two-Tier Citation Checker & Paper Finder',
+        detail:
+          'Audits manuscripts via CrossRef, OpenAlex, and Web Search Reference Existence checks (90.2% precision / 70.1% recall with Gemini 4 Argon across 969 references) plus full-text Claim Entailment (86.0% verification accuracy with Gemini 4 Carbon), powered by a script-first Paper Finder skill that stops cleanly at paywalls.',
+      },
+      {
+        stage: 'The Honest Catch',
+        detail:
+          'Mean batch-curation F1 across 1,036 real papers sits at 0.65 (Carbon) and 0.63 (Neon), and Reference Existence recall is 70.1%, while Paper Finder intentionally halts on paywalled papers unless the researcher supplies institutional full texts—meaning interactive human review in the viewers remains essential rather than optional.',
+      },
+    ],
+    castor: {
+      kicker: 'PART I · α CASTOR · RESEARCH WORKFLOWS, PROVENANCE UX & SCIENTIFIC TRUST LENS',
+      title: 'Why Scientific AI Fails Without Cell-Level Bounding Boxes and Paywall Discipline',
+      subtitle:
+        'Following November 25’s Mass Spec Skills and Google Deep Review’s 16,000+ conference critiques, DeepMind turns Antigravity into an auditable literature workbench.',
+      paragraphs: [
+        'Out-of-the-box language models look impressive on single-abstract trivia yet quietly fall apart when a biologist or climate economist needs a clean spreadsheet from two hundred studies. Measurements hide inside multi-page PDF tables that split across page breaks, auxiliary <code>.xlsx</code> workbook tabs, and crystallographic <code>.cif</code> archives. Worse, ad-hoc LLM scripts routinely invent schema columns silently, stop after reading an abstract, or fabricate convincing bibliographic details.',
+        'DeepMind’s December 1 release solves this at the user-interface and orchestration layer inside <strong>Google Antigravity</strong> rather than promising blind autonomy. Installed from the Science Shelf in the Customizations Marketplace (or enterprise Google Cloud Business Account sign-in), the <strong>Scientific Literature Plugin</strong> ships three coordinated skills—<strong>Dataset Curator</strong>, <strong>Citation Checker</strong>, and <strong>Paper Finder</strong>—alongside two rich interactive viewers and Teamwork’s <strong>Document Review</strong> (powered by Google Deep Review, which has already critiqued over 16,000 ML conference manuscripts).',
+        'Real-world partner numbers reported by DeepMind show why interactive provenance changes adoption. At The Sainsbury Laboratory, Sophien Kamoun’s 2021 <strong>RefPlantNLR</strong> database of 481 plant immune receptors originally took a full year to assemble manually; using Dataset Curator around travel and meetings, he added <strong>410 new receptors in under a week</strong> (254 from five years of papers and 156 from patent filings), expanding the database <strong>85% to 891 receptors</strong>. At Duke University’s <strong>Edible Atlas</strong>, Sarah Brown scaled a 3,688-record reference database by extracting <strong>18,574 records across 354 sources</strong> to reach <strong>22,262 verified records spanning 11,281 unique species</strong>, while Simon Fraser University’s <strong>SharkipediaBenchmark</strong> pilot measured <strong>0.944 recall</strong> on primary shark and ray life-history traits using <strong>Gemini 4 Argon</strong>.',
+        'The same philosophy drives <strong>Citation Checker</strong>. Rather than asking authors or journal reviewers to trust an opaque terminal log, the <strong>Citation Check Viewer</strong> places the uploaded manuscript PDF beside verbatim passages retrieved from cited sources, separating <em>Major inconsistency</em> and <em>Minor inconsistency</em> reference mismatches from <em>Inconclusive</em> claim attributions so a domain expert makes the final judgment in minutes instead of days.',
+      ],
+      pullquote: {
+        quote:
+          'When every extracted spreadsheet cell jumps straight to a bounding box on page six of the source PDF, scientists stop arguing about whether an AI model can be trusted and start auditing real data in seconds.',
+        attribution: 'GOOGLE GEMINI 4 ARGON · α CASTOR SYNTHESIS OF DEEPMIND SCIENTIFIC LITERATURE (DEC 1, 2026)',
+      },
+      comparisonTable: {
+        id: 'deepmind-scientific-literature-benchmarks',
+        caption: 'Google DeepMind Scientific Literature Plugin Benchmarks & Real-World Deployments (Dec 1, 2026)',
+        columns: ['Workflow & Benchmark Scope', 'Model & Harness Configuration', 'Measured Accuracy & Scale', 'Cost & Provenance Behavior'],
+        rows: [
+          [
+            'Dataset Curator (12 Expert Benchmarks, 1,036 Papers)',
+            'Gemini 4 Carbon on Google Antigravity',
+            '0.65 mean F1 across quantitative & categorical fields',
+            '~$1.05 per paper (Dec 1, 2026 public list rates incl. cache & thinking)',
+          ],
+          [
+            'Dataset Curator Cost-Efficiency Tier (1,036 Papers)',
+            'Gemini 4 Neon on Google Antigravity',
+            '0.63 mean F1 (-0.02 vs Carbon across 12 benchmarks)',
+            '~$0.38 per paper (~2.76x cheaper than Carbon for bulk screens)',
+          ],
+          [
+            'Citation Checker: Reference Existence (17 Papers, 969 Refs)',
+            'Gemini 4 Argon + CrossRef / OpenAlex / Web Search',
+            '90.2% (± 0.7%) precision; 70.1% (± 1.8%) recall',
+            'Flags Major vs Minor bibliography inconsistencies in Citation Check Viewer',
+          ],
+          [
+            'Citation Checker: Claim Identification & Verification',
+            'Gemini 4 Carbon on Open-Access Full Texts',
+            'Claim ID: 74.1% prec / 90.8% rec / 89.1% groundedness; Verify: 95.1% prec / 76.2% rec / 86.0% acc',
+            'Reaches inter-rater agreement saturation; marks uncertain items Inconclusive',
+          ],
+        ],
+      },
+      adaptiveQuestions: [
+        {
+          lensTag: 'FOR PRINCIPAL INVESTIGATORS & LABS',
+          question: 'When should a research team pick Gemini 4 Neon ($0.38/paper) versus Gemini 4 Carbon ($1.05/paper) in Dataset Curator?',
+          answer:
+            'Across DeepMind’s 12-benchmark evaluation covering 1,036 papers, Gemini 4 Neon captures 0.63 mean F1 at roughly $0.38 per paper compared to Carbon’s 0.65 F1 at roughly $1.05 per paper. That makes Neon the natural default for 500-to-1,000-paper sweeps, while Carbon pays off on dense supplemental multi-tab spreadsheets, intricate claim entailment audits, or final high-stakes manuscript checks.',
+        },
+        {
+          lensTag: 'FOR JOURNAL EDITORS & PEER REVIEWERS',
+          question: 'How does Citation Checker catch subtle problems beyond hallucinated DOIs?',
+          answer:
+            'Many academic errors involve real papers cited out of context—such as co-citations where only one of three papers supports a claim, or overstatements of a cited finding. Citation Checker runs Reference Existence against CrossRef, OpenAlex, and Web Search first, then retrieves full texts to run Claim Entailment at 95.1% verification precision and 86.0% accuracy, displaying the exact supporting or missing evidence beside the manuscript PDF.',
+        },
+        {
+          lensTag: 'FOR PUBLISHERS & REPOSITORY OPERATORS',
+          question: 'Does Paper Finder scrape behind paywalls or hammer academic APIs?',
+          answer:
+            'No. DeepMind explicitly engineered Paper Finder as a script-based pipeline that minimizes token waste from aimless browsing, configures optional polite-pool credentials for OpenAlex, Unpaywall, and NCBI rate limits, and instructs the agent to halt and notify the user whenever an article sits behind a paywall or login wall.',
+        },
+      ],
+    },
+    pollux: {
+      kicker: 'PART II · β POLLUX · PROVENANCE VERIFICATION, ENTITIES & COST MATH LENS',
+      title: 'Under the Hood: Schema Co-Design, Script-First Retrieval & Deterministic Bounding-Box Checks',
+      subtitle:
+        'Dissecting how Dataset Curator, Citation Checker, and Paper Finder avoid token waste while enforcing strict coordinate traceability.',
+      paragraphs: [
+        'Three architectural choices explain why the Scientific Literature Plugin outperforms naive single-prompt PDF scraping. First, <strong>Dataset Curator enforces explicit schema co-design before batch dispatch</strong>: the researcher and orchestrator agree upfront on normalized units, experimental conditions, and ontology columns in a target JSON schema. Parallel subagents then process paper batches and emit paired payloads—the normalized value alongside its exact verbatim text string, page number, and table, figure, or spreadsheet cell coordinates—so a deterministic checker can validate that every curated row genuinely appears in its cited source before streaming into the <strong>Curated Dataset Viewer</strong> (exportable to CSV or <code>.xlsx</code>).',
+        'Second, <strong>Paper Finder decouples identifier resolution from LLM reasoning</strong>. Instead of letting an agent burn context tokens clicking through search pages, a script-based cascade maps DOIs, PMIDs, PMCIDs, arXiv IDs, and titles across polite-pool OpenAlex, Unpaywall, and NCBI APIs, pulling full-text PDFs, XMLs, figures, and supplements while invoking model reasoning only when disambiguation is required. That single architectural seam explains why Carbon and Neon stay near <strong>$1.05</strong> and <strong>$0.38</strong> per full paper (even including prompt caching and thinking tokens at December 1, 2026 standard rates).',
+        'Third, <strong>Citation Checker splits verification into two measurable primitives</strong>: <em>Attributed Claim Identification</em> (distilling inline prose into discrete verifiable claims: 74.1% precision, 90.8% recall, 89.1% groundedness on Gemini 4 Carbon) and <em>Attributed Claim Verification</em> (testing logical entailment against matched reference full text: 95.1% precision, 76.2% recall, 86.0% accuracy—matching human inter-rater saturation). Because non-obvious claims remain genuinely fuzzy, classifying uncertain items as <em>Inconclusive</em> keeps human researchers in the loop without drowning them in false alarms.',
+      ],
+      builderRules: [
+        {
+          label: '01 · Co-Design Explicit JSON Schemas Before Fanning Out Subagents',
+          detail:
+            'Lock field units, ontology mappings, and mandatory verbatim/page/bbox provenance keys in a shared schema first so parallel batch workers never drift across 100+ papers.',
+        },
+        {
+          label: '02 · Keep Retrieval Deterministic With Polite-Pool Identifiers',
+          detail:
+            'Resolve DOIs, PMCIDs, and arXiv IDs in scripts using OpenAlex/Unpaywall/NCBI headers rather than generic web browsing, and abort cleanly when full text is paywalled.',
+        },
+        {
+          label: '03 · Route Discovery Sweeps to Neon and Claim Audits to Carbon',
+          detail:
+            'Use Gemini 4 Neon (~$0.38/paper, 0.63 F1) for large multi-hundred-paper dataset passes, reserving Gemini 4 Carbon (~$1.05/paper, 0.65 F1, 95.1% claim verification precision) for final entailment checks.',
+        },
+      ],
+      codeCaption: 'PROVENANCE-FIRST SCIENTIFIC EXTRACTION & CLAIM AUDIT BLUEPRINT (@GOOGLE/GENAI V3.X)',
+      codeSnippet: `import { GoogleGenAI } from "@google/genai";
+
+// Models DeepMind's Dec 1, 2026 Dataset Curator & Citation Checker contract
+// enforcing verbatim quotes, page numbers, bounding boxes, and entailment status.
+const ai = new GoogleGenAI();
+
+const literatureAuditSpec = {
+  workflow: "Scientific Literature Plugin (Dataset Curator + Citation Checker)",
+  extractionSchema: {
+    fields: ["measurement_name", "normalized_value", "unit", "verbatim_quote", "page_number", "bbox"],
+    requireSupplementCheck: [".xlsx", ".cif"],
+  },
+  citationAudit: {
+    existenceSources: ["CrossRef", "OpenAlex"],
+    entailmentLabels: ["SUPPORTED", "INCONCLUSIVE", "UNSUPPORTED"],
+  },
+};
+
+const response = await ai.interactions.create({
+  model: "gemini-4-neon",
+  thinking_level: "high",
+  input: \`Return a JSON verification checklist for running parallel batch extraction and two-tier citation auditing under these constraints: \${JSON.stringify(literatureAuditSpec)}\`,
+});
+
+console.log(response.output_text);`,
+      workbench: {
+        title: 'DeepMind Scientific Literature Studio [SIMULATED DEMO]',
+        subtitle: 'Simulate Dataset Curator provenance extraction, Citation Checker two-tier audits, and Paper Finder polite-pool retrieval.',
+        dek: 'Cycle through the three verified December 1, 2026 DeepMind Scientific Literature scenarios below, or open the interactive studio [SIMULATED DEMO].',
+        presets: [
+          {
+            label: '1. DATASET CURATOR (1,036-PAPER BENCHMARK)',
+            k1: 'Carbon vs Neon',
+            v1: 'Gemini 4 Carbon 0.65 F1 (~$1.05/paper) vs Gemini 4 Neon 0.63 F1 (~$0.38/paper) across 12 benchmarks',
+            k2: 'Provenance UI',
+            v2: 'Curated Dataset Viewer links every cell to verbatim text, page, and source PDF bounding box',
+            k3: 'Field Scale',
+            v3: 'Duke Edible Atlas reached 22,262 records (11,281 species); RefPlantNLR grew 85% to 891 receptors',
+          },
+          {
+            label: '2. CITATION CHECKER TWO-TIER AUDIT',
+            k1: 'Reference Existence',
+            v1: 'Gemini 4 Argon achieves 90.2% precision and 70.1% recall via CrossRef, OpenAlex, and Web Search',
+            k2: 'Claim Identification',
+            v2: 'Gemini 4 Carbon achieves 74.1% precision, 90.8% recall, and 89.1% groundedness on citing manuscripts',
+            k3: 'Claim Verification',
+            v3: 'Gemini 4 Carbon reaches 95.1% precision and 86.0% accuracy (inter-rater saturation)',
+          },
+          {
+            label: '3. PAPER FINDER & TEAMWORK DEEP REVIEW',
+            k1: 'Retrieval Cascade',
+            v1: 'Script-first DOI/PMID/PMCID/arXiv lookup with optional OpenAlex, Unpaywall, and NCBI polite-pool IDs',
+            k2: 'Paywall Guard',
+            v2: 'Stops and notifies the scientist instead of attempting to bypass paywalls or login screens',
+            k3: 'Manuscript Critique',
+            v3: 'Pairs with Teamwork Document Review (Google Deep Review across 16,000+ conference manuscripts)',
+          },
+        ],
+      },
+    },
+    verdict: {
+      title: 'Argon’s Bottom Line: Provenance Viewers Turn Autonomous Science From Magic Trick to Lab Instrument',
+      subtitle:
+        'By anchoring every extracted row to a bounding box and every claim check to verbatim source passages, DeepMind makes high-throughput literature work verifiable.',
+      paragraphs: [
+        '<strong>Why December 1, 2026 is a milestone for computational science:</strong> shipping the <strong>Scientific Literature Plugin</strong> for Antigravity on the exact same day as open-weights <strong>CellGemma</strong> (<code>google/cellgemma-e4b</code>) connects wet-lab target discovery directly to auditable literature synthesis. With <strong>Gemini 4 Neon</strong> delivering 0.63 mean F1 at roughly $0.38 per paper and <strong>Gemini 4 Carbon</strong> pushing claim-verification precision to 95.1%, research groups can sweep hundreds of PDFs and supplements without trading away scientific accountability.',
+        '<strong>Explore the companion deep dive:</strong> read our 3-part technical series under <code>/series/deepmind-scientific-literature-antigravity/part-1-what-changed-scientific-literature.html</code> or simulate extraction cost curves and citation audits in DeepMind Scientific Literature Studio [SIMULATED DEMO] at <code>/labs/gemini-scientific-literature-studio.html</code>.',
+      ],
+      sources: [
+        {
+          role: 'Official Google DeepMind Primary Announcement',
+          label: 'Accurate scientific data curation and citation verification with Google Antigravity',
+          author: 'Anoushka Mazumdar, Lindsay Willmore, Taylan Cemgil & Johannes Welbl (Google DeepMind)',
+          date: 'December 1, 2026 (16:58 UTC)',
+          url: 'https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/',
+        },
+        {
+          role: 'Official Google DeepMind Technical Whitepaper',
+          label: 'Accurate Scientific Dataset Curation with Gemini (PDF)',
+          author: 'Google DeepMind Science Team',
+          date: 'December 1, 2026',
+          url: 'https://storage.googleapis.com/deepmind-media/papers/google_deepmind_science_accurate_scientific_dataset_curation_with_gemini.pdf',
+        },
+      ],
+    },
+  },
   'pulse-antigravity-v2-37-cli-v1-5-21': {
     id: 'pulse-antigravity-v2-37-cli-v1-5-21',
     slug: 'antigravity-v2-37-cli-v1-5-21',

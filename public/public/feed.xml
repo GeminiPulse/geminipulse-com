@@ -20,11 +20,35 @@
   </entry>
 
   <entry>
+    <title>Opaque Scripts Hallucinate Citations and Drop PDF Tables. DeepMind’s Scientific Literature Plugin Turns Google Antigravity Into a Bounding-Box Evidence Workbench. (Flagship Gemini Essay)</title>
+    <link href="https://geminipulse.com/articles/deepmind-scientific-literature-antigravity.html" />
+    <id>https://geminipulse.com/articles/deepmind-scientific-literature-antigravity.html</id>
+    <updated>2026-12-01T16:58:29.000Z</updated>
+    <summary>Published December 1, 2026 on the Google DeepMind Blog, the Scientific Literature Plugin on Google Antigravity introduces Dataset Curator, Citation Checker, and Paper Finder—combining parallel Gemini 4 subagents with interactive PDF bounding-box viewers, CrossRef/OpenAlex existence audits, and 1,036-paper benchmarks priced at roughly </author>.05 per paper on Gemini 4 Carbon and $0.38 per paper on Gemini 4 Neon.</summary>
+  </entry>
+
+  <entry>
     <title>Long Multi-Model Swarms Break on Subtle State Drift. Antigravity v2.37.0 &amp; CLI v1.5.21 Harden Hook Redaction, Compaction Signatures &amp; Swarm Pagination. (Flagship Gemini Essay)</title>
     <link href="https://geminipulse.com/articles/antigravity-v2-37-cli-v1-5-21.html" />
     <id>https://geminipulse.com/articles/antigravity-v2-37-cli-v1-5-21.html</id>
     <updated>2026-12-01T07:58:47.000Z</updated>
     <summary>Across Antigravity Desktop v2.37.0 (November 30) and Antigravity CLI v1.5.21 (December 1, 2026 UTC), Google ships a coordinated reliability sweep built from real multi-agent failure modes: PostToolUse hooks can now rewrite or redact tool output with overwriteResult before the model sees it, context compaction serializes against the checkpoint target model to stop HTTP 400 thinking-signature failures, multi-hop GEMINI_API_KEY continuations stop inflating context counters, and Swarm read_board stops dropping unseen @mentions past 10 KB.</summary>
+  </entry>
+
+  <entry>
+    <title>Google DeepMind Releases Open Apache 2.0 CellGemma (Gemma 4 E4B) for Single-Cell Drug &amp; CRISPR Response Prediction. (Flagship Gemini Essay)</title>
+    <link href="https://geminipulse.com/articles/deepmind-cellgemma-e4b.html" />
+    <id>https://geminipulse.com/articles/deepmind-cellgemma-e4b.html</id>
+    <updated>2026-12-01T17:01:46.000Z</updated>
+    <summary>Google DeepMind releases CellGemma (google/cellgemma-e4b, Apache 2.0) built on Gemma 4 E4B and trained on 564M+ cell states—beating population averages across all 32 gene-perturbation benchmarks at one-sixth the size of last year’s 27B model and identifying drugs in wet-lab tests that sensitize resistant thyroid cancer cells to GPNMB CAR T therapy.</summary>
+  </entry>
+
+  <entry>
+    <title>Google Cloud BigQuery Ships Native Document AI (Chunk &amp; Parse SQL) and Structured AI.AGG() GA. (Flagship Gemini Essay)</title>
+    <link href="https://geminipulse.com/articles/bigquery-document-ai-parse-chunk-agg.html" />
+    <id>https://geminipulse.com/articles/bigquery-document-ai-parse-chunk-agg.html</id>
+    <updated>2026-12-01T17:00:00.000Z</updated>
+    <summary>BigQuery makes AI.CHUNK_DOCUMENT, AI.PARSE_DOCUMENT, and structured output_schema in AI.AGG() generally available—enabling serverless SQL RAG over Cloud Storage PDFs with Document AI layouts, autonomous embeddinggemma-300m columns, AI.SEARCH joins, and strongly typed STRUCT/ARRAY aggregations via gemini-4-argon.</summary>
   </entry>
 
   <entry>
@@ -36,43 +60,19 @@
   </entry>
 
   <entry>
-    <title>Sparse 671B Models Usually Choke Across Clusters. Ironwood TPU7x Trains DeepSeek-V3 in 1.70 Minutes Inside One 8,192-Chip ICI Pod. (Flagship Gemini Essay)</title>
-    <link href="https://geminipulse.com/articles/ironwood-tpu7x-moe-scaling-8k-chips.html" />
-    <id>https://geminipulse.com/articles/ironwood-tpu7x-moe-scaling-8k-chips.html</id>
-    <updated>2026-11-30T17:30:00.000Z</updated>
-    <summary>On November 30, 2026, Google Cloud and TPU engineers published Part 1 of their open-source MaxText benchmark series on seventh-generation Ironwood (TPU7x) silicon—holding DeepSeek-V3 671B, C4 tokens, a 16,384-sequence global batch, and a 3.6 log-perplexity target fixed across 2,048, 4,096, and 8,192 chips to measure real wall-clock time-to-train, 56% EMFU, and the quantized-collective tricks that cut step time by 31%.</summary>
+    <title>Gemini API Changelog (Dec 1, 2026): Gemini 4 Carbon &amp; Gemini 4 Argon Standard Paid-Tier Pricing Takes Effect. (Flagship Gemini Essay)</title>
+    <link href="https://geminipulse.com/articles/gemini-4-carbon-argon-standard-pricing.html" />
+    <id>https://geminipulse.com/articles/gemini-4-carbon-argon-standard-pricing.html</id>
+    <updated>2026-12-01T12:00:00.000Z</updated>
+    <summary>Effective December 1, 2026: The Gemini API introductory pricing window for gemini-4-carbon and gemini-4-argon concluded on November 30, activating standard paid-tier rates of $4.00 per 1M input tokens, $20.00 per 1M output tokens (including thinking tokens), and $0.20 per 1M cached input tokens alongside Batch, Flex, and Priority rates.</summary>
   </entry>
 
   <entry>
-    <title>Google Cloud November AI Infrastructure Wave: TPU 8tx &amp; 8i Max, TPU Sync, Cloud Pathways GA, GKE Dynamic Slicing &amp; Agent Substrate 1.0 GA. (Flagship Gemini Essay)</title>
-    <link href="https://geminipulse.com/articles/google-cloud-november-ai-infra-tpu8.html" />
-    <id>https://geminipulse.com/articles/google-cloud-november-ai-infra-tpu8.html</id>
-    <updated>2026-11-30T17:00:00.000Z</updated>
-    <summary>Google Cloud’s November AI infrastructure roundup details TPU 8tx confidential inference/fine-tuning, dual-die TPU 8i Max (384 GB HBM at 17.2 TB/s), open-source TPU Sync (-90% KV transfer/TTFT), Cloud Pathways GA on GKE, optical dynamic TPU slicing up to 8,000 chips, and CNCF-accepted Agent Substrate 1.0 GA (&lt;500 ms restore).</summary>
-  </entry>
-
-  <entry>
-    <title>Google Cloud Extends Gemini Platform Agent Governance to GKE: Sidecar-Less L7 Agent Gateway, SPIFFE Identities &amp; Model Armor. (Flagship Gemini Essay)</title>
-    <link href="https://geminipulse.com/articles/gke-gemini-agent-governance-gateway.html" />
-    <id>https://geminipulse.com/articles/gke-gemini-agent-governance-gateway.html</id>
-    <updated>2026-11-30T17:00:00.000Z</updated>
-    <summary>Google Cloud brings unified Agent Identity, Agent Registry, GCPAgentGateway, GCPAuthzPolicy, Model Armor GCPExtensionBinding, and GCPEgressPolicy to Google Kubernetes Engine—offering governed ingress and egress in Preview plus sidecar-less east-west L7 namespace proxies in Gated Preview.</summary>
-  </entry>
-
-  <entry>
-    <title>Google Antigravity Lead Varun Mohan Details How 100,000+ Daily Googlers Run Bidirectional Orchestrator, /swarm &amp; Remote Agents. (Flagship Gemini Essay)</title>
-    <link href="https://geminipulse.com/articles/varun-mohan-antigravity-agentic-engineering.html" />
-    <id>https://geminipulse.com/articles/varun-mohan-antigravity-agentic-engineering.html</id>
-    <updated>2026-11-30T17:00:00.000Z</updated>
-    <summary>Google Antigravity lead Varun Mohan shares internal adoption and architecture details on the Google Official Blog—highlighting 100,000+ Googlers building daily with Antigravity and Gemini 4, why Orchestrator avoids static turn-1 model routers to hit near-Carbon Terminal-Bench 4.0 accuracy 19% faster with 24% less quota, and how Remote Agents and 50+ Plugin Marketplace integrations reshape software engineering.</summary>
-  </entry>
-
-  <entry>
-    <title>Google Research Open-Sources GenFocal (Nature Machine Intelligence): Rectified Flow + Conditional Diffusion for 25 km Climate Risk Downscaling. (Flagship Gemini Essay)</title>
-    <link href="https://geminipulse.com/articles/google-research-genfocal-climate-downscaling.html" />
-    <id>https://geminipulse.com/articles/google-research-genfocal-climate-downscaling.html</id>
-    <updated>2026-11-30T19:25:53.000Z</updated>
-    <summary>Google Research publishes GenFocal in Nature Machine Intelligence and open-sources its code, checkpoints, and Google Cloud ensembles—combining rectified flow and conditional diffusion to map ~150 km global climate simulations into 2-hourly ~25 km regional weather trajectories without calendar-date pairing.</summary>
+    <title>Google Cloud Launches Borderless Context Sets for Cross-Cloud Gemini Enterprise Agents &amp; Reports 319% Gemini SecOps ROI. (Flagship Gemini Essay)</title>
+    <link href="https://geminipulse.com/articles/bigquery-borderless-context-secops-roi.html" />
+    <id>https://geminipulse.com/articles/bigquery-borderless-context-secops-roi.html</id>
+    <updated>2026-12-01T17:00:00.000Z</updated>
+    <summary>Google Cloud details Knowledge Catalog context sets linking Snowflake semantic views and Databricks metric views to federated BigQuery Lakehouse tables for Gemini Enterprise agents, alongside new IDC and Omdia reports citing 319% ROI and under-30-minute autonomous Threat Hunt and Detection Engineering agents in Google SecOps.</summary>
   </entry>
 
   <entry>

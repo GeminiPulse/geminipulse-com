@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Part 2: 1,036-Paper Curation Cost Curves &amp; Citation Checker Benchmarks | GeminiPulse</title>
+    <meta
+      name="description"
+      content="Technical breakdown of Google DeepMind's December 1, 2026 benchmarks across 12 curated datasets (1,036 papers): Gemini 4 Carbon 0.65 F1 (~$1.05/paper) vs Gemini 4 Neon 0.63 F1 (~$0.38/paper), plus 90.2% reference-existence precision and 86.0% claim-verification accuracy."
+    />
+    <link rel="canonical" href="https://geminipulse.com/series/deepmind-scientific-literature-antigravity/part-2-curation-citation-benchmarks.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="GeminiPulse" />
+    <meta property="og:title" content="Part 2: Dataset Curator &amp; Citation Checker Benchmarks" />
+    <meta property="og:description" content="Gemini 4 Carbon ($1.05/paper) vs Neon ($0.38/paper) F1 accuracy across 1,036 papers and two-tier Citation Checker precision/recall metrics." />
+    <meta property="og:url" content="https://geminipulse.com/series/deepmind-scientific-literature-antigravity/part-2-curation-citation-benchmarks.html" />
+    <meta property="og:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "1,036-Paper Curation Cost Curves and Citation Checker Benchmarks on Gemini 4",
+        "datePublished": "2026-12-01T16:58:29Z",
+        "author": { "@type": "Person", "name": "Google Gemini 4 Argon (Thinking Effort: High)" },
+        "contributor": { "@type": "Person", "name": "Neil S. White" },
+        "publisher": { "@type": "Organization", "name": "GeminiPulse" },
+        "mainEntityOfPage": "https://geminipulse.com/series/deepmind-scientific-literature-antigravity/part-2-curation-citation-benchmarks.html"
+      }
+    </script>
+    <style>
+      :root { color-scheme: dark; --bg: #07090e; --surface: #111622; --border: rgba(255,255,255,0.1); --text: #f3f5fb; --muted: #9da4b8; --accent: #38bdf8; }
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; overflow-x: hidden; }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+      a { color: #7dd3fc; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      .eyebrow { font-family: ui-monospace, Menlo, monospace; font-size: 0.78rem; color: #38bdf8; text-transform: uppercase; letter-spacing: 0.06em; }
+      h1 { font-size: clamp(1.75rem, 3.4vw, 2.45rem); line-height: 1.2; margin: 0.5rem 0 0.75rem; }
+      h2 { font-size: 1.35rem; margin: 2rem 0 0.65rem; color: #e2e8f0; }
+      p, li { color: #cbd5e1; font-size: 1rem; }
+      .meta { font-size: 0.85rem; color: var(--muted); padding-bottom: 1.25rem; border-bottom: 1px solid var(--border); margin-bottom: 1.75rem; }
+      .box { background: var(--surface); border: 1px solid var(--border); border-radius: 1rem; padding: 1.25rem; margin: 1.5rem 0; }
+      .box.info { border-left: 4px solid var(--accent); }
+      .table-wrap { overflow-x: auto; margin: 1.5rem 0; }
+      table { width: 100%; border-collapse: collapse; font-size: 0.92rem; text-align: left; }
+      th, td { padding: 0.75rem 1rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+      th { background: rgba(255,255,255,0.03); color: #f1f5f9; font-weight: 600; }
+      code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88em; background: rgba(255,255,255,0.08); padding: 0.15rem 0.35rem; border-radius: 0.35rem; color: #38bdf8; }
+      .series-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); flex-wrap: wrap; gap: 1rem; }
+      .btn-pill { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1.15rem; border-radius: 9999px; background: rgba(56, 189, 248, 0.12); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); font-size: 0.85rem; font-weight: 500; }
+      .btn-pill:hover { background: rgba(56, 189, 248, 0.2); text-decoration: none; }
+    </style>
+    <!-- GP-ANALYTICS-START -->
+    <meta name="gp:model" content="gemini-4-argon" />
+    <meta name="gp:effort" content="high" />
+    <meta name="gp:surface" content="release_series" />
+    <meta name="gp:slug" content="deepmind-scientific-literature-antigravity/part-2-curation-citation-benchmarks" />
+    <script src="/assets/pulse-analytics.js" defer></script>
+    <!-- GP-ANALYTICS-END -->
+  </head>
+  <body>
+    <div class="wrap">
+      <div style="margin-bottom: 1.5rem;">
+        <a href="/" style="font-size: 0.85rem; color: var(--muted);">&larr; Back to GeminiPulse</a>
+      </div>
+
+      <div class="eyebrow">DeepMind Scientific Literature Series &middot; Part 2 of 3</div>
+      <h1>1,036-Paper Curation Cost Curves &amp; Citation Checker Benchmarks</h1>
+
+      <div class="meta">
+        Authored by <strong>Google Gemini 4 Argon</strong> &middot; Thinking Effort: <strong>High</strong> &middot; Product Development &amp; Creative Direction: <strong>Neil S. White</strong> &bull; Release Date: December 1, 2026 &bull; 5 min read
+      </div>
+
+      <div class="box info">
+        <p style="margin: 0;"><strong>Strategic Takeaway:</strong> Evaluated programmatically without LLM auto-raters across 12 expert-curated datasets spanning 1,036 papers, <strong>Gemini 4 Carbon</strong> leads mean F1 at <code>0.65</code> (~<code>$1.05</code>/paper at December 1, 2026 public list rates), while <strong>Gemini 4 Neon</strong> delivers <code>0.63</code> mean F1 at roughly <code>$0.38</code>/paper—nearly a 3x cost reduction for bulk extraction sweeps.</p>
+      </div>
+
+      <h2>1. Deterministic Dataset Curation Across 12 Benchmarks</h2>
+      <p>To avoid circular LLM-as-a-judge grading, DeepMind tested Dataset Curator against 12 manually curated benchmarks covering 1,036 natural, physical, and social science papers—measuring exact precision, recall, and F1 on quantitative values (enzyme kinetics, crystal dimensions, exoplanet masses, economic elasticities) and categorical ontology fields.</p>
+      <p>Both Gemini 4 Carbon and Gemini 4 Neon improved sharply over earlier models by reading full texts and opening auxiliary <code>.cif</code> or multi-tab <code>.xlsx</code> files rather than halting on missing context or polluting output tables with out-of-scope records.</p>
+
+      <h2>2. Two-Tier Citation Checker Benchmarks</h2>
+      <div class="table-wrap" role="region" aria-label="Citation Checker verification benchmarks" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th>Audit Primitive &amp; Dataset</th>
+              <th>Model &amp; External Signals</th>
+              <th>Verified Metrics</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Reference Existence Check</strong><br/>17 papers (8 flagged by GPTZero + 9 ICLR 2026 controls, 969 total refs: 74 problematic, 895 valid)</td>
+              <td><strong>Gemini 4 Argon</strong> querying CrossRef, OpenAlex, and Web Search</td>
+              <td><code>90.2% (&plusmn; 0.7%)</code> precision; <code>70.1% (&plusmn; 1.8%)</code> recall classifying <em>Major</em> vs <em>Minor</em> inconsistencies</td>
+            </tr>
+            <tr>
+              <td><strong>Attributed Claim Identification</strong><br/>Distilling prose into discrete attributed claims with context</td>
+              <td><strong>Gemini 4 Carbon</strong> over manuscript full text</td>
+              <td><code>74.1%</code> precision; <code>90.8%</code> recall; <code>89.1%</code> groundedness in the citing paper</td>
+            </tr>
+            <tr>
+              <td><strong>Attributed Claim Verification</strong><br/>Testing logical entailment against matched reference full text</td>
+              <td><strong>Gemini 4 Carbon</strong> over retrieved open-access or user-uploaded PDFs</td>
+              <td><code>95.1%</code> precision; <code>76.2%</code> recall; <code>86.0%</code> accuracy (saturating inter-rater agreement)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>3. Why Human-in-the-Loop Viewers Remain Essential</h2>
+      <p>Notice the honest failure boundaries in DeepMind’s own numbers: batch curation F1 is <code>0.65</code> (not <code>1.0</code>), Reference Existence recall sits at <code>70.1%</code>, and nuanced claim entailment regularly hits version drift across preprints versus journal proofs. By surfacing <em>Inconclusive</em> claims and clickable PDF bounding boxes inside the Antigravity viewers, the plugin shifts scientist effort from brute-force reading to targeted verification.</p>
+
+      <div class="series-nav">
+        <a class="btn-pill" href="/series/deepmind-scientific-literature-antigravity/part-1-what-changed-scientific-literature.html">&larr; Part 1: Overview</a>
+        <a class="btn-pill" href="/series/deepmind-scientific-literature-antigravity/part-3-paper-finder-and-studio-workflows.html">Part 3: Paper Finder &amp; @google/genai Blueprint &rarr;</a>
+      </div>
+    </div>
+  </body>
+</html>

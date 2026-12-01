@@ -24,6 +24,85 @@ export const PULSE_INTELLIGENCE_FEED = [
     labLabel: 'Neon Studio [DEMO] →',
   },
   {
+    id: 'pulse-deepmind-scientific-literature-antigravity',
+    title: 'Google DeepMind Launches Scientific Literature Plugin for Google Antigravity: Dataset Curator, Citation Checker & Paper Finder',
+    tldr: 'Published December 1, 2026: Google DeepMind introduces the Scientific Literature Plugin on Google Antigravity with Dataset Curator (0.65 mean F1 at ~$1.05/paper on Gemini 4 Carbon and 0.63 F1 at ~$0.38/paper on Gemini 4 Neon across 1,036 papers), Citation Checker (90.2% reference-existence precision on Gemini 4 Argon and 86.0% claim-verification accuracy on Carbon), and rate-limit-aware Paper Finder.',
+    summary:
+      'Published December 1, 2026 (16:58 UTC) on the Google DeepMind Blog (Anoushka Mazumdar, Lindsay Willmore, Taylan Cemgil, and Johannes Welbl; Science on Google Antigravity whitepaper): (1) Dataset Curator & Curated Dataset Viewer—dispatches parallel Antigravity subagents across open-access PDFs, figures, and .xlsx/.cif supplements to extract normalized measurements linked to bounding-box provenance, achieving 0.65 mean F1 (~$1.05/paper) on Gemini 4 Carbon and 0.63 F1 (~$0.38/paper) on Gemini 4 Neon across 12 expert-curated benchmarks (1,036 papers), while helping Duke Edible Atlas scale from 3,688 to 22,262 records across 11,281 species, expanding Sainsbury RefPlantNLR 85% from 481 to 891 receptors in under a week, and hitting 0.944 recall on SharkipediaBenchmark with Gemini 4 Argon; (2) Citation Checker & Citation Check Viewer—runs a two-tier manuscript audit comparing bibliography entries against CrossRef, OpenAlex, and Web Search (90.2% ± 0.7% precision and 70.1% ± 1.8% recall across 969 references on Gemini 4 Argon) and testing full-text Claim Entailment (Gemini 4 Carbon: 74.1% precision / 90.8% recall / 89.1% groundedness on Claim Identification and 95.1% precision / 76.2% recall / 86.0% accuracy on Claim Verification); and (3) Paper Finder & Deep Review—adds a script-first retrieval cascade with polite-pool OpenAlex, Unpaywall, and NCBI routing that stops cleanly at paywalls, paired with Document Review in Teamwork (Antigravity implementation of Google Deep Review across 16,000+ conference manuscripts).',
+    category: 'DeepMind Science & Antigravity',
+    tag: 'Google DeepMind + Antigravity',
+    modelBadge: 'Scientific Literature',
+    impactScore: '10.0 / 10',
+    date: '2026-12-01T16:58:29Z',
+    sourceLabel: 'Google DeepMind Blog: Accurate scientific data curation and citation verification with Google Antigravity (Dec 1, 2026)',
+    sourceUrl: 'https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/',
+    groundedBy: 'Google DeepMind Blog + Science on Google Antigravity Whitepaper (Dec 1, 2026)',
+    seriesUrl: '/series/deepmind-scientific-literature-antigravity/part-1-what-changed-scientific-literature.html',
+    seriesLabel: '3-Part Series →',
+    labUrl: '/labs/gemini-scientific-literature-studio.html',
+    labLabel: 'Literature Studio [DEMO] →',
+  },
+  {
+    id: 'pulse-deepmind-cellgemma-e4b',
+    title: 'Google DeepMind Releases Open Apache 2.0 CellGemma (Gemma 4 E4B) for Single-Cell Drug & CRISPR Response Prediction',
+    tldr: 'Published December 1, 2026: Google DeepMind releases CellGemma (google/cellgemma-e4b, Apache 2.0) built on Gemma 4 E4B and trained on 564M+ cell states—beating population averages across all 32 gene-perturbation benchmarks at one-sixth the size of last year’s 27B model and identifying drugs in wet-lab tests that sensitize resistant thyroid cancer cells to GPNMB CAR T therapy.',
+    summary:
+      'Published December 1, 2026 (17:00 UTC) across Google DeepMind and the Google Official Blog (Shekoofeh Azizi and Joelle Barral; technical report cellgemma-report.pdf; weights at huggingface.co/google/cellgemma-e4b and interactive Hugging Face Space, Google Colab, and Google AI Studio): built on the lightweight Gemma 4 E4B architecture so academic and biotech labs can run large virtual screens on a single modern workstation GPU. Trained on more than 564 million cell states spanning small-molecule drugs, cytokines, CRISPR genetic perturbations, and patient tumor datasets, CellGemma introduces three core mechanisms: ~20,000 dedicated whole-gene tokens forming compact cell sentences, molecular-structure and local protein-network context for unseen targets, and differential gene-shift prediction relative to expected baseline response. At one-sixth the size of Google’s 27B model from last year, CellGemma captures nearly 50% more true biological signal than statistical averages and is the only tested model to beat the population average across all 32 evaluations; in wet-lab validation across >1,000,000 virtual simulations (~20,000 genes x 15,000 drugs), prioritized small molecules boosted surface GPNMB expression so human GPNMB CAR T cells eliminated previously resistant thyroid tumor cells over 48 hours.',
+    category: 'Gemma 4 & DeepMind BioAI',
+    tag: 'CellGemma · Apache 2.0',
+    modelBadge: 'CellGemma (Gemma 4 E4B)',
+    impactScore: '10.0 / 10',
+    date: '2026-12-01T17:01:46Z',
+    sourceLabel: 'Google DeepMind & Official Blog: CellGemma (Dec 1, 2026)',
+    sourceUrl: 'https://deepmind.google/blog/cellgemma-predicting-cell-responses-to-help-accelerate-cancer-research/',
+    groundedBy: 'Google DeepMind Blog + cellgemma-report.pdf + Hugging Face google/cellgemma-e4b (Dec 1, 2026)',
+  },
+  {
+    id: 'pulse-gemini-4-carbon-argon-standard-pricing',
+    title: 'Gemini API Changelog (Dec 1, 2026): Gemini 4 Carbon & Gemini 4 Argon Standard Paid-Tier Pricing Takes Effect',
+    tldr: 'Effective December 1, 2026: The Gemini API introductory pricing window for gemini-4-carbon and gemini-4-argon concluded on November 30, activating standard paid-tier rates of $4.00 per 1M input tokens, $20.00 per 1M output tokens (including thinking tokens), and $0.20 per 1M cached input tokens alongside Batch, Flex, and Priority rates.',
+    summary:
+      'Published December 1, 2026 in the official Gemini API Release Notes (ai.google.dev/gemini-api/docs/changelog#12-01-2026): confirms that introductory promotional pricing for Gemini 4 Carbon (gemini-4-carbon) and Gemini 4 Argon (gemini-4-argon) ended on November 30, 2026, transitioning production paid-tier workloads to $4.00 per 1M input tokens, $20.00 per 1M output tokens (inclusive of thinking tokens), and $0.20 per 1M cached input tokens (a 95% cache read discount vs standard input), with corresponding Batch, Flex, and Priority service-tier rates. Arrives on the same December 1 cutoff day when legacy Gemini 2.5 Pro and 2.5 Flash requests automatically route to designated Gemini 3.8 Flash and 3.5 Flash-Lite successors.',
+    category: 'Gemini API Pricing & Lifecycle',
+    tag: 'Gemini API Changelog',
+    modelBadge: 'Carbon & Argon Pricing',
+    impactScore: '9.3 / 10',
+    date: '2026-12-01T12:00:00Z',
+    sourceLabel: 'Gemini API Release Notes: December 1, 2026',
+    sourceUrl: 'https://ai.google.dev/gemini-api/docs/changelog#12-01-2026',
+    groundedBy: 'Official Google AI Studio Gemini API Changelog (Dec 1, 2026)',
+  },
+  {
+    id: 'pulse-bigquery-document-ai-parse-chunk-agg',
+    title: 'Google Cloud BigQuery Ships Native Document AI (Chunk & Parse SQL) and Structured AI.AGG() GA',
+    tldr: 'Published December 1, 2026: BigQuery makes AI.CHUNK_DOCUMENT, AI.PARSE_DOCUMENT, and structured output_schema in AI.AGG() generally available—enabling serverless SQL RAG over Cloud Storage PDFs with Document AI layouts, autonomous embeddinggemma-300m columns, AI.SEARCH joins, and strongly typed STRUCT/ARRAY aggregations via gemini-4-argon.',
+    summary:
+      'Published December 1, 2026 (17:00 UTC) across two Google Cloud Data Analytics engineering launches (Joe Malone & Xiaoqiu Huang; Thomas Anchor & Alicia Williams): (1) BigQuery Document Intelligence GA—AI.CHUNK_DOCUMENT (table-valued function tuning up to 2,000-token layout-aware chunks with page boundaries) and AI.PARSE_DOCUMENT (scalar JSON extractor emitting HTML tables preserving spans plus normalized bounding-box bbox coordinates) automatically manage a project Document AI layout parser with zero idle fees, ingest Cloud Storage wildcards via end-user credentials, and pair with autonomous AI.EMBED(model => \'embeddinggemma-300m\') columns and AI.SEARCH() relational joins; and (2) BigQuery AI.AGG() GA with output_schema—adds strongly typed STRUCT and ARRAY output_schema definitions (with NOT NULL and field OPTIONS descriptions, 10,000-token per-group response cap, and token-based cost guardrails) to synthesize millions of unstructured rows using Gemini endpoints such as gemini-4-argon.',
+    category: 'BigQuery AI & Enterprise RAG',
+    tag: 'BigQuery AI GA',
+    modelBadge: 'BigQuery AI.PARSE + AI.AGG',
+    impactScore: '9.6 / 10',
+    date: '2026-12-01T17:00:00Z',
+    sourceLabel: 'Google Cloud Blog: BigQuery Document AI & AI.AGG GA (Dec 1, 2026)',
+    sourceUrl: 'https://cloud.google.com/blog/products/data-analytics/document-intelligence-in-bigquery-with-parse-chunk-and-search/',
+    groundedBy: 'Google Cloud Data Analytics Blog (2 Primary Launches, Dec 1, 2026)',
+  },
+  {
+    id: 'pulse-bigquery-borderless-context-secops-roi',
+    title: 'Google Cloud Launches Borderless Context Sets for Cross-Cloud Gemini Enterprise Agents & Reports 319% Gemini SecOps ROI',
+    tldr: 'Published December 1, 2026: Google Cloud details Knowledge Catalog context sets linking Snowflake semantic views and Databricks metric views to federated BigQuery Lakehouse tables for Gemini Enterprise agents, alongside new IDC and Omdia reports citing 319% ROI and under-30-minute autonomous Threat Hunt and Detection Engineering agents in Google SecOps.',
+    summary:
+      'Published December 1, 2026 (17:00 UTC) on the Google Cloud Blog (Praveen Kumar on Data Analytics; IDC & Omdia studies on Google Security Operations): (1) Borderless Context Engineering—demonstrates connecting Gemini Enterprise federated BigQuery queries (Preview) with Knowledge Catalog context sets that unify Snowflake semantic views (such as NET_SALES) and Databricks loyalty metric views over Lakehouse Iceberg REST tables, preventing multi-cloud SQL agents from inventing conflicting revenue definitions while enforcing per-user permissions; and (2) Gemini in Google Security Operations—IDC reports 319% ROI, 48% faster individual investigation tasks, and 38% overall SOC efficiency gains (handling 28.6-FTE workloads with 17.7 FTEs), while Omdia’s Technical First Look evaluates three SecOps agents—Threat Hunt (multi-day hunts cut to under 30 minutes), Detection Engineering (week-long rule reverse-engineering cut to under 30 minutes with synthetic validation), and Parser Extension (conversational UDM JavaScript generation).',
+    category: 'Enterprise Context & SecOps Agents',
+    tag: 'Cross-Cloud & SecOps',
+    modelBadge: 'Borderless Context + SecOps',
+    impactScore: '9.2 / 10',
+    date: '2026-12-01T17:00:00Z',
+    sourceLabel: 'Google Cloud Blog: Borderless Context & SecOps ROI (Dec 1, 2026)',
+    sourceUrl: 'https://cloud.google.com/blog/products/data-analytics/from-borderless-data-to-borderless-context/',
+    groundedBy: 'Google Cloud Blog + IDC & Omdia SecOps Reports (Dec 1, 2026)',
+  },
+  {
     id: 'pulse-antigravity-v2-37-cli-v1-5-21',
     title: 'Google Antigravity v2.37.0 & Antigravity CLI v1.5.21 Ship PostToolUse Redaction, Cross-Model Compaction Fix & Swarm Pagination',
     tldr: 'Released November 30 and December 1, 2026: Antigravity App v2.37.0 (4 improvements, 7 fixes) and Antigravity CLI v1.5.21 add PostToolUse overwriteResult redaction in hooks.json, fix cross-model compaction HTTP 400 thinking-signature errors, fix multi-hop GEMINI_API_KEY token inflation, harden Swarm read_board 10 KB cursor pagination, and bring mouse Copy on Select to /diff.',
@@ -1985,6 +2064,73 @@ export const GEMINI_MODEL_MATRIX = [
 
 export const STUDIO_LAB_BLUEPRINTS = [
   {
+    id: 'lab-gemini-scientific-literature-studio',
+    title: 'DeepMind Scientific Literature Studio for Antigravity [SIMULATED DEMO]',
+    badge: 'Dec 1, 2026 DeepMind Science',
+    model: 'gemini-4-carbon',
+    href: '/labs/gemini-scientific-literature-studio.html',
+    description:
+      'Interactive workbench modeling Google DeepMind’s December 1, 2026 Scientific Literature Plugin for Google Antigravity: simulate Dataset Curator batch extraction across PDFs and .xlsx/.cif supplements (Carbon 0.65 F1 at ~$1.05/paper vs Neon 0.63 F1 at ~$0.38/paper), Citation Checker two-tier CrossRef/OpenAlex + claim-entailment audits, and Paper Finder polite-pool retrieval.',
+    prompt:
+      'Simulate a 100-paper Scientific Literature extraction and citation verification run comparing Gemini 4 Carbon vs Gemini 4 Neon cost, mean F1, and Reference Existence / Claim Entailment audit classifications.',
+    tsCode: `import { GoogleGenAI } from "@google/genai";
+
+// Mirrors Google DeepMind's Dec 1, 2026 Scientific Literature Plugin workflow
+// pairing Dataset Curator schema extraction with Citation Checker verification.
+const ai = new GoogleGenAI();
+
+const literatureSchemaTask = {
+  plugin: "Scientific Literature (Science Shelf)",
+  skills: ["dataset-curator", "citation-checker", "paper-finder"],
+  targetFields: ["compound_name", "value_normalized", "unit", "verbatim_quote", "page", "bbox"],
+  databases: ["CrossRef", "OpenAlex", "Unpaywall"],
+  carbonBenchmarkF1: 0.65,
+  neonBenchmarkF1: 0.63,
+};
+
+const response = await ai.interactions.create({
+  model: "gemini-4-neon",
+  thinking_level: "high",
+  input: \`Design a two-stage Scientific Literature verification pipeline with deterministic Paper Finder retrieval and bounding-box provenance checks: \${JSON.stringify(literatureSchemaTask)}\`,
+});
+
+console.log(response.output_text);`,
+    pyCode: `import json
+
+# Simulates Dataset Curator provenance verification + Citation Checker two-tier audit
+audit_record = {
+    "paper_id": "PMC5814411",
+    "dataset_curator": {
+        "normalized_value": 42.8,
+        "unit": "Mg C ha^-1",
+        "source_location": "Table 2, page 5, row 4",
+        "bbox": [0.18, 0.41, 0.76, 0.46],
+        "provenance_verified": True,
+    },
+    "citation_checker": {
+        "reference_existence": "VALID_CROSSREF_OPENALEX",
+        "claim_entailment": "SUPPORTED",
+        "carbon_claim_verification_accuracy": 0.86,
+    },
+}
+
+print(json.dumps(audit_record, indent=2))`,
+    simulatedSteps: [
+      {
+        type: 'thought',
+        label: 'step[0] · Paper Finder Polite-Pool Retrieval & Schema Agreement',
+        detail:
+          'Resolved open-access PDF, XML, and .xlsx/.cif supplements via script-first Paper Finder cascade while honoring paywall boundaries and agreeing on normalized ontology columns.',
+      },
+      {
+        type: 'tool_call',
+        label: 'step[1] · Parallel Dataset Curator + Citation Checker Audit',
+        detail:
+          'Extracted structured values with verbatim quotes and bounding boxes for Curated Dataset Viewer, then ran CrossRef/OpenAlex existence checks (90.2% Argon precision) and full-text claim entailment (86.0% Carbon accuracy).',
+      },
+    ],
+  },
+  {
     id: 'lab-gemini-antigravity-v2-37-cli-studio',
     title: 'Antigravity v2.37.0 & CLI v1.5.21 Hooks, Compaction & Swarm Studio [SIMULATED DEMO]',
     badge: 'Dec 1, 2026 v2.37.0 + CLI v1.5.21',
@@ -3829,6 +3975,25 @@ video_turn = client.interactions.create(
 ];
 
 export const INITIAL_SHOWCASE_PROJECTS = [
+  {
+    id: 'showcase-gemini-scientific-literature-studio',
+    name: 'DeepMind Scientific Literature Studio for Antigravity [SIMULATED DEMO]',
+    creator: 'GeminiPulse Labs (Built with Google Gemini 4 Argon)',
+    provenanceBadge: 'Gemini Labs Original',
+    authorUid: 'system-gemini-4-argon',
+    category: 'Tools & Labs',
+    tagline:
+      'Interactive science workbench modeling Google DeepMind’s December 1, 2026 Scientific Literature Plugin for Antigravity: simulate Dataset Curator provenance extraction (Carbon 0.65 F1 vs Neon 0.63 F1), Citation Checker two-tier audits, and Paper Finder polite-pool retrieval.',
+    models: ['gemini-4-carbon', 'gemini-4-neon', 'gemini-4-argon'],
+    architectureHighlight:
+      'Gemini Labs Original (/labs/gemini-scientific-literature-studio.html): [SIMULATED DEMO] Models 1,036-paper Dataset Curator cost/F1 curves ($1.05 Carbon vs $0.38 Neon), CrossRef/OpenAlex Reference Existence, and full-text Claim Entailment.',
+    url: '/labs/gemini-scientific-literature-studio.html',
+    upvotes: 1,
+    verifiedByGemini: true,
+    featured: true,
+    status: 'published',
+    createdAt: '2026-12-01T16:58:29Z',
+  },
   {
     id: 'showcase-gemini-antigravity-v2-37-cli-studio',
     name: 'Antigravity v2.37.0 & CLI v1.5.21 Hooks & Compaction Studio [SIMULATED DEMO]',
@@ -6215,6 +6380,23 @@ export const GET_STARTED_WITH_GEMINI_TRACKS = [
 ];
 
 export const GEMINI_VIDEO_SHOWCASE = [
+  {
+    id: 'vid-deepmind-cellgemma-drug-simulation',
+    videoId: 'OMJP67YRNXc',
+    featuredOfTheDay: false,
+    category: 'DeepMind BioAI & Gemma 4',
+    badge: 'OFFICIAL GOOGLE DEEPMIND • DEC 1, 2026',
+    title: 'CellGemma: Simulating how cells respond to drugs',
+    creatorName: 'Google DeepMind',
+    creatorHandle: '@GoogleDeepMind',
+    creatorUrl: 'https://www.youtube.com/@googledeepmind',
+    watchUrl: 'https://www.youtube.com/watch?v=OMJP67YRNXc',
+    thumbnailUrl: 'https://i.ytimg.com/vi/OMJP67YRNXc/hqdefault.jpg',
+    geminiSummary:
+      'Published December 1, 2026 (17:05 UTC) by Google DeepMind (@GoogleDeepMind)—official research visual explainer introducing CellGemma (Apache 2.0, built on Gemma 4 E4B), showing how single-cell perturbation modeling across 564M+ cell states identified small molecules that sensitize resistant thyroid cancer cells to GPNMB CAR T therapy.',
+    whyFeatured:
+      'Verified HTTP 200 oEmbed Dec 1 official @GoogleDeepMind launch video accompanying the open-weights CellGemma release on Hugging Face, Colab, and Google AI Studio.',
+  },
   {
     id: 'vid-matt-maher-gemini-4-neon-opus-showdown',
     videoId: 'JFKBjrSJxus',

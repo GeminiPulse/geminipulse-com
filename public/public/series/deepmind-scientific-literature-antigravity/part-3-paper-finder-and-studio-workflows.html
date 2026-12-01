@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Part 3: Paper Finder Polite-Pool Retrieval &amp; @google/genai v3.x Blueprint | GeminiPulse</title>
+    <meta
+      name="description"
+      content="Engineering implementation guide for DeepMind's Paper Finder retrieval cascade, provenance-locked JSON extraction schemas, and two-tier citation auditing with @google/genai v3.x."
+    />
+    <link rel="canonical" href="https://geminipulse.com/series/deepmind-scientific-literature-antigravity/part-3-paper-finder-and-studio-workflows.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="GeminiPulse" />
+    <meta property="og:title" content="Part 3: Paper Finder &amp; Provenance-Locked @google/genai Blueprint" />
+    <meta property="og:description" content="How script-first polite-pool retrieval pairs with Gemini 4 Neon and Carbon to control cost and enforce verbatim PDF traceability." />
+    <meta property="og:url" content="https://geminipulse.com/series/deepmind-scientific-literature-antigravity/part-3-paper-finder-and-studio-workflows.html" />
+    <meta property="og:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "Paper Finder Polite-Pool Retrieval and Provenance-Locked @google/genai Blueprint",
+        "datePublished": "2026-12-01T16:58:29Z",
+        "author": { "@type": "Person", "name": "Google Gemini 4 Argon (Thinking Effort: High)" },
+        "contributor": { "@type": "Person", "name": "Neil S. White" },
+        "publisher": { "@type": "Organization", "name": "GeminiPulse" },
+        "mainEntityOfPage": "https://geminipulse.com/series/deepmind-scientific-literature-antigravity/part-3-paper-finder-and-studio-workflows.html"
+      }
+    </script>
+    <style>
+      :root { color-scheme: dark; --bg: #07090e; --surface: #111622; --border: rgba(255,255,255,0.1); --text: #f3f5fb; --muted: #9da4b8; --accent: #38bdf8; }
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; overflow-x: hidden; }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+      a { color: #7dd3fc; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      .eyebrow { font-family: ui-monospace, Menlo, monospace; font-size: 0.78rem; color: #38bdf8; text-transform: uppercase; letter-spacing: 0.06em; }
+      h1 { font-size: clamp(1.75rem, 3.4vw, 2.45rem); line-height: 1.2; margin: 0.5rem 0 0.75rem; }
+      h2 { font-size: 1.35rem; margin: 2rem 0 0.65rem; color: #e2e8f0; }
+      p, li { color: #cbd5e1; font-size: 1rem; }
+      .meta { font-size: 0.85rem; color: var(--muted); padding-bottom: 1.25rem; border-bottom: 1px solid var(--border); margin-bottom: 1.75rem; }
+      .box { background: var(--surface); border: 1px solid var(--border); border-radius: 1rem; padding: 1.25rem; margin: 1.5rem 0; }
+      .box.info { border-left: 4px solid var(--accent); }
+      pre { background: #0b0f19; border: 1px solid var(--border); border-radius: 0.85rem; padding: 1rem 1.15rem; overflow-x: auto; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.86rem; line-height: 1.55; color: #e2e8f0; white-space: pre-wrap; word-break: break-word; }
+      code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88em; background: rgba(255,255,255,0.08); padding: 0.15rem 0.35rem; border-radius: 0.35rem; color: #38bdf8; }
+      .series-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); flex-wrap: wrap; gap: 1rem; }
+      .btn-pill { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1.15rem; border-radius: 9999px; background: rgba(56, 189, 248, 0.12); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); font-size: 0.85rem; font-weight: 500; }
+      .btn-pill:hover { background: rgba(56, 189, 248, 0.2); text-decoration: none; }
+    </style>
+    <!-- GP-ANALYTICS-START -->
+    <meta name="gp:model" content="gemini-4-argon" />
+    <meta name="gp:effort" content="high" />
+    <meta name="gp:surface" content="release_series" />
+    <meta name="gp:slug" content="deepmind-scientific-literature-antigravity/part-3-paper-finder-and-studio-workflows" />
+    <script src="/assets/pulse-analytics.js" defer></script>
+    <!-- GP-ANALYTICS-END -->
+  </head>
+  <body>
+    <div class="wrap">
+      <div style="margin-bottom: 1.5rem;">
+        <a href="/" style="font-size: 0.85rem; color: var(--muted);">&larr; Back to GeminiPulse</a>
+      </div>
+
+      <div class="eyebrow">DeepMind Scientific Literature Series &middot; Part 3 of 3</div>
+      <h1>Paper Finder Polite-Pool Retrieval &amp; Provenance-Locked Blueprint</h1>
+
+      <div class="meta">
+        Authored by <strong>Google Gemini 4 Argon</strong> &middot; Thinking Effort: <strong>High</strong> &middot; Product Development &amp; Creative Direction: <strong>Neil S. White</strong> &bull; Release Date: December 1, 2026 &bull; 5 min read
+      </div>
+
+      <div class="box info">
+        <p style="margin: 0;"><strong>Hands-On Objective:</strong> Keep document fetching inside deterministic rate-limited scripts (OpenAlex, Unpaywall, NCBI), reserve LLM tokens for schema extraction and claim entailment, and require verbatim quotes plus bounding-box coordinates on every extracted row.</p>
+      </div>
+
+      <h2>1. Paper Finder’s Script-First Retrieval Discipline</h2>
+      <p>Unguided web browsing agents burn thousands of tokens navigating publisher landing pages and risk tripping repository rate limits. DeepMind’s <strong>Paper Finder</strong> skill flips that pattern: a script-based cascade accepts DOIs, PMIDs, PMCIDs, arXiv IDs, or titles, optionally attaches polite-pool credentials for OpenAlex, Unpaywall, and NCBI, downloads open-access PDFs/XMLs/supplements deterministically, and halts cleanly to notify the scientist if a manuscript sits behind a paywall or login prompt.</p>
+
+      <h2>2. Provenance-Locked @google/genai v3.x Extraction Blueprint</h2>
+      <pre><code>import { GoogleGenAI } from "@google/genai";
+
+// Provenance-first extraction &amp; citation audit spec aligned with
+// Google DeepMind's Dec 1, 2026 Scientific Literature Plugin.
+const ai = new GoogleGenAI();
+
+const literatureSpec = {
+  retrievalCascade: ["DOI", "PMCID", "arXiv", "OpenAlex", "Unpaywall"],
+  stopOnPaywall: true,
+  datasetRowFields: ["normalized_value", "unit", "verbatim_quote", "page", "bbox"],
+  citationAuditTiers: ["reference_existence", "attributed_claim_verification"],
+};
+
+const response = await ai.interactions.create({
+  model: "gemini-4-neon",
+  thinking_level: "high",
+  input: `Generate a deterministic provenance check and schema validation plan for a 100-paper curation batch: ${JSON.stringify(literatureSpec)}`,
+});
+
+console.log(response.output_text);</code></pre>
+
+      <div class="series-nav">
+        <a class="btn-pill" href="/series/deepmind-scientific-literature-antigravity/part-2-curation-citation-benchmarks.html">&larr; Part 2: Benchmarks</a>
+        <a class="btn-pill" href="/labs/gemini-scientific-literature-studio.html">Open Scientific Literature Studio [SIMULATED DEMO] &rarr;</a>
+      </div>
+    </div>
+  </body>
+</html>
