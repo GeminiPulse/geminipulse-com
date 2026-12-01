@@ -25,6 +25,16 @@
 
 ---
 
+## 0r. 5:45 PM ET West Coast SDK & YouTube Curation Check (Round 65 — Dec 1, 2026)
+
+| Source Stream | Verification Status | Curated Finding & Action Taken |
+| :--- | :--- | :--- |
+| **YouTube Official Channel (`@googleantigravity`, `youtube.com/watch?v=3FGRgi9QxwY`, `2026-12-01T22:29:47Z`, HTTP 200 oEmbed)** | **VERIFIED NEW OFFICIAL VIDEO (`DEC 1, 2026 17:29 EST`) — FEATURED VIDEO OF THE DAY** | **`Mission Report Ep. 10 | Antigravity Updates` (`3FGRgi9QxwY`)**: Celebrates one year of Google Antigravity—covering Gemini 4 `Carbon`, `Hydrogen`, and `Neon`, `Orchestrator`, `/swarm`, the redesigned Antigravity app experience, Remote Agents, Voice mode, and CLI/SDK updates (`473s`). Added to `GEMINI_VIDEO_SHOWCASE` and promoted to `featuredOfTheDay: true` (demoted Nov 24 `7I8B7CQky0Y` to `featuredOfTheDay: false`). |
+| **YouTube Official & Creator Channels (`@googlecloudtech` `__wCl1C8ZYs` & `yWZFXxyJ8NI`, `@suryakunju` `Ypgy7hqucQ0`, HTTP 200 oEmbed)** | **VERIFIED NEW VIDEOS (`NOV 29 – DEC 1, 2026`)** | Added `@googlecloudtech`'s CodeMender Part 2 **`Configure pre-push security hooks for coding agents with CodeMender`** (`__wCl1C8ZYs`, `2026-12-01T16:21:16Z`, `.agents/skills` + `PreToolUse` `hooks.json` + `cm fix`) and Part 3 **`Build an automated secure coding loop with CodeMender`** (`yWZFXxyJ8NI`, `2026-12-01T16:20:08Z`, `cm verify` exploit sandboxes + GitHub Action PR checks), plus **AI with Surya**'s **`10 Google Antigravity Features Most People Never Turn On`** (`Ypgy7hqucQ0`, `2026-11-29T01:00:06Z`, `23.3K+` views) to `GEMINI_VIDEO_SHOWCASE`. |
+| **Official Google Blogs, Changelogs & GitHub SDKs (`blog.google/rss/`, `deepmind.google/blog/rss.xml`, `research.google/blog/rss/`, `developers.googleblog.com/rss/`, `cloudblog.withgoogle.com/rss/`, `ai.google.dev/gemini-api/docs/changelog`, `antigravity.google/docs/changelog`, `docs.cloud.google.com/vertex-ai/generative-ai/docs/release-notes`, `docs.cloud.google.com/gemini-enterprise-agent-platform/docs/release-notes`, `workspaceupdates.googleblog.com`, `firebase.blog/rss.xml`, `js-genai` `v3.6.1`, `python-genai` `v3.6.1`, `gemini-api-cli` `v0.5.0`, `gemini-cli` `v0.72.0-preview.1` patch, `antigravity-cli` `1.5.21`, `adk-python` `v2.15.1`, `adk-js` `integrations-v2.5.0`)** | **VERIFIED UP-TO-DATE (`2026-12-01 17:48 EST`)** | Preserved Round 64's Star 02 (`ε Mebsuta`, `DeepMind Scientific Literature Plugin`) as today's single Daily Flagship Essay and left `PULSE_INTELLIGENCE_FEED` unchanged (`blog.google` Dec 1 `19:00Z` Android 17/Android Drop/Photos Video Maker and `cloud.google.com/blog` `18:30Z` Cloud Next 2027 registration are non-API consumer/event updates; `gemini-cli` `v0.72.0-preview.1` `20:12Z` is a 1-PR cherry-pick preview patch; noted `agent-platform` Nov 30 SSRF security advisory for pre-Sept 2 Agent Studio web apps). |
+
+---
+
 ## 0q. 12:45 PM ET Mountain View 9 AM PT Embargo Curation Check (Round 64 — Dec 1, 2026)
 
 | Source Stream | Verification Status | Curated Finding & Action Taken |

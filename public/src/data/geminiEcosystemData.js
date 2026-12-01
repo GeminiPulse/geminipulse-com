@@ -6381,6 +6381,57 @@ export const GET_STARTED_WITH_GEMINI_TRACKS = [
 
 export const GEMINI_VIDEO_SHOWCASE = [
   {
+    id: 'vid-antigravity-mission-report-ep-10',
+    videoId: '3FGRgi9QxwY',
+    featuredOfTheDay: true,
+    category: 'Antigravity 1-Year Milestone',
+    badge: 'FEATURED VIDEO OF THE DAY • GOOGLE ANTIGRAVITY',
+    title: 'Mission Report Ep. 10 | Antigravity Updates',
+    creatorName: 'Google Antigravity',
+    creatorHandle: '@googleantigravity',
+    creatorUrl: 'https://www.youtube.com/@googleantigravity',
+    watchUrl: 'https://www.youtube.com/watch?v=3FGRgi9QxwY',
+    thumbnailUrl: 'https://i.ytimg.com/vi/3FGRgi9QxwY/hqdefault.jpg',
+    geminiSummary:
+      'Published December 1, 2026 (22:29 UTC) by Google Antigravity (@googleantigravity)—one-year anniversary Mission Report Episode 10 recapping the three Gemini 4 models (Carbon, Hydrogen, and Neon), Orchestrator, /swarm, the redesigned Antigravity app experience, Remote Agents, Voice mode, CLI and SDK updates, and ecosystem highlights.',
+    whyFeatured:
+      'Verified HTTP 200 oEmbed Dec 1 official @googleantigravity 1-year anniversary briefing uniting Gemini 4 Carbon, Hydrogen, and Neon, Orchestrator, /swarm, Remote Agents, Voice mode, and CLI/SDK updates.',
+  },
+  {
+    id: 'vid-google-cloud-codemender-prepush-hooks',
+    videoId: '__wCl1C8ZYs',
+    featuredOfTheDay: false,
+    category: 'CodeMender & PreToolUse Hooks',
+    badge: 'OFFICIAL GOOGLE CLOUD TECH • DEC 1, 2026',
+    title: 'Configure pre-push security hooks for coding agents with CodeMender',
+    creatorName: 'Google Cloud Tech',
+    creatorHandle: '@googlecloudtech',
+    creatorUrl: 'https://www.youtube.com/@googlecloudtech',
+    watchUrl: 'https://www.youtube.com/watch?v=__wCl1C8ZYs',
+    thumbnailUrl: 'https://i.ytimg.com/vi/__wCl1C8ZYs/hqdefault.jpg',
+    geminiSummary:
+      'Published December 1, 2026 (16:21 UTC) by Google Cloud Tech (@googlecloudtech, Aron Eidelman)—Part 2 of the CodeMender developer series showing how to define threat-modeling and test-driven skills in .agents/skills, intercept git push via PreToolUse in hooks.json, and validate local cm fix checks with unit tests before pushing.',
+    whyFeatured:
+      'Verified HTTP 200 oEmbed Dec 1 official @googlecloudtech hands-on guide wiring CodeMender cm fix into .agents/skills and PreToolUse hooks.json.',
+  },
+  {
+    id: 'vid-google-cloud-codemender-secure-loop',
+    videoId: 'yWZFXxyJ8NI',
+    featuredOfTheDay: false,
+    category: 'CodeMender Automated CI Loop',
+    badge: 'OFFICIAL GOOGLE CLOUD TECH • DEC 1, 2026',
+    title: 'Build an automated secure coding loop with CodeMender',
+    creatorName: 'Google Cloud Tech',
+    creatorHandle: '@googlecloudtech',
+    creatorUrl: 'https://www.youtube.com/@googlecloudtech',
+    watchUrl: 'https://www.youtube.com/watch?v=yWZFXxyJ8NI',
+    thumbnailUrl: 'https://i.ytimg.com/vi/yWZFXxyJ8NI/hqdefault.jpg',
+    geminiSummary:
+      'Published December 1, 2026 (16:20 UTC) by Google Cloud Tech (@googlecloudtech)—Part 3 finale demonstrating an end-to-end CodeMender secure coding loop where an agent authors a threat model, runs automated pre-push cm find and cm fix checks, escalates complex findings to isolated cm verify exploit sandboxes, and integrates with GitHub Actions pull request reviews.',
+    whyFeatured:
+      'Verified HTTP 200 oEmbed Dec 1 official @googlecloudtech finale completing the 3-part CodeMender inner-loop and cm verify sandbox workflow.',
+  },
+  {
     id: 'vid-deepmind-cellgemma-drug-simulation',
     videoId: 'OMJP67YRNXc',
     featuredOfTheDay: false,
@@ -6449,11 +6500,28 @@ export const GEMINI_VIDEO_SHOWCASE = [
       'Verified HTTP 200 oEmbed Nov 30 official @googlecloudtech release showing autonomous vulnerability scanning, verification, and patching with CodeMender.',
   },
   {
+    id: 'vid-ai-with-surya-10-antigravity-features',
+    videoId: 'Ypgy7hqucQ0',
+    featuredOfTheDay: false,
+    category: 'Antigravity Knowledge Work',
+    badge: 'CREATOR WALKTHROUGH • NOV 29, 2026',
+    title: '10 Google Antigravity Features Most People Never Turn On',
+    creatorName: 'AI with Surya',
+    creatorHandle: '@suryakunju',
+    creatorUrl: 'https://www.youtube.com/@suryakunju',
+    watchUrl: 'https://www.youtube.com/watch?v=Ypgy7hqucQ0',
+    thumbnailUrl: 'https://i.ytimg.com/vi/Ypgy7hqucQ0/hqdefault.jpg',
+    geminiSummary:
+      'Published November 29, 2026 (01:00 UTC, 23.3K+ views) by AI with Surya (@suryakunju)—walks step-by-step through ten underused Google Antigravity capabilities including Knowledge Work layout, GEMINI.md rules, /migrate-agent-settings plugin imports, multi-site browser agents, Voice mode, Workspace Marketplace Slides, /generative_ui, checker agents, Remote Control, and scheduled automations.',
+    whyFeatured:
+      'Verified HTTP 200 oEmbed creator tutorial (23.3K+ views) showcasing Knowledge Work, /migrate-agent-settings, /generative_ui, Voice mode, and Remote Control.',
+  },
+  {
     id: 'vid-peter-yang-antigravity-neon-17min',
     videoId: '7I8B7CQky0Y',
-    featuredOfTheDay: true,
+    featuredOfTheDay: false,
     category: 'Antigravity & Gemini 4 Neon',
-    badge: 'FEATURED VIDEO OF THE DAY • CREATOR DEEP-DIVE',
+    badge: 'CREATOR DEEP-DIVE • PETER YANG',
     title: 'Learn 95% of Google Antigravity in 17 Minutes (with Gemini 4 Neon)',
     creatorName: 'Peter Yang',
     creatorHandle: '@PeterYangYT',
