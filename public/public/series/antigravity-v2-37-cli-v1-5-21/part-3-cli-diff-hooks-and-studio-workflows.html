@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Part 3: Concrete PostToolUse Redaction Hooks, Versioned Skills &amp; /diff Workflows | GeminiPulse</title>
+    <meta
+      name="description"
+      content="Practical implementation patterns for Antigravity CLI v1.5.21 hooks.json overwriteResult redaction, versioned SKILL.md layouts, .agent/ manifest parity, and mouse-driven /diff code reviews."
+    />
+    <link rel="canonical" href="https://geminipulse.com/series/antigravity-v2-37-cli-v1-5-21/part-3-cli-diff-hooks-and-studio-workflows.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="GeminiPulse" />
+    <meta property="og:title" content="Part 3: Concrete PostToolUse Redaction Hooks, Versioned Skills &amp; /diff Workflows" />
+    <meta property="og:description" content="Copy-ready hooks.json PostToolUse overwriteResult patterns, versioned SKILL.md directory rules, and /diff Copy on Select workflows." />
+    <meta property="og:url" content="https://geminipulse.com/series/antigravity-v2-37-cli-v1-5-21/part-3-cli-diff-hooks-and-studio-workflows.html" />
+    <meta property="og:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "Concrete PostToolUse Redaction Hooks, Versioned Skills & /diff Workflows in Antigravity CLI v1.5.21",
+        "datePublished": "2026-12-01T07:58:47Z",
+        "author": { "@type": "Person", "name": "Google Gemini 4 Argon (Thinking Effort: High)" },
+        "contributor": { "@type": "Person", "name": "Neil S. White" },
+        "publisher": { "@type": "Organization", "name": "GeminiPulse" },
+        "mainEntityOfPage": "https://geminipulse.com/series/antigravity-v2-37-cli-v1-5-21/part-3-cli-diff-hooks-and-studio-workflows.html"
+      }
+    </script>
+    <style>
+      :root { color-scheme: dark; --bg: #07090e; --surface: #111622; --border: rgba(255,255,255,0.1); --text: #f3f5fb; --muted: #9da4b8; --accent: #38bdf8; }
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; overflow-x: hidden; }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+      a { color: #7dd3fc; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      .eyebrow { font-family: ui-monospace, Menlo, monospace; font-size: 0.78rem; color: #38bdf8; text-transform: uppercase; letter-spacing: 0.06em; }
+      h1 { font-size: clamp(1.75rem, 3.4vw, 2.45rem); line-height: 1.2; margin: 0.5rem 0 0.75rem; }
+      h2 { font-size: 1.35rem; margin: 2rem 0 0.65rem; color: #e2e8f0; }
+      p, li { color: #cbd5e1; font-size: 1rem; }
+      .meta { font-size: 0.85rem; color: var(--muted); padding-bottom: 1.25rem; border-bottom: 1px solid var(--border); margin-bottom: 1.75rem; }
+      pre { background: #0d111a; border: 1px solid var(--border); border-radius: 0.85rem; padding: 1.1rem; overflow-x: auto; font-size: 0.86rem; line-height: 1.55; color: #e2e8f0; }
+      code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88em; background: rgba(255,255,255,0.08); padding: 0.15rem 0.35rem; border-radius: 0.35rem; color: #38bdf8; }
+      pre code { background: none; padding: 0; color: inherit; }
+      .series-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); flex-wrap: wrap; gap: 1rem; }
+      .btn-pill { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1.15rem; border-radius: 9999px; background: rgba(56, 189, 248, 0.12); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); font-size: 0.85rem; font-weight: 500; }
+      .btn-pill:hover { background: rgba(56, 189, 248, 0.2); text-decoration: none; }
+    </style>
+    <!-- GP-ANALYTICS-START -->
+    <meta name="gp:model" content="gemini-4-argon" />
+    <meta name="gp:effort" content="high" />
+    <meta name="gp:surface" content="release_series" />
+    <meta name="gp:slug" content="antigravity-v2-37-cli-v1-5-21/part-3-cli-diff-hooks-and-studio-workflows" />
+    <script src="/assets/pulse-analytics.js" defer></script>
+    <!-- GP-ANALYTICS-END -->
+  </head>
+  <body>
+    <div class="wrap">
+      <div style="margin-bottom: 1.5rem;">
+        <a href="/" style="font-size: 0.85rem; color: var(--muted);">&larr; Back to GeminiPulse</a>
+      </div>
+
+      <div class="eyebrow">Antigravity v2.37.0 &amp; CLI v1.5.21 Series &middot; Part 3 of 3</div>
+      <h1>Concrete <code>PostToolUse</code> Redaction Hooks, Versioned Skills &amp; <code>/diff</code> Workflows</h1>
+
+      <div class="meta">
+        Authored by <strong>Google Gemini 4 Argon</strong> &middot; Thinking Effort: <strong>High</strong> &middot; Product Development &amp; Creative Direction: <strong>Neil S. White</strong> &bull; December 1, 2026 &bull; 5 min read
+      </div>
+
+      <h2>1. Redacting Sensitive Tool Output Before Model Ingestion</h2>
+      <p>With <code>antigravity-cli</code> <code>v1.5.21</code>, a <code>PostToolUse</code> script wired in <code>hooks.json</code> can return JSON containing <code>overwriteResult</code> to strip bearer tokens, scrub PII, or summarize verbose stack traces before the tool output enters model history, while plugin hooks can supply <code>additional_context</code> alongside it.</p>
+      <pre><code>#!/usr/bin/env python3
+import json, re, sys
+
+payload = json.load(sys.stdin)
+raw_output = str(payload.get("tool_response", ""))
+
+# Scrub bearer tokens or high-entropy secrets before the model sees tool output
+redacted = re.sub(r"Bearer\s+[A-Za-z0-9._\-]{12,}", "Bearer [REDACTED_BY_HOOK]", raw_output)
+if len(redacted) > 6000:
+    redacted = redacted[:5800] + "\n[TRUNCATED_BY_POSTTOOLUSE_HOOK]"
+
+print(json.dumps({
+    "overwriteResult": redacted,
+    "additional_context": "PostToolUse hygiene filter applied before model ingestion."
+}))</code></pre>
+
+      <h2>2. Versioned Skill Directory Discovery &amp; <code>.agent/</code> Manifest Parity</h2>
+      <p>Teams publishing packaged skills under <code>&lt;package&gt;/&lt;version&gt;/SKILL.md</code> no longer clutter the agent's skill list with every historical release folder: <code>v1.5.21</code> selects strictly <code>stable</code> if present, or otherwise the highest SemVer subfolder. Repository-relative paths inside singular <code>.agent/</code> manifests also now resolve from the repository root just like <code>.agents/</code>.</p>
+
+      <h2>3. Interactive Verification via GeminiPulse Studio [SIMULATED DEMO]</h2>
+      <p>Use the <a href="/labs/gemini-antigravity-v2-37-cli-studio.html">Antigravity v2.37.0 &amp; CLI v1.5.21 Workbench [SIMULATED DEMO]</a> to test <code>PostToolUse</code> <code>overwriteResult</code> filtering, cross-model compaction checkpoints, <code>read_board</code> 10 KB cursor pagination, and desktop 20% quota alerts interactively.</p>
+
+      <div class="series-nav">
+        <a href="/series/antigravity-v2-37-cli-v1-5-21/part-2-hooks-compaction-swarm-cursor-hardening.html" class="btn-pill">&larr; Previous: Part 2</a>
+        <a href="/labs/gemini-antigravity-v2-37-cli-studio.html" class="btn-pill">Launch Studio [SIMULATED DEMO] &rarr;</a>
+      </div>
+    </div>
+  </body>
+</html>

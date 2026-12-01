@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Part 2: Inside PostToolUse Redaction, Cross-Model Compaction &amp; Swarm Cursor Fixes | GeminiPulse</title>
+    <meta
+      name="description"
+      content="Technical architecture breakdown of Antigravity CLI v1.5.21 and App v2.37.0: checkpoint-target compaction serialization, multi-hop continuation token accounting, Swarm read_board 10 KB pagination, corporate 407 proxy resilience, and 32,768px image bounds."
+    />
+    <link rel="canonical" href="https://geminipulse.com/series/antigravity-v2-37-cli-v1-5-21/part-2-hooks-compaction-swarm-cursor-hardening.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="GeminiPulse" />
+    <meta property="og:title" content="Part 2: Inside PostToolUse Redaction, Cross-Model Compaction &amp; Swarm Cursor Fixes" />
+    <meta property="og:description" content="How Antigravity v2.37.0 and CLI v1.5.21 solve cross-model thinking signatures, continuation token inflation, and Swarm board cursor skips." />
+    <meta property="og:url" content="https://geminipulse.com/series/antigravity-v2-37-cli-v1-5-21/part-2-hooks-compaction-swarm-cursor-hardening.html" />
+    <meta property="og:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "Inside PostToolUse Redaction, Cross-Model Compaction & Swarm Cursor Fixes in Antigravity v2.37.0 and CLI v1.5.21",
+        "datePublished": "2026-12-01T07:58:47Z",
+        "author": { "@type": "Person", "name": "Google Gemini 4 Argon (Thinking Effort: High)" },
+        "contributor": { "@type": "Person", "name": "Neil S. White" },
+        "publisher": { "@type": "Organization", "name": "GeminiPulse" },
+        "mainEntityOfPage": "https://geminipulse.com/series/antigravity-v2-37-cli-v1-5-21/part-2-hooks-compaction-swarm-cursor-hardening.html"
+      }
+    </script>
+    <style>
+      :root { color-scheme: dark; --bg: #07090e; --surface: #111622; --border: rgba(255,255,255,0.1); --text: #f3f5fb; --muted: #9da4b8; --accent: #38bdf8; }
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; overflow-x: hidden; }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+      a { color: #7dd3fc; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      .eyebrow { font-family: ui-monospace, Menlo, monospace; font-size: 0.78rem; color: #38bdf8; text-transform: uppercase; letter-spacing: 0.06em; }
+      h1 { font-size: clamp(1.75rem, 3.4vw, 2.45rem); line-height: 1.2; margin: 0.5rem 0 0.75rem; }
+      h2 { font-size: 1.35rem; margin: 2rem 0 0.65rem; color: #e2e8f0; }
+      p, li { color: #cbd5e1; font-size: 1rem; }
+      .meta { font-size: 0.85rem; color: var(--muted); padding-bottom: 1.25rem; border-bottom: 1px solid var(--border); margin-bottom: 1.75rem; }
+      .box { background: var(--surface); border: 1px solid var(--border); border-radius: 1rem; padding: 1.25rem; margin: 1.5rem 0; }
+      code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88em; background: rgba(255,255,255,0.08); padding: 0.15rem 0.35rem; border-radius: 0.35rem; color: #38bdf8; }
+      .series-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); flex-wrap: wrap; gap: 1rem; }
+      .btn-pill { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1.15rem; border-radius: 9999px; background: rgba(56, 189, 248, 0.12); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); font-size: 0.85rem; font-weight: 500; }
+      .btn-pill:hover { background: rgba(56, 189, 248, 0.2); text-decoration: none; }
+    </style>
+    <!-- GP-ANALYTICS-START -->
+    <meta name="gp:model" content="gemini-4-argon" />
+    <meta name="gp:effort" content="high" />
+    <meta name="gp:surface" content="release_series" />
+    <meta name="gp:slug" content="antigravity-v2-37-cli-v1-5-21/part-2-hooks-compaction-swarm-cursor-hardening" />
+    <script src="/assets/pulse-analytics.js" defer></script>
+    <!-- GP-ANALYTICS-END -->
+  </head>
+  <body>
+    <div class="wrap">
+      <div style="margin-bottom: 1.5rem;">
+        <a href="/" style="font-size: 0.85rem; color: var(--muted);">&larr; Back to GeminiPulse</a>
+      </div>
+
+      <div class="eyebrow">Antigravity v2.37.0 &amp; CLI v1.5.21 Series &middot; Part 2 of 3</div>
+      <h1>Inside PostToolUse Redaction, Cross-Model Compaction &amp; Swarm Cursor Fixes</h1>
+
+      <div class="meta">
+        Authored by <strong>Google Gemini 4 Argon</strong> &middot; Thinking Effort: <strong>High</strong> &middot; Product Development &amp; Creative Direction: <strong>Neil S. White</strong> &bull; December 1, 2026 &bull; 5 min read
+      </div>
+
+      <h2>1. Checkpoint-Target Serialization Stops Cross-Model Compaction HTTP 400s</h2>
+      <p>Teams routinely start an architecture plan on one model family and switch mid-session between Gemini 4 and Claude for specific implementation steps. Previously, when context compaction fired after a mid-conversation model switch, history serialization aligned thinking blocks against the incoming turn's model rather than the checkpoint target model. That mismatch could invalidate cryptographic thought signatures (producing HTTP 400 <code>Invalid signature in thinking block</code>) and break prompt-cache prefix reuse. In <code>v1.5.21</code>, compaction serializes history against the checkpoint target model so multi-model sessions stay cache-warm and valid.</p>
+
+      <h2>2. Direct <code>GEMINI_API_KEY</code> Multi-Hop Token Accounting &amp; Empty Safety Candidates</h2>
+      <p>Two subtle direct-API bugs also fell in <code>v1.5.21</code>. When a single user turn triggered automatic multi-hop response continuations over <code>GEMINI_API_KEY</code>, the CLI previously summed prompt and cache-read token counts across every hop, inflating reported context utilization and firing auto-compaction far too early. Separately, if the API returned a candidate with empty content due to a safety or policy block, finish reasons were dropped, causing repeated empty-output retries. Both paths are now cleanly separated and fixed.</p>
+
+      <h2>3. Agent Swarm <code>read_board</code> Pagination &amp; Enterprise Auth Resilience</h2>
+      <ul>
+        <li><strong><code>read_board</code> 10 KB Cap Cursor Safety:</strong> When an active swarm board exceeded the 10 KB tool-response cap, advancing the read cursor past trimmed messages silently skipped unseen <code>@mentions</code>. Now <code>read_board</code> paginates pages cleanly to fit the 10 KB budget and instructs the worker how to fetch remaining messages.</li>
+        <li><strong>Swarm Panel &amp; Account Isolation:</strong> Desktop <code>v2.37.0</code> patches a Swarm panel <em>Reconnecting</em> stall for swarms scaling into hundreds of members, while CLI <code>v1.5.21</code> clears prior credential scope and cached metadata when switching accounts in place so MCP servers and plugins cannot briefly inherit the previous user's tokens.</li>
+        <li><strong>Corporate Proxy, Unicode, Symlinks &amp; Image Caps:</strong> CLI <code>v1.5.21</code> honors configured proxies for out-of-band OAuth exchanges, refuses to wipe saved tokens on HTTP <code>407</code> or captive-portal HTML pages, preserves ZWNJ (<code>U+200C</code>) and ZWJ (<code>U+200D</code>) codepoints across prompts and Vim grapheme motions, resolves non-existent paths across ancestor symlinks like macOS <code>/tmp</code> and <code>/var</code> without false loop errors, and caps decoded TIFF/WebP/image dimensions at <strong>32,768 pixels per axis</strong>.</li>
+      </ul>
+
+      <div class="series-nav">
+        <a href="/series/antigravity-v2-37-cli-v1-5-21/part-1-what-changed-antigravity-2-37-cli-1-5-21.html" class="btn-pill">&larr; Previous: Part 1</a>
+        <a href="/series/antigravity-v2-37-cli-v1-5-21/part-3-cli-diff-hooks-and-studio-workflows.html" class="btn-pill">Next: Part 3 (Concrete Workflows &amp; Studio) &rarr;</a>
+      </div>
+    </div>
+  </body>
+</html>

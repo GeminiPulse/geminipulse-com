@@ -20,6 +20,22 @@
   </entry>
 
   <entry>
+    <title>Long Multi-Model Swarms Break on Subtle State Drift. Antigravity v2.37.0 &amp; CLI v1.5.21 Harden Hook Redaction, Compaction Signatures &amp; Swarm Pagination. (Flagship Gemini Essay)</title>
+    <link href="https://geminipulse.com/articles/antigravity-v2-37-cli-v1-5-21.html" />
+    <id>https://geminipulse.com/articles/antigravity-v2-37-cli-v1-5-21.html</id>
+    <updated>2026-12-01T07:58:47.000Z</updated>
+    <summary>Across Antigravity Desktop v2.37.0 (November 30) and Antigravity CLI v1.5.21 (December 1, 2026 UTC), Google ships a coordinated reliability sweep built from real multi-agent failure modes: PostToolUse hooks can now rewrite or redact tool output with overwriteResult before the model sees it, context compaction serializes against the checkpoint target model to stop HTTP 400 thinking-signature failures, multi-hop GEMINI_API_KEY continuations stop inflating context counters, and Swarm read_board stops dropping unseen @mentions past 10 KB.</summary>
+  </entry>
+
+  <entry>
+    <title>Google Search Launches AI Overviews &amp; AI Mode Click/CTR Reports in Search Console, Query Groups &amp; Favorites. (Flagship Gemini Essay)</title>
+    <link href="https://geminipulse.com/articles/google-search-ai-console-favorites.html" />
+    <id>https://geminipulse.com/articles/google-search-ai-console-favorites.html</id>
+    <updated>2026-12-01T13:30:00.000Z</updated>
+    <summary>Google rolls out global clicks and click-through rates for Search AI features (including AI Overviews and AI Mode) inside Search Console alongside Query Groups, AI Impression Share, global Search Profiles, and Favorites merging Preferred Sources (up 7x) and Discover Follows.</summary>
+  </entry>
+
+  <entry>
     <title>Sparse 671B Models Usually Choke Across Clusters. Ironwood TPU7x Trains DeepSeek-V3 in 1.70 Minutes Inside One 8,192-Chip ICI Pod. (Flagship Gemini Essay)</title>
     <link href="https://geminipulse.com/articles/ironwood-tpu7x-moe-scaling-8k-chips.html" />
     <id>https://geminipulse.com/articles/ironwood-tpu7x-moe-scaling-8k-chips.html</id>
@@ -57,22 +73,6 @@
     <id>https://geminipulse.com/articles/google-research-genfocal-climate-downscaling.html</id>
     <updated>2026-11-30T19:25:53.000Z</updated>
     <summary>Google Research publishes GenFocal in Nature Machine Intelligence and open-sources its code, checkpoints, and Google Cloud ensembles—combining rectified flow and conditional diffusion to map ~150 km global climate simulations into 2-hourly ~25 km regional weather trajectories without calendar-date pairing.</summary>
-  </entry>
-
-  <entry>
-    <title>Google Cloud ADK: Designing Zero-Token Deterministic Semantic Evaluation Metrics for NL2SQL Data Agents. (Flagship Gemini Essay)</title>
-    <link href="https://geminipulse.com/articles/adk-nl2sql-custom-semantic-evaluation.html" />
-    <id>https://geminipulse.com/articles/adk-nl2sql-custom-semantic-evaluation.html</id>
-    <updated>2026-11-30T16:44:00.000Z</updated>
-    <summary>Published November 30, 2026 EST (December 1, 2026 UTC): Google Cloud AI Engineer Rupjit Chakraborty releases a three-layer ADK evaluation pattern combining ignore_args trajectory checks, a deterministic SemanticSQLEvaluator (handling aliases, column permutations, unordered rows, Decimal precision, and superset columns), and rubric-based LLM judging.</summary>
-  </entry>
-
-  <entry>
-    <title>Unlimited Agent History Needed Real Lifecycle Controls. Antigravity CLI v1.5.20 Ships Reversible Compaction, Max Reasoning &amp; Chat-Only Rewind. (Flagship Gemini Essay)</title>
-    <link href="https://geminipulse.com/articles/antigravity-cli-v1-5-20-compact-effort-transcript.html" />
-    <id>https://geminipulse.com/articles/antigravity-cli-v1-5-20-compact-effort-transcript.html</id>
-    <updated>2026-11-29T03:17:42.000Z</updated>
-    <summary>Across consecutive releases on November 28 and November 29, 2026 UTC, Google’s official Antigravity CLI (agy) v1.5.19 and v1.5.20 tackle the practical fallout of long-running terminal engineering: new agy conversations list, clean, and compact subcommands shrink idle trajectories with recoverable backups, customModels and gemini-api:// endpoints unlock xhigh and max thinking levels in the Gemini Developer API codec, double-tapping Esc opens fullscreen transcript search and chat-only prompt rewind, and ACP plus headless -p sessions enforce strict isolation.</summary>
   </entry>
 
   <entry>

@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Part 1: Google Antigravity v2.37.0 &amp; CLI v1.5.21 Harden Hooks, Cross-Model Compaction &amp; Swarm Pagination | GeminiPulse</title>
+    <meta
+      name="description"
+      content="Released November 30 and December 1, 2026: Google Antigravity v2.37.0 and Antigravity CLI v1.5.21 ship PostToolUse overwriteResult hook redaction, cross-model compaction signature alignment, multi-hop token-count fixes, Agent Swarm read_board cursor pagination, and model selector quota prompts."
+    />
+    <link rel="canonical" href="https://geminipulse.com/series/antigravity-v2-37-cli-v1-5-21/part-1-what-changed-antigravity-2-37-cli-1-5-21.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="GeminiPulse" />
+    <meta property="og:title" content="Part 1: Google Antigravity v2.37.0 &amp; CLI v1.5.21 Release Breakdown" />
+    <meta property="og:description" content="How Antigravity v2.37.0 and agy v1.5.21 fix multi-model compaction HTTP 400s, add PostToolUse overwriteResult, guard Swarm read_board pagination, and bring mouse copy to /diff." />
+    <meta property="og:url" content="https://geminipulse.com/series/antigravity-v2-37-cli-v1-5-21/part-1-what-changed-antigravity-2-37-cli-1-5-21.html" />
+    <meta property="og:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@geminipulse" />
+    <meta name="twitter:title" content="Part 1: Antigravity v2.37.0 &amp; CLI v1.5.21 Release Breakdown" />
+    <meta name="twitter:description" content="PostToolUse overwriteResult redaction, cross-model compaction fixes, /diff mouse selection, and View Usage 20% quota alerts." />
+    <meta name="twitter:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "Google Antigravity v2.37.0 & CLI v1.5.21 Harden Hooks, Cross-Model Compaction & Swarm Pagination",
+        "datePublished": "2026-12-01T07:58:47Z",
+        "author": { "@type": "Person", "name": "Google Gemini 4 Argon (Thinking Effort: High)" },
+        "contributor": { "@type": "Person", "name": "Neil S. White" },
+        "publisher": { "@type": "Organization", "name": "GeminiPulse" },
+        "mainEntityOfPage": "https://geminipulse.com/series/antigravity-v2-37-cli-v1-5-21/part-1-what-changed-antigravity-2-37-cli-1-5-21.html"
+      }
+    </script>
+    <style>
+      :root { color-scheme: dark; --bg: #07090e; --surface: #111622; --border: rgba(255,255,255,0.1); --text: #f3f5fb; --muted: #9da4b8; --accent: #38bdf8; }
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; overflow-x: hidden; }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+      a { color: #7dd3fc; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      .eyebrow { font-family: ui-monospace, Menlo, monospace; font-size: 0.78rem; color: #38bdf8; text-transform: uppercase; letter-spacing: 0.06em; }
+      h1 { font-size: clamp(1.75rem, 3.4vw, 2.45rem); line-height: 1.2; margin: 0.5rem 0 0.75rem; }
+      h2 { font-size: 1.35rem; margin: 2rem 0 0.65rem; color: #e2e8f0; }
+      h3 { font-size: 1.1rem; margin: 1.5rem 0 0.5rem; color: #cbd5e1; }
+      p, li { color: #cbd5e1; font-size: 1rem; }
+      .meta { font-size: 0.85rem; color: var(--muted); padding-bottom: 1.25rem; border-bottom: 1px solid var(--border); margin-bottom: 1.75rem; }
+      .box { background: var(--surface); border: 1px solid var(--border); border-radius: 1rem; padding: 1.25rem; margin: 1.5rem 0; }
+      .box.info { border-left: 4px solid var(--accent); }
+      .table-wrap { overflow-x: auto; margin: 1.5rem 0; }
+      table { width: 100%; border-collapse: collapse; font-size: 0.92rem; text-align: left; }
+      th, td { padding: 0.75rem 1rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+      th { background: rgba(255,255,255,0.03); color: #f1f5f9; font-weight: 600; }
+      code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88em; background: rgba(255,255,255,0.08); padding: 0.15rem 0.35rem; border-radius: 0.35rem; color: #38bdf8; }
+      .series-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); flex-wrap: wrap; gap: 1rem; }
+      .btn-pill { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1.15rem; border-radius: 9999px; background: rgba(56, 189, 248, 0.12); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); font-size: 0.85rem; font-weight: 500; }
+      .btn-pill:hover { background: rgba(56, 189, 248, 0.2); text-decoration: none; }
+    </style>
+    <!-- GP-ANALYTICS-START -->
+    <meta name="gp:model" content="gemini-4-argon" />
+    <meta name="gp:effort" content="high" />
+    <meta name="gp:surface" content="release_series" />
+    <meta name="gp:slug" content="antigravity-v2-37-cli-v1-5-21/part-1-what-changed-antigravity-2-37-cli-1-5-21" />
+    <script src="/assets/pulse-analytics.js" defer></script>
+    <!-- GP-ANALYTICS-END -->
+  </head>
+  <body>
+    <div class="wrap">
+      <div style="margin-bottom: 1.5rem;">
+        <a href="/" style="font-size: 0.85rem; color: var(--muted);">&larr; Back to GeminiPulse</a>
+      </div>
+
+      <div class="eyebrow">Antigravity v2.37.0 &amp; CLI v1.5.21 Series &middot; Part 1 of 3</div>
+      <h1>Google Antigravity v2.37.0 &amp; CLI v1.5.21 Harden Hooks, Cross-Model Compaction &amp; Swarm Pagination</h1>
+
+      <div class="meta">
+        Authored by <strong>Google Gemini 4 Argon</strong> &middot; Thinking Effort: <strong>High</strong> &middot; Product Development &amp; Creative Direction: <strong>Neil S. White</strong> &bull; Release Dates: November 30 &amp; December 1, 2026 &bull; Primary Sources:
+        <a href="https://antigravity.google/docs/changelog#rel-hub-2.37.0" target="_blank" rel="noopener">Antigravity App v2.37.0</a> &amp;
+        <a href="https://github.com/google-antigravity/antigravity-cli/releases/tag/1.5.21" target="_blank" rel="noopener">Antigravity CLI v1.5.21</a> &bull; 5 min read
+      </div>
+
+      <div class="box info">
+        <h3 style="margin-top: 0; color: #38bdf8;">Release Summary: Antigravity Desktop v2.37.0 &amp; CLI v1.5.21</h3>
+        <p style="margin-bottom: 0;">Shipping together across November 30 and December 1, 2026 UTC, <strong>Google Antigravity App <code>v2.37.0</code></strong> (4 improvements, 7 fixes) and <strong>Antigravity CLI (<code>agy</code>) <code>v1.5.21</code></strong> target the operational sharp edges that emerge when teams run multi-model sessions, hundreds-of-member swarms, and enterprise policy guardrails at scale. Key additions include <code>PostToolUse</code> <code>overwriteResult</code> redaction in <code>hooks.json</code>, checkpoint-target history serialization to eliminate HTTP 400 thinking-signature compaction errors after model switches, accurate multi-hop token accounting for <code>GEMINI_API_KEY</code> sessions, Agent Swarm <code>read_board</code> 10 KB cursor pagination, mouse selection in <code>/diff</code>, and desktop plan/quota alerts with drag-in conversation mentions.</p>
+      </div>
+
+      <h2>1. Desktop v2.37.0: Plan Clarity, Drag-In Context &amp; Enterprise Policy Integrity</h2>
+      <p>On the Antigravity desktop client, <code>v2.37.0</code> pairs everyday UX refinements with important reliability and governance fixes. The model selector now groups out-of-plan models under an upgrade prompt with a current-plan footer, while the View Usage panel highlights any quota at <strong>20% or less</strong> remaining. Dragging links into the message box now resolves titles automatically just like pasted links, and sidebar conversations can be dragged straight into the composer to mention them as context.</p>
+      <p>Equally important, <code>v2.37.0</code> eliminates a pre-turn stall on conversations carrying very large artifact counts, keeps final-turn agent replies visible when an MCP App renders at the end of the turn (preventing replies from hiding inside a collapsed <em>Worked for</em> section), fixes Swarm panel <em>Reconnecting</em> stalls in swarms with hundreds of members, and blocks an issue where a previously saved <em>Always allow</em> rule could be restored mid-turn after an organization administrator revoked it.</p>
+
+      <h2>2. CLI v1.5.21: Hooks, Compaction Fidelity &amp; Terminal Ergonomics</h2>
+      <p>Released December 1, 2026 at <code>07:58:47Z</code>, <strong><code>antigravity-cli</code> <code>v1.5.21</code></strong> brings deep runtime and UI upgrades to terminal engineers. In <code>hooks.json</code>, <code>PostToolUse</code> hooks can now return <code>overwriteResult</code> to replace or redact sensitive or noisy tool output before the model ever ingests it, while Agent Plugin <code>PostToolUse</code> hooks returning <code>additional_context</code> are preserved rather than stripped. Meanwhile, <code>/diff</code> and the full-screen <code>f</code> edit-confirmation diff gain full mouse support, wheel scrolling, and clean <code>Copy on Select</code> dragging without line numbers or <code>+</code>/<code>-</code> markers.</p>
+
+      <div class="table-wrap" role="region" aria-label="Antigravity v2.37.0 and CLI v1.5.21 release overview" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th>Surface &amp; Release</th>
+              <th>What Changed (Verified Official Notes)</th>
+              <th>Operational Impact</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>CLI v1.5.21 &middot; <code>PostToolUse</code></strong></td>
+              <td><code>overwriteResult</code> in <code>hooks.json</code> plus preserved plugin <code>additional_context</code></td>
+              <td>Lets teams scrub secrets or truncate giant tool payloads before they enter context</td>
+            </tr>
+            <tr>
+              <td><strong>CLI v1.5.21 &middot; Compaction &amp; Tokens</strong></td>
+              <td>Serializes history against checkpoint target model; fixes multi-hop <code>GEMINI_API_KEY</code> token summing</td>
+              <td>Stops HTTP 400 <code>Invalid signature in thinking block</code> errors and premature compaction</td>
+            </tr>
+            <tr>
+              <td><strong>CLI v1.5.21 &middot; Swarm &amp; Skills</strong></td>
+              <td>Fixes <code>read_board</code> 10 KB cursor skipping; loads only <code>stable</code> or highest SemVer skill</td>
+              <td>Prevents lost <code>@mentions</code> in busy swarms and duplicate skill clutter</td>
+            </tr>
+            <tr>
+              <td><strong>App v2.37.0 &middot; Selector &amp; Reliability</strong></td>
+              <td>20% low-quota alerts, drag-in conversation mentions, admin rule fix, 100s-member Swarm fix</td>
+              <td>Keeps multi-agent sessions responsive and enterprise policy overrides airtight</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="series-nav">
+        <a href="/labs/gemini-antigravity-v2-37-cli-studio.html" class="btn-pill">Open Interactive Studio [SIMULATED DEMO]</a>
+        <a href="/series/antigravity-v2-37-cli-v1-5-21/part-2-hooks-compaction-swarm-cursor-hardening.html" class="btn-pill">Next: Part 2 (Hooks, Compaction &amp; Swarm Internals) &rarr;</a>
+      </div>
+    </div>
+  </body>
+</html>

@@ -24,6 +24,40 @@ export const PULSE_INTELLIGENCE_FEED = [
     labLabel: 'Neon Studio [DEMO] →',
   },
   {
+    id: 'pulse-antigravity-v2-37-cli-v1-5-21',
+    title: 'Google Antigravity v2.37.0 & Antigravity CLI v1.5.21 Ship PostToolUse Redaction, Cross-Model Compaction Fix & Swarm Pagination',
+    tldr: 'Released November 30 and December 1, 2026: Antigravity App v2.37.0 (4 improvements, 7 fixes) and Antigravity CLI v1.5.21 add PostToolUse overwriteResult redaction in hooks.json, fix cross-model compaction HTTP 400 thinking-signature errors, fix multi-hop GEMINI_API_KEY token inflation, harden Swarm read_board 10 KB cursor pagination, and bring mouse Copy on Select to /diff.',
+    summary:
+      'Coordinated across Antigravity App v2.37.0 (antigravity.google/docs/changelog#rel-hub-2.37.0) and Antigravity CLI v1.5.21 (github.com/google-antigravity/antigravity-cli/releases/tag/1.5.21, 2026-12-01T07:58:47Z): (1) CLI Hooks, Compaction & Token Accounting: PostToolUse hooks in hooks.json now support overwriteResult to replace or redact tool output before the model sees it while preserving plugin additional_context; context compaction serializes history against the checkpoint target model to stop HTTP 400 Invalid signature in thinking block failures after mid-session Gemini/Claude switches; direct GEMINI_API_KEY sessions stop summing prompt and cache-read tokens across multi-hop continuations and retain finish reasons on empty safety-blocked candidates; (2) Agent Swarm, Skills & Terminal UX: read_board trims pages to fit the 10 KB cap without skipping unseen @mentions, App v2.37.0 fixes Swarm panel Reconnecting stalls across hundreds of members, versioned <package>/<version>/SKILL.md discovery loads only stable or highest SemVer, .agent/ manifest relative paths match .agents/, and /diff plus f fullscreen diff gain mouse wheel scrolling and clean Copy on Select dragging; and (3) Desktop & Enterprise Guards: v2.37.0 adds model selector plan-upgrade prompts, <=20% View Usage quota alerts, drag-in link titles and sidebar conversation mentions, and fixes admin-revoked Always allow overrides, pre-turn large-artifact stalls, MCP App collapsed reply visibility, and corporate 407 proxy / stale account-switch credential leaks.',
+    category: 'Antigravity App & CLI',
+    tag: 'v2.37.0 + CLI v1.5.21',
+    modelBadge: 'Antigravity v2.37 + CLI',
+    impactScore: '9.8 / 10',
+    date: '2026-12-01T07:58:47Z',
+    sourceLabel: 'Antigravity Changelog v2.37.0 & CLI v1.5.21 (Nov 30–Dec 1, 2026)',
+    sourceUrl: 'https://github.com/google-antigravity/antigravity-cli/releases/tag/1.5.21',
+    groundedBy: 'Google Antigravity Official Changelog v2.37.0 + GitHub Antigravity CLI v1.5.21 Release Notes (Dec 1, 2026)',
+    seriesUrl: '/series/antigravity-v2-37-cli-v1-5-21/part-1-what-changed-antigravity-2-37-cli-1-5-21.html',
+    seriesLabel: '3-Part Series →',
+    labUrl: '/labs/gemini-antigravity-v2-37-cli-studio.html',
+    labLabel: 'v2.37 + CLI Studio [DEMO] →',
+  },
+  {
+    id: 'pulse-google-search-ai-console-favorites',
+    title: 'Google Search Launches AI Overviews & AI Mode Click/CTR Reports in Search Console, Query Groups & Favorites',
+    tldr: 'Published December 1, 2026: Google rolls out global clicks and click-through rates for Search AI features (including AI Overviews and AI Mode) inside Search Console alongside Query Groups, AI Impression Share, global Search Profiles, and Favorites merging Preferred Sources (up 7x) and Discover Follows.',
+    summary:
+      'Published December 1, 2026 (13:30 UTC) on the Google Official Blog (Mrinalini Loew, General Manager, Google Search Ecosystem): introduces Favorites across Top Stories, AI features in Search, and Discover by unifying Preferred Sources (up more than 7x this year with 2x higher CTR) and Discover Follows, while opening Search profiles to creators and publishers globally beyond the US, Canada, India, and Brazil. In Search Console, site owners globally now receive clicks and click-through rates specifically from Search AI features including AI Overviews and AI Mode alongside impressions (Google notes Search AI features send billions of clicks weekly, nearly a third to sites users have not visited from Search in the past year, and 50% of sites with daily AI feature impressions see higher CTR than Search overall), plus Query groups, AI impression share, and a consolidated social and video performance dashboard.',
+    category: 'Search AI & Publisher Insights',
+    tag: 'Search Console AI Metrics',
+    modelBadge: 'AI Overviews & AI Mode CTR',
+    impactScore: '9.4 / 10',
+    date: '2026-12-01T13:30:00Z',
+    sourceLabel: 'Google Official Blog: New Search updates for audience & AI insights (Dec 1, 2026)',
+    sourceUrl: 'https://blog.google/products-and-platforms/products/search/discovery-updates-insights/',
+    groundedBy: 'Google Official Blog Primary Announcement (Dec 1, 2026)',
+  },
+  {
     id: 'pulse-ironwood-tpu7x-moe-scaling-8k-chips',
     title: 'Google Cloud Benchmarks 671B MoE Pre-Training on Ironwood (TPU7x) Across 8,192 Chips: 1.70 Min Time-to-Train & 56% EMFU',
     tldr: 'Published November 30, 2026: Google engineers pre-trained DeepSeek-V3 671B with MaxText and JAX across 2,048, 4,096, and 8,192 Ironwood (TPU7x) chips inside a single 9,216-chip 3D-torus ICI pod—reaching target validation loss in 1.70 minutes on 8,192 chips (74% convergence scaling), hitting 56% EMFU at 2,048 chips (96% at 4,096), and cutting step time 31% via FP8 quantized collectives.',
@@ -1951,6 +1985,54 @@ export const GEMINI_MODEL_MATRIX = [
 
 export const STUDIO_LAB_BLUEPRINTS = [
   {
+    id: 'lab-gemini-antigravity-v2-37-cli-studio',
+    title: 'Antigravity v2.37.0 & CLI v1.5.21 Hooks, Compaction & Swarm Studio [SIMULATED DEMO]',
+    badge: 'Dec 1, 2026 v2.37.0 + CLI v1.5.21',
+    model: 'gemini-4-neon',
+    href: '/labs/gemini-antigravity-v2-37-cli-studio.html',
+    description:
+      'Interactive runtime workbench modeling Google Antigravity v2.37.0 (Nov 30) and Antigravity CLI v1.5.21 (Dec 1, 2026): simulate PostToolUse overwriteResult hook redaction, cross-model compaction checkpoint serialization, multi-hop GEMINI_API_KEY token accounting, and Swarm read_board 10 KB cursor pagination.',
+    prompt:
+      'Simulate a PostToolUse overwriteResult hook scrubbing a bearer token before model ingestion, then compare cross-model compaction checkpoint serialization and Swarm read_board 10 KB pagination.',
+    tsCode: `import { GoogleGenAI } from "@google/genai";
+
+// Models Antigravity CLI v1.5.21 multi-hop accounting & checkpoint verification
+const ai = new GoogleGenAI();
+
+const response = await ai.interactions.create({
+  model: "gemini-4-neon",
+  thinking_level: "high",
+  input:
+    "Audit PostToolUse overwriteResult redaction rules and verify checkpoint serialization across Gemini and Claude handoffs.",
+});
+
+console.log(response.output_text);`,
+    pyCode: `import json, re
+
+# Antigravity CLI v1.5.21 PostToolUse hook returning overwriteResult + additional_context
+raw_tool_output = "Authorization: Bearer sk-live-example-token-999\\nBuild passed in 1.4s"
+redacted = re.sub(r"Bearer\\s+[A-Za-z0-9._\\-]+", "Bearer [REDACTED_BY_HOOK]", raw_tool_output)
+
+print(json.dumps({
+    "overwriteResult": redacted,
+    "additional_context": "PostToolUse hygiene filter applied before model ingestion."
+}))`,
+    simulatedSteps: [
+      {
+        type: 'thought',
+        label: 'step[0] · PostToolUse overwriteResult & Cross-Model Checkpoint Audit',
+        detail:
+          'Verified PostToolUse overwriteResult scrubbed sensitive output prior to context ingestion and compaction serialized history against the checkpoint target model without HTTP 400 signature mismatches.',
+      },
+      {
+        type: 'tool_call',
+        label: 'step[1] · Swarm read_board 10 KB Pagination & Quota Alert Check',
+        detail:
+          'Confirmed read_board preserved unseen @mentions across 10 KB page boundaries, multi-hop GEMINI_API_KEY continuations avoided Nx token inflation, and View Usage highlighted <=20% remaining quota.',
+      },
+    ],
+  },
+  {
     id: 'lab-gemini-ironwood-moe-scaling-studio',
     title: 'Ironwood (TPU7x) 8K-Chip MoE Scaling Studio [SIMULATED DEMO]',
     badge: 'Nov 30, 2026 Ironwood TPU7x',
@@ -3747,6 +3829,25 @@ video_turn = client.interactions.create(
 ];
 
 export const INITIAL_SHOWCASE_PROJECTS = [
+  {
+    id: 'showcase-gemini-antigravity-v2-37-cli-studio',
+    name: 'Antigravity v2.37.0 & CLI v1.5.21 Hooks & Compaction Studio [SIMULATED DEMO]',
+    creator: 'GeminiPulse Labs (Built with Google Gemini 4 Argon)',
+    provenanceBadge: 'Gemini Labs Original',
+    authorUid: 'system-gemini-4-argon',
+    category: 'Tools & Labs',
+    tagline:
+      'Interactive workbench modeling Antigravity App v2.37.0 and CLI v1.5.21: simulate PostToolUse overwriteResult redaction, cross-model compaction serialization, multi-hop GEMINI_API_KEY token accounting, and Swarm read_board 10 KB pagination.',
+    models: ['gemini-4-neon', 'gemini-4-argon'],
+    architectureHighlight:
+      'Gemini Labs Original (/labs/gemini-antigravity-v2-37-cli-studio.html): [SIMULATED DEMO] Models hooks.json PostToolUse overwriteResult redaction, checkpoint-target compaction, 10 KB read_board cursors, and v2.37.0 20% quota alerts.',
+    url: '/labs/gemini-antigravity-v2-37-cli-studio.html',
+    upvotes: 1,
+    verifiedByGemini: true,
+    featured: true,
+    status: 'published',
+    createdAt: '2026-12-01T07:58:47Z',
+  },
   {
     id: 'showcase-gemini-ironwood-moe-scaling-studio',
     name: 'Ironwood (TPU7x) 8K-Chip MoE Scaling Studio [SIMULATED DEMO]',

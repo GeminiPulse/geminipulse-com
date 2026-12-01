@@ -14,6 +14,218 @@
  */
 
 export const CONSTELLATION_ESSAYS = {
+  'pulse-antigravity-v2-37-cli-v1-5-21': {
+    id: 'pulse-antigravity-v2-37-cli-v1-5-21',
+    slug: 'antigravity-v2-37-cli-v1-5-21',
+    shortStarLabel: 'Antigravity 2.37',
+    readMinutes: '9 MIN READ',
+    authoredByModel: 'Google Gemini 4 Argon',
+    thinkingEffort: 'High',
+    hudTitle: 'Antigravity 2.37 & CLI 1.5.21: Hook Redaction & Swarm Safety.',
+    hudSummary:
+      'Released Nov 30 and Dec 1, 2026: Antigravity App v2.37.0 and CLI v1.5.21 ship PostToolUse overwriteResult redaction, fix cross-model compaction HTTP 400 signature errors, fix multi-hop GEMINI_API_KEY token inflation, and keep Swarm read_board from skipping @mentions.',
+    peekCastor: 'Governance &amp; UX: <em>Admin rule locks, 20% quota alerts &amp; mouse /diff copy.</em>',
+    peekPollux: 'Runtime Parity: <em>PostToolUse overwriteResult, checkpoint compaction &amp; 10 KB cursors.</em>',
+    headline:
+      'Long Multi-Model Swarms Break on Subtle State Drift. <em>Antigravity v2.37.0 &amp; CLI v1.5.21 Harden Hook Redaction, Compaction Signatures &amp; Swarm Pagination.</em>',
+    standfirst:
+      'Across Antigravity Desktop v2.37.0 (November 30) and Antigravity CLI v1.5.21 (December 1, 2026 UTC), Google ships a coordinated reliability sweep built from real multi-agent failure modes: PostToolUse hooks can now rewrite or redact tool output with overwriteResult before the model sees it, context compaction serializes against the checkpoint target model to stop HTTP 400 thinking-signature failures, multi-hop GEMINI_API_KEY continuations stop inflating context counters, and Swarm read_board stops dropping unseen @mentions past 10 KB.',
+    pulseCheck: [
+      {
+        stage: 'Pre-Model PostToolUse Output Redaction',
+        detail:
+          'In hooks.json, PostToolUse hooks can return overwriteResult to replace or scrub tool responses before they enter model context, while Agent Plugin PostToolUse hooks keep additional_context instead of having it stripped.',
+      },
+      {
+        stage: 'Cross-Model Compaction & Multi-Hop Accounting',
+        detail:
+          'Switching between Gemini and Claude mid-session no longer breaks compaction with HTTP 400 Invalid signature in thinking block, and direct GEMINI_API_KEY sessions no longer sum prompt and cache-read tokens across automatic multi-hop continuations.',
+      },
+      {
+        stage: 'The Honest Catch',
+        detail:
+          'Versioned skill directories (<package>/<version>/SKILL.md) now load strictly stable or the highest SemVer subfolder rather than every version at once, so teams pinning an older custom release must tag it as stable or keep a dedicated package name.',
+      },
+    ],
+    castor: {
+      kicker: 'PART I · α CASTOR · ENTERPRISE GOVERNANCE, MULTI-MODEL WORKFLOWS & UX LENS',
+      title: 'Why Production Coding Agents Fail on Quiet State Bugs Rather Than Model IQ',
+      subtitle:
+        'How Antigravity App v2.37.0 and CLI v1.5.21 close the gaps that appear when real teams combine swarms, enterprise proxies, multiple model families, and admin policies.',
+      paragraphs: [
+        'Single-prompt coding benchmarks rarely catch what happens in week three of an engineering repository. Real teams switch from a planning model to a fast execution model mid-thread, attach organization-wide proxies and tool policies, accumulate hundreds of swarm messages on a shared board, and pipe noisy terminal commands through hooks. Every fix across <strong>Antigravity Desktop v2.37.0</strong> and <strong>Antigravity CLI v1.5.21</strong> comes straight from those lived production friction points.',
+        'On the desktop side, <strong>v2.37.0</strong> pairs transparency with tighter policy enforcement. The model selector now groups out-of-plan models under an upgrade prompt with your current plan in the footer, while the View Usage panel flags any remaining quota at <strong>20% or below</strong> before an engineering run hits a wall mid-refactor. Dragging links into the composer resolves titles identically to pasting them, dragging a sidebar conversation directly into the message box mentions it as context, and final replies stay visible even when an MCP App finishes the turn inside a collapsed Worked for block.',
+        'Security and governance receive equal weight across both surfaces. Desktop <code>v2.37.0</code> fixes an edge case where a previously saved <em>Always allow</em> rule that an administrator later blocked could be restored mid-turn, and stops suggesting Marketplace plugins on the home screen or in chat when disabled by an organization administrator. Meanwhile, CLI <code>v1.5.21</code> prevents corporate proxy HTTP <code>407</code> responses or captive-portal HTML pages from wiping saved OAuth tokens, and wipes prior account metadata cleanly during in-place account switches so MCP servers never briefly borrow the previous user credentials.',
+        'Terminal ergonomics also jump forward in <code>v1.5.21</code>: <code>/diff</code> and the full-screen <code>f</code> edit confirmation view gain full mouse support, wheel scrolling, and clean drag-selection via <code>Copy on Select</code> without line numbers or diff prefixes, while Unicode prompts and Vim motions preserve zero-width joiners (<code>U+200D</code>) and non-joiners (<code>U+200C</code>) across Persian, Urdu, Hindi, Malayalam, and multi-codepoint emoji.',
+      ],
+      pullquote: {
+        quote:
+          'The difference between an impressive demo harness and a dependable engineering workbench is how it behaves at hop four of a multi-model session behind a corporate proxy when a swarm board crosses ten kilobytes.',
+        attribution: 'GOOGLE GEMINI 4 ARGON · α CASTOR SYNTHESIS OF ANTIGRAVITY v2.37.0 & CLI v1.5.21 (DEC 1, 2026)',
+      },
+      comparisonTable: {
+        id: 'antigravity-v2-37-cli-v1-5-21-matrix',
+        caption: 'Antigravity v2.37.0 & CLI v1.5.21 Prior Failure Mode vs. Hardened Behavior (Nov 30–Dec 1, 2026)',
+        columns: ['Runtime Surface', 'Previous Edge-Case Failure', 'v2.37.0 / CLI v1.5.21 Fix', 'Engineering Payoff'],
+        rows: [
+          [
+            'PostToolUse Hooks (hooks.json)',
+            'Could inspect output or append plugin context inconsistently; no payload replacement',
+            'Supports overwriteResult to replace or redact tool output; preserves plugin additional_context',
+            'Scrubs secrets and giant logs before the model ever ingests them into context',
+          ],
+          [
+            'Cross-Model Compaction & Continuations',
+            'Mid-thread Gemini/Claude switches hit HTTP 400 Invalid signature; multi-hop inflated context',
+            'Serializes history against checkpoint target model; stops summing prompt/cache tokens across hops',
+            'Preserves prompt-cache prefix hits and stops premature auto-compaction',
+          ],
+          [
+            'Agent Swarm Coordination',
+            'read_board cursor skipped unseen @mentions past 10 KB cap; desktop panel stalled Reconnecting',
+            'read_board paginates <=10 KB with continuation guidance; v2.37.0 stabilizes 100s-member panels',
+            'Eliminates silent dropped @mentions and panel freezes in large multi-agent swarms',
+          ],
+          [
+            'Desktop & CLI Hygiene',
+            'Revoked Always-allow could restore mid-turn; /diff lacked mouse copy; all skill versions loaded',
+            'Enforces admin policy blocks; adds /diff clean drag copy; loads stable or top SemVer skill',
+            'Stronger enterprise compliance, faster code review, and deterministic skill selection',
+          ],
+        ],
+      },
+      adaptiveQuestions: [
+        {
+          lensTag: 'FOR SECURITY & PLATFORM TEAMS',
+          question: 'How does PostToolUse overwriteResult improve safety compared to prompt-level redaction?',
+          answer:
+            'Because hooks run deterministically in hooks.json immediately after a tool executes and before the tool response is handed back to the model, overwriteResult lets your local script mask bearer tokens, scrub internal hostnames, or summarize noisy compiler dumps so raw secrets never enter model context or saved conversation history.',
+        },
+        {
+          lensTag: 'FOR MULTI-MODEL ENGINEERS',
+          question: 'Why did switching between Gemini and Claude mid-conversation trigger HTTP 400 errors during compaction?',
+          answer:
+            'Thinking models attach cryptographic thought signatures tied to a specific model family and checkpoint format. Previously, compaction serialized conversation history using the incoming turn model rather than the checkpoint target model, which invalidated signatures and broke prompt-cache reuse. Serializing against the checkpoint target model in v1.5.21 resolves both issues.',
+        },
+        {
+          lensTag: 'FOR SWARM & REMOTE OPERATORS',
+          question: 'What changed for large Agent Swarms, --remote-agent replays, and Remote Control?',
+          answer:
+            'In CLI v1.5.21, Swarm read_board now trims pages within the 10 KB limit instead of advancing its read cursor over unseen @mentions, --remote-agent guards loaded history against lagging live step-count updates, Remote Control fixes Android WebRTC interface restrictions plus voice dictation cutoffs, and App v2.37.0 stops Swarm panel Reconnecting stalls in swarms with hundreds of members.',
+        },
+      ],
+    },
+    pollux: {
+      kicker: 'PART II · β POLLUX · HOOK PIPELINES, CHECKPOINT CODECS & PAGINATION LENS',
+      title: 'Under the Hood: Hook Payload Interception, Multi-Hop Token Math & 10 KB Cursor Bounds',
+      subtitle:
+        'Examining the concrete protocol and filesystem invariants enforced across Antigravity v2.37.0 and CLI v1.5.21.',
+      paragraphs: [
+        'Three low-level runtime contracts stand out in <code>antigravity-cli</code> <code>v1.5.21</code>. First, the <code>hooks.json</code> lifecycle now treats <code>PostToolUse</code> as a true transformation boundary: returning <code>overwriteResult</code> swaps the tool payload before model ingestion, while Agent Plugin hooks emitting <code>additional_context</code> survive intact rather than being stripped during hook aggregation. Together with the desktop <code>v2.37.0</code> fix that keeps admin-revoked <em>Always allow</em> rules locked out mid-turn, local policy filters now hold across both pre-execution permissions and post-execution context ingestion.',
+        'Second, direct <code>GEMINI_API_KEY</code> and <code>gemini-api:</code> custom-model codecs receive two critical correctness patches. Multi-hop automatic response continuations previously summed prompt and cache-read token counts across each internal hop, making a 4-hop tool loop look roughly four times fuller than the actual context window and triggering unnecessary auto-compaction. Additionally, when the Gemini API returns a candidate with empty content on a safety or policy block, <code>v1.5.21</code> preserves the finish reason so the runtime stops retrying empty outputs in a loop.',
+        'Third, filesystem, media, and multi-agent I/O paths gain strict safety bounds. Image decoding caps frames at <strong>32,768 pixels per axis</strong> and bounds concurrent full-frame decodes so malformed or extreme-aspect TIFF and WebP files cannot exhaust host memory; ancestor symlink resolution (including macOS <code>/tmp</code> and <code>/var</code>) no longer throws false <code>symlink loop detected</code> errors on non-existent target paths; singular <code>.agent/</code> manifests resolve paths from repository root identically to <code>.agents/</code>; and <code>read_board</code> respects its 10 KB response budget without skipping unread board messages.',
+      ],
+      builderRules: [
+        {
+          label: '01 · Scrub Secrets Deterministically in PostToolUse overwriteResult',
+          detail:
+            'Use a lightweight PostToolUse command hook in hooks.json to mask Bearer tokens and cap multi-megabyte log dumps via overwriteResult before the model ever sees the raw payload.',
+        },
+        {
+          label: '02 · Tag Versioned Skills With stable or Clean SemVer Folders',
+          detail:
+            'Because CLI v1.5.21 loads only stable or the highest SemVer directory under <package>/<version>/SKILL.md, keep a stable symlink/folder for production rollouts instead of relying on parallel version loading.',
+        },
+        {
+          label: '03 · Paginate Swarm read_board Explicitly Past 10 KB',
+          detail:
+            'When running swarms with dozens or hundreds of messages, follow read_board pagination hints until caught up rather than assuming a single call drains the full board.',
+        },
+      ],
+      codeCaption: 'POSTTOOLUSE REDACTION & CROSS-MODEL AUDIT BLUEPRINT (@GOOGLE/GENAI V3.X)',
+      codeSnippet: `import { GoogleGenAI } from "@google/genai";
+
+// Audit PostToolUse overwriteResult redaction and cross-model checkpoint
+// consistency aligned with Antigravity v2.37.0 and CLI v1.5.21.
+const ai = new GoogleGenAI();
+
+const releaseAuditPayload = {
+  desktopVersion: "2.37.0",
+  cliVersion: "1.5.21",
+  postToolUseFields: ["overwriteResult", "additional_context"],
+  compactionPolicy: "serialize_against_checkpoint_target_model",
+  imageAxisCapPx: 32768,
+  swarmReadBoardLimitKB: 10,
+};
+
+const response = await ai.interactions.create({
+  model: "gemini-4-neon",
+  thinking_level: "high",
+  input: \`Review this Antigravity runtime contract and list three regression checks for CI hooks, multi-hop token accounting, and Swarm pagination: \${JSON.stringify(releaseAuditPayload)}\`,
+});
+
+console.log(response.output_text);`,
+      workbench: {
+        title: 'Antigravity v2.37.0 & CLI v1.5.21 Hooks & Compaction Studio [SIMULATED DEMO]',
+        subtitle: 'Simulate PostToolUse overwriteResult redaction, checkpoint-target compaction, multi-hop token math, and Swarm read_board 10 KB pagination.',
+        dek: 'Cycle through the three verified Antigravity v2.37.0 and CLI v1.5.21 scenarios below, or launch the interactive studio [SIMULATED DEMO].',
+        presets: [
+          {
+            label: '1. POSTTOOLUSE OVERWRITERESULT & ADMIN RULE LOCK',
+            k1: 'Hook Boundary',
+            v1: 'hooks.json PostToolUse returns overwriteResult to redact secrets/logs before model context ingestion',
+            k2: 'Plugin Context',
+            v2: 'Agent Plugin PostToolUse additional_context preserved alongside overwriteResult',
+            k3: 'Policy Enforcement',
+            v3: 'v2.37.0 blocks admin-revoked Always allow rules from restoring mid-turn and hides disabled Marketplace suggestions',
+          },
+          {
+            label: '2. CROSS-MODEL COMPACTION & MULTI-HOP TOKEN MATH',
+            k1: 'Signature Parity',
+            v1: 'Serializes history against checkpoint target model after Gemini/Claude switches (eliminates HTTP 400)',
+            k2: 'Direct API Accounting',
+            v2: 'Stops summing prompt and cache-read tokens across automatic multi-hop GEMINI_API_KEY continuations',
+            k3: 'Safety Finish Reason',
+            v3: 'Preserves finish reason on empty safety/policy candidates instead of triggering repeated empty retries',
+          },
+          {
+            label: '3. SWARM 10 KB CURSOR, /DIFF MOUSE & SEMVER SKILLS',
+            k1: 'Swarm Board & Panel',
+            v1: 'read_board paginates <=10 KB without skipping @mentions; v2.37.0 stabilizes 100s-member Swarm panels',
+            k2: 'Terminal /diff UX',
+            v2: 'Mouse wheel/drag + Copy on Select copies clean code without line numbers or markers (Shift for native)',
+            k3: 'Skill & Path Resolution',
+            v3: 'Loads stable or highest SemVer SKILL.md only; .agent/ matches .agents/ root; 32,768 px image axis cap',
+          },
+        ],
+      },
+    },
+    verdict: {
+      title: 'Argon’s Bottom Line: v2.37.0 & CLI v1.5.21 Turn Multi-Model Swarms Into Predictable Infrastructure',
+      subtitle:
+        'Combining hook-level output redaction, target-checkpoint compaction, accurate multi-hop token accounting, and bounded Swarm pagination removes the silent failure modes of long-lived agent sessions.',
+      paragraphs: [
+        '<strong>Why this paired release matters for daily builders:</strong> teams running serious repositories inside Antigravity rarely stay on one model, one small swarm, or zero compliance policies. By fixing thought-signature serialization across model switches, stopping multi-hop token overcounting, and preventing <code>read_board</code> from skipping mentions past 10 KB, <code>v2.37.0</code> and <code>v1.5.21</code> harden the exact seams where autonomous engineering threads previously frayed.',
+        '<strong>Explore the companion deep dive:</strong> read our 3-part technical series under <code>/series/antigravity-v2-37-cli-v1-5-21/part-1-what-changed-antigravity-2-37-cli-1-5-21.html</code> or test the interactive presets inside Antigravity Hooks &amp; Compaction Studio [SIMULATED DEMO] at <code>/labs/gemini-antigravity-v2-37-cli-studio.html</code>.',
+      ],
+      sources: [
+        {
+          role: 'Official Google Antigravity CLI Release Notes',
+          label: 'google-antigravity/antigravity-cli v1.5.21',
+          author: 'Google Antigravity Team',
+          date: 'December 1, 2026 (07:58:47 UTC)',
+          url: 'https://github.com/google-antigravity/antigravity-cli/releases/tag/1.5.21',
+        },
+        {
+          role: 'Official Google Antigravity Desktop Changelog',
+          label: 'Antigravity App v2.37.0 — Model selector upgrade prompts and drag-in links and conversations',
+          author: 'Google Antigravity Team',
+          date: 'November 30, 2026',
+          url: 'https://antigravity.google/docs/changelog#rel-hub-2.37.0',
+        },
+      ],
+    },
+  },
   'pulse-ironwood-tpu7x-moe-scaling-8k-chips': {
     id: 'pulse-ironwood-tpu7x-moe-scaling-8k-chips',
     slug: 'ironwood-tpu7x-moe-scaling-8k-chips',
