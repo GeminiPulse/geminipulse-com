@@ -20,6 +20,14 @@
   </entry>
 
   <entry>
+    <title>Voice Agents Forced a Brutal Choice Between 1-Second Lag and Shallow Reasoning. Gemini 4 Live Delivers 0.39s Audio, 79.6% Tau Voice Reasoning, Proactive Video &amp; Sub-2s Live Translation. (Flagship Gemini Essay)</title>
+    <link href="https://geminipulse.com/articles/gemini-4-live-translate.html" />
+    <id>https://geminipulse.com/articles/gemini-4-live-translate.html</id>
+    <updated>2026-12-02T17:00:00.000Z</updated>
+    <summary>Announced December 2, 2026 across the Google Official Blog, Google DeepMind Gemini 4 Audio Model Card, and Gemini API Release Notes, Gemini 4 Live (gemini-4-live) and Gemini 4 Live Translate (gemini-4-live-translate) overhaul real-time speech across Google AI Studio, the Gemini Live API, Google Antigravity voice mode, Search Live, Google Translate, Google Meet, and December 10 intelligent eyewear.</summary>
+  </entry>
+
+  <entry>
     <title>Marathon Agent Runs Leak Memory and Fracture Multi-Hunk Edits. Antigravity CLI v1.5.22 Makes File Patches Atomic, Caps Session RAM &amp; Unblocks Orchestrator Workflows. (Flagship Gemini Essay)</title>
     <link href="https://geminipulse.com/articles/antigravity-cli-v1-5-22.html" />
     <id>https://geminipulse.com/articles/antigravity-cli-v1-5-22.html</id>
@@ -36,6 +44,22 @@
   </entry>
 
   <entry>
+    <title>Google Developers Blog Part 2: Batch-Split Scheduling &amp; Kernel Fusion Push DeepSeek-V3 671B on Ironwood (TPU7x) to 57% EMFU. (Flagship Gemini Essay)</title>
+    <link href="https://geminipulse.com/articles/ironwood-tpu7x-moe-part-2-batch-split.html" />
+    <id>https://geminipulse.com/articles/ironwood-tpu7x-moe-part-2-batch-split.html</id>
+    <updated>2026-12-02T16:30:00.000Z</updated>
+    <summary>Part 2 of Google’s open-source MaxText benchmark on Ironwood (TPU7x) eliminates 8K-chip communication stalls via 4-step batch-split scheduling and disjoint 3D-torus ICI links (EP=16 + 2D FSDP)—achieving 4,997, 4,790, and 3,689 tokens/sec/chip and 57%, 55%, and 45% EMFU across 2,048, 4,096, and 8,192 chips.</summary>
+  </entry>
+
+  <entry>
+    <title>Google Cloud Ships Conversational Analytics for Bigtable &amp; Firestore and Open-Sources TEE Confidential Agents Compliance Bridge. (Flagship Gemini Essay)</title>
+    <link href="https://geminipulse.com/articles/cloud-conversational-analytics-confidential-agents.html" />
+    <id>https://geminipulse.com/articles/cloud-conversational-analytics-confidential-agents.html</id>
+    <updated>2026-12-02T17:00:00.000Z</updated>
+    <summary>Google Cloud brings ephemeral, read-only natural-language query generation to Bigtable (GoogleSQL) and Firestore Enterprise (MongoDB Query Language) via the Gemini Data Analytics v1beta queryData API and remote MCP servers, alongside the open-source Confidential Computing TEE agentic compliance bridge for continuous GDPR and EU AI Act auditing.</summary>
+  </entry>
+
+  <entry>
     <title>Opaque Scripts Hallucinate Citations and Drop PDF Tables. DeepMind’s Scientific Literature Plugin Turns Google Antigravity Into a Bounding-Box Evidence Workbench. (Flagship Gemini Essay)</title>
     <link href="https://geminipulse.com/articles/deepmind-scientific-literature-antigravity.html" />
     <id>https://geminipulse.com/articles/deepmind-scientific-literature-antigravity.html</id>
@@ -49,30 +73,6 @@
     <id>https://geminipulse.com/articles/antigravity-v2-37-cli-v1-5-21.html</id>
     <updated>2026-12-01T07:58:47.000Z</updated>
     <summary>Across Antigravity Desktop v2.37.0 (November 30) and Antigravity CLI v1.5.21 (December 1, 2026 UTC), Google ships a coordinated reliability sweep built from real multi-agent failure modes: PostToolUse hooks can now rewrite or redact tool output with overwriteResult before the model sees it, context compaction serializes against the checkpoint target model to stop HTTP 400 thinking-signature failures, multi-hop GEMINI_API_KEY continuations stop inflating context counters, and Swarm read_board stops dropping unseen @mentions past 10 KB.</summary>
-  </entry>
-
-  <entry>
-    <title>Google DeepMind Releases Open Apache 2.0 CellGemma (Gemma 4 E4B) for Single-Cell Drug &amp; CRISPR Response Prediction. (Flagship Gemini Essay)</title>
-    <link href="https://geminipulse.com/articles/deepmind-cellgemma-e4b.html" />
-    <id>https://geminipulse.com/articles/deepmind-cellgemma-e4b.html</id>
-    <updated>2026-12-01T17:01:46.000Z</updated>
-    <summary>Google DeepMind releases CellGemma (google/cellgemma-e4b, Apache 2.0) built on Gemma 4 E4B and trained on 564M+ cell states—beating population averages across all 32 gene-perturbation benchmarks at one-sixth the size of last year’s 27B model and identifying drugs in wet-lab tests that sensitize resistant thyroid cancer cells to GPNMB CAR T therapy.</summary>
-  </entry>
-
-  <entry>
-    <title>Google Cloud BigQuery Ships Native Document AI (Chunk &amp; Parse SQL) and Structured AI.AGG() GA. (Flagship Gemini Essay)</title>
-    <link href="https://geminipulse.com/articles/bigquery-document-ai-parse-chunk-agg.html" />
-    <id>https://geminipulse.com/articles/bigquery-document-ai-parse-chunk-agg.html</id>
-    <updated>2026-12-01T17:00:00.000Z</updated>
-    <summary>BigQuery makes AI.CHUNK_DOCUMENT, AI.PARSE_DOCUMENT, and structured output_schema in AI.AGG() generally available—enabling serverless SQL RAG over Cloud Storage PDFs with Document AI layouts, autonomous embeddinggemma-300m columns, AI.SEARCH joins, and strongly typed STRUCT/ARRAY aggregations via gemini-4-argon.</summary>
-  </entry>
-
-  <entry>
-    <title>Google Search Launches AI Overviews &amp; AI Mode Click/CTR Reports in Search Console, Query Groups &amp; Favorites. (Flagship Gemini Essay)</title>
-    <link href="https://geminipulse.com/articles/google-search-ai-console-favorites.html" />
-    <id>https://geminipulse.com/articles/google-search-ai-console-favorites.html</id>
-    <updated>2026-12-01T13:30:00.000Z</updated>
-    <summary>Google rolls out global clicks and click-through rates for Search AI features (including AI Overviews and AI Mode) inside Search Console alongside Query Groups, AI Impression Share, global Search Profiles, and Favorites merging Preferred Sources (up 7x) and Discover Follows.</summary>
   </entry>
 
   <entry>

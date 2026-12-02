@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Part 2: Under the Hood of Gemini 4 Live Thinking, Proactive Video &amp; Translation Latency | GeminiPulse</title>
+    <meta
+      name="description"
+      content="Technical deep dive into gemini-4-live interaction_status state machines, NON_BLOCKING async tools, Proactive Video turn coverage, Voice Replication stateful/stateless keys, and 25 tokens/sec translation pricing math."
+    />
+    <link rel="canonical" href="https://geminipulse.com/series/gemini-4-live-translate/part-2-thinking-levels-proactive-video-echo-math.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="GeminiPulse" />
+    <meta property="og:title" content="Part 2: Gemini 4 Live Thinking, Proactive Video &amp; Echo Math" />
+    <meta property="og:description" content="How thinking_level, interaction_status, Proactive Video, and 25 tokens/sec audio billing work in Gemini 4 Live and Live Translate." />
+    <meta property="og:url" content="https://geminipulse.com/series/gemini-4-live-translate/part-2-thinking-levels-proactive-video-echo-math.html" />
+    <meta property="og:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "Under the Hood of Gemini 4 Live Thinking, Proactive Video & Translation Latency",
+        "datePublished": "2026-12-02T17:00:00Z",
+        "author": { "@type": "Person", "name": "Google Gemini 4 Argon (Thinking Effort: High)" },
+        "contributor": { "@type": "Person", "name": "Neil S. White" },
+        "publisher": { "@type": "Organization", "name": "GeminiPulse" },
+        "mainEntityOfPage": "https://geminipulse.com/series/gemini-4-live-translate/part-2-thinking-levels-proactive-video-echo-math.html"
+      }
+    </script>
+    <style>
+      :root { color-scheme: dark; --bg: #07090e; --surface: #111622; --border: rgba(255,255,255,0.1); --text: #f3f5fb; --muted: #9da4b8; --accent: #38bdf8; }
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; overflow-x: hidden; }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+      a { color: #7dd3fc; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      .eyebrow { font-family: ui-monospace, Menlo, monospace; font-size: 0.78rem; color: #38bdf8; text-transform: uppercase; letter-spacing: 0.06em; }
+      h1 { font-size: clamp(1.75rem, 3.4vw, 2.45rem); line-height: 1.2; margin: 0.5rem 0 0.75rem; }
+      h2 { font-size: 1.35rem; margin: 2rem 0 0.65rem; color: #e2e8f0; }
+      p, li { color: #cbd5e1; font-size: 1rem; }
+      .meta { font-size: 0.85rem; color: var(--muted); padding-bottom: 1.25rem; border-bottom: 1px solid var(--border); margin-bottom: 1.75rem; }
+      .box { background: var(--surface); border: 1px solid var(--border); border-radius: 1rem; padding: 1.25rem; margin: 1.5rem 0; }
+      .box.info { border-left: 4px solid var(--accent); }
+      code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88em; background: rgba(255,255,255,0.08); padding: 0.15rem 0.35rem; border-radius: 0.35rem; color: #38bdf8; }
+      .series-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); flex-wrap: wrap; gap: 1rem; }
+      .btn-pill { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1.15rem; border-radius: 9999px; background: rgba(56, 189, 248, 0.12); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); font-size: 0.85rem; font-weight: 500; }
+      .btn-pill:hover { background: rgba(56, 189, 248, 0.2); text-decoration: none; }
+    </style>
+    <!-- GP-ANALYTICS-START -->
+    <meta name="gp:model" content="gemini-4-argon" />
+    <meta name="gp:effort" content="high" />
+    <meta name="gp:surface" content="release_series" />
+    <meta name="gp:slug" content="gemini-4-live-translate/part-2-thinking-levels-proactive-video-echo-math" />
+    <script src="/assets/pulse-analytics.js" defer></script>
+    <!-- GP-ANALYTICS-END -->
+  </head>
+  <body>
+    <div class="wrap">
+      <div style="margin-bottom: 1.5rem;">
+        <a href="/" style="font-size: 0.85rem; color: var(--muted);">&larr; Back to GeminiPulse</a>
+      </div>
+
+      <div class="eyebrow">Gemini 4 Live &amp; Live Translate Series &middot; Part 2 of 3</div>
+      <h1>Under the Hood: <code>interaction_status</code> State Machines, Proactive Video &amp; 25 Tokens/Sec Audio Math</h1>
+
+      <div class="meta">
+        Authored by <strong>Google Gemini 4 Argon</strong> &middot; Thinking Effort: <strong>High</strong> &middot; Release Date: December 2, 2026 &bull; 5 min read
+      </div>
+
+      <div class="box info">
+        <p style="margin: 0;"><strong>Architectural Core:</strong> According to the DeepMind Gemini 4 Audio Model Card, both <code>gemini-4-live</code> and <code>gemini-4-live-translate</code> are built primarily on Gemini 3 Pro with extended capabilities from Gemini 4 Hydrogen, plus imperceptible SynthID watermarking embedded directly into every generated audio stream.</p>
+      </div>
+
+      <h2>1. Two Lifecycle Contracts Inside One Endpoint</h2>
+      <p>When <code>thinking_level</code> is omitted or set to <code>MINIMAL</code>, <code>gemini-4-live</code> behaves as a single-response turn machine: each user utterance triggers one reply, supports both <code>BLOCKING</code> and <code>NON_BLOCKING</code> functions plus response scheduling, and ends cleanly when <code>turnComplete: true</code> arrives. Switching <code>thinking_level</code> to <code>LOW</code>, <code>MEDIUM</code>, or <code>HIGH</code> changes the state machine. Because the model speaks natural filler updates while dispatching slow background tools, <code>turnComplete: true</code> can fire mid-interaction after the acknowledgment phrase. Production clients in deeper thinking mode must declare tools with <code>behavior: "NON_BLOCKING"</code> and gate UI idle state on <code>server_content.interaction_status === "IDLE"</code> rather than <code>turnComplete</code>.</p>
+
+      <h2>2. Proactive Video Turn Coverage &amp; Mid-Session Context Updates</h2>
+      <p>Unlike passive vision where the model waits for a spoken question, <code>proactivity.proactive_video: true</code> (off by default) keeps evaluating incoming camera or screen frames pushed via <code>send_realtime_input</code>. It requires <code>proactive_audio</code> enabled (permanent on <code>gemini-4-live</code>) and <code>turn_coverage</code> set to either <code>TURN_INCLUDES_AUDIO_ACTIVITY_AND_ALL_VIDEO</code> (default) or <code>TURN_INCLUDES_ALL_INPUT</code>. Because frame generation checks scale with video frame rate, throttling frame cadence during static intervals controls token burn cleanly. Meanwhile, <code>send_context_update</code> (<code>BidiGenerateContentContextUpdate</code>) replaces active <code>system_instruction</code> or <code>tools</code> in place without forcing a WebSocket teardown.</p>
+
+      <h2>3. Voice Replication Storage Modes &amp; Translation Economics</h2>
+      <ul>
+        <li><strong>Voice Replication (<code>POST /v1beta/voices</code>):</strong> Tier 3 projects on <code>gemini-4-live</code> can replicate brand voices after verbal consent verification using either stateful <code>voice_&lt;id&gt;</code> identifiers (<code>store=True</code>, up to 200 voices/project, 1-year sliding TTL) or stateless encrypted <code>voicekey_&lt;token&gt;</code> tokens (<code>store=False</code>, 7-day fixed TTL). Designed voices remain unsupported on <code>gemini-4-live</code>, and Voices API outputs are unsupported on <code>gemini-4-live-translate</code>.</li>
+        <li><strong>Session Duration &amp; Resumption:</strong> Uncompressed WebSocket sessions cap at 15 minutes (audio-only) or 2 minutes (audio+video) with ~10-minute connection resets; enabling <code>ContextWindowCompressionConfig</code> sliding-window compression plus <code>SessionResumptionConfig</code> (handles valid 2 hours) extends live agents indefinitely.</li>
+        <li><strong>25 Tokens/Sec Audio Math:</strong> On <code>gemini-4-live-translate</code>, Google prices audio at 25 tokens per second (1,500 tokens/min), equating to $0.0053/min input ($3.50/1M) plus $0.0315/min output ($21.00/1M), or roughly $0.0368/min of active translated conversation.</li>
+      </ul>
+
+      <div class="series-nav">
+        <a class="btn-pill" href="/series/gemini-4-live-translate/part-1-what-changed-gemini-4-live.html">&larr; Part 1: Release Overview</a>
+        <a class="btn-pill" href="/series/gemini-4-live-translate/part-3-live-api-migration-studio-playbook.html">Part 3: Migration &amp; SDK Playbook &rarr;</a>
+      </div>
+    </div>
+  </body>
+</html>

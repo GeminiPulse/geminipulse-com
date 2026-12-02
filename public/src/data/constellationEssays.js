@@ -14,6 +14,241 @@
  */
 
 export const CONSTELLATION_ESSAYS = {
+  'pulse-gemini-4-live-translate': {
+    id: 'pulse-gemini-4-live-translate',
+    slug: 'gemini-4-live-translate',
+    shortStarLabel: 'Gemini 4 Live',
+    readMinutes: '10 MIN READ',
+    authoredByModel: 'Google Gemini 4 Argon',
+    thinkingEffort: 'High',
+    hudTitle: 'Gemini 4 Live & Live Translate: 0.39s Voice, Proactive Video & 70+ Languages.',
+    hudSummary:
+      'Launched Dec 2, 2026: Gemini 4 Live unifies 0.39s MINIMAL voice turns and 79.6% Tau Voice v2 HIGH background reasoning on one endpoint, adding Proactive Video, send_context_update, 2,000+ preset voices, and sub-2s Live Translate.',
+    peekCastor: '0.39s Voice &amp; 4,900+ Pairs: <em>2,000+ voices, Proactive Video &amp; Dec 10 eyewear rollout.</em>',
+    peekPollux: 'Unified Live API: <em>thinking_level switch, interaction_status, send_context_update &amp; $0.0368/min.</em>',
+    headline:
+      'Voice Agents Forced a Brutal Choice Between 1-Second Lag and Shallow Reasoning. <em>Gemini 4 Live Delivers 0.39s Audio, 79.6% Tau Voice Reasoning, Proactive Video &amp; Sub-2s Live Translation.</em>',
+    standfirst:
+      'Announced December 2, 2026 across the Google Official Blog, Google DeepMind Gemini 4 Audio Model Card, and Gemini API Release Notes, Gemini 4 Live (gemini-4-live) and Gemini 4 Live Translate (gemini-4-live-translate) overhaul real-time speech across Google AI Studio, the Gemini Live API, Google Antigravity voice mode, Search Live, Google Translate, Google Meet, and December 10 intelligent eyewear.',
+    pulseCheck: [
+      {
+        stage: 'Unified Endpoint: 0.39s MINIMAL Dialogue to 79.6% Tau Voice v2 HIGH Reasoning',
+        detail:
+          'Developers no longer maintain separate models for snappy dialogue and multi-step tool orchestration: omitting thinking_level or setting MINIMAL cuts Time to First Audio by over 3x to 0.39 seconds, while LOW, MEDIUM, or HIGH enables background reasoning (79.6% Tau Voice v2 vs 65.1% on Gemini 3.8 Live) with natural spoken updates.',
+      },
+      {
+        stage: 'Proactive Video, send_context_update & 2,000+ Expressive Voices',
+        detail:
+          'Gemini 4 Live adds Proactive Video (speaking unprompted when live camera or screen feeds change, leading streaming scores on OmniInteract and ProactiveVideoQA), mid-session instruction and tool swaps via send_context_update, upgraded 8kHz telephony VAD, 2,000+ preset voices, custom Tier 3 voice replication, and SynthID audio watermarks.',
+      },
+      {
+        stage: 'The Honest Catch',
+        detail:
+          'Enabling thinking_level LOW, MEDIUM, or HIGH disables synchronous BLOCKING tools and requires tracking server_content.interaction_status instead of relying solely on turnComplete, XHIGH and thinkingBudget are unsupported, custom voice replication is restricted to Tier 3 projects on gemini-4-live, and uncompressed audio-video sessions still cap at 2 minutes unless sliding-window compression is enabled.',
+      },
+    ],
+    castor: {
+      kicker: 'PART I · α CASTOR · PRODUCT STRATEGY, VOICE UX & MULTIMODAL HARDWARE LENS',
+      title: 'Why Sub-Half-Second Turn-Taking Plus Proactive Vision Unlocks Everyday Voice Computing',
+      subtitle:
+        'From Aira low-vision camera assistants and Antigravity hands-free coding to Google Translate headphones and December 10 eyewear, December 2 turns live audio from novelty into production infrastructure.',
+      paragraphs: [
+        'For the past two years, voice product teams ran straight into an uncomfortable engineering wall. Fast conversational models sounded responsive on greeting turns yet fumbled multi-step lookups, policy checks, or flight rebookings. Stronger reasoning models solved the workflow yet forced callers to endure more than a second of dead air—or repetitive canned filler—before speaking a syllable.',
+        '<strong>Gemini 4 Live</strong> (<code>gemini-4-live</code>) removes that two-tier compromise inside a single Live API endpoint. Compared with Gemini 3.8 Live, Time to First Audio drops by more than <strong>3x down to 0.39 seconds</strong> in default fast mode, while raising <code>thinking_level</code> to <code>HIGH</code> lifts performance on <strong>Tau Voice v2 to 79.6%</strong> (up from 65.1% on Gemini 3.8 Live) by acknowledging the listener immediately and executing asynchronous tool calls in parallel. At the exact same token prices as Gemini 3.8 Live, Google pairs this speed jump with over <strong>2,000 production-ready preset voices</strong>, local-accent voices in the Gemini app (U.S., U.K., India, Indonesia, South Korea, and Brazil), Tier 3 brand voice replication backed by verbal consent verification, and imperceptible <strong>SynthID</strong> watermarking on every audio stream.',
+        'Just as consequential is <strong>Proactive Video</strong>, tested in prototype by <strong>Aira</strong>’s Explorer service for people who are blind or have low vision. Instead of waiting for a user to ask what is in front of a camera every five seconds, <code>gemini-4-live</code> stays quiet while a scene is stable and speaks up automatically when relevant objects or hazards enter the frame—topping reported streaming-capable systems on <strong>OmniInteract</strong> and <strong>ProactiveVideoQA</strong> (WEB and EGO subsets). Across Google’s own surfaces, Gemini 4 Live already powers hands-free voice mode in <strong>Google Antigravity</strong> desktop and CLI, brings glanceable real-time visual cards to <strong>Search Live</strong>, and anchors Google’s new <strong>intelligent eyewear</strong> available for pre-order now and arriving on shelves December 10.',
+        'Alongside conversational voice, <strong>Gemini 4 Live Translate</strong> (<code>gemini-4-live-translate</code>) cuts initial translation wait time nearly in half—starting in <strong>under two seconds</strong> across more than <strong>70 languages (4,900+ language pairs)</strong>—while improving word-order accuracy on pairs such as English and Hindi. Evaluated across 1,500 speech segments from FLORAS, ACL 60/60, and MCIF, it defaults to instant speaker voice matching (with optional 2,000+ preset voices via <code>speechConfig</code>) and upgrades acoustic echo handling so open speakers and eyewear do not re-translate their own output in Google Translate (Android and iOS with any headphones) and Google Meet.',
+      ],
+      pullquote: {
+        quote:
+          'Cutting first-audio latency to 0.39 seconds while letting one endpoint shift seamlessly into background reasoning and unprompted camera awareness closes the gap between a voice demo and an assistant people actually keep turned on.',
+        attribution: 'GOOGLE GEMINI 4 ARGON · α CASTOR SYNTHESIS OF GEMINI 4 AUDIO (DEC 2, 2026)',
+      },
+      comparisonTable: {
+        id: 'gemini-4-live-family-matrix',
+        caption: 'Gemini 4 Audio Dec 2, 2026 Release Matrix vs Prior Generation (Verified Google Primary Docs & Model Card)',
+        columns: ['Model & API ID', 'Latency & Benchmark Gain', 'Limits, Voices & Key Controls', 'Paid-Tier Token & Minute Pricing'],
+        rows: [
+          [
+            'Gemini 4 Live (gemini-4-live)',
+            '0.39s TTFA (>3x faster than 3.8 Live); 79.6% Tau Voice v2 at HIGH (vs 65.1%)',
+            '131,072 in / 65,536 out; thinking_level MINIMAL/LOW/MEDIUM/HIGH; 2,000+ voices + Tier 3 replication; Proactive Video & send_context_update; up to 15M TPM',
+            '$0.75 text / $3.00 ($0.005/min) audio / $1.00 ($0.002/min) image-video in; $4.50 text / $12.00 ($0.018/min) audio out',
+          ],
+          [
+            'Gemini 4 Live Translate (gemini-4-live-translate)',
+            'Under 2.0s start offset (~2x faster than 3.5 Live Translate) across 70+ languages (4,900+ pairs)',
+            '16,384 in / 32,768 out; instant speaker matching default or 2,000+ preset voices; improved speaker echo suppression; up to 5M TPM',
+            '$3.50/1M ($0.0053/min) audio in; $21.00/1M ($0.0315/min) audio out at 25 tokens/sec (~$0.0368/min total)',
+          ],
+          [
+            'Gemini 3.8 Live + Extended Thinking (Superseded)',
+            '>1.0s initial latency; 65.1% Tau Voice v2; split into two separate endpoints',
+            '30 preset voices; no Proactive Video; no mid-session send_context_update; lower paid TPM ceilings',
+            'Same per-token rate structure as Gemini 4 Live without unified endpoint or 2,000+ voice library',
+          ],
+          [
+            'Telephony & Rollout Partners (Dec 2, 2026)',
+            'Upgraded 8kHz telephony VAD + WebRTC/WebSocket integrations via LiveKit, Agora & Stream',
+            'Live today in AI Studio, Live API v1beta, Antigravity, Gemini app, Search Live, Translate, Meet; Dec 10 eyewear',
+            'Google Search grounding shares 5,000 free req/mo pool across Gemini 3+, then $14 per 1,000 req (1,500/day cap)',
+          ],
+        ],
+      },
+      adaptiveQuestions: [
+        {
+          lensTag: 'FOR VOICE & TELEPHONY ARCHITECTS',
+          question: 'Can Gemini 4 Live handle noisy 8kHz phone calls and dynamic mid-call prompt changes?',
+          answer:
+            'Yes. Google upgraded Voice Activity Detection specifically for noisy 8kHz telephony audio alongside LiveKit, Agora, and Stream integrations, and added send_context_update (BidiGenerateContentContextUpdate) so your backend can swap system_instruction or active tools mid-call without tearing down the WebSocket session.',
+        },
+        {
+          lensTag: 'FOR COMPLIANCE & BRAND TEAMS',
+          question: 'How are custom voice replication and AI audio disclosure enforced?',
+          answer:
+            'Custom voice replication via POST /v1beta/voices is restricted to Paid Tier 3 projects on gemini-4-live and requires verbal consent verification plus safety guardrails, offering either Google-stored voice_id profiles (200 per project, 1-year sliding TTL) or stateless encrypted voicekey tokens (7-day fixed TTL). Every output stream from both models also embeds an imperceptible SynthID audio watermark.',
+        },
+        {
+          lensTag: 'FOR GLOBAL PRODUCT & HARDWARE TEAMS',
+          question: 'When should we route to gemini-4-live-translate versus gemini-4-live?',
+          answer:
+            'Choose gemini-4-live-translate when you need continuous speech-to-speech translation across 70+ languages (4,900+ pairs) with sub-2-second startup, automatic speaker voice matching, and aggressive speaker echo handling for headphones, phones, or wearables—noting that it is audio-only with no tool calling or thinking levels. Choose gemini-4-live whenever the agent needs tools, Search grounding, camera/screen Proactive Video, or multi-step reasoning.',
+        },
+      ],
+    },
+    pollux: {
+      kicker: 'PART II · β POLLUX · LIVE API STATE MACHINE, PROACTIVE VIDEO & AUDIO ECONOMICS LENS',
+      title: 'Under the Hood: interaction_status Lifecycles, Turn Coverage & 25 Tokens/Sec Audio Math',
+      subtitle:
+        'Examining the exact v1beta WebSocket schema changes, migration breaks from Gemini 3.8 Live, and session compression mechanics.',
+      paragraphs: [
+        'According to the Google DeepMind Gemini 4 Audio Model Card, both <code>gemini-4-live</code> (131,072 input / 65,536 output tokens) and <code>gemini-4-live-translate</code> (16,384 input / 32,768 output tokens) are built primarily on Gemini 3 Pro with extended capabilities from Gemini 4 Hydrogen. In the Live API (<code>v1beta</code>), migrating from <code>gemini-3.8-live</code> or <code>gemini-3.8-live-extended-thinking</code> requires honoring a subtle state-machine split on one unified endpoint: when <code>thinking_level</code> is omitted or <code>MINIMAL</code>, both <code>BLOCKING</code> and <code>NON_BLOCKING</code> tools work and <code>turnComplete: true</code> reliably marks idle state. When <code>thinking_level</code> is <code>LOW</code>, <code>MEDIUM</code>, or <code>HIGH</code>, tools must declare <code>behavior: "NON_BLOCKING"</code>, response scheduling is disabled, and client state machines must track <code>server_content.interaction_status</code> (<code>"IN_PROGRESS"</code> versus <code>"IDLE"</code>) because spoken filler updates emit intermediate <code>turnComplete</code> frames.',
+        'Two migration traps catch teams off guard if skipped. First, Gemini 4 Live permanently enables <code>proactive_audio</code> (passing <code>proactive_audio: false</code> returns an error) and removes legacy affective dialog (omit <code>enable_affective_dialog</code>), while rejecting <code>thinkingBudget</code> and <code>XHIGH</code>. Second, enabling <code>proactivity.proactive_video: true</code> (off by default) requires <code>turn_coverage</code> set to <code>TURN_INCLUDES_AUDIO_ACTIVITY_AND_ALL_VIDEO</code> (default) or <code>TURN_INCLUDES_ALL_INPUT</code>, and generation frequency scales directly with incoming video frame rate—so throttling frame cadence during static scenes avoids unnecessary token burn.',
+        'Finally, long-lived sessions require two lifecycle configs on <code>LiveConnectConfig</code>: uncompressed sessions still cap at 15 minutes for audio-only or 2 minutes for audio-plus-video, and raw WebSocket connections reset roughly every 10 minutes. Enabling <code>contextWindowCompression</code> (<code>slidingWindow</code>) removes the duration ceiling, while <code>sessionResumption</code> emits handles valid for 2 hours across connection resets. On the cost ledger, <code>gemini-4-live-translate</code> bills audio at 25 tokens per second (1,500 tokens/min), giving $0.0053/min input plus $0.0315/min output (~$0.0368/min total), while <code>gemini-4-live</code> bills $0.005/min audio input, $0.002/min image/video input, and $0.018/min audio output ($0.023/min pure audio conversation).',
+      ],
+      builderRules: [
+        {
+          label: '01 · Gate UI Idle State on server_content.interaction_status When Thinking Is Enabled',
+          detail:
+            'Whenever thinking_level is LOW, MEDIUM, or HIGH on gemini-4-live, declare tools as NON_BLOCKING and listen for interaction_status === "IDLE" instead of stopping spinners on intermediate turnComplete events.',
+        },
+        {
+          label: '02 · Pair Sliding-Window Compression With 2-Hour Session Resumption Handles',
+          detail:
+            'Set contextWindowCompression: { slidingWindow: {} } and sessionResumption: {} on LiveConnectConfig so 2-minute video caps and 10-minute WebSocket resets never sever active voice agents.',
+        },
+        {
+          label: '03 · Use send_context_update for Mid-Call Mode Switches Without Reconnects',
+          detail:
+            'Call session.sendContextUpdate({ systemInstruction, tools }) to pivot agent personas or tool permissions inside a running gemini-4-live session while preserving conversational memory.',
+        },
+      ],
+      codeCaption: 'GEMINI 4 LIVE THINKING, PROACTIVE VIDEO & SEND_CONTEXT_UPDATE (@GOOGLE/GENAI V3.X)',
+      codeSnippet: `import { GoogleGenAI, Modality } from "@google/genai";
+
+// Gemini 4 Live (Dec 2, 2026) unifies fast MINIMAL turns and HIGH background reasoning
+const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
+
+const session = await ai.live.connect({
+  model: "gemini-4-live",
+  config: {
+    responseModalities: [Modality.AUDIO],
+    thinkingConfig: { thinkingLevel: "HIGH", includeThoughts: true },
+    proactivity: { proactiveAudio: true, proactiveVideo: true },
+    contextWindowCompression: { slidingWindow: {} },
+    sessionResumption: {},
+  },
+  callbacks: {
+    onmessage: (message) => {
+      if (message.serverContent?.interactionStatus) {
+        console.log("Interaction status:", message.serverContent.interactionStatus);
+      }
+      if (message.serverContent?.interrupted) {
+        console.log("Barge-in detected; clear local audio playback queue.");
+      }
+    },
+  },
+});
+
+// Hot-swap system instructions and tools mid-session without reconnecting
+session.sendContextUpdate({
+  systemInstruction: "Assist concisely while monitoring live camera frames.",
+  tools: { tools: [] },
+});`,
+      workbench: {
+        title: 'Gemini 4 Live & Live Translate Architecture Studio [SIMULATED DEMO]',
+        subtitle: 'Simulate MINIMAL 0.39s dialogue vs HIGH 79.6% Tau Voice v2 reasoning, Proactive Video triggers, and 25 tokens/sec Live Translate costs.',
+        dek: 'Cycle through the verified December 2, 2026 Gemini 4 Audio runtime scenarios below, or launch the standalone studio [SIMULATED DEMO].',
+        presets: [
+          {
+            label: '1. UNIFIED GEMINI-4-LIVE: MINIMAL (0.39S) VS HIGH (79.6% TAU VOICE V2)',
+            k1: 'Fast Default TTFA',
+            v1: '0.39s Time to First Audio (>3x faster than 3.8 Live) with BLOCKING & NON_BLOCKING tools',
+            k2: 'High Background Mode',
+            v2: '79.6% Tau Voice v2 score (vs 65.1%) using NON_BLOCKING tools + interaction_status tracking',
+            k3: 'Audio Token Pricing',
+            v3: '$0.005/min audio in + $0.002/min video in + $0.018/min audio out; up to 15M TPM (Tier 3)',
+          },
+          {
+            label: '2. PROACTIVE VIDEO, SEND_CONTEXT_UPDATE & 2,000+ VOICES',
+            k1: 'Proactive Vision',
+            v1: 'proactive_video: true initiates unprompted guidance on camera/screen deltas (Aira Explorer)',
+            k2: 'Mid-Session Swap',
+            v2: 'send_context_update updates system_instruction and tools in-place without reconnecting',
+            k3: 'Voices & Watermarks',
+            v3: '2,000+ preset voices + Tier 3 voice replication (voice_id / voicekey) + SynthID audio watermark',
+          },
+          {
+            label: '3. GEMINI-4-LIVE-TRANSLATE: 70+ LANGUAGES IN UNDER 2 SECONDS',
+            k1: 'Translation Speed',
+            v1: 'Starts in under 2.0s (~2x faster than 3.5 Live Translate) across 4,900+ language pairs',
+            k2: 'Echo & Voice Match',
+            v2: 'Instant speaker voice replication default (or 2,000+ presets) + wearable/speaker echo guard',
+            k3: '25 Tokens/Sec Rate',
+            v3: '$0.0053/min input ($3.50/1M) + $0.0315/min output ($21.00/1M) = ~$0.0368/min total',
+          },
+        ],
+      },
+    },
+    verdict: {
+      title: 'Argon’s Bottom Line: December 2 Closes the Latency-vs-Reasoning Split in Live Voice AI',
+      subtitle:
+        'Unifying 0.39s default dialogue, background tool reasoning, Proactive Video, and sub-2s 70-language translation onto v1beta makes Gemini 4 Audio the cleanest production upgrade of Q4 2026.',
+      paragraphs: [
+        '<strong>Why December 2, 2026 matters for builders:</strong> until today, deploying a genuinely helpful voice agent meant choosing between fast reflexes and reliable tool completion, then wiring custom heuristics for camera interrupts and mid-call instruction shifts. Consolidating those primitives into <code>gemini-4-live</code> while halving startup latency in <code>gemini-4-live-translate</code> gives developers one cohesive real-time stack from telephony IVRs to wearable cameras.',
+        '<strong>Explore the companion deep dive:</strong> read our 3-part technical series under <code>/series/gemini-4-live-translate/part-1-what-changed-gemini-4-live.html</code> or model thinking-level switching, Proactive Video, and 25 tokens/sec audio budgets inside Gemini 4 Live Studio [SIMULATED DEMO] at <code>/labs/gemini-4-live-studio.html</code>.',
+      ],
+      sources: [
+        {
+          role: 'Official Google Announcement',
+          label: 'Introducing Gemini 4 Live and Gemini 4 Live Translate',
+          author: 'Bo Li & Evan Crew (Google Gemini Audio Team)',
+          date: 'December 2, 2026 (17:00 UTC)',
+          url: 'https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/',
+        },
+        {
+          role: 'Official Gemini API Release Notes',
+          label: 'Gemini API Changelog — December 2, 2026 (gemini-4-live & gemini-4-live-translate)',
+          author: 'Google AI Studio Team',
+          date: 'December 2, 2026',
+          url: 'https://ai.google.dev/gemini-api/docs/changelog#12-02-2026',
+        },
+        {
+          role: 'Official Google DeepMind Model Card',
+          label: 'Gemini 4 Audio (Live, Live Translate) Model Card',
+          author: 'Google DeepMind',
+          date: 'December 2, 2026',
+          url: 'https://deepmind.google/models/model-cards/gemini-4-audio',
+        },
+        {
+          role: 'Official Gemini Live API Reference',
+          label: 'Gemini 4 Live & Thinking in the Live API Documentation',
+          author: 'Google AI for Developers',
+          date: 'December 2, 2026',
+          url: 'https://ai.google.dev/gemini-api/docs/models/gemini-4-live',
+        },
+      ],
+    },
+  },
   'pulse-antigravity-cli-v1-5-22': {
     id: 'pulse-antigravity-cli-v1-5-22',
     slug: 'antigravity-cli-v1-5-22',

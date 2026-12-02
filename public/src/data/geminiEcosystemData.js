@@ -24,6 +24,55 @@ export const PULSE_INTELLIGENCE_FEED = [
     labLabel: 'Neon Studio [DEMO] →',
   },
   {
+    id: 'pulse-gemini-4-live-translate',
+    title: 'Google Launches Gemini 4 Live (0.39s Voice, 79.6% Tau Voice v2, Proactive Video & 2,000+ Voices) and Gemini 4 Live Translate (Sub-2s Across 70+ Languages)',
+    tldr: 'Published December 2, 2026: Google introduces Gemini 4 Live (gemini-4-live) and Gemini 4 Live Translate (gemini-4-live-translate) across Google AI Studio, Gemini Live API v1beta, Google Antigravity, Search Live, Translate, Meet, and Dec 10 eyewear—cutting Time to First Audio over 3x to 0.39s while unifying MINIMAL-to-HIGH background reasoning, Proactive Video, send_context_update, and sub-2s 4,900-pair translation.',
+    summary:
+      'Published December 2, 2026 (17:00 UTC) across the Google Official Blog (Bo Li & Evan Crew, Gemini Audio Team), the Google DeepMind Gemini 4 Audio Model Card, and the Gemini API Release Notes (ai.google.dev/gemini-api/docs/changelog#12-02-2026): (1) Gemini 4 Live (`gemini-4-live`)—replaces separate Gemini 3.8 Live endpoints with one unified model (`131,072` input / `65,536` output tokens) governed by `thinking_level`. Leaving `thinking_level` unset or `MINIMAL` cuts Time to First Audio over 3x to `0.39s` (`BLOCKING` and `NON_BLOCKING` tools), while `LOW`/`MEDIUM`/`HIGH` hits `79.6%` Tau Voice v2 (vs `65.1%` on 3.8 Live) using asynchronous `NON_BLOCKING` tools and `server_content.interaction_status` tracking. Adds Proactive Video (`proactive_video: true`, leading OmniInteract & ProactiveVideoQA WEB/EGO and piloted by Aira Explorer), mid-session `send_context_update` swaps, upgraded 8kHz telephony VAD, 2,000+ preset voices, Tier 3 custom voice replication (`POST /v1beta/voices`), SynthID audio watermarks, matching pricing (`$0.75` text / `$3.00` or `$0.005/min` audio / `$1.00` or `$0.002/min` image-video in; `$4.50` text / `$12.00` or `$0.018/min` audio out), and higher limits up to 15M TPM (Tier 3); and (2) Gemini 4 Live Translate (`gemini-4-live-translate`)—delivers speech-to-speech translation across 70+ languages (4,900+ pairs, `16,384` in / `32,768` out) with initial Start Offset under 2 seconds (~2x faster than 3.5 Live Translate), instant speaker voice replication default or 2,000+ presets via `speechConfig`, improved speaker echo suppression, and `$0.0368/min` total audio pricing (`$3.50/1M` in + `$21.00/1M` out at 25 tokens/sec; up to 5M TPM).',
+    category: 'Gemini 4 Audio & Live API',
+    tag: 'Gemini 4 Live + Translate',
+    modelBadge: 'Gemini 4 Live',
+    impactScore: '10.0 / 10',
+    date: '2026-12-02T17:00:00Z',
+    sourceLabel: 'Google Official Blog, DeepMind Model Card & Gemini API Changelog (Dec 2, 2026)',
+    sourceUrl: 'https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/',
+    groundedBy: 'Google Blog + DeepMind Gemini 4 Audio Model Card + Gemini API Changelog #12-02-2026 (Dec 2, 2026)',
+    seriesUrl: '/series/gemini-4-live-translate/part-1-what-changed-gemini-4-live.html',
+    seriesLabel: '3-Part Series →',
+    labUrl: '/labs/gemini-4-live-studio.html',
+    labLabel: 'Gemini 4 Live Studio [DEMO] →',
+  },
+  {
+    id: 'pulse-ironwood-tpu7x-moe-part-2-batch-split',
+    title: 'Google Developers Blog Part 2: Batch-Split Scheduling & Kernel Fusion Push DeepSeek-V3 671B on Ironwood (TPU7x) to 57% EMFU',
+    tldr: 'Published December 2, 2026: Part 2 of Google’s open-source MaxText benchmark on Ironwood (TPU7x) eliminates 8K-chip communication stalls via 4-step batch-split scheduling and disjoint 3D-torus ICI links (EP=16 + 2D FSDP)—achieving 4,997, 4,790, and 3,689 tokens/sec/chip and 57%, 55%, and 45% EMFU across 2,048, 4,096, and 8,192 chips.',
+    summary:
+      'Published December 2, 2026 on the Google Developers Blog (Kevin Wang, Jesse Lu, Caitlin Stanton & Daniel Mandragona; MaxText open-source implementation): builds on Nov 30 Part 1 to saturate Ironwood (TPU7x) TensorCores and both SparseCores at Per-Device Batch Size (PDBS) = 1 across 8,192 chips inside a single ICI domain. Introduces four-step batch-split scheduling—(1) pipeline weight all-gathers on SparseCore 1 across layers, (2) split each device batch into two half-sequence microbatches, (3) interleave MB0/MB1 attention, dispatch, expert compute, and combine, and (4) shift next-layer MB0 attention to overlap with MB1 combine—paired with disjoint 3D-torus ICI routing (EP=16 across the X axis and two chiplets + D2D link; 2D FSDP across Y and Z axes = 1,024-way at 8,192 chips). Further cuts HBM capacity and bandwidth overhead by sizing chunked ragged MoE activation buffers into one shared layer bank (avoiding backward recomputation), aligning tokens to whole `[B, D/128, 128]` tiles for single-DMA transfers, and fusing data movement and quantization directly into Tokamax grouped matmul (GMM) and attention kernels.',
+    category: 'Ironwood TPU7x & MoE Scaling',
+    tag: 'Ironwood TPU7x Part 2',
+    modelBadge: 'Ironwood 57% EMFU',
+    impactScore: '9.5 / 10',
+    date: '2026-12-02T16:30:00Z',
+    sourceLabel: 'Google Developers Blog: Ironwood MoE Part 2 (Dec 2, 2026)',
+    sourceUrl: 'https://developers.googleblog.com/benchmarking-moe-training-on-ironwood-part-2-pursuing-peak-performance/',
+    groundedBy: 'Official Google Developers Blog + MaxText Open-Source Benchmark (Dec 2, 2026)',
+  },
+  {
+    id: 'pulse-cloud-conversational-analytics-confidential-agents',
+    title: 'Google Cloud Ships Conversational Analytics for Bigtable & Firestore and Open-Sources TEE Confidential Agents Compliance Bridge',
+    tldr: 'Published December 2, 2026: Google Cloud brings ephemeral, read-only natural-language query generation to Bigtable (GoogleSQL) and Firestore Enterprise (MongoDB Query Language) via the Gemini Data Analytics v1beta queryData API and remote MCP servers, alongside the open-source Confidential Computing TEE agentic compliance bridge for continuous GDPR and EU AI Act auditing.',
+    summary:
+      'Published December 2, 2026 (17:00 UTC) across two Google Cloud engineering launches: (1) Conversational Analytics for Bigtable and Firestore—expands Google’s unified natural-language-to-query API (`v1beta:queryData` on `geminidataanalytics.googleapis.com`) and remote MCP servers to operational NoSQL engines, generating verified GoogleSQL for Bigtable (Enterprise / Enterprise Plus) and MongoDB Query Language (MQL) pipelines for Firestore Enterprise alongside AlloyDB, BigQuery, Cloud SQL, and Spanner, backed by Verified Queries, Data Facets/Glossaries, Automated Value Linking, strict read-only execution, and ephemeral token processing; and (2) Confidential Agents (`agentic compliance bridge`)—open-sourced reference architecture from Google Cloud (tested with Spain’s EU AI Regulatory Sandbox) pairing hardware-enforced Trusted Execution Environments (TEEs) and cryptographic remote attestation with verifiable MCP across three pillars: an on-prem Local agent, a TEE-isolated Compliance bridge auditor/ledger, and an attested Trusted anonymization tool enclave.',
+    category: 'Google Cloud Data & Confidential AI',
+    tag: 'Bigtable/Firestore CA + TEE',
+    modelBadge: 'Cloud CA + TEE Agents',
+    impactScore: '9.3 / 10',
+    date: '2026-12-02T17:00:00Z',
+    sourceLabel: 'Google Cloud Blog: Conversational Analytics & Confidential Agents (Dec 2, 2026)',
+    sourceUrl: 'https://cloud.google.com/blog/products/databases/conversational-analytics-for-bigtable--firestore-on-google-cloud/',
+    groundedBy: 'Google Cloud Databases Blog + Google Cloud Identity & Security Blog (Dec 2, 2026)',
+  },
+  {
     id: 'pulse-antigravity-cli-v1-5-22',
     title: 'Google Antigravity CLI v1.5.22 Ships agy usage, Atomic Multi-Hunk edit_file, Bounded Memory & Orchestrator run_workflow Fixes',
     tldr: 'Released December 2, 2026 (07:05 UTC): Google Antigravity CLI (agy) v1.5.22 adds the standalone agy usage quota subcommand, upgrades edit_file to apply multiple non-overlapping edits atomically with zero partial writes, caches evicted step sizes while storing compact shell summaries, links Orchestrator run_workflow child agents, and restores Kitty/Ghostty 24-bit true color over SSH.',
@@ -2011,6 +2060,18 @@ export const GEMINI_MODEL_MATRIX = [
     accentColor: 'from-cyan-400 to-blue-500',
   },
   {
+    id: 'gemini-4-live',
+    name: 'Gemini 4 Live & Live Translate',
+    apiString: 'gemini-4-live',
+    tier: 'Real-Time Bidirectional Audio & Vision',
+    group: 'Live & Multimodal Media',
+    contextWindow: '131,072 Input / 65,536 Output Tokens',
+    modalities: 'Live Audio, Video, Images & Text ↔ 0.39s Voice, Async Tools & 70+ Language Translation',
+    bestFor: 'Sub-half-second voice agents, Proactive Video camera copilots, noisy 8kHz telephony, and real-time speech translation (gemini-4-live-translate).',
+    highlightMetric: '0.39s TTFA • 79.6% Tau Voice v2 • 2,000+ Voices',
+    accentColor: 'from-emerald-400 to-cyan-500',
+  },
+  {
     id: 'gemini-3.8-live',
     name: 'Gemini 3.8 Live (+ Extended Thinking)',
     apiString: 'gemini-3.8-live-extended-thinking',
@@ -2097,6 +2158,87 @@ export const GEMINI_MODEL_MATRIX = [
 ];
 
 export const STUDIO_LAB_BLUEPRINTS = [
+  {
+    id: 'lab-gemini-4-live-studio',
+    title: 'Gemini 4 Live & Live Translate Architecture Studio [SIMULATED DEMO]',
+    badge: 'Dec 2, 2026 Gemini 4 Audio',
+    model: 'gemini-4-live',
+    href: '/labs/gemini-4-live-studio.html',
+    description:
+      'Interactive workbench modeling Gemini 4 Live (gemini-4-live) and Gemini 4 Live Translate (gemini-4-live-translate): simulate switching between 0.39s MINIMAL turns and 79.6% Tau Voice v2 HIGH background reasoning, Proactive Video camera triggers, send_context_update swaps, and $0.0368/min 70+ language translation math.',
+    prompt:
+      'Simulate a Gemini 4 Live v1beta WebSocket session switching from MINIMAL 0.39s dialogue to HIGH background reasoning with Proactive Video and send_context_update.',
+    tsCode: `import { GoogleGenAI, Modality } from "@google/genai";
+
+// Gemini 4 Live (Dec 2, 2026) unifies fast MINIMAL turns and HIGH background reasoning
+const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
+
+const session = await ai.live.connect({
+  model: "gemini-4-live",
+  config: {
+    responseModalities: [Modality.AUDIO],
+    thinkingConfig: { thinkingLevel: "HIGH", includeThoughts: true },
+    proactivity: { proactiveAudio: true, proactiveVideo: true },
+    contextWindowCompression: { slidingWindow: {} },
+    sessionResumption: {},
+  },
+  callbacks: {
+    onmessage: (message) => {
+      if (message.serverContent?.interactionStatus) {
+        console.log("Interaction status:", message.serverContent.interactionStatus);
+      }
+      if (message.serverContent?.interrupted) {
+        console.log("Barge-in detected; clear local audio playback queue.");
+      }
+    },
+  },
+});
+
+session.sendContextUpdate({
+  systemInstruction: "Assist concisely while monitoring live camera frames.",
+  tools: { tools: [] },
+});`,
+    pyCode: `import asyncio
+from google import genai
+from google.genai import types
+
+client = genai.Client(http_options={"api_version": "v1beta"})
+
+config = types.LiveConnectConfig(
+    response_modalities=["AUDIO"],
+    input_audio_transcription=types.AudioTranscriptionConfig(),
+    output_audio_transcription=types.AudioTranscriptionConfig(),
+    translation_config=types.TranslationConfig(
+        target_language_code="es",
+        echo_target_language=True,
+    ),
+)
+
+async def main():
+    async with client.aio.live.connect(
+        model="gemini-4-live-translate",
+        config=config,
+    ) as session:
+        async for response in session.receive():
+            if response.server_content and response.server_content.output_transcription:
+                print(response.server_content.output_transcription.text)
+
+asyncio.run(main())`,
+    simulatedSteps: [
+      {
+        type: 'thought',
+        label: 'step[0] · Unified Endpoint & Proactive Video Handshake',
+        detail:
+          'Connected to gemini-4-live (v1beta) with thinking_level=HIGH, proactive_video=true, sliding-window compression, and 2-hour session resumption.',
+      },
+      {
+        type: 'tool_call',
+        label: 'step[1] · Async Tool Fillers & send_context_update Hot-Swap',
+        detail:
+          'Tracked server_content.interaction_status IN_PROGRESS -> IDLE while executing NON_BLOCKING tools and swapped instructions via send_context_update.',
+      },
+    ],
+  },
   {
     id: 'lab-gemini-antigravity-cli-v1-5-22-studio',
     title: 'Antigravity CLI v1.5.22 Atomic Edits, Usage & Orchestrator Studio [SIMULATED DEMO]',
@@ -4070,6 +4212,25 @@ video_turn = client.interactions.create(
 ];
 
 export const INITIAL_SHOWCASE_PROJECTS = [
+  {
+    id: 'showcase-gemini-4-live-studio',
+    name: 'Gemini 4 Live & Live Translate Architecture Studio [SIMULATED DEMO]',
+    creator: 'GeminiPulse Labs (Built with Google Gemini 4 Argon)',
+    provenanceBadge: 'Gemini Labs Original',
+    authorUid: 'system-gemini-4-argon',
+    category: 'Tools & Labs',
+    tagline:
+      'Interactive audio workbench modeling Gemini 4 Live (0.39s MINIMAL vs 79.6% Tau Voice v2 HIGH, Proactive Video, send_context_update, 2,000+ voices) and Gemini 4 Live Translate (70+ languages under 2s at ~$0.0368/min).',
+    models: ['gemini-4-live', 'gemini-4-live-translate', 'gemini-4-argon'],
+    architectureHighlight:
+      'Gemini Labs Original (/labs/gemini-4-live-studio.html): [SIMULATED DEMO] Models v1beta thinking_level switching, interaction_status state machines, Proactive Video triggers, and 25 tokens/sec translation economics.',
+    url: '/labs/gemini-4-live-studio.html',
+    upvotes: 1,
+    verifiedByGemini: true,
+    featured: true,
+    status: 'published',
+    createdAt: '2026-12-02T17:00:00Z',
+  },
   {
     id: 'showcase-gemini-antigravity-cli-v1-5-22-studio',
     name: 'Antigravity CLI v1.5.22 Atomic Edits, Usage & Orchestrator Studio [SIMULATED DEMO]',

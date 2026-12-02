@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gemini 4 Live &amp; Live Translate Studio [SIMULATED DEMO] | Agile Labs</title>
+    <meta
+      name="description"
+      content="Interactive [SIMULATED DEMO] developer workbench modeling Gemini 4 Live (gemini-4-live) and Gemini 4 Live Translate (gemini-4-live-translate): simulate 0.39s TTFA vs High thinking background reasoning, Proactive Video triggers, send_context_update swaps, and 70+ language translation economics."
+    />
+    <link rel="canonical" href="https://geminipulse.com/labs/gemini-4-live-studio.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="GeminiPulse" />
+    <meta property="og:title" content="Gemini 4 Live &amp; Live Translate Studio [SIMULATED DEMO]" />
+    <meta property="og:description" content="Simulate unified thinking_level switching (0.39s MINIMAL vs 79.6% Tau Voice v2 HIGH), Proactive Video, send_context_update, and sub-2s 70+ language Live Translate." />
+    <meta property="og:url" content="https://geminipulse.com/labs/gemini-4-live-studio.html" />
+    <meta property="og:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Gemini 4 Live & Live Translate Studio [SIMULATED DEMO]",
+        "url": "https://geminipulse.com/labs/gemini-4-live-studio.html",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "All",
+        "creator": { "@type": "Organization", "name": "Agile Labs (via GeminiPulse.com)" },
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      }
+    </script>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #07090e;
+        --surface: #111622;
+        --surface-high: #182030;
+        --border: rgba(255, 255, 255, 0.1);
+        --text: #f3f5fb;
+        --muted: #9da4b8;
+        --accent: #38bdf8;
+        --success: #34d399;
+        --warning: #fbbf24;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.6;
+        overflow-x: hidden;
+      }
+      .wrap { max-width: 1080px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+      a { color: #7dd3fc; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      .badge-sim {
+        display: inline-block;
+        font-family: ui-monospace, Menlo, monospace;
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        padding: 0.25rem 0.65rem;
+        border-radius: 9999px;
+        background: rgba(245, 158, 11, 0.15);
+        color: #fbbf24;
+        border: 1px solid rgba(245, 158, 11, 0.35);
+        text-transform: uppercase;
+      }
+      .header-title { font-size: clamp(1.55rem, 3.2vw, 2.25rem); font-weight: 800; margin: 0.6rem 0 0.3rem; line-height: 1.2; }
+      .header-sub { font-size: 1rem; color: var(--muted); margin: 0 0 1.5rem; }
+      .grid-2 {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.25rem;
+        min-inline-size: 0;
+      }
+      @media (max-width: 820px) {
+        .grid-2 { grid-template-columns: minmax(0, 1fr); }
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 1rem;
+        padding: 1.25rem;
+        min-inline-size: 0;
+      }
+      .card-title { font-size: 1.05rem; font-weight: 700; margin: 0 0 0.85rem; color: #f8fafc; }
+      .preset-btn {
+        display: block;
+        width: 100%;
+        text-align: left;
+        background: var(--surface-high);
+        border: 1px solid var(--border);
+        border-radius: 0.75rem;
+        padding: 0.75rem 0.9rem;
+        margin-bottom: 0.6rem;
+        color: var(--text);
+        cursor: pointer;
+        font-family: inherit;
+      }
+      .preset-btn.active {
+        border-color: var(--accent);
+        background: rgba(56, 189, 248, 0.12);
+      }
+      .preset-title { display: block; font-size: 0.9rem; font-weight: 600; }
+      .preset-meta { display: block; font-size: 0.78rem; color: var(--muted); margin-top: 0.15rem; }
+      select, input[type="range"] {
+        width: 100%;
+        background: var(--surface-high);
+        color: var(--text);
+        border: 1px solid var(--border);
+        border-radius: 0.6rem;
+        padding: 0.55rem 0.75rem;
+        font-size: 0.88rem;
+      }
+      .metric-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.65rem;
+        margin-bottom: 0.9rem;
+      }
+      @media (max-width: 560px) {
+        .metric-grid { grid-template-columns: minmax(0, 1fr); }
+      }
+      .metric-box {
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid var(--border);
+        border-radius: 0.7rem;
+        padding: 0.65rem 0.75rem;
+      }
+      .metric-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+      .metric-val { font-size: 0.98rem; font-weight: 700; color: var(--accent); margin-top: 0.15rem; }
+      pre {
+        margin: 0;
+        background: #090d14;
+        border: 1px solid var(--border);
+        border-radius: 0.75rem;
+        padding: 0.95rem;
+        font-family: ui-monospace, Menlo, Consolas, monospace;
+        font-size: 0.8rem;
+        line-height: 1.5;
+        color: #e2e8f0;
+        overflow-x: auto;
+        white-space: pre-wrap;
+        word-break: break-word;
+      }
+      .footer-links {
+        margin-top: 2rem;
+        padding-top: 1.25rem;
+        border-top: 1px solid var(--border);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        font-size: 0.88rem;
+        color: var(--muted);
+      }
+    </style>
+    <!-- GP-ANALYTICS-START -->
+    <meta name="gp:model" content="gemini-4-argon" />
+    <meta name="gp:effort" content="high" />
+    <meta name="gp:surface" content="interactive_lab" />
+    <meta name="gp:slug" content="gemini-4-live-studio" />
+    <script src="/assets/pulse-analytics.js" defer></script>
+    <!-- GP-ANALYTICS-END -->
+  </head>
+  <body>
+    <div class="wrap">
+      <div style="margin-bottom: 1.25rem;">
+        <a href="/" style="font-size: 0.85rem; color: var(--muted);">&larr; Back to GeminiPulse</a>
+      </div>
+
+      <span class="badge-sim">[SIMULATED DEMO] &middot; Gemini 4 Live Audio Lab</span>
+      <h1 class="header-title">Gemini 4 Live &amp; Live Translate Architecture Studio</h1>
+      <p class="header-sub">
+        Interactive client-side simulation modeling <code>gemini-4-live</code> and <code>gemini-4-live-translate</code> (Dec 2, 2026): switch between 0.39s <code>MINIMAL</code> dialogue and 79.6% Tau Voice v2 <code>HIGH</code> background reasoning, trigger Proactive Video and <code>send_context_update</code>, and estimate 25 tokens/sec audio session costs.
+      </p>
+
+      <div class="grid-2">
+        <div class="card">
+          <h2 class="card-title">1. Select Gemini 4 Audio Operating Profile</h2>
+          <button class="preset-btn active" data-mode="live-minimal" type="button">
+            <span class="preset-title">Fast Default Dialogue (thinking_level: MINIMAL)</span>
+            <span class="preset-meta">0.39s Time to First Audio (over 3x faster than 3.8 Live) + BLOCKING or NON_BLOCKING tools</span>
+          </button>
+          <button class="preset-btn" data-mode="live-high" type="button">
+            <span class="preset-title">Background Reasoning (thinking_level: HIGH)</span>
+            <span class="preset-meta">79.6% Tau Voice v2 score + spoken fillers + server_content.interaction_status tracking</span>
+          </button>
+          <button class="preset-btn" data-mode="proactive-video" type="button">
+            <span class="preset-title">Proactive Video &amp; Mid-Session send_context_update</span>
+            <span class="preset-meta">Unprompted camera/screen alerts + live instruction and tool swaps without reconnecting</span>
+          </button>
+          <button class="preset-btn" data-mode="live-translate" type="button">
+            <span class="preset-title">Gemini 4 Live Translate (70+ Languages / 4,900+ Pairs)</span>
+            <span class="preset-meta">Under 2s start offset + instant speaker replication + echo handling ($0.0368/min)</span>
+          </button>
+
+          <div style="margin-top: 1.1rem;">
+            <label for="minute-slider" style="display: block; font-size: 0.84rem; color: var(--muted); margin-bottom: 0.4rem;">
+              Simulated Active Session Duration: <strong id="minute-label" style="color: var(--text);">15 minutes (22,500 audio tokens/stream)</strong>
+            </label>
+            <input id="minute-slider" type="range" min="1" max="60" value="15" />
+          </div>
+
+          <div style="margin-top: 1.1rem;">
+            <label for="code-select" style="display: block; font-size: 0.84rem; color: var(--muted); margin-bottom: 0.4rem;">
+              Official Live API Blueprint
+            </label>
+            <select id="code-select">
+              <option value="js">gemini-4-live Thinking + sendContextUpdate (@google/genai JS)</option>
+              <option value="py">gemini-4-live Proactive Video + Resumption (google-genai Python)</option>
+              <option value="translate">gemini-4-live-translate Speech-to-Speech (google-genai Python)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title">2. Simulated Session Lifecycle &amp; Token Economics [SIMULATED DEMO]</h2>
+          <div class="metric-grid">
+            <div class="metric-box">
+              <div class="metric-label">Startup Latency</div>
+              <div class="metric-val" id="m-lat">0.39s TTFA</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">Lifecycle Signal</div>
+              <div class="metric-val" id="m-sig" style="color: var(--success);">turnComplete: true</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">Est. Session Cost</div>
+              <div class="metric-val" id="m-cost">$0.345</div>
+            </div>
+          </div>
+
+          <pre id="sim-log"></pre>
+
+          <h3 style="font-size: 0.9rem; margin: 1rem 0 0.5rem; color: var(--muted);">Verified SDK Pattern</h3>
+          <pre id="code-view"></pre>
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <a href="/articles/gemini-4-live-translate.html">Read Flagship Essay &rarr;</a>
+        <a href="/series/gemini-4-live-translate/part-1-what-changed-gemini-4-live.html">3-Part Series &rarr;</a>
+        <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/" target="_blank" rel="noopener">Official Google Blog &rarr;</a>
+        <a href="https://ai.google.dev/gemini-api/docs/models/gemini-4-live" target="_blank" rel="noopener">Gemini 4 Live API Docs &rarr;</a>
+      </div>
+    </div>
+
+    <script>
+      const MODES = {
+        'live-minimal': {
+          lat: '0.39s TTFA',
+          sig: 'turnComplete: true',
+          cost: (m) => '$' + (m * 0.023).toFixed(3),
+          log: (m) => `[SETUP] model="gemini-4-live" | thinking_level="MINIMAL" | proactive_audio=true (permanent)
+[VAD TELEPHONY] Upgraded 8kHz noise-robust VAD active -> speech detected at 00:00.12
+[AUDIO OUT] First 24kHz PCM frame emitted in 0.39s (>3x faster than Gemini 3.8 Live)
+[TOOL MODE] Supports both BLOCKING and NON_BLOCKING functions + function response scheduling
+[ECONOMICS] ${m} min audio session (~${m * 1500} input + ${m * 1500} output tokens at $0.005/min in + $0.018/min out)`,
+        },
+        'live-high': {
+          lat: 'Ack + Async Tool',
+          sig: 'interaction_status',
+          cost: (m) => '$' + (m * 0.023 + m * 0.004).toFixed(3),
+          log: (m) => `[SETUP] model="gemini-4-live" | thinking_level="HIGH" | includeThoughts=true (79.6% Tau Voice v2)
+[INTERACTION_STATUS] Server emitted interaction_status="IN_PROGRESS" while calling NON_BLOCKING flight_search
+[CONVERSATIONAL FILLER] Model spoke natural update: "Checking live routes and fare rules now."
+[TOOL CONSTRAINT] BLOCKING calls and response scheduling disabled in LOW/MEDIUM/HIGH; XHIGH unsupported
+[COMPLETE] Background tools resolved -> final answer spoken -> interaction_status="IDLE" (${m} min est.)`,
+        },
+        'proactive-video': {
+          lat: 'Scene-Triggered',
+          sig: 'proactive_video',
+          cost: (m) => '$' + (m * 0.025).toFixed(3),
+          log: (m) => `[PROACTIVITY] proactive_audio=true (forced) | proactive_video=true | turn_coverage=AUDIO_ACTIVITY_AND_ALL_VIDEO
+[PASSIVE WATCH] Streaming camera frames via send_realtime_input -> model remains silent while scene is steady
+[SCENE DELTA] Visual change detected -> model initiates alert unprompted (OmniInteract / ProactiveVideoQA leader)
+[CONTEXT HOT-SWAP] Called send_context_update to update system_instruction and swap tools without reconnecting
+[VOICE LIBRARY] Selected from 2,000+ prebuilt voices or Tier 3 voice replication (voice_id / voicekey_token) over ${m} min`,
+        },
+        'live-translate': {
+          lat: 'Under 2.0s',
+          sig: 'Instant Voice Match',
+          cost: (m) => '$' + (m * 0.0368).toFixed(3),
+          log: (m) => `[SETUP] model="gemini-4-live-translate" | 70+ languages (4,900+ pairs) | 16,384 in / 32,768 out limits
+[VOICE MODE] Default instant speaker voice replication active (or select 2,000+ preset voices via speechConfig)
+[ECHO GUARD] Speaker echo suppression active -> ignores own translated audio on wearables and open speakers
+[STREAM START] Initial Start Offset under 2 seconds (nearly 2x faster than Gemini 3.5 Live Translate)
+[ECONOMICS] ${m} min at 25 tokens/sec audio rate ($0.0053/min in + $0.0315/min out = ~$0.0368/min total)`,
+        },
+      };
+
+      const SNIPPETS = {
+        js: `import { GoogleGenAI, Modality } from "@google/genai";
+
+// Gemini 4 Live (Dec 2, 2026) unifies fast MINIMAL turns and HIGH background reasoning
+const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
+
+const session = await ai.live.connect({
+  model: "gemini-4-live",
+  config: {
+    responseModalities: [Modality.AUDIO],
+    thinkingConfig: { thinkingLevel: "HIGH", includeThoughts: true },
+    proactivity: { proactiveAudio: true, proactiveVideo: true },
+  },
+  callbacks: {
+    onmessage: (msg) => {
+      if (msg.serverContent?.interactionStatus) {
+        console.log("Interaction status:", msg.serverContent.interactionStatus);
+      }
+      if (msg.serverContent?.interrupted) {
+        console.log("User barge-in detected; clear local audio playback queue.");
+      }
+    },
+  },
+});
+
+// Hot-swap system instructions and tools mid-session without dropping WebSocket state
+session.sendContextUpdate({
+  systemInstruction: "Switch to concise technical diagnostics mode.",
+  tools: { tools: [] },
+});`,
+        py: `import asyncio
+from google import genai
+from google.genai import types
+
+client = genai.Client(http_options={"api_version": "v1beta"})
+
+config = types.LiveConnectConfig(
+    response_modalities=["AUDIO"],
+    proactivity={"proactive_audio": True, "proactive_video": True},
+    context_window_compression=types.ContextWindowCompressionConfig(
+        sliding_window=types.SlidingWindow(),
+    ),
+    session_resumption=types.SessionResumptionConfig(handle=None),
+)
+
+async def main():
+    async with client.aio.live.connect(model="gemini-4-live", config=config) as session:
+        async for message in session.receive():
+            if message.session_resumption_update and message.session_resumption_update.resumable:
+                latest_handle = message.session_resumption_update.new_handle
+                print("Saved resumption handle (valid 2 hr):", latest_handle)
+
+asyncio.run(main())`,
+        translate: `import asyncio
+from google import genai
+from google.genai import types
+
+client = genai.Client(http_options={"api_version": "v1beta"})
+
+config = types.LiveConnectConfig(
+    response_modalities=["AUDIO"],
+    input_audio_transcription=types.AudioTranscriptionConfig(),
+    output_audio_transcription=types.AudioTranscriptionConfig(),
+    translation_config=types.TranslationConfig(
+        target_language_code="es",
+        echo_target_language=True,
+    ),
+)
+
+async def main():
+    async with client.aio.live.connect(
+        model="gemini-4-live-translate",
+        config=config,
+    ) as session:
+        async for response in session.receive():
+            if response.server_content and response.server_content.output_transcription:
+                print(response.server_content.output_transcription.text)
+
+asyncio.run(main())`,
+      };
+
+      let activeMode = 'live-minimal';
+      const latEl = document.getElementById('m-lat');
+      const sigEl = document.getElementById('m-sig');
+      const costEl = document.getElementById('m-cost');
+      const logEl = document.getElementById('sim-log');
+      const sliderEl = document.getElementById('minute-slider');
+      const minuteLabelEl = document.getElementById('minute-label');
+      const codeSelectEl = document.getElementById('code-select');
+      const codeViewEl = document.getElementById('code-view');
+
+      function render() {
+        const mode = MODES[activeMode];
+        const m = Number(sliderEl.value) || 15;
+        minuteLabelEl.textContent = m + ' minutes (' + (m * 1500).toLocaleString() + ' audio tokens/stream)';
+        latEl.textContent = mode.lat;
+        sigEl.textContent = mode.sig;
+        costEl.textContent = mode.cost(m);
+        logEl.textContent = mode.log(m);
+      }
+
+      document.querySelectorAll('.preset-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.preset-btn').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          activeMode = btn.dataset.mode;
+          render();
+        });
+      });
+
+      sliderEl.addEventListener('input', render);
+      codeSelectEl.addEventListener('change', () => {
+        codeViewEl.textContent = SNIPPETS[codeSelectEl.value];
+      });
+
+      codeViewEl.textContent = SNIPPETS.js;
+      render();
+    </script>
+  </body>
+</html>
