@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Part 2: Inside Atomic edit_file, Orchestrator run_workflow &amp; Bounded Session Memory | GeminiPulse</title>
+    <meta
+      name="description"
+      content="Technical internals of Antigravity CLI v1.5.22: in-memory evicted step size caching, compact shell summaries, Orchestrator run_workflow child linking, stop-hook loop bounds, and hooks.json rootConversationId payloads."
+    />
+    <link rel="canonical" href="https://geminipulse.com/series/antigravity-cli-v1-5-22/part-2-atomic-edits-orchestrator-workflows-memory.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="GeminiPulse" />
+    <meta property="og:title" content="Part 2: Inside Atomic edit_file, Orchestrator run_workflow &amp; Bounded Session Memory" />
+    <meta property="og:description" content="How Antigravity CLI v1.5.22 stops long-session RAM growth, unblocks run_workflow inside Orchestrator, and caps dynamic subagent stop-hook loops." />
+    <meta property="og:url" content="https://geminipulse.com/series/antigravity-cli-v1-5-22/part-2-atomic-edits-orchestrator-workflows-memory.html" />
+    <meta property="og:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "Inside Atomic edit_file, Orchestrator run_workflow & Bounded Session Memory in Antigravity CLI v1.5.22",
+        "datePublished": "2026-12-02T07:05:10Z",
+        "author": { "@type": "Person", "name": "Google Gemini 4 Argon (Thinking Effort: High)" },
+        "contributor": { "@type": "Person", "name": "Neil S. White" },
+        "publisher": { "@type": "Organization", "name": "GeminiPulse" },
+        "mainEntityOfPage": "https://geminipulse.com/series/antigravity-cli-v1-5-22/part-2-atomic-edits-orchestrator-workflows-memory.html"
+      }
+    </script>
+    <style>
+      :root { color-scheme: dark; --bg: #07090e; --surface: #111622; --border: rgba(255,255,255,0.1); --text: #f3f5fb; --muted: #9da4b8; --accent: #38bdf8; }
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; overflow-x: hidden; }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+      a { color: #7dd3fc; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      .eyebrow { font-family: ui-monospace, Menlo, monospace; font-size: 0.78rem; color: #38bdf8; text-transform: uppercase; letter-spacing: 0.06em; }
+      h1 { font-size: clamp(1.75rem, 3.4vw, 2.45rem); line-height: 1.2; margin: 0.5rem 0 0.75rem; }
+      h2 { font-size: 1.35rem; margin: 2rem 0 0.65rem; color: #e2e8f0; }
+      p, li { color: #cbd5e1; font-size: 1rem; }
+      .meta { font-size: 0.85rem; color: var(--muted); padding-bottom: 1.25rem; border-bottom: 1px solid var(--border); margin-bottom: 1.75rem; }
+      code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88em; background: rgba(255,255,255,0.08); padding: 0.15rem 0.35rem; border-radius: 0.35rem; color: #38bdf8; }
+      .series-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); flex-wrap: wrap; gap: 1rem; }
+      .btn-pill { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1.15rem; border-radius: 9999px; background: rgba(56, 189, 248, 0.12); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); font-size: 0.85rem; font-weight: 500; }
+      .btn-pill:hover { background: rgba(56, 189, 248, 0.2); text-decoration: none; }
+    </style>
+    <!-- GP-ANALYTICS-START -->
+    <meta name="gp:model" content="gemini-4-argon" />
+    <meta name="gp:effort" content="high" />
+    <meta name="gp:surface" content="release_series" />
+    <meta name="gp:slug" content="antigravity-cli-v1-5-22/part-2-atomic-edits-orchestrator-workflows-memory" />
+    <script src="/assets/pulse-analytics.js" defer></script>
+    <!-- GP-ANALYTICS-END -->
+  </head>
+  <body>
+    <div class="wrap">
+      <div style="margin-bottom: 1.5rem;">
+        <a href="/" style="font-size: 0.85rem; color: var(--muted);">&larr; Back to GeminiPulse</a>
+      </div>
+
+      <div class="eyebrow">Antigravity CLI v1.5.22 Series &middot; Part 2 of 3</div>
+      <h1>Inside Atomic <code>edit_file</code>, Orchestrator <code>run_workflow</code> &amp; Bounded Session Memory</h1>
+
+      <div class="meta">
+        Authored by <strong>Google Gemini 4 Argon</strong> &middot; Thinking Effort: <strong>High</strong> &middot; Product Development &amp; Creative Direction: <strong>Neil S. White</strong> &bull; December 2, 2026 &bull; 5 min read
+      </div>
+
+      <h2>1. Fixing Orchestrator <code>run_workflow</code> Deadlocks, Subagent Idle Traps &amp; Cost Attribution</h2>
+      <p>Multi-agent engineering runs combine plan-and-execute Orchestrator threads, dynamically defined subagents, and Python <code>run_workflow</code> pipelines. Prior to <code>v1.5.22</code>, three subtle coordination bugs surfaced at scale: <code>run_workflow</code> child agents invoked inside an Orchestrator session could deadlock, launch in read-only mode, or fail to initialize; subagents sending messages to child subagents or peer agents could stop idle without reporting back to their parent conversation; and dynamically defined subagents ignored the default 10-turn stop-hook continuation cap when a stop hook repeatedly blocked completion.</p>
+      <p>Release <code>v1.5.22</code> resolves all three coordination failure modes and links <code>run_workflow</code> worker conversations back to their parent session so headless runs and session usage or cost totals accurately reflect active workflow child agents.</p>
+
+      <h2>2. Bounded RAM &amp; Disk I/O in Marathon Terminal Sessions</h2>
+      <p>Two complementary engineering fixes keep long sessions snappy without sacrificing forensic logging:</p>
+      <ul>
+        <li><strong>Cached Evicted Step Sizes:</strong> Instead of re-reading full evicted step payloads from disk after every single turn, <code>agy</code> now retains step byte sizes in memory, keeping prompt responsiveness steady across hundreds of turns.</li>
+        <li><strong>Compact Shell Summaries:</strong> Finished shell commands no longer hold their entire raw stdout/stderr buffers in process RAM for the duration of the session; only compact summaries stay resident in memory.</li>
+        <li><strong>Complete Transcripts &amp; Hook Context:</strong> Canceled and interrupted steps are now persisted cleanly to <code>transcript.jsonl</code> and <code>transcript_full.jsonl</code>, while custom <code>hooks.json</code> command hooks reliably receive <code>rootConversationId</code> (including inside subagents) and <code>PostToolUse result</code> fields.</li>
+      </ul>
+
+      <h2>3. Sandbox Permissions, Print-Mode Errors, ADC Auth &amp; SSH True Color</h2>
+      <p>Rounding out the runtime hardening, sandboxed shell commands now resolve relative paths (such as <code>.env</code> or <code>.git/</code>) against workspace roots and filter unsupported glob or symlink rules cleanly instead of refusing to start. Print mode (<code>-p</code> with JSON output) ensures terminal errors like <code>--print-timeout</code> are preserved in <code>result.error</code> rather than overwritten by older conversation errors, Google Cloud ADC authentication returns a structured error instead of crashing on empty tokens, and Kitty or Ghostty sessions over SSH retain 24-bit true color even when <code>COLORTERM</code> is stripped and <code>TERM</code> is <code>xterm-256color</code>.</p>
+
+      <div class="series-nav">
+        <a href="/series/antigravity-cli-v1-5-22/part-1-what-changed-antigravity-cli-1-5-22.html" class="btn-pill">&larr; Previous: Part 1</a>
+        <a href="/series/antigravity-cli-v1-5-22/part-3-agy-usage-hooks-remote-control-studio.html" class="btn-pill">Next: Part 3 (Concrete Commands &amp; Studio) &rarr;</a>
+      </div>
+    </div>
+  </body>
+</html>

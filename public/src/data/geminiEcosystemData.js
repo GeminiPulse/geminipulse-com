@@ -24,6 +24,40 @@ export const PULSE_INTELLIGENCE_FEED = [
     labLabel: 'Neon Studio [DEMO] →',
   },
   {
+    id: 'pulse-antigravity-cli-v1-5-22',
+    title: 'Google Antigravity CLI v1.5.22 Ships agy usage, Atomic Multi-Hunk edit_file, Bounded Memory & Orchestrator run_workflow Fixes',
+    tldr: 'Released December 2, 2026 (07:05 UTC): Google Antigravity CLI (agy) v1.5.22 adds the standalone agy usage quota subcommand, upgrades edit_file to apply multiple non-overlapping edits atomically with zero partial writes, caches evicted step sizes while storing compact shell summaries, links Orchestrator run_workflow child agents, and restores Kitty/Ghostty 24-bit true color over SSH.',
+    summary:
+      'Published December 2, 2026 (07:05:10 UTC) on GitHub (github.com/google-antigravity/antigravity-cli/releases/tag/1.5.22): (1) Headless Quota & Atomic Multi-Hunk Editing: adds `agy usage` matching `agy -p "/usage"` across terminal, piped, and `--output-format` (`text`, `json`, `stream-json`) / `--json` without creating a conversation, improves built-in `edit_file` to apply multiple non-overlapping edits in one atomic call with zero partial writes while updating `agy acp` prompts to preview one diff per edit hunk, and adds PowerShell 5.1 command guidance when `pwsh` is unavailable; (2) Long-Session Memory, Transcripts & Orchestrator Workflows: caches evicted step sizes in memory instead of reloading full step payloads from disk, stores compact summaries for completed shell commands instead of holding full outputs for the session lifetime, logs canceled and interrupted steps in `transcript.jsonl` / `transcript_full.jsonl`, fixes `run_workflow` child agents deadlocking or running read-only inside Orchestrator sessions while linking their usage/cost totals to the parent session, enforces the default 10-turn stop-hook continuation limit on dynamically defined subagents, and ensures subagents report back to parents after peer/child messages; and (3) Terminal, Hooks & Remote Control Hardening: restores 24-bit true color for Kitty and Ghostty over SSH even when `COLORTERM` is stripped (`TERM=xterm-256color`), fixes `altscreen` scrolling, `/permissions` rule deletion, `agy mcp add` `-`-prefixed server args after `--`, headless `/model` custom labels, Vim counted brackets (`2di(`/`2da(`), narrow `/agents` UTF-8 headers, `/skills` cursor & `/<skill>` `SKILL.md` path resolution, `--print-timeout` `result.error` precedence, sandboxed relative/symlink rules, ADC empty-token handling, `hooks.json` `rootConversationId` & `PostToolUse result` payloads, and Remote Control voice mic/cursor cleanup plus HTTP 403 appeal vs billing notification card separation.',
+    category: 'Antigravity CLI & Runtime',
+    tag: 'Antigravity CLI v1.5.22',
+    modelBadge: 'agy v1.5.22',
+    impactScore: '9.8 / 10',
+    date: '2026-12-02T07:05:10Z',
+    sourceLabel: 'GitHub Google Antigravity CLI v1.5.22 Release Notes (Dec 2, 2026)',
+    sourceUrl: 'https://github.com/google-antigravity/antigravity-cli/releases/tag/1.5.22',
+    groundedBy: 'Official Google Antigravity CLI v1.5.22 GitHub Release (Dec 2, 2026 07:05:10Z)',
+    seriesUrl: '/series/antigravity-cli-v1-5-22/part-1-what-changed-antigravity-cli-1-5-22.html',
+    seriesLabel: '3-Part Series →',
+    labUrl: '/labs/gemini-antigravity-cli-v1-5-22-studio.html',
+    labLabel: 'CLI v1.5.22 Studio [DEMO] →',
+  },
+  {
+    id: 'pulse-gemini-api-cli-v0-5-1-gemini-cli-v0-72',
+    title: 'Google Ships gemini-api-cli v0.5.1 (Defaulting to gemini-4-neon, install-skill & Interactions Continuation) and gemini-cli v0.72.0 (a2a-server Auth)',
+    tldr: 'Released December 2, 2026 (01:23–05:40 UTC): Official Google CLI gemini-api-cli v0.5.1 promotes gemini-4-neon as its default text/multimodal model, adds offline-capable gemini-api install-skill (Antigravity first), and introduces Interactions API long-decode continuation; companion gemini-cli v0.72.0 enforces timing-safe bearer auth on a2a-server and resumes the most recently active session.',
+    summary:
+      'Published December 2, 2026 across two official Google GitHub CLI releases: (1) google-gemini/gemini-api-cli v0.5.1 (2026-12-02T01:23:46Z)—switches default text and multimodal generation across `generate`, `analyze`, `agent run`, `defaultTextModel`, and OpenAPI `ModelOption` from `gemini-4-hydrogen` to `gemini-4-neon`, adds Interactions API long-decode continuation (`continuation-token` / `previous_interaction_id` across `agent run`, `generate`, `image`, and `music`), introduces `gemini-api install-skill` (vendored via `go:embed` from `google-gemini/gemini-skills` to install `SKILL.md` for Antigravity and other coding agents offline), adds a shared `StreamClient` interface, updates Speakeasy OpenAPI generator to `v2.965.1`, and removes deprecated `deep-research-pro-preview-12-2025` from Interactions `AgentOption`; and (2) google-gemini/gemini-cli v0.72.0 (2026-12-02T05:40:47Z)—enforces `crypto.timingSafeEqual` bearer authentication (`GEMINI_IPC_SECRET` / `CODER_AGENT_AUTH_TOKEN`) and request input validation in `a2a-server` (#30420), changes `gemini --resume` / `--resume latest` to sort by `lastUpdated` instead of `startTime` (#30389), fixes nested `.gitignore` negations under `dir/**` (#30370), and expands Windows `~\\` home-relative paths (#30376).',
+    category: 'Gemini Developer CLIs & SDKs',
+    tag: 'gemini-api-cli v0.5.1 + gemini-cli v0.72.0',
+    modelBadge: 'gemini-4-neon Default',
+    impactScore: '9.6 / 10',
+    date: '2026-12-02T05:40:47Z',
+    sourceLabel: 'GitHub Official Google CLIs: gemini-api-cli v0.5.1 & gemini-cli v0.72.0 (Dec 2, 2026)',
+    sourceUrl: 'https://github.com/google-gemini/gemini-api-cli/releases/tag/v0.5.1',
+    groundedBy: 'Official GitHub Releases: google-gemini/gemini-api-cli v0.5.1 & google-gemini/gemini-cli v0.72.0 (Dec 2, 2026)',
+  },
+  {
     id: 'pulse-deepmind-scientific-literature-antigravity',
     title: 'Google DeepMind Launches Scientific Literature Plugin for Google Antigravity: Dataset Curator, Citation Checker & Paper Finder',
     tldr: 'Published December 1, 2026: Google DeepMind introduces the Scientific Literature Plugin on Google Antigravity with Dataset Curator (0.65 mean F1 at ~$1.05/paper on Gemini 4 Carbon and 0.63 F1 at ~$0.38/paper on Gemini 4 Neon across 1,036 papers), Citation Checker (90.2% reference-existence precision on Gemini 4 Argon and 86.0% claim-verification accuracy on Carbon), and rate-limit-aware Paper Finder.',
@@ -2064,6 +2098,67 @@ export const GEMINI_MODEL_MATRIX = [
 
 export const STUDIO_LAB_BLUEPRINTS = [
   {
+    id: 'lab-gemini-antigravity-cli-v1-5-22-studio',
+    title: 'Antigravity CLI v1.5.22 Atomic Edits, Usage & Orchestrator Studio [SIMULATED DEMO]',
+    badge: 'Dec 2, 2026 Antigravity CLI',
+    model: 'gemini-4-neon',
+    href: '/labs/gemini-antigravity-cli-v1-5-22-studio.html',
+    description:
+      'Interactive workbench modeling Google Antigravity CLI v1.5.22 (Dec 2, 2026): simulate standalone agy usage JSON quota queries, atomic multi-hunk edit_file patches with per-hunk agy acp previews, bounded shell/step RAM caching, Orchestrator run_workflow parent cost linking, and 10-turn stop-hook bounds.',
+    prompt:
+      'Simulate an Antigravity CLI v1.5.22 Orchestrator workflow applying a 4-hunk atomic edit_file patch, checking agy usage JSON quota, and emitting rootConversationId in hooks.json.',
+    tsCode: `import { GoogleGenAI } from "@google/genai";
+
+// Mirrors Antigravity CLI v1.5.22 runtime guarantees: atomic multi-hunk edit_file,
+// Orchestrator run_workflow parent usage linking, and 10-turn stop-hook continuation bounds.
+const ai = new GoogleGenAI();
+
+const cliRuntimeContract = {
+  cliVersion: "1.5.22",
+  quotaCommand: "agy usage --output-format json",
+  atomicEditHunks: 4,
+  orchestratorRunWorkflowLinked: true,
+  dynamicSubagentStopHookCap: 10,
+};
+
+const response = await ai.interactions.create({
+  model: "gemini-4-neon",
+  thinking_level: "high",
+  input: \`Generate a CI pre-flight checklist verifying atomic multi-hunk edits, bounded shell summaries, and rootConversationId hook correlation for: \${JSON.stringify(cliRuntimeContract)}\`,
+});
+
+console.log(response.output_text);`,
+    pyCode: `import json
+
+# Inspect hooks.json rootConversationId & PostToolUse result payload added in v1.5.22
+hook_payload = {
+    "hookEventName": "PostToolUse",
+    "rootConversationId": "conv-root-01",
+    "tool_name": "edit_file",
+    "atomic_hunks_applied": 4,
+    "result": {"status": "ok", "partial_writes": 0},
+}
+
+print(json.dumps({
+    "additional_context": f"Verified atomic edit_file under rootConversationId={hook_payload['rootConversationId']}",
+    "partial_writes": hook_payload["result"]["partial_writes"],
+}, indent=2))`,
+    simulatedSteps: [
+      {
+        type: 'thought',
+        label: 'step[0] · Pre-Flight agy usage Quota & Atomic Hunk Validation',
+        detail:
+          'Queried agy usage --output-format json without creating a conversation and verified all 4 non-overlapping edit_file hunks before writing.',
+      },
+      {
+        type: 'tool_call',
+        label: 'step[1] · Orchestrator run_workflow & Hook Root Correlation',
+        detail:
+          'Linked run_workflow child agent usage back to the parent session, enforced the 10-turn dynamic stop-hook cap, and emitted rootConversationId to hooks.json.',
+      },
+    ],
+  },
+  {
     id: 'lab-gemini-scientific-literature-studio',
     title: 'DeepMind Scientific Literature Studio for Antigravity [SIMULATED DEMO]',
     badge: 'Dec 1, 2026 DeepMind Science',
@@ -3975,6 +4070,25 @@ video_turn = client.interactions.create(
 ];
 
 export const INITIAL_SHOWCASE_PROJECTS = [
+  {
+    id: 'showcase-gemini-antigravity-cli-v1-5-22-studio',
+    name: 'Antigravity CLI v1.5.22 Atomic Edits, Usage & Orchestrator Studio [SIMULATED DEMO]',
+    creator: 'GeminiPulse Labs (Built with Google Gemini 4 Argon)',
+    provenanceBadge: 'Gemini Labs Original',
+    authorUid: 'system-gemini-4-argon',
+    category: 'Tools & Labs',
+    tagline:
+      'Interactive CLI workbench modeling Antigravity CLI v1.5.22 (Dec 2, 2026): simulate standalone agy usage quota checks, atomic multi-hunk edit_file calls, bounded shell/step memory, Orchestrator run_workflow parent linking, and Remote Control voice/403 guards.',
+    models: ['gemini-4-neon', 'gemini-4-argon'],
+    architectureHighlight:
+      'Gemini Labs Original (/labs/gemini-antigravity-cli-v1-5-22-studio.html): [SIMULATED DEMO] Models agy usage JSON output, atomic multi-hunk edit_file, run_workflow parent cost attribution, and hooks.json rootConversationId payloads.',
+    url: '/labs/gemini-antigravity-cli-v1-5-22-studio.html',
+    upvotes: 1,
+    verifiedByGemini: true,
+    featured: true,
+    status: 'published',
+    createdAt: '2026-12-02T07:05:10Z',
+  },
   {
     id: 'showcase-gemini-scientific-literature-studio',
     name: 'DeepMind Scientific Literature Studio for Antigravity [SIMULATED DEMO]',

@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Antigravity CLI v1.5.22 Runtime, Memory &amp; Workflow Studio [SIMULATED DEMO] | Agile Labs</title>
+    <meta
+      name="description"
+      content="Interactive [SIMULATED DEMO] developer workbench modeling Google Antigravity CLI v1.5.22 (Dec 2, 2026): simulate agy usage quota checks, atomic multi-hunk edit_file patches, bounded shell/step memory, and Orchestrator run_workflow linking."
+    />
+    <link rel="canonical" href="https://geminipulse.com/labs/gemini-antigravity-cli-v1-5-22-studio.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="GeminiPulse" />
+    <meta property="og:title" content="Antigravity CLI v1.5.22 Runtime, Memory &amp; Workflow Studio [SIMULATED DEMO]" />
+    <meta property="og:description" content="Simulate agy usage JSON checks, multi-hunk atomic edit_file, Orchestrator run_workflow subagents, and Remote Control voice and 403 guards." />
+    <meta property="og:url" content="https://geminipulse.com/labs/gemini-antigravity-cli-v1-5-22-studio.html" />
+    <meta property="og:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Antigravity CLI v1.5.22 Runtime, Memory & Workflow Studio [SIMULATED DEMO]",
+        "url": "https://geminipulse.com/labs/gemini-antigravity-cli-v1-5-22-studio.html",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "All",
+        "creator": { "@type": "Organization", "name": "Agile Labs (via GeminiPulse.com)" },
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      }
+    </script>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #07090e;
+        --surface: #111622;
+        --surface-high: #182030;
+        --border: rgba(255, 255, 255, 0.1);
+        --text: #f3f5fb;
+        --muted: #9da4b8;
+        --accent: #38bdf8;
+        --success: #34d399;
+        --warning: #fbbf24;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.6;
+        overflow-x: hidden;
+      }
+      .wrap { max-width: 1080px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+      a { color: #7dd3fc; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      .badge-sim {
+        display: inline-block;
+        font-family: ui-monospace, Menlo, monospace;
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        padding: 0.25rem 0.65rem;
+        border-radius: 9999px;
+        background: rgba(245, 158, 11, 0.15);
+        color: #fbbf24;
+        border: 1px solid rgba(245, 158, 11, 0.35);
+        text-transform: uppercase;
+      }
+      .header-title { font-size: clamp(1.55rem, 3.2vw, 2.25rem); font-weight: 800; margin: 0.6rem 0 0.3rem; line-height: 1.2; }
+      .header-sub { font-size: 1rem; color: var(--muted); margin: 0 0 1.5rem; }
+      .grid-2 {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.25rem;
+        min-inline-size: 0;
+      }
+      @media (max-width: 820px) {
+        .grid-2 { grid-template-columns: minmax(0, 1fr); }
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 1rem;
+        padding: 1.25rem;
+        min-inline-size: 0;
+      }
+      .card-title { font-size: 1.05rem; font-weight: 700; margin: 0 0 0.85rem; color: #f8fafc; }
+      .preset-btn {
+        display: block;
+        width: 100%;
+        text-align: left;
+        background: var(--surface-high);
+        border: 1px solid var(--border);
+        border-radius: 0.75rem;
+        padding: 0.75rem 0.9rem;
+        margin-bottom: 0.6rem;
+        color: var(--text);
+        cursor: pointer;
+        font-family: inherit;
+      }
+      .preset-btn.active {
+        border-color: var(--accent);
+        background: rgba(56, 189, 248, 0.12);
+      }
+      .preset-title { display: block; font-size: 0.9rem; font-weight: 600; }
+      .preset-meta { display: block; font-size: 0.78rem; color: var(--muted); margin-top: 0.15rem; }
+      select, input[type="range"] {
+        width: 100%;
+        background: var(--surface-high);
+        color: var(--text);
+        border: 1px solid var(--border);
+        border-radius: 0.6rem;
+        padding: 0.55rem 0.75rem;
+        font-size: 0.88rem;
+      }
+      .metric-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.65rem;
+        margin-bottom: 0.9rem;
+      }
+      @media (max-width: 560px) {
+        .metric-grid { grid-template-columns: minmax(0, 1fr); }
+      }
+      .metric-box {
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid var(--border);
+        border-radius: 0.7rem;
+        padding: 0.65rem 0.75rem;
+      }
+      .metric-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+      .metric-val { font-size: 0.98rem; font-weight: 700; color: var(--accent); margin-top: 0.15rem; }
+      pre {
+        margin: 0;
+        background: #090d14;
+        border: 1px solid var(--border);
+        border-radius: 0.75rem;
+        padding: 0.95rem;
+        font-family: ui-monospace, Menlo, Consolas, monospace;
+        font-size: 0.8rem;
+        line-height: 1.5;
+        color: #e2e8f0;
+        overflow-x: auto;
+        white-space: pre-wrap;
+        word-break: break-word;
+      }
+      .footer-links {
+        margin-top: 2rem;
+        padding-top: 1.25rem;
+        border-top: 1px solid var(--border);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        font-size: 0.88rem;
+        color: var(--muted);
+      }
+    </style>
+    <!-- GP-ANALYTICS-START -->
+    <meta name="gp:model" content="gemini-4-argon" />
+    <meta name="gp:effort" content="high" />
+    <meta name="gp:surface" content="interactive_lab" />
+    <meta name="gp:slug" content="gemini-antigravity-cli-v1-5-22-studio" />
+    <script src="/assets/pulse-analytics.js" defer></script>
+    <!-- GP-ANALYTICS-END -->
+  </head>
+  <body>
+    <div class="wrap">
+      <div style="margin-bottom: 1.25rem;">
+        <a href="/" style="font-size: 0.85rem; color: var(--muted);">&larr; Back to GeminiPulse</a>
+      </div>
+
+      <span class="badge-sim">[SIMULATED DEMO] &middot; Antigravity CLI v1.5.22 Runtime Lab</span>
+      <h1 class="header-title">Antigravity CLI v1.5.22 Atomic Edits, Usage &amp; Orchestrator Studio</h1>
+      <p class="header-sub">
+        Interactive client-side simulation modeling Google Antigravity CLI <code>v1.5.22</code> (Dec 2, 2026): inspect <code>agy usage</code> quota output, atomic multi-hunk <code>edit_file</code> calls, bounded shell and step memory, and <code>run_workflow</code> Orchestrator linking.
+      </p>
+
+      <div class="grid-2">
+        <div class="card">
+          <h2 class="card-title">1. Select Antigravity CLI v1.5.22 Runtime Scenario</h2>
+          <button class="preset-btn active" data-mode="agy-usage-atomic" type="button">
+            <span class="preset-title">agy usage Subcommand &amp; Atomic Multi-Hunk edit_file</span>
+            <span class="preset-meta">Conversation-free JSON quota check + single-call multi-hunk patch with zero partial writes</span>
+          </button>
+          <button class="preset-btn" data-mode="orchestrator-workflows" type="button">
+            <span class="preset-title">Orchestrator run_workflow &amp; Subagent Stop-Hook Cap</span>
+            <span class="preset-meta">Parent-linked workflow usage totals, peer/child reporting &amp; 10-turn stop-hook limit</span>
+          </button>
+          <button class="preset-btn" data-mode="bounded-memory" type="button">
+            <span class="preset-title">Bounded Shell Memory, Evicted Step Cache &amp; Transcripts</span>
+            <span class="preset-meta">Compact shell summaries in RAM + canceled steps logged in transcript.jsonl</span>
+          </button>
+          <button class="preset-btn" data-mode="terminal-remote-control" type="button">
+            <span class="preset-title">SSH 24-Bit Color, Hooks rootConversationId &amp; Remote Control</span>
+            <span class="preset-meta">Kitty/Ghostty SSH color, altscreen scroll, voice mic cleanup &amp; HTTP 403 appeal split</span>
+          </button>
+
+          <div style="margin-top: 1.1rem;">
+            <label for="hunk-slider" style="display: block; font-size: 0.84rem; color: var(--muted); margin-bottom: 0.4rem;">
+              Simulated Edit Hunks / Workflow Workers: <strong id="hunk-label" style="color: var(--text);">4 hunks (120 turns)</strong>
+            </label>
+            <input id="hunk-slider" type="range" min="1" max="8" value="4" />
+          </div>
+
+          <div style="margin-top: 1.1rem;">
+            <label for="code-select" style="display: block; font-size: 0.84rem; color: var(--muted); margin-bottom: 0.4rem;">
+              Code Blueprint Language
+            </label>
+            <select id="code-select">
+              <option value="cli">agy usage &amp; agy mcp add Arguments (Shell)</option>
+              <option value="hook">hooks.json rootConversationId Audit (Python)</option>
+              <option value="ts">@google/genai v3.x Multi-Hunk &amp; Workflow Audit (TypeScript)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title">2. Simulated Runtime Execution &amp; Telemetry [SIMULATED DEMO]</h2>
+          <div class="metric-grid">
+            <div class="metric-box">
+              <div class="metric-label">Primary Mechanism</div>
+              <div class="metric-val" id="m-mech">Atomic Multi-Hunk</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">Memory / Loop Guard</div>
+              <div class="metric-val" id="m-guard" style="color: var(--success);">0 Partial Writes</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">Release Tag</div>
+              <div class="metric-val" id="m-tag">CLI v1.5.22</div>
+            </div>
+          </div>
+
+          <pre id="sim-log"></pre>
+
+          <h3 style="font-size: 0.9rem; margin: 1rem 0 0.5rem; color: var(--muted);">Verified Pattern Snippet</h3>
+          <pre id="code-view"></pre>
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <a href="/articles/antigravity-cli-v1-5-22.html">Read Flagship Essay &rarr;</a>
+        <a href="/series/antigravity-cli-v1-5-22/part-1-what-changed-antigravity-cli-1-5-22.html">3-Part Series &rarr;</a>
+        <a href="https://github.com/google-antigravity/antigravity-cli/releases/tag/1.5.22" target="_blank" rel="noopener">Antigravity CLI v1.5.22 Release &rarr;</a>
+      </div>
+    </div>
+
+    <script>
+      const MODES = {
+        'agy-usage-atomic': {
+          mech: 'agy usage + edit_file',
+          guard: '0 Partial Writes',
+          tag: 'CLI v1.5.22',
+          log: (n) => `[AGY USAGE] Executed "agy usage --output-format json" without opening a conversation
+[QUOTA CHECK] Structured quota verified cleanly across terminal and piped stdout
+[EDIT_FILE ATOMIC] Applying ${n} non-overlapping edit hunks in a single atomic write
+[AGY ACP PREVIEW] Rendered ${n} separate hunk diffs in permission prompt -> 0 partial writes`,
+        },
+        'orchestrator-workflows': {
+          mech: 'run_workflow + Cap',
+          guard: '10-Turn Stop Cap',
+          tag: 'Orchestrator Fix',
+          log: (n) => `[ORCHESTRATOR] Dispatched ${n} run_workflow child agents inside plan-and-execute session
+[LINKED ACCOUNTING] Child workflow usage and cost rolled up cleanly into parent session totals
+[SUBAGENT REPORT] Subagent returned cleanly to parent after child/peer send_message handoff
+[DYNAMIC STOP HOOK] Enforced default 10-turn stop-hook continuation limit (prevented infinite loop)`,
+        },
+        'bounded-memory': {
+          mech: 'Compact Shell RAM',
+          guard: 'Cached Step Sizes',
+          tag: 'Long-Session Fix',
+          log: (n) => `[EVICTED STEPS] ${n * 30} evicted steps: sizes served from memory cache without disk payload reloads
+[SHELL SUMMARY] Retained compact summaries for finished shell runs instead of multi-MB buffers
+[TRANSCRIPT LOG] Canceled and interrupted turns persisted to transcript.jsonl and transcript_full.jsonl
+[PRINT RESULT] Preserved --print-timeout terminal error in result.error without older-error overwrite`,
+        },
+        'terminal-remote-control': {
+          mech: 'SSH True Color + RC',
+          guard: 'Mic & 403 Guards',
+          tag: 'UX + Security',
+          log: (n) => `[KITTY / GHOSTTY SSH] Restored 24-bit true color even with stripped COLORTERM and TERM=xterm-256color
+[HOOKS PAYLOAD] Passed rootConversationId (inside subagents) and PostToolUse result to hooks.json
+[REMOTE CONTROL VOICE] Released mic on conversation switch/popup close + kept cursor during live commit
+[HTTP 403 SPLIT] Opened appeal page on account suspension while keeping billing 403 as inline card`,
+        },
+      };
+
+      const SNIPPETS = {
+        cli: `# Check quota without starting a conversation (text, json, or stream-json)
+agy usage --output-format json
+
+# Register an MCP server with dash-prefixed arguments and a trailing --
+agy mcp add audit-tools -- -u npx @example/audit-mcp -- --strict
+
+# Explicitly invoke a skill while preserving SKILL.md relative-file resolution
+agy -p "/my-skill run verification"`,
+        hook: `#!/usr/bin/env python3
+import json, sys
+
+# Antigravity CLI v1.5.22 reliably includes rootConversationId (even in subagents)
+# and PostToolUse result fields inside hooks.json command payloads.
+payload = json.load(sys.stdin)
+print(json.dumps({
+    "additional_context": (
+        f"rootConversationId={payload.get('rootConversationId')} "
+        f"hasResult={payload.get('result') is not None}"
+    )
+}))`,
+        ts: `import { GoogleGenAI } from "@google/genai";
+
+// Audit Antigravity CLI v1.5.22 runtime invariants using Gemini 4 Neon
+const ai = new GoogleGenAI();
+
+const response = await ai.interactions.create({
+  model: "gemini-4-neon",
+  thinking_level: "high",
+  input:
+    "Verify atomic multi-hunk edit_file rollback safety, run_workflow parent cost attribution, and 10-turn stop-hook bounds in Antigravity CLI v1.5.22.",
+});
+
+console.log(response.output_text);`,
+      };
+
+      let activeMode = 'agy-usage-atomic';
+      const mechEl = document.getElementById('m-mech');
+      const guardEl = document.getElementById('m-guard');
+      const tagEl = document.getElementById('m-tag');
+      const logEl = document.getElementById('sim-log');
+      const sliderEl = document.getElementById('hunk-slider');
+      const hunkLabelEl = document.getElementById('hunk-label');
+      const codeSelectEl = document.getElementById('code-select');
+      const codeViewEl = document.getElementById('code-view');
+
+      function render() {
+        const mode = MODES[activeMode];
+        const n = Number(sliderEl.value) || 4;
+        hunkLabelEl.textContent = n + ' hunks (' + (n * 30) + ' turns)';
+        mechEl.textContent = mode.mech;
+        guardEl.textContent = mode.guard;
+        tagEl.textContent = mode.tag;
+        logEl.textContent = mode.log(n);
+      }
+
+      document.querySelectorAll('.preset-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.preset-btn').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          activeMode = btn.dataset.mode;
+          render();
+        });
+      });
+
+      sliderEl.addEventListener('input', render);
+      codeSelectEl.addEventListener('change', () => {
+        codeViewEl.textContent = SNIPPETS[codeSelectEl.value];
+      });
+
+      codeViewEl.textContent = SNIPPETS.cli;
+      render();
+    </script>
+  </body>
+</html>

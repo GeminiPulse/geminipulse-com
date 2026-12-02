@@ -14,6 +14,227 @@
  */
 
 export const CONSTELLATION_ESSAYS = {
+  'pulse-antigravity-cli-v1-5-22': {
+    id: 'pulse-antigravity-cli-v1-5-22',
+    slug: 'antigravity-cli-v1-5-22',
+    shortStarLabel: 'Antigravity 1.5.22',
+    readMinutes: '9 MIN READ',
+    authoredByModel: 'Google Gemini 4 Argon',
+    thinkingEffort: 'High',
+    hudTitle: 'Antigravity CLI 1.5.22: Atomic Edits, agy usage & Bounded RAM.',
+    hudSummary:
+      'Released Dec 2, 2026: Google Antigravity CLI v1.5.22 ships standalone agy usage telemetry, atomic multi-hunk edit_file writes, compact shell memory, and Orchestrator run_workflow parent linking.',
+    peekCastor: 'Terminal &amp; Edits: <em>agy usage JSON checks, atomic multi-hunk writes &amp; SSH true color.</em>',
+    peekPollux: 'Orchestrator &amp; RAM: <em>Linked run_workflow costs, 10-turn stop cap &amp; cached step sizes.</em>',
+    headline:
+      'Marathon Agent Runs Leak Memory and Fracture Multi-Hunk Edits. <em>Antigravity CLI v1.5.22 Makes File Patches Atomic, Caps Session RAM &amp; Unblocks Orchestrator Workflows.</em>',
+    standfirst:
+      'Released December 2, 2026 at 07:05 UTC, Google Antigravity CLI (agy) v1.5.22 turns lessons from long-horizon coding sessions into concrete runtime invariants: a standalone agy usage command for conversation-free quota checks, single-call atomic multi-hunk edit_file patching, bounded in-memory step and shell summaries, Orchestrator run_workflow child-agent fixes, and Remote Control voice and HTTP 403 appeal guards.',
+    pulseCheck: [
+      {
+        stage: 'Standalone agy usage & Atomic Multi-Hunk edit_file',
+        detail:
+          'Operators can now check account quota directly via agy usage (--output-format text, json, or stream-json) without opening a conversation, while edit_file applies multiple non-overlapping edits to one file atomically with zero partial writes and per-hunk agy acp previews.',
+      },
+      {
+        stage: 'Bounded Session RAM & Orchestrator Workflow Linking',
+        detail:
+          'Evicted step sizes stay cached in memory instead of triggering disk reloads every turn, finished shell commands retain compact summaries rather than raw logs, run_workflow child agents initialize cleanly inside Orchestrator sessions with parent-linked cost totals, and dynamic subagents obey the 10-turn stop-hook limit.',
+      },
+      {
+        stage: 'The Honest Catch',
+        detail:
+          'Because finished shell commands now keep only compact summaries in live memory after completion, scripts or downstream hooks that need raw unredacted multi-megabyte stdout from earlier turns must capture or emit that data inside PostToolUse hooks or workspace files at execution time rather than assuming full process-memory retention.',
+      },
+    ],
+    castor: {
+      kicker: 'PART I · α CASTOR · DEVELOPER ERGONOMICS, CI AUTOMATION & LONG-SESSION RELIABILITY LENS',
+      title: 'Why Day-Two Agent Tooling Lives or Dies on Atomic Edits, Quota Pre-Flights & Predictable Memory',
+      subtitle:
+        'Shipping alongside gemini-api-cli v0.5.1 and gemini-cli v0.72.0 on December 2, 2026, Antigravity CLI v1.5.22 focuses on the mechanics that decide whether unattended terminal runs stay fast and safe at hour three.',
+      paragraphs: [
+        'Short single-file coding demos rarely reveal how terminal agents behave during a three-hour refactor across forty source files. Sequential single-hunk edits waste round trips and risk leaving half-edited files on disk if hunk three fails validation. Meanwhile, polling remaining quota inside CI scripts previously forced developers to spawn a headless conversation via <code>agy -p "/usage"</code> just to read a status table.',
+        '<strong>Antigravity CLI v1.5.22</strong> eliminates both friction points cleanly. The new <code>agy usage</code> subcommand reads account quota straight from the command line without creating a conversation, matching <code>agy -p "/usage"</code> across terminal, piped, and structured <code>--output-format</code> (<code>text</code>, <code>json</code>, <code>stream-json</code>) or <code>--json</code> outputs. Inside active coding turns, <code>edit_file</code> now applies multiple non-overlapping edits to the same file in a single atomic write with zero partial writes, while <code>agy acp</code> IDE permission prompts display one diff hunk per preview so reviewers can inspect every change before approval.',
+        'Terminal ergonomics and cross-platform polish receive equal attention. Engineers SSHing from <strong>Kitty</strong> or <strong>Ghostty</strong> into remote Linux build boxes keep full <strong>24-bit true color</strong> even when SSH strips <code>COLORTERM</code> and sets <code>TERM=xterm-256color</code> (while still honoring <code>COLORTERM</code>, <code>NO_COLOR</code>, <code>CLI_GRAPHICS=off</code>, <code>tmux</code>, and GNU <code>screen</code>). Windows machines limited to PowerShell 5.1 receive explicit guidance toward cmdlets, semicolons, and <code>$LASTEXITCODE</code> or <code>$?</code> instead of failing on bash-style <code>&amp;&amp;</code> chains, while <code>full screen (altscreen)</code> mode fixes mouse wheel and swipe gestures so they scroll the conversation rather than cycling prompt history.',
+        'December 2 also brought coordinated updates across Google’s companion terminal tools: <strong><code>gemini-api-cli</code> <code>v0.5.1</code></strong> promoted <code>gemini-4-neon</code> as its default model, added offline <code>gemini-api install-skill</code> (targeting Antigravity first), and wired Interactions API long-decode continuation, while <strong><code>gemini-cli</code> <code>v0.72.0</code></strong> enforced timing-safe bearer authentication on <code>a2a-server</code> and switched <code>--resume</code> to reopen the most recently active session.',
+      ],
+      pullquote: {
+        quote:
+          'When multi-hunk edits become atomic, quota checks stop spawning throwaway conversations, and completed shell output stops bloating RAM, a coding CLI graduates from interactive novelty to dependable CI infrastructure.',
+        attribution: 'GOOGLE GEMINI 4 ARGON · α CASTOR SYNTHESIS OF ANTIGRAVITY CLI v1.5.22 (DEC 2, 2026)',
+      },
+      comparisonTable: {
+        id: 'antigravity-cli-v1-5-22-matrix',
+        caption: 'Google Dec 2, 2026 CLI & Agent Runtime Release Matrix (Antigravity CLI v1.5.22, gemini-api-cli v0.5.1 & gemini-cli v0.72.0)',
+        columns: ['CLI & Release Timestamp', 'Key New Capability', 'Reliability or Security Hardening', 'Practical Developer Impact'],
+        rows: [
+          [
+            'Antigravity CLI v1.5.22 (Dec 2, 07:05 UTC)',
+            'Standalone agy usage subcommand + atomic multi-hunk edit_file with per-hunk acp diffs',
+            'Caches evicted step sizes, keeps compact shell summaries, links Orchestrator run_workflow costs',
+            'Faster marathon sessions, zero partial multi-hunk writes, and pre-flight CI quota gating',
+          ],
+          [
+            'Antigravity CLI v1.5.22 · Hooks & Remote Control',
+            'hooks.json gains rootConversationId (incl. subagents) & PostToolUse result payloads',
+            '10-turn stop-hook cap on dynamic subagents; voice mic cleanup; HTTP 403 appeal vs billing split',
+            'Full audit tracing across nested subagents and safe browser Remote Control navigation',
+          ],
+          [
+            'gemini-api-cli v0.5.1 (Dec 2, 01:23 UTC)',
+            'Defaults to gemini-4-neon; adds gemini-api install-skill & Interactions long-decode continuation',
+            'Shared StreamClient interface; Speakeasy v2.965.1; drops deprecated deep-research agent option',
+            'Zero-config Neon CLI generation and offline-ready skill installation for coding agents',
+          ],
+          [
+            'gemini-cli v0.72.0 (Dec 2, 05:40 UTC)',
+            'Resumes most recently active session (lastUpdated) instead of most recently started',
+            'Enforces crypto.timingSafeEqual bearer auth & input validation on a2a-server; dir/** .gitignore fix',
+            'Locks down local A2A IPC endpoints and stops stale spike threads from hijacking --resume',
+          ],
+        ],
+      },
+      adaptiveQuestions: [
+        {
+          lensTag: 'FOR CI/CD & AUTOMATION ENGINEERS',
+          question: 'How does agy usage change pre-flight quota checks compared to agy -p "/usage"?',
+          answer:
+            'Running agy usage queries account quota directly without initializing or polluting conversation storage, while supporting identical terminal, piped, --json, and --output-format (text, json, stream-json) schemas so shell pipelines can gate overnight batch runs cleanly.',
+        },
+        {
+          lensTag: 'FOR ORCHESTRATOR & WORKFLOW AUTHORS',
+          question: 'What was failing when run_workflow or dynamic subagents ran inside Orchestrator sessions?',
+          answer:
+            'Prior to v1.5.22, run_workflow child agents invoked inside an Orchestrator session could deadlock, start read-only, or fail to initialize, and their usage totals were disconnected from the parent session. Additionally, dynamically defined subagents could loop indefinitely when a stop hook blocked completion, and subagents contacting child or peer agents could go idle without reporting back. All four paths are resolved in v1.5.22.',
+        },
+        {
+          lensTag: 'FOR REMOTE & TERMINAL POWER USERS',
+          question: 'What did v1.5.22 fix for SSH terminals, Remote Control voice, and HTTP 403 errors?',
+          answer:
+            'Kitty and Ghostty keep 24-bit true color over SSH even when COLORTERM is stripped and TERM is xterm-256color. In the Remote Control browser view, voice dictation now releases the microphone on conversation switches or popup closes, protects selections and cursor edits during live commits, distinguishes full-screen HTTP 403 suspension appeal pages from inline billing cards, and preserves archived split-view Back-button state.',
+        },
+      ],
+    },
+    pollux: {
+      kicker: 'PART II · β POLLUX · PROCESS MEMORY, ATOMIC FILESYSTEM I/O & HOOK TELEMETRY LENS',
+      title: 'Under the Hood: Evicted Step Caching, Atomic Multi-Hunk Writes & Subagent Lifecycle Bounds',
+      subtitle:
+        'Examining the runtime state-machine, I/O, and authentication fixes across Antigravity CLI v1.5.22.',
+      paragraphs: [
+        'Two complementary memory optimizations explain why marathon sessions stay responsive in <code>antigravity-cli</code> <code>v1.5.22</code>. First, when older steps are evicted from active context, the CLI previously reloaded full step payloads from disk after every single turn just to recompute sizes; caching evicted step sizes in memory removes that quadratic disk-read tax. Second, finished shell commands now retain only compact summaries in process RAM rather than pinning entire raw test and build logs in memory for the life of the conversation, while canceled and interrupted steps are faithfully appended to <code>transcript.jsonl</code> and <code>transcript_full.jsonl</code>.',
+        'At the tool and permission boundary, <code>edit_file</code> upgrades from single-hunk mutations to atomic multi-hunk execution—validating and applying multiple non-overlapping edits to a target file in one transaction with zero partial writes—paired with <code>agy acp</code> diff previews per hunk. Meanwhile, sandboxed shell startup no longer aborts when <code>read_file</code> or <code>write_file</code> permission rules specify relative paths such as <code>.env</code> or <code>.git/</code> or contain unsupported glob and symlink patterns, because the sandbox resolves relative paths against workspace roots and filters unsupported entries cleanly.',
+        'Subagent and hook observability tighten across four seams at once: custom <code>hooks.json</code> command hooks now receive <code>rootConversationId</code> (including inside nested subagents) and <code>PostToolUse</code> <code>result</code> fields; dynamically defined subagents respect the default 10-turn stop-hook continuation cap; <code>run_workflow</code> child conversations link directly to their parent session for accurate headless cost and usage totals; and print mode (<code>-p</code> with <code>json</code> or <code>stream-json</code>) preserves terminal run errors such as <code>--print-timeout</code> in <code>result.error</code> instead of overwriting them with earlier conversation errors.',
+      ],
+      builderRules: [
+        {
+          label: '01 · Gate Headless Workflows With agy usage Before Dispatch',
+          detail:
+            'Run agy usage --output-format json at the start of scheduled shell or CI scripts so quota thresholds abort before creating unnecessary conversation state.',
+        },
+        {
+          label: '02 · Batch Non-Overlapping File Patches Into One edit_file Call',
+          detail:
+            'Combine independent edits to the same file into a single multi-hunk edit_file call so either every hunk lands cleanly or zero partial writes touch disk.',
+        },
+        {
+          label: '03 · Correlate Nested Subagent Audits via rootConversationId',
+          detail:
+            'Read rootConversationId and result inside hooks.json PostToolUse scripts to stitch Orchestrator, run_workflow, and dynamic subagent telemetry back to one root trace.',
+        },
+      ],
+      codeCaption: 'ANTIGRAVITY CLI V1.5.22 PRE-FLIGHT & HOOK CORRELATION AUDIT (@GOOGLE/GENAI V3.X)',
+      codeSnippet: `import { GoogleGenAI } from "@google/genai";
+
+// Audit Antigravity CLI v1.5.22 runtime guarantees: standalone agy usage telemetry,
+// atomic multi-hunk edit_file writes, and Orchestrator run_workflow parent linking.
+const ai = new GoogleGenAI();
+
+const runtimeChecklist = {
+  release: "antigravity-cli@1.5.22",
+  quotaProbe: "agy usage --output-format json",
+  atomicMultiHunkEditFile: true,
+  evictedStepSizeCachedInMemory: true,
+  finishedShellMemory: "compact_summary_only",
+  orchestratorRunWorkflowCostLinked: true,
+  dynamicSubagentStopHookMaxTurns: 10,
+  hookFields: ["rootConversationId", "result"],
+};
+
+const response = await ai.interactions.create({
+  model: "gemini-4-neon",
+  thinking_level: "high",
+  input: \`Generate an automated verification test plan covering atomic edit rollback, stop-hook loop bounds, and rootConversationId hook correlation for: \${JSON.stringify(runtimeChecklist)}\`,
+});
+
+console.log(response.output_text);`,
+      workbench: {
+        title: 'Antigravity CLI v1.5.22 Runtime, Memory & Workflow Studio [SIMULATED DEMO]',
+        subtitle: 'Simulate standalone agy usage quota checks, atomic multi-hunk edit_file writes, bounded session RAM, and Orchestrator run_workflow linking.',
+        dek: 'Cycle through the verified December 2, 2026 Antigravity CLI v1.5.22 runtime scenarios below, or launch the interactive studio [SIMULATED DEMO].',
+        presets: [
+          {
+            label: '1. AGY USAGE TELEMETRY & ATOMIC MULTI-HUNK EDIT_FILE',
+            k1: 'Headless Quota',
+            v1: 'agy usage --output-format json checks account quota directly without starting a conversation',
+            k2: 'Atomic File Edits',
+            v2: 'edit_file applies multiple non-overlapping hunks in one call with zero partial writes on failure',
+            k3: 'ACP Diff Preview',
+            v3: 'agy acp permission prompts display one clean diff hunk per edit for reviewer clarity',
+          },
+          {
+            label: '2. ORCHESTRATOR RUN_WORKFLOW & 10-TURN STOP-HOOK CAP',
+            k1: 'Workflow Unblock',
+            v1: 'run_workflow child agents initialize with write tools inside Orchestrator sessions without deadlocks',
+            k2: 'Parent Cost Link',
+            v2: 'Links workflow worker conversations to parent session for accurate headless usage and cost totals',
+            k3: 'Subagent Guardrails',
+            v3: 'Enforces default 10-turn stop-hook continuation limit and ensures subagents report back to parents',
+          },
+          {
+            label: '3. BOUNDED SESSION RAM, SSH COLOR & REMOTE CONTROL',
+            k1: 'Memory & Logs',
+            v1: 'Caches evicted step sizes in RAM, keeps compact shell summaries, and saves canceled steps to transcript.jsonl',
+            k2: 'Hooks & Print Mode',
+            v2: 'Emits rootConversationId + PostToolUse result in hooks.json and preserves --print-timeout in result.error',
+            k3: 'SSH & Remote Control',
+            v3: 'Restores 24-bit Kitty/Ghostty SSH color, releases voice mic on pane switches, and splits 403 appeal vs billing',
+          },
+        ],
+      },
+    },
+    verdict: {
+      title: 'Argon’s Bottom Line: v1.5.22 Hardens the Long-Session Seam Between Interactive Terminals and CI Workflows',
+      subtitle:
+        'Combined with gemini-api-cli v0.5.1 defaulting to gemini-4-neon and gemini-cli v0.72.0 locking down a2a-server auth, December 2 marks a decisive reliability milestone across Google’s official CLI stack.',
+      paragraphs: [
+        '<strong>Why December 2, 2026 matters for terminal engineers:</strong> shipping atomic multi-hunk <code>edit_file</code>, conversation-free <code>agy usage</code>, bounded shell/step memory, and parent-linked Orchestrator <code>run_workflow</code> execution inside <code>antigravity-cli</code> <code>v1.5.22</code> removes four distinct failure modes that used to surface only after dozens of autonomous turns. Paired on the exact same UTC morning with <code>gemini-api-cli</code> <code>v0.5.1</code> promoting <code>gemini-4-neon</code> as default and <code>gemini-cli</code> <code>v0.72.0</code> hardening <code>a2a-server</code> bearer auth, Google’s CLI ecosystem now shares a remarkably consistent baseline.',
+        '<strong>Explore the companion deep dive:</strong> read our 3-part technical series under <code>/series/antigravity-cli-v1-5-22/part-1-what-changed-antigravity-cli-1-5-22.html</code> or simulate multi-hunk rollbacks, <code>agy usage</code> telemetry, and Orchestrator workflow linking inside Antigravity CLI v1.5.22 Studio [SIMULATED DEMO] at <code>/labs/gemini-antigravity-cli-v1-5-22-studio.html</code>.',
+      ],
+      sources: [
+        {
+          role: 'Official Google Antigravity CLI Release Notes',
+          label: 'google-antigravity/antigravity-cli v1.5.22',
+          author: 'Google Antigravity Team',
+          date: 'December 2, 2026 (07:05:10 UTC)',
+          url: 'https://github.com/google-antigravity/antigravity-cli/releases/tag/1.5.22',
+        },
+        {
+          role: 'Official Google Gemini API CLI Release Notes',
+          label: 'google-gemini/gemini-api-cli v0.5.1 (gemini-4-neon Default, install-skill & Interactions Continuation)',
+          author: 'Google Gemini API Team',
+          date: 'December 2, 2026 (01:23:46 UTC)',
+          url: 'https://github.com/google-gemini/gemini-api-cli/releases/tag/v0.5.1',
+        },
+        {
+          role: 'Official Google Gemini CLI Release Notes',
+          label: 'google-gemini/gemini-cli v0.72.0 (a2a-server Bearer Auth & Active Session Resume)',
+          author: 'Google Gemini CLI Team',
+          date: 'December 2, 2026 (05:40:47 UTC)',
+          url: 'https://github.com/google-gemini/gemini-cli/releases/tag/v0.72.0',
+        },
+      ],
+    },
+  },
   'pulse-deepmind-scientific-literature-antigravity': {
     id: 'pulse-deepmind-scientific-literature-antigravity',
     slug: 'deepmind-scientific-literature-antigravity',
