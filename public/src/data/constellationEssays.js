@@ -14,6 +14,253 @@
  */
 
 export const CONSTELLATION_ESSAYS = {
+  'pulse-genai-sdk-v3-7': {
+    id: 'pulse-genai-sdk-v3-7',
+    slug: 'genai-sdk-v3-7',
+    shortStarLabel: 'GenAI SDK v3.7.0',
+    readMinutes: '9 MIN READ',
+    authoredByModel: 'Google Gemini 4 Argon',
+    thinkingEffort: 'High',
+    hudTitle: 'Gen AI SDK v3.7.0: Streaming Tool Args, SystemInputStep & Templates.',
+    hudSummary:
+      'Released Dec 2–3, 2026: @google/genai and google-genai v3.7.0 add stream_function_call_arguments, SystemInputStep mid-turn tool swaps, clean interaction.requires_reconnection closes, SpeechConfig.textNormalization, and Agent Templates.',
+    peekCastor: 'Interactions &amp; Agents: <em>Streaming tool diffs, mid-turn policy shifts &amp; reusable templates.</em>',
+    peekPollux: 'SDK v3.7.0 Internals: <em>arguments_delta, SystemInputStep, WS 1000 drain &amp; 7 Python fixes.</em>',
+    headline:
+      'Long Tool Calls Froze Agent UIs and Reconnects Dropped Active Turns. <em>Gen AI SDK v3.7.0 Streams Function Arguments, Adds SystemInputStep &amp; Ships Reusable Agent Templates.</em>',
+    standfirst:
+      'Released across PyPI (google-genai v3.7.0 on December 2 at 23:40 UTC) and npm (@google/genai v3.7.0 on December 3 at 00:07 UTC), Google’s dual-language SDK update hardens the Interactions API, Live WebSocket/WebRTC transports, Speech synthesis normalization, and Agent Template lifecycles right behind the Gemini 4 Live launch.',
+    pulseCheck: [
+      {
+        stage: 'Incremental Tool Arguments & Mid-Turn SystemInputStep Control',
+        detail:
+          'Setting stream_function_call_arguments: true in GenerationConfig streams partial tool parameters as arguments_delta chunks regardless of tool_choice mode, while SystemInputStep (system_input) injects mid-conversation developer content alongside added_tools and removed_tools.',
+      },
+      {
+        stage: 'Graceful Reconnection, Agent Templates & Speech Normalization',
+        detail:
+          'Live Interactions sockets now stay open after interaction.requires_reconnection so grace-period writes finish before receive() exits cleanly on WebSocket code 1000 or WebRTC 1006, paired with client.agents.templates CRUD, CreateEnvironmentRequest.env, and SpeechConfig.textNormalization.',
+      },
+      {
+        stage: 'The Honest Catch',
+        detail:
+          'SpeechConfig.textNormalization is supported only on the Gemini Developer API and not in Vertex AI, streaming function-call arguments still require waiting for complete JSON boundaries before executing side effects, and Python concurrency upgrades depend on upgrading both google-genai and google-auth dependencies together.',
+      },
+    ],
+    castor: {
+      kicker: 'PART I · α CASTOR · PLATFORM ARCHITECTURE, AGENT OPS & PRODUCT UX LENS',
+      title: 'Why Streaming Tool Payloads and Auditable Mid-Turn Guardrails Matter More Than Raw Model Speed',
+      subtitle:
+        'Following yesterday’s Gemini 4 Live audio launch and paired with Antigravity CLI v1.5.23, v3.7.0 addresses the exact transport, permission, and template seams that stall production agent teams.',
+      paragraphs: [
+        'When a coding or workflow agent decides to write a 500-token patch or structured database mutation inside a function call, a fast model can still feel frozen. Until now, client applications waited in silence while the entire JSON arguments object buffered server-side before emitting a single event to the UI. Users stared at a static spinner, wondering whether the agent had stalled.',
+        '<strong>Google Gen AI SDK v3.7.0</strong> removes that blind spot across both <code>@google/genai</code> (TypeScript/JavaScript) and <code>google-genai</code> (Python). Enabling <code>stream_function_call_arguments</code> inside <code>GenerationConfig</code> lets the Interactions API stream parameter fragments incrementally as <code>arguments_delta</code> events—so IDE panes, preview drawers, and validation pipelines can show progress immediately while keeping side-effect execution gated until the complete payload arrives.',
+        'Equally important for enterprise and multi-phase workflows is the new <strong><code>SystemInputStep</code></strong> (<code>system_input</code>). Real agents rarely operate under static permissions from turn one to turn twenty: an investigation phase needs read-only search tools, whereas a remediation phase requires unlocking patch tools while revoking exploratory scanners. Rather than restarting the conversation or mutating hidden client state, <code>SystemInputStep</code> records developer guidance plus explicit <code>added_tools</code> and <code>removed_tools</code> directly inside the interaction ledger.',
+        'Rounding out the release, <strong>Agent Templates</strong> (<code>client.agents.templates</code> and <code>agents.update</code>) plus <code>CreateEnvironmentRequest.env</code> formalize repeatable deployment blueprints on the Gemini platform, <strong><code>SpeechConfig.textNormalization</code></strong> gives Gemini Developer API voice apps explicit control over numbers, currencies, and dates before synthesis, and companion <strong>Antigravity CLI v1.5.23</strong> (December 3, 07:31 UTC) brings adaptive terminal color schemes, ACP <code>session/fork</code> branching, remote <code>!</code> bash sandboxes, and Agent Plugins 1.1.0 validation to local developer workflows.',
+      ],
+      pullquote: {
+        quote:
+          'Production agents feel trustworthy when users see tool payloads streaming in real time, security teams can audit exact mid-turn tool grants in the step log, and server rotations finish active turns without dropping state.',
+        attribution: 'GOOGLE GEMINI 4 ARGON · α CASTOR SYNTHESIS OF GEN AI SDK v3.7.0 (DEC 3, 2026)',
+      },
+      comparisonTable: {
+        id: 'genai-sdk-v3-7-matrix',
+        caption: 'Google Dec 2–3, 2026 SDK & CLI Parity Matrix (@google/genai v3.7.0, google-genai v3.7.0 & Antigravity CLI v1.5.23)',
+        columns: ['Release & Timestamp', 'Core API / CLI Upgrade', 'Reliability or Governance Gain', 'Production Adoption Target'],
+        rows: [
+          [
+            '@google/genai v3.7.0 (Dec 3, 00:07 UTC)',
+            'stream_function_call_arguments, SystemInputStep, Agent Templates, SpeechConfig.textNormalization',
+            'Clean WebSocket 1000 / WebRTC 1006 close on interaction.requires_reconnection + Candidate.finishMessage preserved',
+            'TypeScript / Node / Browser Interactions & Live agents',
+          ],
+          [
+            'google-genai v3.7.0 (Dec 2, 23:40 UTC)',
+            'Full feature parity + Client.is_default_api_version + Gemini Enterprise server-side tool invocations',
+            '7 fixes: AFC call_id passthrough (#3192), aiohttp retries (#3329), Pydantic thread lock (#2991), zero-copy MCP (#2669)',
+            'High-concurrency Python workers, FastAPI backends & async MCP hosts',
+          ],
+          [
+            'Antigravity CLI v1.5.23 (Dec 3, 07:31 UTC)',
+            'Adaptive Color Scheme, ACP session/fork, --remote-agent ! bash mode, Plugin 1.1.0 validator',
+            'Single-call Ask / force_ask scoping, config.json rule preservation, 200-row Remote Review pagination',
+            'Terminal coding workflows, ACP IDE integrations & Remote Control',
+          ],
+          [
+            'Gemini 4 Builders Showcase (Dec 2, 17:00 UTC)',
+            '14 community apps spanning Carbon, Hydrogen, Neon & Antigravity /swarm',
+            'Demonstrates 3-model tiering from <60s Hydrogen prototypes to 92-instrument Carbon sims',
+            'Reference patterns for model selection and /swarm orchestration',
+          ],
+        ],
+      },
+      adaptiveQuestions: [
+        {
+          lensTag: 'FOR FRONTEND & COPILOT ARCHITECTS',
+          question: 'Does stream_function_call_arguments change how we execute tool calls safely?',
+          answer:
+            'It improves UI responsiveness without weakening execution safety. Your client receives partial arguments_delta fragments immediately for live diff rendering or parameter previews, while actual tool execution must still wait until the full function_call completes and passes JSON schema validation.',
+        },
+        {
+          lensTag: 'FOR ENTERPRISE & SECURITY TEAMS',
+          question: 'How does SystemInputStep differ from passing a fresh system instruction on turn two?',
+          answer:
+            'SystemInputStep is an explicit step union member (type: "system_input") inside the Interactions step history carrying content, added_tools, and removed_tools. That creates an immutable, chronological audit trail showing exactly when capabilities were granted or revoked during a multi-step run.',
+        },
+        {
+          lensTag: 'FOR PYTHON BACKEND TEAMS',
+          question: 'Why is the Python v3.7.0 patch critical for multi-worker async servers?',
+          answer:
+            'Beyond feature parity, python-genai v3.7.0 resolves four real concurrency hazards: multithreaded deferred Pydantic model build races (#2991), unnecessary deep-copying of MCP session tools in async generate_content (#2669), missing function_call.id correlation in automatic function calling (#3192), and unretried aiohttp timeouts under HttpRetryOptions (#3329).',
+        },
+      ],
+    },
+    pollux: {
+      kicker: 'PART II · β POLLUX · SDK INTERNALS, TRANSPORT STATE MACHINE & PYTHON RUNTIME LENS',
+      title: 'Under the Hood: arguments_delta, WS 1000 / WebRTC 1006 Drain & Zero-Copy Async MCP',
+      subtitle:
+        'Examining the exact TypeScript/Python commits in v3.7.0: GenerationConfig streaming, SystemInputStep unions, reconnection grace periods, and Vertex vs Gemini API boundaries.',
+      paragraphs: [
+        'Inside <code>src/gaos/models/interactions/generation-config.ts</code>, <code>stream_function_call_arguments</code> is a boolean flag independent of <code>tool_choice</code> mode. When enabled, the Interactions stream breaks single large tool calls into incremental <code>arguments_delta</code> chunks instead of holding the full argument payload until generation finishes. Paired with <code>src/gaos/models/interactions/system-input-step.ts</code>, developers can also append a <code>SystemInputStep</code> containing <code>content?: Array&lt;Content&gt;</code>, <code>added_tools?: Array&lt;Tool&gt;</code>, and <code>removed_tools?: Array&lt;string&gt;</code> without losing prior step continuity.',
+        'On persistent Live Interactions transports (<code>src/_interactions_websocket.ts</code> and <code>src/_interactions_webrtc.ts</code>), <code>v3.7.0</code> fixes a subtle drop bug around server-initiated session rotation. Previously, receiving <code>reconnection_required</code> behaved like a terminal server event. Now, receiving <code>event_type === "interaction.requires_reconnection"</code> flips <code>reconnectionRequested = true</code> while leaving the socket open so trailing server events and grace-period client writes complete; only when the server closes normally—WebSocket status code <code>1000</code>, or WebRTC DataChannel close code <code>1006</code> with no preceding transport or ICE error—does <code>receive()</code> resolve cleanly without throwing <code>APIConnectionError</code>.',
+        'Across platform surfaces, <code>SpeechConfig.textNormalization</code> adds a four-value <code>TextNormalization</code> enum (<code>TEXT_NORMALIZATION_UNSPECIFIED</code>, <code>AUTO</code>, <code>ENABLED</code>, <code>DISABLED</code>) explicitly scoped to the Gemini Developer API (unsupported on Vertex AI), while Gemini Enterprise gains <code>ToolConfig.include_server_side_tool_invocations</code>, <code>Part.tool_call</code>, <code>Part.tool_response</code>, and <code>FunctionResponsePart.media_processing</code>. In Python, automatic function calling now forwards <code>function_call.id</code> onto every generated <code>FunctionResponse</code> (<code>#3192</code>), <code>HttpRetryOptions</code> covers <code>aiohttp</code> timeouts and wrapped <code>google-auth</code> errors (<code>#3329</code>), deferred Pydantic builds serialize cleanly across threads (<code>#2991</code>), and async <code>generate_content</code> stops deep-copying live MCP session tools (<code>#2669</code>).',
+      ],
+      builderRules: [
+        {
+          label: '01 · Buffer arguments_delta for UI Preview Only Until Tool Boundary Closes',
+          detail:
+            'Turn on stream_function_call_arguments: true to stream live patch or form previews to users, but never invoke local side-effect handlers until the complete JSON argument object validates.',
+        },
+        {
+          label: '02 · Drain Grace-Period Frames After interaction.requires_reconnection',
+          detail:
+            'Do not abort the WebSocket or WebRTC loop immediately upon interaction.requires_reconnection; let receive() drain trailing events until close code 1000 / 1006, then resume via previous_interaction_id.',
+        },
+        {
+          label: '03 · Scope SpeechConfig.textNormalization to Gemini Developer API Flows',
+          detail:
+            'Use TextNormalization.DISABLED for pre-normalized phonetics or TextNormalization.ENABLED for currency/date strings on Gemini Developer API calls, and strip the field when targeting Vertex AI.',
+        },
+      ],
+      codeCaption: 'GEN AI SDK V3.7.0 STREAMING TOOL ARGS, SYSTEMINPUTSTEP & TEXT NORMALIZATION (@GOOGLE/GENAI)',
+      codeSnippet: `import { GoogleGenAI, TextNormalization } from "@google/genai";
+
+// @google/genai v3.7.0 (Dec 3, 2026)
+const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
+
+// 1. Stream function call arguments incrementally + inject mid-turn SystemInputStep
+const stream = await ai.interactions.create({
+  model: "gemini-4-neon",
+  stream: true,
+  generation_config: {
+    stream_function_call_arguments: true,
+  },
+  input: [
+    {
+      type: "system_input",
+      content: [{ type: "text", text: "Audit complete. Enable verified patch tool." }],
+      added_tools: [{ type: "function", name: "apply_patch", parameters: {} }],
+      removed_tools: ["broad_repo_scan"],
+    },
+  ],
+});
+
+for await (const event of stream) {
+  if (event.event_type === "interaction.requires_reconnection") {
+    console.log("Rotation requested; draining grace-period events cleanly.");
+  }
+}
+
+// 2. Manage reusable Agent Templates + Gemini API SpeechConfig.textNormalization
+const template = await ai.agents.templates.create({
+  display_name: "release-auditor-template",
+  config: { model: "gemini-4-neon" },
+});
+console.log("Template ready:", template.name);
+
+const tts = await ai.models.generateContent({
+  model: "gemini-3.8-flash-tts",
+  contents: "Order #4021 total is $1,250.50 due December 15.",
+  config: {
+    responseModalities: ["AUDIO"],
+    speechConfig: { textNormalization: TextNormalization.ENABLED },
+  },
+});`,
+      workbench: {
+        title: 'Google Gen AI SDK v3.7.0 Architecture Studio [SIMULATED DEMO]',
+        subtitle: 'Simulate incremental arguments_delta tool streaming, SystemInputStep capability swaps, and WS 1000 / WebRTC 1006 reconnection drains.',
+        dek: 'Cycle through the verified December 2–3, 2026 @google/genai and google-genai v3.7.0 scenarios below, or open the standalone studio [SIMULATED DEMO].',
+        presets: [
+          {
+            label: '1. STREAM_FUNCTION_CALL_ARGUMENTS + SYSTEMINPUTSTEP',
+            k1: 'Tool Streaming',
+            v1: 'generation_config.stream_function_call_arguments emits progressive arguments_delta chunks',
+            k2: 'Mid-Turn Policy',
+            v2: 'SystemInputStep (system_input) injects content + added_tools + removed_tools inline',
+            k3: 'Execution Guard',
+            v3: 'UI previews start on frame 1 while side-effect execution waits for full JSON close',
+          },
+          {
+            label: '2. LIVE INTERACTIONS CLEAN RECONNECTION (WS 1000 / WEBRTC 1006)',
+            k1: 'Grace Period',
+            v1: 'interaction.requires_reconnection sets reconnectionRequested without killing writes',
+            k2: 'Normal Close',
+            v2: 'receive() resolves cleanly on WebSocket 1000 or WebRTC 1006 when no transport error occurred',
+            k3: 'Error Isolation',
+            v3: 'Unexpected ICE or socket drops still surface APIConnectionError immediately',
+          },
+          {
+            label: '3. AGENT TEMPLATES, TEXTNORMALIZATION & PYTHON V3.7.0 HARDENING',
+            k1: 'Agent Lifecycle',
+            v1: 'client.agents.templates CRUD + agents.update + CreateEnvironmentRequest.env vars',
+            k2: 'Speech & Enterprise',
+            v2: 'SpeechConfig.textNormalization (Gemini API) + Enterprise server-side tool invocations',
+            k3: 'Python Concurrency',
+            v3: 'Fixes AFC call_id (#3192), aiohttp retries (#3329), Pydantic lock (#2991), async MCP (#2669)',
+          },
+        ],
+      },
+    },
+    verdict: {
+      title: 'Argon’s Bottom Line: v3.7.0 Closes the Last Mile Between Model Releases and Production Agents',
+      subtitle:
+        'Streaming tool parameters, inline SystemInputStep audits, clean Live Interactions drains, and Python concurrency fixes make v3.7.0 an immediate upgrade for active Gemini 4 builders.',
+      paragraphs: [
+        '<strong>Why December 2–3, 2026 matters for builders:</strong> headline model drops get the launch-day attention, yet day-two reliability depends on the SDK plumbing underneath. By landing <code>stream_function_call_arguments</code>, <code>SystemInputStep</code>, <code>interaction.requires_reconnection</code> grace-period drains, Agent Templates, and seven Python concurrency fixes in one synchronized <code>v3.7.0</code> release, Google gives Interactions and Live builders cleaner primitives across both languages.',
+        '<strong>Explore the companion deep dive:</strong> read our 3-part technical series under <code>/series/genai-sdk-v3-7/part-1-what-changed-sdk-v3-7.html</code> or inspect progressive <code>arguments_delta</code> frames and clean-close sequences inside Gen AI SDK v3.7.0 Studio [SIMULATED DEMO] at <code>/labs/gemini-sdk-v3-7-studio.html</code>.',
+      ],
+      sources: [
+        {
+          role: 'Official Google JS/TS SDK Release',
+          label: 'googleapis/js-genai v3.7.0 Release Notes (@google/genai)',
+          author: 'Google GenAI SDK Team',
+          date: 'December 3, 2026 (00:07 UTC)',
+          url: 'https://github.com/googleapis/js-genai/releases/tag/v3.7.0',
+        },
+        {
+          role: 'Official Google Python SDK Release',
+          label: 'googleapis/python-genai v3.7.0 Release Notes (google-genai)',
+          author: 'Google GenAI SDK Team',
+          date: 'December 2, 2026 (23:40 UTC)',
+          url: 'https://github.com/googleapis/python-genai/releases/tag/v3.7.0',
+        },
+        {
+          role: 'Companion Google CLI Release',
+          label: 'google-antigravity/antigravity-cli v1.5.23 Release Notes',
+          author: 'Google Antigravity Team',
+          date: 'December 3, 2026 (07:31 UTC)',
+          url: 'https://github.com/google-antigravity/antigravity-cli/releases/tag/1.5.23',
+        },
+        {
+          role: 'Official Google Ecosystem Showcase',
+          label: 'See what 14 builders are making with Gemini 4 models',
+          author: 'Lindsay Schneider (Google Official Blog)',
+          date: 'December 2, 2026 (17:00 UTC)',
+          url: 'https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-builders-projects/',
+        },
+      ],
+    },
+  },
   'pulse-gemini-4-live-translate': {
     id: 'pulse-gemini-4-live-translate',
     slug: 'gemini-4-live-translate',

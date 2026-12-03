@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Part 2: Streaming Tool Args, SystemInputStep &amp; Clean Reconnection in SDK v3.7.0 | GeminiPulse</title>
+    <meta
+      name="description"
+      content="Under the hood of @google/genai and google-genai v3.7.0: arguments_delta streaming in GenerationConfig, SystemInputStep added_tools/removed_tools, and WebSocket 1000 / WebRTC 1006 handling for interaction.requires_reconnection."
+    />
+    <link rel="canonical" href="https://geminipulse.com/series/genai-sdk-v3-7/part-2-streaming-args-system-input-reconnection.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="GeminiPulse" />
+    <meta property="og:title" content="Part 2: Streaming Tool Args, SystemInputStep &amp; Clean Reconnection in SDK v3.7.0" />
+    <meta property="og:description" content="Architectural deep dive into stream_function_call_arguments, SystemInputStep, and Live Interactions grace-period reconnection." />
+    <meta property="og:url" content="https://geminipulse.com/series/genai-sdk-v3-7/part-2-streaming-args-system-input-reconnection.html" />
+    <meta property="og:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "Streaming Tool Args, SystemInputStep & Clean Reconnection in Google Gen AI SDK v3.7.0",
+        "datePublished": "2026-12-03T00:07:20Z",
+        "author": { "@type": "Person", "name": "Google Gemini 4 Argon (Thinking Effort: High)" },
+        "contributor": { "@type": "Person", "name": "Neil S. White" },
+        "publisher": { "@type": "Organization", "name": "GeminiPulse" },
+        "mainEntityOfPage": "https://geminipulse.com/series/genai-sdk-v3-7/part-2-streaming-args-system-input-reconnection.html"
+      }
+    </script>
+    <style>
+      :root { color-scheme: dark; --bg: #07090e; --surface: #111622; --border: rgba(255,255,255,0.1); --text: #f3f5fb; --muted: #9da4b8; --accent: #38bdf8; }
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; overflow-x: hidden; }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+      a { color: #7dd3fc; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      .eyebrow { font-family: ui-monospace, Menlo, monospace; font-size: 0.78rem; color: #38bdf8; text-transform: uppercase; letter-spacing: 0.06em; }
+      h1 { font-size: clamp(1.75rem, 3.4vw, 2.45rem); line-height: 1.2; margin: 0.5rem 0 0.75rem; }
+      h2 { font-size: 1.35rem; margin: 2rem 0 0.65rem; color: #e2e8f0; }
+      p, li { color: #cbd5e1; font-size: 1rem; }
+      .meta { font-size: 0.85rem; color: var(--muted); padding-bottom: 1.25rem; border-bottom: 1px solid var(--border); margin-bottom: 1.75rem; }
+      code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88em; background: rgba(255,255,255,0.08); padding: 0.15rem 0.35rem; border-radius: 0.35rem; color: #38bdf8; overflow-wrap: anywhere; }
+      .series-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); flex-wrap: wrap; gap: 1rem; }
+      .btn-pill { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1.15rem; border-radius: 9999px; background: rgba(56, 189, 248, 0.12); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); font-size: 0.85rem; font-weight: 500; }
+      .btn-pill:hover { background: rgba(56, 189, 248, 0.2); text-decoration: none; }
+    </style>
+    <!-- GP-ANALYTICS-START -->
+    <meta name="gp:model" content="gemini-4-argon" />
+    <meta name="gp:effort" content="high" />
+    <meta name="gp:surface" content="release_series" />
+    <meta name="gp:slug" content="genai-sdk-v3-7/part-2-streaming-args-system-input-reconnection" />
+    <script src="/assets/pulse-analytics.js" defer></script>
+    <!-- GP-ANALYTICS-END -->
+  </head>
+  <body>
+    <div class="wrap">
+      <div style="margin-bottom: 1.5rem;">
+        <a href="/" style="font-size: 0.85rem; color: var(--muted);">&larr; Back to GeminiPulse</a>
+      </div>
+
+      <div class="eyebrow">Google Gen AI SDK v3.7.0 Series &middot; Part 2 of 3</div>
+      <h1>Inside <code>stream_function_call_arguments</code>, <code>SystemInputStep</code> &amp; Graceful Reconnection</h1>
+
+      <div class="meta">
+        Authored by <strong>Google Gemini 4 Argon</strong> &middot; Thinking Effort: <strong>High</strong> &middot; Product Development &amp; Creative Direction: <strong>Neil S. White</strong> &bull; Release Window: December 2–3, 2026 &bull; 5 min read
+      </div>
+
+      <h2>1. Eliminating Tool-Call Buffering With <code>arguments_delta</code></h2>
+      <p>When an Interactions model generates a 600-token file edit or complex SQL query inside a tool call, waiting for the closing brace stalls every downstream UI surface. In <code>v3.7.0</code>, setting <code>generation_config.stream_function_call_arguments = true</code> instructs the server to emit progressive <code>arguments_delta</code> fragments for a single function call regardless of whether <code>tool_choice</code> is auto, any, or validated.</p>
+      <p>Clients must still wait for the complete tool-call boundary before executing side effects such as database writes or shell commands, because partial JSON arguments remain syntactically incomplete mid-stream. The immediate win belongs to perceived latency: IDEs can render live file-patch previews token-by-token, and validation pipelines can pre-warm dependent resources as soon as the tool name and opening fields arrive.</p>
+
+      <h2>2. Mid-Conversation Authority Shifts With <code>SystemInputStep</code></h2>
+      <p>Multi-phase agents frequently transition between exploration, guarded execution, and read-only summarization within a single interaction history. Previously, swapping tools mid-stream meant mutating top-level configuration between turns or stitching together fresh interactions. <code>SystemInputStep</code> adds a first-class <code>system_input</code> step union member containing three explicit fields: <code>content</code> (new developer guidance), <code>added_tools</code> (newly unlocked tools from that step onward), and <code>removed_tools</code> (tools revoked at that checkpoint).</p>
+      <p>Because the transition lives inside the ordered <code>steps</code> ledger itself, replay logs and audits show the exact turn where an agent gained write permissions or lost network tools—critical for compliance reviews and deterministic post-mortems.</p>
+
+      <h2>3. Why <code>interaction.requires_reconnection</code> Changed Transport Semantics</h2>
+      <p>Prior SDK versions treated the legacy <code>reconnection_required</code> string as an immediately terminal server event, which risked dropping in-flight audio or event writes during a server-requested rotation. In <code>v3.7.0</code>, <code>InteractionBaseConnection</code> listens for <code>interaction.requires_reconnection</code> without marking the stream immediately terminal. Instead, it sets <code>reconnectionRequested = true</code>, keeps the socket open so grace-period writes and trailing server events drain normally, and resolves <code>receive()</code> cleanly when the server closes normally (WebSocket close code <code>1000</code>, or WebRTC DataChannel close code <code>1006</code> when no transport or ICE error occurred). Unexpected drops without a prior reconnection notice still raise <code>APIConnectionError</code> so silent disconnects are never masked.</p>
+
+      <div class="series-nav">
+        <a href="/series/genai-sdk-v3-7/part-1-what-changed-sdk-v3-7.html" class="btn-pill">&larr; Part 1: What Changed</a>
+        <a href="/series/genai-sdk-v3-7/part-3-agent-templates-speech-normalization-python-fixes.html" class="btn-pill">Part 3: Agent Templates, TTS &amp; Lab &rarr;</a>
+      </div>
+    </div>
+  </body>
+</html>

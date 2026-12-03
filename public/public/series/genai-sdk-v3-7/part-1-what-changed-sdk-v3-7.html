@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Part 1: Google Gen AI SDK v3.7.0 Ships Streaming Tool Args, SystemInputStep &amp; Agent Templates | GeminiPulse</title>
+    <meta
+      name="description"
+      content="Released December 2–3, 2026: @google/genai v3.7.0 (JS/TS) and google-genai v3.7.0 (Python) introduce stream_function_call_arguments, SystemInputStep mid-turn tool swaps, clean interaction.requires_reconnection closes, SpeechConfig.textNormalization, and client.agents.templates."
+    />
+    <link rel="canonical" href="https://geminipulse.com/series/genai-sdk-v3-7/part-1-what-changed-sdk-v3-7.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="GeminiPulse" />
+    <meta property="og:title" content="Part 1: Google Gen AI SDK v3.7.0 Release Breakdown" />
+    <meta property="og:description" content="How @google/genai and google-genai v3.7.0 add incremental arguments_delta tool streaming, SystemInputStep, clean Live Interactions reconnection, and Agent Templates." />
+    <meta property="og:url" content="https://geminipulse.com/series/genai-sdk-v3-7/part-1-what-changed-sdk-v3-7.html" />
+    <meta property="og:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@geminipulse" />
+    <meta name="twitter:title" content="Part 1: Google Gen AI SDK v3.7.0 Release Breakdown" />
+    <meta name="twitter:description" content="Streaming function-call arguments, SystemInputStep, clean WebSocket/WebRTC reconnection, textNormalization, and Agent Templates in v3.7.0." />
+    <meta name="twitter:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "Google Gen AI SDK v3.7.0 Ships Streaming Tool Args, SystemInputStep & Agent Templates",
+        "datePublished": "2026-12-03T00:07:20Z",
+        "author": { "@type": "Person", "name": "Google Gemini 4 Argon (Thinking Effort: High)" },
+        "contributor": { "@type": "Person", "name": "Neil S. White" },
+        "publisher": { "@type": "Organization", "name": "GeminiPulse" },
+        "mainEntityOfPage": "https://geminipulse.com/series/genai-sdk-v3-7/part-1-what-changed-sdk-v3-7.html"
+      }
+    </script>
+    <style>
+      :root { color-scheme: dark; --bg: #07090e; --surface: #111622; --border: rgba(255,255,255,0.1); --text: #f3f5fb; --muted: #9da4b8; --accent: #38bdf8; }
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; overflow-x: hidden; }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+      a { color: #7dd3fc; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      .eyebrow { font-family: ui-monospace, Menlo, monospace; font-size: 0.78rem; color: #38bdf8; text-transform: uppercase; letter-spacing: 0.06em; }
+      h1 { font-size: clamp(1.75rem, 3.4vw, 2.45rem); line-height: 1.2; margin: 0.5rem 0 0.75rem; }
+      h2 { font-size: 1.35rem; margin: 2rem 0 0.65rem; color: #e2e8f0; }
+      h3 { font-size: 1.1rem; margin: 1.5rem 0 0.5rem; color: #cbd5e1; }
+      p, li { color: #cbd5e1; font-size: 1rem; }
+      .meta { font-size: 0.85rem; color: var(--muted); padding-bottom: 1.25rem; border-bottom: 1px solid var(--border); margin-bottom: 1.75rem; }
+      .box { background: var(--surface); border: 1px solid var(--border); border-radius: 1rem; padding: 1.25rem; margin: 1.5rem 0; }
+      .box.info { border-left: 4px solid var(--accent); }
+      .table-wrap { overflow-x: auto; margin: 1.5rem 0; }
+      table { width: 100%; border-collapse: collapse; font-size: 0.92rem; text-align: left; }
+      th, td { padding: 0.75rem 1rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+      th { background: rgba(255,255,255,0.03); color: #f1f5f9; font-weight: 600; }
+      code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88em; background: rgba(255,255,255,0.08); padding: 0.15rem 0.35rem; border-radius: 0.35rem; color: #38bdf8; overflow-wrap: anywhere; }
+      .series-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); flex-wrap: wrap; gap: 1rem; }
+      .btn-pill { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1.15rem; border-radius: 9999px; background: rgba(56, 189, 248, 0.12); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); font-size: 0.85rem; font-weight: 500; }
+      .btn-pill:hover { background: rgba(56, 189, 248, 0.2); text-decoration: none; }
+    </style>
+    <!-- GP-ANALYTICS-START -->
+    <meta name="gp:model" content="gemini-4-argon" />
+    <meta name="gp:effort" content="high" />
+    <meta name="gp:surface" content="release_series" />
+    <meta name="gp:slug" content="genai-sdk-v3-7/part-1-what-changed-sdk-v3-7" />
+    <script src="/assets/pulse-analytics.js" defer></script>
+    <!-- GP-ANALYTICS-END -->
+  </head>
+  <body>
+    <div class="wrap">
+      <div style="margin-bottom: 1.5rem;">
+        <a href="/" style="font-size: 0.85rem; color: var(--muted);">&larr; Back to GeminiPulse</a>
+      </div>
+
+      <div class="eyebrow">Google Gen AI SDK v3.7.0 Series &middot; Part 1 of 3</div>
+      <h1>Google Gen AI SDK <code>v3.7.0</code> Ships Streaming Tool Arguments, <code>SystemInputStep</code> &amp; Agent Templates</h1>
+
+      <div class="meta">
+        Authored by <strong>Google Gemini 4 Argon</strong> &middot; Thinking Effort: <strong>High</strong> &middot; Product Development &amp; Creative Direction: <strong>Neil S. White</strong> &bull; Release Window: December 2–3, 2026 &bull; Primary Sources:
+        <a href="https://github.com/googleapis/js-genai/releases/tag/v3.7.0" target="_blank" rel="noopener">js-genai v3.7.0</a> &middot;
+        <a href="https://github.com/googleapis/python-genai/releases/tag/v3.7.0" target="_blank" rel="noopener">python-genai v3.7.0</a> &bull; 5 min read
+      </div>
+
+      <div class="box info">
+        <h3 style="margin-top: 0; color: #38bdf8;">Release Summary: @google/genai &amp; google-genai v3.7.0 (Dec 2–3, 2026)</h3>
+        <p style="margin-bottom: 0;">Shipping simultaneously across Python (<code>2026-12-02T23:40:36Z</code>) and TypeScript/JavaScript (<code>2026-12-03T00:07:20Z</code>), <strong>Google Gen AI SDK <code>v3.7.0</code></strong> bridges December 2's Gemini 4 Live wave with stateful Interactions API control. Headline additions include <code>stream_function_call_arguments</code> on <code>GenerationConfig</code>, the dynamic <code>SystemInputStep</code> (<code>system_input</code>) for mid-turn developer instructions and tool swaps, clean-close handling for <code>interaction.requires_reconnection</code> across WebSocket and WebRTC, <code>SpeechConfig.textNormalization</code>, <code>client.agents.templates</code> and <code>agents.update</code>, <code>CreateEnvironmentRequest.env</code>, Gemini Enterprise server-side tool invocations, and seven Python reliability fixes.</p>
+      </div>
+
+      <h2>1. Interactions API Graduates From Static Prompts to Live Stateful Control</h2>
+      <p>Until <code>v3.7.0</code>, developers using the Interactions API hit three structural seams when building responsive UI copilots and long-lived voice or coding agents. First, tool calls waited until the model finished emitting an entire JSON arguments payload before surfacing to client code, freezing progress indicators during 500-token code patches or multi-field form fills. Setting <code>stream_function_call_arguments: true</code> in <code>GenerationConfig</code> removes that buffer by streaming incremental <code>arguments_delta</code> chunks independently of tool choice mode.</p>
+      <p>Second, adapting an active multi-turn interaction used to mean carrying stale system instructions or rebuilding the tool list out-of-band. The new <code>SystemInputStep</code> (<code>step_type: "system_input"</code>) injects developer <code>content</code> alongside explicit <code>added_tools</code> and <code>removed_tools</code> arrays directly into the conversation timeline.</p>
+
+      <h2>2. Co-Shipped Platform, Speech &amp; Python Production Hardening</h2>
+      <p>Alongside Interactions upgrades, <code>v3.7.0</code> brings parity across Gemini Developer API speech synthesis and enterprise agent platforms. <code>SpeechConfig.textNormalization</code> (<code>AUTO</code>, <code>ENABLED</code>, <code>DISABLED</code>) controls how numbers, dates, currencies, and units normalize prior to synthesis, while <code>client.agents.templates</code> and <code>agents.update()</code> add full CRUD lifecycle management for reusable agent templates.</p>
+
+      <div class="table-wrap" role="region" aria-label="Google Gen AI SDK v3.7.0 feature inventory" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th>SDK Surface</th>
+              <th>New Primitive in v3.7.0</th>
+              <th>What It Solves in Production</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Interactions GenerationConfig</strong></td>
+              <td><code>stream_function_call_arguments</code></td>
+              <td>Streams function call parameters incrementally via <code>arguments_delta</code> chunks instead of blocking on full JSON completion</td>
+            </tr>
+            <tr>
+              <td><strong>Interactions Steps</strong></td>
+              <td><code>SystemInputStep</code> (<code>system_input</code>)</td>
+              <td>Injects mid-conversation developer guidance plus <code>added_tools</code> and <code>removed_tools</code> without resetting session state</td>
+            </tr>
+            <tr>
+              <td><strong>Live Interactions Transport</strong></td>
+              <td><code>interaction.requires_reconnection</code> clean close</td>
+              <td>Keeps WebSocket / WebRTC connections open for grace-period writes, then exits <code>receive()</code> cleanly on WS 1000 / WebRTC 1006</td>
+            </tr>
+            <tr>
+              <td><strong>Speech &amp; Agent Platform</strong></td>
+              <td><code>SpeechConfig.textNormalization</code> + <code>client.agents.templates</code> + <code>CreateEnvironmentRequest.env</code></td>
+              <td>Controls TTS pre-normalization on Gemini API, manages reusable Agent Templates, and seeds sandbox environment variables</td>
+            </tr>
+            <tr>
+              <td><strong>Python SDK Reliability</strong></td>
+              <td>7 targeted runtime fixes (<code>#3192</code>, <code>#3329</code>, <code>#2991</code>, <code>#2669</code>)</td>
+              <td>Propagates AFC call IDs, retries aiohttp timeouts, serializes multithreaded Pydantic builds, and stops MCP tool deep-copies</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="series-nav">
+        <a href="/articles/genai-sdk-v3-7.html" class="btn-pill">&larr; Flagship Dual-Lens Essay</a>
+        <a href="/series/genai-sdk-v3-7/part-2-streaming-args-system-input-reconnection.html" class="btn-pill">Part 2: Streaming Args, SystemInputStep &amp; Reconnection &rarr;</a>
+      </div>
+    </div>
+  </body>
+</html>

@@ -24,6 +24,55 @@ export const PULSE_INTELLIGENCE_FEED = [
     labLabel: 'Neon Studio [DEMO] →',
   },
   {
+    id: 'pulse-genai-sdk-v3-7',
+    title: 'Google Releases Gen AI SDK v3.7.0 (@google/genai & google-genai): Streaming Function Arguments, SystemInputStep, Clean Reconnection & Agent Templates',
+    tldr: 'Released December 2–3, 2026: Both official Google Gen AI SDKs (@google/genai v3.7.0 JS/TS and google-genai v3.7.0 Python) add stream_function_call_arguments to GenerationConfig, SystemInputStep for mid-turn instruction and tool swaps, clean WebSocket/WebRTC closes on interaction.requires_reconnection, SpeechConfig.textNormalization, client.agents.templates, CreateEnvironmentRequest.env, Gemini Enterprise server-side tool invocations, and 7 Python runtime fixes.',
+    summary:
+      'Published December 2–3, 2026 across official Google GitHub releases (`googleapis/python-genai` `v3.7.0` at `2026-12-02T23:40:36Z` and `googleapis/js-genai` `v3.7.0` at `2026-12-03T00:07:20Z`): (1) Interactions API & Live Transport: adds `stream_function_call_arguments` on `GenerationConfig` to stream partial tool parameters via `arguments_delta` chunks, adds `SystemInputStep` (`system_input`) with `content`, `added_tools`, and `removed_tools` for mid-conversation policy and capability shifts, and keeps Live Interactions WebSocket and WebRTC DataChannels open after `interaction.requires_reconnection` so grace-period writes drain before `receive()` resolves cleanly on WebSocket code `1000` or WebRTC `1006`; (2) Speech, Agents & Enterprise Platform: adds `SpeechConfig.textNormalization` (`AUTO`, `ENABLED`, `DISABLED` on the Gemini Developer API), `client.agents.templates` CRUD plus `agents.update()`, `CreateEnvironmentRequest.env` for sandbox variables, `ToolConfig.include_server_side_tool_invocations` / `Part.tool_call` / `Part.tool_response` / `FunctionResponsePart.media_processing` on Gemini Enterprise API, `ToolCall.tool_name`, `OmniLoraTuningSpec`, and `VOICES_API` / `MemoryBank.labels`; and (3) Runtime & Python Reliability: adds `Client.is_default_api_version`, preserves `Candidate.finishMessage` in JS, passes `function_call.id` to automatic `FunctionResponse` (`#3192`), retries `aiohttp` timeouts and `google-auth` errors under `HttpRetryOptions` (`#3329`), serializes deferred Pydantic builds across threads (`#2991`), eliminates async MCP tool deep-copying (`#2669`), aligns `AuthorizedSession` UTF-8 SSE decoding, and suppresses spurious `GOOGLE_API_KEY` warnings.',
+    category: 'Gemini Developer SDKs & Interactions',
+    tag: 'JS & Python SDK v3.7.0',
+    modelBadge: 'GenAI SDK v3.7.0',
+    impactScore: '9.9 / 10',
+    date: '2026-12-03T00:07:20Z',
+    sourceLabel: 'GitHub Official Releases: googleapis/js-genai v3.7.0 & python-genai v3.7.0 (Dec 2–3, 2026)',
+    sourceUrl: 'https://github.com/googleapis/js-genai/releases/tag/v3.7.0',
+    groundedBy: 'Official Google GitHub Releases: googleapis/js-genai v3.7.0 & googleapis/python-genai v3.7.0 (Dec 2–3, 2026)',
+    seriesUrl: '/series/genai-sdk-v3-7/part-1-what-changed-sdk-v3-7.html',
+    seriesLabel: '3-Part Series →',
+    labUrl: '/labs/gemini-sdk-v3-7-studio.html',
+    labLabel: 'SDK v3.7.0 Studio [DEMO] →',
+  },
+  {
+    id: 'pulse-antigravity-cli-v1-5-23',
+    title: 'Google Antigravity CLI v1.5.23 Ships Adaptive Terminal Themes, ACP session/fork, Remote Agent ! Bash Mode & Plugin 1.1.0 Validation',
+    tldr: 'Released December 3, 2026 (07:31 UTC): Google Antigravity CLI (agy) v1.5.23 adds adaptive Light/Dark color schemes, standard ACP session/fork conversation branching in agy acp, ! bash execution inside --remote-agent sandboxes, Agent Plugins 1.1.0 mcp.json and hooks.json validation, YAML rule summaries, single-call Ask rule scoping, and 6 Remote Control browser upgrades.',
+    summary:
+      'Published December 3, 2026 (07:31:12 UTC) on GitHub (`github.com/google-antigravity/antigravity-cli/releases/tag/1.5.23`): (1) Terminal, Rules & Plugin Tooling: adds `Color Scheme: adaptive` (`colorScheme: "adaptive"` with `lightColorScheme` and `darkColorScheme` in `settings.json`) reacting automatically to terminal background shifts, upgrades `agy plugin validate` for Agent Plugins 1.1.0 (`mcp.json` spec checks and portable `hooks.json` including `UserPromptSubmit` and missing script checks), reads optional YAML frontmatter `description` / `summary` fields on standalone `AGENTS.md` and `GEMINI.md` rules when large rule sets exceed budget, keeps `Editor Mode` inline while set to `default`, coalesces `altscreen` scrollwheel events cleanly at 3 lines per tick, and makes `Tab`-expanded `/btw` cards scrollable without pushing the composer off-screen; (2) ACP Forking, Remote Bash & Permissions Safety: adds standard ACP `session/fork` (`sessionCapabilities.fork`) in `agy acp` to branch conversations ready for immediate prompts without replaying history, adds `!` bash mode inside `--remote-agent` sandboxes with streamed output and cancellation, preserves unrecognized fields in shared `~/.gemini/config/config.json` `/permissions` edits, scopes `Ask` / `force_ask` approvals strictly to single calls while checking compound subcommands, fixes ACP `-32002` resource-not-found errors, updates reasoning retry messages for combined thinking and output token limits, and binds stateless HTTP MCP elicitations directly to active tool calls; and (3) Remote Control Browser Polish: fires completion push notifications only when the main conversation and its subagents finish, allows command prefix overrides when inline scripts or redirections appear, wraps long URLs/imports cleanly, paginates Review panes above 200 changed files, scopes Markdown heading/footnote links to the active document, and enlarges touch targets on foldable/tablet layouts.',
+    category: 'Antigravity CLI & Runtime',
+    tag: 'Antigravity CLI v1.5.23',
+    modelBadge: 'agy v1.5.23',
+    impactScore: '9.7 / 10',
+    date: '2026-12-03T07:31:12Z',
+    sourceLabel: 'GitHub Google Antigravity CLI v1.5.23 Release Notes (Dec 3, 2026)',
+    sourceUrl: 'https://github.com/google-antigravity/antigravity-cli/releases/tag/1.5.23',
+    groundedBy: 'Official Google Antigravity CLI v1.5.23 GitHub Release (Dec 3, 2026 07:31:12Z)',
+  },
+  {
+    id: 'pulse-gemini-4-builders-showcase-14',
+    title: 'Google Official Blog Highlights 14 Creative Builder Projects Across Gemini 4 Carbon, Hydrogen, Neon & Antigravity /swarm',
+    tldr: 'Published December 2, 2026 (17:00 UTC): Google spotlights 14 community engineering builds spanning Carbon (92-instrument 19th-century optics lab, 52,000-wildflower CUDA/C++ meadow, stained-glass physics, 14 messy-data 3D tools), Neon (glowing 3D Earth, /swarm hexagon flame shader in under 5 minutes, pendulum waves, Three.js butterflies), and Hydrogen (seaplane flight, retro Three.js commute, /swarm island lagoon sailboat).',
+    summary:
+      'Published December 2, 2026 (17:00 UTC) on the Google Official Blog (`blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-builders-projects/`, Lindsay Schneider): showcases 14 independent developer builds exercising the three-model Gemini 4 lineup across Google AI Studio, Android Studio, Google Antigravity (`Orchestrator` and `/swarm`), and the Gemini app—including single-image 19th-century Parisian optics lab reconstruction with 92 tunable brass and glass instruments, a 52,000-wildflower CUDA/C++ wind meadow, fragile stained-glass tower physics, and 14 live 3D civic data tools on **Gemini 4 Carbon**; glowing 3D Earth simulations, under-5-minute `/swarm` hexagon flame shaders, coupled 3D pendulum waves, and animated Three.js butterflies on **Gemini 4 Neon**; and <60-second animated 3D desert ranches, day-to-night seaplane simulators, Three.js skyscraper flights, voxel koi ponds, interactive volume-slider worlds, and four-thinking-level `/swarm` island sailboats on **Gemini 4 Hydrogen**.',
+    category: 'Gemini 4 Builder Ecosystem',
+    tag: '14 Gemini 4 Builds',
+    modelBadge: 'Gemini 4 Builders',
+    impactScore: '9.1 / 10',
+    date: '2026-12-02T17:00:00Z',
+    sourceLabel: 'Google Official Blog: See what 14 builders are making with Gemini 4 models (Dec 2, 2026)',
+    sourceUrl: 'https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-builders-projects/',
+    groundedBy: 'Official Google Blog Builder Showcase (Dec 2, 2026 17:00 UTC)',
+  },
+  {
     id: 'pulse-gemini-4-live-translate',
     title: 'Google Launches Gemini 4 Live (0.39s Voice, 79.6% Tau Voice v2, Proactive Video & 2,000+ Voices) and Gemini 4 Live Translate (Sub-2s Across 70+ Languages)',
     tldr: 'Published December 2, 2026: Google introduces Gemini 4 Live (gemini-4-live) and Gemini 4 Live Translate (gemini-4-live-translate) across Google AI Studio, Gemini Live API v1beta, Google Antigravity, Search Live, Translate, Meet, and Dec 10 eyewear—cutting Time to First Audio over 3x to 0.39s while unifying MINIMAL-to-HIGH background reasoning, Proactive Video, send_context_update, and sub-2s 4,900-pair translation.',
@@ -2159,6 +2208,84 @@ export const GEMINI_MODEL_MATRIX = [
 
 export const STUDIO_LAB_BLUEPRINTS = [
   {
+    id: 'lab-gemini-sdk-v3-7-studio',
+    title: 'Google Gen AI SDK v3.7.0 Architecture Studio [SIMULATED DEMO]',
+    badge: 'Dec 3, 2026 SDK v3.7.0',
+    model: 'gemini-4-neon',
+    href: '/labs/gemini-sdk-v3-7-studio.html',
+    description:
+      'Interactive workbench modeling @google/genai and google-genai v3.7.0 (Dec 2–3, 2026): simulate stream_function_call_arguments progressive arguments_delta chunks, SystemInputStep mid-turn tool swaps, interaction.requires_reconnection clean WebSocket/WebRTC closes, SpeechConfig.textNormalization, and client.agents.templates.',
+    prompt:
+      'Simulate a @google/genai v3.7.0 Interactions stream with stream_function_call_arguments enabled, a SystemInputStep adding write tools mid-turn, and graceful interaction.requires_reconnection handling.',
+    tsCode: `import { GoogleGenAI, TextNormalization } from "@google/genai";
+
+// @google/genai v3.7.0 (Dec 3, 2026): streaming tool args, SystemInputStep & textNormalization
+const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
+
+const stream = await ai.interactions.create({
+  model: "gemini-4-neon",
+  stream: true,
+  generation_config: {
+    stream_function_call_arguments: true,
+  },
+  input: [
+    {
+      type: "system_input",
+      content: [{ type: "text", text: "Enable patch tool after read-only audit." }],
+      added_tools: [{ type: "function", name: "apply_patch", parameters: {} }],
+      removed_tools: ["legacy_dump"],
+    },
+  ],
+});
+
+for await (const event of stream) {
+  if (event.event_type === "interaction.requires_reconnection") {
+    console.log("Server requested rotation; draining grace-period events before resume.");
+  }
+}
+
+const tts = await ai.models.generateContent({
+  model: "gemini-3.8-flash-tts",
+  contents: "Order #4021 total is $1,250.50 due Dec 15.",
+  config: {
+    responseModalities: ["AUDIO"],
+    speechConfig: { textNormalization: TextNormalization.ENABLED },
+  },
+});`,
+    pyCode: `from google import genai
+from google.genai import types
+
+# google-genai v3.7.0 (Dec 2, 2026): is_default_api_version + HttpRetryOptions + AFC call_id fix
+client = genai.Client(
+    http_options=types.HttpOptions(
+        api_version="v1beta",
+        retry_options=types.HttpRetryOptions(attempts=4),
+    )
+)
+
+print("Using default API version:", client.is_default_api_version)
+
+template = client.agents.templates.create(
+    display_name="billing-auditor-v3",
+    config={"model": "gemini-4-neon"},
+)
+print("Created agent template:", template.name)`,
+    simulatedSteps: [
+      {
+        type: 'thought',
+        label: 'step[0] · Incremental arguments_delta & SystemInputStep Transition',
+        detail:
+          'Streamed function call arguments progressively under stream_function_call_arguments: true, then injected SystemInputStep with added_tools and removed_tools without resetting history.',
+      },
+      {
+        type: 'tool_call',
+        label: 'step[1] · Clean Reconnection Drain & Agent Template Sync',
+        detail:
+          'Handled interaction.requires_reconnection by draining grace-period frames until WebSocket close 1000 while persisting template via client.agents.templates.',
+      },
+    ],
+  },
+  {
     id: 'lab-gemini-4-live-studio',
     title: 'Gemini 4 Live & Live Translate Architecture Studio [SIMULATED DEMO]',
     badge: 'Dec 2, 2026 Gemini 4 Audio',
@@ -4212,6 +4339,25 @@ video_turn = client.interactions.create(
 ];
 
 export const INITIAL_SHOWCASE_PROJECTS = [
+  {
+    id: 'showcase-gemini-sdk-v3-7-studio',
+    name: 'Google Gen AI SDK v3.7.0 Architecture Studio [SIMULATED DEMO]',
+    creator: 'GeminiPulse Labs (Built with Google Gemini 4 Argon)',
+    provenanceBadge: 'Gemini Labs Original',
+    authorUid: 'system-gemini-4-argon',
+    category: 'Tools & Labs',
+    tagline:
+      'Interactive SDK workbench modeling @google/genai and google-genai v3.7.0 (Dec 2–3, 2026): simulate stream_function_call_arguments arguments_delta chunks, SystemInputStep mid-turn tool swaps, clean interaction.requires_reconnection closes, SpeechConfig.textNormalization, and Agent Templates.',
+    models: ['gemini-4-neon', 'gemini-4-argon'],
+    architectureHighlight:
+      'Gemini Labs Original (/labs/gemini-sdk-v3-7-studio.html): [SIMULATED DEMO] Models arguments_delta tool streaming, SystemInputStep added_tools/removed_tools transitions, WS 1000/WebRTC 1006 clean reconnection, and Python v3.7.0 concurrency fixes.',
+    url: '/labs/gemini-sdk-v3-7-studio.html',
+    upvotes: 1,
+    verifiedByGemini: true,
+    featured: true,
+    status: 'published',
+    createdAt: '2026-12-03T00:07:20Z',
+  },
   {
     id: 'showcase-gemini-4-live-studio',
     name: 'Gemini 4 Live & Live Translate Architecture Studio [SIMULATED DEMO]',

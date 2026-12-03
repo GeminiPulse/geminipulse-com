@@ -20,6 +20,22 @@
   </entry>
 
   <entry>
+    <title>Long Tool Calls Froze Agent UIs and Reconnects Dropped Active Turns. Gen AI SDK v3.7.0 Streams Function Arguments, Adds SystemInputStep &amp; Ships Reusable Agent Templates. (Flagship Gemini Essay)</title>
+    <link href="https://geminipulse.com/articles/genai-sdk-v3-7.html" />
+    <id>https://geminipulse.com/articles/genai-sdk-v3-7.html</id>
+    <updated>2026-12-03T00:07:20.000Z</updated>
+    <summary>Released across PyPI (google-genai v3.7.0 on December 2 at 23:40 UTC) and npm (@google/genai v3.7.0 on December 3 at 00:07 UTC), Google’s dual-language SDK update hardens the Interactions API, Live WebSocket/WebRTC transports, Speech synthesis normalization, and Agent Template lifecycles right behind the Gemini 4 Live launch.</summary>
+  </entry>
+
+  <entry>
+    <title>Google Antigravity CLI v1.5.23 Ships Adaptive Terminal Themes, ACP session/fork, Remote Agent ! Bash Mode &amp; Plugin 1.1.0 Validation. (Flagship Gemini Essay)</title>
+    <link href="https://geminipulse.com/articles/antigravity-cli-v1-5-23.html" />
+    <id>https://geminipulse.com/articles/antigravity-cli-v1-5-23.html</id>
+    <updated>2026-12-03T07:31:12.000Z</updated>
+    <summary>Google Antigravity CLI (agy) v1.5.23 adds adaptive Light/Dark color schemes, standard ACP session/fork conversation branching in agy acp, ! bash execution inside --remote-agent sandboxes, Agent Plugins 1.1.0 mcp.json and hooks.json validation, YAML rule summaries, single-call Ask rule scoping, and 6 Remote Control browser upgrades.</summary>
+  </entry>
+
+  <entry>
     <title>Voice Agents Forced a Brutal Choice Between 1-Second Lag and Shallow Reasoning. Gemini 4 Live Delivers 0.39s Audio, 79.6% Tau Voice Reasoning, Proactive Video &amp; Sub-2s Live Translation. (Flagship Gemini Essay)</title>
     <link href="https://geminipulse.com/articles/gemini-4-live-translate.html" />
     <id>https://geminipulse.com/articles/gemini-4-live-translate.html</id>
@@ -57,22 +73,6 @@
     <id>https://geminipulse.com/articles/cloud-conversational-analytics-confidential-agents.html</id>
     <updated>2026-12-02T17:00:00.000Z</updated>
     <summary>Google Cloud brings ephemeral, read-only natural-language query generation to Bigtable (GoogleSQL) and Firestore Enterprise (MongoDB Query Language) via the Gemini Data Analytics v1beta queryData API and remote MCP servers, alongside the open-source Confidential Computing TEE agentic compliance bridge for continuous GDPR and EU AI Act auditing.</summary>
-  </entry>
-
-  <entry>
-    <title>Opaque Scripts Hallucinate Citations and Drop PDF Tables. DeepMind’s Scientific Literature Plugin Turns Google Antigravity Into a Bounding-Box Evidence Workbench. (Flagship Gemini Essay)</title>
-    <link href="https://geminipulse.com/articles/deepmind-scientific-literature-antigravity.html" />
-    <id>https://geminipulse.com/articles/deepmind-scientific-literature-antigravity.html</id>
-    <updated>2026-12-01T16:58:29.000Z</updated>
-    <summary>Published December 1, 2026 on the Google DeepMind Blog, the Scientific Literature Plugin on Google Antigravity introduces Dataset Curator, Citation Checker, and Paper Finder—combining parallel Gemini 4 subagents with interactive PDF bounding-box viewers, CrossRef/OpenAlex existence audits, and 1,036-paper benchmarks priced at roughly </author>.05 per paper on Gemini 4 Carbon and $0.38 per paper on Gemini 4 Neon.</summary>
-  </entry>
-
-  <entry>
-    <title>Long Multi-Model Swarms Break on Subtle State Drift. Antigravity v2.37.0 &amp; CLI v1.5.21 Harden Hook Redaction, Compaction Signatures &amp; Swarm Pagination. (Flagship Gemini Essay)</title>
-    <link href="https://geminipulse.com/articles/antigravity-v2-37-cli-v1-5-21.html" />
-    <id>https://geminipulse.com/articles/antigravity-v2-37-cli-v1-5-21.html</id>
-    <updated>2026-12-01T07:58:47.000Z</updated>
-    <summary>Across Antigravity Desktop v2.37.0 (November 30) and Antigravity CLI v1.5.21 (December 1, 2026 UTC), Google ships a coordinated reliability sweep built from real multi-agent failure modes: PostToolUse hooks can now rewrite or redact tool output with overwriteResult before the model sees it, context compaction serializes against the checkpoint target model to stop HTTP 400 thinking-signature failures, multi-hop GEMINI_API_KEY continuations stop inflating context counters, and Swarm read_board stops dropping unseen @mentions past 10 KB.</summary>
   </entry>
 
   <entry>

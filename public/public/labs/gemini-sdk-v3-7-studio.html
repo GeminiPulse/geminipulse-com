@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Google Gen AI SDK v3.7.0 Architecture Studio [SIMULATED DEMO] | Agile Labs</title>
+    <meta
+      name="description"
+      content="Interactive [SIMULATED DEMO] developer workbench modeling @google/genai and google-genai v3.7.0: simulate stream_function_call_arguments incremental deltas, SystemInputStep mid-turn tool swaps, interaction.requires_reconnection clean closes, and SpeechConfig.textNormalization."
+    />
+    <link rel="canonical" href="https://geminipulse.com/labs/gemini-sdk-v3-7-studio.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="GeminiPulse" />
+    <meta property="og:title" content="Google Gen AI SDK v3.7.0 Architecture Studio [SIMULATED DEMO]" />
+    <meta property="og:description" content="Simulate stream_function_call_arguments, SystemInputStep, interaction.requires_reconnection, and Agent Templates in Gen AI SDK v3.7.0." />
+    <meta property="og:url" content="https://geminipulse.com/labs/gemini-sdk-v3-7-studio.html" />
+    <meta property="og:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Google Gen AI SDK v3.7.0 Architecture Studio [SIMULATED DEMO]",
+        "url": "https://geminipulse.com/labs/gemini-sdk-v3-7-studio.html",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "All",
+        "creator": { "@type": "Organization", "name": "Agile Labs (via GeminiPulse.com)" },
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      }
+    </script>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #07090e;
+        --surface: #111622;
+        --surface-high: #182030;
+        --border: rgba(255, 255, 255, 0.1);
+        --text: #f3f5fb;
+        --muted: #9da4b8;
+        --accent: #38bdf8;
+        --success: #34d399;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.6;
+        overflow-x: hidden;
+      }
+      .wrap { max-width: 1080px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+      a { color: #7dd3fc; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      .badge-sim {
+        display: inline-block;
+        font-family: ui-monospace, Menlo, monospace;
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        padding: 0.25rem 0.65rem;
+        border-radius: 9999px;
+        background: rgba(245, 158, 11, 0.15);
+        color: #fbbf24;
+        border: 1px solid rgba(245, 158, 11, 0.35);
+        text-transform: uppercase;
+      }
+      .header-title { font-size: clamp(1.55rem, 3.2vw, 2.25rem); font-weight: 800; margin: 0.6rem 0 0.3rem; line-height: 1.2; }
+      .header-sub { font-size: 1rem; color: var(--muted); margin: 0 0 1.5rem; }
+      .grid-2 {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.25rem;
+        min-inline-size: 0;
+      }
+      @media (max-width: 820px) {
+        .grid-2 { grid-template-columns: minmax(0, 1fr); }
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 1rem;
+        padding: 1.25rem;
+        min-inline-size: 0;
+      }
+      .card-title { font-size: 1.05rem; font-weight: 700; margin: 0 0 0.85rem; color: #f8fafc; }
+      .preset-btn {
+        display: block;
+        width: 100%;
+        text-align: left;
+        background: var(--surface-high);
+        border: 1px solid var(--border);
+        border-radius: 0.75rem;
+        padding: 0.75rem 0.9rem;
+        margin-bottom: 0.6rem;
+        color: var(--text);
+        cursor: pointer;
+        font-family: inherit;
+      }
+      .preset-btn.active {
+        border-color: var(--accent);
+        background: rgba(56, 189, 248, 0.12);
+      }
+      .preset-title { display: block; font-size: 0.9rem; font-weight: 600; }
+      .preset-meta { display: block; font-size: 0.78rem; color: var(--muted); margin-top: 0.15rem; }
+      select, input[type="range"] {
+        width: 100%;
+        background: var(--surface-high);
+        color: var(--text);
+        border: 1px solid var(--border);
+        border-radius: 0.6rem;
+        padding: 0.55rem 0.75rem;
+        font-size: 0.88rem;
+      }
+      .metric-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.65rem;
+        margin-bottom: 0.9rem;
+      }
+      @media (max-width: 560px) {
+        .metric-grid { grid-template-columns: minmax(0, 1fr); }
+      }
+      .metric-box {
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid var(--border);
+        border-radius: 0.7rem;
+        padding: 0.65rem 0.75rem;
+      }
+      .metric-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+      .metric-val { font-size: 0.95rem; font-weight: 700; color: var(--accent); margin-top: 0.15rem; overflow-wrap: anywhere; }
+      pre {
+        margin: 0;
+        background: #090d14;
+        border: 1px solid var(--border);
+        border-radius: 0.75rem;
+        padding: 0.95rem;
+        font-family: ui-monospace, Menlo, Consolas, monospace;
+        font-size: 0.8rem;
+        line-height: 1.5;
+        color: #e2e8f0;
+        overflow-x: auto;
+        white-space: pre-wrap;
+        word-break: break-word;
+      }
+      code { font-family: ui-monospace, Menlo, Consolas, monospace; overflow-wrap: anywhere; }
+      .footer-links {
+        margin-top: 2rem;
+        padding-top: 1.25rem;
+        border-top: 1px solid var(--border);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        font-size: 0.88rem;
+        color: var(--muted);
+      }
+    </style>
+    <!-- GP-ANALYTICS-START -->
+    <meta name="gp:model" content="gemini-4-argon" />
+    <meta name="gp:effort" content="high" />
+    <meta name="gp:surface" content="interactive_lab" />
+    <meta name="gp:slug" content="gemini-sdk-v3-7-studio" />
+    <script src="/assets/pulse-analytics.js" defer></script>
+    <!-- GP-ANALYTICS-END -->
+  </head>
+  <body>
+    <div class="wrap">
+      <div style="margin-bottom: 1.25rem;">
+        <a href="/" style="font-size: 0.85rem; color: var(--muted);">&larr; Back to GeminiPulse</a>
+      </div>
+
+      <span class="badge-sim">[SIMULATED DEMO] &middot; Gen AI SDK v3.7.0 Workbench</span>
+      <h1 class="header-title">Google Gen AI SDK v3.7.0 Architecture Studio</h1>
+      <p class="header-sub">
+        Interactive client-side simulation modeling <code>@google/genai</code> &amp; <code>google-genai</code> <code>v3.7.0</code> (Dec 2–3, 2026): inspect progressive <code>arguments_delta</code> tool streaming, <code>SystemInputStep</code> mid-turn tool swaps, <code>interaction.requires_reconnection</code> clean transport closes, and <code>SpeechConfig.textNormalization</code> + Agent Templates.
+      </p>
+
+      <div class="grid-2">
+        <div class="card">
+          <h2 class="card-title">1. Select SDK v3.7.0 Runtime Scenario</h2>
+          <button class="preset-btn active" data-mode="stream-args" type="button">
+            <span class="preset-title">stream_function_call_arguments (arguments_delta)</span>
+            <span class="preset-meta">Emit progressive JSON argument chunks before full tool call completion</span>
+          </button>
+          <button class="preset-btn" data-mode="system-input" type="button">
+            <span class="preset-title">SystemInputStep + CreateEnvironmentRequest.env</span>
+            <span class="preset-meta">Inject developer instructions with added_tools and removed_tools mid-interaction</span>
+          </button>
+          <button class="preset-btn" data-mode="reconnection" type="button">
+            <span class="preset-title">interaction.requires_reconnection Clean Close</span>
+            <span class="preset-meta">Drain grace-period writes, then resolve receive() on WS 1000 / WebRTC 1006</span>
+          </button>
+          <button class="preset-btn" data-mode="speech-templates" type="button">
+            <span class="preset-title">SpeechConfig.textNormalization &amp; Agent Templates</span>
+            <span class="preset-meta">Control Gemini API TTS normalization + client.agents.templates + Python fixes</span>
+          </button>
+
+          <div style="margin-top: 1.1rem;">
+            <label for="chunk-slider" style="display: block; font-size: 0.84rem; color: var(--muted); margin-bottom: 0.4rem;">
+              Simulated Tool Payload Size: <strong id="chunk-label" style="color: var(--text);">480 tokens (12 arguments_delta frames)</strong>
+            </label>
+            <input id="chunk-slider" type="range" min="120" max="960" step="40" value="480" />
+          </div>
+
+          <div style="margin-top: 1.1rem;">
+            <label for="code-select" style="display: block; font-size: 0.84rem; color: var(--muted); margin-bottom: 0.4rem;">
+              Official SDK v3.7.0 Pattern
+            </label>
+            <select id="code-select">
+              <option value="js-stream">TypeScript: stream_function_call_arguments + SystemInputStep</option>
+              <option value="js-templates">TypeScript: client.agents.templates &amp; SpeechConfig.textNormalization</option>
+              <option value="py-reliability">Python: HttpRetryOptions + AFC Call ID + SystemInputStep</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title">2. Simulated SDK Event Stream &amp; State [SIMULATED DEMO]</h2>
+          <div class="metric-grid">
+            <div class="metric-box">
+              <div class="metric-label">Primary Surface</div>
+              <div class="metric-val" id="m-surface">GenerationConfig</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">UI First-Byte Win</div>
+              <div class="metric-val" id="m-win" style="color: var(--success);">Immediate Delta</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">Lifecycle Guard</div>
+              <div class="metric-val" id="m-guard">Commit on Close</div>
+            </div>
+          </div>
+
+          <pre id="sim-log"></pre>
+
+          <h3 style="font-size: 0.9rem; margin: 1rem 0 0.5rem; color: var(--muted);">Verified v3.7.0 Code Pattern</h3>
+          <pre id="code-view"></pre>
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <a href="/articles/genai-sdk-v3-7.html">Read Flagship Essay &rarr;</a>
+        <a href="/series/genai-sdk-v3-7/part-1-what-changed-sdk-v3-7.html">3-Part Series &rarr;</a>
+        <a href="https://github.com/googleapis/js-genai/releases/tag/v3.7.0" target="_blank" rel="noopener">js-genai v3.7.0 Release &rarr;</a>
+        <a href="https://github.com/googleapis/python-genai/releases/tag/v3.7.0" target="_blank" rel="noopener">python-genai v3.7.0 Release &rarr;</a>
+      </div>
+    </div>
+
+    <script>
+      const MODES = {
+        'stream-args': {
+          surface: 'GenerationConfig',
+          win: 'Immediate Delta',
+          guard: 'Commit on Close',
+          log: (tokens) => {
+            const frames = Math.max(3, Math.round(tokens / 40));
+            return `[CONFIG] stream_function_call_arguments: true (independent of tool_choice)
+[EVENT 01/${frames}] function_call_delta -> arguments_delta: "{\\"path\\":\\"src/billing-router.ts\\""
+[EVENT 02/${frames}] function_call_delta -> arguments_delta: ",\\"patch\\":\\"export function normalizeCurrency"
+[UI STREAM] Rendered live diff preview after 1st frame instead of blocking ${tokens} tokens (~${(tokens * 0.012).toFixed(1)}s)
+[EXECUTION GUARD] Side-effect tool dispatch waits until full JSON argument boundary completes`;
+          },
+        },
+        'system-input': {
+          surface: 'SystemInputStep',
+          win: 'Zero Reset',
+          guard: 'Audit Ledger',
+          log: (tokens) => `[STEP N] type: "system_input" appended cleanly to existing interaction timeline
+[CONTENT] "Switch to production remediation phase; read-only inspection is complete."
+[ADDED_TOOLS] ["apply_verified_patch", "run_smoke_suite"]
+[REMOVED_TOOLS] ["broad_repo_scan"]
+[ENVIRONMENT] CreateEnvironmentRequest.env seeded with NODE_ENV="production" (${tokens}-token budget intact)`,
+        },
+        reconnection: {
+          surface: 'Live Interactions',
+          win: 'Zero Drops',
+          guard: 'WS 1000 / RTC 1006',
+          log: (tokens) => `[SERVER EVENT] event_type: "interaction.requires_reconnection" -> reconnectionRequested = true
+[GRACE PERIOD] Socket remains open; ${tokens} tokens of buffered audio/events and client writes drain
+[CLOSE FRAME] WebSocket code 1000 (or WebRTC DataChannel 1006 with no transport error)
+[RECEIVE LOOP] receive() resolves cleanly so client resumes via previous_interaction_id
+[ERROR SAFETY] Unexpected 1006/ICE errors without prior notice still throw APIConnectionError`,
+        },
+        'speech-templates': {
+          surface: 'Speech + Agents',
+          win: 'Reusable Configs',
+          guard: 'Thread-Safe Py',
+          log: (tokens) => `[TTS NORMALIZATION] SpeechConfig.textNormalization = TextNormalization.ENABLED (Gemini API)
+[AGENT TEMPLATES] client.agents.templates.create() -> agents.update() lifecycle synced
+[ENTERPRISE TOOLS] include_server_side_tool_invocations + Part.tool_call / Part.tool_response active
+[PYTHON V3.7.0] AFC call_id passthrough (#3192), aiohttp retry (#3329), Pydantic lock (#2991), zero-copy MCP (#2669) across ${tokens}-token burst`,
+        },
+      };
+
+      const SNIPPETS = {
+        'js-stream': `import { GoogleGenAI } from "@google/genai";
+
+const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
+
+const stream = await ai.interactions.create({
+  model: "gemini-4-neon",
+  stream: true,
+  generation_config: {
+    stream_function_call_arguments: true,
+  },
+  input: [
+    {
+      type: "system_input",
+      content: [{ type: "text", text: "Enable patch tool after audit." }],
+      added_tools: [{ type: "function", name: "apply_patch", parameters: {} }],
+      removed_tools: ["legacy_dump"],
+    },
+  ],
+});
+
+for await (const event of stream) {
+  if (event.event_type === "interaction.requires_reconnection") {
+    console.log("Graceful server rotation requested; draining current turn.");
+  }
+}`,
+        'js-templates': `import { GoogleGenAI, TextNormalization } from "@google/genai";
+
+const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
+
+const template = await ai.agents.templates.create({
+  display_name: "billing-reviewer-v3",
+  config: { model: "gemini-4-neon" },
+});
+
+const speech = await ai.models.generateContent({
+  model: "gemini-3.8-flash-tts",
+  contents: "Invoice #8402 total is $1,420.00 due Dec 15.",
+  config: {
+    responseModalities: ["AUDIO"],
+    speechConfig: { textNormalization: TextNormalization.ENABLED },
+  },
+});`,
+        'py-reliability': `from google import genai
+from google.genai import types
+
+client = genai.Client(
+    http_options=types.HttpOptions(
+        api_version="v1beta",
+        retry_options=types.HttpRetryOptions(attempts=4),
+    )
+)
+
+print("Using default API version:", client.is_default_api_version)
+
+# Python v3.7.0 propagates function_call.id to FunctionResponse automatically (#3192)
+# and retries aiohttp timeouts + wrapped google-auth errors under HttpRetryOptions (#3329).`,
+      };
+
+      let activeMode = 'stream-args';
+      const surfaceEl = document.getElementById('m-surface');
+      const winEl = document.getElementById('m-win');
+      const guardEl = document.getElementById('m-guard');
+      const logEl = document.getElementById('sim-log');
+      const sliderEl = document.getElementById('chunk-slider');
+      const labelEl = document.getElementById('chunk-label');
+      const codeSelectEl = document.getElementById('code-select');
+      const codeViewEl = document.getElementById('code-view');
+
+      function render() {
+        const mode = MODES[activeMode];
+        const tokens = Number(sliderEl.value) || 480;
+        const frames = Math.max(3, Math.round(tokens / 40));
+        labelEl.textContent = tokens + ' tokens (' + frames + ' arguments_delta frames)';
+        surfaceEl.textContent = mode.surface;
+        winEl.textContent = mode.win;
+        guardEl.textContent = mode.guard;
+        logEl.textContent = mode.log(tokens);
+      }
+
+      document.querySelectorAll('.preset-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.preset-btn').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          activeMode = btn.dataset.mode;
+          render();
+        });
+      });
+
+      sliderEl.addEventListener('input', render);
+      codeSelectEl.addEventListener('change', () => {
+        codeViewEl.textContent = SNIPPETS[codeSelectEl.value];
+      });
+
+      codeViewEl.textContent = SNIPPETS['js-stream'];
+      render();
+    </script>
+  </body>
+</html>
