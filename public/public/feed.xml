@@ -39,7 +39,7 @@
     <title>Gemini API Changelog (Dec 3, 2026): Mid-Conversation system_input Instructions &amp; Tool Swaps Without Breaking Prompt Cache. (Flagship Gemini Essay)</title>
     <link href="https://geminipulse.com/articles/gemini-api-mid-conversation-system-input.html" />
     <id>https://geminipulse.com/articles/gemini-api-mid-conversation-system-input.html</id>
-    <updated>2026-12-03T17:00:00.000Z</updated>
+    <updated>2026-12-03T18:00:00.000Z</updated>
     <summary>Gemini API Interactions API v1beta launches Mid-conversation system instructions (Public Preview) via system_input steps across gemini-4-carbon, gemini-4-neon, and gemini-4-hydrogen—updating rules and added_tools/removed_tools mid-session while preserving prompt cache prefixes.</summary>
   </entry>
 
@@ -49,6 +49,14 @@
     <id>https://geminipulse.com/articles/antigravity-cli-v1-5-23.html</id>
     <updated>2026-12-03T07:31:12.000Z</updated>
     <summary>Google Antigravity CLI (agy) v1.5.23 adds adaptive Light/Dark color schemes, standard ACP session/fork conversation branching in agy acp, ! bash execution inside --remote-agent sandboxes, Agent Plugins 1.1.0 mcp.json and hooks.json validation, YAML rule summaries, single-call Ask rule scoping, and 6 Remote Control browser upgrades.</summary>
+  </entry>
+
+  <entry>
+    <title>Google Releases ADK Python v2.16.0: GroundingPlugin, GridSearchAgentOptimizer, GeminiDecisionsClassifier &amp; google-genai 3.x Support. (Flagship Gemini Essay)</title>
+    <link href="https://geminipulse.com/articles/adk-python-v2-16-0.html" />
+    <id>https://geminipulse.com/articles/adk-python-v2-16-0.html</id>
+    <updated>2026-12-03T19:30:36.000Z</updated>
+    <summary>google/adk-python v2.16.0 adds GroundingPlugin session-fact verification, multi-objective GridSearchAgentOptimizer parameter sweeps, GeminiDecisionsClassifier workflow routing, load_skill_from_markdown, stable EventarcToolset, google-genai 3.x compatibility, in-place Workflow child retries, and A2A/remote sandbox hardening.</summary>
   </entry>
 
   <entry>
@@ -65,14 +73,6 @@
     <id>https://geminipulse.com/articles/cloud-alloydb-scann-gke-5000-codemender.html</id>
     <updated>2026-12-03T17:00:00.000Z</updated>
     <summary>Google Cloud details AlloyDB ScaNN in-database PCA + SQ8 compression (cutting 1B 1536-dim vector index RAM 24x from 5.59 TB to 238 GB at &lt;=51 ms P95), GKE self-service 5,000-node scaling in &lt;=5 minutes, state-health Gemini workflows, and CodeMender v0.25.0.</summary>
-  </entry>
-
-  <entry>
-    <title>Voice Agents Forced a Brutal Choice Between 1-Second Lag and Shallow Reasoning. Gemini 4 Live Delivers 0.39s Audio, 79.6% Tau Voice Reasoning, Proactive Video &amp; Sub-2s Live Translation. (Flagship Gemini Essay)</title>
-    <link href="https://geminipulse.com/articles/gemini-4-live-translate.html" />
-    <id>https://geminipulse.com/articles/gemini-4-live-translate.html</id>
-    <updated>2026-12-02T17:00:00.000Z</updated>
-    <summary>Announced December 2, 2026 across the Google Official Blog, Google DeepMind Gemini 4 Audio Model Card, and Gemini API Release Notes, Gemini 4 Live (gemini-4-live) and Gemini 4 Live Translate (gemini-4-live-translate) overhaul real-time speech across Google AI Studio, the Gemini Live API, Google Antigravity voice mode, Search Live, Google Translate, Google Meet, and December 10 intelligent eyewear.</summary>
   </entry>
 
   <entry>
