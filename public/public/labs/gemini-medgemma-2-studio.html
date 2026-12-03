@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MedGemma 2 Clinical Architecture &amp; Deployment Studio [SIMULATED DEMO] | Agile Labs</title>
+    <meta
+      name="description"
+      content="Interactive [SIMULATED DEMO] workbench modeling Google Research's MedGemma 2 (Dec 3, 2026): simulate 26B MoE vs E4B memory footprints, FHIR/SQL EHR tool calling, MedCalc Python sandboxes, LiteRT-LM edge sizing, and max_soft_tokens visual budgets."
+    />
+    <link rel="canonical" href="https://geminipulse.com/labs/gemini-medgemma-2-studio.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="GeminiPulse" />
+    <meta property="og:title" content="MedGemma 2 Clinical Architecture &amp; Deployment Studio [SIMULATED DEMO]" />
+    <meta property="og:description" content="Simulate MedGemma 2 26B MoE and E4B clinical tool calling, FHIR queries, MedCalc sandboxing, and LiteRT-LM mobile sizing." />
+    <meta property="og:url" content="https://geminipulse.com/labs/gemini-medgemma-2-studio.html" />
+    <meta property="og:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "MedGemma 2 Clinical Architecture & Deployment Studio [SIMULATED DEMO]",
+        "url": "https://geminipulse.com/labs/gemini-medgemma-2-studio.html",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "All",
+        "creator": { "@type": "Organization", "name": "Agile Labs (via GeminiPulse.com)" },
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      }
+    </script>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #07090e;
+        --surface: #111622;
+        --surface-high: #182030;
+        --border: rgba(255, 255, 255, 0.1);
+        --text: #f3f5fb;
+        --muted: #9da4b8;
+        --accent: #38bdf8;
+        --success: #34d399;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.6;
+        overflow-x: hidden;
+      }
+      .wrap { max-width: 1080px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+      a { color: #7dd3fc; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      .badge-sim {
+        display: inline-block;
+        font-family: ui-monospace, Menlo, monospace;
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        padding: 0.25rem 0.65rem;
+        border-radius: 9999px;
+        background: rgba(245, 158, 11, 0.15);
+        color: #fbbf24;
+        border: 1px solid rgba(245, 158, 11, 0.35);
+        text-transform: uppercase;
+      }
+      .header-title { font-size: clamp(1.55rem, 3.2vw, 2.25rem); font-weight: 800; margin: 0.6rem 0 0.3rem; line-height: 1.2; }
+      .header-sub { font-size: 1rem; color: var(--muted); margin: 0 0 1.5rem; }
+      .grid-2 {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.25rem;
+        min-inline-size: 0;
+      }
+      @media (max-width: 820px) {
+        .grid-2 { grid-template-columns: minmax(0, 1fr); }
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 1rem;
+        padding: 1.25rem;
+        min-inline-size: 0;
+      }
+      .card-title { font-size: 1.05rem; font-weight: 700; margin: 0 0 0.85rem; color: #f8fafc; }
+      .preset-btn {
+        display: block;
+        width: 100%;
+        text-align: left;
+        background: var(--surface-high);
+        border: 1px solid var(--border);
+        border-radius: 0.75rem;
+        padding: 0.75rem 0.9rem;
+        margin-bottom: 0.6rem;
+        color: var(--text);
+        cursor: pointer;
+        font-family: inherit;
+      }
+      .preset-btn.active {
+        border-color: var(--accent);
+        background: rgba(56, 189, 248, 0.12);
+      }
+      .preset-title { display: block; font-size: 0.9rem; font-weight: 600; }
+      .preset-meta { display: block; font-size: 0.78rem; color: var(--muted); margin-top: 0.15rem; }
+      select, input[type="range"] {
+        width: 100%;
+        background: var(--surface-high);
+        color: var(--text);
+        border: 1px solid var(--border);
+        border-radius: 0.6rem;
+        padding: 0.55rem 0.75rem;
+        font-size: 0.88rem;
+      }
+      .metric-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.65rem;
+        margin-bottom: 0.9rem;
+      }
+      @media (max-width: 560px) {
+        .metric-grid { grid-template-columns: minmax(0, 1fr); }
+      }
+      .metric-box {
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid var(--border);
+        border-radius: 0.7rem;
+        padding: 0.65rem 0.75rem;
+      }
+      .metric-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+      .metric-val { font-size: 0.95rem; font-weight: 700; color: var(--accent); margin-top: 0.15rem; overflow-wrap: anywhere; }
+      pre {
+        margin: 0;
+        background: #090d14;
+        border: 1px solid var(--border);
+        border-radius: 0.75rem;
+        padding: 0.95rem;
+        font-family: ui-monospace, Menlo, Consolas, monospace;
+        font-size: 0.8rem;
+        line-height: 1.5;
+        color: #e2e8f0;
+        overflow-x: auto;
+        white-space: pre-wrap;
+        word-break: break-word;
+      }
+      code { font-family: ui-monospace, Menlo, Consolas, monospace; overflow-wrap: anywhere; }
+      .disclaimer-box {
+        margin-top: 1.25rem;
+        padding: 0.9rem 1rem;
+        border-radius: 0.85rem;
+        background: rgba(245, 158, 11, 0.08);
+        border: 1px solid rgba(245, 158, 11, 0.3);
+        font-size: 0.85rem;
+        color: #fde68a;
+      }
+      .footer-links {
+        margin-top: 2rem;
+        padding-top: 1.25rem;
+        border-top: 1px solid var(--border);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        font-size: 0.88rem;
+        color: var(--muted);
+      }
+    </style>
+    <!-- GP-ANALYTICS-START -->
+    <meta name="gp:model" content="gemini-4-argon" />
+    <meta name="gp:effort" content="high" />
+    <meta name="gp:surface" content="interactive_lab" />
+    <meta name="gp:slug" content="gemini-medgemma-2-studio" />
+    <script src="/assets/pulse-analytics.js" defer></script>
+    <!-- GP-ANALYTICS-END -->
+  </head>
+  <body>
+    <div class="wrap">
+      <div style="margin-bottom: 1.25rem;">
+        <a href="/" style="font-size: 0.85rem; color: var(--muted);">&larr; Back to GeminiPulse</a>
+      </div>
+
+      <span class="badge-sim">[SIMULATED DEMO] &middot; MedGemma 2 HAI-DEF Workbench</span>
+      <h1 class="header-title">MedGemma 2 Clinical Architecture &amp; Deployment Studio</h1>
+      <p class="header-sub">
+        Interactive client-side simulation modeling Google Research’s December 3, 2026 <strong>MedGemma 2</strong> release: compare <code>26B MoE</code> (~58 GB VPC/on-prem) and <code>E4B</code> (~18 GB workstation or ~4 to 5 GB <code>.litertlm</code> offline edge), test <code>max_soft_tokens</code> imaging budgets, and inspect FHIR/SQL + Python calculation tool chains.
+      </p>
+
+      <div class="grid-2">
+        <div class="card">
+          <h2 class="card-title">1. Select MedGemma 2 Clinical Workflow</h2>
+          <button class="preset-btn active" data-mode="fhir-26b" type="button">
+            <span class="preset-title">26B MoE · Multi-Turn FHIR &amp; SQL EHR Agent</span>
+            <span class="preset-meta">86.3% MedAgentBench &amp; 30.7 F1 AgentEHR common on 80 GB H100/A100</span>
+          </button>
+          <button class="preset-btn" data-mode="medcalc-sandbox" type="button">
+            <span class="preset-title">26B MoE / E4B · Sandboxed Python Clinical Score</span>
+            <span class="preset-meta">72.8% (26B) &amp; 59.1% (4B) on MedCalc-Bench Verified via isolated Python</span>
+          </button>
+          <button class="preset-btn" data-mode="edge-litert" type="button">
+            <span class="preset-title">E4B (.litertlm) · Offline Point-of-Care Mobile + Dictation</span>
+            <span class="preset-meta">4 to 5 GB 4/8-bit mixed precision on Pixel 11 Pro / Galaxy S26 + audio</span>
+          </button>
+          <button class="preset-btn" data-mode="grounded-cxr" type="button">
+            <span class="preset-title">Grounded Guideline Citation + 3D/2D Visual Token Budget</span>
+            <span class="preset-meta">95.6% Grounded Clinical QA + configurable 70 to 1,120 max_soft_tokens</span>
+          </button>
+
+          <div style="margin-top: 1.1rem;">
+            <label for="slice-slider" style="display: block; font-size: 0.84rem; color: var(--muted); margin-bottom: 0.4rem;">
+              Visual Input Study Size: <strong id="slice-label" style="color: var(--text);">1 image at 1,120 tokens (2D Chest X-Ray)</strong>
+            </label>
+            <input id="slice-slider" type="range" min="1" max="64" step="1" value="1" />
+          </div>
+
+          <div style="margin-top: 1.1rem;">
+            <label for="code-select" style="display: block; font-size: 0.84rem; color: var(--muted); margin-bottom: 0.4rem;">
+              Official HAI-DEF Integration Pattern
+            </label>
+            <select id="code-select">
+              <option value="py-26b">Python (transformers &gt;= 5.15.0): MedGemma 2 26B MoE + &lt;|think|&gt;</option>
+              <option value="py-e4b-audio">Python: MedGemma 2 4B Multimodal + Audio Modality Ordering</option>
+              <option value="ts-genai-guard">TypeScript (@google/genai v3.7.0): Clinical Guideline Orchestrator</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title">2. Simulated Pipeline Trace &amp; Resource Envelope [SIMULATED DEMO]</h2>
+          <div class="metric-grid">
+            <div class="metric-box">
+              <div class="metric-label">Checkpoint Footprint</div>
+              <div class="metric-val" id="m-mem">~58 GB (bf16)</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">Verified Benchmark</div>
+              <div class="metric-val" id="m-bench" style="color: var(--success);">86.3% MedAgent</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">Visual Budget</div>
+              <div class="metric-val" id="m-vis">1,120 soft tok</div>
+            </div>
+          </div>
+
+          <pre id="sim-log"></pre>
+
+          <h3 style="font-size: 0.9rem; margin: 1rem 0 0.5rem; color: var(--muted);">Verified Integration Snippet</h3>
+          <pre id="code-view"></pre>
+        </div>
+      </div>
+
+      <div class="disclaimer-box">
+        <strong>HAI-DEF Intended Use Notice:</strong> MedGemma 2 is an open developer starting point built on Gemma 4 and requires validation, task-specific adaptation, and clinician oversight. Model outputs must not directly drive clinical diagnosis or treatment without independent human verification.
+      </div>
+
+      <div class="footer-links">
+        <a href="/articles/medgemma-2.html">Read Flagship Essay &rarr;</a>
+        <a href="/series/medgemma-2/part-1-what-changed-medgemma-2.html">3-Part Series &rarr;</a>
+        <a href="https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/" target="_blank" rel="noopener">Google Research Blog &rarr;</a>
+        <a href="https://developers.google.com/health-ai-developer-foundations/medgemma/model-card" target="_blank" rel="noopener">HAI-DEF Model Card &rarr;</a>
+      </div>
+    </div>
+
+    <script>
+      const MODES = {
+        'fhir-26b': {
+          mem: '~58 GB (bf16)',
+          bench: '86.3% MedAgent',
+          log: (slices, softPerSlice) => `[MODEL] google/medgemma-2-26b-a4b-it (25.2B total, 3.8B active/token, 8/128 experts + 1 shared)
+[THINK] <|think|> enabled; planning FHIR Observation + MedicationRequest lookup before response
+[TOOL CALL] query_fhir_ehr(resource="Condition", patient_id="synthetic-case-04", limit=25)
+[RESULT] Retrieved longitudinal labs & active meds; 0 missing provenance fields
+[VISUAL BUDGET] ${slices} frame(s) x ${softPerSlice} max_soft_tokens = ${slices * softPerSlice} vision tokens (128K context)`,
+        },
+        'medcalc-sandbox': {
+          mem: '~58 GB / ~18 GB',
+          bench: '72.8% / 59.1% Calc',
+          log: (slices, softPerSlice) => `[MODEL] MedGemma 2 extracting patient labs & writing deterministic Python formula
+[SANDBOX] Executed generated formula inside isolated container (no direct arithmetic guessing)
+[BENCHMARK GAIN] +10% rel on 26B MoE (72.8% vs 66.2%) and +56% rel on E4B (59.1% vs 37.9%)
+[HISTORY HYGIENE] Stripped <|channel>thought...<channel|> before final clinician verification card
+[VISUAL BUDGET] ${slices} frame(s) x ${softPerSlice} max_soft_tokens = ${slices * softPerSlice} vision tokens`,
+        },
+        'edge-litert': {
+          mem: '~4 to 5 GB (.litertlm)',
+          bench: '95.6% EHRQA FHIR',
+          log: (slices, softPerSlice) => `[MODEL] litert-community/medgemma-2-e4b-it-litert-lm (4/8-bit mixed precision, offline)
+[TARGET] Pixel 11 Pro / Galaxy S26 / macOS & Linux CPU, GPU, Pixel TPU (zero network dependency)
+[MODALITY ORDER] Vision (${slices * softPerSlice} tokens) -> Text Prompt -> Supplied Dictation Audio (~300M encoder)
+[AUDIO BENCHMARK] 7.3% WER on Eye Gaze chest X-ray dictation vs 24.2% on base Gemma 4 E4B
+[PRIVACY] Patient dictation & lab PDFs remain 100% on-device under HAI-DEF clinical oversight`,
+        },
+        'grounded-cxr': {
+          mem: '~58 GB (26B MoE)',
+          bench: '95.6% Grounded QA',
+          log: (slices, softPerSlice) => `[MODEL] google/medgemma-2-26b-a4b-it citing supplied institutional clinical guideline passages
+[GROUNDING] 95.6% Grounded Clinical QA (26B) / 94.8% (4B, up from 13.1% on MedGemma 1.5 4B)
+[LOCALIZATION] Chest ImaGenome IoU: 54.2 (26B MoE) / 53.7 (4B) vs 38.0 on MedGemma 1.5 4B
+[IMAGING CAVEAT] Note: Google still recommends MedSigLIP for standalone non-text image retrieval/classification
+[VISUAL BUDGET] ${slices} frame(s) x ${softPerSlice} max_soft_tokens = ${slices * softPerSlice} vision tokens`,
+        },
+      };
+
+      const CODE_SNIPPETS = {
+        'py-26b': `from transformers import pipeline
+from PIL import Image
+import requests
+
+# Requires transformers>=5.15.0 for MedGemma 2 thinking + tool-calling parsing
+pipe = pipeline("any-to-any", model="google/medgemma-2-26b-a4b-it", device_map="auto", dtype="auto")
+img = Image.open(requests.get("https://storage.googleapis.com/hai-cd3-foundations-public-vault-entry/med_gemma/colab_example/cxr/chest_xray_pa_3-8-2010.png", stream=True).raw)
+
+messages = [
+    {"role": "system", "content": [{"type": "text", "text": "<|think|>Verify scores via sandboxed Python and cite guidelines."}]},
+    {"role": "user", "content": [{"type": "image", "image": img}, {"type": "text", "text": "Review this CXR and flag missing history."}]},
+]
+out = pipe(text=messages, max_new_tokens=1024, temperature=1.0, top_p=0.95, top_k=64)
+print(out[0]["generated_text"][-1]["content"])`,
+        'py-e4b-audio': `from transformers import pipeline
+
+# MedGemma 2 4B (E4B) only: place images BEFORE text and supplied audio AFTER text
+pipe = pipeline("any-to-any", model="google/medgemma-2-e4b-it", device_map="auto", dtype="auto")
+messages = [
+    {
+        "role": "user",
+        "content": [
+            {"type": "text", "text": "Transcribe and structure this radiology dictation into JSON:"},
+            {"type": "audio", "audio": "radiology_dictation_sample.wav"},
+        ],
+    }
+]
+out = pipe(text=messages, max_new_tokens=512, temperature=1.0, top_p=0.95, top_k=64)
+print(out[0]["generated_text"][-1]["content"])`,
+        'ts-genai-guard': `import { GoogleGenAI } from "@google/genai";
+
+// Pair MedGemma 2 (on-prem / VPC Model Garden) with Gemini 4 Interactions system_input guardrails
+const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
+const turn = await ai.interactions.create({
+  model: "gemini-4-hydrogen",
+  input: [
+    {
+      type: "system_input",
+      content: [{ type: "text", text: "Require clinician sign-off on every MedGemma 2 FHIR extraction." }],
+    },
+    {
+      type: "user_input",
+      content: [{ type: "text", text: "Validate guideline citation provenance for draft note #42." }],
+    },
+  ],
+});
+console.log(turn.output_text);`,
+      };
+
+      let activeMode = 'fhir-26b';
+      const sliceSlider = document.getElementById('slice-slider');
+      const sliceLabel = document.getElementById('slice-label');
+      const codeSelect = document.getElementById('code-select');
+      const simLog = document.getElementById('sim-log');
+      const codeView = document.getElementById('code-view');
+      const mMem = document.getElementById('m-mem');
+      const mBench = document.getElementById('m-bench');
+      const mVis = document.getElementById('m-vis');
+
+      function render() {
+        const slices = Number(sliceSlider.value);
+        const softPerSlice = slices === 1 ? 1120 : slices <= 12 ? 140 : 70;
+        const studyDesc = slices === 1 ? '1 image at 1,120 tokens (2D Chest X-Ray)' : slices + ' slices at ' + softPerSlice + ' tokens/slice (3D CT/MRI)';
+        sliceLabel.textContent = studyDesc;
+        const cfg = MODES[activeMode];
+        mMem.textContent = cfg.mem;
+        mBench.textContent = cfg.bench;
+        mVis.textContent = (slices * softPerSlice).toLocaleString() + ' vis tok';
+        simLog.textContent = cfg.log(slices, softPerSlice);
+        codeView.textContent = CODE_SNIPPETS[codeSelect.value];
+      }
+
+      document.querySelectorAll('.preset-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.preset-btn').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          activeMode = btn.getAttribute('data-mode');
+          render();
+        });
+      });
+
+      sliceSlider.addEventListener('input', render);
+      codeSelect.addEventListener('change', render);
+      render();
+    </script>
+  </body>
+</html>

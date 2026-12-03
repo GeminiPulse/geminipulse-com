@@ -31,13 +31,37 @@
     <priority>0.98</priority>
   </url>
   <url>
+    <loc>https://geminipulse.com/articles/medgemma-2.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.98</priority>
+  </url>
+  <url>
     <loc>https://geminipulse.com/articles/genai-sdk-v3-7.html</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.98</priority>
   </url>
   <url>
+    <loc>https://geminipulse.com/articles/gemini-api-mid-conversation-system-input.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.98</priority>
+  </url>
+  <url>
     <loc>https://geminipulse.com/articles/antigravity-cli-v1-5-23.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.98</priority>
+  </url>
+  <url>
+    <loc>https://geminipulse.com/articles/antigravity-eclipse-ide.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.98</priority>
+  </url>
+  <url>
+    <loc>https://geminipulse.com/articles/cloud-alloydb-scann-gke-5000-codemender.html</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.98</priority>
@@ -49,28 +73,28 @@
     <priority>0.98</priority>
   </url>
   <url>
-    <loc>https://geminipulse.com/articles/antigravity-cli-v1-5-22.html</loc>
-    <lastmod>2026-12-02</lastmod>
+    <loc>https://geminipulse.com/labs/gemini-medgemma-2-studio.html</loc>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.98</priority>
+    <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://geminipulse.com/articles/gemini-api-cli-v0-5-1-gemini-cli-v0-72.html</loc>
-    <lastmod>2026-12-02</lastmod>
+    <loc>https://geminipulse.com/series/medgemma-2/part-1-what-changed-medgemma-2.html</loc>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.98</priority>
+    <priority>0.99</priority>
   </url>
   <url>
-    <loc>https://geminipulse.com/articles/ironwood-tpu7x-moe-part-2-batch-split.html</loc>
-    <lastmod>2026-12-02</lastmod>
+    <loc>https://geminipulse.com/series/medgemma-2/part-2-clinical-tool-calling-fhir-benchmarks.html</loc>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.98</priority>
+    <priority>0.99</priority>
   </url>
   <url>
-    <loc>https://geminipulse.com/articles/cloud-conversational-analytics-confidential-agents.html</loc>
-    <lastmod>2026-12-02</lastmod>
+    <loc>https://geminipulse.com/series/medgemma-2/part-3-hospital-26b-moe-and-edge-e4b-deployment.html</loc>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.98</priority>
+    <priority>0.99</priority>
   </url>
   <url>
     <loc>https://geminipulse.com/series/genai-sdk-v3-7/part-1-what-changed-sdk-v3-7.html</loc>

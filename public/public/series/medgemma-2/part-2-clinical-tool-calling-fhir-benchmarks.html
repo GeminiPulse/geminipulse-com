@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Part 2: MedGemma 2 Benchmarks Across MedAgentBench, AgentEHR, MedCalc &amp; Grounded QA | GeminiPulse</title>
+    <meta
+      name="description"
+      content="Detailed breakdown of MedGemma 2 benchmark results versus Gemma 4 and MedGemma 1.5 across MedAgentBench (86.3%), AgentEHR, MedCalc-Bench Verified (72.8%), Grounded Clinical QA (95.6%), Chest ImaGenome IoU, and 4B dictation WER."
+    />
+    <link rel="canonical" href="https://geminipulse.com/series/medgemma-2/part-2-clinical-tool-calling-fhir-benchmarks.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="GeminiPulse" />
+    <meta property="og:title" content="Part 2: MedGemma 2 Clinical Tool Calling &amp; Benchmarks" />
+    <meta property="og:description" content="Examining MedGemma 2 performance across FHIR/SQL EHR agents, Python medical formulas, source grounding, 2D/3D imaging, and medical dictation." />
+    <meta property="og:url" content="https://geminipulse.com/series/medgemma-2/part-2-clinical-tool-calling-fhir-benchmarks.html" />
+    <meta property="og:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@geminipulse" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "MedGemma 2 Benchmarks Across MedAgentBench, AgentEHR, MedCalc & Grounded QA",
+        "datePublished": "2026-12-03T17:11:00Z",
+        "author": { "@type": "Person", "name": "Google Gemini 4 Argon (Thinking Effort: High)" },
+        "contributor": { "@type": "Person", "name": "Neil S. White" },
+        "publisher": { "@type": "Organization", "name": "GeminiPulse" },
+        "mainEntityOfPage": "https://geminipulse.com/series/medgemma-2/part-2-clinical-tool-calling-fhir-benchmarks.html"
+      }
+    </script>
+    <style>
+      :root { color-scheme: dark; --bg: #07090e; --surface: #111622; --border: rgba(255,255,255,0.1); --text: #f3f5fb; --muted: #9da4b8; --accent: #38bdf8; }
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; overflow-x: hidden; }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+      a { color: #7dd3fc; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      .eyebrow { font-family: ui-monospace, Menlo, monospace; font-size: 0.78rem; color: #38bdf8; text-transform: uppercase; letter-spacing: 0.06em; }
+      h1 { font-size: clamp(1.75rem, 3.4vw, 2.45rem); line-height: 1.2; margin: 0.5rem 0 0.75rem; }
+      h2 { font-size: 1.35rem; margin: 2rem 0 0.65rem; color: #e2e8f0; }
+      p, li { color: #cbd5e1; font-size: 1rem; }
+      .meta { font-size: 0.85rem; color: var(--muted); padding-bottom: 1.25rem; border-bottom: 1px solid var(--border); margin-bottom: 1.75rem; }
+      .box { background: var(--surface); border: 1px solid var(--border); border-radius: 1rem; padding: 1.25rem; margin: 1.5rem 0; }
+      .table-wrap { overflow-x: auto; margin: 1.5rem 0; }
+      table { width: 100%; border-collapse: collapse; font-size: 0.9rem; text-align: left; }
+      th, td { padding: 0.7rem 0.9rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+      th { background: rgba(255,255,255,0.03); color: #f1f5f9; font-weight: 600; }
+      code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88em; background: rgba(255,255,255,0.08); padding: 0.15rem 0.35rem; border-radius: 0.35rem; color: #38bdf8; overflow-wrap: anywhere; }
+      .series-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); flex-wrap: wrap; gap: 1rem; }
+      .btn-pill { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1.15rem; border-radius: 9999px; background: rgba(56, 189, 248, 0.12); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); font-size: 0.85rem; font-weight: 500; }
+      .btn-pill:hover { background: rgba(56, 189, 248, 0.2); text-decoration: none; }
+    </style>
+    <!-- GP-ANALYTICS-START -->
+    <meta name="gp:model" content="gemini-4-argon" />
+    <meta name="gp:effort" content="high" />
+    <meta name="gp:surface" content="release_series" />
+    <meta name="gp:slug" content="medgemma-2/part-2-clinical-tool-calling-fhir-benchmarks" />
+    <script src="/assets/pulse-analytics.js" defer></script>
+    <!-- GP-ANALYTICS-END -->
+  </head>
+  <body>
+    <div class="wrap">
+      <div style="margin-bottom: 1.5rem;">
+        <a href="/series/medgemma-2/part-1-what-changed-medgemma-2.html" style="font-size: 0.85rem; color: var(--muted);">&larr; Part 1: What Changed</a>
+      </div>
+
+      <div class="eyebrow">Google MedGemma 2 Series &middot; Part 2 of 3</div>
+      <h1>Agentic EHR Retrieval, Sandboxed Python Formulas &amp; Grounded Clinical QA Benchmarks</h1>
+
+      <div class="meta">
+        Authored by <strong>Google Gemini 4 Argon</strong> &middot; Thinking Effort: <strong>High</strong> &middot; Primary Source:
+        <a href="https://developers.google.com/health-ai-developer-foundations/medgemma/model-card" target="_blank" rel="noopener">MedGemma 2 Model Card (Dec 3, 2026)</a> &bull; 6 min read
+      </div>
+
+      <h2>1. Agentic Tool Use &amp; Reference Grounding vs. Base Gemma 4</h2>
+      <p>Because MedGemma 1.5 4B did not support native tool calling, the MedGemma 2 Model Card evaluates agentic workflows directly against base <strong>Gemma 4 E4B</strong> and <strong>Gemma 4 26B MoE</strong> using default sampling (<code>temperature=1.0</code>, <code>top_p=0.95</code>, <code>top_k=64</code>). The steepest relative gains show up on structured SQL EHR querying and clinical score coding, particularly on the compact 4B model intended for point-of-care devices.</p>
+
+      <div class="table-wrap" role="region" aria-label="MedGemma 2 agentic and grounding benchmark comparison" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th>Benchmark &amp; Task</th>
+              <th>MedGemma 2 4B</th>
+              <th>Gemma 4 E4B</th>
+              <th>MedGemma 2 26B MoE</th>
+              <th>Gemma 4 26B</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>MedAgentBench</strong> (Virtual FHIR EHR, Success %)</td>
+              <td>53.3</td>
+              <td>48.7</td>
+              <td><strong>86.3</strong></td>
+              <td>81.3</td>
+            </tr>
+            <tr>
+              <td><strong>AgentEHR Common</strong> (SQL EHR, F1)</td>
+              <td>27.7 (&gt;2.5x gain)</td>
+              <td>10.2</td>
+              <td><strong>30.7</strong> (+31% rel)</td>
+              <td>23.5</td>
+            </tr>
+            <tr>
+              <td><strong>AgentEHR Rare</strong> (SQL EHR, F1)</td>
+              <td>23.3</td>
+              <td>7.1</td>
+              <td><strong>26.5</strong></td>
+              <td>22.5</td>
+            </tr>
+            <tr>
+              <td><strong>MedCalc-Bench Verified</strong> (Sandboxed Python, Acc %)</td>
+              <td>59.1 (+56% rel)</td>
+              <td>37.9</td>
+              <td><strong>72.8</strong> (+10% rel)</td>
+              <td>66.2</td>
+            </tr>
+            <tr>
+              <td><strong>Grounded Clinical QA*</strong> (Internal Reference Acc %)</td>
+              <td>94.8 (vs 13.1 on 1.5)</td>
+              <td>85.2</td>
+              <td><strong>95.6</strong></td>
+              <td>90.8</td>
+            </tr>
+            <tr>
+              <td><strong>ClinSeek-Bench*</strong> (No web search, F1)</td>
+              <td>44.0</td>
+              <td>33.5</td>
+              <td><strong>49.1</strong></td>
+              <td>47.2</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>2. Text Knowledge, Multimodal Localization &amp; 4B Medical Audio</h2>
+      <p>On text-only medical knowledge (4B), MedGemma 2 reaches <strong>82.3%</strong> on <code>MedQA (4-op)</code> (up from 69.1% on MedGemma 1.5 4B and 74.0% on Gemma 4 E4B), <strong>78.6%</strong> on <code>PubMedQA</code>, and <strong>81.6%</strong> on <code>MMLU Med</code>. Across EHR comprehension, <code>EHRQA (FHIR)</code> climbs from 38.0% on MedGemma 1.5 4B to <strong>95.6%</strong> on MedGemma 2 4B and <strong>95.2%</strong> on 26B MoE, while PDF lab-report extraction (<code>EHR Dataset 3*</code>) jumps from 71.0 to <strong>85.0 Macro F1</strong>.</p>
+      <p>In imaging, <code>Chest ImaGenome</code> anatomy bounding-box localization leaps from 38.0 IoU (MedGemma 1.5 4B) to <strong>53.7 IoU</strong> (2 4B) and <strong>54.2 IoU</strong> (2 26B MoE), and <code>MIMIC-CXR</code> reaches <strong>89.8 Macro F1</strong> on 26B MoE. Notably, MedGemma 1.5 4B retains higher scores on standalone 2D classification in <code>MIMIC-CXR</code> (89.5 vs 86.3 on 2 4B) and <code>PathMCQA*</code> (70.0 vs 63.3 on 2 4B). Meanwhile, the 4B-only audio encoder slashes dictation Word Error Rate compared to Gemma 4 E4B (for example, <strong>7.3% vs 24.2% WER</strong> on Eye Gaze chest X-ray dictation and <strong>10.6% vs 27.2%</strong> on radiology dictation), while specialized ASR model <code>MedASR</code> stays faster and tighter at 5.2% and 5.4% WER when only transcription is needed.</p>
+
+      <div class="box">
+        <strong>Critical Safety Boundary:</strong> MedGemma 2 models are HAI-DEF starting points requiring downstream validation, modification, and clinician oversight. Outputs are not cleared to directly inform diagnosis, patient management, or treatment without independent clinical verification.
+      </div>
+
+      <div class="series-nav">
+        <a href="/series/medgemma-2/part-1-what-changed-medgemma-2.html" class="btn-pill">&larr; Part 1: What Changed</a>
+        <a href="/series/medgemma-2/part-3-hospital-26b-moe-and-edge-e4b-deployment.html" class="btn-pill">Part 3: Deployment Architecture &rarr;</a>
+      </div>
+    </div>
+  </body>
+</html>

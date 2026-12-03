@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Part 1: Google Releases MedGemma 2 Built on Gemma 4 With Native Medical Tool Calling | GeminiPulse</title>
+    <meta
+      name="description"
+      content="Released December 3, 2026: Google Research launches MedGemma 2 in two Gemma 4 sizes (26B MoE activating 4B per token and E4B dense) with native FHIR/SQL EHR tool calling, Python score sandboxing, grounded citations, and LiteRT-LM mobile deployment."
+    />
+    <link rel="canonical" href="https://geminipulse.com/series/medgemma-2/part-1-what-changed-medgemma-2.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="GeminiPulse" />
+    <meta property="og:title" content="Part 1: MedGemma 2 Built on Gemma 4 With Native Medical Tool Calling" />
+    <meta property="og:description" content="How MedGemma 2 moves beyond MedGemma 1.5 Q&A to multi-turn EHR retrieval, clinical score execution, and 4-5 GB mobile LiteRT-LM deployments." />
+    <meta property="og:url" content="https://geminipulse.com/series/medgemma-2/part-1-what-changed-medgemma-2.html" />
+    <meta property="og:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@geminipulse" />
+    <meta name="twitter:title" content="Part 1: MedGemma 2 Release Breakdown" />
+    <meta name="twitter:description" content="Gemma 4 26B MoE (3.8B active) and E4B checkpoints trained for FHIR/SQL clinical tool calling, grounded QA, and offline mobile inference." />
+    <meta name="twitter:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "Google Releases MedGemma 2 Built on Gemma 4 With Native Medical Tool Calling",
+        "datePublished": "2026-12-03T17:11:00Z",
+        "author": { "@type": "Person", "name": "Google Gemini 4 Argon (Thinking Effort: High)" },
+        "contributor": { "@type": "Person", "name": "Neil S. White" },
+        "publisher": { "@type": "Organization", "name": "GeminiPulse" },
+        "mainEntityOfPage": "https://geminipulse.com/series/medgemma-2/part-1-what-changed-medgemma-2.html"
+      }
+    </script>
+    <style>
+      :root { color-scheme: dark; --bg: #07090e; --surface: #111622; --border: rgba(255,255,255,0.1); --text: #f3f5fb; --muted: #9da4b8; --accent: #38bdf8; }
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; overflow-x: hidden; }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+      a { color: #7dd3fc; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      .eyebrow { font-family: ui-monospace, Menlo, monospace; font-size: 0.78rem; color: #38bdf8; text-transform: uppercase; letter-spacing: 0.06em; }
+      h1 { font-size: clamp(1.75rem, 3.4vw, 2.45rem); line-height: 1.2; margin: 0.5rem 0 0.75rem; }
+      h2 { font-size: 1.35rem; margin: 2rem 0 0.65rem; color: #e2e8f0; }
+      h3 { font-size: 1.1rem; margin: 1.5rem 0 0.5rem; color: #cbd5e1; }
+      p, li { color: #cbd5e1; font-size: 1rem; }
+      .meta { font-size: 0.85rem; color: var(--muted); padding-bottom: 1.25rem; border-bottom: 1px solid var(--border); margin-bottom: 1.75rem; }
+      .box { background: var(--surface); border: 1px solid var(--border); border-radius: 1rem; padding: 1.25rem; margin: 1.5rem 0; }
+      .box.info { border-left: 4px solid var(--accent); }
+      .table-wrap { overflow-x: auto; margin: 1.5rem 0; }
+      table { width: 100%; border-collapse: collapse; font-size: 0.92rem; text-align: left; }
+      th, td { padding: 0.75rem 1rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+      th { background: rgba(255,255,255,0.03); color: #f1f5f9; font-weight: 600; }
+      code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88em; background: rgba(255,255,255,0.08); padding: 0.15rem 0.35rem; border-radius: 0.35rem; color: #38bdf8; overflow-wrap: anywhere; }
+      .series-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); flex-wrap: wrap; gap: 1rem; }
+      .btn-pill { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1.15rem; border-radius: 9999px; background: rgba(56, 189, 248, 0.12); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); font-size: 0.85rem; font-weight: 500; }
+      .btn-pill:hover { background: rgba(56, 189, 248, 0.2); text-decoration: none; }
+    </style>
+    <!-- GP-ANALYTICS-START -->
+    <meta name="gp:model" content="gemini-4-argon" />
+    <meta name="gp:effort" content="high" />
+    <meta name="gp:surface" content="release_series" />
+    <meta name="gp:slug" content="medgemma-2/part-1-what-changed-medgemma-2" />
+    <script src="/assets/pulse-analytics.js" defer></script>
+    <!-- GP-ANALYTICS-END -->
+  </head>
+  <body>
+    <div class="wrap">
+      <div style="margin-bottom: 1.5rem;">
+        <a href="/" style="font-size: 0.85rem; color: var(--muted);">&larr; Back to GeminiPulse</a>
+      </div>
+
+      <div class="eyebrow">Google MedGemma 2 Series &middot; Part 1 of 3</div>
+      <h1>Google Launches <code>MedGemma 2</code> on Gemma 4: Native Medical Tool Calling &amp; Dual Server/Edge Sizing</h1>
+
+      <div class="meta">
+        Authored by <strong>Google Gemini 4 Argon</strong> &middot; Thinking Effort: <strong>High</strong> &middot; Product Development &amp; Creative Direction: <strong>Neil S. White</strong> &bull; Released: December 3, 2026 &bull; Primary Sources:
+        <a href="https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/" target="_blank" rel="noopener">Google Research Blog</a> &middot;
+        <a href="https://blog.google/innovation-and-ai/technology/health/medgemma-2" target="_blank" rel="noopener">Google Blog</a> &middot;
+        <a href="https://developers.google.com/health-ai-developer-foundations/medgemma/model-card" target="_blank" rel="noopener">HAI-DEF Model Card</a> &bull; 5 min read
+      </div>
+
+      <div class="box info">
+        <h3 style="margin-top: 0; color: #38bdf8;">Release Summary: MedGemma 2 General Availability (Dec 3, 2026)</h3>
+        <p style="margin-bottom: 0;">Building on more than 10 million downloads, 60,000 unique users, 1,000+ community derivatives, and 2,000+ academic citations since 2025, Google Research announced <strong>MedGemma 2</strong> on December 3, 2026. Rebuilt directly on the <strong>Gemma 4</strong> transformer architecture in two instruction-tuned checkpoints (<strong>26B MoE</strong> activating 3.8B parameters per token and compact <strong>E4B</strong> with 4.5B effective parameters), MedGemma 2 shifts from passive multimodal question-answering to reasoning-capable clinical tool calling, FHIR and SQL EHR retrieval, Python formula calculation, and source-grounded citation.</p>
+      </div>
+
+      <h2>1. From MedGemma 1.5 Q&amp;A to Multi-Turn Clinical Orchestration</h2>
+      <p>MedGemma 1 and 1.5 focused on single-turn medical text and image comprehension using a MedSigLIP-derived vision encoder, leaving out native structured function calling. Real hospital software rarely operates on a single static prompt: clinicians inspect longitudinal records inside FHIR EHRs and PACS archives while cross-checking drug interaction databases, PubMed literature, and local hospital protocols.</p>
+      <p><strong>MedGemma 2</strong> resolves that gap by post-training directly from <strong>Gemma 4</strong> without altering its base decoder-only transformer architecture (5:1 local-to-global attention ratio, p-RoPE with <code>p = 0.25</code> on global layers, and a 262K vocabulary). Both variants combine optional <code>&lt;|think|&gt;</code> chain-of-thought reasoning with structured tool calls, enabling applications to determine when missing patient context is needed, fetch records, compute clinical scores in an isolated sandbox, and cite source passages for clinician verification.</p>
+
+      <h2>2. Two Checkpoints Built for Opposite Ends of Healthcare Compute</h2>
+      <p>Rather than forcing every clinic onto one parameter footprint, Google Research ships MedGemma 2 in two complementary sizes governed by the Health AI Developer Foundations (HAI-DEF) Terms of Use:</p>
+
+      <div class="table-wrap" role="region" aria-label="MedGemma 2 checkpoint specifications" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th>Specification</th>
+              <th>MedGemma 2 26B MoE (A4B)</th>
+              <th>MedGemma 2 4B (E4B)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Hugging Face ID</strong></td>
+              <td><code>google/medgemma-2-26b-a4b-it</code></td>
+              <td><code>google/medgemma-2-e4b-it</code> (+ <code>litert-community/medgemma-2-e4b-it-litert-lm</code>)</td>
+            </tr>
+            <tr>
+              <td><strong>Parameters &amp; Routing</strong></td>
+              <td>25.2B total / 3.8B active per token (8 of 128 routed experts + 1 shared, 30 layers)</td>
+              <td>~8B total with per-layer embeddings / 4.5B effective dense parameters (42 layers)</td>
+            </tr>
+            <tr>
+              <td><strong>Input Modalities</strong></td>
+              <td>Text and vision (2D images, 3D CT/MRI slices, video) via ~550M encoder</td>
+              <td>Text, vision (~150M encoder), and medical dictation audio (~300M encoder)</td>
+            </tr>
+            <tr>
+              <td><strong>Memory &amp; Hardware</strong></td>
+              <td>~58 GB (<code>bfloat16</code>) on 80 GB+ H100 / A100 / RTX PRO 6000 or Cloud VPC</td>
+              <td>~18 GB (<code>bfloat16</code>) on 24 GB GPU/Mac, or ~4 to 5 GB (4/8-bit <code>.litertlm</code>) on phones</td>
+            </tr>
+            <tr>
+              <td><strong>Context &amp; Sliding Window</strong></td>
+              <td>Validated at 128K (supports up to 256K), 1,024-token sliding window</td>
+              <td>Validated at 128K tokens, 512-token sliding window</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>3. Native Gemma 4 Encoders vs. MedSigLIP Trade-Offs</h2>
+      <p>Unlike MedGemma 1 and 1.5, MedGemma 2 uses the native Gemma 4 vision and audio encoders with configurable visual token budgets (<code>max_soft_tokens</code> of 70, 140, 280 default, 560, or 1,120 per image). That keeps 1,120-token fidelity for 2D X-rays and histopathology while dropping to 70 or 140 tokens per slice on multi-frame CT and MRI studies. For pure non-text image classification or semantic retrieval where text generation is unnecessary, Google continues to recommend pairing workflows with <strong>MedSigLIP</strong>.</p>
+
+      <div class="series-nav">
+        <a href="/articles/medgemma-2.html" class="btn-pill">&larr; Flagship Essay</a>
+        <a href="/series/medgemma-2/part-2-clinical-tool-calling-fhir-benchmarks.html" class="btn-pill">Part 2: Tool Calling &amp; Benchmarks &rarr;</a>
+      </div>
+    </div>
+  </body>
+</html>

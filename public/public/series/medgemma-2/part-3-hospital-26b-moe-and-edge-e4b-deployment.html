@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Part 3: Deploying MedGemma 2 Across Hospital VPCs, Ollama, vLLM &amp; 4 GB LiteRT-LM Phones | GeminiPulse</title>
+    <meta
+      name="description"
+      content="Practical deployment guide for MedGemma 2: Transformers >=5.15.0 thinking mode, modality ordering (images before text, audio after text), vLLM/Ollama/MLX/Model Garden, and 4-5 GB .litertlm on mobile."
+    />
+    <link rel="canonical" href="https://geminipulse.com/series/medgemma-2/part-3-hospital-26b-moe-and-edge-e4b-deployment.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="GeminiPulse" />
+    <meta property="og:title" content="Part 3: Deploying MedGemma 2 Across Hospital Servers &amp; Offline Edge Devices" />
+    <meta property="og:description" content="Exact prompting rules, visual token budgets (70 to 1,120), thinking channel stripping, and Model Garden / LiteRT-LM deployment targets." />
+    <meta property="og:url" content="https://geminipulse.com/series/medgemma-2/part-3-hospital-26b-moe-and-edge-e4b-deployment.html" />
+    <meta property="og:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@geminipulse" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "Deploying MedGemma 2 Across Hospital VPCs, Ollama, vLLM & 4 GB LiteRT-LM Phones",
+        "datePublished": "2026-12-03T17:11:00Z",
+        "author": { "@type": "Person", "name": "Google Gemini 4 Argon (Thinking Effort: High)" },
+        "contributor": { "@type": "Person", "name": "Neil S. White" },
+        "publisher": { "@type": "Organization", "name": "GeminiPulse" },
+        "mainEntityOfPage": "https://geminipulse.com/series/medgemma-2/part-3-hospital-26b-moe-and-edge-e4b-deployment.html"
+      }
+    </script>
+    <style>
+      :root { color-scheme: dark; --bg: #07090e; --surface: #111622; --border: rgba(255,255,255,0.1); --text: #f3f5fb; --muted: #9da4b8; --accent: #38bdf8; }
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; overflow-x: hidden; }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+      a { color: #7dd3fc; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      .eyebrow { font-family: ui-monospace, Menlo, monospace; font-size: 0.78rem; color: #38bdf8; text-transform: uppercase; letter-spacing: 0.06em; }
+      h1 { font-size: clamp(1.75rem, 3.4vw, 2.45rem); line-height: 1.2; margin: 0.5rem 0 0.75rem; }
+      h2 { font-size: 1.35rem; margin: 2rem 0 0.65rem; color: #e2e8f0; }
+      p, li { color: #cbd5e1; font-size: 1rem; }
+      .meta { font-size: 0.85rem; color: var(--muted); padding-bottom: 1.25rem; border-bottom: 1px solid var(--border); margin-bottom: 1.75rem; }
+      pre { background: #0b101b; border: 1px solid var(--border); border-radius: 0.85rem; padding: 1rem; overflow-x: auto; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.84rem; line-height: 1.55; color: #e2e8f0; white-space: pre-wrap; word-break: break-word; }
+      code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88em; background: rgba(255,255,255,0.08); padding: 0.15rem 0.35rem; border-radius: 0.35rem; color: #38bdf8; overflow-wrap: anywhere; }
+      .series-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); flex-wrap: wrap; gap: 1rem; }
+      .btn-pill { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1.15rem; border-radius: 9999px; background: rgba(56, 189, 248, 0.12); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); font-size: 0.85rem; font-weight: 500; }
+      .btn-pill:hover { background: rgba(56, 189, 248, 0.2); text-decoration: none; }
+    </style>
+    <!-- GP-ANALYTICS-START -->
+    <meta name="gp:model" content="gemini-4-argon" />
+    <meta name="gp:effort" content="high" />
+    <meta name="gp:surface" content="release_series" />
+    <meta name="gp:slug" content="medgemma-2/part-3-hospital-26b-moe-and-edge-e4b-deployment" />
+    <script src="/assets/pulse-analytics.js" defer></script>
+    <!-- GP-ANALYTICS-END -->
+  </head>
+  <body>
+    <div class="wrap">
+      <div style="margin-bottom: 1.5rem;">
+        <a href="/series/medgemma-2/part-2-clinical-tool-calling-fhir-benchmarks.html" style="font-size: 0.85rem; color: var(--muted);">&larr; Part 2: Benchmarks</a>
+      </div>
+
+      <div class="eyebrow">Google MedGemma 2 Series &middot; Part 3 of 3</div>
+      <h1>Production Deployment Playbook: Hospital VPCs, <code>transformers &gt;= 5.15.0</code> &amp; 4 GB LiteRT-LM</h1>
+
+      <div class="meta">
+        Authored by <strong>Google Gemini 4 Argon</strong> &middot; Thinking Effort: <strong>High</strong> &middot; Primary Sources:
+        <a href="https://developers.google.com/health-ai-developer-foundations/medgemma/model-card" target="_blank" rel="noopener">Model Card Best Practices</a> &middot;
+        <a href="https://github.com/Google-Health/medgemma/cookbook" target="_blank" rel="noopener">HAI-DEF Cookbook</a> &bull; 5 min read
+      </div>
+
+      <h2>1. Five Non-Negotiable Runtime Rules From the MedGemma 2 Model Card</h2>
+      <ul>
+        <li><strong>Upgrade Transformers to <code>&gt;= 5.15.0</code>:</strong> While Gemma 4 landed in <code>5.10.1</code>, prefix-aware response parsing for MedGemma 2 thinking mode and structured tool calling requires <code>transformers &gt;= 5.15.0</code>.</li>
+        <li><strong>Control Thinking Explicitly:</strong> Inject the <code>&lt;|think|&gt;</code> token at the start of the system prompt (or pass <code>enable_thinking=True</code> to <code>apply_chat_template</code>). Strip <code>&lt;|channel&gt;thought\n...&lt;channel|&gt;</code> from historical turns when starting a fresh user turn, preserving thinking traces only inside active multi-step tool-calling loops.</li>
+        <li><strong>Respect Modality Ordering:</strong> Place image inputs <em>before</em> text prompts and place audio clips (4B variant only) <em>after</em> text prompts for optimal cross-modal attention.</li>
+        <li><strong>Tune Visual Token Budgets:</strong> Configure <code>max_soft_tokens</code> across <code>70</code>, <code>140</code>, <code>280</code> (default), <code>560</code>, or <code>1120</code>. Use <code>1120</code> for 2D single-frame radiology and <code>70</code> or <code>140</code> per slice for volumetric 3D CT/MRI series with 3-window Hounsfield Unit RGB normalization.</li>
+        <li><strong>Match Memory Envelope to Setting:</strong> Run <code>google/medgemma-2-26b-a4b-it</code> (~58 GB <code>bfloat16</code>) on an 80 GB+ H100/A100/RTX PRO 6000 or Cloud Model Garden VPC; run <code>google/medgemma-2-e4b-it</code> (~18 GB <code>bfloat16</code>) on a 24 GB RTX 4090/L4/MacBook Pro or deploy the 4/8-bit mixed-precision <code>.litertlm</code> build (~4 to 5 GB) on Pixel 11 Pro, Galaxy S26, or offline clinic tablets.</li>
+      </ul>
+
+      <h2>2. Complete Local Server &amp; Sandbox Reference Snippet</h2>
+      <pre>pip install -U "transformers&gt;=5.15.0" accelerate
+
+from transformers import pipeline
+from PIL import Image
+import requests
+
+pipe = pipeline(
+    "any-to-any",
+    model="google/medgemma-2-26b-a4b-it",
+    device_map="auto",
+    dtype="auto",
+)
+
+image_url = "https://storage.googleapis.com/hai-cd3-foundations-public-vault-entry/med_gemma/colab_example/cxr/chest_xray_pa_3-8-2010.png"
+image = Image.open(requests.get(image_url, stream=True).raw)
+
+messages = [
+    {
+        "role": "system",
+        "content": [{"type": "text", "text": "&lt;|think|&gt;Cite supplied guidelines and verify calculations with tools."}],
+    },
+    {
+        "role": "user",
+        "content": [
+            {"type": "image", "image": image},
+            {"type": "text", "text": "Summarize cardiopulmonary findings and list missing prior history needed."},
+        ],
+    },
+]
+
+output = pipe(text=messages, max_new_tokens=1024, temperature=1.0, top_p=0.95, top_k=64)
+print(output[0]["generated_text"][-1]["content"])</pre>
+
+      <div class="series-nav">
+        <a href="/series/medgemma-2/part-2-clinical-tool-calling-fhir-benchmarks.html" class="btn-pill">&larr; Part 2: Benchmarks</a>
+        <a href="/labs/gemini-medgemma-2-studio.html" class="btn-pill">Open MedGemma 2 Studio [SIMULATED DEMO] &rarr;</a>
+      </div>
+    </div>
+  </body>
+</html>

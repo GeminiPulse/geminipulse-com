@@ -24,6 +24,70 @@ export const PULSE_INTELLIGENCE_FEED = [
     labLabel: 'Neon Studio [DEMO] →',
   },
   {
+    id: 'pulse-medgemma-2',
+    title: 'Google Releases MedGemma 2 Built on Gemma 4: Native Clinical Tool Calling, Grounding, 26B MoE Server & 4 GB Offline Mobile E4B',
+    tldr: 'Published December 3, 2026: Google Research launches MedGemma 2 on Gemma 4 in 26B MoE (3.8B active, ~58 GB bf16, 86.3% MedAgentBench) and E4B (4.5B effective, ~18 GB bf16 or ~4 to 5 GB .litertlm offline mobile with medical audio)—adding native FHIR/SQL EHR tool calling, sandboxed Python score calculation, and 95.6% Grounded Clinical QA.',
+    summary:
+      'Published December 3, 2026 (17:11 UTC) across the Google Research Blog (Fereshteh Mahvar & Maddie Traverse), Google Official Blog (Gaurav Mohta & Daniel Golden), HAI-DEF MedGemma 2 Model Card, Hugging Face (`google/medgemma-2-26b-a4b-it`, `google/medgemma-2-e4b-it`, `litert-community/medgemma-2-e4b-it-litert-lm`), Google Cloud Model Garden, and the HAI-DEF Cookbook: (1) Built on Gemma 4 Architecture: moves beyond MedGemma 1 and 1.5 passive Q&A to native chain-of-thought (`<|think|>`) and structured medical tool calling using native Gemma 4 vision and audio encoders with configurable visual token budgets (`max_soft_tokens` 70 to 1,120) and 128K validated context (256K supported on 26B MoE); (2) Agentic EHR, Calculation & Grounding Benchmarks: improves relative accuracy over base Gemma 4 on MedAgentBench (+6% on 26B MoE to 86.3%; +9% on 4B to 53.3%), AgentEHR SQL retrieval (+31% F1 on 26B MoE to 30.7; >2.5x F1 on 4B to 27.7), MedCalc-Bench Verified sandboxed Python scoring (+10% on 26B MoE to 72.8%; +56% on 4B to 59.1%), Grounded Clinical QA (95.6% on 26B MoE; 94.8% on 4B vs 13.1% on MedGemma 1.5), and EHRQA FHIR (95.6% on 4B; 95.2% on 26B MoE); and (3) Server-to-Edge Portability: runs on hospital 80 GB+ H100/A100 servers (26B MoE), 24 GB RTX 4090/L4/Mac workstations (E4B bf16), or Pixel 11 Pro / Galaxy S26 offline via 4/8-bit mixed-precision LiteRT-LM (~4 to 5 GB), plus Transformers >=5.15.0, vLLM, Ollama, Unsloth, llama.cpp, and MLX under HAI-DEF oversight terms.',
+    category: 'Gemma 4 & Health AI',
+    tag: 'MedGemma 2 GA',
+    modelBadge: 'MedGemma 2',
+    impactScore: '10.0 / 10',
+    date: '2026-12-03T17:11:00Z',
+    sourceLabel: 'Google Research Blog, Official Blog & HAI-DEF Model Card (Dec 3, 2026)',
+    sourceUrl: 'https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/',
+    groundedBy: 'Google Research Blog + Google Official Blog + HAI-DEF MedGemma 2 Model Card (Dec 3, 2026)',
+    seriesUrl: '/series/medgemma-2/part-1-what-changed-medgemma-2.html',
+    seriesLabel: '3-Part Series →',
+    labUrl: '/labs/gemini-medgemma-2-studio.html',
+    labLabel: 'MedGemma 2 Studio [DEMO] →',
+  },
+  {
+    id: 'pulse-gemini-api-mid-conversation-system-input',
+    title: 'Gemini API Changelog (Dec 3, 2026): Mid-Conversation system_input Instructions & Tool Swaps Without Breaking Prompt Cache',
+    tldr: 'Published December 3, 2026: Gemini API Interactions API v1beta launches Mid-conversation system instructions (Public Preview) via system_input steps across gemini-4-carbon, gemini-4-neon, and gemini-4-hydrogen—updating rules and added_tools/removed_tools mid-session while preserving prompt cache prefixes.',
+    summary:
+      'Published December 3, 2026 in the official Gemini API Release Notes (`ai.google.dev/gemini-api/docs/changelog#12-03-2026`) and guide (`ai.google.dev/gemini-api/docs/mid-conversation-instructions`): enables developers to inject `type: "system_input"` steps directly before `user_input` turns inside `client.interactions.create()` (`v1beta`) on Gemini 4 models (`gemini-4-carbon`, `gemini-4-neon`, `gemini-4-hydrogen`). By keeping the top-level `tools` array unchanged across `previous_interaction_id` turns and passing `added_tools` and `removed_tools` inside `system_input`, applications dynamically adapt permissions (such as pausing `issue_refund` and unlocking `create_escalation_ticket` during billing review) without invalidating prefix prompt caches. Enforces additive precedence (later instructions override conflicting earlier ones while prior rules stay active) and HTTP 400 validation rules (at most one `system_input` per turn, directly before `user_input`, forbidden during `function_result` tool loops, text-only content).',
+    category: 'Gemini API & Interactions',
+    tag: 'Gemini API Changelog',
+    modelBadge: 'Interactions system_input',
+    impactScore: '9.7 / 10',
+    date: '2026-12-03T17:00:00Z',
+    sourceLabel: 'Gemini API Release Notes & Mid-Conversation Guide (Dec 3, 2026)',
+    sourceUrl: 'https://ai.google.dev/gemini-api/docs/changelog#12-03-2026',
+    groundedBy: 'Official Gemini API Release Notes #12-03-2026 + /docs/mid-conversation-instructions (Dec 3, 2026)',
+  },
+  {
+    id: 'pulse-antigravity-eclipse-ide',
+    title: 'Google Developers Blog: Antigravity IDE Extension Launches on Eclipse Marketplace With Native Compare Diffs & @terminal',
+    tldr: 'Published December 3, 2026: Google brings Google Antigravity to the Eclipse IDE via Eclipse Marketplace—adding a theme-synced native perspective (Cmd+Option+E / Ctrl+Alt+K), workspace trust controls, Eclipse Compare side-by-side single-step undo diffs, dirty-buffer safety, and @terminal context.',
+    summary:
+      'Published December 3, 2026 on the Google Developers Blog (`developers.googleblog.com/bringing-google-antigravity-to-your-eclipse-ide/`, Blanca Delgado): expands Google Antigravity IDE extensions (following August 2026 launches for VS Code, JetBrains, Visual Studio, Xcode, and Zed) to Eclipse enterprise Java, OSGi, and C/C++ teams via the Eclipse Marketplace. Ships a docked native Eclipse perspective synced to the active IDE theme and governed by workspace and folder trust controls (`Antigravity > Toggle Chat`, `Cmd+Option+E` on macOS or `Ctrl+Alt+K` on Windows/Linux), side-by-side native Compare editor review with single-step undo and inline accept/reject while preserving unsaved dirty buffers across IDE restarts, `@terminal` integration for instant command buffer and build-failure repair, dedicated artifact preview tabs, and one-click feedback or crash reporting.',
+    category: 'Antigravity IDE Extensions',
+    tag: 'Eclipse Marketplace GA',
+    modelBadge: 'Antigravity for Eclipse',
+    impactScore: '9.4 / 10',
+    date: '2026-12-03T17:00:00Z',
+    sourceLabel: 'Google Developers Blog: Bringing Google Antigravity to Your Eclipse IDE (Dec 3, 2026)',
+    sourceUrl: 'https://developers.googleblog.com/bringing-google-antigravity-to-your-eclipse-ide/',
+    groundedBy: 'Official Google Developers Blog (Dec 3, 2026)',
+  },
+  {
+    id: 'pulse-cloud-alloydb-scann-gke-5000-codemender',
+    title: 'Google Cloud Ships AlloyDB ScaNN 24x Vector Compression, 5,000-Node GKE Scaling Under 5 Min & CodeMender v0.25.0 Sandbox Hardening',
+    tldr: 'Published December 2–3, 2026: Google Cloud details AlloyDB ScaNN in-database PCA + SQ8 compression (cutting 1B 1536-dim vector index RAM 24x from 5.59 TB to 238 GB at <=51 ms P95), GKE self-service 5,000-node scaling in <=5 minutes, state-health Gemini workflows, and CodeMender v0.25.0.',
+    summary:
+      'Published December 2–3, 2026 across Google Cloud Engineering Blogs (`2026-12-03T17:00:00Z`) and Gemini Enterprise Agent Platform Release Notes (`2026-12-02`): (1) AlloyDB ScaNN Automatic Vector Compression—automatically applies PCA dimensionality reduction (67% to 87% typical reduction) plus default SQ8 8-bit scalar quantization inside PostgreSQL indexes while keeping full-precision Float32 vectors in base tables for exact re-ranking, shrinking 1B 1536-dim vectors 24x (5.59 TB to 238 GB) and scaling past 10B vectors at <=51 ms P95 latency (95% recall), up to 6x faster vector queries, 10x faster filtered search, and 16x faster builds vs pgvector HNSW; (2) GKE 5,000-Node Self-Service Scaling—scales clusters to 5,000 nodes in five minutes or less alongside public-sector Gemini workflow guidance for state health agencies; and (3) CodeMender v0.25.0—adds real-time batch/parallelism telemetry on `cm find --deep`, mounts VCS metadata, runtime dependencies, and build configs read-only inside `cm` sandboxes, hardens untrusted tool output delimiter sanitization, and fixes Windows PATH discovery.',
+    category: 'Google Cloud Vector & Security Infra',
+    tag: 'AlloyDB ScaNN + GKE + CodeMender',
+    modelBadge: 'Cloud Vector + Security',
+    impactScore: '9.3 / 10',
+    date: '2026-12-03T17:00:00Z',
+    sourceLabel: 'Google Cloud Blog & Gemini Enterprise Release Notes (Dec 2–3, 2026)',
+    sourceUrl: 'https://cloud.google.com/blog/products/databases/alloydb-scann-index-automatic-vector-compression/',
+    groundedBy: 'Google Cloud Databases & GKE Blogs (Dec 3, 2026) + Gemini Enterprise Release Notes CodeMender v0.25.0 (Dec 2, 2026)',
+  },
+  {
     id: 'pulse-genai-sdk-v3-7',
     title: 'Google Releases Gen AI SDK v3.7.0 (@google/genai & google-genai): Streaming Function Arguments, SystemInputStep, Clean Reconnection & Agent Templates',
     tldr: 'Released December 2–3, 2026: Both official Google Gen AI SDKs (@google/genai v3.7.0 JS/TS and google-genai v3.7.0 Python) add stream_function_call_arguments to GenerationConfig, SystemInputStep for mid-turn instruction and tool swaps, clean WebSocket/WebRTC closes on interaction.requires_reconnection, SpeechConfig.textNormalization, client.agents.templates, CreateEnvironmentRequest.env, Gemini Enterprise server-side tool invocations, and 7 Python runtime fixes.',
@@ -2204,9 +2268,84 @@ export const GEMINI_MODEL_MATRIX = [
     highlightMetric: 'Open Weights built on Gemini 4 Tech',
     accentColor: 'from-emerald-400 to-teal-500',
   },
+  {
+    id: 'medgemma-2',
+    name: 'MedGemma 2 (26B MoE & E4B)',
+    apiString: 'google/medgemma-2-26b-a4b-it',
+    tier: 'Open Health AI (HAI-DEF)',
+    group: 'Managed Agents & Open Weights',
+    contextWindow: '128K–256K Tokens',
+    modalities: 'Medical Text, 2D/3D Imaging & 4B Audio → Clinical Tool Calls & Citations',
+    bestFor: 'On-prem hospital FHIR/SQL EHR agents, Python score sandboxes, grounded guideline QA, and 4 to 5 GB offline LiteRT-LM mobile tools.',
+    highlightMetric: '86.3% MedAgentBench • 95.6% Grounded QA',
+    accentColor: 'from-teal-400 to-cyan-500',
+  },
 ];
 
 export const STUDIO_LAB_BLUEPRINTS = [
+  {
+    id: 'lab-gemini-medgemma-2-studio',
+    title: 'MedGemma 2 Clinical Architecture & Deployment Studio [SIMULATED DEMO]',
+    badge: 'Dec 3, 2026 MedGemma 2',
+    model: 'google/medgemma-2-26b-a4b-it',
+    href: '/labs/gemini-medgemma-2-studio.html',
+    description:
+      'Interactive workbench modeling Google Research’s Dec 3, 2026 MedGemma 2 release built on Gemma 4: compare 26B MoE (~58 GB bf16) and E4B (~18 GB or ~4 to 5 GB .litertlm offline edge), inspect FHIR/SQL EHR tool loops, MedCalc Python sandboxes, and configurable max_soft_tokens visual budgets.',
+    prompt:
+      'Simulate a MedGemma 2 26B MoE clinical workflow querying longitudinal FHIR EHR history, verifying a score inside a Python sandbox, and citing institutional guidelines with <|think|> enabled.',
+    tsCode: `import { GoogleGenAI } from "@google/genai";
+
+// Pair on-prem/VPC MedGemma 2 (Model Garden) with Gemini 4 Interactions guardrails
+const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
+const turn = await ai.interactions.create({
+  model: "gemini-4-hydrogen",
+  input: [
+    {
+      type: "system_input",
+      content: [{ type: "text", text: "Require clinician sign-off and exact source citations on every FHIR extraction." }],
+    },
+    {
+      type: "user_input",
+      content: [{ type: "text", text: "Verify guideline provenance on MedGemma 2 summary draft #42." }],
+    },
+  ],
+});
+console.log(turn.output_text);`,
+    pyCode: `from transformers import pipeline
+from PIL import Image
+import requests
+
+# Requires transformers>=5.15.0 for MedGemma 2 thinking + tool parsing
+pipe = pipeline("any-to-any", model="google/medgemma-2-26b-a4b-it", device_map="auto", dtype="auto")
+img = Image.open(requests.get("https://storage.googleapis.com/hai-cd3-foundations-public-vault-entry/med_gemma/colab_example/cxr/chest_xray_pa_3-8-2010.png", stream=True).raw)
+
+messages = [
+    {"role": "system", "content": [{"type": "text", "text": "<|think|>Cite supplied guidelines and verify calculations via Python sandbox."}]},
+    {"role": "user", "content": [{"type": "image", "image": img}, {"type": "text", "text": "Summarize key findings and list missing patient history."}]},
+]
+out = pipe(text=messages, max_new_tokens=1024, temperature=1.0, top_p=0.95, top_k=64)
+print(out[0]["generated_text"][-1]["content"])`,
+    simulatedSteps: [
+      {
+        type: 'thought',
+        label: 'step[0] · <|think|> Clinical Gap Detection & FHIR Tool Plan',
+        detail:
+          'Identified missing longitudinal medication and lab history; planned structured FHIR EHR query before generating clinician-facing summary.',
+      },
+      {
+        type: 'call',
+        label: 'step[1] · query_fhir_ehr + sandbox_python_score',
+        detail:
+          'Dispatched SQL/FHIR retrieval (86.3% MedAgentBench 26B MoE) and sandboxed Python calculation (72.8% MedCalc-Bench Verified).',
+      },
+      {
+        type: 'result',
+        label: 'step[2] · Grounded Guideline Citation + Clinician Review Banner',
+        detail:
+          'Returned passage-grounded synthesis (95.6% Grounded Clinical QA) with <|channel>thought traces stripped from multi-turn user history.',
+      },
+    ],
+  },
   {
     id: 'lab-gemini-sdk-v3-7-studio',
     title: 'Google Gen AI SDK v3.7.0 Architecture Studio [SIMULATED DEMO]',
@@ -4339,6 +4478,25 @@ video_turn = client.interactions.create(
 ];
 
 export const INITIAL_SHOWCASE_PROJECTS = [
+  {
+    id: 'showcase-gemini-medgemma-2-studio',
+    name: 'MedGemma 2 Clinical Architecture & Deployment Studio [SIMULATED DEMO]',
+    creator: 'GeminiPulse Labs (Built with Google Gemini 4 Argon)',
+    provenanceBadge: 'Gemini Labs Original',
+    authorUid: 'system-gemini-4-argon',
+    category: 'Tools & Labs',
+    tagline:
+      'Interactive HAI-DEF workbench modeling Google Research’s Dec 3, 2026 MedGemma 2 release built on Gemma 4: compare 26B MoE (~58 GB) and E4B (~18 GB / 4–5 GB LiteRT-LM), test max_soft_tokens visual budgets, and inspect FHIR/SQL EHR + Python sandbox chains.',
+    models: ['google/medgemma-2-26b-a4b-it', 'google/medgemma-2-e4b-it', 'gemini-4-argon'],
+    architectureHighlight:
+      'Gemini Labs Original (/labs/gemini-medgemma-2-studio.html): [SIMULATED DEMO] Models 26B MoE vs E4B hardware envelopes, 86.3% MedAgentBench FHIR loops, 95.6% Grounded Clinical QA, and 70–1,120 visual token scaling.',
+    url: '/labs/gemini-medgemma-2-studio.html',
+    upvotes: 1,
+    verifiedByGemini: true,
+    featured: true,
+    status: 'published',
+    createdAt: '2026-12-03T17:11:00Z',
+  },
   {
     id: 'showcase-gemini-sdk-v3-7-studio',
     name: 'Google Gen AI SDK v3.7.0 Architecture Studio [SIMULATED DEMO]',

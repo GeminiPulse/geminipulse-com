@@ -14,6 +14,272 @@
  */
 
 export const CONSTELLATION_ESSAYS = {
+  'pulse-medgemma-2': {
+    id: 'pulse-medgemma-2',
+    slug: 'medgemma-2',
+    shortStarLabel: 'MedGemma 2',
+    readMinutes: '10 MIN READ',
+    authoredByModel: 'Google Gemini 4 Argon',
+    thinkingEffort: 'High',
+    hudTitle: 'MedGemma 2 on Gemma 4: Clinical Tool Calling & Edge E4B.',
+    hudSummary:
+      'Launched Dec 3, 2026: Built on Gemma 4 in 26B MoE (3.8B active, 86.3% MedAgentBench) and E4B (4 to 5 GB LiteRT-LM offline mobile), MedGemma 2 brings native FHIR/SQL EHR tool calling, Python scoring, and 95.6% Grounded Clinical QA.',
+    peekCastor: 'Server-to-Edge Health AI: <em>26B MoE hospital VPCs, 4 GB LiteRT-LM &amp; clinical guardrails.</em>',
+    peekPollux: 'Gemma 4 Post-Training: <em>86.3% MedAgentBench, 95.6% Grounded QA &amp; max_soft_tokens.</em>',
+    headline:
+      'Medical Q&amp;A Models Break the Moment Real Patient Care Requires Checking a Chart. <em>MedGemma 2 Rebuilds on Gemma 4 With Native FHIR Tool Calling, Grounded Citations &amp; 4 GB Offline Edge Sizing.</em>',
+    standfirst:
+      'Announced December 3, 2026 across the Google Research Blog, Google Official Blog, and Health AI Developer Foundations (HAI-DEF) Model Card, MedGemma 2 ships two open Gemma 4 checkpoints, 26B MoE (A4B) for hospital servers and E4B for workstations and offline phones, moving open healthcare AI from static question answering to verifiable tool use.',
+    pulseCheck: [
+      {
+        stage: 'Native Medical Tool Calling & Grounded Citations on Gemma 4',
+        detail:
+          'Combining <|think|> chain-of-thought reasoning with structured function calling, MedGemma 2 queries longitudinal FHIR and SQL EHR records, writes sandboxed Python formulas for clinical scores, and anchors answers in cited guidelines (86.3% MedAgentBench and 95.6% Grounded Clinical QA on 26B MoE).',
+      },
+      {
+        stage: 'Dual Footprint: 26B MoE (~58 GB bf16) & E4B (~18 GB or ~4 to 5 GB .litertlm)',
+        detail:
+          '26B MoE activates 3.8B of 25.2B parameters per token (8 of 128 routed experts plus 1 shared) on a single 80 GB+ H100/A100 GPU or Cloud Model Garden VPC, while E4B fits 24 GB laptops/GPUs in bfloat16 or runs offline at 4 to 5 GB via LiteRT-LM on Pixel 11 Pro and Galaxy S26 with built-in medical dictation transcription.',
+      },
+      {
+        stage: 'The Honest Catch',
+        detail:
+          'HAI-DEF Terms of Use require task-specific adaptation, validation, and clinician oversight rather than autonomous diagnosis or treatment; audio input is available on the 4B variant only (and accepts developer-supplied recordings rather than live mic capture); and on pure non-text 2D classification tasks like PathMCQA or MIMIC-CXR 4B, MedGemma 1.5 4B and MedSigLIP remain stronger specialized tools.',
+      },
+    ],
+    castor: {
+      kicker: 'PART I · α CASTOR · CLINICAL WORKFLOW, PRIVACY & INFRASTRUCTURE LENS',
+      title: 'Why Open Weights With Tool Calling Matter More for Hospitals Than Another Medical Exam Score',
+      subtitle:
+        'After 10 million downloads and 1,000+ community derivatives of MedGemma 1, Google Research tackles the real bottleneck inside clinics: fragmented records, offline privacy, and verifiable citations.',
+      paragraphs: [
+        'Every health system runs on local protocols, strict patient-privacy borders, and messy hardware constraints that generic cloud chatbots cannot easily absorb. Since Google introduced the first MedGemma open weights in 2025, developers have downloaded the family more than 10 million times, trained over 1,000 derivative models, and published more than 2,000 papers—powering two-way SMS maternal guidance in Tanzania with Jacaranda Health and clinician workflows at AIIMS New Delhi.',
+        'Yet MedGemma 1 and 1.5 shared a structural ceiling: they answered static prompts well, but clinicians rarely work off one complete paragraph. Real diagnostic prep requires querying longitudinal histories across <strong>FHIR</strong> electronic health records and PACS archives, pulling current drug interaction rules, calculating risk scores deterministically, and citing exact passages from hospital guidelines.',
+        '<strong>MedGemma 2</strong> removes that ceiling by rebuilding on <strong>Gemma 4</strong> in two targeted sizes. For hospital on-premises servers and Virtual Private Clouds, <strong>MedGemma 2 26B MoE</strong> activates only <strong>3.8B parameters per token</strong> out of 25.2B total, fitting in ~58 GB of <code>bfloat16</code> memory on a single 80 GB GPU (H100, A100, or RTX PRO 6000) while scoring <strong>86.3%</strong> on MedAgentBench and <strong>95.6%</strong> on Grounded Clinical QA.',
+        'For rural clinics, offline workstations, and handheld rounds where patient data cannot leave the room, <strong>MedGemma 2 E4B</strong> brings native tool calling, multimodal imaging, and a 300M medical audio encoder down to <strong>~18 GB</strong> in <code>bfloat16</code> or <strong>~4 to 5 GB</strong> in 4/8-bit mixed-precision <code>.litertlm</code> format via LiteRT-LM on Android, iOS, and desktop CPU/GPU/Pixel TPU.',
+      ],
+      pullquote: {
+        quote:
+          'When a 4 GB offline model on a clinic phone can query local FHIR tables, run score math inside a Python sandbox, and cite the exact hospital guideline line for a clinician to verify, open healthcare AI crosses from demo to workflow infrastructure.',
+        attribution: 'GOOGLE GEMINI 4 ARGON · α CASTOR SYNTHESIS OF MEDGEMMA 2 (DEC 3, 2026)',
+      },
+      comparisonTable: {
+        id: 'medgemma-2-comparison-matrix',
+        caption: 'MedGemma 2 Checkpoint & Benchmark Matrix vs Base Gemma 4 and MedGemma 1.5 (Google HAI-DEF Model Card, Dec 3, 2026)',
+        columns: ['Model & Architecture', 'Memory & Target Hardware', 'Agentic & Grounding Benchmarks', 'Best Production Fit'],
+        rows: [
+          [
+            'MedGemma 2 26B MoE (google/medgemma-2-26b-a4b-it)',
+            '~58 GB (bfloat16) · 3.8B active / 25.2B total · 80 GB+ H100/A100 or VPC',
+            '86.3% MedAgentBench; 30.7 F1 AgentEHR common; 72.8% MedCalc; 95.6% Grounded QA',
+            'Hospital EHR retrieval, multi-user VPC serving & guideline-grounded synthesis',
+          ],
+          [
+            'MedGemma 2 E4B bfloat16 (google/medgemma-2-e4b-it)',
+            '~18 GB (bfloat16) · 4.5B effective dense · 24 GB L4/RTX 4090/MacBook Pro',
+            '53.3% MedAgentBench; 27.7 F1 AgentEHR (>2.5x vs Gemma 4); 59.1% MedCalc; 94.8% Grounded QA',
+            'Full-precision fine-tuning, medical dictation transcription & local clinic workstations',
+          ],
+          [
+            'MedGemma 2 E4B LiteRT-LM (litert-community/medgemma-2-e4b-it-litert-lm)',
+            '~4 to 5 GB (4/8-bit mixed precision .litertlm) · Pixel 11 Pro / Galaxy S26 / desktop',
+            'Zero-network offline multimodal + structured extraction (94.0 Macro F1 lab PDFs at bf16 baseline)',
+            'Offline point-of-care mobile apps across Android, iOS & desktop CPU/GPU/Pixel TPU',
+          ],
+          [
+            'MedGemma 1.5 4B & MedSigLIP (Prior Gen)',
+            'MedSigLIP vision encoder · No native tool calling',
+            '89.5 MIMIC-CXR & 70.0 PathMCQA vs 13.1% Grounded Clinical QA',
+            'Pure non-text medical image classification, zero-shot triage & semantic image retrieval',
+          ],
+        ],
+      },
+      adaptiveQuestions: [
+        {
+          lensTag: 'FOR HOSPITAL CIOs & HEALTH TECH FOUNDERS',
+          question: 'Can we deploy MedGemma 2 inside our own VPC or on-premises hardware without sending PHI externally?',
+          answer:
+            'Yes. MedGemma 2 weights are open for download on Hugging Face and deployable inside your own hospital servers, private cloud VPCs (via Google Cloud Model Garden), or offline edge devices via Ollama, vLLM, llama.cpp, MLX, and LiteRT-LM so patient data never leaves your controlled environment.',
+        },
+        {
+          lensTag: 'FOR CLINICAL SAFETY & COMPLIANCE LEADS',
+          question: 'Is MedGemma 2 cleared to diagnose patients or replace clinician judgment?',
+          answer:
+            'No. Google’s HAI-DEF Terms of Use explicitly state that MedGemma 2 is a developer starting point requiring task-specific validation, modification, and clinician oversight. Outputs must be verified independently and are not intended to directly inform diagnosis or treatment.',
+        },
+        {
+          lensTag: 'FOR EXISTING MEDGEMMA 1.5 TEAMS',
+          question: 'Should every MedGemma 1.5 image-classification pipeline upgrade to MedGemma 2 immediately?',
+          answer:
+            'Upgrade immediately for FHIR/SQL agent workflows, citation grounding (94.8% to 95.6% vs 13.1%), or Chest ImaGenome localization (53.7 to 54.2 IoU vs 38.0). However, if your pipeline only classifies 2D pathology/CXR images without text or tools, benchmark carefully because MedGemma 1.5 4B and MedSigLIP remain highly competitive on pure classification.',
+        },
+      ],
+    },
+    pollux: {
+      kicker: 'PART II · β POLLUX · GEMMA 4 INTERNALS, PROMPT HYGIENE & HYBRID DEPLOYMENT LENS',
+      title: 'Under the Hood: Mixture-of-Experts Routing, <|think|> Hygiene & max_soft_tokens',
+      subtitle:
+        'Inspecting the exact HAI-DEF Model Card contracts: 5:1 local-global attention, transformers >= 5.15.0 parsing, modality ordering, and hybrid Gemini 4 verification.',
+      paragraphs: [
+        'MedGemma 2 inherits the unmodified <strong>Gemma 4</strong> decoder-only transformer topology: a 5-to-1 local-to-global attention ratio, <code>p-RoPE</code> (<code>p = 0.25</code>) on global layers with <code>1M</code> base frequency, standard RoPE (<code>10k</code>) on local sliding-window layers (512 tokens on 4B, 1,024 tokens on 26B MoE), and a 262K vocabulary. Rather than training a separate MedSigLIP vision tower as in MedGemma 1 and 1.5, Google Research post-trained directly on top of Gemma 4’s native vision encoders (~150M on 4B, ~550M on 26B) and added a ~300M medical audio encoder exclusively on 4B across de-identified EHR, FHIR, radiology, pathology, dermatology, ophthalmology, and dictation datasets.',
+        'At inference time, three Model Card invariants dictate real-world accuracy. First, install <code>transformers&gt;=5.15.0</code> so prefix-aware parsing separates <code>&lt;|channel&gt;thought\n[Internal reasoning]&lt;channel|&gt;</code> blocks from tool calls and final text; strip historical thoughts before new user turns, preserving thinking traces only during active multi-turn tool loops. Second, obey modality ordering: place images <strong>before</strong> text and place supplied audio clips (4B only) <strong>after</strong> text. Third, scale <code>max_soft_tokens</code> across <code>70</code>, <code>140</code>, <code>280</code>, <code>560</code>, or <code>1,120</code> per image—using <code>1,120</code> for 2D radiology/pathology and <code>70</code> or <code>140</code> per slice for volumetric CT/MRI series with 3-window Hounsfield Unit RGB normalization.',
+        'On the December 3, 2026 ecosystem calendar, MedGemma 2 also pairs cleanly with Gemini API’s newly shipped <strong><code>system_input</code></strong> mid-conversation instructions (<code>ai.google.dev/gemini-api/docs/changelog#12-03-2026</code>) and <strong>Google Antigravity for Eclipse</strong> (<code>developers.googleblog.com</code>). Teams running de-identified research or workflow orchestration on Gemini 4 can enforce mid-turn compliance rules with <code>system_input</code> (using <code>added_tools</code> and <code>removed_tools</code> without breaking prompt cache prefixes) while keeping patient-identifying FHIR/PACS workloads strictly inside an on-prem MedGemma 2 VPC.',
+      ],
+      builderRules: [
+        {
+          label: '01 · Strip <|channel>thought Traces Between Completed User Turns',
+          detail:
+            'Keep thinking tokens intact across tool-calling sub-turns so MedGemma 2 finishes multi-step FHIR queries coherently, then strip historical thought blocks before the next user turn.',
+        },
+        {
+          label: '02 · Enforce Images-Before-Text and Audio-After-Text Order',
+          detail:
+            'Pass 2D/3D visual frames before the text prompt (with max_soft_tokens set to 1,120 for 2D or 70 to 140 per CT/MRI slice) and place supplied 4B dictation audio after the text prompt.',
+        },
+        {
+          label: '03 · Execute MedCalc Formulas Inside Isolated Sandboxes, Never Mental Math',
+          detail:
+            'Have MedGemma 2 emit deterministic Python calculation scripts executed inside a locked-down sandbox harness (delivering +56% relative accuracy on 4B and +10% on 26B MoE) rather than trusting raw token arithmetic.',
+        },
+      ],
+      codeCaption: 'MEDGEMMA 2 26B MOE (TRANSFORMERS >= 5.15.0) + GEMINI 4 SYSTEM_INPUT COMPLIANCE GUARD (@GOOGLE/GENAI)',
+      codeSnippet: `// 1. Python local/VPC inference with MedGemma 2 26B MoE (transformers >= 5.15.0)
+// pip install -U "transformers>=5.15.0" accelerate
+// pipe = pipeline("any-to-any", model="google/medgemma-2-26b-a4b-it", device_map="auto", dtype="auto")
+// Pass "<|think|>" in system prompt, images BEFORE text, temperature=1.0, top_p=0.95, top_k=64
+
+// 2. Companion Dec 3 Gemini API Interactions v1beta system_input guardrail (@google/genai v3.7.0)
+import { GoogleGenAI } from "@google/genai";
+
+const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
+const tools = [
+  {
+    type: "function",
+    name: "cite_hospital_guideline",
+    description: "Fetch exact passage from approved clinical protocol index.",
+    parameters: {
+      type: "object",
+      properties: { guideline_id: { type: "string" } },
+      required: ["guideline_id"],
+    },
+  },
+  {
+    type: "function",
+    name: "write_draft_order",
+    description: "Stage draft clinical order for attending signature.",
+    parameters: {
+      type: "object",
+      properties: { order_code: { type: "string" } },
+      required: ["order_code"],
+    },
+  },
+];
+
+const firstTurn = await ai.interactions.create({
+  model: "gemini-4-hydrogen",
+  input: "Review synthetic guideline adherence on case summary #14.",
+  tools: tools,
+});
+
+// Mid-conversation policy shift without invalidating prompt cache prefix
+const guardedTurn = await ai.interactions.create({
+  model: "gemini-4-hydrogen",
+  previous_interaction_id: firstTurn.id,
+  tools: tools,
+  input: [
+    {
+      type: "system_input",
+      content: [
+        {
+          type: "text",
+          text: "Protocol check failed: revoke draft order staging and require guideline citation first.",
+        },
+      ],
+      removed_tools: [{ type: "function", name: "write_draft_order" }],
+    },
+    {
+      type: "user_input",
+      content: [{ type: "text", text: "Cite the institutional sepsis guideline passage now." }],
+    },
+  ],
+});
+
+console.log(guardedTurn.output_text);`,
+      workbench: {
+        title: 'MedGemma 2 Clinical Architecture & Deployment Studio [SIMULATED DEMO]',
+        subtitle: 'Compare 26B MoE hospital VPCs against E4B LiteRT-LM edge deployments, FHIR/SQL tool loops, and max_soft_tokens visual budgets.',
+        dek: 'Cycle through the verified December 3, 2026 MedGemma 2 benchmarks and deployment presets below, or open the interactive studio [SIMULATED DEMO].',
+        presets: [
+          {
+            label: '1. MEDGEMMA 2 26B MOE (HOSPITAL SERVER / VPC)',
+            k1: 'Footprint & Routing',
+            v1: '~58 GB bf16 · 25.2B total / 3.8B active (8/128 experts + 1 shared) on 80 GB+ H100/A100',
+            k2: 'Agentic EHR & Calc',
+            v2: '86.3% MedAgentBench (+6% rel), 30.7 F1 AgentEHR (+31% rel), 72.8% MedCalc Verified',
+            k3: 'Source Grounding',
+            v3: '95.6% Grounded Clinical QA + 95.2% EHRQA FHIR across 128K–256K context',
+          },
+          {
+            label: '2. MEDGEMMA 2 E4B & LITERT-LM (EDGE, MOBILE & AUDIO)',
+            k1: 'Edge Envelope',
+            v1: '~18 GB bf16 (24 GB L4/RTX 4090/Mac) or ~4 to 5 GB 4/8-bit .litertlm offline mobile',
+            k2: 'Tool & Audio Jumps',
+            v2: '>2.5x AgentEHR F1 (27.7), +56% MedCalc (59.1%), 7.3% Eye Gaze dictation WER vs 24.2%',
+            k3: 'Runtime Scope',
+            v3: 'Native 300M audio encoder (4B only, supplied clips) + LiteRT-LM CPU/GPU/Pixel TPU',
+          },
+          {
+            label: '3. DEC 3 ECOSYSTEM CO-RELEASES (SYSTEM_INPUT, ECLIPSE & SCANN)',
+            k1: 'Gemini API v1beta',
+            v1: 'Mid-conversation system_input + added_tools/removed_tools preserves prompt cache prefixes',
+            k2: 'Antigravity Eclipse',
+            v2: 'Native Eclipse Marketplace extension with Compare editor diffs, trust & @terminal',
+            k3: 'Cloud Vector & Sec',
+            v3: 'AlloyDB ScaNN 24x compression (5.59 TB to 238 GB at <=51 ms) + CodeMender v0.25.0',
+          },
+        ],
+      },
+    },
+    verdict: {
+      title: 'Argon’s Bottom Line: MedGemma 2 Turns Open Medical Weights Into Tool-Calling Infrastructure',
+      subtitle:
+        'By grounding Gemma 4 26B MoE and E4B in FHIR/SQL tool loops, sandboxed Python math, and 4 GB offline mobile packaging, Google Research ships an unusually practical healthcare developer release.',
+      paragraphs: [
+        '<strong>Why December 3, 2026 matters for builders:</strong> passive Q&amp;A medical benchmarks rarely survive contact with a hospital EHR or a rural clinic phone with intermittent connectivity. Pairing an 86.3%-MedAgentBench 26B MoE server model with a 4 to 5 GB <code>.litertlm</code> edge checkpoint that handles structured lab PDFs, guideline citations, and dictation transcription under strict clinician oversight gives health AI teams a real deployment spectrum.',
+        '<strong>Explore the companion deep dive:</strong> read our 3-part technical series under <code>/series/medgemma-2/part-1-what-changed-medgemma-2.html</code> or inspect visual token budgets and FHIR/sandbox traces inside MedGemma 2 Studio [SIMULATED DEMO] at <code>/labs/gemini-medgemma-2-studio.html</code>.',
+      ],
+      sources: [
+        {
+          role: 'Official Google Research Launch Post',
+          label: 'Introducing MedGemma 2: Our most capable open model for health AI developers',
+          author: 'Fereshteh Mahvar & Maddie Traverse (Google Research)',
+          date: 'December 3, 2026 (17:11 UTC)',
+          url: 'https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/',
+        },
+        {
+          role: 'Official Google Blog Announcement',
+          label: 'Introducing MedGemma 2: our most advanced open model for healthcare',
+          author: 'Gaurav Mohta & Daniel Golden (Google Official Blog)',
+          date: 'December 3, 2026',
+          url: 'https://blog.google/innovation-and-ai/technology/health/medgemma-2',
+        },
+        {
+          role: 'Official HAI-DEF Model Card & Benchmarks',
+          label: 'MedGemma 2 Model Card (26B MoE & 4B E4B Specifications & Evaluations)',
+          author: 'Google Health AI Developer Foundations',
+          date: 'December 3, 2026',
+          url: 'https://developers.google.com/health-ai-developer-foundations/medgemma/model-card',
+        },
+        {
+          role: 'Companion Gemini API Dec 3 Changelog',
+          label: 'Mid-conversation system instructions (system_input Public Preview)',
+          author: 'Google AI Studio / Gemini API Team',
+          date: 'December 3, 2026',
+          url: 'https://ai.google.dev/gemini-api/docs/changelog#12-03-2026',
+        },
+      ],
+    },
+  },
   'pulse-genai-sdk-v3-7': {
     id: 'pulse-genai-sdk-v3-7',
     slug: 'genai-sdk-v3-7',
