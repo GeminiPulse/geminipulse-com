@@ -36,6 +36,14 @@
   </entry>
 
   <entry>
+    <title>Google Releases gemini-api-cli v0.6.0: SystemInputStep, Streaming Function Args, Agent Templates &amp; Canonical Env Runtime Events. (Flagship Gemini Essay)</title>
+    <link href="https://geminipulse.com/articles/gemini-api-cli-v0-6-0.html" />
+    <id>https://geminipulse.com/articles/gemini-api-cli-v0-6-0.html</id>
+    <updated>2026-12-04T19:57:25.000Z</updated>
+    <summary>Official Google CLI google-gemini/gemini-api-cli v0.6.0 ships SystemInputStep for mid-conversation Interactions updates, stream_function_call_arguments on GenerationConfig, client.agents.templates CRUD plus agents.update, canonical interaction.requires_reconnection environment runtime events, and unframed SSE error reporting with agentic video hints.</summary>
+  </entry>
+
+  <entry>
     <title>Google Research: Commitment Tuning &amp; GARL Train Gemma 4 E4B Reasoning Models in One Stage Without Annotated Rationales. (Flagship Gemini Essay)</title>
     <link href="https://geminipulse.com/articles/research-commitment-tuning-garl.html" />
     <id>https://geminipulse.com/articles/research-commitment-tuning-garl.html</id>
@@ -65,14 +73,6 @@
     <id>https://geminipulse.com/articles/genai-sdk-v3-7.html</id>
     <updated>2026-12-03T00:07:20.000Z</updated>
     <summary>Released across PyPI (google-genai v3.7.0 on December 2 at 23:40 UTC) and npm (@google/genai v3.7.0 on December 3 at 00:07 UTC), Google’s dual-language SDK update hardens the Interactions API, Live WebSocket/WebRTC transports, Speech synthesis normalization, and Agent Template lifecycles right behind the Gemini 4 Live launch.</summary>
-  </entry>
-
-  <entry>
-    <title>Gemini API Changelog (Dec 3, 2026): Mid-Conversation system_input Instructions &amp; Tool Swaps Without Breaking Prompt Cache. (Flagship Gemini Essay)</title>
-    <link href="https://geminipulse.com/articles/gemini-api-mid-conversation-system-input.html" />
-    <id>https://geminipulse.com/articles/gemini-api-mid-conversation-system-input.html</id>
-    <updated>2026-12-03T18:00:00.000Z</updated>
-    <summary>Gemini API Interactions API v1beta launches Mid-conversation system instructions (Public Preview) via system_input steps across gemini-4-carbon, gemini-4-neon, and gemini-4-hydrogen—updating rules and added_tools/removed_tools mid-session while preserving prompt cache prefixes.</summary>
   </entry>
 
   <entry>

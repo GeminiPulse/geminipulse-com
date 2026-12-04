@@ -43,6 +43,12 @@
     <priority>0.98</priority>
   </url>
   <url>
+    <loc>https://geminipulse.com/articles/gemini-api-cli-v0-6-0.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.98</priority>
+  </url>
+  <url>
     <loc>https://geminipulse.com/articles/research-commitment-tuning-garl.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
@@ -63,12 +69,6 @@
   <url>
     <loc>https://geminipulse.com/articles/genai-sdk-v3-7.html</loc>
     <lastmod>2026-12-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.98</priority>
-  </url>
-  <url>
-    <loc>https://geminipulse.com/articles/gemini-api-mid-conversation-system-input.html</loc>
-    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.98</priority>
   </url>

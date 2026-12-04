@@ -24,6 +24,21 @@ export const PULSE_INTELLIGENCE_FEED = [
     labLabel: 'Neon Studio [DEMO] →',
   },
   {
+    id: 'pulse-gemini-api-cli-v0-6-0',
+    title: 'Google Releases gemini-api-cli v0.6.0: SystemInputStep, Streaming Function Args, Agent Templates & Canonical Env Runtime Events',
+    tldr: 'Released December 4, 2026 (19:57 UTC): Official Google CLI google-gemini/gemini-api-cli v0.6.0 ships SystemInputStep for mid-conversation Interactions updates, stream_function_call_arguments on GenerationConfig, client.agents.templates CRUD plus agents.update, canonical interaction.requires_reconnection environment runtime events, and unframed SSE error reporting with agentic video hints.',
+    summary:
+      'Published December 4, 2026 (19:57:25 UTC) on GitHub (github.com/google-gemini/gemini-api-cli/releases/tag/v0.6.0), bringing the official Go/OpenAPI Gemini API CLI into full parity with Gen AI SDK v3.7.0: (1) Interactions API & Streaming Tool Args: adds `stream_function_call_arguments` to `GenerationConfig` (streaming partial tool parameters across `arguments_delta` chunks) and introduces `SystemInputStep` (`system_input`) so workflows can inject instructions and swap `added_tools` or `removed_tools` mid-conversation without invalidating prompt caches; (2) Agent Templates & Runtime Codec: adds `client.agents.templates` CRUD (`create`, `list`, `get`, `update`, `delete`) alongside `agents.update`, switches the `envruntime` JSON codec (`MarshalServerEventBatchJSON` and `UnmarshalServerEventBatchJSON`) to canonical `interaction.requires_reconnection` events while removing deprecated `reconnection_required` wire fields; and (3) Diagnostics & Release Automation: unframes `text/event-stream` and `application/json` Interactions API error payloads (stripping UTF-8 BOMs, unwrapping singleton error arrays, and preserving raw JSON without HTML escaping), attaches actionable model and `--api-version v1beta` hints on agentic video HTTP 400 rejections, and configures automated `release-please` and Copybara PR import workflows.',
+    category: 'Gemini Developer CLIs & SDKs',
+    tag: 'gemini-api-cli v0.6.0',
+    modelBadge: 'gemini-api v0.6.0',
+    impactScore: '9.5 / 10',
+    date: '2026-12-04T19:57:25Z',
+    sourceLabel: 'GitHub Official Release: google-gemini/gemini-api-cli v0.6.0 (Dec 4, 2026)',
+    sourceUrl: 'https://github.com/google-gemini/gemini-api-cli/releases/tag/v0.6.0',
+    groundedBy: 'Official Google GitHub Release: google-gemini/gemini-api-cli v0.6.0 (Dec 4, 2026 19:57:25Z)',
+  },
+  {
     id: 'pulse-gemini-4-durable-implicit-caching-ssd',
     title: 'Gemini API Changelog (Dec 4, 2026): Durable Implicit Caching (SSD) Extends Gemini 4 Prefix Retention up to 12 Hours at $0 Storage Fee',
     tldr: 'Published December 4, 2026: Gemini API enables encrypted durable implicit caching (SSD) for up to 12 hours after RAM eviction on Gemini 4 models at $0 storage fee—preserving the full 95% cached input discount across all tiers while keeping approved ZDR projects strictly RAM-only.',
@@ -7206,11 +7221,79 @@ export const GET_STARTED_WITH_GEMINI_TRACKS = [
 
 export const GEMINI_VIDEO_SHOWCASE = [
   {
+    id: 'vid-google-cloud-tech-generative-ui-a2ui',
+    videoId: 'gHULwPDLQrI',
+    featuredOfTheDay: true,
+    category: 'Generative UI & A2UI Protocol',
+    badge: 'FEATURED VIDEO OF THE DAY • GOOGLE CLOUD TECH',
+    title: 'Generative UI with A2UI',
+    creatorName: 'Google Cloud Tech',
+    creatorHandle: '@googlecloudtech',
+    creatorUrl: 'https://www.youtube.com/@googlecloudtech',
+    watchUrl: 'https://www.youtube.com/watch?v=gHULwPDLQrI',
+    thumbnailUrl: 'https://i.ytimg.com/vi/gHULwPDLQrI/hqdefault.jpg',
+    geminiSummary:
+      'Published December 4, 2026 (20:00 UTC, 1,241s) by Google Cloud Tech (@googlecloudtech)—host Aja Hammerly sits down with Lead Product Manager Vishal Motwani to break down Generative UI and the open A2UI (Agent-to-UI) protocol, A2UI 1.0, and A2UI plus MCP apps, explaining why assembling typed component catalogs across web, mobile, and wearable client renderers makes agent interfaces easier to test and evaluate than freeform text.',
+    whyFeatured:
+      'Verified HTTP 200 oEmbed Dec 4 official @googlecloudtech deep-dive (20m 41s) with Aja Hammerly and Vishal Motwani covering A2UI 1.0, MCP app integration, and testable component-catalog UIs.',
+  },
+  {
+    id: 'vid-google-antigravity-livestream-automations',
+    videoId: 'Rv5Cf260MzY',
+    featuredOfTheDay: false,
+    category: 'Antigravity Scheduled Automations',
+    badge: 'OFFICIAL GOOGLE ANTIGRAVITY • DEC 3, 2026',
+    title: 'Google Antigravity Livestream: Building automations',
+    creatorName: 'Google Antigravity',
+    creatorHandle: '@googleantigravity',
+    creatorUrl: 'https://www.youtube.com/@googleantigravity',
+    watchUrl: 'https://www.youtube.com/watch?v=Rv5Cf260MzY',
+    thumbnailUrl: 'https://i.ytimg.com/vi/Rv5Cf260MzY/hqdefault.jpg',
+    geminiSummary:
+      'Published December 3, 2026 (23:06 UTC, 3,789s, 26.8K+ views) by Google Antigravity (@googleantigravity)—full engineering livestream walking through building and orchestrating autonomous developer automations across code editors, terminals, and built-in browsers with live Q&A.',
+    whyFeatured:
+      'Verified HTTP 200 oEmbed Dec 3 official @googleantigravity 63-minute livestream (26.8K+ views) demonstrating live automation workflows, tips, and audience Q&A.',
+  },
+  {
+    id: 'vid-google-cloud-tech-looker-knowledge-catalog-shorts',
+    videoId: 'OMiXIBT6sJ0',
+    featuredOfTheDay: false,
+    category: 'Looker & Knowledge Catalog Grounding',
+    badge: 'OFFICIAL GOOGLE CLOUD TECH • DEC 4, 2026',
+    title: 'Ground AI agents with Looker & Knowledge Catalog #Shorts',
+    creatorName: 'Google Cloud Tech',
+    creatorHandle: '@googlecloudtech',
+    creatorUrl: 'https://www.youtube.com/@googlecloudtech',
+    watchUrl: 'https://www.youtube.com/watch?v=OMiXIBT6sJ0',
+    thumbnailUrl: 'https://i.ytimg.com/vi/OMiXIBT6sJ0/hqdefault.jpg',
+    geminiSummary:
+      'Published December 4, 2026 (00:00 UTC, 40s) by Google Cloud Tech (@googlecloudtech, speaker Haengeun Chi)—shows how pairing Looker semantic models and LookML with Knowledge Catalog visual context graphs lets Gemini and LLM agents translate intent into governed SQL in fewer turns and tokens.',
+    whyFeatured:
+      'Verified HTTP 200 oEmbed Dec 4 official @googlecloudtech briefing demonstrating semantic-layer SQL grounding for enterprise Gemini agents.',
+  },
+  {
+    id: 'vid-deepmind-one-photo-robot-task',
+    videoId: '3fdXzARBH3s',
+    featuredOfTheDay: false,
+    category: 'DeepMind Embodied Robotics',
+    badge: 'OFFICIAL GOOGLE DEEPMIND • DEC 4, 2026',
+    title: 'How 1 photo can teach a robot a brand-new task',
+    creatorName: 'Google DeepMind',
+    creatorHandle: '@GoogleDeepMind',
+    creatorUrl: 'https://www.youtube.com/@googledeepmind',
+    watchUrl: 'https://www.youtube.com/watch?v=3fdXzARBH3s',
+    thumbnailUrl: 'https://i.ytimg.com/vi/3fdXzARBH3s/hqdefault.jpg',
+    geminiSummary:
+      'Published December 4, 2026 (14:51 UTC, 35s) by Google DeepMind (@GoogleDeepMind)—concise visual robotics demonstration showing single-photo task specification teaching a robot to execute a new manipulation skill.',
+    whyFeatured:
+      'Verified HTTP 200 oEmbed Dec 4 official @GoogleDeepMind robotics research clip highlighting one-shot visual task generalization.',
+  },
+  {
     id: 'vid-google-developers-introducing-medgemma-2',
     videoId: 'aZBP6Ay8YX4',
-    featuredOfTheDay: true,
+    featuredOfTheDay: false,
     category: 'MedGemma 2 & Gemma 4 Launch',
-    badge: 'FEATURED VIDEO OF THE DAY • GOOGLE FOR DEVELOPERS',
+    badge: 'OFFICIAL GOOGLE FOR DEVELOPERS • DEC 3, 2026',
     title: 'Introducing MedGemma 2',
     creatorName: 'Google for Developers',
     creatorHandle: '@GoogleDevelopers',
