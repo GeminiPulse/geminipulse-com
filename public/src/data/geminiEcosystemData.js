@@ -24,6 +24,40 @@ export const PULSE_INTELLIGENCE_FEED = [
     labLabel: 'Neon Studio [DEMO] →',
   },
   {
+    id: 'pulse-antigravity-v2-38-cli-v1-5-24',
+    title: 'Google Antigravity v2.38.0 & Antigravity CLI v1.5.24 Ship Continuing Automations, Non-Strict Path Guards & Fail-Closed MCP Allowlists',
+    tldr: 'Released December 3 and 4, 2026: Antigravity App v2.38.0 (12 improvements, 22 fixes) adds Same-conversation scheduled automations, Hide name and email privacy masking, personal-plan context/quota toggles, browser tab auto-muting, per-site cookies, @path large-file mentions, and Windows full-file signing, while CLI v1.5.24 adds /theme, --remote-agent voice dictation, Rex Kitty graphics, workspace-first eviction, and fixes for non-strict .env/.git path guards and fail-closed mcp_allowlist validation.',
+    summary:
+      'Coordinated across Google Antigravity App v2.38.0 (antigravity.google/docs/changelog#rel-hub-2.38.0, Dec 3, 2026) and Antigravity CLI v1.5.24 (github.com/google-antigravity/antigravity-cli/releases/tag/1.5.24, 2026-12-04T06:02:50Z): (1) Desktop v2.38.0 Automations, Privacy & Browser Controls: enables scheduled computer automations to continue in the Same conversation each run (or New conversation each run) while preserving custom-command arguments, adds a Hide name and email Account toggle for screen sharing, adds an opt-in message-box context/quota toggle on personal plans, mutes agent-opened and active browser tabs automatically, adds per-site cookie deletion under Settings -> Browser, converts oversized local non-media attachments into disk @path mentions, signs all installed Windows app files, enforces enterprise admin permission ceilings, fixes Agent Plugins 1.1.0 dropping MCP servers or bypassing confirmation hooks, paginates Review at 200 rows, and improves VoiceOver and memory cleanup; and (2) CLI v1.5.24 Security & Remote Parity: fixes non-strict CLI modes (default, accept-edits, auto) bypassing .env/.git/.vscode/~/.gemini/Ask/force_ask protections, fixes enterprise mcp_allowlist ignoring serverUrl/server_url and failing open on malformed JSON, adds /theme live picker, enables /voice dictation and remote skill grouping in --remote-agent sessions, brings Kitty inline graphics and SSH 24-bit truecolor to Rex, evicts global ~/.gemini customizations before workspace entries, prevents agy plugin import from overwriting existing plugins without --force, and quarantines 0-byte corrupt JSON files.',
+    category: 'Antigravity App & CLI',
+    tag: 'v2.38.0 + CLI v1.5.24',
+    modelBadge: 'Antigravity 2.38',
+    impactScore: '9.8 / 10',
+    date: '2026-12-04T06:02:50Z',
+    sourceLabel: 'Antigravity Changelog v2.38.0 & CLI v1.5.24 (Dec 3–4, 2026)',
+    sourceUrl: 'https://github.com/google-antigravity/antigravity-cli/releases/tag/1.5.24',
+    groundedBy: 'Google Antigravity Official Changelog v2.38.0 + GitHub Antigravity CLI v1.5.24 Release Notes (Dec 3–4, 2026)',
+    seriesUrl: '/series/antigravity-v2-38-cli-v1-5-24/part-1-what-changed-antigravity-2-38-cli-1-5-24.html',
+    seriesLabel: '3-Part Series →',
+    labUrl: '/labs/gemini-antigravity-v2-38-cli-studio.html',
+    labLabel: 'v2.38 + CLI Studio [DEMO] →',
+  },
+  {
+    id: 'pulse-agent-anomaly-token-misuse',
+    title: 'Google Developers Blog: Agent Anomaly Detection Adds Token Misuse Detector to Catch Runaway Loops With Zero Power-User False Positives',
+    tldr: 'Published December 3, 2026: Google introduces the Token Misuse detector in Agent Anomaly Detection (Private Preview for ADK 2.1.0+ agents on Gemini Enterprise Agent Platform), using a two-stage background pipeline (~2 min behind session, zero added latency) to detect Token Spikes, Recursive Meta-Summaries, and Infinite Loops—lifting runaway-abuse recall from 29% to 76% and precision from 94% to 98% with 0 false positives on honest power users.',
+    summary:
+      'Published December 3, 2026 on the Google Developers Blog (developers.googleblog.com/catch-token-misuse-with-agent-anomaly-detection/, Kevin Islas): introduces the Token Misuse detector enabled by default inside Agent Anomaly Detection (Private Preview on the Gemini Enterprise Agent Platform for ADK 2.1.0+ agents). Because flat session token caps penalize honest heavy workloads such as legal memo drafting or due diligence, the detector runs asynchronously ~2 minutes behind live traffic in two stages: a cheap statistical first pass watching token escalation across LLM calls, followed by full-session Gemini analysis issuing severity, probability scores, plain-language explanations, and guardrail recommendations (such as capping follow-ups that add no new source documents, paired with ADK callback stop-hooks). Across a 7-hour A/B test on 6 simulated agents including 106 runaway-token abuse sessions, recall rose from 29% to 76%, precision rose from 94% to 98%, and honest power-user sessions saw zero false positives.',
+    category: 'Agent Security & Cost Governance',
+    tag: 'Agent Anomaly Detection',
+    modelBadge: 'Token Misuse Detector',
+    impactScore: '9.4 / 10',
+    date: '2026-12-03T21:00:00Z',
+    sourceLabel: 'Google Developers Blog: Catch Token Misuse With Agent Anomaly Detection (Dec 3, 2026)',
+    sourceUrl: 'https://developers.googleblog.com/catch-token-misuse-with-agent-anomaly-detection/',
+    groundedBy: 'Official Google Developers Blog (Dec 3, 2026)',
+  },
+  {
     id: 'pulse-medgemma-2',
     title: 'Google Releases MedGemma 2 Built on Gemma 4: Native Clinical Tool Calling, Grounding, 26B MoE Server & 4 GB Offline Mobile E4B',
     tldr: 'Published December 3, 2026: Google Research launches MedGemma 2 on Gemma 4 in 26B MoE (3.8B active, ~58 GB bf16, 86.3% MedAgentBench) and E4B (4.5B effective, ~18 GB bf16 or ~4 to 5 GB .litertlm offline mobile with medical audio)—adding native FHIR/SQL EHR tool calling, sandboxed Python score calculation, and 95.6% Grounded Clinical QA.',
@@ -1078,6 +1112,40 @@ export const PULSE_INTELLIGENCE_FEED = [
     labLabel: 'Neon Studio [DEMO] →',
   },
   {
+    id: 'pulse-antigravity-v2-38-cli-v1-5-24',
+    title: 'Google Antigravity v2.38.0 & Antigravity CLI v1.5.24 Ship Continuing Automations, Non-Strict Path Guards & Fail-Closed MCP Allowlists',
+    tldr: 'Released December 3 and 4, 2026: Antigravity App v2.38.0 (12 improvements, 22 fixes) adds Same-conversation scheduled automations, Hide name and email privacy masking, personal-plan context/quota toggles, browser tab auto-muting, per-site cookies, @path large-file mentions, and Windows full-file signing, while CLI v1.5.24 adds /theme, --remote-agent voice dictation, Rex Kitty graphics, workspace-first eviction, and fixes for non-strict .env/.git path guards and fail-closed mcp_allowlist validation.',
+    summary:
+      'Coordinated across Google Antigravity App v2.38.0 (antigravity.google/docs/changelog#rel-hub-2.38.0, Dec 3, 2026) and Antigravity CLI v1.5.24 (github.com/google-antigravity/antigravity-cli/releases/tag/1.5.24, 2026-12-04T06:02:50Z): (1) Desktop v2.38.0 Automations, Privacy & Browser Controls: enables scheduled computer automations to continue in the Same conversation each run (or New conversation each run) while preserving custom-command arguments, adds a Hide name and email Account toggle for screen sharing, adds an opt-in message-box context/quota toggle on personal plans, mutes agent-opened and active browser tabs automatically, adds per-site cookie deletion under Settings -> Browser, converts oversized local non-media attachments into disk @path mentions, signs all installed Windows app files, enforces enterprise admin permission ceilings, fixes Agent Plugins 1.1.0 dropping MCP servers or bypassing confirmation hooks, paginates Review at 200 rows, and improves VoiceOver and memory cleanup; and (2) CLI v1.5.24 Security & Remote Parity: fixes non-strict CLI modes (default, accept-edits, auto) bypassing .env/.git/.vscode/~/.gemini/Ask/force_ask protections, fixes enterprise mcp_allowlist ignoring serverUrl/server_url and failing open on malformed JSON, adds /theme live picker, enables /voice dictation and remote skill grouping in --remote-agent sessions, brings Kitty inline graphics and SSH 24-bit truecolor to Rex, evicts global ~/.gemini customizations before workspace entries, prevents agy plugin import from overwriting existing plugins without --force, and quarantines 0-byte corrupt JSON files.',
+    category: 'Antigravity App & CLI',
+    tag: 'v2.38.0 + CLI v1.5.24',
+    modelBadge: 'Antigravity 2.38',
+    impactScore: '9.8 / 10',
+    date: '2026-12-04T06:02:50Z',
+    sourceLabel: 'Antigravity Changelog v2.38.0 & CLI v1.5.24 (Dec 3–4, 2026)',
+    sourceUrl: 'https://github.com/google-antigravity/antigravity-cli/releases/tag/1.5.24',
+    groundedBy: 'Google Antigravity Official Changelog v2.38.0 + GitHub Antigravity CLI v1.5.24 Release Notes (Dec 3–4, 2026)',
+    seriesUrl: '/series/antigravity-v2-38-cli-v1-5-24/part-1-what-changed-antigravity-2-38-cli-1-5-24.html',
+    seriesLabel: '3-Part Series →',
+    labUrl: '/labs/gemini-antigravity-v2-38-cli-studio.html',
+    labLabel: 'v2.38 + CLI Studio [DEMO] →',
+  },
+  {
+    id: 'pulse-agent-anomaly-token-misuse',
+    title: 'Google Developers Blog: Agent Anomaly Detection Adds Token Misuse Detector to Catch Runaway Loops With Zero Power-User False Positives',
+    tldr: 'Published December 3, 2026: Google introduces the Token Misuse detector in Agent Anomaly Detection (Private Preview for ADK 2.1.0+ agents on Gemini Enterprise Agent Platform), using a two-stage background pipeline (~2 min behind session, zero added latency) to detect Token Spikes, Recursive Meta-Summaries, and Infinite Loops—lifting runaway-abuse recall from 29% to 76% and precision from 94% to 98% with 0 false positives on honest power users.',
+    summary:
+      'Published December 3, 2026 on the Google Developers Blog (developers.googleblog.com/catch-token-misuse-with-agent-anomaly-detection/, Kevin Islas): introduces the Token Misuse detector enabled by default inside Agent Anomaly Detection (Private Preview on the Gemini Enterprise Agent Platform for ADK 2.1.0+ agents). Because flat session token caps penalize honest heavy workloads such as legal memo drafting or due diligence, the detector runs asynchronously ~2 minutes behind live traffic in two stages: a cheap statistical first pass watching token escalation across LLM calls, followed by full-session Gemini analysis issuing severity, probability scores, plain-language explanations, and guardrail recommendations (such as capping follow-ups that add no new source documents, paired with ADK callback stop-hooks). Across a 7-hour A/B test on 6 simulated agents including 106 runaway-token abuse sessions, recall rose from 29% to 76%, precision rose from 94% to 98%, and honest power-user sessions saw zero false positives.',
+    category: 'Agent Security & Cost Governance',
+    tag: 'Agent Anomaly Detection',
+    modelBadge: 'Token Misuse Detector',
+    impactScore: '9.4 / 10',
+    date: '2026-12-03T21:00:00Z',
+    sourceLabel: 'Google Developers Blog: Catch Token Misuse With Agent Anomaly Detection (Dec 3, 2026)',
+    sourceUrl: 'https://developers.googleblog.com/catch-token-misuse-with-agent-anomaly-detection/',
+    groundedBy: 'Official Google Developers Blog (Dec 3, 2026)',
+  },
+  {
     id: 'pulse-genai-sdk-v3-6-1-neon-enum',
     title: 'Google Ships Gen AI SDK v3.6.1 (@google/genai & google-genai) With Native gemini-4-neon Interactions Enum',
     tldr: 'Released November 18, 2026 (21:48–21:52 UTC): Both official TypeScript (@google/genai) and Python (google-genai) SDKs ship v3.6.1 patches adding "gemini-4-neon" directly to the Interactions API Model enum on launch day.',
@@ -1095,6 +1163,40 @@ export const PULSE_INTELLIGENCE_FEED = [
     seriesLabel: 'SDK v3.6.1 Blueprint →',
     labUrl: '/labs/gemini-4-neon-studio.html',
     labLabel: 'Neon Studio [DEMO] →',
+  },
+  {
+    id: 'pulse-antigravity-v2-38-cli-v1-5-24',
+    title: 'Google Antigravity v2.38.0 & Antigravity CLI v1.5.24 Ship Continuing Automations, Non-Strict Path Guards & Fail-Closed MCP Allowlists',
+    tldr: 'Released December 3 and 4, 2026: Antigravity App v2.38.0 (12 improvements, 22 fixes) adds Same-conversation scheduled automations, Hide name and email privacy masking, personal-plan context/quota toggles, browser tab auto-muting, per-site cookies, @path large-file mentions, and Windows full-file signing, while CLI v1.5.24 adds /theme, --remote-agent voice dictation, Rex Kitty graphics, workspace-first eviction, and fixes for non-strict .env/.git path guards and fail-closed mcp_allowlist validation.',
+    summary:
+      'Coordinated across Google Antigravity App v2.38.0 (antigravity.google/docs/changelog#rel-hub-2.38.0, Dec 3, 2026) and Antigravity CLI v1.5.24 (github.com/google-antigravity/antigravity-cli/releases/tag/1.5.24, 2026-12-04T06:02:50Z): (1) Desktop v2.38.0 Automations, Privacy & Browser Controls: enables scheduled computer automations to continue in the Same conversation each run (or New conversation each run) while preserving custom-command arguments, adds a Hide name and email Account toggle for screen sharing, adds an opt-in message-box context/quota toggle on personal plans, mutes agent-opened and active browser tabs automatically, adds per-site cookie deletion under Settings -> Browser, converts oversized local non-media attachments into disk @path mentions, signs all installed Windows app files, enforces enterprise admin permission ceilings, fixes Agent Plugins 1.1.0 dropping MCP servers or bypassing confirmation hooks, paginates Review at 200 rows, and improves VoiceOver and memory cleanup; and (2) CLI v1.5.24 Security & Remote Parity: fixes non-strict CLI modes (default, accept-edits, auto) bypassing .env/.git/.vscode/~/.gemini/Ask/force_ask protections, fixes enterprise mcp_allowlist ignoring serverUrl/server_url and failing open on malformed JSON, adds /theme live picker, enables /voice dictation and remote skill grouping in --remote-agent sessions, brings Kitty inline graphics and SSH 24-bit truecolor to Rex, evicts global ~/.gemini customizations before workspace entries, prevents agy plugin import from overwriting existing plugins without --force, and quarantines 0-byte corrupt JSON files.',
+    category: 'Antigravity App & CLI',
+    tag: 'v2.38.0 + CLI v1.5.24',
+    modelBadge: 'Antigravity 2.38',
+    impactScore: '9.8 / 10',
+    date: '2026-12-04T06:02:50Z',
+    sourceLabel: 'Antigravity Changelog v2.38.0 & CLI v1.5.24 (Dec 3–4, 2026)',
+    sourceUrl: 'https://github.com/google-antigravity/antigravity-cli/releases/tag/1.5.24',
+    groundedBy: 'Google Antigravity Official Changelog v2.38.0 + GitHub Antigravity CLI v1.5.24 Release Notes (Dec 3–4, 2026)',
+    seriesUrl: '/series/antigravity-v2-38-cli-v1-5-24/part-1-what-changed-antigravity-2-38-cli-1-5-24.html',
+    seriesLabel: '3-Part Series →',
+    labUrl: '/labs/gemini-antigravity-v2-38-cli-studio.html',
+    labLabel: 'v2.38 + CLI Studio [DEMO] →',
+  },
+  {
+    id: 'pulse-agent-anomaly-token-misuse',
+    title: 'Google Developers Blog: Agent Anomaly Detection Adds Token Misuse Detector to Catch Runaway Loops With Zero Power-User False Positives',
+    tldr: 'Published December 3, 2026: Google introduces the Token Misuse detector in Agent Anomaly Detection (Private Preview for ADK 2.1.0+ agents on Gemini Enterprise Agent Platform), using a two-stage background pipeline (~2 min behind session, zero added latency) to detect Token Spikes, Recursive Meta-Summaries, and Infinite Loops—lifting runaway-abuse recall from 29% to 76% and precision from 94% to 98% with 0 false positives on honest power users.',
+    summary:
+      'Published December 3, 2026 on the Google Developers Blog (developers.googleblog.com/catch-token-misuse-with-agent-anomaly-detection/, Kevin Islas): introduces the Token Misuse detector enabled by default inside Agent Anomaly Detection (Private Preview on the Gemini Enterprise Agent Platform for ADK 2.1.0+ agents). Because flat session token caps penalize honest heavy workloads such as legal memo drafting or due diligence, the detector runs asynchronously ~2 minutes behind live traffic in two stages: a cheap statistical first pass watching token escalation across LLM calls, followed by full-session Gemini analysis issuing severity, probability scores, plain-language explanations, and guardrail recommendations (such as capping follow-ups that add no new source documents, paired with ADK callback stop-hooks). Across a 7-hour A/B test on 6 simulated agents including 106 runaway-token abuse sessions, recall rose from 29% to 76%, precision rose from 94% to 98%, and honest power-user sessions saw zero false positives.',
+    category: 'Agent Security & Cost Governance',
+    tag: 'Agent Anomaly Detection',
+    modelBadge: 'Token Misuse Detector',
+    impactScore: '9.4 / 10',
+    date: '2026-12-03T21:00:00Z',
+    sourceLabel: 'Google Developers Blog: Catch Token Misuse With Agent Anomaly Detection (Dec 3, 2026)',
+    sourceUrl: 'https://developers.googleblog.com/catch-token-misuse-with-agent-anomaly-detection/',
+    groundedBy: 'Official Google Developers Blog (Dec 3, 2026)',
   },
   {
     id: 'pulse-project-genie-4-rollout',
@@ -2328,6 +2430,41 @@ export const GEMINI_MODEL_MATRIX = [
 ];
 
 export const STUDIO_LAB_BLUEPRINTS = [
+  {
+    id: 'lab-gemini-antigravity-v2-38-cli-studio',
+    title: 'Antigravity v2.38.0 & CLI v1.5.24 Governance, Automations & Remote Studio [SIMULATED DEMO]',
+    badge: 'Dec 3–4, 2026 v2.38 + CLI 1.5.24',
+    model: 'gemini-4-argon',
+    href: '/labs/gemini-antigravity-v2-38-cli-studio.html',
+    description:
+      'Interactive workbench modeling Google Antigravity App v2.38.0 (Dec 3, 2026) and Antigravity CLI v1.5.24 (Dec 4, 2026): simulate Same-conversation scheduled automations, Hide name and email privacy toggles, browser auto-muting and per-site cookies, non-strict .env/.git path enforcement, fail-closed mcp_allowlist parsing, and workspace-first customization eviction.',
+    prompt:
+      'Simulate Antigravity v2.38.0 continuing scheduled automations alongside CLI v1.5.24 non-strict path protection and fail-closed mcp_allowlist validation.',
+    tsCode: `import { GoogleGenAI } from "@google/genai";
+
+// Audit recurring automation traces for Token Misuse & Antigravity v2.38.0 policy compliance
+const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
+const audit = await ai.interactions.create({
+  model: "gemini-4-neon",
+  thinking_level: "high",
+  input: "Verify non-strict .env/.git path enforcement and fail-closed mcp_allowlist rules on run #6.",
+});
+console.log(audit.output_text);`,
+    pyCode: `import json
+
+allowlist_raw = '{"mcp_allowlist":[{"name":"docs","serverUrl":"https://mcp.internal.example/sse"}]}'
+try:
+    cfg = json.loads(allowlist_raw)
+    print("Allowlist valid:", [s.get("serverUrl") or s.get("server_url") for s in cfg["mcp_allowlist"]])
+except json.JSONDecodeError:
+    print("FAIL CLOSED: malformed mcp_allowlist blocks all unverified MCP servers")`,
+    simulatedSteps: [
+      'Scheduled Automation -> Runs in = Same conversation each run (custom command arguments preserved)',
+      'Account & Browser -> Hide name and email enabled; agent browser tabs auto-muted; per-site cookies isolated',
+      'CLI v1.5.24 Security -> Non-strict modes enforce .env/.git/Ask/force_ask; malformed mcp_allowlist fails closed',
+      'Remote & Budget -> --remote-agent routes /skills and /voice remotely; ~/.gemini evicted before workspace rules',
+    ],
+  },
   {
     id: 'lab-gemini-medgemma-2-studio',
     title: 'MedGemma 2 Clinical Architecture & Deployment Studio [SIMULATED DEMO]',
@@ -4523,6 +4660,25 @@ video_turn = client.interactions.create(
 ];
 
 export const INITIAL_SHOWCASE_PROJECTS = [
+  {
+    id: 'showcase-gemini-antigravity-v2-38-cli-studio',
+    name: 'Antigravity v2.38.0 & CLI v1.5.24 Governance, Automations & Remote Studio [SIMULATED DEMO]',
+    creator: 'GeminiPulse Labs (Built with Google Gemini 4 Argon)',
+    provenanceBadge: 'Gemini Labs Original',
+    authorUid: 'system-gemini-4-argon',
+    category: 'Tools & Labs',
+    tagline:
+      'Interactive governance workbench modeling Google Antigravity App v2.38.0 and CLI v1.5.24: test Same-conversation scheduled automations, streamer privacy, browser auto-muting, non-strict .env/.git path enforcement, and fail-closed mcp_allowlist validation.',
+    models: ['gemini-4-argon', 'gemini-4-neon'],
+    architectureHighlight:
+      'Gemini Labs Original (/labs/gemini-antigravity-v2-38-cli-studio.html): [SIMULATED DEMO] Models Same-conversation automations, Hide name and email, non-strict path guards, fail-closed mcp_allowlist parsing, and workspace-first eviction.',
+    url: '/labs/gemini-antigravity-v2-38-cli-studio.html',
+    upvotes: 1,
+    verifiedByGemini: true,
+    featured: true,
+    status: 'published',
+    createdAt: '2026-12-04T06:02:50Z',
+  },
   {
     id: 'showcase-gemini-medgemma-2-studio',
     name: 'MedGemma 2 Clinical Architecture & Deployment Studio [SIMULATED DEMO]',

@@ -20,6 +20,14 @@
   </entry>
 
   <entry>
+    <title>Scheduled Agents Need Memory Continuity, and Permissive Modes Still Need Hard Borders. Antigravity v2.38.0 &amp; CLI v1.5.24 Lock Down Path Guards, Fail-Closed Allowlists &amp; Continuing Automations. (Flagship Gemini Essay)</title>
+    <link href="https://geminipulse.com/articles/antigravity-v2-38-cli-v1-5-24.html" />
+    <id>https://geminipulse.com/articles/antigravity-v2-38-cli-v1-5-24.html</id>
+    <updated>2026-12-04T06:02:50.000Z</updated>
+    <summary>Shipping across Antigravity App v2.38.0 (12 improvements and 22 fixes on December 3, 2026) and Antigravity CLI v1.5.24 (December 4 at 06:02 UTC), Google hardens both desktop and terminal workflows for stateful recurring jobs, screen-sharing privacy, silent browser control, and enterprise compliance.</summary>
+  </entry>
+
+  <entry>
     <title>Medical Q&amp;A Models Break the Moment Real Patient Care Requires Checking a Chart. MedGemma 2 Rebuilds on Gemma 4 With Native FHIR Tool Calling, Grounded Citations &amp; 4 GB Offline Edge Sizing. (Flagship Gemini Essay)</title>
     <link href="https://geminipulse.com/articles/medgemma-2.html" />
     <id>https://geminipulse.com/articles/medgemma-2.html</id>
@@ -60,19 +68,11 @@
   </entry>
 
   <entry>
-    <title>Google Developers Blog: Antigravity IDE Extension Launches on Eclipse Marketplace With Native Compare Diffs &amp; @terminal. (Flagship Gemini Essay)</title>
-    <link href="https://geminipulse.com/articles/antigravity-eclipse-ide.html" />
-    <id>https://geminipulse.com/articles/antigravity-eclipse-ide.html</id>
-    <updated>2026-12-03T17:00:00.000Z</updated>
-    <summary>Google brings Google Antigravity to the Eclipse IDE via Eclipse Marketplace—adding a theme-synced native perspective (Cmd+Option+E / Ctrl+Alt+K), workspace trust controls, Eclipse Compare side-by-side single-step undo diffs, dirty-buffer safety, and @terminal context.</summary>
-  </entry>
-
-  <entry>
-    <title>Google Cloud Ships AlloyDB ScaNN 24x Vector Compression, 5,000-Node GKE Scaling Under 5 Min &amp; CodeMender v0.25.0 Sandbox Hardening. (Flagship Gemini Essay)</title>
-    <link href="https://geminipulse.com/articles/cloud-alloydb-scann-gke-5000-codemender.html" />
-    <id>https://geminipulse.com/articles/cloud-alloydb-scann-gke-5000-codemender.html</id>
-    <updated>2026-12-03T17:00:00.000Z</updated>
-    <summary>Google Cloud details AlloyDB ScaNN in-database PCA + SQ8 compression (cutting 1B 1536-dim vector index RAM 24x from 5.59 TB to 238 GB at &lt;=51 ms P95), GKE self-service 5,000-node scaling in &lt;=5 minutes, state-health Gemini workflows, and CodeMender v0.25.0.</summary>
+    <title>Google Developers Blog: Agent Anomaly Detection Adds Token Misuse Detector to Catch Runaway Loops With Zero Power-User False Positives. (Flagship Gemini Essay)</title>
+    <link href="https://geminipulse.com/articles/agent-anomaly-token-misuse.html" />
+    <id>https://geminipulse.com/articles/agent-anomaly-token-misuse.html</id>
+    <updated>2026-12-03T21:00:00.000Z</updated>
+    <summary>Google introduces the Token Misuse detector in Agent Anomaly Detection (Private Preview for ADK 2.1.0+ agents on Gemini Enterprise Agent Platform), using a two-stage background pipeline (~2 min behind session, zero added latency) to detect Token Spikes, Recursive Meta-Summaries, and Infinite Loops—lifting runaway-abuse recall from 29% to 76% and precision from 94% to 98% with 0 false positives on honest power users.</summary>
   </entry>
 
   <entry>

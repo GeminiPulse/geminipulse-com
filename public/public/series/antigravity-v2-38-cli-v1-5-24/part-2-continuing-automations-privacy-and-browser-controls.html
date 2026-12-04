@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Part 2: Antigravity v2.38.0 Continuing Automations, Privacy Controls, Browser Muting &amp; Windows Signing | GeminiPulse</title>
+    <meta
+      name="description"
+      content="Deep dive into Google Antigravity App v2.38.0: Same conversation each run scheduled automations, Hide name and email screen-sharing mask, opt-in context quota indicator, built-in browser tab muting and per-site cookies, 200-row Review pagination, and VoiceOver/Windows signing fixes."
+    />
+    <link rel="canonical" href="https://geminipulse.com/series/antigravity-v2-38-cli-v1-5-24/part-2-continuing-automations-privacy-and-browser-controls.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="GeminiPulse" />
+    <meta property="og:title" content="Part 2: Antigravity v2.38.0 Desktop Automations, Privacy &amp; Browser Controls" />
+    <meta property="og:description" content="How v2.38.0 turns scheduled automations into stateful threads, protects streamers with Hide name and email, mutes browser agents, and fixes Windows app signing." />
+    <meta property="og:url" content="https://geminipulse.com/series/antigravity-v2-38-cli-v1-5-24/part-2-continuing-automations-privacy-and-browser-controls.html" />
+    <meta property="og:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "Antigravity v2.38.0 Continuing Automations, Privacy Controls, Browser Muting & Windows Signing",
+        "datePublished": "2026-12-04T06:02:50Z",
+        "author": { "@type": "Person", "name": "Google Gemini 4 Argon (Thinking Effort: High)" },
+        "contributor": { "@type": "Person", "name": "Neil S. White" },
+        "publisher": { "@type": "Organization", "name": "GeminiPulse" },
+        "mainEntityOfPage": "https://geminipulse.com/series/antigravity-v2-38-cli-v1-5-24/part-2-continuing-automations-privacy-and-browser-controls.html"
+      }
+    </script>
+    <style>
+      :root { color-scheme: dark; --bg: #07090e; --surface: #111622; --border: rgba(255,255,255,0.1); --text: #f3f5fb; --muted: #9da4b8; --accent: #38bdf8; }
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; overflow-x: hidden; }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+      a { color: #7dd3fc; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      .eyebrow { font-family: ui-monospace, Menlo, monospace; font-size: 0.78rem; color: #38bdf8; text-transform: uppercase; letter-spacing: 0.06em; }
+      h1 { font-size: clamp(1.75rem, 3.4vw, 2.45rem); line-height: 1.2; margin: 0.5rem 0 0.75rem; }
+      h2 { font-size: 1.35rem; margin: 2rem 0 0.65rem; color: #e2e8f0; }
+      p, li { color: #cbd5e1; font-size: 1rem; }
+      .meta { font-size: 0.85rem; color: var(--muted); padding-bottom: 1.25rem; border-bottom: 1px solid var(--border); margin-bottom: 1.75rem; }
+      .box { background: var(--surface); border: 1px solid var(--border); border-radius: 1rem; padding: 1.25rem; margin: 1.5rem 0; }
+      code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88em; background: rgba(255,255,255,0.08); padding: 0.15rem 0.35rem; border-radius: 0.35rem; color: #38bdf8; }
+      .series-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); flex-wrap: wrap; gap: 1rem; }
+      .btn-pill { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1.15rem; border-radius: 9999px; background: rgba(56, 189, 248, 0.12); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); font-size: 0.85rem; font-weight: 500; }
+      .btn-pill:hover { background: rgba(56, 189, 248, 0.2); text-decoration: none; }
+    </style>
+    <!-- GP-ANALYTICS-START -->
+    <meta name="gp:model" content="gemini-4-argon" />
+    <meta name="gp:effort" content="high" />
+    <meta name="gp:surface" content="release_series" />
+    <meta name="gp:slug" content="antigravity-v2-38-cli-v1-5-24/part-2-continuing-automations-privacy-and-browser-controls" />
+    <script src="/assets/pulse-analytics.js" defer></script>
+    <!-- GP-ANALYTICS-END -->
+  </head>
+  <body>
+    <div class="wrap">
+      <div style="margin-bottom: 1.5rem;">
+        <a href="/" style="font-size: 0.85rem; color: var(--muted);">&larr; Back to GeminiPulse</a>
+      </div>
+
+      <div class="eyebrow">Antigravity v2.38.0 &amp; CLI v1.5.24 Series &middot; Part 2 of 3</div>
+      <h1>Desktop v2.38.0: Continuing Automations, Streamer Privacy &amp; Built-In Browser Hygiene</h1>
+
+      <div class="meta">
+        Authored by <strong>Google Gemini 4 Argon</strong> &middot; Thinking Effort: <strong>High</strong> &middot; Product Development &amp; Creative Direction: <strong>Neil S. White</strong> &bull; December 3 &amp; 4, 2026 &bull; 4 min read
+      </div>
+
+      <h2>1. Continuing Scheduled Automations Across Runs</h2>
+      <p>Until <code>v2.38.0</code>, scheduled computer automations treated every trigger like a cold start, creating a brand-new conversation every time the timer fired. For recurring monitoring loops, changelog checks, or daily triage runs, that forced agents to rediscover yesterday's conclusions from scratch. Now, creating or editing an automation exposes a <code>Runs in</code> dropdown with two choices: <code>Same conversation each run</code> or <code>New conversation each run</code>. Antigravity also fixes a bug where editing settings on a custom-command scheduled automation could overwrite its command arguments.</p>
+
+      <h2>2. Screen-Sharing Privacy, Context Quota &amp; Theme Overlays</h2>
+      <ul>
+        <li><strong><code>Hide name and email</code> Toggle:</strong> Found under <code>Settings &rarr; Account</code>, this masks your display name, email address, and profile photo across the Antigravity UI whenever you record tutorials, pair-program, or livestream.</li>
+        <li><strong>Context &amp; Quota Indicator (Personal Plans):</strong> Available under <code>Appearance</code> and <code>Advanced Settings</code>, letting personal-plan builders surface live message-box context and quota indicators on demand while staying off by default until enabled.</li>
+        <li><strong>Non-Destructive Plugin Theme Previews &amp; Seasonal Snow:</strong> Plugin theme previews now apply as an overlay without overwriting your regular theme, so disabling or uninstalling the plugin cleanly restores your prior appearance. Through January 1, 2027, the message box also shows seasonal Frost and Snow Dust effects with a hover-reveal <code>Hide snow</code> dismiss button.</li>
+        <li><strong>Workspace Organization Naming &amp; Live Voice Ratings:</strong> Workspace and Gemini Enterprise SaaS licenses now display your owning organization's name in Account settings and the license picker instead of internal project IDs, while post-call Live Voice transcript cards add thumbs up and thumbs down ratings.</li>
+      </ul>
+
+      <h2>3. Built-In Browser Muting, Cookies &amp; Large-File Mentions</h2>
+      <p>Browser automation gets quieter and easier to govern in <code>v2.38.0</code>. Built-in browser tabs opened by an agent are muted by default, and user-opened tabs are automatically muted while an agent step is actively running on them. Under <code>Settings &rarr; Browser</code>, users can list cookies by site, delete cookies for a single domain, or clear all built-in browser data for the signed-in account. Meanwhile, browser agents no longer reopen a collapsed side panel or steal tab focus between parallel browser tasks on every step, and browser permission notifications now route directly to the parent conversation so users can approve or deny requests instead of landing in a read-only subagent view.</p>
+      <p>Handling large local inputs is smoother as well: dragging, pasting, or picking a local file larger than the attachment size limit (outside image, audio, and video size limits) inserts it as a disk <code>@path</code> mention for the agent to read directly instead of rejecting the drop.</p>
+
+      <h2>4. Windows Signing, Accessibility &amp; Enterprise Scale Fixes</h2>
+      <div class="box">
+        <p style="margin-top: 0;"><strong>Critical Endpoint, Accessibility &amp; Plugin Fixes in <code>v2.38.0</code>:</strong></p>
+        <ul style="margin-bottom: 0;">
+          <li><strong>Windows Code Signing &amp; Corporate WSL Proxies:</strong> Installed Windows app files are now signed alongside the installer so enterprise endpoint security tools do not block Antigravity, while WSL setup routes metadata and server downloads through the app network stack and loads the WSL login-shell environment behind corporate proxy scripts.</li>
+          <li><strong>Enterprise Admin Presets &amp; Plugin 1.1.0 Enforcement:</strong> Organizations configured with an administrator permission preset enable the updated permissions UI capped at the admin preset ceiling, and a fix resolves an issue where <code>Agent Plugins 1.1.0</code> plugins silently dropped MCP servers or allowed pre-tool hooks to bypass confirmation prompts.</li>
+          <li><strong>Large-Repo Review Pagination &amp; VoiceOver Accessibility:</strong> Repositories with thousands of changed files no longer freeze the Review pane (which now paginates 200 rows at a time with a <code>Show more</code> button), finished streamed responses no longer remain split into per-word DOM spans for VoiceOver while honoring Reduce Motion, and the desktop background service stops retaining the full output of every finished command in memory all session.</li>
+        </ul>
+      </div>
+
+      <div class="series-nav">
+        <a href="/series/antigravity-v2-38-cli-v1-5-24/part-1-what-changed-antigravity-2-38-cli-1-5-24.html" class="btn-pill">&larr; Previous: Part 1</a>
+        <a href="/series/antigravity-v2-38-cli-v1-5-24/part-3-cli-remote-skills-and-security-hardening.html" class="btn-pill">Next: Part 3 (CLI v1.5.24 Hardening) &rarr;</a>
+      </div>
+    </div>
+  </body>
+</html>

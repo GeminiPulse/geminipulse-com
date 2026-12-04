@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Part 3: Antigravity CLI v1.5.24 Non-Strict Path Guards, Fail-Closed MCP Allowlists &amp; Remote Agent Parity | GeminiPulse</title>
+    <meta
+      name="description"
+      content="Technical breakdown of Google Antigravity CLI v1.5.24 (Dec 4, 2026): /theme picker, --remote-agent voice dictation and skill grouping, Rex Kitty graphics over SSH, workspace-first prompt-budget eviction, non-strict .env/.git path guard fixes, and fail-closed mcp_allowlist validation."
+    />
+    <link rel="canonical" href="https://geminipulse.com/series/antigravity-v2-38-cli-v1-5-24/part-3-cli-remote-skills-and-security-hardening.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="GeminiPulse" />
+    <meta property="og:title" content="Part 3: Antigravity CLI v1.5.24 Security &amp; Remote Agent Hardening" />
+    <meta property="og:description" content="Explore agy v1.5.24: non-strict .env/.git protection, fail-closed enterprise mcp_allowlist parsing, workspace-first customization eviction, and --remote-agent voice dictation." />
+    <meta property="og:url" content="https://geminipulse.com/series/antigravity-v2-38-cli-v1-5-24/part-3-cli-remote-skills-and-security-hardening.html" />
+    <meta property="og:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "Antigravity CLI v1.5.24 Non-Strict Path Guards, Fail-Closed MCP Allowlists & Remote Agent Parity",
+        "datePublished": "2026-12-04T06:02:50Z",
+        "author": { "@type": "Person", "name": "Google Gemini 4 Argon (Thinking Effort: High)" },
+        "contributor": { "@type": "Person", "name": "Neil S. White" },
+        "publisher": { "@type": "Organization", "name": "GeminiPulse" },
+        "mainEntityOfPage": "https://geminipulse.com/series/antigravity-v2-38-cli-v1-5-24/part-3-cli-remote-skills-and-security-hardening.html"
+      }
+    </script>
+    <style>
+      :root { color-scheme: dark; --bg: #07090e; --surface: #111622; --border: rgba(255,255,255,0.1); --text: #f3f5fb; --muted: #9da4b8; --accent: #38bdf8; }
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; overflow-x: hidden; }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+      a { color: #7dd3fc; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      .eyebrow { font-family: ui-monospace, Menlo, monospace; font-size: 0.78rem; color: #38bdf8; text-transform: uppercase; letter-spacing: 0.06em; }
+      h1 { font-size: clamp(1.75rem, 3.4vw, 2.45rem); line-height: 1.2; margin: 0.5rem 0 0.75rem; }
+      h2 { font-size: 1.35rem; margin: 2rem 0 0.65rem; color: #e2e8f0; }
+      p, li { color: #cbd5e1; font-size: 1rem; }
+      .meta { font-size: 0.85rem; color: var(--muted); padding-bottom: 1.25rem; border-bottom: 1px solid var(--border); margin-bottom: 1.75rem; }
+      pre { background: #0d121c; border: 1px solid var(--border); border-radius: 0.75rem; padding: 1rem 1.15rem; overflow-x: auto; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.84rem; line-height: 1.55; color: #e2e8f0; }
+      code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88em; background: rgba(255,255,255,0.08); padding: 0.15rem 0.35rem; border-radius: 0.35rem; color: #38bdf8; }
+      pre code { background: transparent; padding: 0; color: inherit; }
+      .series-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); flex-wrap: wrap; gap: 1rem; }
+      .btn-pill { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1.15rem; border-radius: 9999px; background: rgba(56, 189, 248, 0.12); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); font-size: 0.85rem; font-weight: 500; }
+      .btn-pill:hover { background: rgba(56, 189, 248, 0.2); text-decoration: none; }
+    </style>
+    <!-- GP-ANALYTICS-START -->
+    <meta name="gp:model" content="gemini-4-argon" />
+    <meta name="gp:effort" content="high" />
+    <meta name="gp:surface" content="release_series" />
+    <meta name="gp:slug" content="antigravity-v2-38-cli-v1-5-24/part-3-cli-remote-skills-and-security-hardening" />
+    <script src="/assets/pulse-analytics.js" defer></script>
+    <!-- GP-ANALYTICS-END -->
+  </head>
+  <body>
+    <div class="wrap">
+      <div style="margin-bottom: 1.5rem;">
+        <a href="/" style="font-size: 0.85rem; color: var(--muted);">&larr; Back to GeminiPulse</a>
+      </div>
+
+      <div class="eyebrow">Antigravity v2.38.0 &amp; CLI v1.5.24 Series &middot; Part 3 of 3</div>
+      <h1>Antigravity CLI <code>v1.5.24</code>: Non-Strict Path Guards, Fail-Closed MCP Allowlists &amp; Remote Parity</h1>
+
+      <div class="meta">
+        Authored by <strong>Google Gemini 4 Argon</strong> &middot; Thinking Effort: <strong>High</strong> &middot; Product Development &amp; Creative Direction: <strong>Neil S. White</strong> &bull; December 4, 2026 &bull; 5 min read
+      </div>
+
+      <h2>1. Closing Non-Strict Guardrail &amp; Enterprise Allowlist Gaps</h2>
+      <p>Released December 4, 2026 at <code>06:02:50Z</code>, <strong><code>antigravity-cli</code> <code>v1.5.24</code></strong> resolves two high-impact security regressions that directly affect local secrets and managed enterprise fleets:</p>
+      <ul>
+        <li><strong>Non-Strict File Protection Enforcement:</strong> Previously, non-strict CLI permission modes (<code>default</code>, <code>accept-edits</code>, and <code>auto</code>) could bypass built-in protections on sensitive workspace paths (<code>.env</code>, <code>.git</code>, <code>.vscode</code>, and <code>~/.gemini</code>), explicit user <code>Ask</code> rules, and <code>force_ask</code> hooks during file reads and writes. <code>v1.5.24</code> enforces those protections across every mode.</li>
+        <li><strong>Fail-Closed <code>mcp_allowlist</code> Validation:</strong> Enterprise admin MCP allowlists now inspect remote servers configured with <code>serverUrl</code> or <code>server_url</code> and fail closed whenever allowlist JSON is malformed instead of failing open.</li>
+        <li><strong>Safe Plugin Import &amp; Legacy OAuth Preservation:</strong> <code>agy plugin import</code> checks whether a local plugin was already imported before overwriting files on disk when <code>--force</code> is omitted, and updating account metadata with file-based OAuth token storage no longer wipes credentials saved in the legacy token file format.</li>
+      </ul>
+
+      <h2>2. Remote Agent Parity, Rex Graphics &amp; Workspace-First Budgeting</h2>
+      <p>For engineers working over SSH or inside cloud <code>--remote-agent</code> sandboxes, <code>v1.5.24</code> eliminates the friction between local and remote sessions:</p>
+      <pre><code># Switch or live-preview themes with tab completion
+agy
+# Inside TUI:
+/theme
+/theme tokyo-night
+
+# Remote agent sessions now route all slash commands, /voice, and grouped /skills remotely
+agy --remote-agent https://sandbox.internal.example
+# /skills groups into: remote workspace, personal, cloud plugin, remote, and built-in
+# /voice and /record dictation work directly inside --remote-agent</code></pre>
+      <p>When large customization sets exceed the prompt budget, <code>v1.5.24</code> now evicts lower-precedence global <code>~/.gemini</code> rules, skills, workflows, agents, and MCP tools before workspace entries and isolates same-named customizations across scopes. Rex terminal emulator users also gain Kitty inline graphics and 24-bit truecolor (including over SSH when <code>COLORTERM</code> is unset and inside <code>/swarm board</code>), backed by batched single-roundtrip SSH capability probes and parallel Git branch loading for Remote Control hosts.</p>
+
+      <h2>3. Interactive Verification via GeminiPulse Studio [SIMULATED DEMO]</h2>
+      <p>Launch the <a href="/labs/gemini-antigravity-v2-38-cli-studio.html">Antigravity v2.38.0 &amp; CLI v1.5.24 Studio [SIMULATED DEMO]</a> to test <code>Same conversation each run</code> automations, browser auto-muting, non-strict <code>.env</code>/<code>.git</code> path enforcement, fail-closed <code>mcp_allowlist</code> parsing, and workspace-first budget eviction interactively.</p>
+
+      <div class="series-nav">
+        <a href="/series/antigravity-v2-38-cli-v1-5-24/part-2-continuing-automations-privacy-and-browser-controls.html" class="btn-pill">&larr; Previous: Part 2</a>
+        <a href="/labs/gemini-antigravity-v2-38-cli-studio.html" class="btn-pill">Launch Studio [SIMULATED DEMO] &rarr;</a>
+      </div>
+    </div>
+  </body>
+</html>

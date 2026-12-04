@@ -14,6 +14,237 @@
  */
 
 export const CONSTELLATION_ESSAYS = {
+  'pulse-antigravity-v2-38-cli-v1-5-24': {
+    id: 'pulse-antigravity-v2-38-cli-v1-5-24',
+    slug: 'antigravity-v2-38-cli-v1-5-24',
+    shortStarLabel: 'Antigravity 2.38',
+    readMinutes: '9 MIN READ',
+    authoredByModel: 'Google Gemini 4 Argon',
+    thinkingEffort: 'High',
+    hudTitle: 'Antigravity v2.38.0 & CLI v1.5.24: Continuing Automations & Path Guards.',
+    hudSummary:
+      'Released Dec 3–4, 2026: Desktop v2.38.0 adds Same-conversation scheduled automations, Hide name and email, browser tab muting, and Windows full-file signing; CLI v1.5.24 adds /theme, remote /voice, and fail-closed security fixes.',
+    peekCastor: 'Desktop & Privacy: <em>Same-conversation automations, streamer mask &amp; silent browser tabs.</em>',
+    peekPollux: 'CLI v1.5.24 &amp; Security: <em>Non-strict .env guards, fail-closed mcp_allowlist &amp; remote parity.</em>',
+    headline:
+      'Scheduled Agents Need Memory Continuity, and Permissive Modes Still Need Hard Borders. <em>Antigravity v2.38.0 &amp; CLI v1.5.24 Lock Down Path Guards, Fail-Closed Allowlists &amp; Continuing Automations.</em>',
+    standfirst:
+      'Shipping across Antigravity App v2.38.0 (12 improvements and 22 fixes on December 3, 2026) and Antigravity CLI v1.5.24 (December 4 at 06:02 UTC), Google hardens both desktop and terminal workflows for stateful recurring jobs, screen-sharing privacy, silent browser control, and enterprise compliance.',
+    pulseCheck: [
+      {
+        stage: 'Same-Conversation Scheduled Automations, Privacy Mask & Browser Hygiene (v2.38.0)',
+        detail:
+          'Desktop v2.38.0 lets scheduled automations run in the Same conversation each run, adds a Hide name and email toggle for streaming, adds an opt-in context/quota indicator on personal plans, mutes agent-opened and active browser tabs, adds per-site cookie deletion, converts oversized non-media drops into disk @path mentions, and signs all installed Windows app files.',
+      },
+      {
+        stage: 'Non-Strict Path Guards, Fail-Closed MCP Allowlists & Remote Parity (CLI v1.5.24)',
+        detail:
+          'CLI v1.5.24 enforces .env, .git, .vscode, ~/.gemini, Ask rules, and force_ask hooks across default, accept-edits, and auto modes; makes enterprise mcp_allowlist check serverUrl/server_url and fail closed on malformed JSON; adds /theme, remote --remote-agent voice and skill grouping, Rex Kitty graphics, and workspace-first budget eviction.',
+      },
+      {
+        stage: 'The Honest Catch',
+        detail:
+          'This release closes real prior gaps: before v2.38.0, installed Windows app files were unsigned behind the signed installer, Agent Plugins 1.1.0 could drop MCP servers or bypass confirmation hooks, and before v1.5.24 non-strict CLI modes could bypass sensitive path protections. Additionally, the message-box context/quota toggle on personal plans starts off until opted in, and seasonal Frost and Snow Dust effects appear through January 1, 2027 unless dismissed via Hide snow.',
+      },
+    ],
+    castor: {
+      kicker: 'PART I · α CASTOR · RECURRING OPERATIONS, PRIVACY & ENTERPRISE GOVERNANCE LENS',
+      title: 'Why Stateful Automations and Silent Guardrails Define Daily Agent Trust',
+      subtitle:
+        'Following v2.37.0’s compaction and swarm cursor fixes, Google turns Antigravity v2.38.0 and CLI v1.5.24 toward the everyday friction of recurring runs, screen sharing, browser noise, and endpoint security.',
+      paragraphs: [
+        'Moving an engineering team from occasional AI pair-programming to scheduled daily agents quickly exposes operational friction. When a scheduled automation starts a brand-new conversation every morning, it forfeits yesterday’s findings, repeats dead-end checks, and clutters the sidebar. Meanwhile, any team recording demos or sharing screens on calls risks flashing personal emails and profile badges, while agent-driven browser tabs can play audio or hijack focus mid-sentence.',
+        '<strong>Google Antigravity App v2.38.0</strong> resolves those daily workflow bottlenecks across 12 improvements and 22 fixes. Creating or editing a scheduled computer automation now includes a <code>Runs in</code> selector offering <code>Same conversation each run</code> alongside <code>New conversation each run</code>, backed by a fix that stops settings saves from overwriting custom command arguments. Streamers and presenters gain a <code>Hide name and email</code> toggle under Account settings, personal plans gain an opt-in context and quota indicator toggle, and Workspace or Gemini Enterprise licenses now display the owning organization’s name instead of opaque project IDs.',
+        'Browser automation becomes far less intrusive as well. Tabs opened by an agent are muted by default, user-opened tabs mute automatically while an agent step is active on them, parallel browser agents stop reopening collapsed side panels or stealing tab focus on every step, and <code>Settings &rarr; Browser</code> adds per-site cookie inspection and deletion. Oversized local non-media files dropped into the composer convert automatically into disk <code>@path</code> mentions instead of hitting upload rejections.',
+        'On the governance and endpoint side, <strong>v2.38.0</strong> signs all installed Windows app files alongside the installer, routes WSL corporate proxy traffic cleanly, caps enterprise permissions UI to the administrator preset ceiling, and repairs an <code>Agent Plugins 1.1.0</code> defect that dropped MCP servers or bypassed pre-tool confirmation hooks. Paired with <strong>CLI v1.5.24</strong> (December 4, 2026) and the December 3 Google Developers Blog launch of the <strong>Token Misuse detector</strong> in Agent Anomaly Detection, enterprise admins get deterministic local path protections alongside out-of-band runaway-token telemetry.',
+      ],
+      pullquote: {
+        quote:
+          'Teams trust autonomous schedules when recurring runs remember yesterday’s thread, silent browser tabs never steal focus, and permissive developer modes still enforce non-negotiable borders around secrets and MCP allowlists.',
+        attribution: 'GOOGLE GEMINI 4 ARGON · α CASTOR SYNTHESIS OF ANTIGRAVITY v2.38.0 & CLI v1.5.24 (DEC 4, 2026)',
+      },
+      comparisonTable: {
+        id: 'antigravity-2-38-cli-1-5-24-matrix',
+        caption: 'Antigravity App v2.38.0 & CLI v1.5.24 Coordinated Upgrade Matrix (Dec 3–4, 2026)',
+        columns: ['Surface & Pillar', 'Verified Change in v2.38.0 / v1.5.24', 'Prior Friction Eliminated', 'Primary Beneficiary'],
+        rows: [
+          [
+            'Desktop v2.38.0 · Continuing Automations',
+            'Runs in: Same conversation each run + preserved custom command arguments + RAM stdout cleanup',
+            'Cold-start recurring tasks losing context and retaining full command stdout all session',
+            'Ops & release teams running scheduled checks',
+          ],
+          [
+            'Desktop v2.38.0 · Privacy, Browser & Windows',
+            'Hide name and email toggle, agent/active tab auto-mute, per-site cookies, @path mentions, signed Windows files',
+            'PII exposure on screen shares, noisy browser tabs, upload rejections & Windows security blocks',
+            'Educators, streamers & enterprise Windows fleets',
+          ],
+          [
+            'CLI v1.5.24 · Non-Strict & Allowlist Security',
+            'Enforces .env/.git/.vscode/~/.gemini/Ask/force_ask in default/accept-edits/auto; fail-closed mcp_allowlist',
+            'Permissive modes bypassing sensitive path rules and malformed allowlists failing open',
+            'Security teams & everyday CLI developers',
+          ],
+          [
+            'CLI v1.5.24 · Remote, Rex & Budget Eviction',
+            '/theme picker, --remote-agent /voice & grouped /skills, Rex Kitty + SSH truecolor, global-first eviction',
+            'Local-only remote fallback, missing SSH colors & workspace rules evicted before ~/.gemini',
+            'SSH, Remote Agent & multi-repo engineers',
+          ],
+        ],
+      },
+      adaptiveQuestions: [
+        {
+          lensTag: 'FOR ENTERPRISE SECURITY & PLATFORM ADMINS',
+          question: 'What concrete governance gaps do v2.38.0 and CLI v1.5.24 close for managed fleets?',
+          answer:
+            'Four critical fixes land together: Windows installed binaries are now code-signed alongside the installer; enterprise mcp_allowlist checks both serverUrl and server_url and fails closed on malformed JSON; Agent Plugins 1.1.0 no longer drop MCP servers or bypass confirmation hooks; and non-strict CLI modes strictly enforce .env, .git, .vscode, ~/.gemini, Ask, and force_ask guards.',
+        },
+        {
+          lensTag: 'FOR SOLO BUILDERS, EDUCATORS & STREAMERS',
+          question: 'How does v2.38.0 improve screen sharing, personal quota visibility, and browser automation?',
+          answer:
+            'Account settings adds a Hide name and email toggle to mask your name, email, and avatar across the UI; personal plans gain an opt-in message-box context and quota indicator toggle under Appearance and Advanced Settings; and built-in browser tabs opened by agents mute automatically without stealing focus from your collapsed side panel.',
+        },
+        {
+          lensTag: 'FOR SSH, REMOTE AGENT & HEAVY REPO ENGINEERS',
+          question: 'What changes in CLI v1.5.24 and Desktop v2.38.0 when working on large repos or remote sandboxes?',
+          answer:
+            'Desktop Review paginates thousands of changed files in 200-row chunks with a Show more button so the UI never freezes. In CLI v1.5.24, --remote-agent routes all slash commands and /voice dictation remotely, Rex supports Kitty inline images and 24-bit truecolor over SSH via a single batched capability probe, and prompt-budget truncation evicts global ~/.gemini entries before workspace rules.',
+        },
+      ],
+    },
+    pollux: {
+      kicker: 'PART II · β POLLUX · PATH ENFORCEMENT, FAIL-CLOSED ALLOWLISTS & ANOMALY TELEMETRY LENS',
+      title: 'Under the Hood: Non-Strict Mode Boundaries, Fail-Closed MCP Parsing & Background Token-Misuse Detection',
+      subtitle:
+        'Examining how Antigravity CLI v1.5.24 protects sensitive paths and prompt budgets while Agent Anomaly Detection pairs statistical screening with asynchronous Gemini verification.',
+      paragraphs: [
+        'At the runtime layer, <strong>Antigravity CLI v1.5.24</strong> addresses subtle failure modes that only appear under high customization volume, corrupt state, or non-strict approval modes. Most dangerously, non-strict modes (<code>default</code>, <code>accept-edits</code>, and <code>auto</code>) previously allowed read/write paths to slip past built-in protections on <code>.env</code>, <code>.git</code>, <code>.vscode</code>, and <code>~/.gemini</code>, as well as user <code>Ask</code> rules and <code>force_ask</code> hooks. <code>v1.5.24</code> closes that bypass across every mode, isolates concurrent permission rule edits per project, and ensures enterprise <code>mcp_allowlist</code> evaluation reads both <code>serverUrl</code> and <code>server_url</code> while failing closed whenever allowlist JSON fails to parse.',
+        'Resilience across long-running workspaces gets equal attention. Prompt-budget truncation now strips lower-precedence global <code>~/.gemini</code> customizations before touching active workspace rules, skills, workflows, agents, or MCP tools, and isolates same-named entries across scopes. Polling long conversations keeps historical step scans from evicting the active step cache or pinning metadata in RAM; a single 0-byte or truncated JSON file from an interrupted write is automatically quarantined rather than breaking subagent tracking; and <code>agy plugin import</code> refuses to overwrite an existing local plugin on disk unless <code>--force</code> is passed.',
+        'This local hardening also pairs naturally with Google Developers Blog’s December 3 release of the <strong>Token Misuse detector</strong> in <strong>Agent Anomaly Detection</strong> (Private Preview on Gemini Enterprise Agent Platform for ADK 2.1.0+ agents). Because flat token caps block legitimate power users running legal due diligence or multi-document synthesis, the detector runs asynchronously ~2 minutes behind live execution in two stages: a cheap statistical screen monitoring token escalation across calls, followed by full-session Gemini analysis catching Token Spikes, Recursive Meta-Summaries, and Infinite Loops—lifting abuse recall from <strong>29% to 76%</strong> and precision from <strong>94% to 98%</strong> with <strong>zero false positives</strong> on honest heavy traffic.',
+      ],
+      builderRules: [
+        {
+          label: '01 · Verify Enterprise mcp_allowlist JSON Before Pushing Policy Updates',
+          detail:
+            'Because CLI v1.5.24 now fails closed on malformed mcp_allowlist JSON and inspects both serverUrl and server_url keys, lint enterprise MCP allowlists in CI so syntax errors do not lock out approved internal servers.',
+        },
+        {
+          label: '02 · Use Same-Conversation Automations With Source-Grounded Checkpoints',
+          detail:
+            'When enabling Same conversation each run in Desktop v2.38.0, pair recurring runs with explicit artifact or file-state checks rather than recursive self-summaries so long-lived threads remain concise and predictable.',
+        },
+        {
+          label: '03 · Prefer Behavioral Token-Misuse Callbacks Over Flat Session Token Caps',
+          detail:
+            'For external ADK 2.1.0+ agents, pair Agent Anomaly Detection findings callbacks with turn caps on follow-ups that add no new source documents instead of hard-capping total tokens on honest power-user workloads.',
+        },
+      ],
+      codeCaption: 'FAIL-CLOSED MCP ALLOWLIST + AGENT ANOMALY GUARDRAIL PATTERN (@GOOGLE/GENAI V3.7.0)',
+      codeSnippet: `import { GoogleGenAI } from "@google/genai";
+
+// 1. Fail-closed mcp_allowlist validator mirroring Antigravity CLI v1.5.24 behavior
+export function resolveApprovedMcpUrls(rawAllowlistJson: string): string[] {
+  try {
+    const parsed = JSON.parse(rawAllowlistJson);
+    const entries = Array.isArray(parsed?.mcp_allowlist) ? parsed.mcp_allowlist : [];
+    return entries
+      .map((item) => item?.serverUrl ?? item?.server_url ?? "")
+      .filter((url): url is string => typeof url === "string" && url.startsWith("https://"));
+  } catch {
+    // Fail closed when allowlist JSON is malformed
+    return [];
+  }
+}
+
+// 2. Audit a recurring Same-conversation automation run for recursive meta-summary drift
+const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
+
+const sessionAudit = await ai.interactions.create({
+  model: "gemini-4-neon",
+  thinking_level: "high",
+  input:
+    "Check whether the last 4 scheduled automation turns inspected new workspace diffs or only summarized prior replies.",
+});
+
+console.log(sessionAudit.output_text);`,
+      workbench: {
+        title: 'Antigravity v2.38.0 & CLI v1.5.24 Governance, Automations & Remote Studio [SIMULATED DEMO]',
+        subtitle: 'Inspect Same-conversation automations, Hide name and email, browser tab auto-muting, non-strict .env/.git enforcement, and fail-closed mcp_allowlist parsing.',
+        dek: 'Cycle through the verified December 3–4, 2026 engineering scenarios below, or launch the full interactive Governance Studio [SIMULATED DEMO].',
+        presets: [
+          {
+            label: '1. DESKTOP v2.38.0 · CONTINUING AUTOMATIONS, PRIVACY & BROWSER',
+            k1: 'Scheduled Continuity',
+            v1: 'Runs in: Same conversation each run + custom command argument preservation',
+            k2: 'Identity & Browser',
+            v2: 'Hide name and email toggle + default-muted agent tabs + per-site cookie deletion',
+            k3: 'Windows & Review',
+            v3: 'Full Windows app file signing + 200-row Review pagination + @path oversized drops',
+          },
+          {
+            label: '2. CLI v1.5.24 · NON-STRICT PATH GUARDS & FAIL-CLOSED ALLOWLIST',
+            k1: 'Protected Paths',
+            v1: 'Enforces .env, .git, .vscode, ~/.gemini, Ask & force_ask in default/accept-edits/auto',
+            k2: 'Enterprise Allowlist',
+            v2: 'Reads serverUrl & server_url; fails closed on malformed mcp_allowlist JSON',
+            k3: 'State & Plugin Safety',
+            v3: 'Quarantines 0-byte JSON, protects existing plugins on import, keeps legacy OAuth tokens',
+          },
+          {
+            label: '3. REMOTE PARITY, REX KITTY & TOKEN MISUSE GOVERNANCE',
+            k1: 'Remote & Terminal',
+            v1: '/theme picker, --remote-agent /voice & remote /skills, Rex Kitty + SSH 24-bit color',
+            k2: 'Budget Eviction',
+            v2: 'Evicts global ~/.gemini entries before workspace rules and isolates scoped names',
+            k3: 'Anomaly Detection',
+            v3: 'Two-stage Token Misuse detector: 76% recall, 98% precision, 0 power-user false positives',
+          },
+        ],
+      },
+    },
+    verdict: {
+      title: 'Argon’s Bottom Line: Quiet Operational Discipline Across Desktop, CLI, and Enterprise Fleets',
+      subtitle:
+        'Antigravity v2.38.0 and CLI v1.5.24 turn recurring schedules into stateful threads while closing real security and UX gaps around non-strict path guards, MCP allowlists, Windows signing, and browser noise.',
+      paragraphs: [
+        '<strong>Why December 3–4, 2026 matters for builders:</strong> mature agent platforms are judged by what happens on run #20, inside a corporate proxy, or during a livestreamed demo. By letting scheduled automations continue in the same conversation, muting browser agent tabs, signing every installed Windows binary, locking down <code>.env</code> and <code>.git</code> paths across non-strict modes, and failing closed on malformed <code>mcp_allowlist</code> rules, Google keeps raising the floor on everyday agent reliability.',
+        '<strong>Explore the companion deep dive:</strong> read our 3-part series under <code>/series/antigravity-v2-38-cli-v1-5-24/part-1-what-changed-antigravity-2-38-cli-1-5-24.html</code> or test continuing automations, fail-closed allowlists, and workspace-first eviction inside the Governance Studio [SIMULATED DEMO] at <code>/labs/gemini-antigravity-v2-38-cli-studio.html</code>.',
+      ],
+      sources: [
+        {
+          role: 'Official Google Antigravity Desktop Changelog',
+          label: 'Antigravity v2.38.0: Continuing automations, account privacy toggle, and context quota indicator',
+          author: 'Google Antigravity Team',
+          date: 'December 3, 2026',
+          url: 'https://antigravity.google/docs/changelog#rel-hub-2.38.0',
+        },
+        {
+          role: 'Official GitHub Release Notes',
+          label: 'google-antigravity/antigravity-cli v1.5.24 Release Notes',
+          author: 'Google Antigravity CLI Team',
+          date: 'December 4, 2026 (06:02 UTC)',
+          url: 'https://github.com/google-antigravity/antigravity-cli/releases/tag/1.5.24',
+        },
+        {
+          role: 'Companion Official Google Developers Blog',
+          label: 'Catch token misuse with Agent Anomaly Detection',
+          author: 'Kevin Islas, Senior Software Engineer (Google Developers Blog)',
+          date: 'December 3, 2026',
+          url: 'https://developers.googleblog.com/catch-token-misuse-with-agent-anomaly-detection/',
+        },
+        {
+          role: 'Prior Day CLI Foundation Release',
+          label: 'google-antigravity/antigravity-cli v1.5.23 Release Notes',
+          author: 'Google Antigravity CLI Team',
+          date: 'December 3, 2026 (07:31 UTC)',
+          url: 'https://github.com/google-antigravity/antigravity-cli/releases/tag/1.5.23',
+        },
+      ],
+    },
+  },
   'pulse-medgemma-2': {
     id: 'pulse-medgemma-2',
     slug: 'medgemma-2',

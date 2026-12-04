@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Antigravity v2.38.0 &amp; CLI v1.5.24 Governance, Automations &amp; Remote Studio [SIMULATED DEMO] | Agile Labs</title>
+    <meta
+      name="description"
+      content="Interactive [SIMULATED DEMO] developer workbench modeling Google Antigravity App v2.38.0 and Antigravity CLI v1.5.24: simulate Same-conversation scheduled automations, Hide name and email privacy, built-in browser muting and per-site cookies, non-strict .env/.git path protection, fail-closed mcp_allowlist validation, and workspace-first customization eviction."
+    />
+    <link rel="canonical" href="https://geminipulse.com/labs/gemini-antigravity-v2-38-cli-studio.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="GeminiPulse" />
+    <meta property="og:title" content="Antigravity v2.38.0 &amp; CLI v1.5.24 Governance &amp; Remote Studio [SIMULATED DEMO]" />
+    <meta property="og:description" content="Simulate Same-conversation automations, browser tab muting, non-strict .env/.git path enforcement, fail-closed mcp_allowlist parsing, and workspace-first prompt-budget eviction." />
+    <meta property="og:url" content="https://geminipulse.com/labs/gemini-antigravity-v2-38-cli-studio.html" />
+    <meta property="og:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Antigravity v2.38.0 & CLI v1.5.24 Governance, Automations & Remote Studio [SIMULATED DEMO]",
+        "url": "https://geminipulse.com/labs/gemini-antigravity-v2-38-cli-studio.html",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "All",
+        "creator": { "@type": "Organization", "name": "Agile Labs (via GeminiPulse.com)" },
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      }
+    </script>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #07090e;
+        --surface: #111622;
+        --surface-high: #182030;
+        --border: rgba(255, 255, 255, 0.1);
+        --text: #f3f5fb;
+        --muted: #9da4b8;
+        --accent: #38bdf8;
+        --success: #34d399;
+        --warning: #fbbf24;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.6;
+        overflow-x: hidden;
+      }
+      .wrap { max-width: 1080px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+      a { color: #7dd3fc; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      .badge-sim {
+        display: inline-block;
+        font-family: ui-monospace, Menlo, monospace;
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        padding: 0.25rem 0.65rem;
+        border-radius: 9999px;
+        background: rgba(245, 158, 11, 0.15);
+        color: #fbbf24;
+        border: 1px solid rgba(245, 158, 11, 0.35);
+        text-transform: uppercase;
+      }
+      .header-title { font-size: clamp(1.55rem, 3.2vw, 2.25rem); font-weight: 800; margin: 0.6rem 0 0.3rem; line-height: 1.2; }
+      .header-sub { font-size: 1rem; color: var(--muted); margin: 0 0 1.5rem; }
+      .grid-2 {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.25rem;
+        min-inline-size: 0;
+      }
+      @media (max-width: 820px) {
+        .grid-2 { grid-template-columns: minmax(0, 1fr); }
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 1rem;
+        padding: 1.25rem;
+        min-inline-size: 0;
+      }
+      .card-title { font-size: 1.05rem; font-weight: 700; margin: 0 0 0.85rem; color: #f8fafc; }
+      .preset-btn {
+        display: block;
+        width: 100%;
+        text-align: left;
+        background: var(--surface-high);
+        border: 1px solid var(--border);
+        border-radius: 0.75rem;
+        padding: 0.75rem 0.9rem;
+        margin-bottom: 0.6rem;
+        color: var(--text);
+        cursor: pointer;
+        font-family: inherit;
+      }
+      .preset-btn.active {
+        border-color: var(--accent);
+        background: rgba(56, 189, 248, 0.12);
+      }
+      .preset-title { display: block; font-size: 0.9rem; font-weight: 600; }
+      .preset-meta { display: block; font-size: 0.78rem; color: var(--muted); margin-top: 0.15rem; }
+      select, input[type="range"] {
+        width: 100%;
+        background: var(--surface-high);
+        color: var(--text);
+        border: 1px solid var(--border);
+        border-radius: 0.6rem;
+        padding: 0.55rem 0.75rem;
+        font-size: 0.88rem;
+      }
+      .metric-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.65rem;
+        margin-bottom: 0.9rem;
+      }
+      @media (max-width: 560px) {
+        .metric-grid { grid-template-columns: minmax(0, 1fr); }
+      }
+      .metric-box {
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid var(--border);
+        border-radius: 0.7rem;
+        padding: 0.65rem 0.75rem;
+      }
+      .metric-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+      .metric-val { font-size: 0.98rem; font-weight: 700; color: var(--accent); margin-top: 0.15rem; }
+      pre {
+        margin: 0;
+        background: #090d14;
+        border: 1px solid var(--border);
+        border-radius: 0.75rem;
+        padding: 0.95rem;
+        font-family: ui-monospace, Menlo, Consolas, monospace;
+        font-size: 0.8rem;
+        line-height: 1.5;
+        color: #e2e8f0;
+        overflow-x: auto;
+        white-space: pre-wrap;
+        word-break: break-word;
+      }
+      .footer-links {
+        margin-top: 2rem;
+        padding-top: 1.25rem;
+        border-top: 1px solid var(--border);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        font-size: 0.88rem;
+        color: var(--muted);
+      }
+    </style>
+    <!-- GP-ANALYTICS-START -->
+    <meta name="gp:model" content="gemini-4-argon" />
+    <meta name="gp:effort" content="high" />
+    <meta name="gp:surface" content="interactive_lab" />
+    <meta name="gp:slug" content="gemini-antigravity-v2-38-cli-studio" />
+    <script src="/assets/pulse-analytics.js" defer></script>
+    <!-- GP-ANALYTICS-END -->
+  </head>
+  <body>
+    <div class="wrap">
+      <div style="margin-bottom: 1.25rem;">
+        <a href="/" style="font-size: 0.85rem; color: var(--muted);">&larr; Back to GeminiPulse</a>
+      </div>
+
+      <span class="badge-sim">[SIMULATED DEMO] &middot; Antigravity v2.38.0 &amp; CLI v1.5.24 Governance Lab</span>
+      <h1 class="header-title">Antigravity v2.38.0 &amp; CLI v1.5.24 Governance, Automations &amp; Remote Studio</h1>
+      <p class="header-sub">
+        Interactive client-side simulation modeling Google Antigravity App <code>v2.38.0</code> (Dec 3, 2026) and Antigravity CLI <code>v1.5.24</code> (Dec 4, 2026): inspect <code>Same conversation each run</code> scheduled automations, streamer privacy, browser auto-muting, non-strict <code>.env</code>/<code>.git</code> path enforcement, fail-closed <code>mcp_allowlist</code> validation, and workspace-first prompt-budget eviction.
+      </p>
+
+      <div class="grid-2">
+        <div class="card">
+          <h2 class="card-title">1. Select v2.38.0 / CLI v1.5.24 Policy Scenario</h2>
+          <button class="preset-btn active" data-mode="continuing-automations" type="button">
+            <span class="preset-title">Same-Conversation Automations &amp; Quota Toggle</span>
+            <span class="preset-meta">Preserves thread continuity across scheduled runs + custom command args</span>
+          </button>
+          <button class="preset-btn" data-mode="privacy-browser-controls" type="button">
+            <span class="preset-title">Hide Name/Email, Tab Auto-Mute &amp; Per-Site Cookies</span>
+            <span class="preset-meta">Streamer privacy mask + silent agent tabs + @path large-file drops</span>
+          </button>
+          <button class="preset-btn" data-mode="nonstrict-mcp-guard" type="button">
+            <span class="preset-title">Non-Strict Path Guards &amp; Fail-Closed MCP Allowlist</span>
+            <span class="preset-meta">Blocks .env/.git bypasses in default/auto modes + fails closed on bad JSON</span>
+          </button>
+          <button class="preset-btn" data-mode="remote-rex-budget" type="button">
+            <span class="preset-title">Remote Agent /voice, Rex Kitty &amp; Workspace Eviction</span>
+            <span class="preset-meta">Routes remote skills/dictation + evicts ~/.gemini before workspace rules</span>
+          </button>
+
+          <div style="margin-top: 1.1rem;">
+            <label for="run-slider" style="display: block; font-size: 0.84rem; color: var(--muted); margin-bottom: 0.4rem;">
+              Simulated Automation Runs / Customizations Loaded: <strong id="run-label" style="color: var(--text);">6 runs (18 customizations)</strong>
+            </label>
+            <input id="run-slider" type="range" min="1" max="12" value="6" />
+          </div>
+
+          <div style="margin-top: 1.1rem;">
+            <label for="code-select" style="display: block; font-size: 0.84rem; color: var(--muted); margin-bottom: 0.4rem;">
+              Code Blueprint Language
+            </label>
+            <select id="code-select">
+              <option value="policy">Enterprise mcp_allowlist &amp; Path Guard Config (JSON)</option>
+              <option value="ts">@google/genai v3.7.0 + Agent Anomaly Guardrail (TypeScript)</option>
+              <option value="cli">Antigravity CLI v1.5.24 /theme &amp; --remote-agent (Shell)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title">2. Simulated Runtime Execution &amp; Telemetry [SIMULATED DEMO]</h2>
+          <div class="metric-grid">
+            <div class="metric-box">
+              <div class="metric-label">Primary Policy</div>
+              <div class="metric-val" id="m-guard">Same Thread</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">Security / UX State</div>
+              <div class="metric-val" id="m-parity" style="color: var(--success);">0 Context Drops</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">Release Surface</div>
+              <div class="metric-val" id="m-surface">App v2.38.0</div>
+            </div>
+          </div>
+
+          <pre id="sim-log"></pre>
+
+          <h3 style="font-size: 0.9rem; margin: 1rem 0 0.5rem; color: var(--muted);">Verified Pattern Snippet</h3>
+          <pre id="code-view"></pre>
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <a href="/articles/antigravity-v2-38-cli-v1-5-24.html">Read Flagship Essay &rarr;</a>
+        <a href="/series/antigravity-v2-38-cli-v1-5-24/part-1-what-changed-antigravity-2-38-cli-1-5-24.html">3-Part Series &rarr;</a>
+        <a href="https://antigravity.google/docs/changelog#rel-hub-2.38.0" target="_blank" rel="noopener">Antigravity v2.38.0 Changelog &rarr;</a>
+        <a href="https://github.com/google-antigravity/antigravity-cli/releases/tag/1.5.24" target="_blank" rel="noopener">Antigravity CLI v1.5.24 Notes &rarr;</a>
+      </div>
+    </div>
+
+    <script>
+      const MODES = {
+        'continuing-automations': {
+          guard: 'Same Thread',
+          parity: 'Args Preserved',
+          surface: 'App v2.38.0',
+          log: (n) => `[SCHEDULED AUTOMATION] Runs in = "Same conversation each run" (Run #${n} active)
+[CUSTOM COMMAND ARGS] Saved automation schedule without overwriting custom command flags
+[QUOTA & APPEARANCE] Context/quota indicator toggle enabled on personal plan; Frost dismissal ready via Hide snow
+[MEMORY HYGIENE] Background service released finished stdout from runs #1-#${Math.max(1, n - 1)} instead of pinning in RAM`,
+        },
+        'privacy-browser-controls': {
+          guard: 'Identity Masked',
+          parity: 'Tabs Auto-Muted',
+          surface: 'App v2.38.0',
+          log: (n) => `[ACCOUNT PRIVACY] Hide name and email = ON -> masked display name, email, and avatar across UI
+[BROWSER AUDIO GUARD] Agent-opened tab muted by default; user tab auto-muted during active step #${n}
+[COOKIE HYGIENE] Settings -> Browser listed per-site cookies and cleared staging auth cookies only
+[LARGE ATTACHMENT] Oversized ${n * 12} MB local trace converted to @path mention for direct disk read`,
+        },
+        'nonstrict-mcp-guard': {
+          guard: 'Fail-Closed',
+          parity: '.env / .git Locked',
+          surface: 'CLI 1.5.24 + App 2.38',
+          log: (n) => `[NON-STRICT GUARD] Mode = accept-edits: blocked unprompted write to .env and .git/hooks (${n} checks)
+[MCP ALLOWLIST] Checked serverUrl + server_url entries; rejected malformed allowlist JSON (fail-closed)
+[PLUGIN 1.1.0] Preserved plugin MCP servers and enforced PreToolUse confirmation gates
+[WINDOWS SIGNING] Verified signed installed app binaries alongside installer for endpoint policy compliance`,
+        },
+        'remote-rex-budget': {
+          guard: 'Workspace First',
+          parity: 'Rex Kitty + SSH',
+          surface: 'CLI v1.5.24',
+          log: (n) => `[PROMPT BUDGET] ${n * 3} customizations loaded -> evicted ~/.gemini global items before workspace rules
+[REMOTE AGENT] --remote-agent routed /skills into remote workspace, personal, cloud plugin, remote, and built-in
+[REMOTE VOICE] /voice dictation active inside remote-agent session; /theme switched to tokyo-night
+[REX & SSH] Single-roundtrip SSH capability probe enabled Kitty inline images + 24-bit truecolor`,
+        },
+      };
+
+      const SNIPPETS = {
+        policy: `{
+  "mcp_allowlist": [
+    {
+      "name": "internal-cloud-docs",
+      "serverUrl": "https://mcp.internal.example/sse"
+    }
+  ],
+  "notes": [
+    "CLI v1.5.24 checks both serverUrl and server_url and fails closed if allowlist JSON is malformed.",
+    "Non-strict modes (default, accept-edits, auto) enforce .env, .git, .vscode, ~/.gemini, Ask, and force_ask."
+  ]
+}`,
+        ts: `import { GoogleGenAI } from "@google/genai";
+
+// Models Dec 3-4, 2026 Antigravity governance + Agent Anomaly Detection Token Misuse review
+const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
+
+const audit = await ai.interactions.create({
+  model: "gemini-4-neon",
+  thinking_level: "high",
+  input:
+    "Verify whether this recurring automation session uses new source artifacts or repeats recursive meta-summaries.",
+});
+
+console.log(audit.output_text);`,
+        cli: `# Live-preview or switch terminal color scheme in CLI v1.5.24
+agy
+# Inside TUI:
+/theme
+/theme tokyo-night
+
+# Remote sessions route slash commands, /skills, and /voice dictation remotely
+agy --remote-agent https://sandbox.internal.example`,
+      };
+
+      let activeMode = 'continuing-automations';
+      const guardEl = document.getElementById('m-guard');
+      const parityEl = document.getElementById('m-parity');
+      const surfaceEl = document.getElementById('m-surface');
+      const logEl = document.getElementById('sim-log');
+      const sliderEl = document.getElementById('run-slider');
+      const runLabelEl = document.getElementById('run-label');
+      const codeSelectEl = document.getElementById('code-select');
+      const codeViewEl = document.getElementById('code-view');
+
+      function render() {
+        const mode = MODES[activeMode];
+        const n = Number(sliderEl.value) || 6;
+        runLabelEl.textContent = n + ' runs (' + (n * 3) + ' customizations)';
+        guardEl.textContent = mode.guard;
+        parityEl.textContent = mode.parity;
+        surfaceEl.textContent = mode.surface;
+        logEl.textContent = mode.log(n);
+      }
+
+      document.querySelectorAll('.preset-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.preset-btn').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          activeMode = btn.dataset.mode;
+          render();
+        });
+      });
+
+      sliderEl.addEventListener('input', render);
+      codeSelectEl.addEventListener('change', () => {
+        codeViewEl.textContent = SNIPPETS[codeSelectEl.value];
+      });
+
+      codeViewEl.textContent = SNIPPETS.policy;
+      render();
+    </script>
+  </body>
+</html>
