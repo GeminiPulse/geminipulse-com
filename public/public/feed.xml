@@ -28,6 +28,30 @@
   </entry>
 
   <entry>
+    <title>Gemini API Changelog (Dec 4, 2026): Durable Implicit Caching (SSD) Extends Gemini 4 Prefix Retention up to 12 Hours at $0 Storage Fee. (Flagship Gemini Essay)</title>
+    <link href="https://geminipulse.com/articles/gemini-4-durable-implicit-caching-ssd.html" />
+    <id>https://geminipulse.com/articles/gemini-4-durable-implicit-caching-ssd.html</id>
+    <updated>2026-12-04T17:00:00.000Z</updated>
+    <summary>Gemini API enables encrypted durable implicit caching (SSD) for up to 12 hours after RAM eviction on Gemini 4 models at $0 storage fee—preserving the full 95% cached input discount across all tiers while keeping approved ZDR projects strictly RAM-only.</summary>
+  </entry>
+
+  <entry>
+    <title>Google Research: Commitment Tuning &amp; GARL Train Gemma 4 E4B Reasoning Models in One Stage Without Annotated Rationales. (Flagship Gemini Essay)</title>
+    <link href="https://geminipulse.com/articles/research-commitment-tuning-garl.html" />
+    <id>https://geminipulse.com/articles/research-commitment-tuning-garl.html</id>
+    <updated>2026-12-04T16:05:12.000Z</updated>
+    <summary>Google Research introduces J_Q commitment tuning and GARL, unifying RLVR (q=0) and log marginal likelihood (q=1) to train Gemma 4 E4B reasoning models from QA pairs alone—beating prompted GRPO by +2.8 to +29.7 majority-vote@16 points.</summary>
+  </entry>
+
+  <entry>
+    <title>Google Cloud Adds Neo4j Agent Knowledge Graph Context Layer for Gemini &amp; 10 TB/s Managed Lustre KV Caches on GKE. (Flagship Gemini Essay)</title>
+    <link href="https://geminipulse.com/articles/cloud-neo4j-agent-gke-lustre-kv.html" />
+    <id>https://geminipulse.com/articles/cloud-neo4j-agent-gke-lustre-kv.html</id>
+    <updated>2026-12-04T17:00:00.000Z</updated>
+    <summary>Google Cloud details the Neo4j Agent in Cloud Marketplace giving Gemini multi-agent workflows a pre-grounded cross-system entity graph, alongside GKE Managed Lustre (up to 10 TB/s, 80.1 PiB) for shared cluster-wide KV caches.</summary>
+  </entry>
+
+  <entry>
     <title>Medical Q&amp;A Models Break the Moment Real Patient Care Requires Checking a Chart. MedGemma 2 Rebuilds on Gemma 4 With Native FHIR Tool Calling, Grounded Citations &amp; 4 GB Offline Edge Sizing. (Flagship Gemini Essay)</title>
     <link href="https://geminipulse.com/articles/medgemma-2.html" />
     <id>https://geminipulse.com/articles/medgemma-2.html</id>
@@ -49,30 +73,6 @@
     <id>https://geminipulse.com/articles/gemini-api-mid-conversation-system-input.html</id>
     <updated>2026-12-03T18:00:00.000Z</updated>
     <summary>Gemini API Interactions API v1beta launches Mid-conversation system instructions (Public Preview) via system_input steps across gemini-4-carbon, gemini-4-neon, and gemini-4-hydrogen—updating rules and added_tools/removed_tools mid-session while preserving prompt cache prefixes.</summary>
-  </entry>
-
-  <entry>
-    <title>Google Antigravity CLI v1.5.23 Ships Adaptive Terminal Themes, ACP session/fork, Remote Agent ! Bash Mode &amp; Plugin 1.1.0 Validation. (Flagship Gemini Essay)</title>
-    <link href="https://geminipulse.com/articles/antigravity-cli-v1-5-23.html" />
-    <id>https://geminipulse.com/articles/antigravity-cli-v1-5-23.html</id>
-    <updated>2026-12-03T07:31:12.000Z</updated>
-    <summary>Google Antigravity CLI (agy) v1.5.23 adds adaptive Light/Dark color schemes, standard ACP session/fork conversation branching in agy acp, ! bash execution inside --remote-agent sandboxes, Agent Plugins 1.1.0 mcp.json and hooks.json validation, YAML rule summaries, single-call Ask rule scoping, and 6 Remote Control browser upgrades.</summary>
-  </entry>
-
-  <entry>
-    <title>Google Releases ADK Python v2.16.0: GroundingPlugin, GridSearchAgentOptimizer, GeminiDecisionsClassifier &amp; google-genai 3.x Support. (Flagship Gemini Essay)</title>
-    <link href="https://geminipulse.com/articles/adk-python-v2-16-0.html" />
-    <id>https://geminipulse.com/articles/adk-python-v2-16-0.html</id>
-    <updated>2026-12-03T19:30:36.000Z</updated>
-    <summary>google/adk-python v2.16.0 adds GroundingPlugin session-fact verification, multi-objective GridSearchAgentOptimizer parameter sweeps, GeminiDecisionsClassifier workflow routing, load_skill_from_markdown, stable EventarcToolset, google-genai 3.x compatibility, in-place Workflow child retries, and A2A/remote sandbox hardening.</summary>
-  </entry>
-
-  <entry>
-    <title>Google Developers Blog: Agent Anomaly Detection Adds Token Misuse Detector to Catch Runaway Loops With Zero Power-User False Positives. (Flagship Gemini Essay)</title>
-    <link href="https://geminipulse.com/articles/agent-anomaly-token-misuse.html" />
-    <id>https://geminipulse.com/articles/agent-anomaly-token-misuse.html</id>
-    <updated>2026-12-03T21:00:00.000Z</updated>
-    <summary>Google introduces the Token Misuse detector in Agent Anomaly Detection (Private Preview for ADK 2.1.0+ agents on Gemini Enterprise Agent Platform), using a two-stage background pipeline (~2 min behind session, zero added latency) to detect Token Spikes, Recursive Meta-Summaries, and Infinite Loops—lifting runaway-abuse recall from 29% to 76% and precision from 94% to 98% with 0 false positives on honest power users.</summary>
   </entry>
 
   <entry>
