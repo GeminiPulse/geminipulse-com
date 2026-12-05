@@ -1,10 +1,10 @@
 {
-  "buildId": "v2.0.143",
-  "buildNumber": 143,
+  "buildId": "v2.0.144",
+  "buildNumber": 144,
   "branch": "v2.0",
-  "parentSha": "076648f",
-  "builtAtUtc": "2026-12-05T13:51:11.695Z",
-  "builtAtEdt": "Dec 05, 2026, 08:51:11 EST",
+  "parentSha": "e9b5b34",
+  "builtAtUtc": "2026-12-05T22:49:13.004Z",
+  "builtAtEdt": "Dec 05, 2026, 17:49:13 EST",
   "ga4MeasurementId": "G-1BWMQWZJQ5 (Active Sitewide — Static + SPA, Model/Effort Provenance, Bot-Filtered)",
   "lighthouseDesktop": "100 / 100 / 100 / 100",
   "lighthouseMobile": "99 / 100 / 100 / 100"

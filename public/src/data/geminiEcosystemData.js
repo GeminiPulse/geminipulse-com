@@ -246,6 +246,21 @@ export const PULSE_INTELLIGENCE_FEED = [
     groundedBy: 'Official Google Developers Blog (Dec 3, 2026)',
   },
   {
+    id: 'pulse-antigravity-duodiscover-codebase-optimization',
+    title: 'Google Antigravity & Research: /teamwork Autonomous Codebase Optimization Hits 2.69x TPU Kernels, -55.1% Borg Interruptions & +5.0% DPC4',
+    tldr: 'Published December 3, 2026 (17:00 UTC): Google Antigravity and Google Research detail DuoDiscover-backed codebase optimization in /teamwork—delivering up to 2.69x speedups on DeepSeek-V4 Pallas TPU kernels, cutting simulated Borg TPU interruptions by 55.1%, and beating prior AlphaEvolve and human DPC4 CPU prefetchers (+5.0% in 9.6 days).',
+    summary:
+      'Published December 3, 2026 (17:00 UTC) on the official Google Antigravity Blog (`antigravity.google/blog/autonomous-codebase-optimization-with-teamwork`, The Antigravity & Google Research Team), based on the `DuoDiscover` paper and rolling out in Google Antigravity `/teamwork`: (1) DeepSeek-V4 Pallas TPU Kernels (4 in open-source `vLLM TPU-Inference`): Gemini Carbon achieved a 1.97x geometric-mean speedup (208 agents, 33,195 LLM calls, 5.14B prompt tokens at 48.4% cache hit, 59.6M output tokens, $12,305 API cost), while faster, cheaper Gemini Hydrogen achieved 2.10x geometric mean for $8,826 (334 agents, 163,797 LLM calls, 26.23B prompt tokens at 85.7% cache hit, 202.1M output tokens), reaching 2.69x on Masked Dense MLA, 2.31x on Sparse MLA, 2.11x on MLA, 1.85x on MLA SWA, and 1.76x on Streamindex TopK; (2) Borg C++ Cluster Scheduler (offline production trace replays under review): cuts TPU colocation interruptions per chip-hour by 55.1% (2.23x) across 15 C++ files, reduces TPU colocation scheduler CPU by 71.3% (3.49x, +27.1% throughput) across 24 files, and boosts core host scheduler throughput by +37.3% (+34.3% tasks/pass, 1.56x less CPU) across 26 files; (3) DPC4 CPU Data Prefetcher: Gemini Carbon reaches +5.0% geometric-mean speedup in 9.6 days across 2,244 graded candidates, beating human BertiGO (+3.5%) and AlphaEvolve-based ArchAgent v2 (+3.8% across >40 days and >12,000 candidates); and (4) Two-Loop Clean-Room Trust Architecture: workers co-discover Amdahl/roofline targets and 20x to 50x faster local yardsticks screening >80% of edits in seconds, while an isolated Evaluator verifies allowlisted diffs on a pristine baseline branch using Kendall tau (>= 0.5) statistical fidelity checks (catching >40% yardstick drift) before an independent Victory Auditor signs off.',
+    category: 'Antigravity /teamwork & Research',
+    tag: 'DuoDiscover /teamwork',
+    modelBadge: 'Antigravity DuoDiscover',
+    impactScore: '9.8 / 10',
+    date: '2026-12-03T17:00:00Z',
+    sourceLabel: 'Official Google Antigravity Blog: Autonomous Codebase Optimization (Dec 3, 2026)',
+    sourceUrl: 'https://antigravity.google/blog/autonomous-codebase-optimization-with-teamwork',
+    groundedBy: 'Official Google Antigravity & Google Research Blog (Dec 3, 2026 17:00 UTC)',
+  },
+  {
     id: 'pulse-cloud-alloydb-scann-gke-5000-codemender',
     title: 'Google Cloud Ships AlloyDB ScaNN 24x Vector Compression, 5,000-Node GKE Scaling Under 5 Min & CodeMender v0.25.0 Sandbox Hardening',
     tldr: 'Published December 2–3, 2026: Google Cloud details AlloyDB ScaNN in-database PCA + SQ8 compression (cutting 1B 1536-dim vector index RAM 24x from 5.59 TB to 238 GB at <=51 ms P95), GKE self-service 5,000-node scaling in <=5 minutes, state-health Gemini workflows, and CodeMender v0.25.0.',
@@ -7309,11 +7324,28 @@ export const GET_STARTED_WITH_GEMINI_TRACKS = [
 
 export const GEMINI_VIDEO_SHOWCASE = [
   {
+    id: 'vid-ai-with-surya-antigravity-rate-limit-5-fixes',
+    videoId: 'Xj8qsdO79SU',
+    featuredOfTheDay: true,
+    category: 'Gemini Caching & Antigravity Quota',
+    badge: 'FEATURED VIDEO OF THE DAY • CREATOR GUIDE',
+    title: 'Google Antigravity Rate Limit? 5 Fixes That Saved Me 4X',
+    creatorName: 'AI with Surya',
+    creatorHandle: '@suryakunju',
+    creatorUrl: 'https://www.youtube.com/@suryakunju',
+    watchUrl: 'https://www.youtube.com/watch?v=Xj8qsdO79SU',
+    thumbnailUrl: 'https://i.ytimg.com/vi/Xj8qsdO79SU/hqdefault.jpg',
+    geminiSummary:
+      'Published December 5, 2026 (01:00 UTC, 703s, 28.2K+ views) by AI with Surya (@suryakunju)—compares two identical Google Antigravity builds showing a 4X quota gap, breaking down why full chat histories re-send on every turn, how Gemini prompt caching cuts cached input costs by 95%, and 5 practical rules spanning /usage, /context, /effort, @files, /btw, /compact with focus, Orchestrator model routing, and GEMINI.md hygiene.',
+    whyFeatured:
+      'Verified HTTP 200 oEmbed Dec 5 creator engineering breakdown (11m 43s, 28.2K+ views) turning Gemini context caching rules, /context, /effort, and Orchestrator workflows into a 4X quota reduction.',
+  },
+  {
     id: 'vid-google-cloud-tech-generative-ui-a2ui',
     videoId: 'gHULwPDLQrI',
-    featuredOfTheDay: true,
+    featuredOfTheDay: false,
     category: 'Generative UI & A2UI Protocol',
-    badge: 'FEATURED VIDEO OF THE DAY • GOOGLE CLOUD TECH',
+    badge: 'OFFICIAL GOOGLE CLOUD TECH • DEC 4, 2026',
     title: 'Generative UI with A2UI',
     creatorName: 'Google Cloud Tech',
     creatorHandle: '@googlecloudtech',
