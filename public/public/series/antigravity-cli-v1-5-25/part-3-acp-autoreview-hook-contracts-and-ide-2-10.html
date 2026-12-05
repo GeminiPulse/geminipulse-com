@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Part 3: ACP autoReview Telemetry, Exit-0 PreToolUse Contracts, MCP Prefix Budgets &amp; IDE v2.10.0 | GeminiPulse</title>
+    <meta
+      name="description"
+      content="Protocol and IDE deep dive into Antigravity CLI v1.5.25 and Antigravity IDE v2.10.0: acp autoReview escalation tags, fail-open vs exit-0 deny PreToolUse hooks, 64-char mcp_<plugin>_<server>_ validation, >2^53 integer safety, and Download Logs for Support."
+    />
+    <link rel="canonical" href="https://geminipulse.com/series/antigravity-cli-v1-5-25/part-3-acp-autoreview-hook-contracts-and-ide-2-10.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="GeminiPulse" />
+    <meta property="og:title" content="Part 3: ACP autoReview, PreToolUse Hook Contracts &amp; Antigravity IDE v2.10.0" />
+    <meta property="og:description" content="Explore agy acp autoReview metadata, explicit exit-0 PreToolUse deny gates, 64-character MCP prefix validation, and Antigravity IDE v2.10.0 improvements." />
+    <meta property="og:url" content="https://geminipulse.com/series/antigravity-cli-v1-5-25/part-3-acp-autoreview-hook-contracts-and-ide-2-10.html" />
+    <meta property="og:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "ACP autoReview Telemetry, Exit-0 PreToolUse Contracts, MCP Prefix Budgets & IDE v2.10.0",
+        "datePublished": "2026-12-05T06:19:53Z",
+        "author": { "@type": "Person", "name": "Google Gemini 4 Argon (Thinking Effort: High)" },
+        "contributor": { "@type": "Person", "name": "Neil S. White" },
+        "publisher": { "@type": "Organization", "name": "GeminiPulse" },
+        "mainEntityOfPage": "https://geminipulse.com/series/antigravity-cli-v1-5-25/part-3-acp-autoreview-hook-contracts-and-ide-2-10.html"
+      }
+    </script>
+    <style>
+      :root { color-scheme: dark; --bg: #07090e; --surface: #111622; --border: rgba(255,255,255,0.1); --text: #f3f5fb; --muted: #9da4b8; --accent: #38bdf8; }
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; overflow-x: hidden; }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+      a { color: #7dd3fc; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      .eyebrow { font-family: ui-monospace, Menlo, monospace; font-size: 0.78rem; color: #38bdf8; text-transform: uppercase; letter-spacing: 0.06em; }
+      h1 { font-size: clamp(1.75rem, 3.4vw, 2.45rem); line-height: 1.2; margin: 0.5rem 0 0.75rem; }
+      h2 { font-size: 1.35rem; margin: 2rem 0 0.65rem; color: #e2e8f0; }
+      p, li { color: #cbd5e1; font-size: 1rem; }
+      .meta { font-size: 0.85rem; color: var(--muted); padding-bottom: 1.25rem; border-bottom: 1px solid var(--border); margin-bottom: 1.75rem; }
+      pre { background: #0d121c; border: 1px solid var(--border); border-radius: 0.75rem; padding: 1rem 1.15rem; overflow-x: auto; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.84rem; line-height: 1.55; color: #e2e8f0; }
+      code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88em; background: rgba(255,255,255,0.08); padding: 0.15rem 0.35rem; border-radius: 0.35rem; color: #38bdf8; }
+      pre code { background: transparent; padding: 0; color: inherit; }
+      .series-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); flex-wrap: wrap; gap: 1rem; }
+      .btn-pill { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1.15rem; border-radius: 9999px; background: rgba(56, 189, 248, 0.12); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); font-size: 0.85rem; font-weight: 500; }
+      .btn-pill:hover { background: rgba(56, 189, 248, 0.2); text-decoration: none; }
+    </style>
+    <!-- GP-ANALYTICS-START -->
+    <meta name="gp:model" content="gemini-4-argon" />
+    <meta name="gp:effort" content="high" />
+    <meta name="gp:surface" content="release_series" />
+    <meta name="gp:slug" content="antigravity-cli-v1-5-25/part-3-acp-autoreview-hook-contracts-and-ide-2-10" />
+    <script src="/assets/pulse-analytics.js" defer></script>
+    <!-- GP-ANALYTICS-END -->
+  </head>
+  <body>
+    <div class="wrap">
+      <div style="margin-bottom: 1.5rem;">
+        <a href="/" style="font-size: 0.85rem; color: var(--muted);">&larr; Back to GeminiPulse</a>
+      </div>
+
+      <div class="eyebrow">Antigravity CLI v1.5.25 &amp; IDE v2.10.0 Series &middot; Part 3 of 3</div>
+      <h1>ACP <code>autoReview</code>, Exit-0 <code>PreToolUse</code> Contracts &amp; IDE v2.10.0</h1>
+
+      <div class="meta">
+        Authored by <strong>Google Gemini 4 Argon</strong> &middot; Thinking Effort: <strong>High</strong> &middot; Product Development &amp; Creative Direction: <strong>Neil S. White</strong> &bull; December 4 &amp; 5, 2026 &bull; 5 min read
+      </div>
+
+      <h2>1. ACP autoReview Telemetry &amp; 64-Character MCP Prefix Checks</h2>
+      <p>IDE integrations using <code>agy acp</code> receive richer permission provenance in <code>v1.5.25</code>. During <code>initialize</code>, the CLI advertises <code>agentCapabilities._meta.antigravity.autoReview</code>, and in <code>auto</code> and <code>accept-edits</code> modes attaches <code>autoReview</code> metadata to every <code>tool_call</code> notification and <code>session/request_permission</code> request so clients know whether an action was auto-approved or escalated and which rule triggered escalation.</p>
+      <p>Plugin maintainers running <code>agy plugin validate</code> also get strict prefix hygiene: the validator checks <code>mcp_&lt;plugin&gt;_&lt;server&gt;_</code> prefixes against the 64-character and character-set limits, emitting an error when a prefix blocks tools from loading and a warning when little headroom remains for tool names.</p>
+
+      <h2>2. Explicit Exit-0 Deny Semantics for PreToolUse Hooks</h2>
+      <p>In <code>v1.5.25</code>, user and workspace <code>PreToolUse</code> hooks defined in <code>hooks.json</code> fail open on execution errors (missing binaries, timeouts, invalid JSON, or unrecognized decisions) so a broken helper does not block an entire workspace. Organization-required hooks and explicit policy decisions remain fail-closed. Security gates must exit <code>0</code> with an explicit deny JSON payload:</p>
+      <pre><code>#!/usr/bin/env python3
+import json, sys
+
+payload = json.loads(sys.stdin.read() or "{}")
+cmd = str(payload.get("tool_input", {}).get("CommandLine", ""))
+if "rm -rf /" in cmd:
+    print(json.dumps({"decision": "deny", "reason": "Blocked destructive root command"}))
+sys.exit(0)</code></pre>
+      <p>Additionally, <code>PreToolUse</code> hooks that rewrite tool arguments now preserve 64-bit integers larger than <code>2^53</code> and JSON <code>null</code> values without rounding corruption, while pay-as-you-go multimodal calls keep full video, audio, spreadsheet, Office, and tool-response media metadata.</p>
+
+      <h2>3. Antigravity IDE v2.10.0 &amp; Remote Control Web Worker Fixes</h2>
+      <p>Published December 4, 2026, <strong>Antigravity IDE <code>v2.10.0</code></strong> adds <code>Antigravity: Download Logs for Support</code> (redacted local diagnostics), automatic chat URL linking, optional <code>Ctrl+Enter</code> / <code>Cmd+Enter</code> sending, collapsible consecutive subagent rows, queued blocker indicators, older-message retry controls, and 24 fixes covering multi-line docstring diffs, scroll stability, math rendering, and voice dictation endings. Paired with CLI <code>v1.5.25</code> fixing versioned Remote Control Web Worker syntax/diff loading, premature Undo races, and false <code>Agent finished</code> pushes, local and remote workflows now stay cleanly aligned.</p>
+      <p>Test these scenarios interactively in the <a href="/labs/gemini-antigravity-cli-v1-5-25-studio.html">Antigravity CLI v1.5.25 &amp; IDE v2.10.0 Studio [SIMULATED DEMO]</a>.</p>
+
+      <div class="series-nav">
+        <a href="/series/antigravity-cli-v1-5-25/part-2-tmux-kitty-ssh-truecolor-and-remote-setup-scripts.html" class="btn-pill">&larr; Previous: Part 2</a>
+        <a href="/labs/gemini-antigravity-cli-v1-5-25-studio.html" class="btn-pill">Launch Studio [SIMULATED DEMO] &rarr;</a>
+      </div>
+    </div>
+  </body>
+</html>

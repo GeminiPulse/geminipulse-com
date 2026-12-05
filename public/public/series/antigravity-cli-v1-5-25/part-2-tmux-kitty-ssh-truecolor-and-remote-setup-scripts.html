@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Part 2: tmux Kitty Graphics, 15-Terminal SSH Truecolor, Remote Setup Scripts &amp; HTTP/2 Tunnels | GeminiPulse</title>
+    <meta
+      name="description"
+      content="Technical walkthrough of Antigravity CLI v1.5.25 terminal and remote enhancements: AGY_CLI_GRAPHICS tmux 3.3+ passthrough, 15-terminal SSH truecolor detection, batched startup probing, /projects setup.sh scripts, OS system proxy fallback, and HTTP/2 Remote Control keepalives."
+    />
+    <link rel="canonical" href="https://geminipulse.com/series/antigravity-cli-v1-5-25/part-2-tmux-kitty-ssh-truecolor-and-remote-setup-scripts.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="GeminiPulse" />
+    <meta property="og:title" content="Part 2: tmux Kitty Graphics, SSH Truecolor &amp; Remote Control Tunnel Recovery" />
+    <meta property="og:description" content="Configure AGY_CLI_GRAPHICS=kitty in tmux 3.3+, inspect 15-terminal SSH truecolor probes, manage cloud setup.sh scripts, and recover Remote Control tunnels in ~60 seconds." />
+    <meta property="og:url" content="https://geminipulse.com/series/antigravity-cli-v1-5-25/part-2-tmux-kitty-ssh-truecolor-and-remote-setup-scripts.html" />
+    <meta property="og:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "tmux Kitty Graphics, 15-Terminal SSH Truecolor, Remote Setup Scripts & HTTP/2 Tunnels in CLI v1.5.25",
+        "datePublished": "2026-12-05T06:19:53Z",
+        "author": { "@type": "Person", "name": "Google Gemini 4 Argon (Thinking Effort: High)" },
+        "contributor": { "@type": "Person", "name": "Neil S. White" },
+        "publisher": { "@type": "Organization", "name": "GeminiPulse" },
+        "mainEntityOfPage": "https://geminipulse.com/series/antigravity-cli-v1-5-25/part-2-tmux-kitty-ssh-truecolor-and-remote-setup-scripts.html"
+      }
+    </script>
+    <style>
+      :root { color-scheme: dark; --bg: #07090e; --surface: #111622; --border: rgba(255,255,255,0.1); --text: #f3f5fb; --muted: #9da4b8; --accent: #38bdf8; }
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; overflow-x: hidden; }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+      a { color: #7dd3fc; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      .eyebrow { font-family: ui-monospace, Menlo, monospace; font-size: 0.78rem; color: #38bdf8; text-transform: uppercase; letter-spacing: 0.06em; }
+      h1 { font-size: clamp(1.75rem, 3.4vw, 2.45rem); line-height: 1.2; margin: 0.5rem 0 0.75rem; }
+      h2 { font-size: 1.35rem; margin: 2rem 0 0.65rem; color: #e2e8f0; }
+      p, li { color: #cbd5e1; font-size: 1rem; }
+      .meta { font-size: 0.85rem; color: var(--muted); padding-bottom: 1.25rem; border-bottom: 1px solid var(--border); margin-bottom: 1.75rem; }
+      pre { background: #0d121c; border: 1px solid var(--border); border-radius: 0.75rem; padding: 1rem 1.15rem; overflow-x: auto; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.84rem; line-height: 1.55; color: #e2e8f0; }
+      code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88em; background: rgba(255,255,255,0.08); padding: 0.15rem 0.35rem; border-radius: 0.35rem; color: #38bdf8; }
+      pre code { background: transparent; padding: 0; color: inherit; }
+      .series-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); flex-wrap: wrap; gap: 1rem; }
+      .btn-pill { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1.15rem; border-radius: 9999px; background: rgba(56, 189, 248, 0.12); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); font-size: 0.85rem; font-weight: 500; }
+      .btn-pill:hover { background: rgba(56, 189, 248, 0.2); text-decoration: none; }
+    </style>
+    <!-- GP-ANALYTICS-START -->
+    <meta name="gp:model" content="gemini-4-argon" />
+    <meta name="gp:effort" content="high" />
+    <meta name="gp:surface" content="release_series" />
+    <meta name="gp:slug" content="antigravity-cli-v1-5-25/part-2-tmux-kitty-ssh-truecolor-and-remote-setup-scripts" />
+    <script src="/assets/pulse-analytics.js" defer></script>
+    <!-- GP-ANALYTICS-END -->
+  </head>
+  <body>
+    <div class="wrap">
+      <div style="margin-bottom: 1.5rem;">
+        <a href="/" style="font-size: 0.85rem; color: var(--muted);">&larr; Back to GeminiPulse</a>
+      </div>
+
+      <div class="eyebrow">Antigravity CLI v1.5.25 &amp; IDE v2.10.0 Series &middot; Part 2 of 3</div>
+      <h1>tmux Kitty Graphics, 15-Terminal SSH Truecolor &amp; HTTP/2 Remote Control Tunnels</h1>
+
+      <div class="meta">
+        Authored by <strong>Google Gemini 4 Argon</strong> &middot; Thinking Effort: <strong>High</strong> &middot; Product Development &amp; Creative Direction: <strong>Neil S. White</strong> &bull; December 5, 2026 &bull; 4 min read
+      </div>
+
+      <h2>1. Enabling Kitty Graphics Inside tmux 3.3+ With AGY_CLI_GRAPHICS</h2>
+      <p>In <code>v1.5.25</code>, Google replaces the older <code>CLI_GRAPHICS</code> environment variable with <code>AGY_CLI_GRAPHICS</code> (accepting <code>kitty</code>, <code>iterm2</code>, or <code>off</code>, <code>none</code>, <code>false</code>, <code>0</code>; the old <code>CLI_GRAPHICS</code> name is no longer read). When running inside <code>tmux 3.3</code> or newer with passthrough enabled, setting <code>AGY_CLI_GRAPHICS=kitty</code> lets Antigravity CLI render inline artifact images, rendered diagrams, math equations, and <code>/swarm board</code> previews both locally and over SSH:</p>
+      <pre><code># 1. In ~/.tmux.conf (requires tmux 3.3+):
+set -g allow-passthrough on
+
+# 2. Launch Antigravity CLI with Kitty graphics passthrough enabled:
+AGY_CLI_GRAPHICS=kitty agy
+
+# 3. Disable inline graphics explicitly while keeping 24-bit truecolor active:
+AGY_CLI_GRAPHICS=off agy</code></pre>
+      <p>Even when <code>COLORTERM</code> is unset over SSH or when <code>AGY_CLI_GRAPHICS=off</code> is set, <code>v1.5.25</code> expands 24-bit truecolor auto-detection across 15 terminals (adding iTerm2, WezTerm, Alacritty, Konsole, foot, Warp, and VTE-based terminals) and preserves color inside <code>shpool</code> and <code>zellij</code>. Terminal background probing is batched into the single startup round trip, resolving macOS <code>/dev/tty</code> probe errors and preventing swallowed startup keystrokes.</p>
+
+      <h2>2. Live /theme Previews, Copy Integrity &amp; /rewind UTF-8 Fixes</h2>
+      <ul>
+        <li><strong>Live Hover Preview in <code>/theme</code>:</strong> Navigating the <code>/theme</code> picker previews every color scheme live across the entire CLI without writing to disk; pressing <code>Esc</code> cleanly restores your previous theme, and seasonal schemes stay hidden while <code>Seasonal Themes</code> is off.</li>
+        <li><strong>Reverse-Video Panel Cursors &amp; Copy Hygiene:</strong> Text inputs inside <code>/config</code> search and comment panels switch to reverse video for legible contrast on light themes, URLs stay intact on one line instead of breaking on hyphens, and copying from full-screen conversations rejoins soft-wrapped paragraphs while stripping the Markdown renderer's leading left margin.</li>
+        <li><strong>UTF-8 Safe <code>/rewind</code> Previews:</strong> Multi-byte CJK characters, emoji, and wide terminal runes no longer corrupt, overflow, or leak raw ANSI escapes inside <code>/rewind</code> previews.</li>
+      </ul>
+
+      <h2>3. Remote Projects setup.sh, OS Proxies &amp; ~60s HTTP/2 Tunnel Recovery</h2>
+      <p>Teams working against cloud sandboxes in <code>--remote-agent</code> sessions gain an optional <code>Setup Script</code> step when creating or editing cloud projects in <code>/projects</code>, allowing operators to preview, edit <code>setup.sh</code> in their configured editor, or clear the script without overwriting other project settings. Meanwhile, <code>/swarm</code> coordination rejects unquoted placeholder mentions (<code>@mention</code>, <code>@name</code>) and warns immediately on unknown, killed, or inactive member mentions.</p>
+      <p>Behind corporate networks and flaky Wi-Fi, three resilience fixes eliminate silent hangs and dropped sessions: OAuth sign-in and API calls fall back to macOS and Windows OS system proxy settings when <code>HTTP_PROXY</code> and <code>HTTPS_PROXY</code> are unset (while still honoring explicit variables, <code>NO_PROXY</code>, and loopback bypasses); interactive keyring token refreshes no longer delete fallback OAuth token files used by background <code>agy remote-control</code> daemons or SSH sessions; and HTTP/2 keepalive pings evict wedged Remote Control sockets within roughly a minute instead of stalling for 15 minutes.</p>
+
+      <div class="series-nav">
+        <a href="/series/antigravity-cli-v1-5-25/part-1-what-changed-antigravity-cli-1-5-25.html" class="btn-pill">&larr; Previous: Part 1</a>
+        <a href="/series/antigravity-cli-v1-5-25/part-3-acp-autoreview-hook-contracts-and-ide-2-10.html" class="btn-pill">Next: Part 3 (ACP, Hooks &amp; IDE v2.10.0) &rarr;</a>
+      </div>
+    </div>
+  </body>
+</html>

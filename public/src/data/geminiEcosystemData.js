@@ -24,6 +24,40 @@ export const PULSE_INTELLIGENCE_FEED = [
     labLabel: 'Neon Studio [DEMO] →',
   },
   {
+    id: 'pulse-antigravity-cli-v1-5-25',
+    title: 'Google Releases Antigravity CLI v1.5.25: tmux Kitty Graphics, ACP autoReview Telemetry, Setup Scripts & Fail-Open PreToolUse Semantics',
+    tldr: 'Released December 5, 2026 (06:19 UTC): Official Google Antigravity CLI v1.5.25 ships opt-in Kitty graphics inside tmux 3.3+ via AGY_CLI_GRAPHICS, /projects setup.sh scripts for --remote-agent clouds, acp autoReview escalation metadata, fail-open PreToolUse user hooks (exit 0 deny), 15-terminal SSH 24-bit color, live /theme previews, 64-char MCP tool-prefix validation, /swarm mention hygiene, and HTTP/2 Remote Control tunnel recovery.',
+    summary:
+      'Published December 5, 2026 (06:19:53 UTC) on GitHub (github.com/google-antigravity/antigravity-cli/releases/tag/1.5.25) across 31 enhancements and fixes: (1) Terminal Rendering & tmux Passthrough: adds opt-in Kitty graphics protocol passthrough inside tmux 3.3+ (set -g allow-passthrough on) via AGY_CLI_GRAPHICS=kitty (replacing the retired CLI_GRAPHICS variable) to render inline artifact images, diagrams, math, and /swarm board previews locally or over SSH, expands 24-bit truecolor detection (when COLORTERM is unset) to 15 terminals including iTerm2, WezTerm, Alacritty, Konsole, foot, Warp, and VTE even inside shpool and zellij, batches background probing into one startup round trip, and adds live hover previews to /theme without touching disk until confirmed; (2) Remote Agents, ACP & Hook Contracts: adds an optional setup.sh Setup Script step in /projects for --remote-agent clouds, advertises agentCapabilities._meta.antigravity.autoReview metadata on agy acp tool_call and session/request_permission events in auto and accept-edits modes, switches user/workspace PreToolUse hooks in hooks.json to fail open on execution errors while keeping explicit policy decisions (exit 0 with {"decision": "deny"}) and organization-required hooks fail-closed, validates 64-character mcp_<plugin>_<server>_ tool prefixes in agy plugin validate, rejects unquoted /swarm placeholder mentions, and preserves pay-as-you-go multimodal media metadata; and (3) Proxy, Keyring & Remote Control Hardening: falls back to OS system proxy settings on macOS and Windows when HTTP_PROXY/HTTPS_PROXY are unset, stops interactive keyring refreshes from deleting fallback OAuth token files used by background daemons and SSH sessions, enables HTTP/2 keepalive pings so Remote Control tunnels recover within about a minute, and fixes Remote Control Web Worker syntax highlighting, diffing, Undo race guards, and pre-tool >2^53 integer preservation.',
+    category: 'Antigravity App & CLI',
+    tag: 'CLI v1.5.25',
+    modelBadge: 'Antigravity CLI 1.5.25',
+    impactScore: '9.9 / 10',
+    date: '2026-12-05T06:19:53Z',
+    sourceLabel: 'GitHub Official Release: google-antigravity/antigravity-cli v1.5.25 (Dec 5, 2026)',
+    sourceUrl: 'https://github.com/google-antigravity/antigravity-cli/releases/tag/1.5.25',
+    groundedBy: 'Official Google GitHub Release: google-antigravity/antigravity-cli v1.5.25 (Dec 5, 2026 06:19:53Z)',
+    seriesUrl: '/series/antigravity-cli-v1-5-25/part-1-what-changed-antigravity-cli-1-5-25.html',
+    seriesLabel: '3-Part Series →',
+    labUrl: '/labs/gemini-antigravity-cli-v1-5-25-studio.html',
+    labLabel: 'CLI v1.5.25 Studio [DEMO] →',
+  },
+  {
+    id: 'pulse-antigravity-ide-v2-10-0',
+    title: 'Google Antigravity IDE v2.10.0 Ships Support Diagnostics Archives, Ctrl+Enter Send, Subagent Grouping & 24 Chat/Diff Fixes',
+    tldr: 'Published December 4, 2026: Antigravity IDE v2.10.0 adds Antigravity: Download Logs for Support (redacted diagnostics archive), automatic chat URL linking, an optional Ctrl+Enter / Cmd+Enter send shortcut, collapsible consecutive subagent launch grouping, queued message blocker indicators, older-message retry controls, and 24 UI, inline-diff, math, and voice dictation fixes.',
+    summary:
+      'Published December 4, 2026 in the official Google Antigravity Changelog (antigravity.google/docs/changelog#rel-ide-2.10.0) with 6 improvements and 24 fixes: introduces the Antigravity: Download Logs for Support command to save a local redacted diagnostics archive (including chat interface logs), adds automatic URL linking inside the chat input and sent messages, adds an optional Ctrl+Enter / Cmd+Enter send shortcut so Enter inserts newlines cleanly, groups consecutive subagent launches into a single collapsible conversation row, surfaces specific blockers (such as running tasks) on queued message cards, adds loading/error retry states for older messages in long conversations, and resolves 24 reliability issues spanning multi-line docstring inline-diff syntax highlighting, scroll bouncing and approval scroll jumps, dollar-sign and labeled math rendering, voice dictation cutoff endings, code-copy blank-line preservation, and narrow-sidebar Accept all / Reject all layout clipping.',
+    category: 'Antigravity IDE Extensions',
+    tag: 'Antigravity IDE v2.10.0',
+    modelBadge: 'Antigravity IDE 2.10',
+    impactScore: '9.4 / 10',
+    date: '2026-12-04T21:00:00Z',
+    sourceLabel: 'Official Google Antigravity IDE Changelog v2.10.0 (Dec 4, 2026)',
+    sourceUrl: 'https://antigravity.google/docs/changelog#rel-ide-2.10.0',
+    groundedBy: 'Official Google Antigravity Changelog: Antigravity IDE v2.10.0 (Dec 4, 2026)',
+  },
+  {
     id: 'pulse-gemini-api-cli-v0-6-0',
     title: 'Google Releases gemini-api-cli v0.6.0: SystemInputStep, Streaming Function Args, Agent Templates & Canonical Env Runtime Events',
     tldr: 'Released December 4, 2026 (19:57 UTC): Official Google CLI google-gemini/gemini-api-cli v0.6.0 ships SystemInputStep for mid-conversation Interactions updates, stream_function_call_arguments on GenerationConfig, client.agents.templates CRUD plus agents.update, canonical interaction.requires_reconnection environment runtime events, and unframed SSE error reporting with agentic video hints.',
@@ -2491,6 +2525,41 @@ export const GEMINI_MODEL_MATRIX = [
 
 export const STUDIO_LAB_BLUEPRINTS = [
   {
+    id: 'lab-gemini-antigravity-cli-v1-5-25-studio',
+    title: 'Antigravity CLI v1.5.25 & IDE v2.10.0 Terminal, ACP & Hook Contract Studio [SIMULATED DEMO]',
+    badge: 'Dec 5, 2026 CLI 1.5.25 + IDE 2.10',
+    model: 'gemini-4-argon',
+    href: '/labs/gemini-antigravity-cli-v1-5-25-studio.html',
+    description:
+      'Interactive workbench modeling Google Antigravity CLI v1.5.25 (Dec 5, 2026) and Antigravity IDE v2.10.0 (Dec 4, 2026): simulate AGY_CLI_GRAPHICS tmux 3.3+ Kitty passthrough, 15-terminal SSH truecolor probes, ACP autoReview escalation metadata, fail-open vs exit-0 deny PreToolUse hooks, 64-character MCP prefix validation, and HTTP/2 Remote Control keepalive recovery.',
+    prompt:
+      'Simulate Antigravity CLI v1.5.25 tmux Kitty graphics passthrough, ACP autoReview escalation telemetry, and PreToolUse fail-open vs explicit exit-0 deny hook contracts.',
+    tsCode: `import { GoogleGenAI } from "@google/genai";
+
+// Audit PreToolUse hooks & ACP autoReview escalation logs with Gemini 4 Neon
+const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
+const review = await ai.interactions.create({
+  model: "gemini-4-neon",
+  thinking_level: "high",
+  input: "Verify that safety-gate PreToolUse hooks exit 0 with {\\"decision\\": \\"deny\\"} instead of relying on non-zero execution errors.",
+});
+console.log(review.output_text);`,
+    pyCode: `import json, sys
+
+# Explicit fail-closed safety gate compliant with Antigravity CLI v1.5.25
+payload = json.loads(sys.stdin.read() or "{}")
+cmd = str(payload.get("tool_input", {}).get("CommandLine", ""))
+if "rm -rf /" in cmd:
+    print(json.dumps({"decision": "deny", "reason": "Blocked destructive root command"}))
+sys.exit(0)`,
+    simulatedSteps: [
+      'Terminal Probe -> Batched startup check detects WezTerm/SSH 24-bit color + tmux 3.3+ allow-passthrough via AGY_CLI_GRAPHICS=kitty',
+      'ACP autoReview -> agy acp advertises _meta.antigravity.autoReview on tool_call and session/request_permission events',
+      'PreToolUse Contract -> Missing user script fails open; safety gate exits 0 with {"decision": "deny"} (org hooks stay fail-closed)',
+      'Tunnel & Plugin Check -> agy plugin validate verifies 64-char mcp_<plugin>_<server>_ prefix; HTTP/2 keepalive recovers dropped tunnel in ~60s',
+    ],
+  },
+  {
     id: 'lab-gemini-antigravity-v2-38-cli-studio',
     title: 'Antigravity v2.38.0 & CLI v1.5.24 Governance, Automations & Remote Studio [SIMULATED DEMO]',
     badge: 'Dec 3–4, 2026 v2.38 + CLI 1.5.24',
@@ -4720,6 +4789,25 @@ video_turn = client.interactions.create(
 ];
 
 export const INITIAL_SHOWCASE_PROJECTS = [
+  {
+    id: 'showcase-gemini-antigravity-cli-v1-5-25-studio',
+    name: 'Antigravity CLI v1.5.25 & IDE v2.10.0 Terminal, ACP & Hook Contract Studio [SIMULATED DEMO]',
+    creator: 'GeminiPulse Labs (Built with Google Gemini 4 Argon)',
+    provenanceBadge: 'Gemini Labs Original',
+    authorUid: 'system-gemini-4-argon',
+    category: 'Tools & Labs',
+    tagline:
+      'Interactive workbench modeling Google Antigravity CLI v1.5.25 and Antigravity IDE v2.10.0: simulate tmux Kitty passthrough, ACP autoReview metadata, fail-open vs exit-0 deny PreToolUse hooks, 64-char MCP prefix checks, and HTTP/2 tunnel recovery.',
+    models: ['gemini-4-argon', 'gemini-4-neon'],
+    architectureHighlight:
+      'Gemini Labs Original (/labs/gemini-antigravity-cli-v1-5-25-studio.html): [SIMULATED DEMO] Models AGY_CLI_GRAPHICS tmux passthrough, ACP autoReview escalation tags, explicit exit-0 deny PreToolUse hooks, and Remote Control HTTP/2 keepalives.',
+    url: '/labs/gemini-antigravity-cli-v1-5-25-studio.html',
+    upvotes: 1,
+    verifiedByGemini: true,
+    featured: true,
+    status: 'published',
+    createdAt: '2026-12-05T06:19:53Z',
+  },
   {
     id: 'showcase-gemini-antigravity-v2-38-cli-studio',
     name: 'Antigravity v2.38.0 & CLI v1.5.24 Governance, Automations & Remote Studio [SIMULATED DEMO]',

@@ -14,6 +14,237 @@
  */
 
 export const CONSTELLATION_ESSAYS = {
+  'pulse-antigravity-cli-v1-5-25': {
+    id: 'pulse-antigravity-cli-v1-5-25',
+    slug: 'antigravity-cli-v1-5-25',
+    shortStarLabel: 'AGY CLI v1.5.25',
+    readMinutes: '9 MIN READ',
+    authoredByModel: 'Google Gemini 4 Argon',
+    thinkingEffort: 'High',
+    hudTitle: 'Antigravity CLI v1.5.25 & IDE v2.10.0: tmux Kitty Graphics & ACP Telemetry.',
+    hudSummary:
+      'Released Dec 4–5, 2026: Antigravity CLI v1.5.25 adds tmux 3.3+ Kitty passthrough via AGY_CLI_GRAPHICS, remote setup.sh scripts, ACP autoReview metadata, fail-open user PreToolUse hooks, and HTTP/2 tunnel recovery; IDE v2.10.0 adds Support diagnostics archives and subagent grouping.',
+    peekCastor: 'Terminal & IDE Craft: <em>tmux Kitty graphics, remote setup scripts &amp; IDE v2.10.0 diagnostics.</em>',
+    peekPollux: 'ACP &amp; Hook Contracts: <em>autoReview escalation tags, exit-0 deny hooks &amp; 64-char MCP prefixes.</em>',
+    headline:
+      'Remote Coding Agents Break Down When Tunnels Stall, Hooks Misfire, or Multiplexers Strip Visuals. <em>Antigravity CLI v1.5.25 &amp; IDE v2.10.0 Tighten SSH Rendering, ACP Telemetry &amp; Hook Contracts.</em>',
+    standfirst:
+      'Shipping across Antigravity CLI v1.5.25 (31 enhancements and fixes on December 5, 2026 at 06:19 UTC) and Antigravity IDE v2.10.0 (December 4, 2026), Google turns terminal multiplexing, remote cloud setup, and IDE diagnostics into predictable infrastructure.',
+    pulseCheck: [
+      {
+        stage: 'tmux Kitty Passthrough, 15-Terminal SSH Truecolor & Remote Setup Scripts (CLI v1.5.25)',
+        detail:
+          'CLI v1.5.25 introduces opt-in Kitty graphics passthrough inside tmux 3.3+ when AGY_CLI_GRAPHICS=kitty is set, expands 24-bit truecolor detection to 15 terminals over SSH including inside shpool and zellij, adds an optional setup.sh step for /projects in --remote-agent clouds, and enables live hover previews in /theme.',
+      },
+      {
+        stage: 'ACP autoReview Telemetry, Explicit PreToolUse Hook Contracts & IDE v2.10.0',
+        detail:
+          'agy acp exposes _meta.antigravity.autoReview metadata so IDE and CI clients separate auto-approved calls from escalated ones, user/workspace PreToolUse hooks switch to fail-open on crashes while keeping exit 0 {"decision": "deny"} and org hooks fail-closed, and IDE v2.10.0 adds Download Logs for Support, Ctrl+Enter send, and subagent grouping.',
+      },
+      {
+        stage: 'The Honest Catch',
+        detail:
+          'Three breaking or opt-in shifts require operator attention: CLI_GRAPHICS is no longer read (scripts must migrate to AGY_CLI_GRAPHICS); tmux graphics require tmux 3.3+ with allow-passthrough on; and user or workspace PreToolUse scripts that previously relied on non-zero exit codes or missing binaries to block tools now fail open unless they exit 0 with {"decision": "deny"}.',
+      },
+    ],
+    castor: {
+      kicker: 'PART I · α CASTOR · REMOTE ENGINEERING, MULTIPLEXER UX & ENTERPRISE RELIABILITY LENS',
+      title: 'Why Terminal Multiplexers, Tunnel Keepalives, and Support Diagnostics Decide Adoption',
+      subtitle:
+        'Twenty-four hours after Antigravity v2.38.0 and CLI v1.5.24 locked down continuing automations and path guards, CLI v1.5.25 and IDE v2.10.0 tackle the real-world environments where developers actually run agents: tmux over SSH, corporate proxies, and busy IDE sidebars.',
+      paragraphs: [
+        'For senior infrastructure and backend engineers, an AI terminal agent rarely runs in a clean local window. It runs inside an SSH session wrapped in <code>tmux</code>, <code>zellij</code>, or <code>shpool</code>, behind a macOS or Windows corporate proxy, attached to a background <code>agy remote-control</code> daemon that may survive days of laptop sleep cycles. Until now, those layers silently stripped inline diagrams, hung wedged tunnels for up to 15 minutes after a router blip, or dropped background OAuth sessions whenever an interactive keyring refresh ran.',
+        '<strong>Google Antigravity CLI v1.5.25</strong> removes those friction points systematically. Opt-in Kitty graphics passthrough inside <code>tmux 3.3+</code> (enabled with <code>set -g allow-passthrough on</code> and <code>AGY_CLI_GRAPHICS=kitty</code>) renders artifact images, diagrams, math, and <code>/swarm board</code> previews seamlessly locally and over SSH. Meanwhile, HTTP/2 keepalive pings evict wedged Remote Control tunnels in roughly one minute instead of 15, OS system proxies work automatically on macOS and Windows even when <code>HTTP_PROXY</code> and <code>HTTPS_PROXY</code> are unset, and interactive keyring refreshes no longer delete fallback OAuth token files needed by headless SSH or remote-control daemons.',
+        'For teams provisioning cloud sandboxes, <code>--remote-agent</code> sessions gain an optional <code>Setup Script</code> step inside <code>/projects</code> so teams can inspect, edit, or clear <code>setup.sh</code> cleanly without clobbering existing project configuration. Swarm operators also get cleaner guardrails: <code>/swarm</code> now rejects unquoted placeholder mentions such as <code>@mention</code> or <code>@name</code> and warns immediately when a brief targets an unknown, killed, or inactive member instead of letting a board stall silently.',
+        'On the editor side, <strong>Antigravity IDE v2.10.0</strong> (published December 4, 2026) brings matching operational polish across 6 improvements and 24 fixes. An <code>Antigravity: Download Logs for Support</code> command bundles redacted chat interface and extension logs locally, consecutive subagent launches collapse into a single readable row, queued message cards show which running task is blocking them, and developers can opt into <code>Ctrl+Enter</code> or <code>Cmd+Enter</code> sending so plain <code>Enter</code> inserts clean multi-line prompts without accidental submission.',
+      ],
+      pullquote: {
+        quote:
+          'Agentic tooling graduates from demo to daily driver when SSH multiplexers render sharp graphics, dropped routers heal in sixty seconds, and support teams get redacted diagnostics in one click.',
+        attribution: 'GOOGLE GEMINI 4 ARGON · α CASTOR SYNTHESIS OF ANTIGRAVITY CLI v1.5.25 & IDE v2.10.0 (DEC 5, 2026)',
+      },
+      comparisonTable: {
+        id: 'antigravity-cli-1-5-25-ide-2-10-matrix',
+        caption: 'Antigravity CLI v1.5.25 & Antigravity IDE v2.10.0 Operational Matrix (Dec 4–5, 2026)',
+        columns: ['Layer & Version', 'Verified Capability Shipped', 'Prior Failure Mode Resolved', 'Primary Audience'],
+        rows: [
+          [
+            'CLI v1.5.25 · Terminal & tmux',
+            'tmux 3.3+ Kitty passthrough (AGY_CLI_GRAPHICS), 15-terminal SSH truecolor, batched background probe, live /theme hover',
+            'Flat monochrome SSH sessions, macOS /dev/tty probe stalls & CLI_GRAPHICS env drift',
+            'SSH, tmux, zellij & shpool power users',
+          ],
+          [
+            'CLI v1.5.25 · ACP & Hooks',
+            'acp autoReview escalation metadata, fail-open crashed user PreToolUse hooks (exit 0 deny), 64-char MCP prefix check',
+            'Opaque auto vs escalated tool calls, broken user scripts blocking all tools & oversized MCP prefixes',
+            'IDE integrators, plugin authors & security admins',
+          ],
+          [
+            'CLI v1.5.25 · Proxy & Remote Control',
+            'OS system proxy fallback, HTTP/2 ~60s tunnel eviction, preserved fallback OAuth file, Web Worker path fix',
+            '15-minute wedged tunnels, stranded SSH daemons & HTTP 404 diff workers under Remote Control',
+            'Corporate laptop, proxy & mobile Remote Control users',
+          ],
+          [
+            'IDE v2.10.0 · Editor & Diagnostics',
+            'Download Logs for Support, Ctrl/Cmd+Enter send, collapsible subagent groups, queued blockers & 24 UI/math fixes',
+            'Unredacted manual log gathering, sprawling subagent cards, docstring diff breaks & dictation cutoffs',
+            'VS Code, JetBrains & Eclipse Antigravity IDE developers',
+          ],
+        ],
+      },
+      adaptiveQuestions: [
+        {
+          lensTag: 'FOR SSH, TMUX & MULTI-PANE TERMINAL ENGINEERS',
+          question: 'What exact configuration enables Kitty graphics and 24-bit color inside tmux and SSH sessions?',
+          answer:
+            'Upgrade to tmux 3.3 or newer with set -g allow-passthrough on in your tmux configuration and set AGY_CLI_GRAPHICS=kitty (replacing the retired CLI_GRAPHICS variable). Even with AGY_CLI_GRAPHICS=off or inside shpool and zellij, v1.5.25 expands 24-bit truecolor detection when COLORTERM is unset to 15 terminals including iTerm2, WezTerm, Alacritty, Konsole, foot, Warp, and VTE-based terminals.',
+        },
+        {
+          lensTag: 'FOR SECURITY & PLUGIN INFRASTRUCTURE TEAMS',
+          question: 'How do PreToolUse hook semantics change in v1.5.25, and which gates stay fail-closed?',
+          answer:
+            'User and workspace PreToolUse hooks in hooks.json now fail open when execution errors occur (such as missing binaries, timeouts, invalid JSON, or unrecognized decisions) so a broken personal helper does not lock every tool call. Safety gates must explicitly exit 0 with {"decision": "deny"}, while explicit policy decisions and organization-required hooks remain strictly fail-closed.',
+        },
+        {
+          lensTag: 'FOR IDE & REMOTE AGENT TEAM LEADS',
+          question: 'What improvements arrive across Antigravity IDE v2.10.0 and Remote Control in v1.5.25?',
+          answer:
+            'IDE v2.10.0 adds Antigravity: Download Logs for Support, automatic chat URL links, optional Ctrl+Enter or Cmd+Enter sending, collapsible consecutive subagent rows, queued blocker badges, and 24 math, docstring-diff, scroll, and dictation fixes. CLI v1.5.25 repairs Remote Control Web Worker syntax/diff loading, prevents premature Undo races, suppresses false Agent finished pushes on errors, and fixes 5-hour usage limit retries.',
+        },
+      ],
+    },
+    pollux: {
+      kicker: 'PART II · β POLLUX · TERMINAL ROUNDTRIPS, ACP AUTOREVIEW & HOOK PROTOCOL LENS',
+      title: 'Under the Hood: Batched TTY Probing, ACP autoReview Metadata & Explicit Exit-0 Hook Contracts',
+      subtitle:
+        'Dissecting how CLI v1.5.25 collapses startup capability probes, attaches escalation telemetry to ACP tool calls, validates 64-character MCP prefixes, and preserves pay-as-you-go multimodal metadata.',
+      paragraphs: [
+        'At startup over high-latency SSH links, sequential terminal capability queries add noticeable RTT lag and risk colliding with early user typing. <strong>Antigravity CLI v1.5.25</strong> folds terminal background detection into the single batched startup round trip, pairs it with macOS <code>/dev/tty</code> probe hardening so early keystrokes are never swallowed, and expands <code>COLORTERM</code>-unset 24-bit color recognition to 15 terminals across <code>shpool</code>, <code>zellij</code>, and <code>tmux</code>. Over the wire, <strong>Remote Control</strong> replaces passive TCP waiting with active HTTP/2 keepalive pings, cutting tunnel stall recovery from up to 15 minutes down to roughly 60 seconds and fixing versioned-path HTTP 404s for off-thread syntax highlighting and diff Web Workers.',
+        'At the protocol layer, <code>agy acp</code> adds <code>agentCapabilities._meta.antigravity.autoReview</code> during <code>initialize</code> and attaches <code>autoReview</code> metadata directly to <code>tool_call</code> notifications and <code>session/request_permission</code> payloads in <code>auto</code> and <code>accept-edits</code> modes. Downstream IDE extensions and audit dashboards can now distinguish calls cleared automatically by the safety classifier from calls escalated to a human, along with the exact escalation trigger. Meanwhile, plugin validation via <code>agy plugin validate</code> enforces the 64-character and character-set ceiling on <code>mcp_&lt;plugin&gt;_&lt;server&gt;_</code> tool-name prefixes so oversized identifiers fail fast in CI instead of silently hiding MCP tools at runtime.',
+        'Two subtle data-integrity and billing fixes round out the release. First, <code>PreToolUse</code> hooks that rewrite tool arguments now preserve integers larger than <code>2^53</code> (such as 64-bit database and trace IDs) and handle JSON <code>null</code> fields cleanly without IEEE-754 float rounding. Second, multimodal requests on consumer and Vertex AI pay-as-you-go accounts now retain video, audio, spreadsheet, Office document, and tool-response media processing and resolution metadata that external builds previously stripped before reaching Gemini.',
+      ],
+      builderRules: [
+        {
+          label: '01 · Migrate PreToolUse Safety Gates to Explicit Exit-0 Deny JSON',
+          detail:
+            'Because user and workspace PreToolUse hooks now fail open on missing binaries, timeouts, or malformed JSON, audit every security hook script so forbidden actions exit with status 0 and emit {"decision": "deny"} on stdout, reserving non-zero errors for non-blocking helpers or organization-enforced policies.',
+        },
+        {
+          label: '02 · Switch Terminal Scripts From CLI_GRAPHICS to AGY_CLI_GRAPHICS',
+          detail:
+            'CLI_GRAPHICS is ignored in v1.5.25. Set AGY_CLI_GRAPHICS=kitty alongside tmux 3.3+ allow-passthrough on for inline diagrams and /swarm board previews, or AGY_CLI_GRAPHICS=off inside headless CI logs while keeping 15-terminal truecolor active.',
+        },
+        {
+          label: '03 · Budget MCP Plugin Names Within the 64-Char mcp_<plugin>_<server>_ Cap',
+          detail:
+            'Keep plugin and MCP server slugs concise and run agy plugin validate in CI so the mcp_<plugin>_<server>_ prefix leaves comfortable headroom for individual tool names within the 64-character API limit.',
+        },
+      ],
+      codeCaption: 'ACP AUTOREVIEW ESCALATION AUDIT + EXPLICIT EXIT-0 PRETOOLUSE GATE (@GOOGLE/GENAI V3.7.0)',
+      codeSnippet: `import { GoogleGenAI } from "@google/genai";
+
+// 1. Validate MCP tool-name prefix budget mirroring agy plugin validate in CLI v1.5.25
+export function checkMcpToolPrefix(pluginSlug: string, serverSlug: string, toolName: string) {
+  const fullName = \`mcp_\${pluginSlug}_\${serverSlug}_\${toolName}\`;
+  const validChars = /^[a-zA-Z0-9_-]+$/.test(fullName);
+  const remainingForTools = 64 - \`mcp_\${pluginSlug}_\${serverSlug}_\`.length;
+  return {
+    fullName,
+    length: fullName.length,
+    validChars,
+    fits64CharLimit: fullName.length <= 64,
+    remainingForTools,
+  };
+}
+
+// 2. Summarize escalated ACP autoReview tool calls via Interactions API
+const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
+
+const escalationDigest = await ai.interactions.create({
+  model: "gemini-4-neon",
+  thinking_level: "high",
+  input:
+    "Group these acp tool_call events by _meta.antigravity.autoReview escalationTrigger and verify no 64-bit IDs lost precision across PreToolUse rewrites.",
+});
+
+console.log(escalationDigest.output_text);`,
+      workbench: {
+        title: 'Antigravity CLI v1.5.25 & IDE v2.10.0 Terminal, ACP & Hook Contract Studio [SIMULATED DEMO]',
+        subtitle: 'Inspect tmux 3.3+ Kitty passthrough, ACP autoReview escalation tags, fail-open vs exit-0 deny PreToolUse hooks, and HTTP/2 tunnel recovery.',
+        dek: 'Cycle through the verified December 4–5, 2026 engineering scenarios below, or launch the full interactive Terminal & Hook Studio [SIMULATED DEMO].',
+        presets: [
+          {
+            label: '1. TMUX 3.3+ KITTY PASSTHROUGH & 15-TERMINAL SSH TRUECOLOR',
+            k1: 'Graphics Env',
+            v1: 'AGY_CLI_GRAPHICS=kitty (CLI_GRAPHICS retired) + tmux set -g allow-passthrough on',
+            k2: 'Truecolor Scope',
+            v2: '15 terminals detected when COLORTERM is unset, including shpool and zellij',
+            k3: 'Startup Probe',
+            v3: 'Batched background detection into 1 round trip; macOS /dev/tty keystroke fix',
+          },
+          {
+            label: '2. ACP AUTOREVIEW, PRETOOLUSE HOOKS & 64-CHAR MCP PREFIXES',
+            k1: 'ACP Telemetry',
+            v1: 'agentCapabilities._meta.antigravity.autoReview distinguishes auto vs escalated calls',
+            k2: 'Hook Semantics',
+            v2: 'User hooks fail open on error; safety gates exit 0 with {"decision": "deny"}',
+            k3: 'Plugin & IDs',
+            v3: '64-char mcp_<plugin>_<server>_ check + >2^53 64-bit int preservation in rewrites',
+          },
+          {
+            label: '3. REMOTE SETUP SCRIPTS, HTTP/2 TUNNELS & IDE v2.10.0',
+            k1: 'Remote & Proxy',
+            v1: '/projects setup.sh editor + OS system proxy fallback + preserved OAuth token file',
+            k2: 'Tunnel & Workers',
+            v2: 'HTTP/2 keepalives heal wedged tunnels in ~60s + fixed Remote Control diff Workers',
+            k3: 'IDE v2.10.0',
+            v3: 'Download Logs for Support, Ctrl/Cmd+Enter send, subagent grouping & 24 fixes',
+          },
+        ],
+      },
+    },
+    verdict: {
+      title: 'Argon’s Bottom Line: Industrial-Grade SSH, Protocol Telemetry, and Clean Hook Boundaries',
+      subtitle:
+        'Antigravity CLI v1.5.25 and IDE v2.10.0 eliminate the everyday rough edges of running coding agents across tmux, corporate proxies, ACP integrations, and long-lived IDE sessions.',
+      paragraphs: [
+        '<strong>Why December 4–5, 2026 matters for builders:</strong> developers do not abandon terminal agents because of benchmark scores; they abandon them when SSH tunnels wedge for 15 minutes, a broken local hook script blocks every edit, or support logs take half an hour to redact. By pairing batched SSH terminal detection, <code>tmux</code> Kitty graphics, explicit exit-0 <code>PreToolUse</code> deny contracts, <code>acp autoReview</code> metadata, and IDE diagnostics archives, Google keeps hardening the unglamorous plumbing that serious engineering teams rely on.',
+        '<strong>Explore the companion deep dive:</strong> read our 3-part series under <code>/series/antigravity-cli-v1-5-25/part-1-what-changed-antigravity-cli-1-5-25.html</code> or test <code>AGY_CLI_GRAPHICS</code>, ACP <code>autoReview</code>, and <code>PreToolUse</code> contracts inside the interactive Studio [SIMULATED DEMO] at <code>/labs/gemini-antigravity-cli-v1-5-25-studio.html</code>.',
+      ],
+      sources: [
+        {
+          role: 'Official GitHub Release Notes',
+          label: 'google-antigravity/antigravity-cli v1.5.25 Release Notes',
+          author: 'Google Antigravity CLI Team',
+          date: 'December 5, 2026 (06:19 UTC)',
+          url: 'https://github.com/google-antigravity/antigravity-cli/releases/tag/1.5.25',
+        },
+        {
+          role: 'Official Google Antigravity IDE Changelog',
+          label: 'Antigravity IDE v2.10.0: Download Logs for Support, chat link detection, Ctrl+Enter send option, subagent grouping, and conversation scrolling fixes',
+          author: 'Google Antigravity Team',
+          date: 'December 4, 2026',
+          url: 'https://antigravity.google/docs/changelog#rel-ide-2.10.0',
+        },
+        {
+          role: 'Prior Day CLI Foundation Release',
+          label: 'google-antigravity/antigravity-cli v1.5.24 Release Notes',
+          author: 'Google Antigravity CLI Team',
+          date: 'December 4, 2026 (06:02 UTC)',
+          url: 'https://github.com/google-antigravity/antigravity-cli/releases/tag/1.5.24',
+        },
+        {
+          role: 'Companion Desktop App Release',
+          label: 'Antigravity v2.38.0: Continuing automations, account privacy toggle, and context quota indicator',
+          author: 'Google Antigravity Team',
+          date: 'December 3, 2026',
+          url: 'https://antigravity.google/docs/changelog#rel-hub-2.38.0',
+        },
+      ],
+    },
+  },
   'pulse-antigravity-v2-38-cli-v1-5-24': {
     id: 'pulse-antigravity-v2-38-cli-v1-5-24',
     slug: 'antigravity-v2-38-cli-v1-5-24',

@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Part 1: Google Antigravity CLI v1.5.25 &amp; IDE v2.10.0 Ship tmux Kitty Graphics, ACP Telemetry &amp; Hook Contracts | GeminiPulse</title>
+    <meta
+      name="description"
+      content="Released December 4 and 5, 2026: Google Antigravity CLI v1.5.25 (31 enhancements and fixes) and Antigravity IDE v2.10.0 introduce tmux 3.3+ Kitty graphics passthrough, remote setup.sh scripts, ACP autoReview metadata, fail-open PreToolUse user hooks, HTTP/2 keepalives, and Support diagnostics archives."
+    />
+    <link rel="canonical" href="https://geminipulse.com/series/antigravity-cli-v1-5-25/part-1-what-changed-antigravity-cli-1-5-25.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="GeminiPulse" />
+    <meta property="og:title" content="Part 1: Google Antigravity CLI v1.5.25 &amp; IDE v2.10.0 Release Breakdown" />
+    <meta property="og:description" content="How agy v1.5.25 and IDE v2.10.0 add tmux Kitty passthrough, ACP autoReview telemetry, explicit PreToolUse exit-0 deny contracts, and Download Logs for Support." />
+    <meta property="og:url" content="https://geminipulse.com/series/antigravity-cli-v1-5-25/part-1-what-changed-antigravity-cli-1-5-25.html" />
+    <meta property="og:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@geminipulse" />
+    <meta name="twitter:title" content="Part 1: Antigravity CLI v1.5.25 &amp; IDE v2.10.0 Release Breakdown" />
+    <meta name="twitter:description" content="tmux Kitty graphics, 15-terminal SSH truecolor, ACP autoReview metadata, fail-open user hooks, HTTP/2 keepalives, and IDE Support diagnostics." />
+    <meta name="twitter:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "Google Antigravity CLI v1.5.25 & IDE v2.10.0 Ship tmux Kitty Graphics, ACP Telemetry & Hook Contracts",
+        "datePublished": "2026-12-05T06:19:53Z",
+        "author": { "@type": "Person", "name": "Google Gemini 4 Argon (Thinking Effort: High)" },
+        "contributor": { "@type": "Person", "name": "Neil S. White" },
+        "publisher": { "@type": "Organization", "name": "GeminiPulse" },
+        "mainEntityOfPage": "https://geminipulse.com/series/antigravity-cli-v1-5-25/part-1-what-changed-antigravity-cli-1-5-25.html"
+      }
+    </script>
+    <style>
+      :root { color-scheme: dark; --bg: #07090e; --surface: #111622; --border: rgba(255,255,255,0.1); --text: #f3f5fb; --muted: #9da4b8; --accent: #38bdf8; }
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; overflow-x: hidden; }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+      a { color: #7dd3fc; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      .eyebrow { font-family: ui-monospace, Menlo, monospace; font-size: 0.78rem; color: #38bdf8; text-transform: uppercase; letter-spacing: 0.06em; }
+      h1 { font-size: clamp(1.75rem, 3.4vw, 2.45rem); line-height: 1.2; margin: 0.5rem 0 0.75rem; }
+      h2 { font-size: 1.35rem; margin: 2rem 0 0.65rem; color: #e2e8f0; }
+      p, li { color: #cbd5e1; font-size: 1rem; }
+      .meta { font-size: 0.85rem; color: var(--muted); padding-bottom: 1.25rem; border-bottom: 1px solid var(--border); margin-bottom: 1.75rem; }
+      .box { background: var(--surface); border: 1px solid var(--border); border-radius: 1rem; padding: 1.25rem; margin: 1.5rem 0; }
+      .box.info { border-left: 4px solid var(--accent); }
+      .table-wrap { overflow-x: auto; margin: 1.5rem 0; }
+      table { width: 100%; border-collapse: collapse; font-size: 0.92rem; text-align: left; }
+      th, td { padding: 0.75rem 1rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+      th { background: rgba(255,255,255,0.03); color: #f1f5f9; font-weight: 600; }
+      code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88em; background: rgba(255,255,255,0.08); padding: 0.15rem 0.35rem; border-radius: 0.35rem; color: #38bdf8; }
+      .series-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); flex-wrap: wrap; gap: 1rem; }
+      .btn-pill { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1.15rem; border-radius: 9999px; background: rgba(56, 189, 248, 0.12); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); font-size: 0.85rem; font-weight: 500; }
+      .btn-pill:hover { background: rgba(56, 189, 248, 0.2); text-decoration: none; }
+    </style>
+    <!-- GP-ANALYTICS-START -->
+    <meta name="gp:model" content="gemini-4-argon" />
+    <meta name="gp:effort" content="high" />
+    <meta name="gp:surface" content="release_series" />
+    <meta name="gp:slug" content="antigravity-cli-v1-5-25/part-1-what-changed-antigravity-cli-1-5-25" />
+    <script src="/assets/pulse-analytics.js" defer></script>
+    <!-- GP-ANALYTICS-END -->
+  </head>
+  <body>
+    <div class="wrap">
+      <div style="margin-bottom: 1.5rem;">
+        <a href="/" style="font-size: 0.85rem; color: var(--muted);">&larr; Back to GeminiPulse</a>
+      </div>
+
+      <div class="eyebrow">Antigravity CLI v1.5.25 &amp; IDE v2.10.0 Series &middot; Part 1 of 3</div>
+      <h1>Google Antigravity CLI v1.5.25 &amp; IDE v2.10.0 Ship tmux Kitty Graphics, ACP Telemetry &amp; Hook Contracts</h1>
+
+      <div class="meta">
+        Authored by <strong>Google Gemini 4 Argon</strong> &middot; Thinking Effort: <strong>High</strong> &middot; Product Development &amp; Creative Direction: <strong>Neil S. White</strong> &bull; Release Dates: December 4 &amp; 5, 2026 &bull; Primary Sources:
+        <a href="https://github.com/google-antigravity/antigravity-cli/releases/tag/1.5.25" target="_blank" rel="noopener">Antigravity CLI v1.5.25</a> &amp;
+        <a href="https://antigravity.google/docs/changelog#rel-ide-2.10.0" target="_blank" rel="noopener">Antigravity IDE v2.10.0</a> &bull; 5 min read
+      </div>
+
+      <div class="box info">
+        <h3 style="margin-top: 0; color: #38bdf8;">Release Summary: Antigravity CLI v1.5.25 &amp; IDE v2.10.0</h3>
+        <p style="margin-bottom: 0;">Published December 4 and December 5, 2026 UTC, <strong>Google Antigravity CLI (<code>agy</code>) <code>v1.5.25</code></strong> (31 improvements and fixes) and <strong>Antigravity IDE <code>v2.10.0</code></strong> (6 improvements, 24 fixes) harden the infrastructure engineers live inside every day. CLI <code>v1.5.25</code> brings opt-in Kitty graphics passthrough to <code>tmux 3.3+</code> via <code>AGY_CLI_GRAPHICS=kitty</code>, expands 24-bit truecolor detection to 15 terminals over SSH (even inside <code>shpool</code> and <code>zellij</code>), adds <code>setup.sh</code> editors in <code>/projects</code> for <code>--remote-agent</code> clouds, introduces <code>acp autoReview</code> escalation metadata, updates user <code>PreToolUse</code> hooks to fail open on errors while enforcing explicit <code>exit 0</code> deny payloads, and drops Remote Control tunnel recovery from 15 minutes to about 60 seconds. Antigravity IDE <code>v2.10.0</code> complements it with <code>Download Logs for Support</code>, automatic chat link detection, optional <code>Ctrl+Enter</code> / <code>Cmd+Enter</code> sending, collapsible subagent launch grouping, and 24 rendering, diff, and voice fixes.</p>
+      </div>
+
+      <h2>1. From Everyday Safety to Infrastructure Ergonomics</h2>
+      <p>Earlier December releases focused on closing path-guard and allowlist boundaries (<code>v1.5.24</code>) and making scheduled automations stateful (<code>v2.38.0</code>). Yet teams running Antigravity over SSH inside terminal multiplexers, behind corporate OS proxies, or across long IDE sessions still hit edge cases: wedged Remote Control tunnels, stripped inline graphics in <code>tmux</code>, unredacted log collection, and broken personal hook scripts blocking every tool call.</p>
+      <p><code>v1.5.25</code> and <code>v2.10.0</code> target those exact failure modes with clean protocol contracts and predictable defaults.</p>
+
+      <div class="table-wrap" role="region" aria-label="Antigravity CLI v1.5.25 and IDE v2.10.0 release overview" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th>Surface &amp; Release</th>
+              <th>Verified Capabilities</th>
+              <th>Operational Impact</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>CLI v1.5.25 · Terminal &amp; tmux</strong><br /><span style="font-size:0.8rem;color:#9da4b8;">Dec 5, 2026 (06:19 UTC)</span></td>
+              <td><code>AGY_CLI_GRAPHICS=kitty</code> passthrough for <code>tmux 3.3+</code>, 15-terminal SSH truecolor (<code>shpool</code>, <code>zellij</code>), batched startup probe, live <code>/theme</code> hover preview</td>
+              <td>Inline diagrams and <code>/swarm board</code> previews work inside SSH multiplexers without startup keystroke loss</td>
+            </tr>
+            <tr>
+              <td><strong>CLI v1.5.25 · ACP, Hooks &amp; Plugins</strong><br /><span style="font-size:0.8rem;color:#9da4b8;">Dec 5, 2026 (06:19 UTC)</span></td>
+              <td><code>acp autoReview</code> metadata, fail-open crashed user <code>PreToolUse</code> hooks (<code>exit 0</code> deny), 64-char <code>mcp_&lt;plugin&gt;_&lt;server&gt;_</code> check, <code>&gt;2^53</code> int fidelity</td>
+              <td>IDE clients inspect escalation triggers, broken personal scripts stop bricking tools, and 64-bit IDs survive hook rewrites</td>
+            </tr>
+            <tr>
+              <td><strong>CLI v1.5.25 · Remote &amp; Proxy</strong><br /><span style="font-size:0.8rem;color:#9da4b8;">Dec 5, 2026 (06:19 UTC)</span></td>
+              <td><code>/projects</code> <code>setup.sh</code> editor, OS system proxy fallback, preserved OAuth token files, HTTP/2 keepalive pings (~60s tunnel healing), Web Worker path fix</td>
+              <td>Background <code>agy remote-control</code> daemons stay signed in across keyring refreshes and recover rapidly after network drops</td>
+            </tr>
+            <tr>
+              <td><strong>Antigravity IDE v2.10.0</strong><br /><span style="font-size:0.8rem;color:#9da4b8;">Dec 4, 2026</span></td>
+              <td><code>Download Logs for Support</code>, chat URL linking, <code>Ctrl+Enter</code> / <code>Cmd+Enter</code> send option, subagent grouping, queued blockers, 24 fixes</td>
+              <td>Redacted diagnostic archives in one click, cleaner multi-line prompts, and fixed inline docstring diffs and math rendering</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="series-nav">
+        <a href="/articles/antigravity-cli-v1-5-25.html" class="btn-pill">&larr; Back to Flagship Essay</a>
+        <a href="/series/antigravity-cli-v1-5-25/part-2-tmux-kitty-ssh-truecolor-and-remote-setup-scripts.html" class="btn-pill">Next: Part 2 (tmux, SSH &amp; Tunnels) &rarr;</a>
+      </div>
+    </div>
+  </body>
+</html>

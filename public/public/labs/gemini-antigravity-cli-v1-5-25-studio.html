@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Antigravity CLI v1.5.25 &amp; IDE v2.10.0 Terminal, ACP &amp; Hook Contract Studio [SIMULATED DEMO] | Agile Labs</title>
+    <meta
+      name="description"
+      content="Interactive [SIMULATED DEMO] developer workbench modeling Google Antigravity CLI v1.5.25 and Antigravity IDE v2.10.0: simulate AGY_CLI_GRAPHICS tmux 3.3+ Kitty passthrough, 15-terminal SSH truecolor probes, ACP autoReview metadata, fail-open vs exit-0 deny PreToolUse hooks, 64-char MCP prefixes, and HTTP/2 tunnel keepalives."
+    />
+    <link rel="canonical" href="https://geminipulse.com/labs/gemini-antigravity-cli-v1-5-25-studio.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="GeminiPulse" />
+    <meta property="og:title" content="Antigravity CLI v1.5.25 &amp; IDE v2.10.0 Terminal, ACP &amp; Hook Studio [SIMULATED DEMO]" />
+    <meta property="og:description" content="Simulate tmux Kitty passthrough, ACP autoReview escalation tags, explicit exit-0 deny PreToolUse hooks, 64-char MCP prefix budgets, and HTTP/2 tunnel recovery." />
+    <meta property="og:url" content="https://geminipulse.com/labs/gemini-antigravity-cli-v1-5-25-studio.html" />
+    <meta property="og:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Antigravity CLI v1.5.25 & IDE v2.10.0 Terminal, ACP & Hook Contract Studio [SIMULATED DEMO]",
+        "url": "https://geminipulse.com/labs/gemini-antigravity-cli-v1-5-25-studio.html",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "All",
+        "creator": { "@type": "Organization", "name": "Agile Labs (via GeminiPulse.com)" },
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      }
+    </script>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #07090e;
+        --surface: #111622;
+        --surface-high: #182030;
+        --border: rgba(255, 255, 255, 0.1);
+        --text: #f3f5fb;
+        --muted: #9da4b8;
+        --accent: #38bdf8;
+        --success: #34d399;
+        --warning: #fbbf24;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.6;
+        overflow-x: hidden;
+      }
+      .wrap { max-width: 1080px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+      a { color: #7dd3fc; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      .badge-sim {
+        display: inline-block;
+        font-family: ui-monospace, Menlo, monospace;
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        padding: 0.25rem 0.65rem;
+        border-radius: 9999px;
+        background: rgba(245, 158, 11, 0.15);
+        color: #fbbf24;
+        border: 1px solid rgba(245, 158, 11, 0.35);
+        text-transform: uppercase;
+      }
+      .header-title { font-size: clamp(1.55rem, 3.2vw, 2.25rem); font-weight: 800; margin: 0.6rem 0 0.3rem; line-height: 1.2; }
+      .header-sub { font-size: 1rem; color: var(--muted); margin: 0 0 1.5rem; }
+      .grid-2 {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.25rem;
+        min-inline-size: 0;
+      }
+      @media (max-width: 820px) {
+        .grid-2 { grid-template-columns: minmax(0, 1fr); }
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 1rem;
+        padding: 1.25rem;
+        min-inline-size: 0;
+      }
+      .card-title { font-size: 1.05rem; font-weight: 700; margin: 0 0 0.85rem; color: #f8fafc; }
+      .preset-btn {
+        display: block;
+        width: 100%;
+        text-align: left;
+        background: var(--surface-high);
+        border: 1px solid var(--border);
+        border-radius: 0.75rem;
+        padding: 0.75rem 0.9rem;
+        margin-bottom: 0.6rem;
+        color: var(--text);
+        cursor: pointer;
+        font-family: inherit;
+      }
+      .preset-btn.active {
+        border-color: var(--accent);
+        background: rgba(56, 189, 248, 0.12);
+      }
+      .preset-title { display: block; font-size: 0.9rem; font-weight: 600; }
+      .preset-meta { display: block; font-size: 0.78rem; color: var(--muted); margin-top: 0.15rem; }
+      select, input[type="range"] {
+        width: 100%;
+        background: var(--surface-high);
+        color: var(--text);
+        border: 1px solid var(--border);
+        border-radius: 0.6rem;
+        padding: 0.55rem 0.75rem;
+        font-size: 0.88rem;
+      }
+      .metric-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.65rem;
+        margin-bottom: 0.9rem;
+      }
+      @media (max-width: 560px) {
+        .metric-grid { grid-template-columns: minmax(0, 1fr); }
+      }
+      .metric-box {
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid var(--border);
+        border-radius: 0.7rem;
+        padding: 0.65rem 0.75rem;
+      }
+      .metric-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+      .metric-val { font-size: 0.98rem; font-weight: 700; color: var(--accent); margin-top: 0.15rem; }
+      pre {
+        margin: 0;
+        background: #090d14;
+        border: 1px solid var(--border);
+        border-radius: 0.75rem;
+        padding: 0.95rem;
+        font-family: ui-monospace, Menlo, Consolas, monospace;
+        font-size: 0.8rem;
+        line-height: 1.5;
+        color: #e2e8f0;
+        overflow-x: auto;
+        white-space: pre-wrap;
+        word-break: break-word;
+      }
+      .footer-links {
+        margin-top: 2rem;
+        padding-top: 1.25rem;
+        border-top: 1px solid var(--border);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        font-size: 0.88rem;
+        color: var(--muted);
+      }
+    </style>
+    <!-- GP-ANALYTICS-START -->
+    <meta name="gp:model" content="gemini-4-argon" />
+    <meta name="gp:effort" content="high" />
+    <meta name="gp:surface" content="interactive_lab" />
+    <meta name="gp:slug" content="gemini-antigravity-cli-v1-5-25-studio" />
+    <script src="/assets/pulse-analytics.js" defer></script>
+    <!-- GP-ANALYTICS-END -->
+  </head>
+  <body>
+    <div class="wrap">
+      <div style="margin-bottom: 1.25rem;">
+        <a href="/" style="font-size: 0.85rem; color: var(--muted);">&larr; Back to GeminiPulse</a>
+      </div>
+
+      <span class="badge-sim">[SIMULATED DEMO] &middot; Antigravity CLI v1.5.25 &amp; IDE v2.10.0 Lab</span>
+      <h1 class="header-title">Antigravity CLI v1.5.25 &amp; IDE v2.10.0 Terminal, ACP &amp; Hook Contract Studio</h1>
+      <p class="header-sub">
+        Interactive client-side simulation modeling Google Antigravity CLI <code>v1.5.25</code> (Dec 5, 2026) and Antigravity IDE <code>v2.10.0</code> (Dec 4, 2026): simulate <code>AGY_CLI_GRAPHICS</code> tmux 3.3+ Kitty passthrough, 15-terminal SSH truecolor probing, <code>acp autoReview</code> escalation telemetry, explicit <code>exit 0</code> deny <code>PreToolUse</code> hooks, 64-character MCP prefix budgets, and HTTP/2 Remote Control tunnel recovery.
+      </p>
+
+      <div class="grid-2">
+        <div class="card">
+          <h2 class="card-title">1. Select CLI v1.5.25 / IDE v2.10.0 Scenario</h2>
+          <button class="preset-btn active" data-mode="tmux-ssh-graphics" type="button">
+            <span class="preset-title">tmux 3.3+ Kitty Passthrough &amp; 15-Terminal SSH Color</span>
+            <span class="preset-meta">AGY_CLI_GRAPHICS=kitty + batched startup probe + shpool/zellij truecolor</span>
+          </button>
+          <button class="preset-btn" data-mode="acp-autoreview" type="button">
+            <span class="preset-title">ACP autoReview Telemetry &amp; 64-Char MCP Prefix Check</span>
+            <span class="preset-meta">Distinguishes auto-approved vs escalated calls + mcp_&lt;plugin&gt;_&lt;server&gt;_ budget</span>
+          </button>
+          <button class="preset-btn" data-mode="pretooluse-hooks" type="button">
+            <span class="preset-title">PreToolUse Fail-Open Errors vs Explicit Exit-0 Deny</span>
+            <span class="preset-meta">Broken user scripts fail open; safety gates exit 0 with {"decision": "deny"}</span>
+          </button>
+          <button class="preset-btn" data-mode="remote-ide-resilience" type="button">
+            <span class="preset-title">Remote Control Keepalive, Setup Scripts &amp; IDE v2.10.0</span>
+            <span class="preset-meta">~60s HTTP/2 tunnel healing, /projects setup.sh &amp; Support log archives</span>
+          </button>
+
+          <div style="margin-top: 1.1rem;">
+            <label for="prefix-slider" style="display: block; font-size: 0.84rem; color: var(--muted); margin-bottom: 0.4rem;">
+              Simulated MCP Prefix Length (<code>mcp_&lt;plugin&gt;_&lt;server&gt;_</code>): <strong id="prefix-label" style="color: var(--text);">24 chars (40 chars left for tool names)</strong>
+            </label>
+            <input id="prefix-slider" type="range" min="12" max="60" value="24" />
+          </div>
+
+          <div style="margin-top: 1.1rem;">
+            <label for="code-select" style="display: block; font-size: 0.84rem; color: var(--muted); margin-bottom: 0.4rem;">
+              Verified Blueprint Language
+            </label>
+            <select id="code-select">
+              <option value="shell">tmux 3.3+ &amp; AGY_CLI_GRAPHICS Setup (Shell)</option>
+              <option value="hook">Explicit Exit-0 PreToolUse Safety Gate (Python)</option>
+              <option value="ts">ACP autoReview + MCP Prefix Audit (@google/genai v3.7.0)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title">2. Simulated Runtime Execution &amp; Telemetry [SIMULATED DEMO]</h2>
+          <div class="metric-grid">
+            <div class="metric-box">
+              <div class="metric-label">Protocol / Guard</div>
+              <div class="metric-val" id="m-guard">tmux Passthrough</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">Status / Budget</div>
+              <div class="metric-val" id="m-parity" style="color: var(--success);">40 Chars Free</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">Release Surface</div>
+              <div class="metric-val" id="m-surface">CLI v1.5.25</div>
+            </div>
+          </div>
+
+          <pre id="sim-log"></pre>
+
+          <h3 style="font-size: 0.9rem; margin: 1rem 0 0.5rem; color: var(--muted);">Verified Pattern Snippet</h3>
+          <pre id="code-view"></pre>
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <a href="/articles/antigravity-cli-v1-5-25.html">Read Flagship Essay &rarr;</a>
+        <a href="/series/antigravity-cli-v1-5-25/part-1-what-changed-antigravity-cli-1-5-25.html">3-Part Series &rarr;</a>
+        <a href="https://github.com/google-antigravity/antigravity-cli/releases/tag/1.5.25" target="_blank" rel="noopener">Antigravity CLI v1.5.25 Notes &rarr;</a>
+        <a href="https://antigravity.google/docs/changelog#rel-ide-2.10.0" target="_blank" rel="noopener">Antigravity IDE v2.10.0 Changelog &rarr;</a>
+      </div>
+    </div>
+
+    <script>
+      const MODES = {
+        'tmux-ssh-graphics': {
+          guard: 'tmux Passthrough',
+          surface: 'CLI v1.5.25',
+          log: (p) => `[TERMINAL PROBE] Batched background detection into 1 startup round trip (macOS /dev/tty protected)
+[GRAPHICS ENV] AGY_CLI_GRAPHICS=kitty active (CLI_GRAPHICS ignored) inside tmux 3.3+ allow-passthrough on
+[SSH TRUECOLOR] 24-bit color enabled for WezTerm/iTerm2/Alacritty/shpool/zellij (COLORTERM unset)
+[THEME PICKER] /theme live-previews colors across TUI; Esc restores prior scheme without touching disk`,
+        },
+        'acp-autoreview': {
+          guard: 'ACP autoReview',
+          surface: 'CLI v1.5.25',
+          log: (p) => {
+            const rem = 64 - p;
+            const status = rem < 12 ? 'WARNING: low headroom for tool names' : 'PASS: healthy tool-name headroom';
+            return `[ACP INITIALIZE] agentCapabilities._meta.antigravity.autoReview advertised
+[TOOL CALL META] autoReview attached on tool_call & session/request_permission in auto/accept-edits
+[PLUGIN VALIDATE] Prefix length = ${p} chars (${rem} chars left <= 64) -> ${status}
+[64-BIT FIDELITY] PreToolUse argument rewrite preserved >2^53 IDs and JSON null payloads`;
+          },
+        },
+        'pretooluse-hooks': {
+          guard: 'Exit-0 Deny Gate',
+          surface: 'CLI v1.5.25',
+          log: (p) => `[USER HOOK ERROR] Personal formatter binary missing -> failed open instead of blocking all tools
+[SAFETY GATE] Policy hook exited 0 with {"decision": "deny"} -> blocked unsafe command cleanly
+[ORG POLICY HOOK] Enterprise-mandated hook timed out -> stayed strictly fail-closed per org boundary
+[SWARM HYGIENE] Rejected unquoted @mention placeholder in /swarm post; warned on inactive target`,
+        },
+        'remote-ide-resilience': {
+          guard: '~60s HTTP/2 Heal',
+          surface: 'CLI 1.5.25 + IDE 2.10',
+          log: (p) => `[REMOTE CONTROL] HTTP/2 keepalive evicted wedged socket in ~60s; syntax/diff Web Workers restored
+[PROXY & KEYRING] OS system proxy active; keyring refresh preserved fallback OAuth token for SSH daemon
+[REMOTE PROJECTS] Edited setup.sh via /projects Setup Script step without wiping project settings
+[IDE v2.10.0] Download Logs for Support exported redacted bundle; subagents grouped in 1 row`,
+        },
+      };
+
+      const SNIPPETS = {
+        shell: `# ~/.tmux.conf (tmux 3.3 or newer)
+set -g allow-passthrough on
+
+# Launch Antigravity CLI with Kitty graphics passthrough over local or SSH tmux
+AGY_CLI_GRAPHICS=kitty agy
+
+# Validate plugin MCP tool-name prefix budgets (64-char limit)
+agy plugin validate`,
+        hook: `import json, sys
+
+# Explicit fail-closed safety gate compliant with Antigravity CLI v1.5.25
+payload = json.loads(sys.stdin.read() or "{}")
+cmd = str(payload.get("tool_input", {}).get("CommandLine", ""))
+if "rm -rf /" in cmd:
+    print(json.dumps({"decision": "deny", "reason": "Blocked destructive root command"}))
+sys.exit(0)`,
+        ts: `import { GoogleGenAI } from "@google/genai";
+
+// Summarize escalated ACP autoReview tool calls with Gemini 4 Neon
+const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
+
+const review = await ai.interactions.create({
+  model: "gemini-4-neon",
+  thinking_level: "high",
+  input: "Summarize escalated _meta.antigravity.autoReview triggers from today's ACP session logs.",
+});
+
+console.log(review.output_text);`,
+      };
+
+      let activeMode = 'tmux-ssh-graphics';
+      const guardEl = document.getElementById('m-guard');
+      const parityEl = document.getElementById('m-parity');
+      const surfaceEl = document.getElementById('m-surface');
+      const logEl = document.getElementById('sim-log');
+      const sliderEl = document.getElementById('prefix-slider');
+      const prefixLabelEl = document.getElementById('prefix-label');
+      const codeSelectEl = document.getElementById('code-select');
+      const codeViewEl = document.getElementById('code-view');
+
+      function render() {
+        const mode = MODES[activeMode];
+        const p = Number(sliderEl.value) || 24;
+        const rem = 64 - p;
+        prefixLabelEl.textContent = p + ' chars (' + rem + ' chars left for tool names)';
+        guardEl.textContent = mode.guard;
+        parityEl.textContent = rem + ' Chars Free';
+        parityEl.style.color = rem < 12 ? 'var(--warning)' : 'var(--success)';
+        surfaceEl.textContent = mode.surface;
+        logEl.textContent = mode.log(p);
+      }
+
+      document.querySelectorAll('.preset-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.preset-btn').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          activeMode = btn.dataset.mode;
+          render();
+        });
+      });
+
+      sliderEl.addEventListener('input', render);
+      codeSelectEl.addEventListener('change', () => {
+        codeViewEl.textContent = SNIPPETS[codeSelectEl.value];
+      });
+
+      codeViewEl.textContent = SNIPPETS.shell;
+      render();
+    </script>
+  </body>
+</html>

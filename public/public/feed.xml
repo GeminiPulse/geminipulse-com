@@ -20,6 +20,14 @@
   </entry>
 
   <entry>
+    <title>Remote Coding Agents Break Down When Tunnels Stall, Hooks Misfire, or Multiplexers Strip Visuals. Antigravity CLI v1.5.25 &amp; IDE v2.10.0 Tighten SSH Rendering, ACP Telemetry &amp; Hook Contracts. (Flagship Gemini Essay)</title>
+    <link href="https://geminipulse.com/articles/antigravity-cli-v1-5-25.html" />
+    <id>https://geminipulse.com/articles/antigravity-cli-v1-5-25.html</id>
+    <updated>2026-12-05T06:19:53.000Z</updated>
+    <summary>Shipping across Antigravity CLI v1.5.25 (31 enhancements and fixes on December 5, 2026 at 06:19 UTC) and Antigravity IDE v2.10.0 (December 4, 2026), Google turns terminal multiplexing, remote cloud setup, and IDE diagnostics into predictable infrastructure.</summary>
+  </entry>
+
+  <entry>
     <title>Scheduled Agents Need Memory Continuity, and Permissive Modes Still Need Hard Borders. Antigravity v2.38.0 &amp; CLI v1.5.24 Lock Down Path Guards, Fail-Closed Allowlists &amp; Continuing Automations. (Flagship Gemini Essay)</title>
     <link href="https://geminipulse.com/articles/antigravity-v2-38-cli-v1-5-24.html" />
     <id>https://geminipulse.com/articles/antigravity-v2-38-cli-v1-5-24.html</id>
@@ -44,6 +52,14 @@
   </entry>
 
   <entry>
+    <title>Google Antigravity IDE v2.10.0 Ships Support Diagnostics Archives, Ctrl+Enter Send, Subagent Grouping &amp; 24 Chat/Diff Fixes. (Flagship Gemini Essay)</title>
+    <link href="https://geminipulse.com/articles/antigravity-ide-v2-10-0.html" />
+    <id>https://geminipulse.com/articles/antigravity-ide-v2-10-0.html</id>
+    <updated>2026-12-04T21:00:00.000Z</updated>
+    <summary>Antigravity IDE v2.10.0 adds Antigravity: Download Logs for Support (redacted diagnostics archive), automatic chat URL linking, an optional Ctrl+Enter / Cmd+Enter send shortcut, collapsible consecutive subagent launch grouping, queued message blocker indicators, older-message retry controls, and 24 UI, inline-diff, math, and voice dictation fixes.</summary>
+  </entry>
+
+  <entry>
     <title>Google Research: Commitment Tuning &amp; GARL Train Gemma 4 E4B Reasoning Models in One Stage Without Annotated Rationales. (Flagship Gemini Essay)</title>
     <link href="https://geminipulse.com/articles/research-commitment-tuning-garl.html" />
     <id>https://geminipulse.com/articles/research-commitment-tuning-garl.html</id>
@@ -57,22 +73,6 @@
     <id>https://geminipulse.com/articles/cloud-neo4j-agent-gke-lustre-kv.html</id>
     <updated>2026-12-04T17:00:00.000Z</updated>
     <summary>Google Cloud details the Neo4j Agent in Cloud Marketplace giving Gemini multi-agent workflows a pre-grounded cross-system entity graph, alongside GKE Managed Lustre (up to 10 TB/s, 80.1 PiB) for shared cluster-wide KV caches.</summary>
-  </entry>
-
-  <entry>
-    <title>Medical Q&amp;A Models Break the Moment Real Patient Care Requires Checking a Chart. MedGemma 2 Rebuilds on Gemma 4 With Native FHIR Tool Calling, Grounded Citations &amp; 4 GB Offline Edge Sizing. (Flagship Gemini Essay)</title>
-    <link href="https://geminipulse.com/articles/medgemma-2.html" />
-    <id>https://geminipulse.com/articles/medgemma-2.html</id>
-    <updated>2026-12-03T17:11:00.000Z</updated>
-    <summary>Announced December 3, 2026 across the Google Research Blog, Google Official Blog, and Health AI Developer Foundations (HAI-DEF) Model Card, MedGemma 2 ships two open Gemma 4 checkpoints, 26B MoE (A4B) for hospital servers and E4B for workstations and offline phones, moving open healthcare AI from static question answering to verifiable tool use.</summary>
-  </entry>
-
-  <entry>
-    <title>Long Tool Calls Froze Agent UIs and Reconnects Dropped Active Turns. Gen AI SDK v3.7.0 Streams Function Arguments, Adds SystemInputStep &amp; Ships Reusable Agent Templates. (Flagship Gemini Essay)</title>
-    <link href="https://geminipulse.com/articles/genai-sdk-v3-7.html" />
-    <id>https://geminipulse.com/articles/genai-sdk-v3-7.html</id>
-    <updated>2026-12-03T00:07:20.000Z</updated>
-    <summary>Released across PyPI (google-genai v3.7.0 on December 2 at 23:40 UTC) and npm (@google/genai v3.7.0 on December 3 at 00:07 UTC), Google’s dual-language SDK update hardens the Interactions API, Live WebSocket/WebRTC transports, Speech synthesis normalization, and Agent Template lifecycles right behind the Gemini 4 Live launch.</summary>
   </entry>
 
   <entry>
