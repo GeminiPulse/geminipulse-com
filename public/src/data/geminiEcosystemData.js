@@ -7412,11 +7412,28 @@ export const GET_STARTED_WITH_GEMINI_TRACKS = [
 
 export const GEMINI_VIDEO_SHOWCASE = [
   {
+    id: 'vid-ai-with-surya-antigravity-10-repos',
+    videoId: '8aL_Dk93oVE',
+    featuredOfTheDay: true,
+    category: 'Antigravity Skills & GitHub Repos',
+    badge: 'FEATURED VIDEO OF THE DAY • CREATOR AUDIT',
+    title: "10 GitHub Repos You Need with ANTIGRAVITY (I Tested Them So You Don't Have To)",
+    creatorName: 'AI with Surya',
+    creatorHandle: '@suryakunju',
+    creatorUrl: 'https://www.youtube.com/@suryakunju',
+    watchUrl: 'https://www.youtube.com/watch?v=8aL_Dk93oVE',
+    thumbnailUrl: 'https://i.ytimg.com/vi/8aL_Dk93oVE/hqdefault.jpg',
+    geminiSummary:
+      'Published December 6, 2026 (01:00 UTC, 634s, 10.4K+ views) by AI with Surya (@suryakunju): puts 10 trending agentic GitHub repositories through a three-part safety, practical-use-case, and hidden-API-key audit inside Google Antigravity, spotlighting Google Chrome team modern-web-guidance, Google official google/skills pack (Gemini API, Cloud Run, BigQuery), obra/superpowers, stablyai/orca, last30days-skill, ppt-master, autoclip, agentic-awesome-skills, blender-skills, and archify.',
+    whyFeatured:
+      'Verified HTTP 200 oEmbed Dec 6 creator audit (10m 34s, 10.4K+ views) stress-testing 10 GitHub repos and official Google skill packs inside Google Antigravity with zero-cost safety checks.',
+  },
+  {
     id: 'vid-ai-with-surya-antigravity-rate-limit-5-fixes',
     videoId: 'Xj8qsdO79SU',
-    featuredOfTheDay: true,
+    featuredOfTheDay: false,
     category: 'Gemini Caching & Antigravity Quota',
-    badge: 'FEATURED VIDEO OF THE DAY • CREATOR GUIDE',
+    badge: 'CREATOR GUIDE • DEC 5, 2026',
     title: 'Google Antigravity Rate Limit? 5 Fixes That Saved Me 4X',
     creatorName: 'AI with Surya',
     creatorHandle: '@suryakunju',
@@ -7427,6 +7444,40 @@ export const GEMINI_VIDEO_SHOWCASE = [
       'Published December 5, 2026 (01:00 UTC, 703s, 28.2K+ views) by AI with Surya (@suryakunju)—compares two identical Google Antigravity builds showing a 4X quota gap, breaking down why full chat histories re-send on every turn, how Gemini prompt caching cuts cached input costs by 95%, and 5 practical rules spanning /usage, /context, /effort, @files, /btw, /compact with focus, Orchestrator model routing, and GEMINI.md hygiene.',
     whyFeatured:
       'Verified HTTP 200 oEmbed Dec 5 creator engineering breakdown (11m 43s, 28.2K+ views) turning Gemini context caching rules, /context, /effort, and Orchestrator workflows into a 4X quota reduction.',
+  },
+  {
+    id: 'vid-google-labs-project-genie-filmmakers',
+    videoId: '5lm5c4-alm4',
+    featuredOfTheDay: false,
+    category: 'Project Genie & Genie 4 Worlds',
+    badge: 'OFFICIAL GOOGLE LABS • DEC 4, 2026',
+    title: 'Behind the Scenes: Filmmakers build live worlds with Project Genie',
+    creatorName: 'Google Labs',
+    creatorHandle: '@GoogleLabs',
+    creatorUrl: 'https://www.youtube.com/@GoogleLabs',
+    watchUrl: 'https://www.youtube.com/watch?v=5lm5c4-alm4',
+    thumbnailUrl: 'https://i.ytimg.com/vi/5lm5c4-alm4/hqdefault.jpg',
+    geminiSummary:
+      'Published December 4, 2026 (21:38 UTC, 146s, 1.5K+ views) by Google Labs (@GoogleLabs): goes inside a co-creation workshop with filmmakers Anand Gandhi and Will (BLVCKL!GHT) shaping Project Genie and Genie 4 into a real-time interactive world-building tool driven by natural language.',
+    whyFeatured:
+      'Verified HTTP 200 oEmbed Dec 4 official @GoogleLabs behind-the-scenes filmmaker workshop demonstrating live Genie 4 world steering in Project Genie.',
+  },
+  {
+    id: 'vid-google-labs-meet-pillowfort',
+    videoId: '3Jp1vckrxhs',
+    featuredOfTheDay: false,
+    category: 'Google Labs Pillowfort & Gemini 4',
+    badge: 'OFFICIAL GOOGLE LABS • DEC 3, 2026',
+    title: 'Meet Pillowfort',
+    creatorName: 'Google Labs',
+    creatorHandle: '@GoogleLabs',
+    creatorUrl: 'https://www.youtube.com/@GoogleLabs',
+    watchUrl: 'https://www.youtube.com/watch?v=3Jp1vckrxhs',
+    thumbnailUrl: 'https://i.ytimg.com/vi/3Jp1vckrxhs/hqdefault.jpg',
+    geminiSummary:
+      'Published December 3, 2026 (18:07 UTC, 61s, 96.9K+ views) by Google Labs (@GoogleLabs): introduces Pillowfort, an experimental browser game creation canvas powered by the Gemini 4 model family with guided planning, custom art uploads, on-canvas pin edits, and live playtesting.',
+    whyFeatured:
+      'Verified HTTP 200 oEmbed Dec 3 official @GoogleLabs launch spotlight (96.9K+ views) unveiling Pillowfort interactive 2D and 3D game creation with Gemini 4.',
   },
   {
     id: 'vid-google-cloud-tech-generative-ui-a2ui',

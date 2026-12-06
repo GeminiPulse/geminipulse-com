@@ -25,6 +25,15 @@
 
 ---
 
+## 0zd. 5:45 PM ET West Coast SDK & YouTube Curation Check (Round 77 — Dec 6, 2026)
+
+| Source Stream | Verification Status | Curated Finding & Action Taken |
+| :--- | :--- | :--- |
+| **YouTube Creator & Official Google Channels (`youtube.com/oembed` HTTP 200 Verified — `8aL_Dk93oVE`, `5lm5c4-alm4`, `3Jp1vckrxhs`)** | **VERIFIED STANDOUT NEW CREATOR & OFFICIAL VIDEOS (`DEC 3–6, 2026`) — FEATURED VIDEO OF THE DAY UPDATED** | Promoted **AI with Surya** (`@suryakunju`) **`10 GitHub Repos You Need with ANTIGRAVITY (I Tested Them So You Don't Have To)`** (`8aL_Dk93oVE`, `2026-12-06T01:00:26Z`, `634s`, `10,477+` views) to **`featuredOfTheDay: true`** in `GEMINI_VIDEO_SHOWCASE` (demoting Dec 5 `Xj8qsdO79SU`), vetting 10 repos including `GoogleChrome/modern-web-guidance`, `google/skills`, `obra/superpowers`, `stablyai/orca`, `mvanhorn/last30days-skill`, `hugohe3/ppt-master`, `zhouxiaoka/autoclip`, `sickn33/agentic-awesome-skills`, `EL4CTEO/blender-skills`, and `tt-a1i/archify` under a three-part safety, utility, and free-tier audit. Also added official `@GoogleLabs` **`Behind the Scenes: Filmmakers build live worlds with Project Genie`** (`5lm5c4-alm4`, `2026-12-04T21:38:27Z`, `146s`, `1,564+` views) and **`Meet Pillowfort`** (`3Jp1vckrxhs`, `2026-12-03T18:07:54Z`, `61s`, `96,918+` views). |
+| **Unchanged Official Feeds, Flagship Essay & Companion SDKs/CLIs (`blog.google/rss/` Dec 3, `deepmind.google/blog/` Dec 1, `research.google/blog/rss/` Dec 4, `developers.googleblog.com/rss/` Dec 3, `cloudblog.withgoogle.com/rss/` Dec 4, `ai.google.dev/gemini-api/docs/changelog` Dec 4, `antigravity.google/docs/changelog` `v2.10.0`, `docs.cloud.google.com/vertex-ai/generative-ai/docs/release-notes`, `docs.cloud.google.com/gemini-enterprise-agent-platform/docs/release-notes` Dec 3, `workspaceupdates.googleblog.com` Dec 4, `firebase.blog/rss.xml` Nov 19, `js-genai` `v3.7.0`, `python-genai` `v3.7.0`, `go-genai` `v1.80.0`, `java-genai` `v2.7.0`, `antigravity-cli` `1.5.25`, `gemini-api-cli` `v0.6.0`, `gemini-cli` `v0.72.0` stable / `v0.73.0-nightly.20261206` pre-release, `adk-python` `v2.16.0`, `adk-js` `integrations-v2.5.0`, `LiteRT` `litert-quantizer-v0.12.0`, `formal-papers`)** | **VERIFIED UP-TO-DATE (`2026-12-06 17:48 EST`)** | Preserved Round 76's `Formal Papers & PaperLib` Dual-Lens Flagship Essay (`Star 02 ε Mebsuta`, `/articles/deepmind-formal-papers-paperlib.html`) as today's single Daily Flagship Essay, and confirmed zero newer official Google releases, blog posts, or stable SDK/CLI tags since Round 76 (noting routine Lean 4 proof commits on `google-deepmind/cryptids` and `google/anneal`). |
+
+---
+
 ## 0zc. 8:45 AM ET DeepMind London Window Curation Check (Round 76 — Dec 6, 2026)
 
 | Source Stream | Verification Status | Curated Finding & Action Taken |
