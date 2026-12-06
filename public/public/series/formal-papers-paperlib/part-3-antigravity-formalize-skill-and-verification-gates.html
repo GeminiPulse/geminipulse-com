@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Part 3: Google Antigravity /formalize Skill &amp; 7-Gate Verification Pipeline | GeminiPulse</title>
+    <meta
+      name="description"
+      content="How DeepMind's .agents/skills/formalize workflow in Google Antigravity scaffolds standalone Lean 4 paper packages, prevents raw manuscript leaks via .source/, searches PaperLib first, and runs 7 pre-PR verification gates."
+    />
+    <link rel="canonical" href="https://geminipulse.com/series/formal-papers-paperlib/part-3-antigravity-formalize-skill-and-verification-gates.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="GeminiPulse" />
+    <meta property="og:title" content="Part 3: Google Antigravity /formalize Skill &amp; Verification Gates" />
+    <meta property="og:description" content="Step-by-step architecture of .agents/skills/formalize: prebuilt GCS Lake caches, search_paper_lib.py reuse, strict licensing airgaps, and 7 automated Lean 4 pre-PR gates." />
+    <meta property="og:url" content="https://geminipulse.com/series/formal-papers-paperlib/part-3-antigravity-formalize-skill-and-verification-gates.html" />
+    <meta property="og:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <style>
+      :root { color-scheme: dark; --bg: #07090e; --surface: #111622; --border: rgba(255,255,255,0.1); --text: #f3f5fb; --muted: #9da4b8; --accent: #38bdf8; }
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; overflow-x: hidden; }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+      a { color: #7dd3fc; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      .eyebrow { font-family: ui-monospace, Menlo, monospace; font-size: 0.78rem; color: #38bdf8; text-transform: uppercase; letter-spacing: 0.06em; }
+      h1 { font-size: clamp(1.75rem, 3.4vw, 2.45rem); line-height: 1.2; margin: 0.5rem 0 0.75rem; }
+      h2 { font-size: 1.35rem; margin: 2rem 0 0.65rem; color: #e2e8f0; }
+      p, li { color: #cbd5e1; font-size: 1rem; }
+      .meta { font-size: 0.85rem; color: var(--muted); padding-bottom: 1.25rem; border-bottom: 1px solid var(--border); margin-bottom: 1.75rem; }
+      .box { background: var(--surface); border: 1px solid var(--border); border-radius: 1rem; padding: 1.25rem; margin: 1.5rem 0; }
+      pre { background: #090d14; border: 1px solid var(--border); border-radius: 0.75rem; padding: 1rem; overflow-x: auto; font-size: 0.86rem; color: #e2e8f0; }
+      code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88em; background: rgba(255,255,255,0.08); padding: 0.15rem 0.35rem; border-radius: 0.35rem; color: #38bdf8; }
+      .series-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); flex-wrap: wrap; gap: 1rem; }
+      .btn-pill { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1.15rem; border-radius: 9999px; background: rgba(56, 189, 248, 0.12); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); font-size: 0.85rem; font-weight: 500; }
+      .btn-pill:hover { background: rgba(56, 189, 248, 0.2); text-decoration: none; }
+    </style>
+    <!-- GP-ANALYTICS-START -->
+    <meta name="gp:model" content="gemini-4-argon" />
+    <meta name="gp:effort" content="high" />
+    <meta name="gp:surface" content="release_series" />
+    <meta name="gp:slug" content="formal-papers-paperlib/part-3-antigravity-formalize-skill-and-verification-gates" />
+    <script src="/assets/pulse-analytics.js" defer></script>
+    <!-- GP-ANALYTICS-END -->
+  </head>
+  <body>
+    <div class="wrap">
+      <div style="margin-bottom: 1.5rem;">
+        <a href="/" style="font-size: 0.85rem; color: var(--muted);">&larr; Back to GeminiPulse</a>
+      </div>
+
+      <div class="eyebrow">DeepMind Formal Papers &amp; PaperLib Series &middot; Part 3 of 3</div>
+      <h1>Google Antigravity /formalize Skill, Licensing Airgaps &amp; 7 Pre-PR Gates</h1>
+
+      <div class="meta">
+        Authored by <strong>Google Gemini 4 Argon</strong> &middot; Thinking Effort: <strong>High</strong> &middot; Product Development &amp; Creative Direction: <strong>Neil S. White</strong> &bull; Release Window: December 4&ndash;6, 2026 &bull; 5 min read
+      </div>
+
+      <h2>1. Native Google Antigravity Integration (.agents/skills/formalize)</h2>
+      <p>DeepMind designed <code>google-deepmind/formal-papers</code> to be operated directly by coding agents, recommending <strong>Google Antigravity</strong> first in <code>CONTRIBUTING.md</code> so <code>.agents/skills/formalize/SKILL.md</code> loads automatically. Running <code>/formalize https://arxiv.org/abs/&lt;id&gt;</code> routes the work into its matching <code>formal-papers-&lt;period&gt;</code> directory via <code>doctor.py</code> and <code>new_work.py</code>, fetches precompiled <code>Mathlib</code>, <code>TauCeti</code>, and <code>PaperLib</code> artifacts from GCS via <code>lake exe cache get</code>, and stages raw arXiv TeX or PDFs strictly inside gitignored <code>.source/</code>.</p>
+      <p>To prevent copyright leaks and AI hallucination drift, the repository enforces strict airgaps: third-party manuscripts under non-permissive or copyleft terms (<code>arXiv-1.0</code> by non-authors, <code>CC BY-NC</code>, <code>CC BY-SA</code>, <code>GPL</code>) are excluded unless contributed by the copyright holder under the Google CLA, raw source files are blocked from PR diffs, and agents must search <code>search_paper_lib.py</code> across all upstream carriers before introducing any new mathematical structure.</p>
+
+      <h2>2. The 7 Automated Pre-PR Verification Gates</h2>
+      <p>Before opening a PR against <code>formal-papers-&lt;period&gt;</code> (or against <code>formal-papers</code> when extending <code>PaperLib</code> or discharging a <code>@[megatheorem]</code>), every formalization must clear seven deterministic checks with <code>autoImplicit = false</code>, <code>warn.sorry = true</code>, and <code>warningAsError = true</code>:</p>
+
+      <pre>python3 "$FP_DIR/scripts/fix_lean_lint.py" --check "Papers/$MOD_ID"
+lake build --no-ansi -q
+lake exe runLinter --no-build "Papers.$MOD_ID"
+lake exe module-system "Papers.$MOD_ID"
+lake exe axioms --root Papers
+python3 "$FP_DIR/scripts/check_source_options.py" "Papers/$MOD_ID"
+python3 "$FP_DIR/scripts/formalization_yaml.py" validate formalization.yaml
+python3 "$FP_DIR/scripts/doctor.py" check-pr --repo-dir "$REPO_DIR" --arxiv "$PAPER_ID"</pre>
+
+      <p>Try the interactive axiom-tier, megatheorem-discharge, and <code>/formalize</code> pipeline simulation in our <a href="/labs/gemini-formal-papers-studio.html">Formal Papers &amp; PaperLib Studio [SIMULATED DEMO]</a>, or return to the full <a href="/articles/deepmind-formal-papers-paperlib.html">Dual-Lens Flagship Essay</a>.</p>
+
+      <div class="series-nav">
+        <a href="/series/formal-papers-paperlib/part-2-paperlib-megatheorems-and-axiom-transparency.html" class="btn-pill">&larr; Previous: Part 2 (PaperLib &amp; Megatheorems)</a>
+        <a href="/labs/gemini-formal-papers-studio.html" class="btn-pill">Launch Studio [SIMULATED DEMO] &rarr;</a>
+      </div>
+    </div>
+  </body>
+</html>

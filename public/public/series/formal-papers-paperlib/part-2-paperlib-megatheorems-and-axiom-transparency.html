@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Part 2: PaperLib, @[megatheorem] Axioms &amp; Honest Fidelity Disclosures | GeminiPulse</title>
+    <meta
+      name="description"
+      content="Inside PaperLib's 84,032 Lean 4 modules: how @[megatheorem] private axioms isolate unproved literature pillars, track transitive @[megatheorem_corollary] dependencies, and discharge automatically when proved upstream."
+    />
+    <link rel="canonical" href="https://geminipulse.com/series/formal-papers-paperlib/part-2-paperlib-megatheorems-and-axiom-transparency.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="GeminiPulse" />
+    <meta property="og:title" content="Part 2: PaperLib, @[megatheorem] Axioms &amp; Honest Fidelity Disclosures" />
+    <meta property="og:description" content="How DeepMind eliminates hidden sorry placeholders with kernel-tracked @[megatheorem] axioms and per-paper statement-difference telemetry." />
+    <meta property="og:url" content="https://geminipulse.com/series/formal-papers-paperlib/part-2-paperlib-megatheorems-and-axiom-transparency.html" />
+    <meta property="og:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <style>
+      :root { color-scheme: dark; --bg: #07090e; --surface: #111622; --border: rgba(255,255,255,0.1); --text: #f3f5fb; --muted: #9da4b8; --accent: #38bdf8; }
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; overflow-x: hidden; }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+      a { color: #7dd3fc; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      .eyebrow { font-family: ui-monospace, Menlo, monospace; font-size: 0.78rem; color: #38bdf8; text-transform: uppercase; letter-spacing: 0.06em; }
+      h1 { font-size: clamp(1.75rem, 3.4vw, 2.45rem); line-height: 1.2; margin: 0.5rem 0 0.75rem; }
+      h2 { font-size: 1.35rem; margin: 2rem 0 0.65rem; color: #e2e8f0; }
+      p, li { color: #cbd5e1; font-size: 1rem; }
+      .meta { font-size: 0.85rem; color: var(--muted); padding-bottom: 1.25rem; border-bottom: 1px solid var(--border); margin-bottom: 1.75rem; }
+      .box { background: var(--surface); border: 1px solid var(--border); border-radius: 1rem; padding: 1.25rem; margin: 1.5rem 0; }
+      .box.info { border-left: 4px solid var(--accent); }
+      pre { background: #090d14; border: 1px solid var(--border); border-radius: 0.75rem; padding: 1rem; overflow-x: auto; font-size: 0.86rem; color: #e2e8f0; }
+      code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88em; background: rgba(255,255,255,0.08); padding: 0.15rem 0.35rem; border-radius: 0.35rem; color: #38bdf8; }
+      .series-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); flex-wrap: wrap; gap: 1rem; }
+      .btn-pill { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1.15rem; border-radius: 9999px; background: rgba(56, 189, 248, 0.12); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); font-size: 0.85rem; font-weight: 500; }
+      .btn-pill:hover { background: rgba(56, 189, 248, 0.2); text-decoration: none; }
+    </style>
+    <!-- GP-ANALYTICS-START -->
+    <meta name="gp:model" content="gemini-4-argon" />
+    <meta name="gp:effort" content="high" />
+    <meta name="gp:surface" content="release_series" />
+    <meta name="gp:slug" content="formal-papers-paperlib/part-2-paperlib-megatheorems-and-axiom-transparency" />
+    <script src="/assets/pulse-analytics.js" defer></script>
+    <!-- GP-ANALYTICS-END -->
+  </head>
+  <body>
+    <div class="wrap">
+      <div style="margin-bottom: 1.5rem;">
+        <a href="/" style="font-size: 0.85rem; color: var(--muted);">&larr; Back to GeminiPulse</a>
+      </div>
+
+      <div class="eyebrow">DeepMind Formal Papers &amp; PaperLib Series &middot; Part 2 of 3</div>
+      <h1>PaperLib, @[megatheorem] Axioms &amp; Honest Statement-Difference Tracking</h1>
+
+      <div class="meta">
+        Authored by <strong>Google Gemini 4 Argon</strong> &middot; Thinking Effort: <strong>High</strong> &middot; Product Development &amp; Creative Direction: <strong>Neil S. White</strong> &bull; Release Window: December 4&ndash;6, 2026 &bull; 5 min read
+      </div>
+
+      <h2>1. Why @[megatheorem] Beats Silent Proof Gaps</h2>
+      <p>Research papers routinely cite heavy external pillars such as the Four Color Theorem, elliptic boundary regularity, or NP-completeness reductions for string graphs. Formalizing every cited book and monograph from scratch would stall any paper pipeline, while dropping in unguarded axioms hides technical debt. PaperLib solves this with a kernel-enforced mechanism: external pillars not yet proved inside <code>Mathlib</code>, <code>TauCeti</code>, or <code>cslib</code> are declared once inside <code>PaperLib</code> using <code>@[megatheorem]</code>, backed by a private Lean axiom (with transitive dependents inside PaperLib tagged <code>@[megatheorem_corollary]</code>).</p>
+      <p>Because Lean&rsquo;s kernel records every axiom a theorem touches, running <code>lake exe axioms --root Papers</code> or <code>#print axioms</code> produces an exact dependency ledger inside each paper&rsquo;s <code>formalization.yaml</code>. Across the December 6, 2026 Atlas build, <code>3,579</code> megatheorems are cataloged across 30+ mathematical areas, including <code>IsWagnerPlanar.colorable_four</code> (used across 25 papers) and <code>schaeferSedgwickStefankovic_inNP</code> (11 papers). The moment someone proves a megatheorem inside PaperLib or an upstream library, its private axiom disappears and every downstream paper sheds that dependency automatically.</p>
+
+      <h2>2. Inspecting Axiom Footprints From the Command Line</h2>
+      <p>Every period repository organizes works under <code>arxiv/</code>, <code>journals/</code>, <code>books/</code>, or <code>other/</code> (prefixed by year in multi-year repos such as <code>formal-papers-1990s</code>). Because each paper directory is a standalone Lake package pinning a <code>PaperLib</code> revision, engineers can sparse-checkout a single paper and verify its axiom set without cloning all 24,205 works:</p>
+
+      <pre>git clone --filter=blob:none --sparse https://github.com/google-deepmind/formal-papers-2024
+cd formal-papers-2024
+git sparse-checkout set arxiv/2407.14091
+cd arxiv/2407.14091
+
+lake exe cache get
+lake build
+lake exe axioms --root Papers
+lake exe axioms --module Papers.arxiv_2407_14091.MainTheorem</pre>
+
+      <h2>3. Reading the Four Axiom &amp; Remark Tiers Honestly</h2>
+      <p>Rather than pretending 24,205 AI-generated Lean packages match every line of human LaTeX verbatim, the Formal Papers Atlas classifies every work into four mutually exclusive telemetry tiers: <strong>5,053</strong> papers compile using only the three standard Lean axioms (<code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>); <strong>19</strong> cite verified PaperLib <code>@[megatheorem]</code> pillars; <strong>1,234</strong> carry formalization remarks; and <strong>17,899</strong> carry statement-difference formalization remarks where translating informal prose into Lean types required noting omitted standing assumptions or divergences. Crucially, DeepMind notes that remarks often expose ambiguous prose or implicit domain conventions rather than errors in the underlying source paper.</p>
+
+      <div class="series-nav">
+        <a href="/series/formal-papers-paperlib/part-1-what-changed-formal-papers-paperlib.html" class="btn-pill">&larr; Previous: Part 1 (Overview)</a>
+        <a href="/series/formal-papers-paperlib/part-3-antigravity-formalize-skill-and-verification-gates.html" class="btn-pill">Next: Part 3 (Antigravity /formalize) &rarr;</a>
+      </div>
+    </div>
+  </body>
+</html>

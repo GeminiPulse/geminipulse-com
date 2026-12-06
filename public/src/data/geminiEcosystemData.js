@@ -24,6 +24,40 @@ export const PULSE_INTELLIGENCE_FEED = [
     labLabel: 'Neon Studio [DEMO] →',
   },
   {
+    id: 'pulse-deepmind-formal-papers-paperlib',
+    title: 'Google DeepMind Open-Sources Formal Papers & PaperLib: 24,205 Machine-Checked Lean 4 Papers Built With Gemini 4',
+    tldr: 'Released December 4–6, 2026: Google DeepMind open-sources Formal Papers (google-deepmind/formal-papers + 42 period repos + live Atlas at google-deepmind.github.io/formal-papers/): 24,205 Lean 4 v4.36.0 paper formalizations (12.49M declarations, 260.9M total LOC across papers and 84,032 PaperLib modules) generated autonomously by Gemini 4 with zero sorry proofs, kernel-tracked @[megatheorem] axioms, and native Antigravity /formalize skills.',
+    summary:
+      'Published December 4–6, 2026 on GitHub (github.com/google-deepmind/formal-papers and 42 time-sharded formal-papers-* repositories) alongside the live Formal Papers Atlas (google-deepmind.github.io/formal-papers/, manifest built 2026-12-06T09:29:09Z): Google DeepMind releases an Apache-2.0 corpus of 24,205 machine-checked mathematical and computer science formalizations in Lean 4 (leanprover/lean4:v4.36.0) generated autonomously by Gemini 4 (formalization.yaml). Built on PaperLib (84,032 reusable modules spanning 79,911,532 LOC across 30+ taxonomy areas atop Mathlib, TauCeti, cslib, and cslib-frontier), the open corpus totals 180,998,880 paper LOC and 12,489,984 declarations with warn.sorry=true and warningAsError=true. Axiom provenance separates 5,053 papers depending strictly on standard Lean axioms (propext, Classical.choice, Quot.sound) from 19 cited PaperLib @[megatheorem] papers (3,579 megatheorems tracked for automatic upstream discharge), 1,234 formalization-remark works, and 17,899 statement-difference works under an explicit Expect Mistakes research disclosure, paired with native Google Antigravity .agents/skills/formalize tooling and prebuilt GCS Lake caches.',
+    category: 'Google DeepMind & Formal Math',
+    tag: 'Formal Papers + PaperLib',
+    modelBadge: 'Formal Papers',
+    impactScore: '10.0 / 10',
+    date: '2026-12-06T09:32:27Z',
+    sourceLabel: 'GitHub & Atlas Official Release: google-deepmind/formal-papers (Dec 4–6, 2026)',
+    sourceUrl: 'https://github.com/google-deepmind/formal-papers',
+    groundedBy: 'Official Google DeepMind GitHub Repo + Formal Papers Atlas overview.json (2026-12-06T09:29:09Z)',
+    seriesUrl: '/series/formal-papers-paperlib/part-1-what-changed-formal-papers-paperlib.html',
+    seriesLabel: '3-Part Series →',
+    labUrl: '/labs/gemini-formal-papers-studio.html',
+    labLabel: 'Formal Papers Studio [DEMO] →',
+  },
+  {
+    id: 'pulse-litert-quantizer-v0-12-0',
+    title: 'Google AI Edge Ships LiteRT Quantizer v0.12.0: MoE Quantization, Kronecker Hadamard Rotations & 2-Bit Gemma 4 E4B Kernels',
+    tldr: 'Released December 4, 2026 (18:53 UTC): Official Google LiteRT Quantizer v0.12.0 completes the migration from archived ai-edge-quantizer into google-ai-edge/LiteRT, adding Mixture-of-Experts int8/int4 dynamic-range quantization, two-stage Kronecker Hadamard rotations (q_init_mode="auto", scale_refinement="mse_grid"), int2_in_int4 (~30% lower 2-bit weight RMSE on Gemma 4 E4B), and memory-mapped multi-GB model validation.',
+    summary:
+      'Published December 4, 2026 (18:53:47 UTC) on GitHub (github.com/google-ai-edge/LiteRT/releases/tag/litert-quantizer-v0.12.0), completing the move from the archived ai-edge-quantizer v0.10.0 repository to litert_quantizer/ inside google-ai-edge/LiteRT: (1) Mixture-of-Experts & 2-Bit Packing: adds int8 and int4 dynamic-range quantization for the LiteRT moe custom op (per expert and channel via quantized_dimensions or int4 blocks of 32, plus DEQUANTIZED_WEIGHT_RECOVERY) and introduces int2_in_int4 on symmetric 4-bit OCTAV and Hadamard recipes to store 4-level {-3, -1, 1, 3} * scale codes in existing INT4 kernels, cutting 2-bit weight RMSE on Gemma 4 E4B by ~30% compared with symmetric INT2; (2) Kronecker Hadamard & Tighter OCTAV Scales: upgrades DECOMPOSED_HADAMARD_ROTATION with q_init_mode="auto" two-stage Kronecker rotation, randomized deterministic +/-1 sign flips, mse_grid scale refinement, public get_hadamard_block_size and make_cross_block_matrix helpers, and ~3% tighter 4-bit symmetric OCTAV scales; and (3) Multi-GB Edge Validation: memory-maps float and quantized TFLite models during validate(), fixes generator dataset calibration exhaustion and >32 MiB >2D tensor broadcasts, and deprecates Python 3.10.',
+    category: 'On-Device Edge & LiteRT',
+    tag: 'LiteRT Quantizer v0.12.0',
+    modelBadge: 'LiteRT Quantizer',
+    impactScore: '9.2 / 10',
+    date: '2026-12-04T18:53:47Z',
+    sourceLabel: 'GitHub Official Release: google-ai-edge/LiteRT litert-quantizer-v0.12.0 (Dec 4, 2026)',
+    sourceUrl: 'https://github.com/google-ai-edge/LiteRT/releases/tag/litert-quantizer-v0.12.0',
+    groundedBy: 'Official Google GitHub Release: google-ai-edge/LiteRT litert-quantizer-v0.12.0 (Dec 4, 2026 18:53:47Z)',
+  },
+  {
     id: 'pulse-antigravity-cli-v1-5-25',
     title: 'Google Releases Antigravity CLI v1.5.25: tmux Kitty Graphics, ACP autoReview Telemetry, Setup Scripts & Fail-Open PreToolUse Semantics',
     tldr: 'Released December 5, 2026 (06:19 UTC): Official Google Antigravity CLI v1.5.25 ships opt-in Kitty graphics inside tmux 3.3+ via AGY_CLI_GRAPHICS, /projects setup.sh scripts for --remote-agent clouds, acp autoReview escalation metadata, fail-open PreToolUse user hooks (exit 0 deny), 15-terminal SSH 24-bit color, live /theme previews, 64-char MCP tool-prefix validation, /swarm mention hygiene, and HTTP/2 Remote Control tunnel recovery.',
@@ -2540,6 +2574,41 @@ export const GEMINI_MODEL_MATRIX = [
 
 export const STUDIO_LAB_BLUEPRINTS = [
   {
+    id: 'lab-gemini-formal-papers-studio',
+    title: 'Google DeepMind Formal Papers & PaperLib Lean 4 Studio [SIMULATED DEMO]',
+    badge: 'Dec 6, 2026 24,205 Lean 4 Works',
+    model: 'gemini-4-argon',
+    href: '/labs/gemini-formal-papers-studio.html',
+    description:
+      'Interactive workbench modeling Google DeepMind Formal Papers & PaperLib (leanprover/lean4:v4.36.0): explore 24,205 Lean 4 formalizations across 42 period repos and 84,032 PaperLib modules, trace @[megatheorem] axiom provenance and upstream discharge, and step through the Google Antigravity /formalize 7-gate verification pipeline.',
+    prompt:
+      'Simulate Formal Papers @[megatheorem] axiom tracking, Standard vs Statement-Difference tiers, and Google Antigravity /formalize pre-PR verification gates.',
+    tsCode: `import { GoogleGenAI } from "@google/genai";
+
+// Audit a Formal Papers Lean 4 declaration against source manuscript hypotheses
+const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
+const audit = await ai.interactions.create({
+  model: "gemini-4-carbon",
+  thinking_level: "high",
+  input: "Inspect formalization.yaml axiom footprint and verify whether any @[megatheorem] dependencies or omitted standing conventions alter theorem generality.",
+});
+console.log(audit.output_text);`,
+    pyCode: `import subprocess, json
+
+# Run search_paper_lib.py before defining new carriers in Formal Papers
+result = subprocess.run(
+    ["python3", "scripts/search_paper_lib.py", "--carriers", "LeibnizAlgebra"],
+    capture_output=True, text=True, check=True
+)
+print(result.stdout)`,
+    simulatedSteps: [
+      'Atlas Telemetry -> 24,205 papers | 12,489,984 Lean 4 declarations | 84,032 PaperLib modules across 30+ taxonomy areas',
+      'Axiom Audit -> lake exe axioms separates 5,053 standard-axiom works from 19 @[megatheorem] works and 17,899 statement-diff remarks',
+      'Antigravity /formalize -> Stages raw manuscripts in gitignored .source/, fetches GCS Lake caches, and runs search_paper_lib.py first',
+      'Zero-Sorry Gate -> Compiles under leanprover/lean4:v4.36.0 with warn.sorry=true and warningAsError=true across 7 pre-PR checks',
+    ],
+  },
+  {
     id: 'lab-gemini-antigravity-cli-v1-5-25-studio',
     title: 'Antigravity CLI v1.5.25 & IDE v2.10.0 Terminal, ACP & Hook Contract Studio [SIMULATED DEMO]',
     badge: 'Dec 5, 2026 CLI 1.5.25 + IDE 2.10',
@@ -4804,6 +4873,25 @@ video_turn = client.interactions.create(
 ];
 
 export const INITIAL_SHOWCASE_PROJECTS = [
+  {
+    id: 'showcase-gemini-formal-papers-studio',
+    name: 'Google DeepMind Formal Papers & PaperLib Lean 4 Studio [SIMULATED DEMO]',
+    creator: 'GeminiPulse Labs (Built with Google Gemini 4 Argon)',
+    provenanceBadge: 'Gemini Labs Original',
+    authorUid: 'system-gemini-4-argon',
+    category: 'Tools & Labs',
+    tagline:
+      'Interactive workbench modeling Google DeepMind Formal Papers & PaperLib: inspect 24,205 Lean 4 paper formalizations, @[megatheorem] axiom provenance, and the Google Antigravity /formalize verification pipeline.',
+    models: ['gemini-4-argon', 'gemini-4-carbon'],
+    architectureHighlight:
+      'Gemini Labs Original (/labs/gemini-formal-papers-studio.html): [SIMULATED DEMO] Models 84,032 PaperLib modules, 3,579 tracked @[megatheorem] pillars, 4 axiom/remark tiers, and 7 pre-PR Lean 4 gates.',
+    url: '/labs/gemini-formal-papers-studio.html',
+    upvotes: 1,
+    verifiedByGemini: true,
+    featured: true,
+    status: 'published',
+    createdAt: '2026-12-06T09:32:27Z',
+  },
   {
     id: 'showcase-gemini-antigravity-cli-v1-5-25-studio',
     name: 'Antigravity CLI v1.5.25 & IDE v2.10.0 Terminal, ACP & Hook Contract Studio [SIMULATED DEMO]',

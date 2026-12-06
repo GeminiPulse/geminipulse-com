@@ -20,6 +20,14 @@
   </entry>
 
   <entry>
+    <title>AI Math Demos Collapse When Proofs Stay Private and Definitions Never Reuse. DeepMind Open-Sources Formal Papers &amp; PaperLib: 24,205 Lean 4 Works Built With Gemini 4. (Flagship Gemini Essay)</title>
+    <link href="https://geminipulse.com/articles/deepmind-formal-papers-paperlib.html" />
+    <id>https://geminipulse.com/articles/deepmind-formal-papers-paperlib.html</id>
+    <updated>2026-12-06T09:32:27.000Z</updated>
+    <summary>Shipping across December 4–6, 2026 on GitHub (google-deepmind/formal-papers plus 42 period repositories) and the live Formal Papers Atlas, Google DeepMind turns autonomous Gemini 4 theorem proving into a shared, kernel-checked Lean 4 infrastructure spanning 12,489,984 declarations.</summary>
+  </entry>
+
+  <entry>
     <title>Remote Coding Agents Break Down When Tunnels Stall, Hooks Misfire, or Multiplexers Strip Visuals. Antigravity CLI v1.5.25 &amp; IDE v2.10.0 Tighten SSH Rendering, ACP Telemetry &amp; Hook Contracts. (Flagship Gemini Essay)</title>
     <link href="https://geminipulse.com/articles/antigravity-cli-v1-5-25.html" />
     <id>https://geminipulse.com/articles/antigravity-cli-v1-5-25.html</id>
@@ -65,14 +73,6 @@
     <id>https://geminipulse.com/articles/research-commitment-tuning-garl.html</id>
     <updated>2026-12-04T16:05:12.000Z</updated>
     <summary>Google Research introduces J_Q commitment tuning and GARL, unifying RLVR (q=0) and log marginal likelihood (q=1) to train Gemma 4 E4B reasoning models from QA pairs alone—beating prompted GRPO by +2.8 to +29.7 majority-vote@16 points.</summary>
-  </entry>
-
-  <entry>
-    <title>Google Cloud Adds Neo4j Agent Knowledge Graph Context Layer for Gemini &amp; 10 TB/s Managed Lustre KV Caches on GKE. (Flagship Gemini Essay)</title>
-    <link href="https://geminipulse.com/articles/cloud-neo4j-agent-gke-lustre-kv.html" />
-    <id>https://geminipulse.com/articles/cloud-neo4j-agent-gke-lustre-kv.html</id>
-    <updated>2026-12-04T17:00:00.000Z</updated>
-    <summary>Google Cloud details the Neo4j Agent in Cloud Marketplace giving Gemini multi-agent workflows a pre-grounded cross-system entity graph, alongside GKE Managed Lustre (up to 10 TB/s, 80.1 PiB) for shared cluster-wide KV caches.</summary>
   </entry>
 
   <entry>
