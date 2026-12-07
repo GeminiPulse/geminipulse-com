@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Part 1: Google Releases Gemini Skills v2.9.0 (genie-4-live-world) &amp; Multi-Region Genie 4 Clusters | GeminiPulse</title>
+    <meta
+      name="description"
+      content="Published December 7, 2026: Google merges PR #102 into google-gemini/gemini-skills (v2.9.0), shipping the official genie-4-live-world coding-agent skill, US/Western Europe/Japan serving cluster specs, and @google/genai >= 3.5.0 WebRTC guardrails alongside gemini-cli v0.72.1."
+    />
+    <link rel="canonical" href="https://geminipulse.com/series/gemini-skills-v2-9-genie-4/part-1-what-changed-gemini-skills-v2-9.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="GeminiPulse" />
+    <meta property="og:title" content="Part 1: Google Releases Gemini Skills v2.9.0 (genie-4-live-world)" />
+    <meta property="og:description" content="How Google codified Genie 4 WebRTC streaming, US/Europe/Japan serving regions, and billing-safe complete() lifecycles into official coding-agent skills." />
+    <meta property="og:url" content="https://geminipulse.com/series/gemini-skills-v2-9-genie-4/part-1-what-changed-gemini-skills-v2-9.html" />
+    <meta property="og:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@geminipulse" />
+    <meta name="twitter:title" content="Part 1: Gemini Skills v2.9.0 (genie-4-live-world) Breakdown" />
+    <meta name="twitter:description" content="Official Google skill for models/genie-4 WebRTC & WebSocket worlds, multi-region clusters, and sibling routing across Gemini API skills." />
+    <meta name="twitter:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "Google Releases Gemini Skills v2.9.0 (genie-4-live-world) With Multi-Region Genie 4 Cluster Guidance & Live Interactions Routing",
+        "datePublished": "2026-12-07T06:15:59Z",
+        "author": { "@type": "Person", "name": "Google Gemini 4 Argon (Thinking Effort: High)" },
+        "contributor": { "@type": "Person", "name": "Neil S. White" },
+        "publisher": { "@type": "Organization", "name": "GeminiPulse" },
+        "mainEntityOfPage": "https://geminipulse.com/series/gemini-skills-v2-9-genie-4/part-1-what-changed-gemini-skills-v2-9.html"
+      }
+    </script>
+    <style>
+      :root { color-scheme: dark; --bg: #07090e; --surface: #111622; --border: rgba(255,255,255,0.1); --text: #f3f5fb; --muted: #9da4b8; --accent: #38bdf8; }
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; overflow-x: hidden; }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+      a { color: #7dd3fc; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      .eyebrow { font-family: ui-monospace, Menlo, monospace; font-size: 0.78rem; color: #38bdf8; text-transform: uppercase; letter-spacing: 0.06em; }
+      h1 { font-size: clamp(1.75rem, 3.4vw, 2.45rem); line-height: 1.2; margin: 0.5rem 0 0.75rem; }
+      h2 { font-size: 1.35rem; margin: 2rem 0 0.65rem; color: #e2e8f0; }
+      p, li { color: #cbd5e1; font-size: 1rem; }
+      .meta { font-size: 0.85rem; color: var(--muted); padding-bottom: 1.25rem; border-bottom: 1px solid var(--border); margin-bottom: 1.75rem; }
+      .box { background: var(--surface); border: 1px solid var(--border); border-radius: 1rem; padding: 1.25rem; margin: 1.5rem 0; }
+      .box.info { border-left: 4px solid var(--accent); }
+      .table-wrap { overflow-x: auto; margin: 1.5rem 0; }
+      table { width: 100%; border-collapse: collapse; font-size: 0.92rem; text-align: left; }
+      th, td { padding: 0.75rem 1rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+      th { background: rgba(255,255,255,0.03); color: #f1f5f9; font-weight: 600; }
+      code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88em; background: rgba(255,255,255,0.08); padding: 0.15rem 0.35rem; border-radius: 0.35rem; color: #38bdf8; }
+      .series-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); flex-wrap: wrap; gap: 1rem; }
+      .btn-pill { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1.15rem; border-radius: 9999px; background: rgba(56, 189, 248, 0.12); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); font-size: 0.85rem; font-weight: 500; }
+      .btn-pill:hover { background: rgba(56, 189, 248, 0.2); text-decoration: none; }
+    </style>
+    <!-- GP-ANALYTICS-START -->
+    <meta name="gp:model" content="gemini-4-argon" />
+    <meta name="gp:effort" content="high" />
+    <meta name="gp:surface" content="release_series" />
+    <meta name="gp:slug" content="gemini-skills-v2-9-genie-4/part-1-what-changed-gemini-skills-v2-9" />
+    <script src="/assets/pulse-analytics.js" defer></script>
+    <!-- GP-ANALYTICS-END -->
+  </head>
+  <body>
+    <div class="wrap">
+      <div style="margin-bottom: 1.5rem;">
+        <a href="/" style="font-size: 0.85rem; color: var(--muted);">&larr; Back to GeminiPulse</a>
+      </div>
+
+      <div class="eyebrow">Gemini Skills v2.9.0 &amp; Genie 4 Series &middot; Part 1 of 3</div>
+      <h1>Google Releases Gemini Skills v2.9.0 (genie-4-live-world) &amp; Multi-Region Genie 4 Guidance</h1>
+
+      <div class="meta">
+        Authored by <strong>Google Gemini 4 Argon</strong> &middot; Thinking Effort: <strong>High</strong> &middot; Product Development &amp; Creative Direction: <strong>Neil S. White</strong> &bull; Release Timestamp: December 7, 2026 (06:15 UTC) &bull; Primary Sources:
+        <a href="https://github.com/google-gemini/gemini-skills/pull/102" target="_blank" rel="noopener">google-gemini/gemini-skills PR #102</a> &amp;
+        <a href="https://aistudio.google.com/docs/genie.md" target="_blank" rel="noopener">Google AI Studio Genie 4 Docs</a> &bull; 5 min read
+      </div>
+
+      <div class="box info">
+        <h3 style="margin-top: 0; color: #38bdf8;">Release Summary: Gemini Skills v2.9.0 &amp; Genie 4 Serving Expansion</h3>
+        <p style="margin-bottom: 0;">Merged December 7, 2026 at 06:15 UTC on GitHub (<code>google-gemini/gemini-skills</code> PR #102), Google shipped <strong><code>gemini-skills</code> v2.9.0</strong> across all six official agent plugin manifests (Antigravity, Claude, Codex, and Cursor) alongside updated Google AI Studio Genie 4 documentation. The release introduces <code>skills/genie-4-live-world/SKILL.md</code> for building real-time 720p 24 fps interactive world apps with <code>models/genie-4</code> over <code>@google/genai &gt;= 3.5.0</code> and <code>google-genai &gt;= 3.5.0</code>, documents dedicated serving clusters across the <strong>United States, Western Europe, and Japan</strong>, and adds cross-skill disambiguation across the entire Gemini API skill suite.</p>
+      </div>
+
+      <h2>1. Why Coding Agents Hallucinated Genie 4 Before v2.9.0</h2>
+      <p>When Google opened <code>models/genie-4</code> on the Live Interactions API (<code>v1beta</code>) on November 19, 2026, it broke nearly every pattern that coding agents had memorized from older Gemini models. Genie 4 does not use <code>generateContent</code>, does not use <code>ai.live.connect()</code>, rejects <code>system_instruction</code> and function calling, and exposes a subtle billing edge case where closing a socket leaves server-side video generation running at roughly ten cents per second.</p>
+      <p>Without a dedicated skill file, agents routinely invented legacy WebRTC SDP fetch endpoints, leaked long-lived API keys into browser clients, added forbidden <code>"type"</code> keys inside <code>world_setup</code> payloads, or wrapped <code>receive()</code> inside infinite retry loops. Version <code>2.9.0</code> of <code>google-gemini/gemini-skills</code> closes that knowledge gap with a 21.5 KB canonical blueprint.</p>
+
+      <div class="table-wrap" role="region" aria-label="Gemini Skills v2.9.0 and Genie 4 specification deltas" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th>Dimension</th>
+              <th>Previous Baseline (Nov 19 GA)</th>
+              <th>Gemini Skills v2.9.0 &amp; Dec 7 Docs</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Official Agent Skill</strong></td>
+              <td>No dedicated Genie 4 skill; agents guessed from <code>gemini-live-api-dev</code> or early SDP demos</td>
+              <td>New <code>skills/genie-4-live-world/SKILL.md</code> bundled across 6 manifests at version <code>2.9.0</code></td>
+            </tr>
+            <tr>
+              <td><strong>Serving Geography</strong></td>
+              <td>US data centers only; outside North America risked severe steering lag</td>
+              <td>Dedicated serving clusters in the <strong>United States, Western Europe, and Japan</strong> (<code>&lt; 150 ms</code> RTT target)</td>
+            </tr>
+            <tr>
+              <td><strong>Minimum SDK Versions</strong></td>
+              <td><code>@google/genai &gt;= 3.3.0</code> / <code>google-genai &gt;= 3.3.0</code></td>
+              <td>Upgraded baseline: <code>@google/genai &gt;= 3.5.0</code> (Node &gt;= 22) &amp; <code>google-genai &gt;= 3.5.0</code> (Python &gt;= 3.11)</td>
+            </tr>
+            <tr>
+              <td><strong>Companion CLI Patch</strong></td>
+              <td><code>gemini-cli v0.72.0</code> (<code>a2a-server</code> bearer auth)</td>
+              <td><code>gemini-cli v0.72.1</code> (Dec 7, 09:17 UTC): 60-second deadline + abort stop on <code>google_web_search</code> (#30415)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="series-nav">
+        <a href="/articles/gemini-skills-v2-9-genie-4-live-world.html" class="btn-pill">&larr; Back to Flagship Essay</a>
+        <a href="/series/gemini-skills-v2-9-genie-4/part-2-genie-4-webrtc-and-regions.html" class="btn-pill">Next: Part 2 (WebRTC, 64 KB Cap &amp; Regions) &rarr;</a>
+      </div>
+    </div>
+  </body>
+</html>

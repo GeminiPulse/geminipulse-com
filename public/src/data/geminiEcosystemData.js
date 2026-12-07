@@ -24,6 +24,40 @@ export const PULSE_INTELLIGENCE_FEED = [
     labLabel: 'Neon Studio [DEMO] →',
   },
   {
+    id: 'pulse-gemini-skills-v2-9-genie-4-live-world',
+    title: 'Google Releases Gemini Skills v2.9.0 (genie-4-live-world): Multi-Region Genie 4 Clusters, 64 KB WebRTC Guardrails & Five-Skill Routing',
+    tldr: 'Released December 7, 2026 (06:15 UTC): Google merges PR #102 into google-gemini/gemini-skills (v2.9.0 across all 6 agent plugin manifests), shipping the official genie-4-live-world skill for models/genie-4 over @google/genai >= 3.5.0 and google-genai >= 3.5.0, documenting dedicated US, Western Europe, and Japan serving clusters (<150 ms RTT), 65,536-byte WebRTC DataChannel image caps, and mandatory complete() billing termination.',
+    summary:
+      'Published December 7, 2026 (06:15:59 UTC) on GitHub (google-gemini/gemini-skills PR #102, bumping plugin.json, .claude-plugin/plugin.json, .claude-plugin/marketplace.json, .codex-plugin/plugin.json, .cursor-plugin/plugin.json, and .agents/plugins/marketplace.json to v2.9.0) alongside updated Google AI Studio Genie 4 documentation (aistudio.google.com/docs/genie.md): (1) New genie-4-live-world Skill & Updated SDK Floor: formalizes real-time 16:9 720p 24 fps video plus 48 kHz stereo audio world generation over the Live Interactions API (v1beta, interactions.connect) on google-genai >= 3.5.0 (Python >= 3.11) and @google/genai >= 3.5.0 (Node.js >= 22); (2) US, Western Europe & Japan Serving Clusters: expands Genie 4 serving geography from US-only to dedicated clusters in the United States, Western Europe, and Japan for <150 ms RTT steering across North America, Western/Central Europe, and East Asia (noting >333 ms RTT drops frame rates below 24 fps toward ~10 fps at 800 ms); (3) WebRTC 64 KB DataChannel & Billing Safety Guardrails: replaces manual SDP fetch prototypes with built-in { transport: "webrtc" } and session.transport.setVideoElement(videoEl), requires <=42 KB raw JPEG seeds to fit the 65,536-byte SCTP DataChannel, bans "type" inside world_prompt and reference_image, and warns that detach() leaves ~$0.101/sec billing active unless complete() is called; and (4) Cross-Skill Routing: disambiguates models/genie-4 from gemini-live-api-dev, gemini-omni-flash-api, gemini-api-dev, and gemini-api-cli.',
+    category: 'Gemini Developer CLIs & SDKs',
+    tag: 'Gemini Skills v2.9.0',
+    modelBadge: 'Genie 4 Skills v2.9',
+    impactScore: '9.6 / 10',
+    date: '2026-12-07T06:15:59Z',
+    sourceLabel: 'GitHub & AI Studio Official Release: google-gemini/gemini-skills PR #102 v2.9.0 (Dec 7, 2026)',
+    sourceUrl: 'https://github.com/google-gemini/gemini-skills/pull/102',
+    groundedBy: 'Official Google GitHub PR #102 (2026-12-07T06:15:59Z) + aistudio.google.com/docs/genie.md',
+    seriesUrl: '/series/gemini-skills-v2-9-genie-4/part-1-what-changed-gemini-skills-v2-9.html',
+    seriesLabel: '3-Part Series →',
+    labUrl: '/labs/gemini-skills-genie-4-studio.html',
+    labLabel: 'Genie 4 Skills Lab [DEMO] →',
+  },
+  {
+    id: 'pulse-gemini-cli-v0-72-1',
+    title: 'Google Releases gemini-cli v0.72.1: 60-Second Web Search Deadline & Clean Abort Retry Cancellation',
+    tldr: 'Released December 7, 2026 (09:17 UTC): Official Google GitHub release google-gemini/gemini-cli v0.72.1 patches stable v0.72.0 (cherry-picking #30415 via #30593) to impose a 60-second overall timeout across retries on google_web_search and halt retry loops immediately on abort.',
+    summary:
+      'Published December 7, 2026 (09:17:40 UTC) on GitHub (github.com/google-gemini/gemini-cli/releases/tag/v0.72.1), cherry-picking PR #30415 onto the v0.72.0 stable release branch (#30593): resolves indefinite tool-call hangs reported in #29594 where WebSearchTool (google_web_search) waited on stalled model responses or repeated retryable server errors without a bounded deadline. Now caps a single web search execution at 60 seconds (retries included), surfaces a standard tool error on timeout so the agent loop can recover, and stops all retry attempts immediately when an abort signal fires.',
+    category: 'Gemini Developer CLIs & SDKs',
+    tag: 'gemini-cli v0.72.1',
+    modelBadge: 'gemini-cli v0.72.1',
+    impactScore: '8.7 / 10',
+    date: '2026-12-07T09:17:40Z',
+    sourceLabel: 'GitHub Official Release: google-gemini/gemini-cli v0.72.1 (Dec 7, 2026)',
+    sourceUrl: 'https://github.com/google-gemini/gemini-cli/releases/tag/v0.72.1',
+    groundedBy: 'Official Google GitHub Release: google-gemini/gemini-cli v0.72.1 (Dec 7, 2026 09:17:40Z)',
+  },
+  {
     id: 'pulse-deepmind-formal-papers-paperlib',
     title: 'Google DeepMind Open-Sources Formal Papers & PaperLib: 24,205 Machine-Checked Lean 4 Papers Built With Gemini 4',
     tldr: 'Released December 4–6, 2026: Google DeepMind open-sources Formal Papers (google-deepmind/formal-papers + 42 period repos + live Atlas at google-deepmind.github.io/formal-papers/): 24,205 Lean 4 v4.36.0 paper formalizations (12.49M declarations, 260.9M total LOC across papers and 84,032 PaperLib modules) generated autonomously by Gemini 4 with zero sorry proofs, kernel-tracked @[megatheorem] axioms, and native Antigravity /formalize skills.',
@@ -2574,6 +2608,47 @@ export const GEMINI_MODEL_MATRIX = [
 
 export const STUDIO_LAB_BLUEPRINTS = [
   {
+    id: 'lab-gemini-skills-genie-4-studio',
+    title: 'Gemini Skills v2.9.0 & Genie 4 Live World Studio [SIMULATED DEMO]',
+    badge: 'Dec 7, 2026 Skills v2.9.0',
+    model: 'gemini-4-argon',
+    href: '/labs/gemini-skills-genie-4-studio.html',
+    description:
+      'Interactive workbench modeling google-gemini/gemini-skills v2.9.0 (genie-4-live-world): simulate US, Western Europe, and Japan RTT frame-rate budgets, inspect the 65,536-byte WebRTC SCTP DataChannel JPEG cap, compare complete() vs detach() video token billing, and verify 5-skill routing.',
+    prompt:
+      'Simulate Genie 4 multi-region RTT latency, 64 KB WebRTC DataChannel payload constraints, and explicit complete() billing teardown from Gemini Skills v2.9.0.',
+    tsCode: `import { GoogleGenAI } from "@google/genai";
+
+// Initialize browser client with server-minted ephemeral auth_tokens credential
+const clientAi = new GoogleGenAI({ apiKey: authToken, apiVersion: "v1beta" });
+const session = await clientAi.interactions.connect(interactionId, {
+  transport: "webrtc",
+  apiVersion: "v1beta",
+  timeout: 30_000,
+});
+session.transport.setVideoElement(videoEl);
+await session.send({
+  event_type: "world_setup",
+  world_prompt: { text: "First-person walk through a cedar lantern market in light rain." },
+});
+// Always call complete() on exit to end server-side ~$0.101/sec billing
+await session.complete();`,
+    pyCode: `from google import genai
+
+# Requires google-genai >= 3.5.0 on Python >= 3.11
+client = genai.Client(http_options={"api_version": "v1beta"})
+interaction = await client.aio.interactions.create(model="models/genie-4", api_version="v1beta")
+async with client.aio.interactions.connect(interaction.id, api_version="v1beta") as conn:
+    await conn.send({"event_type": "world_setup", "world_prompt": {"text": "Mossy stone courtyard at dusk."}})
+    await conn.complete()`,
+    simulatedSteps: [
+      'Skill Manifests v2.9.0 -> Bumps 6 coding-agent manifests and registers skills/genie-4-live-world/SKILL.md',
+      'Regional Clusters -> Routes US, Western Europe, and Japan sessions under 150 ms RTT for steady 24 fps 720p',
+      'WebRTC 64 KB Cap -> Compresses 16:9 seed JPEGs below 42 KB raw bytes for the 65,536-byte SCTP DataChannel',
+      'Billing Teardown -> Calls session.complete() on exit so 5,760 video tokens/sec stop immediately instead of idling to 120s',
+    ],
+  },
+  {
     id: 'lab-gemini-formal-papers-studio',
     title: 'Google DeepMind Formal Papers & PaperLib Lean 4 Studio [SIMULATED DEMO]',
     badge: 'Dec 6, 2026 24,205 Lean 4 Works',
@@ -4873,6 +4948,25 @@ video_turn = client.interactions.create(
 ];
 
 export const INITIAL_SHOWCASE_PROJECTS = [
+  {
+    id: 'showcase-gemini-skills-genie-4-studio',
+    name: 'Gemini Skills v2.9.0 & Genie 4 Live World Studio [SIMULATED DEMO]',
+    creator: 'GeminiPulse Labs (Built with Google Gemini 4 Argon)',
+    provenanceBadge: 'Gemini Labs Original',
+    authorUid: 'system-gemini-4-argon',
+    category: 'Tools & Labs',
+    tagline:
+      'Interactive workbench modeling google-gemini/gemini-skills v2.9.0 (genie-4-live-world): simulate US/Western Europe/Japan RTT envelopes, 64 KB WebRTC DataChannel caps, and complete() vs detach() billing.',
+    models: ['gemini-4-argon', 'models/genie-4'],
+    architectureHighlight:
+      'Gemini Labs Original (/labs/gemini-skills-genie-4-studio.html): [SIMULATED DEMO] Models multi-region Genie 4 latency, 65,536-byte SCTP JPEG constraints, and five-skill Live Interactions routing.',
+    url: '/labs/gemini-skills-genie-4-studio.html',
+    upvotes: 1,
+    verifiedByGemini: true,
+    featured: true,
+    status: 'published',
+    createdAt: '2026-12-07T06:15:59Z',
+  },
   {
     id: 'showcase-gemini-formal-papers-studio',
     name: 'Google DeepMind Formal Papers & PaperLib Lean 4 Studio [SIMULATED DEMO]',

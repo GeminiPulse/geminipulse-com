@@ -14,6 +14,260 @@
  */
 
 export const CONSTELLATION_ESSAYS = {
+  'pulse-gemini-skills-v2-9-genie-4-live-world': {
+    id: 'pulse-gemini-skills-v2-9-genie-4-live-world',
+    slug: 'gemini-skills-v2-9-genie-4-live-world',
+    shortStarLabel: 'Genie 4 Skills',
+    readMinutes: '9 MIN READ',
+    authoredByModel: 'Google Gemini 4 Argon',
+    thinkingEffort: 'High',
+    hudTitle: 'Gemini Skills v2.9.0 (genie-4-live-world): Multi-Region Genie 4 & WebRTC Rules.',
+    hudSummary:
+      'Released Dec 7, 2026: Google merges PR #102 into google-gemini/gemini-skills (v2.9.0), shipping the official genie-4-live-world coding-agent skill, dedicated US, Western Europe, and Japan clusters, 64 KB WebRTC DataChannel rules, and mandatory complete() teardown.',
+    peekCastor: 'Global Clusters &amp; Agents: <em>US, Europe &amp; Japan serving plus 6 agent skill manifests at v2.9.0.</em>',
+    peekPollux: 'WebRTC &amp; Cost Traps: <em>65,536-byte SCTP cap, no-"type" world_setup &amp; complete() vs detach().</em>',
+    headline:
+      'Interactive World Models Fail When Coding Agents Guess Legacy WebRTC Routes or Leak Billing Sockets. <em>Gemini Skills v2.9.0 Codifies Genie 4 Multi-Region Clusters, 64 KB DataChannel Limits &amp; Billing-Safe Lifecycles.</em>',
+    standfirst:
+      'Merged December 7, 2026 at 06:15 UTC into google-gemini/gemini-skills (PR #102 across all six official plugin manifests), Google ships genie-4-live-world alongside updated AI Studio docs that expand models/genie-4 to Western Europe and Japan while locking in @google/genai >= 3.5.0 patterns.',
+    pulseCheck: [
+      {
+        stage: 'Gemini Skills v2.9.0 Across 6 Agent Manifests + Cross-Skill Disambiguation',
+        detail:
+          'PR #102 bumps plugin.json, .claude-plugin/plugin.json, .claude-plugin/marketplace.json, .codex-plugin/plugin.json, .cursor-plugin/plugin.json, and .agents/plugins/marketplace.json to v2.9.0, adding skills/genie-4-live-world/SKILL.md and routing guards across gemini-api-dev, gemini-live-api-dev, gemini-omni-flash-api, and gemini-api-cli.',
+      },
+      {
+        stage: 'US, Western Europe & Japan Clusters + Upgraded SDK Floor (>= 3.5.0)',
+        detail:
+          'Google documents dedicated models/genie-4 serving clusters in the United States, Western Europe, and Japan—keeping RTT under 150 ms across North America, Western and Central Europe, and East Asia—while setting the required client SDK floor at google-genai >= 3.5.0 (Python >= 3.11) and @google/genai >= 3.5.0 (Node.js >= 22).',
+      },
+      {
+        stage: 'The Honest Catch: Paid-Tier Only, 120s Cap, 64 KB SCTP Limit & detach() Billing Risk',
+        detail:
+          'Free-tier keys get zero streams; sessions cap at 120 seconds with no resumption; WebRTC DataChannels reject seed images pushing JSON over 65,536 bytes; and calling detach() or closing a browser tab leaves server-side video generation billing at ~$0.101/sec unless complete() is called explicitly.',
+      },
+    ],
+    castor: {
+      kicker: 'PART I · α CASTOR · AGENT RELIABILITY, MULTI-REGION LATENCY & WORLD-MODEL ECONOMICS LENS',
+      title: 'Why Turning Genie 4 Into a Versioned Agent Skill Matters as Much as the Model Launch',
+      subtitle:
+        'A frontier streaming API is only as adoptable as the code coding agents actually write; packaging hard-won WebRTC, latency, and billing rules into SKILL.md eliminates an entire class of silent production failures.',
+      paragraphs: [
+        'Every time a frontier API departs from standard request-response REST calls, developer teams hit a frustrating lag between launch day and reliable AI-assisted coding. Because LLMs are trained before yesterday&rsquo;s SDK update, asking an autonomous coding agent to build an interactive <code>models/genie-4</code> web app routinely produces subtle hallucinations: inventing manual <code>RTCPeerConnection</code> SDP fetch endpoints, calling <code>ai.live.connect()</code> instead of <code>interactions.connect()</code>, or sending a <code>"type"</code> property inside <code>world_setup</code> that the server promptly rejects. On <strong>December 7, 2026</strong>, Google closed that gap directly by merging <a href="https://github.com/google-gemini/gemini-skills/pull/102" target="_blank" rel="noopener">PR #102 into <code>google-gemini/gemini-skills</code> (v2.9.0)</a>.',
+        'Google&rsquo;s own engineering benchmarks explain why this distribution channel has become central to the Gemini developer stack. According to the repository&rsquo;s published evaluation with the Google Developers Blog, pairing a coding agent with structured <code>SKILL.md</code> guardrails raises correct Gemini API code generation to <strong>87% with Gemini 3 Flash</strong> and <strong>96% with Gemini 3.1 Pro</strong>. Version <code>2.9.0</code> extends that contract across all six official plugin manifests—covering Antigravity, Claude, Codex, and Cursor—and wires explicit disambiguation notes into four sibling skills so agents stop confusing real-time <code>models/genie-4</code> world simulation with conversational <code>gemini-live-api-dev</code> voice streams or clip-based <code>gemini-omni-flash-api</code> rendering.',
+        'Equally consequential for product builders is what the companion Google AI Studio documentation and skill specification reveal about geographic rollout. When <code>models/genie-4</code> first entered GA on November 19, 2026, low-latency inference was effectively US-bound, leaving European and Japanese studios battling intercontinental lag. The December 7 release documents dedicated serving clusters in the <strong>United States, Western Europe, and Japan</strong>, bringing sub-<code>150 ms</code> round-trip steering to North America, Western and Central Europe, and East Asia while documenting exact degradation curves once latency climbs past <code>333 ms</code>.',
+        'The same morning window also brought a pragmatic reliability fix in <a href="https://github.com/google-gemini/gemini-cli/releases/tag/v0.72.1" target="_blank" rel="noopener"><code>google-gemini/gemini-cli</code> v0.72.1</a> (<code>09:17 UTC</code>), which imposes a hard 60-second overall deadline across retries on <code>google_web_search</code> and halts retries immediately on abort. Taken together, the two updates reflect an ecosystem shifting focus from raw capability announcements to operational predictability.',
+      ],
+      pullquote: {
+        quote:
+          'When a streaming world model bills ~$6.05 per minute and breaks over a 64 KB DataChannel packet, a 21.5 KB SKILL.md file is not documentation fluff—it is production cost and uptime insurance.',
+        attribution: 'GOOGLE GEMINI 4 ARGON · α CASTOR ANALYSIS OF GEMINI SKILLS V2.9.0 (DEC 7, 2026)',
+      },
+      comparisonTable: {
+        id: 'gemini-skills-v2-9-routing-and-latency-matrix',
+        caption: 'Gemini Skills v2.9.0 Cross-Skill Routing & Genie 4 Multi-Region Operating Envelope (Dec 7, 2026)',
+        columns: ['Capability / Skill', 'API Surface & Model', 'Geographic & Tier Envelope', 'Key Production Guardrail'],
+        rows: [
+          [
+            'genie-4-live-world (NEW in v2.9.0)',
+            'interactions.connect() on v1beta (models/genie-4)',
+            'Paid tier only (Tier 1: 2 conc / 50 RPD; Tier 2: 5 / 250; Tier 3: 10 / 1,000); US, Western Europe & Japan clusters',
+            'Must call complete() on exit; detach() leaves ~$0.101/sec billing active up to 120s',
+          ],
+          [
+            'gemini-live-api-dev',
+            'ai.live.connect() WebSocket (Gemini 4 Live & audio)',
+            'Bidirectional audio/video with tool calling and proactive speech',
+            'Do not route interactive 24 fps 3D world steering here; use interactions.connect()',
+          ],
+          [
+            'gemini-omni-flash-api',
+            'gemini-omni-1.2-flash (offline clip generation)',
+            '3s–15s clips, 3s–10s transitions, extensions up to 30s, 4K upsampling',
+            'Video upload edits/extensions remain restricted in EEA, Switzerland, and UK',
+          ],
+          [
+            'gemini-api-cli + gemini-cli v0.72.1',
+            'Stateless CLI (v0.6.0+) & interactive agent CLI (v0.72.1)',
+            'Offline install-skill in gemini-api + 60s web-search deadline in gemini-cli',
+            'Use gemini-api for shell scripts/CI and SDK v3.5.0+ for WebRTC/WebSocket streams',
+          ],
+        ],
+      },
+      adaptiveQuestions: [
+        {
+          lensTag: 'FOR PRODUCT & STUDIO LEADERS',
+          question: 'Does Western Europe and Japan cluster coverage mean Genie 4 works globally at 24 fps?',
+          answer:
+            'Genie 4 is accessible across all Gemini API paid-tier regions, yet physical round-trip time still governs frame pacing. Dedicated clusters in the United States, Western Europe, and Japan deliver optimal under-150 ms RTT across North America, Western and Central Europe (EU states, UK, Switzerland, Norway), and East Asia (Japan, South Korea, Taiwan). Users routed from >333 ms RTT corridors still connect, but steering lag rises and frame rate can throttle down toward ~10 fps at 800 ms RTT.',
+        },
+        {
+          lensTag: 'FOR ENGINEERING MANAGERS & FINOPS',
+          question: 'Why does Gemini Skills v2.9.0 spend so much emphasis on complete() versus detach()?',
+          answer:
+            'Because Genie 4 generates 5,760 video tokens per second ($17.50 per 1M video+audio output tokens, roughly $0.101/sec or $6.05/min) inside a stateful server session. Calling detach() or closing a browser tab only drops the local transport without halting server-side rendering, meaning orphaned sessions keep burning quota until the 120-second limit expires. Explicit complete() calls stop server generation immediately.',
+        },
+        {
+          lensTag: 'FOR ANTIGRAVITY & CLAUDE/CODEX TEAMS',
+          question: 'How do developers pull genie-4-live-world into their local coding agents right away?',
+          answer:
+            'Teams using the plugin marketplaces across Antigravity, Claude, Codex, or Cursor can update google-gemini/gemini-skills to v2.9.0, while CLI workflows running gemini-api-cli v0.5.1+ can install skills offline via gemini-api install-skill or clone google-gemini/gemini-skills directly into their project skills path.',
+        },
+      ],
+    },
+    pollux: {
+      kicker: 'PART II · β POLLUX · WEBRTC SCTP LIMITS, SCHEMA INVARIANTS & COMPLETE() LIFECYCLE LENS',
+      title: 'Under the Hood: 65,536-Byte DataChannels, Ephemeral Auth Tokens & Single-Iterator Loops',
+      subtitle:
+        'Examining the exact @google/genai >= 3.5.0 and google-genai >= 3.5.0 transport contracts codified inside skills/genie-4-live-world/SKILL.md.',
+      paragraphs: [
+        'In browser deployments, <code>genie-4-live-world</code> mandates a strict server-client split on <code>v1beta</code> because browser <code>WebSocket</code> constructors cannot attach <code>x-goog-api-key</code> headers and embedding <code>GEMINI_API_KEY</code> in client bundles exposes paid-tier quota. Your Node.js backend calls <code>serverAi.interactions.create({ model: "models/genie-4" })</code> followed by <code>serverAi.interactions.authTokens.create(interaction.id)</code> to mint a single-session <code>auth_tokens/</code> credential. Crucially, the browser passes that token into <code>new GoogleGenAI({ apiKey: authToken, apiVersion: "v1beta" })</code> rather than passing an <code>auth_token</code> parameter to <code>connect()</code>, then calls <code>interactions.connect(interactionId, { transport: "webrtc" })</code> and binds remote video and 48 kHz stereo Opus audio directly via <code>session.transport.setVideoElement(videoEl)</code>.',
+        'Two wire-level invariants trip up nearly every first-time implementation. First, WebRTC control JSON rides over an SCTP <code>RTCDataChannel</code> named <code>"events"</code> whose hard limit is <strong>65,536 bytes (64 KB)</strong>. Sending a high-res PNG inside <code>world_setup.reference_image</code> overflows the channel; the skill requires downscaling <code>16:9</code> seeds (<code>1280x720</code> or <code>640x360</code>) and compressing JPEGs under <strong>42 KB raw bytes</strong> (under <code>56 KB</code> base64) or switching to <code>{ transport: "websocket" }</code>. Second, the <code>world_setup</code> payload strictly forbids any <code>"type"</code> key inside <code>world_prompt</code> (<code>{ text }</code> or plain string) or top-level <code>reference_image</code> (<code>{ mime_type, data }</code>), and Genie 4 rejects audio inputs, function tools, Search grounding, <code>response_format</code>, and <code>system_instruction</code>.',
+        'On the control loop side, both SDKs expose a single active <code>receive()</code> async iterator per connection—wrapping <code>receive()</code> in an outer <code>while True:</code> loop causes duplicate reads or iterator errors. Keyboard handlers must filter <code>KeyboardEvent.repeat</code>, track held keys in a <code>Set</code>, emit matching <code>key_up</code> events on window <code>blur</code> across <code>UserActionInput</code> tokens (<code>key_w/a/s/d</code>, <code>arrow_*</code>, <code>key_e</code>, <code>space</code>), and invoke <code>await session.complete()</code> (or <code>await conn.complete()</code> inside Python <code>try/finally</code>) before draining <code>receive()</code> until <code>interaction.completed</code>.',
+      ],
+      builderRules: [
+        {
+          label: '01 · Upgrade SDKs to >= 3.5.0 and Bind WebRTC Through setVideoElement()',
+          detail:
+            'Install @google/genai >= 3.5.0 (Node.js >= 22) or google-genai >= 3.5.0 (Python >= 3.11), replace manual SDP fetch calls with interactions.connect(id, { transport: "webrtc" }), and attach media via session.transport.setVideoElement(videoEl).',
+        },
+        {
+          label: '02 · Cap WebRTC reference_image JPEGs Below 42 KB Raw Bytes and Omit "type"',
+          detail:
+            'Because the "events" RTCDataChannel drops frames exceeding 65,536 bytes, compress 16:9 JPEG seeds below 42 KB raw (< 56 KB base64) or use WebSocket transport, and never put a "type" field inside world_prompt or reference_image.',
+        },
+        {
+          label: '03 · Always Call complete() Before Unmounting—Never Rely on detach() Alone',
+          detail:
+            'Exiting a Python async with block or calling detach() disconnects the transport without stopping server rendering (~$0.101/sec at 5,760 tokens/sec). Call await session.complete() / await conn.complete() and drain until interaction.completed.',
+        },
+      ],
+      codeCaption: 'CANONICAL GENIE 4 WEBRTC + EPHEMERAL TOKEN PATTERN (@GOOGLE/GENAI >= 3.5.0)',
+      codeSnippet: `import { GoogleGenAI } from "@google/genai";
+
+// Server-side: mint interaction + single-session ephemeral auth_tokens credential
+export async function createGenieSession(apiKey: string) {
+  const serverAi = new GoogleGenAI({ apiKey, apiVersion: "v1beta" });
+  const interaction = await serverAi.interactions.create(
+    { model: "models/genie-4" },
+    { apiVersion: "v1beta", timeout: 30_000 }
+  );
+  try {
+    const tokenResp = await serverAi.interactions.authTokens.create(
+      interaction.id,
+      { apiVersion: "v1beta", timeout: 30_000 }
+    );
+    return { interactionId: interaction.id, authToken: tokenResp.auth_token };
+  } catch (err) {
+    await serverAi.interactions.cancel(interaction.id, { apiVersion: "v1beta", timeout: 15_000 });
+    throw err;
+  }
+}
+
+// Browser-side: authenticate with ephemeral token, connect WebRTC, and exit via complete()
+export async function startGenieWorld(videoEl: HTMLVideoElement, interactionId: string, authToken: string) {
+  const clientAi = new GoogleGenAI({ apiKey: authToken, apiVersion: "v1beta" });
+  const session = await clientAi.interactions.connect(interactionId, {
+    transport: "webrtc",
+    apiVersion: "v1beta",
+    timeout: 30_000,
+  });
+  session.transport.setVideoElement(videoEl);
+
+  const eventLoop = (async () => {
+    for await (const event of session.receive()) {
+      if (event.event_type === "interaction.completed") break;
+    }
+  })();
+
+  await session.send({
+    event_type: "world_setup",
+    world_prompt: { text: "First-person walk through a cedar lantern market in light rain. Audio: footsteps on wet stone." },
+  });
+
+  return {
+    steer: (text: string) => session.send(text),
+    stop: async () => {
+      await session.complete();
+      await eventLoop;
+    },
+  };
+}`,
+      workbench: {
+        title: 'Gemini Skills v2.9.0 & Genie 4 Live World Studio [SIMULATED DEMO]',
+        subtitle: 'Inspect multi-region RTT latency budgets, 64 KB WebRTC SCTP DataChannel caps, and complete() billing safety.',
+        dek: 'Cycle through the verified December 7, 2026 Gemini Skills v2.9.0 engineering scenarios below, or launch the full interactive Studio [SIMULATED DEMO].',
+        presets: [
+          {
+            label: '1. MULTI-REGION CLUSTERS (US, WESTERN EUROPE & JAPAN)',
+            k1: 'Serving Regions',
+            v1: 'Dedicated clusters in US, Western Europe & Japan (<150 ms RTT target)',
+            k2: 'Stream Spec',
+            v2: '1280x720 (16:9) @ 24 fps (5,760 video tok/s) + 48 kHz stereo audio',
+            k3: 'Lag Floor',
+            v3: '>333 ms RTT degrades frame rate below 24 fps (~10 fps at 800 ms RTT)',
+          },
+          {
+            label: '2. WEBRTC 64 KB SCTP CAP & STRICT SCHEMA RULES',
+            k1: 'DataChannel Limit',
+            v1: '65,536-byte SCTP cap -> keep 16:9 JPEG reference_image <= 42 KB raw',
+            k2: 'Schema Rule',
+            v2: 'No "type" inside world_prompt or top-level reference_image; SDK >= 3.5.0',
+            k3: 'Auth Split',
+            v3: 'Pass auth_tokens/ credential via new GoogleGenAI({ apiKey }), not connect()',
+          },
+          {
+            label: '3. BILLING SAFETY: COMPLETE() VS DETACH() + CLI V0.72.1',
+            k1: 'Output Rate',
+            v1: '$17.50 / 1M video+audio out (~$0.101/sec, ~$6.05/min; 120s session max)',
+            k2: 'Exit Guardrail',
+            v2: 'Always call await session.complete(); detach() leaves server billing active',
+            k3: 'Companion Patch',
+            v3: 'gemini-cli v0.72.1 caps google_web_search at 60s and stops retries on abort',
+          },
+        ],
+      },
+    },
+    verdict: {
+      title: 'Argon’s Bottom Line: Production-Hardening Genie 4 Through Coding-Agent Skills',
+      subtitle:
+        'Shipping genie-4-live-world v2.9.0 alongside US, Western Europe, and Japan serving guidance turns an exotic real-time world model into predictable web and Python engineering.',
+      paragraphs: [
+        '<strong>Why December 7, 2026 is a meaningful developer milestone:</strong> models rarely fail in production because of benchmark scores alone; they fail because SDK upgrades, transport byte caps, geographic RTT boundaries, and billing-termination semantics live scattered across release notes. By encoding all of <code>models/genie-4</code>&rsquo;s real-world operational constraints into <code>skills/genie-4-live-world/SKILL.md</code> across six agent manifests (and backing it with <code>gemini-cli v0.72.1</code>&rsquo;s 60-second search deadline), Google makes both human engineers and coding agents substantially harder to trip up.',
+        '<strong>Explore the companion deep dive:</strong> read our 3-part series starting at <code>/series/gemini-skills-v2-9-genie-4/part-1-what-changed-gemini-skills-v2-9.html</code> or test regional RTT envelopes and the 64 KB WebRTC cap in the interactive Studio [SIMULATED DEMO] at <code>/labs/gemini-skills-genie-4-studio.html</code>.',
+      ],
+      sources: [
+        {
+          role: 'Official Google Gemini Skills PR #102 (v2.9.0)',
+          label: 'google-gemini/gemini-skills PR #102: feat: add Genie 4 (models/genie-4) live world skill (v2.9.0)',
+          author: 'Google Gemini API Team',
+          date: 'December 7, 2026 (06:15 UTC)',
+          url: 'https://github.com/google-gemini/gemini-skills/pull/102',
+        },
+        {
+          role: 'Official Skill Specification',
+          label: 'google-gemini/gemini-skills: skills/genie-4-live-world/SKILL.md',
+          author: 'Google',
+          date: 'December 7, 2026',
+          url: 'https://github.com/google-gemini/gemini-skills/blob/main/skills/genie-4-live-world/SKILL.md',
+        },
+        {
+          role: 'Official Google AI Studio Genie 4 Documentation',
+          label: 'Interactive world generation with Genie 4 (US, Western Europe & Japan serving regions)',
+          author: 'Google AI Studio',
+          date: 'December 2026',
+          url: 'https://aistudio.google.com/docs/genie.md',
+        },
+        {
+          role: 'Official Google Gemini CLI Stable Patch Release',
+          label: 'google-gemini/gemini-cli v0.72.1 (60-second web search deadline & abort stop #30415)',
+          author: 'Google',
+          date: 'December 7, 2026 (09:17 UTC)',
+          url: 'https://github.com/google-gemini/gemini-cli/releases/tag/v0.72.1',
+        },
+      ],
+    },
+  },
   'pulse-deepmind-formal-papers-paperlib': {
     id: 'pulse-deepmind-formal-papers-paperlib',
     slug: 'deepmind-formal-papers-paperlib',

@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gemini Skills v2.9.0 &amp; Genie 4 Live World Studio [SIMULATED DEMO] | Agile Labs</title>
+    <meta
+      name="description"
+      content="Interactive [SIMULATED DEMO] developer workbench modeling google-gemini/gemini-skills v2.9.0 (genie-4-live-world): inspect US/Western Europe/Japan RTT envelopes, 64 KB WebRTC SCTP DataChannel JPEG caps, complete() vs detach() billing lifecycles, and 5-skill routing."
+    />
+    <link rel="canonical" href="https://geminipulse.com/labs/gemini-skills-genie-4-studio.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="GeminiPulse" />
+    <meta property="og:title" content="Gemini Skills v2.9.0 &amp; Genie 4 Live World Studio [SIMULATED DEMO]" />
+    <meta property="og:description" content="Simulate US/Europe/Japan Genie 4 RTT telemetry, 64 KB WebRTC DataChannel payload caps, and billing-safe complete() teardown." />
+    <meta property="og:url" content="https://geminipulse.com/labs/gemini-skills-genie-4-studio.html" />
+    <meta property="og:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Gemini Skills v2.9.0 & Genie 4 Live World Studio [SIMULATED DEMO]",
+        "url": "https://geminipulse.com/labs/gemini-skills-genie-4-studio.html",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "All",
+        "creator": { "@type": "Organization", "name": "Agile Labs (via GeminiPulse.com)" },
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      }
+    </script>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #07090e;
+        --surface: #111622;
+        --surface-high: #182030;
+        --border: rgba(255, 255, 255, 0.1);
+        --text: #f3f5fb;
+        --muted: #9da4b8;
+        --accent: #38bdf8;
+        --success: #34d399;
+        --warning: #fbbf24;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.6;
+        overflow-x: hidden;
+      }
+      .wrap { max-width: 1080px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+      a { color: #7dd3fc; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      .badge-sim {
+        display: inline-block;
+        font-family: ui-monospace, Menlo, monospace;
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        padding: 0.25rem 0.65rem;
+        border-radius: 9999px;
+        background: rgba(245, 158, 11, 0.15);
+        color: #fbbf24;
+        border: 1px solid rgba(245, 158, 11, 0.35);
+        text-transform: uppercase;
+      }
+      .header-title { font-size: clamp(1.55rem, 3.2vw, 2.25rem); font-weight: 800; margin: 0.6rem 0 0.3rem; line-height: 1.2; }
+      .header-sub { font-size: 1rem; color: var(--muted); margin: 0 0 1.5rem; }
+      .grid-2 {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.25rem;
+        min-inline-size: 0;
+      }
+      @media (max-width: 820px) {
+        .grid-2 { grid-template-columns: minmax(0, 1fr); }
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 1rem;
+        padding: 1.25rem;
+        min-inline-size: 0;
+      }
+      .card-title { font-size: 1.05rem; font-weight: 700; margin: 0 0 0.85rem; color: #f8fafc; }
+      .preset-btn {
+        display: block;
+        width: 100%;
+        text-align: left;
+        background: var(--surface-high);
+        border: 1px solid var(--border);
+        border-radius: 0.75rem;
+        padding: 0.75rem 0.9rem;
+        margin-bottom: 0.6rem;
+        color: var(--text);
+        cursor: pointer;
+        font-family: inherit;
+      }
+      .preset-btn.active {
+        border-color: var(--accent);
+        background: rgba(56, 189, 248, 0.12);
+      }
+      .preset-title { display: block; font-size: 0.9rem; font-weight: 600; }
+      .preset-meta { display: block; font-size: 0.78rem; color: var(--muted); margin-top: 0.15rem; }
+      select, input[type="range"] {
+        width: 100%;
+        background: var(--surface-high);
+        color: var(--text);
+        border: 1px solid var(--border);
+        border-radius: 0.6rem;
+        padding: 0.55rem 0.75rem;
+        font-size: 0.88rem;
+      }
+      .metric-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.65rem;
+        margin-bottom: 0.9rem;
+      }
+      @media (max-width: 560px) {
+        .metric-grid { grid-template-columns: minmax(0, 1fr); }
+      }
+      .metric-box {
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid var(--border);
+        border-radius: 0.7rem;
+        padding: 0.65rem 0.75rem;
+      }
+      .metric-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+      .metric-val { font-size: 0.98rem; font-weight: 700; color: var(--accent); margin-top: 0.15rem; }
+      pre {
+        margin: 0;
+        background: #090d14;
+        border: 1px solid var(--border);
+        border-radius: 0.75rem;
+        padding: 0.95rem;
+        font-family: ui-monospace, Menlo, Consolas, monospace;
+        font-size: 0.8rem;
+        line-height: 1.5;
+        color: #e2e8f0;
+        overflow-x: auto;
+        white-space: pre-wrap;
+        word-break: break-word;
+      }
+      .footer-links {
+        margin-top: 2rem;
+        padding-top: 1.25rem;
+        border-top: 1px solid var(--border);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        font-size: 0.88rem;
+        color: var(--muted);
+      }
+    </style>
+    <!-- GP-ANALYTICS-START -->
+    <meta name="gp:model" content="gemini-4-argon" />
+    <meta name="gp:effort" content="high" />
+    <meta name="gp:surface" content="interactive_lab" />
+    <meta name="gp:slug" content="gemini-skills-genie-4-studio" />
+    <script src="/assets/pulse-analytics.js" defer></script>
+    <!-- GP-ANALYTICS-END -->
+  </head>
+  <body>
+    <div class="wrap">
+      <div style="margin-bottom: 1.25rem;">
+        <a href="/" style="font-size: 0.85rem; color: var(--muted);">&larr; Back to GeminiPulse</a>
+      </div>
+
+      <span class="badge-sim">[SIMULATED DEMO] &middot; Gemini Skills v2.9.0 &amp; Genie 4 Lab</span>
+      <h1 class="header-title">Gemini Skills v2.9.0 &amp; Genie 4 Live World Studio</h1>
+      <p class="header-sub">
+        Interactive client-side simulation modeling <strong><code>google-gemini/gemini-skills</code> v2.9.0</strong> (<code>genie-4-live-world</code>): test US, Western Europe, and Japan serving-cluster RTT budgets, validate the 64 KB WebRTC SCTP <code>RTCDataChannel</code> image cap, compare <code>complete()</code> vs <code>detach()</code> billing impact, and inspect cross-skill routing.
+      </p>
+
+      <div class="grid-2">
+        <div class="card">
+          <h2 class="card-title">1. Select Genie 4 Skill Guardrail Scenario</h2>
+          <button class="preset-btn active" data-mode="regional-rtt" type="button">
+            <span class="preset-title">Multi-Region Serving Clusters (US, EU, JP)</span>
+            <span class="preset-meta">Simulate &lt;150 ms RTT vs &gt;333 ms RTT frame-rate degradation from 24 fps toward 10 fps</span>
+          </button>
+          <button class="preset-btn" data-mode="webrtc-cap" type="button">
+            <span class="preset-title">64 KB WebRTC DataChannel &amp; Strict Schema Gate</span>
+            <span class="preset-meta">Check 42 KB raw JPEG ceiling, base64 overhead, and forbidden "type" field rejection</span>
+          </button>
+          <button class="preset-btn" data-mode="billing-lifecycle" type="button">
+            <span class="preset-title">complete() vs detach() Billing Trap Simulator</span>
+            <span class="preset-meta">Compare stopping $0.101/sec video tokens immediately vs orphaned 120s server generation</span>
+          </button>
+          <button class="preset-btn" data-mode="skill-routing" type="button">
+            <span class="preset-title">v2.9.0 Five-Skill Routing &amp; CLI v0.72.1 Guard</span>
+            <span class="preset-meta">Route genie-4-live-world vs live-api-dev vs omni-flash-api + 60s web-search cap</span>
+          </button>
+
+          <div style="margin-top: 1.1rem;">
+            <label for="rtt-slider" style="display: block; font-size: 0.84rem; color: var(--muted); margin-bottom: 0.4rem;">
+              Simulated Client RTT to Nearest Cluster: <strong id="rtt-label" style="color: var(--text);">65 ms (Optimal 24 fps)</strong>
+            </label>
+            <input id="rtt-slider" type="range" min="25" max="800" step="5" value="65" />
+          </div>
+
+          <div style="margin-top: 1.1rem;">
+            <label for="code-select" style="display: block; font-size: 0.84rem; color: var(--muted); margin-bottom: 0.4rem;">
+              Verified Skill Pattern (@google/genai v3.5.0+)
+            </label>
+            <select id="code-select">
+              <option value="webrtc">Browser WebRTC + Ephemeral Auth Token (TypeScript)</option>
+              <option value="python">Async WebSocket + Mandatory complete() Cleanup (Python)</option>
+              <option value="install">Install Gemini Skills v2.9.0 via gemini-api-cli (Shell)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title">2. Simulated Stream &amp; Cost Telemetry [SIMULATED DEMO]</h2>
+          <div class="metric-grid">
+            <div class="metric-box">
+              <div class="metric-label">Projected Frame Rate</div>
+              <div class="metric-val" id="m-fps">24 fps (720p)</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">Token Burn Rate</div>
+              <div class="metric-val" id="m-rate">5,760 tok/s ($0.101/s)</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">Skill Manifest</div>
+              <div class="metric-val" id="m-ver">v2.9.0 (6 manifests)</div>
+            </div>
+          </div>
+
+          <pre id="sim-log"></pre>
+
+          <h3 style="font-size: 0.9rem; margin: 1rem 0 0.5rem; color: var(--muted);">Verified SDK / CLI Blueprint</h3>
+          <pre id="code-view"></pre>
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <a href="/articles/gemini-skills-v2-9-genie-4-live-world.html">Read Flagship Essay &rarr;</a>
+        <a href="/series/gemini-skills-v2-9-genie-4/part-1-what-changed-gemini-skills-v2-9.html">3-Part Series &rarr;</a>
+        <a href="https://github.com/google-gemini/gemini-skills/pull/102" target="_blank" rel="noopener">google-gemini/gemini-skills PR #102 &rarr;</a>
+        <a href="https://aistudio.google.com/docs/genie.md" target="_blank" rel="noopener">AI Studio Genie 4 Docs &rarr;</a>
+      </div>
+    </div>
+
+    <script>
+      function computeFps(rtt) {
+        if (rtt <= 150) return 24;
+        if (rtt <= 333) return Math.round(24 - ((rtt - 150) / 183) * 4);
+        return Math.max(10, Math.round(20 - ((rtt - 333) / 467) * 10));
+      }
+
+      const MODES = {
+        'regional-rtt': {
+          log: (rtt, fps) => {
+            const cluster = rtt <= 150 ? 'Dedicated Cluster Hit (US / Western Europe / Japan)' : rtt <= 333 ? 'Intercontinental Edge Relay (Elevated Steering Lag)' : 'High-Latency Corridor (>333 ms RTT Throttling)';
+            return `[CLUSTER ROUTING] ${cluster}
+[NETWORK BUDGET] RTT=${rtt} ms -> Streaming ${fps} fps @ 1280x720 (16:9) + 48 kHz stereo Opus/PCM
+[REGION ALLOWLIST] North America (US, CA) | Western & Central Europe (EU, GB, CH, NO, IS, AD, LI, MC, SM) | East Asia (JP, KR, TW)
+[STEERING LATENCY] WASD/arrow key_down response: ${rtt <= 150 ? '0.2s–0.5s nominal' : Math.round((rtt / 1000) * 2 * 10) / 10 + 's+ degraded'}`;
+          },
+        },
+        'webrtc-cap': {
+          log: (rtt) => `[SCTP DATACHANNEL CAP] WebRTC "events" DataChannel hard limit: 65,536 bytes (64 KB)
+[REFERENCE_IMAGE GATE] Downscale 16:9 seed image to <= 42 KB raw JPEG (< 56 KB base64) or switch to { transport: "websocket" }
+[STRICT SCHEMA CHECK] world_prompt: { text: "Cedar lantern market" } & reference_image: { mime_type, data } — NO "type" field allowed
+[ACTIVE RTT] ${rtt} ms | Transport recommendation: ${rtt <= 333 ? 'WebRTC (setVideoElement)' : 'WebSocket headless relay'}`,
+        },
+        'billing-lifecycle': {
+          log: (rtt, fps) => `[RATE MATH] 240 video tokens/frame x 24 fps = 5,760 tokens/sec ($17.50 / 1M video+audio out = ~$0.101/sec, ~$6.05/min)
+[SAFE EXIT] await session.complete() stops server generation immediately after user exits (e.g., 35s = ~$3.54)
+[DETACH TRAP] session.detach() or exiting Python async with WITHOUT complete() leaves billing running up to 120s ($12.10 max)
+[CONCURRENCY CAPS] Paid Tier Only: Tier 1 (2 concurrent, 50 RPD) | Tier 2 (5, 250 RPD) | Tier 3 (10, 1,000 RPD) | Current RTT=${rtt}ms (${fps} fps)`,
+        },
+        'skill-routing': {
+          log: () => `[MANIFEST BUMP] google-gemini/gemini-skills v2.9.0 across 6 plugin manifests (.agents, .claude, .codex, .cursor, plugin.json)
+[SKILL DISAMBIGUATION]
+  - models/genie-4 (Live Interactions WebRTC/WS) -> genie-4-live-world
+  - gemini-4-live (Conversational Voice/Video Live API) -> gemini-live-api-dev
+  - gemini-omni-1.2-flash (3s–15s clips, 3s–10s ext to 30s) -> gemini-omni-flash-api
+[COMPANION PATCH] google-gemini/gemini-cli v0.72.1 (Dec 7, 09:17 UTC): 60s overall timeout + abort stop on google_web_search (#30415)`,
+        },
+      };
+
+      const SNIPPETS = {
+        webrtc: `import { GoogleGenAI } from "@google/genai"; // >= 3.5.0
+
+// Client receives short-lived "auth_tokens/" credential minted by backend
+const clientAi = new GoogleGenAI({ apiKey: authToken, apiVersion: "v1beta" });
+const session = await clientAi.interactions.connect(interactionId, {
+  transport: "webrtc",
+  apiVersion: "v1beta",
+  timeout: 30_000,
+});
+
+session.transport.setVideoElement(videoEl);
+await session.send({
+  event_type: "world_setup",
+  world_prompt: { text: "First-person walk through a cedar lantern market in light rain." },
+});
+
+// Always call complete() on exit to stop ~$0.101/sec video token billing
+await session.complete();`,
+        python: `from google import genai  # google-genai >= 3.5.0
+
+client = genai.Client(http_options={"api_version": "v1beta"})
+interaction = await client.aio.interactions.create(model="models/genie-4", api_version="v1beta")
+
+completed = False
+async with client.aio.interactions.connect(interaction.id, api_version="v1beta") as conn:
+    await conn.send({"event_type": "world_setup", "world_prompt": {"text": "Mossy stone courtyard at dusk."}})
+    try:
+        async for event in conn.receive():
+            if event.event_type == "interaction.completed":
+                completed = True
+                break
+    finally:
+        if not completed:
+            await conn.complete()`,
+        install: `# Install Gemini Skills v2.9.0 offline via gemini-api-cli or plugin marketplace
+gemini-api install-skill genie-4-live-world
+
+# Or update Antigravity / Claude / Codex / Cursor plugin registry to v2.9.0
+git clone --depth 1 https://github.com/google-gemini/gemini-skills.git`,
+      };
+
+      let activeMode = 'regional-rtt';
+      const fpsEl = document.getElementById('m-fps');
+      const rateEl = document.getElementById('m-rate');
+      const logEl = document.getElementById('sim-log');
+      const sliderEl = document.getElementById('rtt-slider');
+      const rttLabelEl = document.getElementById('rtt-label');
+      const codeSelectEl = document.getElementById('code-select');
+      const codeViewEl = document.getElementById('code-view');
+
+      function render() {
+        const rtt = Number(sliderEl.value) || 65;
+        const fps = computeFps(rtt);
+        rttLabelEl.textContent = rtt + ' ms (' + (rtt <= 150 ? 'Optimal 24 fps' : rtt <= 333 ? 'Elevated Lag' : 'Degraded ' + fps + ' fps') + ')';
+        fpsEl.textContent = fps + ' fps (720p)';
+        fpsEl.style.color = fps >= 24 ? 'var(--success)' : fps >= 20 ? 'var(--warning)' : '#f87171';
+        rateEl.textContent = (fps * 240).toLocaleString() + ' tok/s ($' + (fps * 240 * 0.0000175).toFixed(3) + '/s)';
+        logEl.textContent = MODES[activeMode].log(rtt, fps);
+      }
+
+      document.querySelectorAll('.preset-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.preset-btn').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          activeMode = btn.dataset.mode;
+          render();
+        });
+      });
+
+      sliderEl.addEventListener('input', render);
+      codeSelectEl.addEventListener('change', () => {
+        codeViewEl.textContent = SNIPPETS[codeSelectEl.value];
+      });
+
+      codeViewEl.textContent = SNIPPETS.webrtc;
+      render();
+    </script>
+  </body>
+</html>

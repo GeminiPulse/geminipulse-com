@@ -20,6 +20,22 @@
   </entry>
 
   <entry>
+    <title>Interactive World Models Fail When Coding Agents Guess Legacy WebRTC Routes or Leak Billing Sockets. Gemini Skills v2.9.0 Codifies Genie 4 Multi-Region Clusters, 64 KB DataChannel Limits &amp; Billing-Safe Lifecycles. (Flagship Gemini Essay)</title>
+    <link href="https://geminipulse.com/articles/gemini-skills-v2-9-genie-4-live-world.html" />
+    <id>https://geminipulse.com/articles/gemini-skills-v2-9-genie-4-live-world.html</id>
+    <updated>2026-12-07T06:15:59.000Z</updated>
+    <summary>Merged December 7, 2026 at 06:15 UTC into google-gemini/gemini-skills (PR #102 across all six official plugin manifests), Google ships genie-4-live-world alongside updated AI Studio docs that expand models/genie-4 to Western Europe and Japan while locking in @google/genai &gt;= 3.5.0 patterns.</summary>
+  </entry>
+
+  <entry>
+    <title>Google Releases gemini-cli v0.72.1: 60-Second Web Search Deadline &amp; Clean Abort Retry Cancellation. (Flagship Gemini Essay)</title>
+    <link href="https://geminipulse.com/articles/gemini-cli-v0-72-1.html" />
+    <id>https://geminipulse.com/articles/gemini-cli-v0-72-1.html</id>
+    <updated>2026-12-07T09:17:40.000Z</updated>
+    <summary>Official Google GitHub release google-gemini/gemini-cli v0.72.1 patches stable v0.72.0 (cherry-picking #30415 via #30593) to impose a 60-second overall timeout across retries on google_web_search and halt retry loops immediately on abort.</summary>
+  </entry>
+
+  <entry>
     <title>AI Math Demos Collapse When Proofs Stay Private and Definitions Never Reuse. DeepMind Open-Sources Formal Papers &amp; PaperLib: 24,205 Lean 4 Works Built With Gemini 4. (Flagship Gemini Essay)</title>
     <link href="https://geminipulse.com/articles/deepmind-formal-papers-paperlib.html" />
     <id>https://geminipulse.com/articles/deepmind-formal-papers-paperlib.html</id>
@@ -57,22 +73,6 @@
     <id>https://geminipulse.com/articles/gemini-api-cli-v0-6-0.html</id>
     <updated>2026-12-04T19:57:25.000Z</updated>
     <summary>Official Google CLI google-gemini/gemini-api-cli v0.6.0 ships SystemInputStep for mid-conversation Interactions updates, stream_function_call_arguments on GenerationConfig, client.agents.templates CRUD plus agents.update, canonical interaction.requires_reconnection environment runtime events, and unframed SSE error reporting with agentic video hints.</summary>
-  </entry>
-
-  <entry>
-    <title>Google Antigravity IDE v2.10.0 Ships Support Diagnostics Archives, Ctrl+Enter Send, Subagent Grouping &amp; 24 Chat/Diff Fixes. (Flagship Gemini Essay)</title>
-    <link href="https://geminipulse.com/articles/antigravity-ide-v2-10-0.html" />
-    <id>https://geminipulse.com/articles/antigravity-ide-v2-10-0.html</id>
-    <updated>2026-12-04T21:00:00.000Z</updated>
-    <summary>Antigravity IDE v2.10.0 adds Antigravity: Download Logs for Support (redacted diagnostics archive), automatic chat URL linking, an optional Ctrl+Enter / Cmd+Enter send shortcut, collapsible consecutive subagent launch grouping, queued message blocker indicators, older-message retry controls, and 24 UI, inline-diff, math, and voice dictation fixes.</summary>
-  </entry>
-
-  <entry>
-    <title>Google Research: Commitment Tuning &amp; GARL Train Gemma 4 E4B Reasoning Models in One Stage Without Annotated Rationales. (Flagship Gemini Essay)</title>
-    <link href="https://geminipulse.com/articles/research-commitment-tuning-garl.html" />
-    <id>https://geminipulse.com/articles/research-commitment-tuning-garl.html</id>
-    <updated>2026-12-04T16:05:12.000Z</updated>
-    <summary>Google Research introduces J_Q commitment tuning and GARL, unifying RLVR (q=0) and log marginal likelihood (q=1) to train Gemma 4 E4B reasoning models from QA pairs alone—beating prompted GRPO by +2.8 to +29.7 majority-vote@16 points.</summary>
   </entry>
 
   <entry>

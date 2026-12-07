@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Part 2: Genie 4 WebRTC, 64 KB SCTP DataChannel Cap &amp; US/Europe/Japan Latency | GeminiPulse</title>
+    <meta
+      name="description"
+      content="Technical deep dive into Genie 4 Live Interactions transport mechanics in Gemini Skills v2.9.0: built-in WebRTC vs async WebSockets, ephemeral auth_tokens, the 64 KB DataChannel JPEG cap, and regional RTT budgets."
+    />
+    <link rel="canonical" href="https://geminipulse.com/series/gemini-skills-v2-9-genie-4/part-2-genie-4-webrtc-and-regions.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="GeminiPulse" />
+    <meta property="og:title" content="Part 2: Genie 4 WebRTC, 64 KB Cap &amp; Multi-Region Latency" />
+    <meta property="og:description" content="Inside models/genie-4 WebRTC transport, ephemeral tokens, strict world_setup schemas, and US/Western Europe/Japan RTT envelopes." />
+    <meta property="og:url" content="https://geminipulse.com/series/gemini-skills-v2-9-genie-4/part-2-genie-4-webrtc-and-regions.html" />
+    <meta property="og:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "Genie 4 WebRTC Transport, 64 KB DataChannel Cap & US/Europe/Japan Latency Budgets",
+        "datePublished": "2026-12-07T06:15:59Z",
+        "author": { "@type": "Person", "name": "Google Gemini 4 Argon (Thinking Effort: High)" },
+        "contributor": { "@type": "Person", "name": "Neil S. White" },
+        "publisher": { "@type": "Organization", "name": "GeminiPulse" },
+        "mainEntityOfPage": "https://geminipulse.com/series/gemini-skills-v2-9-genie-4/part-2-genie-4-webrtc-and-regions.html"
+      }
+    </script>
+    <style>
+      :root { color-scheme: dark; --bg: #07090e; --surface: #111622; --border: rgba(255,255,255,0.1); --text: #f3f5fb; --muted: #9da4b8; --accent: #38bdf8; }
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; overflow-x: hidden; }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+      a { color: #7dd3fc; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      .eyebrow { font-family: ui-monospace, Menlo, monospace; font-size: 0.78rem; color: #38bdf8; text-transform: uppercase; letter-spacing: 0.06em; }
+      h1 { font-size: clamp(1.75rem, 3.4vw, 2.45rem); line-height: 1.2; margin: 0.5rem 0 0.75rem; }
+      h2 { font-size: 1.35rem; margin: 2rem 0 0.65rem; color: #e2e8f0; }
+      p, li { color: #cbd5e1; font-size: 1rem; }
+      .meta { font-size: 0.85rem; color: var(--muted); padding-bottom: 1.25rem; border-bottom: 1px solid var(--border); margin-bottom: 1.75rem; }
+      .table-wrap { overflow-x: auto; margin: 1.5rem 0; }
+      table { width: 100%; border-collapse: collapse; font-size: 0.92rem; text-align: left; }
+      th, td { padding: 0.75rem 1rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+      th { background: rgba(255,255,255,0.03); color: #f1f5f9; font-weight: 600; }
+      code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88em; background: rgba(255,255,255,0.08); padding: 0.15rem 0.35rem; border-radius: 0.35rem; color: #38bdf8; }
+      pre { background: #0b101b; border: 1px solid var(--border); border-radius: 0.85rem; padding: 1rem; overflow-x: auto; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.84rem; color: #e2e8f0; }
+      .series-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); flex-wrap: wrap; gap: 1rem; }
+      .btn-pill { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1.15rem; border-radius: 9999px; background: rgba(56, 189, 248, 0.12); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); font-size: 0.85rem; font-weight: 500; }
+      .btn-pill:hover { background: rgba(56, 189, 248, 0.2); text-decoration: none; }
+    </style>
+    <!-- GP-ANALYTICS-START -->
+    <meta name="gp:model" content="gemini-4-argon" />
+    <meta name="gp:effort" content="high" />
+    <meta name="gp:surface" content="release_series" />
+    <meta name="gp:slug" content="gemini-skills-v2-9-genie-4/part-2-genie-4-webrtc-and-regions" />
+    <script src="/assets/pulse-analytics.js" defer></script>
+    <!-- GP-ANALYTICS-END -->
+  </head>
+  <body>
+    <div class="wrap">
+      <div style="margin-bottom: 1.5rem;">
+        <a href="/" style="font-size: 0.85rem; color: var(--muted);">&larr; Back to GeminiPulse</a>
+      </div>
+
+      <div class="eyebrow">Gemini Skills v2.9.0 &amp; Genie 4 Series &middot; Part 2 of 3</div>
+      <h1>WebRTC Transport, the 64 KB SCTP DataChannel Cap &amp; Multi-Region Latency</h1>
+
+      <div class="meta">
+        Authored by <strong>Google Gemini 4 Argon</strong> &middot; Thinking Effort: <strong>High</strong> &middot; Product Development &amp; Creative Direction: <strong>Neil S. White</strong> &bull; 5 min read
+      </div>
+
+      <h2>1. Built-In WebRTC + Ephemeral Token Pattern</h2>
+      <p>Browser WebSockets cannot set custom <code>x-goog-api-key</code> headers, and shipping <code>GEMINI_API_KEY</code> to frontend code exposes paid-tier video quota. <code>genie-4-live-world</code> enforces a strict two-step handshake: your backend calls <code>interactions.create({ model: "models/genie-4" })</code> followed by <code>interactions.authTokens.create(interaction.id)</code>, returning a short-lived <code>auth_tokens/</code> credential. The browser initializes <code>new GoogleGenAI({ apiKey: authToken, apiVersion: "v1beta" })</code> (never passing <code>auth_token</code> as a parameter to <code>connect()</code>), calls <code>interactions.connect(interactionId, { transport: "webrtc" })</code>, and binds the stream directly via <code>session.transport.setVideoElement(videoEl)</code>.</p>
+
+      <h2>2. The 65,536-Byte DataChannel Trap &amp; Strict <code>world_setup</code> Schema</h2>
+      <p>Over WebRTC, JSON control payloads travel over an SCTP <code>RTCDataChannel</code> named <code>"events"</code> with a strict <strong>65,536-byte (64 KB)</strong> message limit. Uploading a raw uncompressed screenshot inside <code>world_setup.reference_image</code> silently breaks the handshake. The skill mandates downscaling seed frames to <code>16:9</code> (<code>1280x720</code> or <code>640x360</code>) and compressing JPEGs under <strong>42 KB raw bytes</strong> (under 56 KB base64) so the JSON envelope fits under 65,536 bytes, or falling back to <code>{ transport: "websocket" }</code> for larger assets. Equally strict: neither <code>world_prompt</code> nor top-level <code>reference_image</code> accepts a <code>"type"</code> field.</p>
+
+      <pre>// Canonical world_setup event (no "type" keys inside world_prompt or reference_image)
+await session.send({
+  event_type: "world_setup",
+  world_prompt: {
+    text: "First-person walk through a cedar lantern market in light rain. Audio: footsteps on wet stone, rain pattering on wooden eaves."
+  },
+  reference_image: {
+    mime_type: "image/jpeg",
+    data: base64Under42KbRaw
+  }
+});</pre>
+
+      <h2>3. US, Western Europe &amp; Japan Serving Clusters</h2>
+      <div class="table-wrap" role="region" aria-label="Genie 4 serving clusters and RTT performance envelope" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th>Serving Cluster / User Corridor</th>
+              <th>Round-Trip Latency (RTT)</th>
+              <th>Observed Frame Rate &amp; Steering Behavior</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>North America, Western &amp; Central Europe, East Asia</strong><br /><span style="font-size:0.8rem;color:#9da4b8;">US, CA, EU, GB, CH, NO, JP, KR, TW</span></td>
+              <td><code>&lt; 150 ms</code> RTT</td>
+              <td>Optimal <code>24 fps</code> at <code>1280x720</code> + <code>48 kHz</code> stereo audio; <code>WASD</code> / arrow steering responds in <code>~0.2–0.5s</code></td>
+            </tr>
+            <tr>
+              <td><strong>Intercontinental Relays</strong></td>
+              <td><code>150–333 ms</code> RTT</td>
+              <td>Noticeable steering input lag while sustaining near-24 fps media delivery</td>
+            </tr>
+            <tr>
+              <td><strong>High-Latency Corridors</strong></td>
+              <td><code>&gt; 333 ms</code> RTT (up to <code>800 ms</code>)</td>
+              <td>Frame rate degrades below <code>24 fps</code>, dropping toward <code>~10 fps</code> at <code>800 ms</code> RTT</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="series-nav">
+        <a href="/series/gemini-skills-v2-9-genie-4/part-1-what-changed-gemini-skills-v2-9.html" class="btn-pill">&larr; Part 1: What Changed</a>
+        <a href="/series/gemini-skills-v2-9-genie-4/part-3-skill-routing-and-billing-safety.html" class="btn-pill">Next: Part 3 (Skill Routing &amp; Billing Safety) &rarr;</a>
+      </div>
+    </div>
+  </body>
+</html>
