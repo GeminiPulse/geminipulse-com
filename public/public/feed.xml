@@ -36,11 +36,27 @@
   </entry>
 
   <entry>
+    <title>Gemini Enterprise Agent Platform Ships Mid-Conversation system_input &amp; Dynamic Tool Swaps in Preview Across All Gemini 4 Models. (Flagship Gemini Essay)</title>
+    <link href="https://geminipulse.com/articles/gemini-enterprise-mid-conversation-system-input.html" />
+    <id>https://geminipulse.com/articles/gemini-enterprise-mid-conversation-system-input.html</id>
+    <updated>2026-12-07T19:00:00.000Z</updated>
+    <summary>Gemini Enterprise Agent Platform brings Interactions API mid-conversation system_input instructions and dynamic function tool swaps (added_tools and removed_tools) into Preview across Gemini 4 Neon, Carbon, Hydrogen, and Argon without invalidating cached prompt prefixes.</summary>
+  </entry>
+
+  <entry>
     <title>Google Developers Blog: Longitudinal Simulations &amp; Code-Blind Antigravity Judge Skills for Multi-Week AI Health Agents. (Flagship Gemini Essay)</title>
     <link href="https://geminipulse.com/articles/longitudinal-simulations-antigravity-judge.html" />
     <id>https://geminipulse.com/articles/longitudinal-simulations-antigravity-judge.html</id>
     <updated>2026-12-07T16:30:00.000Z</updated>
     <summary>Google details its longitudinal simulation harness and Google Antigravity evaluation skill for Google Health Coach—jumping virtual clocks across simulated weeks in minutes with per-step snapshots, strict sensor-only information barriers, scheduled life events, and code-blind no-hindsight grading.</summary>
+  </entry>
+
+  <entry>
+    <title>Google &amp; Kaggle Launch Free 5-Day AI Evaluation Intensive (Jan 25–29, 2027) for Production AI Agents. (Flagship Gemini Essay)</title>
+    <link href="https://geminipulse.com/articles/google-kaggle-ai-evaluation-intensive.html" />
+    <id>https://geminipulse.com/articles/google-kaggle-ai-evaluation-intensive.html</id>
+    <updated>2026-12-07T18:00:00.000Z</updated>
+    <summary>Google and Kaggle open registration for the free 5-Day AI Evaluation Intensive (January 25–29, 2027), pairing whitepapers, companion podcasts, codelabs, public Kaggle Benchmarks case studies, and livestreams to move shipped AI agents beyond vibe checks.</summary>
   </entry>
 
   <entry>
@@ -57,22 +73,6 @@
     <id>https://geminipulse.com/articles/deepmind-formal-papers-paperlib.html</id>
     <updated>2026-12-06T09:32:27.000Z</updated>
     <summary>Shipping across December 4–6, 2026 on GitHub (google-deepmind/formal-papers plus 42 period repositories) and the live Formal Papers Atlas, Google DeepMind turns autonomous Gemini 4 theorem proving into a shared, kernel-checked Lean 4 infrastructure spanning 12,489,984 declarations.</summary>
-  </entry>
-
-  <entry>
-    <title>Remote Coding Agents Break Down When Tunnels Stall, Hooks Misfire, or Multiplexers Strip Visuals. Antigravity CLI v1.5.25 &amp; IDE v2.10.0 Tighten SSH Rendering, ACP Telemetry &amp; Hook Contracts. (Flagship Gemini Essay)</title>
-    <link href="https://geminipulse.com/articles/antigravity-cli-v1-5-25.html" />
-    <id>https://geminipulse.com/articles/antigravity-cli-v1-5-25.html</id>
-    <updated>2026-12-05T06:19:53.000Z</updated>
-    <summary>Shipping across Antigravity CLI v1.5.25 (31 enhancements and fixes on December 5, 2026 at 06:19 UTC) and Antigravity IDE v2.10.0 (December 4, 2026), Google turns terminal multiplexing, remote cloud setup, and IDE diagnostics into predictable infrastructure.</summary>
-  </entry>
-
-  <entry>
-    <title>Scheduled Agents Need Memory Continuity, and Permissive Modes Still Need Hard Borders. Antigravity v2.38.0 &amp; CLI v1.5.24 Lock Down Path Guards, Fail-Closed Allowlists &amp; Continuing Automations. (Flagship Gemini Essay)</title>
-    <link href="https://geminipulse.com/articles/antigravity-v2-38-cli-v1-5-24.html" />
-    <id>https://geminipulse.com/articles/antigravity-v2-38-cli-v1-5-24.html</id>
-    <updated>2026-12-04T06:02:50.000Z</updated>
-    <summary>Shipping across Antigravity App v2.38.0 (12 improvements and 22 fixes on December 3, 2026) and Antigravity CLI v1.5.24 (December 4 at 06:02 UTC), Google hardens both desktop and terminal workflows for stateful recurring jobs, screen-sharing privacy, silent browser control, and enterprise compliance.</summary>
   </entry>
 
   <entry>
