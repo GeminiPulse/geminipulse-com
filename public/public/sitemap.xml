@@ -55,6 +55,12 @@
     <priority>0.98</priority>
   </url>
   <url>
+    <loc>https://geminipulse.com/articles/gemini-cli-v0-73-0.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.98</priority>
+  </url>
+  <url>
     <loc>https://geminipulse.com/articles/gemini-enterprise-m2m-wif-iam.html</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
@@ -63,12 +69,6 @@
   <url>
     <loc>https://geminipulse.com/articles/ironwood-splash-attention-jax-xla.html</loc>
     <lastmod>2026-12-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.98</priority>
-  </url>
-  <url>
-    <loc>https://geminipulse.com/articles/genai-sdks-v3-8-image-529.html</loc>
-    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.98</priority>
   </url>

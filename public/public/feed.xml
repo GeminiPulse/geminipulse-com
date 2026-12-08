@@ -52,6 +52,14 @@
   </entry>
 
   <entry>
+    <title>Google Releases gemini-cli v0.73.0: ACP session/close Lifecycle, RFC 8414 MCP OAuth Origin Lock &amp; Shell Wrapper Hardening. (Flagship Gemini Essay)</title>
+    <link href="https://geminipulse.com/articles/gemini-cli-v0-73-0.html" />
+    <id>https://geminipulse.com/articles/gemini-cli-v0-73-0.html</id>
+    <updated>2026-12-08T22:45:44.000Z</updated>
+    <summary>Google ships gemini-cli v0.73.0 (alongside v0.74.0-preview.0), adding ACP session/close capability advertisement and resource cleanup (#30568), RFC 8414 Section 3.3 MCP OAuth issuer and origin consistency enforcement (#30454), wrapped shell command-substitution policy checks (#30451), env-prefixed hook name normalization (#30448), full extension install/update consent disclosure (#30441), GOOGLE_CLOUD_PROJECT_ID fallback (#30493), and Windows IDE path quoting (#30390).</summary>
+  </entry>
+
+  <entry>
     <title>Google Developers Blog Details 3 Keyless M2M Auth Patterns &amp; Two-Layer Least-Privilege IAM for Gemini Enterprise Agents. (Flagship Gemini Essay)</title>
     <link href="https://geminipulse.com/articles/gemini-enterprise-m2m-wif-iam.html" />
     <id>https://geminipulse.com/articles/gemini-enterprise-m2m-wif-iam.html</id>
@@ -65,14 +73,6 @@
     <id>https://geminipulse.com/articles/ironwood-splash-attention-jax-xla.html</id>
     <updated>2026-12-08T15:00:00.000Z</updated>
     <summary>Google engineers demonstrate how 5 JAX + XLA compiler co-design steps—sinking lax.dynamic_slice_in_dim into jnp.einsum, declarative layout constraints to stop XLU shuffling, user-guided fusion boundaries, and VMEM window bounds—boost Splash Forward Attention from 0.36x to 1.10x single-shape (2,691 µs vs 2,954 µs) and 1.15x geo-mean speedup across 20 Ironwood TPU v7x benchmarks.</summary>
-  </entry>
-
-  <entry>
-    <title>Google Releases Gen AI SDKs v3.8.0 (JS/Python), v1.81.0 (Go) &amp; v2.8.0 (Java): ImageConfig Tasks, Interactions Image Citations &amp; HTTP 529 Retries. (Flagship Gemini Essay)</title>
-    <link href="https://geminipulse.com/articles/genai-sdks-v3-8-image-529.html" />
-    <id>https://geminipulse.com/articles/genai-sdks-v3-8-image-529.html</id>
-    <updated>2026-12-08T02:58:55.000Z</updated>
-    <summary>Simultaneous releases across googleapis/js-genai v3.8.0, python-genai v3.8.0, go-genai v1.81.0, and java-genai v2.8.0 add ImageConfig.background, ImageConfig.task (&quot;upscale&quot; | &quot;svg_layering&quot;), Part.image_metadata (&quot;base_image&quot; | &quot;mask&quot;), Interactions API ImageAnnotation and ImageURLCitation fields, default HTTP 529 Overloaded retries (ready after Jan 15, 2027), and service_tier on usage metadata.</summary>
   </entry>
 
   <entry>
