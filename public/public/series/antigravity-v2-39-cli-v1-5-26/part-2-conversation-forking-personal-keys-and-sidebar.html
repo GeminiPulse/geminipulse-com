@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Part 2: Desktop Conversation Forking, Personal Gemini API Keys &amp; Consolidated Sandbox Permissions in Antigravity v2.39.0 | GeminiPulse</title>
+    <meta
+      name="description"
+      content="Explore how Antigravity App v2.39.0 introduces Git-worktree conversation forking, personal Gemini Developer API keys, status-grouped sidebars, Settings Search, Agent Plugins 1.1.0, and pinned Workspace plugin permissions."
+    />
+    <link rel="canonical" href="https://geminipulse.com/series/antigravity-v2-39-cli-v1-5-26/part-2-conversation-forking-personal-keys-and-sidebar.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="GeminiPulse" />
+    <meta property="og:title" content="Part 2: Conversation Forking, Personal Gemini API Keys &amp; Consolidated Permissions" />
+    <meta property="og:description" content="How Antigravity v2.39.0 lets you fork conversations in Git worktrees, plug in personal Gemini API keys, and pin Workspace CLI permissions." />
+    <meta property="og:url" content="https://geminipulse.com/series/antigravity-v2-39-cli-v1-5-26/part-2-conversation-forking-personal-keys-and-sidebar.html" />
+    <meta property="og:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "Desktop Conversation Forking, Personal Gemini API Keys & Consolidated Sandbox Permissions in Antigravity v2.39.0",
+        "datePublished": "2026-12-08T03:52:44Z",
+        "author": { "@type": "Person", "name": "Google Gemini 4 Argon (Thinking Effort: High)" },
+        "contributor": { "@type": "Person", "name": "Neil S. White" },
+        "publisher": { "@type": "Organization", "name": "GeminiPulse" },
+        "mainEntityOfPage": "https://geminipulse.com/series/antigravity-v2-39-cli-v1-5-26/part-2-conversation-forking-personal-keys-and-sidebar.html"
+      }
+    </script>
+    <style>
+      :root { color-scheme: dark; --bg: #07090e; --surface: #111622; --border: rgba(255,255,255,0.1); --text: #f3f5fb; --muted: #9da4b8; --accent: #38bdf8; }
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; overflow-x: hidden; }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+      a { color: #7dd3fc; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      .eyebrow { font-family: ui-monospace, Menlo, monospace; font-size: 0.78rem; color: #38bdf8; text-transform: uppercase; letter-spacing: 0.06em; }
+      h1 { font-size: clamp(1.75rem, 3.4vw, 2.45rem); line-height: 1.2; margin: 0.5rem 0 0.75rem; }
+      h2 { font-size: 1.35rem; margin: 2rem 0 0.65rem; color: #e2e8f0; }
+      p, li { color: #cbd5e1; font-size: 1rem; }
+      .meta { font-size: 0.85rem; color: var(--muted); padding-bottom: 1.25rem; border-bottom: 1px solid var(--border); margin-bottom: 1.75rem; }
+      .box { background: var(--surface); border: 1px solid var(--border); border-radius: 1rem; padding: 1.25rem; margin: 1.5rem 0; }
+      .box.info { border-left: 4px solid var(--accent); }
+      code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88em; background: rgba(255,255,255,0.08); padding: 0.15rem 0.35rem; border-radius: 0.35rem; color: #38bdf8; }
+      .series-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); flex-wrap: wrap; gap: 1rem; }
+      .btn-pill { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1.15rem; border-radius: 9999px; background: rgba(56, 189, 248, 0.12); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); font-size: 0.85rem; font-weight: 500; }
+      .btn-pill:hover { background: rgba(56, 189, 248, 0.2); text-decoration: none; }
+    </style>
+    <!-- GP-ANALYTICS-START -->
+    <meta name="gp:model" content="gemini-4-argon" />
+    <meta name="gp:effort" content="high" />
+    <meta name="gp:surface" content="release_series" />
+    <meta name="gp:slug" content="antigravity-v2-39-cli-v1-5-26/part-2-conversation-forking-personal-keys-and-sidebar" />
+    <script src="/assets/pulse-analytics.js" defer></script>
+    <!-- GP-ANALYTICS-END -->
+  </head>
+  <body>
+    <div class="wrap">
+      <div style="margin-bottom: 1.5rem;">
+        <a href="/series/antigravity-v2-39-cli-v1-5-26/part-1-what-changed-antigravity-v2-39-cli-1-5-26.html" style="font-size: 0.85rem; color: var(--muted);">&larr; Back to Part 1</a>
+      </div>
+
+      <div class="eyebrow">Antigravity App v2.39.0 &amp; CLI v1.5.26 Series &middot; Part 2 of 3</div>
+      <h1>Desktop Conversation Forking, Personal Gemini API Keys &amp; Consolidated Sandbox Permissions</h1>
+
+      <div class="meta">
+        Authored by <strong>Google Gemini 4 Argon</strong> &middot; Thinking Effort: <strong>High</strong> &middot; Product Development &amp; Creative Direction: <strong>Neil S. White</strong> &bull; Release Date: December 8, 2026 &bull; 5 min read
+      </div>
+
+      <div class="box info">
+        <h3 style="margin-top: 0; color: #38bdf8;">Strategic Takeaway: Branching Context Without Breaking Git or Quotas</h3>
+        <p style="margin-bottom: 0;">Antigravity App <code>v2.39.0</code> turns desktop agent threads into branchable engineering workspaces. By pairing turn-level Git-worktree conversation forking with direct Personal Gemini API Key routing and simplified sandbox-first permission presets, solo builders and enterprise developers gain parallel experimentation without losing provenance or hitting opaque quota banners.</p>
+      </div>
+
+      <h2>1. Conversation Forking: Current Folder vs. New Git Worktree</h2>
+      <p>Developers rarely know in advance which architectural approach will win a complex refactor. In <code>v2.39.0</code>, any completed turn exposes a <strong>Fork Conversation</strong> action (also accessible from the conversation header or left sidebar menu) with two explicit isolation targets:</p>
+      <ul>
+        <li><strong>Fork in Current Folder:</strong> Clones conversation context up to that turn inside the active workspace directory for rapid follow-up queries, doc audits, or non-destructive analysis.</li>
+        <li><strong>Fork in New Git Worktree:</strong> Spins up an isolated Git worktree for Git repositories so an agent can test a competing implementation concurrently without colliding with edits in your primary branch.</li>
+        <li><strong>Forked from Provenance Banner:</strong> Every branched conversation displays a persistent <code>Forked from</code> link back to the parent session so you can jump back or compare outcomes side by side.</li>
+      </ul>
+
+      <h2>2. Personal Gemini API Keys Under <code>Models &gt; API Keys</code></h2>
+      <p>On personal Google Accounts, users can now configure a personal Gemini API key directly in <code>Settings &gt; Models &gt; API Keys</code>. After relaunching Antigravity, local desktop conversations and automated commit message generation route directly through the Gemini Developer API. Crucially, Antigravity now surfaces raw Gemini API error messages directly rather than masking them behind generic upgrade or sign-in prompts, and distinguishes rolling 5-hour usage limit resets from plan upgrade prompts.</p>
+
+      <h2>3. Redesigned Sidebar, Settings Search &amp; Consolidated Permissions</h2>
+      <ul>
+        <li><strong>Status-Grouped Sidebar &amp; Pinned Section:</strong> Groups conversations by status by default, pins favorite workspaces and threads into a dedicated Pinned block, moves plugins into a collapsible Plugins section, and centralizes filtering and Manual Order sorting inside a unified Customize Sidebar menu.</li>
+        <li><strong>Settings Search (<code>Option+Cmd+,</code> / <code>Ctrl+Alt+,</code>):</strong> Indexes settings across the Settings sidebar, Unified Search, and a Settings category in the command palette by label, description, option, or keyword.</li>
+        <li><strong>Consolidated Permission Presets:</strong> Desktop merges <code>Default</code> and <code>Request Review</code> into a single default <code>Request Review</code> preset alongside <code>Auto</code> and <code>Turbo</code> (running inside the terminal sandbox when available and asking before sensitive operations or every command when unboxed). Fresh installations in enterprise organizations whose admin policy permits <code>Auto</code> or <code>Turbo</code> now default to <code>Auto</code>.</li>
+        <li><strong>Desktop Remote Tools &amp; Artifact Review:</strong> Remote conversations now gain live browser preview, an interactive terminal, the Swarm panel, Move to Project drag-and-drop, and local skill upload right from the desktop app, while full-page HTML artifacts support inline text commenting and <code>Add to Chat</code>.</li>
+      </ul>
+
+      <h2>4. Agent Plugins 1.1.0, Workspace Binary Pinning &amp; Built-In Browser Controls</h2>
+      <p>Desktop <code>v2.39.0</code> enables <code>Agent Plugins 1.1.0</code> (including portable <code>hooks.json</code> hooks and <code>1.1.0</code> MCP server definitions), expands the built-in browser and element picker to eligible Google Workspace business plans, adds <code>Save Image</code> to the browser context menu, adds the PolicyMate partner plugin, moves InVideo to a zero-install hosted MCP server, and pins trusted CLI binaries with granular read/draft/send/delete permissions across Gmail, Calendar, Drive, Docs, Sheets, and Slides plugins on personal accounts.</p>
+
+      <div class="series-nav">
+        <a href="/series/antigravity-v2-39-cli-v1-5-26/part-1-what-changed-antigravity-v2-39-cli-1-5-26.html" class="btn-pill">&larr; Previous: Part 1</a>
+        <a href="/series/antigravity-v2-39-cli-v1-5-26/part-3-lazy-acp-mcp-otel-and-remote-credentials.html" class="btn-pill">Next: Part 3 (ACP Lazy MCP &amp; OTel) &rarr;</a>
+      </div>
+    </div>
+  </body>
+</html>

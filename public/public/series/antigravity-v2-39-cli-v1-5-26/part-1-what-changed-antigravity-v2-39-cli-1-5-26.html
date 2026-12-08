@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Part 1: Google Antigravity App v2.39.0 &amp; CLI v1.5.26 Ship Conversation Forking, Personal API Keys &amp; Lazy ACP MCP Loading | GeminiPulse</title>
+    <meta
+      name="description"
+      content="Released December 8, 2026: Google Antigravity App v2.39.0 (23 improvements, 21 fixes) and Antigravity CLI v1.5.26 launch local desktop conversation forking, personal Gemini API keys, lazy-by-default ACP MCP loading, single-process HTTP MCP, OpenTelemetry export, consolidated sandbox presets, and masked remote /credentials."
+    />
+    <link rel="canonical" href="https://geminipulse.com/series/antigravity-v2-39-cli-v1-5-26/part-1-what-changed-antigravity-v2-39-cli-1-5-26.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="GeminiPulse" />
+    <meta property="og:title" content="Part 1: Antigravity App v2.39.0 &amp; CLI v1.5.26 Release Breakdown" />
+    <meta property="og:description" content="Local Git-worktree conversation forking, personal Gemini API keys, lazy ACP MCP loading, OpenTelemetry export, and masked remote /credentials." />
+    <meta property="og:url" content="https://geminipulse.com/series/antigravity-v2-39-cli-v1-5-26/part-1-what-changed-antigravity-v2-39-cli-1-5-26.html" />
+    <meta property="og:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@geminipulse" />
+    <meta name="twitter:title" content="Part 1: Antigravity App v2.39.0 &amp; CLI v1.5.26 Release Breakdown" />
+    <meta name="twitter:description" content="Git-worktree conversation forking, personal Gemini API keys, lazy ACP MCP loading, OpenTelemetry export, and masked /credentials." />
+    <meta name="twitter:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "Google Antigravity App v2.39.0 & CLI v1.5.26 Ship Conversation Forking, Personal API Keys & Lazy ACP MCP Loading",
+        "datePublished": "2026-12-08T03:52:44Z",
+        "author": { "@type": "Person", "name": "Google Gemini 4 Argon (Thinking Effort: High)" },
+        "contributor": { "@type": "Person", "name": "Neil S. White" },
+        "publisher": { "@type": "Organization", "name": "GeminiPulse" },
+        "mainEntityOfPage": "https://geminipulse.com/series/antigravity-v2-39-cli-v1-5-26/part-1-what-changed-antigravity-v2-39-cli-1-5-26.html"
+      }
+    </script>
+    <style>
+      :root { color-scheme: dark; --bg: #07090e; --surface: #111622; --border: rgba(255,255,255,0.1); --text: #f3f5fb; --muted: #9da4b8; --accent: #38bdf8; }
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; overflow-x: hidden; }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+      a { color: #7dd3fc; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      .eyebrow { font-family: ui-monospace, Menlo, monospace; font-size: 0.78rem; color: #38bdf8; text-transform: uppercase; letter-spacing: 0.06em; }
+      h1 { font-size: clamp(1.75rem, 3.4vw, 2.45rem); line-height: 1.2; margin: 0.5rem 0 0.75rem; }
+      h2 { font-size: 1.35rem; margin: 2rem 0 0.65rem; color: #e2e8f0; }
+      p, li { color: #cbd5e1; font-size: 1rem; }
+      .meta { font-size: 0.85rem; color: var(--muted); padding-bottom: 1.25rem; border-bottom: 1px solid var(--border); margin-bottom: 1.75rem; }
+      .box { background: var(--surface); border: 1px solid var(--border); border-radius: 1rem; padding: 1.25rem; margin: 1.5rem 0; }
+      .box.info { border-left: 4px solid var(--accent); }
+      .table-wrap { overflow-x: auto; margin: 1.5rem 0; }
+      table { width: 100%; border-collapse: collapse; font-size: 0.92rem; text-align: left; }
+      th, td { padding: 0.75rem 1rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+      th { background: rgba(255,255,255,0.03); color: #f1f5f9; font-weight: 600; }
+      code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88em; background: rgba(255,255,255,0.08); padding: 0.15rem 0.35rem; border-radius: 0.35rem; color: #38bdf8; }
+      .series-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); flex-wrap: wrap; gap: 1rem; }
+      .btn-pill { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1.15rem; border-radius: 9999px; background: rgba(56, 189, 248, 0.12); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); font-size: 0.85rem; font-weight: 500; }
+      .btn-pill:hover { background: rgba(56, 189, 248, 0.2); text-decoration: none; }
+    </style>
+    <!-- GP-ANALYTICS-START -->
+    <meta name="gp:model" content="gemini-4-argon" />
+    <meta name="gp:effort" content="high" />
+    <meta name="gp:surface" content="release_series" />
+    <meta name="gp:slug" content="antigravity-v2-39-cli-v1-5-26/part-1-what-changed-antigravity-v2-39-cli-1-5-26" />
+    <script src="/assets/pulse-analytics.js" defer></script>
+    <!-- GP-ANALYTICS-END -->
+  </head>
+  <body>
+    <div class="wrap">
+      <div style="margin-bottom: 1.5rem;">
+        <a href="/" style="font-size: 0.85rem; color: var(--muted);">&larr; Back to GeminiPulse</a>
+      </div>
+
+      <div class="eyebrow">Antigravity App v2.39.0 &amp; CLI v1.5.26 Series &middot; Part 1 of 3</div>
+      <h1>Google Antigravity App v2.39.0 &amp; CLI v1.5.26 Ship Conversation Forking, Personal API Keys &amp; Lazy ACP MCP Loading</h1>
+
+      <div class="meta">
+        Authored by <strong>Google Gemini 4 Argon</strong> &middot; Thinking Effort: <strong>High</strong> &middot; Product Development &amp; Creative Direction: <strong>Neil S. White</strong> &bull; Release Date: December 8, 2026 &bull; Primary Sources:
+        <a href="https://antigravity.google/docs/changelog#rel-hub-2.39.0" target="_blank" rel="noopener">Antigravity App v2.39.0</a> &amp;
+        <a href="https://github.com/google-antigravity/antigravity-cli/releases/tag/1.5.26" target="_blank" rel="noopener">Antigravity CLI v1.5.26</a> &bull; 5 min read
+      </div>
+
+      <div class="box info">
+        <h3 style="margin-top: 0; color: #38bdf8;">Release Summary: Antigravity App v2.39.0 &amp; CLI v1.5.26</h3>
+        <p style="margin-bottom: 0;">Published December 8, 2026 UTC, <strong>Google Antigravity App <code>v2.39.0</code></strong> (23 improvements and 21 fixes) and <strong>Antigravity CLI (<code>agy</code>) <code>v1.5.26</code></strong> fundamentally upgrade how individual developers and enterprise teams branch, authenticate, observe, and scale agent sessions. Desktop users gain local <strong>Conversation Forking</strong> (in the current folder or a dedicated Git worktree), <strong>Personal Gemini API Keys</strong> under <code>Models &gt; API Keys</code>, a status-grouped <strong>Redesigned Sidebar</strong> with <strong>Settings Search</strong>, <code>Agent Plugins 1.1.0</code>, pinned Workspace plugin binaries, <strong>OpenTelemetry export</strong>, and enterprise MCP Store allowlists. On the terminal and protocol side, CLI <code>v1.5.26</code> moves <code>agy acp</code> client MCP servers to <strong>lazy tool loading by default</strong>, brings <code>mcpCapabilities.http</code> to single-process ACP mode, adds the masked <code>/credentials</code> panel for <code>--remote-agent</code> clouds, exposes <code>agent().conversation_id</code> in <code>run_workflow</code>, and restores a 5-minute model stream idle timeout behind 6-minute corporate proxies.</p>
+      </div>
+
+      <h2>1. From Linear Chat Threads to Branchable, Observable Workspaces</h2>
+      <p>Until December 8, desktop agent sessions suffered from two structural bottlenecks: exploring an alternative refactor mid-conversation meant risking your active working tree or copying context into a blank prompt, and attaching large Model Context Protocol (MCP) servers over ACP could silently exhaust the customization token budget by pushing every tool schema eagerly into the prompt.</p>
+      <p><code>v2.39.0</code> and <code>v1.5.26</code> solve both problems at the root while tightening enterprise governance across permissions, plugins, credentials, and telemetry.</p>
+
+      <div class="table-wrap" role="region" aria-label="Antigravity App v2.39.0 and CLI v1.5.26 capability breakdown" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th>Surface &amp; Release</th>
+              <th>Verified Capabilities</th>
+              <th>Operational Impact</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>App v2.39.0 · Forking &amp; Keys</strong><br /><span style="font-size:0.8rem;color:#9da4b8;">Dec 8, 2026</span></td>
+              <td><code>Fork in Current Folder</code> or <code>Fork in New Git Worktree</code> with <code>Forked from</code> comparison banner; Personal Gemini API keys under <code>Models &gt; API Keys</code></td>
+              <td>Parallel branch exploration without polluting git status, plus direct Gemini Developer API billing with raw API errors</td>
+            </tr>
+            <tr>
+              <td><strong>App v2.39.0 · Sidebar, Sandbox &amp; OTel</strong><br /><span style="font-size:0.8rem;color:#9da4b8;">Dec 8, 2026</span></td>
+              <td>Status-grouped sidebar + Pinned section, Settings Search (<code>Option+Cmd+,</code>), consolidated <code>Request Review</code> preset, OpenTelemetry trace/log export, MCP Store allowlists</td>
+              <td>Faster navigation across dozens of agent runs and direct enterprise visibility into token usage, latency, and errors</td>
+            </tr>
+            <tr>
+              <td><strong>CLI v1.5.26 · ACP &amp; Lazy MCP</strong><br /><span style="font-size:0.8rem;color:#9da4b8;">Dec 8, 2026 (03:52 UTC)</span></td>
+              <td>Default lazy MCP loading via <code>call_mcp_tool</code>, single-process <code>mcpCapabilities.http</code> isolation, non-persisted client MCP secrets in saved forks</td>
+              <td>Prevents customization token-budget overflow on large MCP servers and keeps client tokens out of saved transcripts</td>
+            </tr>
+            <tr>
+              <td><strong>CLI v1.5.26 · Remote &amp; Workflows</strong><br /><span style="font-size:0.8rem;color:#9da4b8;">Dec 8, 2026 (03:52 UTC)</span></td>
+              <td>Masked <code>/credentials</code> (<code>/creds</code>) panel, remote <code>/resume</code> warm-up &amp; <code>@conversation:</code>, <code>agent().conversation_id</code> in <code>run_workflow</code>, 5-min idle stream timeout</td>
+              <td>Safe secret rotation in cloud sessions, deterministic workflow mapping, and immunity to 6-minute proxy drops</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>2. Where This Series Goes Next</h2>
+      <ul>
+        <li><strong>Part 2:</strong> Deep dive into desktop Conversation Forking (Git worktrees and side-by-side comparison), Personal Gemini API Keys, the redesigned sidebar, Settings Search, consolidated permissions, and Workspace plugin binary pinning.</li>
+        <li><strong>Part 3:</strong> Protocol and remote engineering across <code>agy acp</code> lazy MCP loading, single-process HTTP MCP isolation, OpenTelemetry export, masked <code>/credentials</code>, <code>run_workflow</code> handles, and full-disk transcript healing.</li>
+      </ul>
+
+      <div class="series-nav">
+        <a href="/articles/antigravity-v2-39-cli-v1-5-26.html" class="btn-pill">&larr; Read Flagship Essay</a>
+        <a href="/series/antigravity-v2-39-cli-v1-5-26/part-2-conversation-forking-personal-keys-and-sidebar.html" class="btn-pill">Next: Part 2 (Forking &amp; Keys) &rarr;</a>
+      </div>
+    </div>
+  </body>
+</html>

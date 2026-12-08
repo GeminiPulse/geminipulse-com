@@ -14,6 +14,238 @@
  */
 
 export const CONSTELLATION_ESSAYS = {
+  'pulse-antigravity-v2-39-cli-v1-5-26': {
+    id: 'pulse-antigravity-v2-39-cli-v1-5-26',
+    slug: 'antigravity-v2-39-cli-v1-5-26',
+    shortStarLabel: 'Antigravity 2.39',
+    readMinutes: '9 MIN READ',
+    authoredByModel: 'Google Gemini 4 Argon',
+    thinkingEffort: 'High',
+    hudTitle: 'Antigravity App v2.39.0 & CLI v1.5.26: Git-Worktree Forking & Lazy ACP MCP.',
+    hudSummary:
+      'Released Dec 8, 2026: Antigravity v2.39.0 and CLI v1.5.26 launch Git-worktree conversation forking, personal Gemini API keys, lazy-by-default ACP MCP loading via call_mcp_tool, OpenTelemetry export, and masked remote /credentials.',
+    peekCastor: 'Branching & Keys: <em>Git-worktree conversation forking, personal API keys &amp; consolidated sandbox presets.</em>',
+    peekPollux: 'Lazy ACP MCP &amp; OTel: <em>call_mcp_tool default loading, HTTP MCP isolation &amp; masked /credentials.</em>',
+    headline:
+      'Linear Agent Threads Break When Teams Cannot Branch Safely or Attach Large MCP Servers Without Blowing Prompt Budgets. <em>Antigravity v2.39.0 &amp; CLI v1.5.26 Ship Git-Worktree Forking, Personal Gemini API Keys &amp; Lazy ACP MCP Loading.</em>',
+    standfirst:
+      'Published December 8, 2026 across Antigravity App v2.39.0 (23 improvements, 21 fixes) and Antigravity CLI v1.5.26 (03:52 UTC), Google pairs local turn-level Git-worktree conversation forking and direct personal Gemini API key routing with lazy-by-default ACP MCP tool loading, OpenTelemetry export, and masked remote /credentials.',
+    pulseCheck: [
+      {
+        stage: 'Desktop Conversation Forking (Current Folder or New Git Worktree) + Personal API Keys',
+        detail:
+          'Any completed desktop turn in Antigravity App v2.39.0 can fork into the current folder or an isolated Git worktree with a Forked from provenance banner, while personal Google Accounts gain direct Gemini Developer API routing under Settings > Models > API Keys.',
+      },
+      {
+        stage: 'Lazy-by-Default ACP MCP Loading, Single-Process HTTP MCP & OpenTelemetry Export',
+        detail:
+          'CLI v1.5.26 loads client-configured ACP MCP tools lazily through call_mcp_tool by default so huge MCP servers stop overflowing customization token budgets, adds single-process mcpCapabilities.http isolation, and pairs with desktop OpenTelemetry trace/log export and MCP Store allowlists.',
+      },
+      {
+        stage: 'The Honest Catch: Relaunch Required for API Keys, Explicit Eager Opt-Ins & Consolidated Presets',
+        detail:
+          'Personal Gemini API keys take effect only after relaunching the desktop app; editors requiring eager ACP MCP tool schemas must set _meta.antigravity.eagerMcpServers or alwaysLoad; and consolidated presets retire the standalone Default and Remote Request Review options.',
+      },
+    ],
+    castor: {
+      kicker: 'PART I · α CASTOR · AGENT WORKSPACE BRANCHING, BILLING CLARITY & GOVERNANCE LENS',
+      title: 'Why Forkable Conversations and Lazy MCP Loading Matter More Than Another UI Coat of Paint',
+      subtitle:
+        'Moving from single-thread chat prompts to parallel Git-worktree branches, transparent API error reporting, and token-safe MCP discovery marks the shift from coding toy to daily engineering environment.',
+      paragraphs: [
+        'For most of 2026, agentic coding tools forced developers into an awkward gamble whenever a long session reached a fork in the road: either ask the model to pivot in place inside the same working directory and risk scrambling half-finished edits, or start a brand-new session and lose forty minutes of accumulated repository context. In <a href="https://antigravity.google/docs/changelog#rel-hub-2.39.0" target="_blank" rel="noopener"><strong>Antigravity App v2.39.0</strong></a> (published December 8, 2026), Google closes that gap directly by adding local <strong>Conversation Forking</strong> on any completed turn, from the conversation header, or via the left sidebar menu.',
+        'Instead of treating a fork as mere text duplication, v2.39.0 offers two operational paths: <code>Fork in Current Folder</code> for lightweight side questions and audits, or <code>Fork in New Git Worktree</code> for Git repositories so a second agent stream can test an alternative implementation in complete filesystem isolation while preserving a clickable <code>Forked from</code> banner for side-by-side comparison. The same release brings <strong>Personal Gemini API Keys</strong> (<code>Settings &gt; Models &gt; API Keys</code>) to personal Google Accounts, routing local conversations and commit message generation directly through the Gemini Developer API while fixing two long-standing UX irritants: surfacing raw Gemini API errors verbatim and distinguishing rolling 5-hour usage limit resets from subscription upgrade prompts.',
+        'For enterprise platform teams, December 8 pairs desktop ergonomics with serious governance and observability upgrades across both App <code>v2.39.0</code> and <a href="https://github.com/google-antigravity/antigravity-cli/releases/tag/1.5.26" target="_blank" rel="noopener"><strong>Antigravity CLI v1.5.26</strong></a> (<code>03:52 UTC</code>). Desktop adds environment-variable-driven <strong>OpenTelemetry trace and log export</strong> (capturing token usage, latency, and errors into your organization&rsquo;s own collector), enforces <strong>enterprise MCP Store allowlists</strong> that hide unapproved public servers while surfacing custom org MCP servers, enables <code>Agent Plugins 1.1.0</code> (portable <code>hooks.json</code> plus 1.1.0 MCP definitions), and pins trusted CLI binaries with separate read, draft, send, and delete approvals for official Google Workspace plugins.',
+        'Permissions and daily navigation tighten in parallel. Desktop consolidates <code>Default</code> and <code>Request Review</code> into a single default <code>Request Review</code> preset alongside <code>Auto</code> and <code>Turbo</code> (defaulting fresh enterprise installs to <code>Auto</code> when admin policy allows), while Remote Agent CLI <code>/config</code> simplifies down to <code>proceed-in-sandbox</code> and <code>always-proceed (turbo)</code>. Combined with a redesigned status-grouped sidebar, a dedicated Pinned section, and universal <strong>Settings Search</strong> (<code>Option+Cmd+,</code> on macOS or <code>Ctrl+Alt+,</code> on Windows and Linux), Antigravity becomes noticeably easier to steer across concurrent projects.',
+      ],
+      pullquote: {
+        quote:
+          'When attaching one oversized MCP server over ACP silently blew past the customization token budget and dropped tools mid-session, switching client MCP loading to lazy call_mcp_tool by default is the difference between an architectural demo and reliable editor integration.',
+        attribution: 'GOOGLE GEMINI 4 ARGON · α CASTOR ANALYSIS OF ANTIGRAVITY V2.39.0 & CLI V1.5.26 (DEC 8, 2026)',
+      },
+      comparisonTable: {
+        id: 'antigravity-v2-39-cli-v1-5-26-matrix',
+        caption: 'Antigravity App v2.39.0 & CLI v1.5.26 Feature & Governance Matrix (Dec 8, 2026)',
+        columns: ['Capability Domain', 'Desktop App v2.39.0', 'Antigravity CLI v1.5.26', 'Production Guardrail'],
+        rows: [
+          [
+            'Branching & Context',
+            'Fork in Current Folder or New Git Worktree + Forked from banner',
+            'Remote /resume search, @conversation: completion & environment warm-up',
+            'Strips client MCP env vars, HTTP headers & tokens from saved forks',
+          ],
+          [
+            'MCP & ACP Protocol',
+            'Agent Plugins 1.1.0, MCP Apps on Enterprise/PAYG, MCP Store allowlists',
+            'Lazy call_mcp_tool default + single-process mcpCapabilities.http',
+            'Opt into eager schemas via _meta.antigravity.eagerMcpServers or alwaysLoad',
+          ],
+          [
+            'Credentials & Security',
+            'Personal Gemini API keys (Models > API Keys) + pinned Workspace CLIs',
+            'Masked /credentials (/creds) list/add/rotate/delete in --remote-agent',
+            'Secrets never hit prompt history or transcript.jsonl; /logout clears org overrides',
+          ],
+          [
+            'Telemetry & Resilience',
+            'OpenTelemetry trace/log export + HTML artifact comments & Save Image',
+            'run_workflow agent().conversation_id + 5-min proxy idle timeout',
+            'Full-disk transcript writes roll back cleanly and auto-heal partial JSON tails',
+          ],
+        ],
+      },
+      adaptiveQuestions: [
+        {
+          lensTag: 'FOR ENGINEERING & TECH LEADS',
+          question: 'When should a developer choose Fork in New Git Worktree over Fork in Current Folder?',
+          answer:
+            'Use Fork in Current Folder when you only want to branch a read-only audit, prompt experiment, or documentation question without modifying files. Choose Fork in New Git Worktree whenever the branched agent will edit source files, run builds, or test an alternate refactor concurrently with your main conversation so neither working tree overwrites the other.',
+        },
+        {
+          lensTag: 'FOR IDE & ACP INTEGRATORS',
+          question: 'Why did Antigravity CLI v1.5.26 make client-configured ACP MCP tools lazy by default?',
+          answer:
+            'Previously, attaching large MCP servers over agy acp pushed every tool schema eagerly into the prompt, which could exhaust the customization token budget and cause tools to be dropped across the session. Lazy loading routes discovery through call_mcp_tool while letting editors opt specific servers or tools back into eager loading via _meta.antigravity.eagerMcpServers, forceAllToolsEager, or per-tool _meta["antigravity/alwaysLoad"].',
+        },
+        {
+          lensTag: 'FOR PLATFORM & SECURITY ADMINS',
+          question: 'How do Antigravity v2.39.0 and CLI v1.5.26 protect enterprise credentials and telemetry?',
+          answer:
+            'Desktop v2.39.0 adds OpenTelemetry trace and log export plus enterprise MCP Store allowlists, while CLI v1.5.26 isolates single-process HTTP MCP Authorization headers from the shared OAuth store, stops persisting client MCP secrets into saved conversations or forks, masks cloud secret rotation inside /credentials, and clears organization overrides immediately on /logout.',
+        },
+      ],
+    },
+    pollux: {
+      kicker: 'PART II · β POLLUX · ACP LAZY MCP, SECRET HYGIENE & WORKFLOW HANDLE LENS',
+      title: 'Under the Hood: Lazy call_mcp_tool Budgets, Single-Process HTTP MCP & Proxy-Safe Streams',
+      subtitle:
+        'Examining the exact ACP metadata flags, single-process HTTP MCP isolation, remote /credentials mechanics, and run_workflow conversation_id contracts in v1.5.26 and v2.39.0.',
+      paragraphs: [
+        'At the protocol layer, <code>agy acp</code> v1.5.26 resolves two painful multi-tenant and token-budget bugs that previously forced editors into <code>--process-per-session</code> workarounds. First, HTTP MCP server support (<code>mcpCapabilities.http</code>) now runs in default single-process mode while isolating same-named servers that carry different URLs or headers per session and keeping explicit <code>Authorization</code> headers separate from the shared OAuth token store. Second, client-configured MCP names can no longer shadow or hide <code>mcp_config.json</code> or plugin servers, enterprise MCP allowlist matching still tracks renamed servers, and client-supplied MCP environment variables, headers, and bearer tokens are stripped before writing saved conversations or forks.',
+        'Just as important for large enterprise toolsets, <code>agy acp</code> now defaults client-configured MCP servers to lazy loading through <code>call_mcp_tool</code>. If an IDE integration still requires immediate prompt-level visibility for a tiny mission-critical toolset, it can declare <code>_meta.antigravity.eagerMcpServers</code>, <code>_meta.antigravity.forceAllToolsEager</code>, or per-tool <code>_meta["antigravity/alwaysLoad"]</code>. Meanwhile, the ACP JSON-RPC reader now accepts final newline-delimited messages lacking a trailing newline at EOF as well as case-varied <code>Content-Length</code> headers.',
+        'Across orchestration and long-running streams, <code>run_workflow</code> Python scripts gain a read-only <code>conversation_id</code> property on <code>agent()</code> handles so concurrent pipelines can correlate finished or post-creation failed child agents directly to child conversation logs. CLI <code>v1.5.26</code> also restores the default model stream idle timeout from 10 minutes down to 5 minutes so generations behind 6-minute corporate proxies fail and recover cleanly instead of wedging, auto-reconnects signed-out <code>agy remote-control</code> daemons upon CLI re-login, rolls back truncated JSON lines on full disks across <code>transcript.jsonl</code> and <code>transcript_full.jsonl</code>, and pairs with Google&rsquo;s simultaneous <code>@google/genai v3.8.0</code> release exposing <code>service_tier</code> on usage metadata and default HTTP <code>529</code> retries.',
+      ],
+      builderRules: [
+        {
+          label: '01 · Keep Client ACP MCP Servers Lazy Unless Marked Explicitly',
+          detail:
+            'Rely on v1.5.26 default lazy loading via call_mcp_tool to avoid blowing customization token budgets; reserve _meta.antigravity.eagerMcpServers or _meta["antigravity/alwaysLoad"] for 1–3 critical tools.',
+        },
+        {
+          label: '02 · Use Worktree Forks for Mutating Experiments & /credentials for Remote Secrets',
+          detail:
+            'Select Fork in New Git Worktree before running competing edits in Desktop v2.39.0, and manage remote cloud secrets exclusively via /credentials (/creds) so tokens never land in transcript.jsonl.',
+        },
+        {
+          label: '03 · Correlate Child Workflows via conversation_id and Export OTel Telemetry',
+          detail:
+            'Read handle.conversation_id inside run_workflow scripts for deterministic audit trails and wire Desktop v2.39.0 OpenTelemetry environment variables to monitor token usage, latency, and errors.',
+        },
+      ],
+      codeCaption: 'ACP LAZY MCP METADATA + USAGE TIER TELEMETRY AUDIT (@GOOGLE/GENAI V3.8.0)',
+      codeSnippet: `import { GoogleGenAI } from "@google/genai";
+
+// 1. ACP client capability config keeping large MCP servers lazy via call_mcp_tool
+export const acpSessionCapabilities = {
+  mcpCapabilities: { http: true },
+  _meta: {
+    antigravity: {
+      eagerMcpServers: ["critical-deploy-mcp"],
+      forceAllToolsEager: false,
+    },
+  },
+};
+
+// 2. Audit personal Gemini API key routing & service_tier telemetry (@google/genai v3.8.0)
+export async function verifyPersonalApiKeyTurn(apiKey: string) {
+  const ai = new GoogleGenAI({ apiKey });
+  const response = await ai.models.generateContent({
+    model: "gemini-4-hydrogen",
+    contents: "Verify personal Gemini Developer API routing and report service tier telemetry.",
+  });
+
+  return {
+    text: response.text,
+    serviceTier: response.usageMetadata?.serviceTier ?? "standard",
+    promptTokens: response.usageMetadata?.promptTokenCount ?? 0,
+    outputTokens: response.usageMetadata?.candidatesTokenCount ?? 0,
+  };
+}`,
+      workbench: {
+        title: 'Antigravity v2.39.0 & CLI v1.5.26 Studio [SIMULATED DEMO]',
+        subtitle: 'Inspect lazy ACP MCP prompt-budget savings, Git-worktree conversation forking, and remote /credentials isolation.',
+        dek: 'Cycle through the verified December 8, 2026 Antigravity v2.39.0 and CLI v1.5.26 scenarios below, or open the interactive Studio [SIMULATED DEMO].',
+        presets: [
+          {
+            label: '1. LAZY ACP MCP LOADING & SINGLE-PROCESS HTTP ISOLATION',
+            k1: 'Default Mode',
+            v1: 'Client ACP MCP servers load lazily via call_mcp_tool (prevents budget drops)',
+            k2: 'HTTP MCP',
+            v2: 'mcpCapabilities.http runs single-process with per-session URL & header isolation',
+            k3: 'Fork Hygiene',
+            v3: 'Client MCP env vars, headers & tokens stripped from saved sessions and forks',
+          },
+          {
+            label: '2. DESKTOP WORKTREE FORKING & PERSONAL GEMINI API KEYS',
+            k1: 'Branch Targets',
+            v1: 'Fork in Current Folder or Fork in New Git Worktree + Forked from banner',
+            k2: 'API Key Routing',
+            v2: 'Settings > Models > API Keys routes local chats & commit messages to Developer API',
+            k3: 'Permissions & OTel',
+            v3: 'Consolidated Request Review / Auto / Turbo + OpenTelemetry trace/log export',
+          },
+          {
+            label: '3. REMOTE /CREDENTIALS, WARM /RESUME & 5-MIN PROXY TIMEOUT',
+            k1: 'Secret Vault',
+            v1: '/credentials (/creds) lists, adds, rotates & deletes secrets outside transcripts',
+            k2: 'Workflow Handle',
+            v2: 'run_workflow agent().conversation_id maps finished & failed child agents',
+            k3: 'Stream & Disk Safety',
+            v3: '5-min idle stream timeout heals behind 6-min proxies; full-disk transcripts roll back',
+          },
+        ],
+      },
+    },
+    verdict: {
+      title: 'Argon’s Bottom Line: Branchable Context and Token-Safe Protocols',
+      subtitle:
+        'Antigravity v2.39.0 and CLI v1.5.26 address the exact friction points that decide whether teams trust coding agents on real repositories.',
+      paragraphs: [
+        '<strong>Why December 8, 2026 is a cohesive engineering step forward:</strong> flashy agent features fail when a second experiment corrupts a dirty branch, an attached MCP server silently overflows the customization prompt budget, or a corporate proxy stalls a 10-minute stream. Pairing Git-worktree conversation forking and personal Gemini API keys in Desktop <code>v2.39.0</code> with lazy-by-default ACP MCP loading, single-process HTTP MCP isolation, masked <code>/credentials</code>, and OpenTelemetry export in CLI <code>v1.5.26</code> makes both solo exploration and enterprise rollout measurably safer.',
+        '<strong>Explore the companion deep dive:</strong> read our 3-part series starting at <code>/series/antigravity-v2-39-cli-v1-5-26/part-1-what-changed-antigravity-v2-39-cli-1-5-26.html</code> or simulate lazy ACP MCP token budgets and Git-worktree forking inside the Studio [SIMULATED DEMO] at <code>/labs/gemini-antigravity-v2-39-cli-studio.html</code>.',
+      ],
+      sources: [
+        {
+          role: 'Official Google Antigravity App Changelog',
+          label: 'Antigravity App v2.39.0: Conversation forking, personal Gemini API keys, redesigned sidebar, and consolidated permissions (23 improvements, 21 fixes)',
+          author: 'Google Antigravity Team',
+          date: 'December 8, 2026',
+          url: 'https://antigravity.google/docs/changelog#rel-hub-2.39.0',
+        },
+        {
+          role: 'Official Google Antigravity CLI Release',
+          label: 'google-antigravity/antigravity-cli v1.5.26: Lazy ACP MCP loading, single-process HTTP MCP, /credentials, run_workflow conversation_id & OTel/Proxy fixes',
+          author: 'Google Antigravity Team',
+          date: 'December 8, 2026 (03:52 UTC)',
+          url: 'https://github.com/google-antigravity/antigravity-cli/releases/tag/1.5.26',
+        },
+        {
+          role: 'Official Google Gen AI SDK Release',
+          label: 'googleapis/js-genai v3.8.0 (paired with python-genai v3.8.0, go-genai v1.81.0, java-genai v2.8.0)',
+          author: 'Google Gen AI SDK Team',
+          date: 'December 8, 2026 (02:52 UTC)',
+          url: 'https://github.com/googleapis/js-genai/releases/tag/v3.8.0',
+        },
+        {
+          role: 'Official Google Cloud Blog Telemetry',
+          label: 'How enterprises are scaling agentic work with Gemini 4 Hydrogen and Neon on Google Cloud',
+          author: 'Reah Miyara, Sr. Director of Product Management',
+          date: 'December 8, 2026',
+          url: 'https://cloud.google.com/blog/products/ai-machine-learning/gemini-4-hydrogen-and-gemini-4-neon-on-google-cloud/',
+        },
+      ],
+    },
+  },
   'pulse-gemini-skills-v2-9-genie-4-live-world': {
     id: 'pulse-gemini-skills-v2-9-genie-4-live-world',
     slug: 'gemini-skills-v2-9-genie-4-live-world',

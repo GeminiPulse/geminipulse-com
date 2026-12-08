@@ -20,11 +20,35 @@
   </entry>
 
   <entry>
+    <title>Linear Agent Threads Break When Teams Cannot Branch Safely or Attach Large MCP Servers Without Blowing Prompt Budgets. Antigravity v2.39.0 &amp; CLI v1.5.26 Ship Git-Worktree Forking, Personal Gemini API Keys &amp; Lazy ACP MCP Loading. (Flagship Gemini Essay)</title>
+    <link href="https://geminipulse.com/articles/antigravity-v2-39-cli-v1-5-26.html" />
+    <id>https://geminipulse.com/articles/antigravity-v2-39-cli-v1-5-26.html</id>
+    <updated>2026-12-08T08:00:00.000Z</updated>
+    <summary>Published December 8, 2026 across Antigravity App v2.39.0 (23 improvements, 21 fixes) and Antigravity CLI v1.5.26 (03:52 UTC), Google pairs local turn-level Git-worktree conversation forking and direct personal Gemini API key routing with lazy-by-default ACP MCP tool loading, OpenTelemetry export, and masked remote /credentials.</summary>
+  </entry>
+
+  <entry>
+    <title>Google Releases Gen AI SDKs v3.8.0 (JS/Python), v1.81.0 (Go) &amp; v2.8.0 (Java): ImageConfig Tasks, Interactions Image Citations &amp; HTTP 529 Retries. (Flagship Gemini Essay)</title>
+    <link href="https://geminipulse.com/articles/genai-sdks-v3-8-image-529.html" />
+    <id>https://geminipulse.com/articles/genai-sdks-v3-8-image-529.html</id>
+    <updated>2026-12-08T02:58:55.000Z</updated>
+    <summary>Simultaneous releases across googleapis/js-genai v3.8.0, python-genai v3.8.0, go-genai v1.81.0, and java-genai v2.8.0 add ImageConfig.background, ImageConfig.task (&quot;upscale&quot; | &quot;svg_layering&quot;), Part.image_metadata (&quot;base_image&quot; | &quot;mask&quot;), Interactions API ImageAnnotation and ImageURLCitation fields, default HTTP 529 Overloaded retries (ready after Jan 15, 2027), and service_tier on usage metadata.</summary>
+  </entry>
+
+  <entry>
     <title>Interactive World Models Fail When Coding Agents Guess Legacy WebRTC Routes or Leak Billing Sockets. Gemini Skills v2.9.0 Codifies Genie 4 Multi-Region Clusters, 64 KB DataChannel Limits &amp; Billing-Safe Lifecycles. (Flagship Gemini Essay)</title>
     <link href="https://geminipulse.com/articles/gemini-skills-v2-9-genie-4-live-world.html" />
     <id>https://geminipulse.com/articles/gemini-skills-v2-9-genie-4-live-world.html</id>
     <updated>2026-12-07T06:15:59.000Z</updated>
     <summary>Merged December 7, 2026 at 06:15 UTC into google-gemini/gemini-skills (PR #102 across all six official plugin manifests), Google ships genie-4-live-world alongside updated AI Studio docs that expand models/genie-4 to Western Europe and Japan while locking in @google/genai &gt;= 3.5.0 patterns.</summary>
+  </entry>
+
+  <entry>
+    <title>Google Cloud Details Enterprise Scaling with Gemini 4 Hydrogen &amp; Neon: 2.8x Launch Volume, 80% Tool-Use &amp; Fairwind Cyber Benchmarks. (Flagship Gemini Essay)</title>
+    <link href="https://geminipulse.com/articles/google-cloud-hydrogen-neon-enterprise-scale.html" />
+    <id>https://geminipulse.com/articles/google-cloud-hydrogen-neon-enterprise-scale.html</id>
+    <updated>2026-12-07T23:00:00.000Z</updated>
+    <summary>Google Cloud reports Gemini 4 Neon achieved 2.8x Gemini 3 Pro launch token volume (80% requests with tools) and Hydrogen reached 2.37x (75% with tools), cutting Neon cost per task by 50%–80%, accelerating Hydrogen 2.5x over Gemini 3.8 Flash, and hitting 90.5% on SEC-bench Pro and 70.9% on the Vals Index.</summary>
   </entry>
 
   <entry>
@@ -52,27 +76,11 @@
   </entry>
 
   <entry>
-    <title>Google &amp; Kaggle Launch Free 5-Day AI Evaluation Intensive (Jan 25–29, 2027) for Production AI Agents. (Flagship Gemini Essay)</title>
-    <link href="https://geminipulse.com/articles/google-kaggle-ai-evaluation-intensive.html" />
-    <id>https://geminipulse.com/articles/google-kaggle-ai-evaluation-intensive.html</id>
-    <updated>2026-12-07T18:00:00.000Z</updated>
-    <summary>Google and Kaggle open registration for the free 5-Day AI Evaluation Intensive (January 25–29, 2027), pairing whitepapers, companion podcasts, codelabs, public Kaggle Benchmarks case studies, and livestreams to move shipped AI agents beyond vibe checks.</summary>
-  </entry>
-
-  <entry>
-    <title>Google Releases gemini-cli v0.72.1: 60-Second Web Search Deadline &amp; Clean Abort Retry Cancellation. (Flagship Gemini Essay)</title>
-    <link href="https://geminipulse.com/articles/gemini-cli-v0-72-1.html" />
-    <id>https://geminipulse.com/articles/gemini-cli-v0-72-1.html</id>
-    <updated>2026-12-07T09:17:40.000Z</updated>
-    <summary>Official Google GitHub release google-gemini/gemini-cli v0.72.1 patches stable v0.72.0 (cherry-picking #30415 via #30593) to impose a 60-second overall timeout across retries on google_web_search and halt retry loops immediately on abort.</summary>
-  </entry>
-
-  <entry>
-    <title>AI Math Demos Collapse When Proofs Stay Private and Definitions Never Reuse. DeepMind Open-Sources Formal Papers &amp; PaperLib: 24,205 Lean 4 Works Built With Gemini 4. (Flagship Gemini Essay)</title>
-    <link href="https://geminipulse.com/articles/deepmind-formal-papers-paperlib.html" />
-    <id>https://geminipulse.com/articles/deepmind-formal-papers-paperlib.html</id>
-    <updated>2026-12-06T09:32:27.000Z</updated>
-    <summary>Shipping across December 4–6, 2026 on GitHub (google-deepmind/formal-papers plus 42 period repositories) and the live Formal Papers Atlas, Google DeepMind turns autonomous Gemini 4 theorem proving into a shared, kernel-checked Lean 4 infrastructure spanning 12,489,984 declarations.</summary>
+    <title>Antigravity App v2.39.0 &amp; CLI v1.5.26: Git-Worktree Conversation Forking, Personal API Keys &amp; Lazy ACP MCP Loading (Parts 1–3) + Studio [SIMULATED DEMO]</title>
+    <link href="https://geminipulse.com/series/antigravity-v2-39-cli-v1-5-26/part-1-what-changed-antigravity-v2-39-cli-1-5-26.html" />
+    <id>https://geminipulse.com/series/antigravity-v2-39-cli-v1-5-26/part-1-what-changed-antigravity-v2-39-cli-1-5-26.html</id>
+    <updated>2026-12-08T08:00:00Z</updated>
+    <summary>Deep-dive 3-part series and interactive Studio [SIMULATED DEMO] covering Google Antigravity App v2.39.0 and CLI v1.5.26: local Git-worktree conversation forking, personal Gemini Developer API keys, lazy-by-default ACP MCP loading via call_mcp_tool, single-process HTTP MCP isolation, OpenTelemetry export, and masked remote /credentials.</summary>
   </entry>
 
   <entry>

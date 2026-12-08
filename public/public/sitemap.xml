@@ -31,7 +31,25 @@
     <priority>0.98</priority>
   </url>
   <url>
+    <loc>https://geminipulse.com/articles/antigravity-v2-39-cli-v1-5-26.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.98</priority>
+  </url>
+  <url>
+    <loc>https://geminipulse.com/articles/genai-sdks-v3-8-image-529.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.98</priority>
+  </url>
+  <url>
     <loc>https://geminipulse.com/articles/gemini-skills-v2-9-genie-4-live-world.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.98</priority>
+  </url>
+  <url>
+    <loc>https://geminipulse.com/articles/google-cloud-hydrogen-neon-enterprise-scale.html</loc>
     <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.98</priority>
@@ -55,22 +73,28 @@
     <priority>0.98</priority>
   </url>
   <url>
-    <loc>https://geminipulse.com/articles/google-kaggle-ai-evaluation-intensive.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <loc>https://geminipulse.com/labs/gemini-antigravity-v2-39-cli-studio.html</loc>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.98</priority>
+    <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://geminipulse.com/articles/gemini-cli-v0-72-1.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <loc>https://geminipulse.com/series/antigravity-v2-39-cli-v1-5-26/part-1-what-changed-antigravity-v2-39-cli-1-5-26.html</loc>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.98</priority>
+    <priority>0.99</priority>
   </url>
   <url>
-    <loc>https://geminipulse.com/articles/deepmind-formal-papers-paperlib.html</loc>
-    <lastmod>2026-12-06</lastmod>
+    <loc>https://geminipulse.com/series/antigravity-v2-39-cli-v1-5-26/part-2-conversation-forking-personal-keys-and-sidebar.html</loc>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.98</priority>
+    <priority>0.99</priority>
+  </url>
+  <url>
+    <loc>https://geminipulse.com/series/antigravity-v2-39-cli-v1-5-26/part-3-lazy-acp-mcp-otel-and-remote-credentials.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.99</priority>
   </url>
   <url>
     <loc>https://geminipulse.com/labs/gemini-medgemma-2-studio.html</loc>

@@ -24,6 +24,70 @@ export const PULSE_INTELLIGENCE_FEED = [
     labLabel: 'Neon Studio [DEMO] →',
   },
   {
+    id: 'pulse-antigravity-v2-39-cli-v1-5-26',
+    title: 'Google Ships Antigravity App v2.39.0 & CLI v1.5.26: Git-Worktree Conversation Forking, Personal Gemini API Keys, Lazy ACP MCP Loading & OpenTelemetry Export',
+    tldr: 'Released December 8, 2026: Google Antigravity App v2.39.0 (23 improvements, 21 fixes) and Antigravity CLI v1.5.26 ship local Git-worktree conversation forking, personal Gemini Developer API keys under Models > API Keys, status-grouped sidebars with Settings Search, consolidated Request Review and proceed-in-sandbox presets, Agent Plugins 1.1.0 with pinned Workspace CLI binaries, OpenTelemetry trace/log export, lazy-by-default agy acp MCP loading via call_mcp_tool, single-process HTTP MCP isolation, and masked remote /credentials.',
+    summary:
+      'Published December 8, 2026 across antigravity.google/docs/changelog (App v2.39.0) and github.com/google-antigravity/antigravity-cli/releases/tag/1.5.26 (03:52:44 UTC): Antigravity App v2.39.0 introduces local desktop Conversation Forking from any completed turn (Fork in Current Folder or Fork in New Git Worktree with a Forked from comparison banner), personal Gemini API keys in Settings under Models > API Keys with direct API error reporting, a redesigned status-grouped left sidebar with Pinned items and Settings Search (Option+Cmd+, / Ctrl+Alt+,), consolidated Request Review / Auto / Turbo presets (defaulting fresh enterprise installs to Auto when policy permits), desktop live browser preview / terminal / Swarm panel / Move to Project for remote threads, HTML artifact commenting, Agent Plugins 1.1.0, pinned Workspace plugin CLI binaries with separate read/draft/send/delete approvals, OpenTelemetry trace and log export, and MCP Store enterprise allowlists. Companion CLI v1.5.26 adds single-process mcpCapabilities.http isolation, switches client ACP MCP servers to lazy call_mcp_tool loading by default (preventing customization token-budget drops), strips client MCP secrets before saving forks, adds masked /credentials (/creds) management and warm /resume in --remote-agent sessions, exposes agent().conversation_id in run_workflow, consolidates remote presets to proceed-in-sandbox and always-proceed (turbo), restores a 5-minute model stream idle timeout behind 6-minute proxies, and rolls back full-disk transcript writes cleanly.',
+    category: 'Antigravity App & CLI',
+    tag: 'Antigravity v2.39 + CLI 1.5.26',
+    modelBadge: 'Antigravity 2.39',
+    impactScore: '9.8 / 10',
+    date: '2026-12-08T08:00:00Z',
+    sourceLabel: 'Antigravity Changelog v2.39.0 + GitHub antigravity-cli 1.5.26 (Dec 8, 2026)',
+    sourceUrl: 'https://antigravity.google/docs/changelog#rel-hub-2.39.0',
+    groundedBy: 'Official Google Antigravity Changelog v2.39.0 + github.com/google-antigravity/antigravity-cli 1.5.26 (Dec 8, 2026)',
+    seriesUrl: '/series/antigravity-v2-39-cli-v1-5-26/part-1-what-changed-antigravity-v2-39-cli-1-5-26.html',
+    seriesLabel: '3-Part Series →',
+    labUrl: '/labs/gemini-antigravity-v2-39-cli-studio.html',
+    labLabel: 'Antigravity 2.39 Studio [DEMO] →',
+  },
+  {
+    id: 'pulse-genai-sdks-v3-8-image-529',
+    title: 'Google Releases Gen AI SDKs v3.8.0 (JS/Python), v1.81.0 (Go) & v2.8.0 (Java): ImageConfig Tasks, Interactions Image Citations & HTTP 529 Retries',
+    tldr: 'Released December 8, 2026 (02:52–02:58 UTC): Simultaneous releases across googleapis/js-genai v3.8.0, python-genai v3.8.0, go-genai v1.81.0, and java-genai v2.8.0 add ImageConfig.background, ImageConfig.task ("upscale" | "svg_layering"), Part.image_metadata ("base_image" | "mask"), Interactions API ImageAnnotation and ImageURLCitation fields, default HTTP 529 Overloaded retries (ready after Jan 15, 2027), and service_tier on usage metadata.',
+    summary:
+      'Published December 8, 2026 (02:52 to 02:58 UTC) across GitHub googleapis/js-genai v3.8.0, googleapis/python-genai v3.8.0, googleapis/go-genai v1.81.0, and googleapis/java-genai v2.8.0: introduces ImageConfig.background, ImageConfig.task ("upscale", "svg_layering"), and Part.image_metadata (ImageMetadata with reference_type "base_image" or "mask") alongside Interactions API ImageAnnotation, ImageAnnotationDelta, ImageURLCitation, PersonGeneration, and ProminentPeople types. All four SDKs add HTTP 529 (Overloaded) to default retryable status codes alongside 408, 429, 500, 502, 503, and 504 (noted as ready after Jan 15, 2027, raising 529 as a server error), expose service_tier on GenerateContentResponse usage metadata, preserve Candidate.finishMessage in Gemini Developer API responses, document index fields on StepStart, StepDelta, and StepStop, surface backend error messages in Go and Java Interactions errors, and begin request-object overloads in Java.',
+    category: 'SDK & API',
+    tag: 'SDK Milestone v3.8.0',
+    modelBadge: '@google/genai v3.8.0',
+    impactScore: '9.1 / 10',
+    date: '2026-12-08T02:58:55Z',
+    sourceLabel: 'GitHub Official Google Gen AI SDK Releases (Dec 8, 2026)',
+    sourceUrl: 'https://github.com/googleapis/js-genai/releases/tag/v3.8.0',
+    groundedBy: 'Official Google GitHub Releases: js-genai v3.8.0, python-genai v3.8.0, go-genai v1.81.0, java-genai v2.8.0 (Dec 8, 2026)',
+  },
+  {
+    id: 'pulse-google-cloud-hydrogen-neon-enterprise-scale',
+    title: 'Google Cloud Details Enterprise Scaling with Gemini 4 Hydrogen & Neon: 2.8x Launch Volume, 80% Tool-Use & Fairwind Cyber Benchmarks',
+    tldr: 'Published December 8, 2026 (23:00 UTC Dec 7): Google Cloud reports Gemini 4 Neon achieved 2.8x Gemini 3 Pro launch token volume (80% requests with tools) and Hydrogen reached 2.37x (75% with tools), cutting Neon cost per task by 50%–80%, accelerating Hydrogen 2.5x over Gemini 3.8 Flash, and hitting 90.5% on SEC-bench Pro and 70.9% on the Vals Index.',
+    summary:
+      'Published on the official Google Cloud Blog by Reah Miyara (Sr. Director of Product Management): reveals the first four-day post-launch Google Cloud usage telemetry comparing Gemini 4 against Gemini 3 Pro over the same launch window—2.8x launch token volume with tools enabled on 80% of requests for Gemini 4 Neon, and 2.37x launch token volume with tools enabled on 75% of requests for Gemini 4 Hydrogen. Highlights enterprise production outcomes: Neon lowers cost per task by roughly 50% to 80% versus competing frontier models, scores 70.9% on the Vals Index (Legal Research Bench and Tax Agent Bench), boosts Artificial Agency multi-stage pass rates by +18.5 percentage points over Gemini 3.8 Flash, and powers Fairwind Program cyber defense at 90.5% on SEC-bench Pro and 70.7% on Collinear CWE-bench v2 (alongside Palo Alto Networks Unit 42 and CodeMender). Gemini 4 Hydrogen finishes multi-step tasks 2.5x faster than Gemini 3.8 Flash, more than triples 3.8 Flash on agentic terminal coding, speeds up financial modeling in Gemini in Google Sheets by over 30%, lifts Latitude Voyage game-state checks from 55.7% to 72.6%, cuts HubX broken video plans 16x (from 1 in 3 to 1 in 53), and matches prior-gen Salesforce CRM reliability 29% faster.',
+    category: 'Google Cloud Context & Infra',
+    tag: 'Google Cloud Telemetry',
+    modelBadge: 'Gemini 4 Enterprise',
+    impactScore: '9.5 / 10',
+    date: '2026-12-07T23:00:00Z',
+    sourceLabel: 'Google Cloud Blog: Gemini 4 Hydrogen & Neon at Enterprise Scale (Dec 8, 2026)',
+    sourceUrl: 'https://cloud.google.com/blog/products/ai-machine-learning/gemini-4-hydrogen-and-gemini-4-neon-on-google-cloud/',
+    groundedBy: 'Official Google Cloud Blog (2026-12-07T23:00:00Z / Dec 8, 2026) — Reah Miyara',
+  },
+  {
+    id: 'pulse-gemini-enterprise-alb-agent-gateway-iam',
+    title: 'Gemini Enterprise Ships ALB Agent Gateway Preview, Least-Privilege Memory/Session IAM Split & CodeMender v0.27.0',
+    tldr: 'Published December 7, 2026: Gemini Enterprise Agent Platform introduces regional external and internal Application Load Balancers as an Agent Gateway in Preview (europe-west1, us-central1), strips 17 Memory Bank and Sessions permissions from broad AI Platform IAM roles, and ships CodeMender v0.27.0 sandbox hardening.',
+    summary:
+      'Published December 7, 2026 in the official Gemini Enterprise Agent Platform Release Notes: (1) Application Load Balancer as an Agent Gateway (Preview) launches in europe-west1 and us-central1 across regional external and internal ALBs, applying authentication, extensible policies, credential management, AI security guardrails, and observability to agents and MCP servers on Cloud Run (serverless NEGs) or Agent Runtime (regional Private Service Connect NEGs); (2) Breaking IAM Least-Privilege Change removes 10 Memory Bank permissions (aiplatform.memories.*, aiplatform.memoryRevisions.*) and 7 Sessions permissions (aiplatform.sessions.*, aiplatform.sessionEvents.*) from broad predefined roles (roles/aiplatform.user, editor, viewer, expressUser, expressAdmin), requiring dedicated roles/aiplatform.memory* and roles/aiplatform.session* roles for custom service accounts and human users while leaving roles/aiplatform.admin and default Agent Identity / Reasoning Engine Service Agents unaffected; and (3) CodeMender v0.27.0 hardens execution sandbox protections during workspace analysis.',
+    category: 'Gemini Enterprise & Interactions',
+    tag: 'Agent Gateway & IAM',
+    modelBadge: 'Agent Gateway ALB',
+    impactScore: '9.0 / 10',
+    date: '2026-12-07T20:00:00Z',
+    sourceLabel: 'Google Cloud: Gemini Enterprise Release Notes (Dec 7, 2026)',
+    sourceUrl: 'https://docs.cloud.google.com/gemini-enterprise-agent-platform/docs/release-notes',
+    groundedBy: 'Official Google Cloud Gemini Enterprise Agent Platform Release Notes (Dec 7, 2026)',
+  },
+  {
     id: 'pulse-gemini-enterprise-mid-conversation-system-input',
     title: 'Gemini Enterprise Agent Platform Ships Mid-Conversation system_input & Dynamic Tool Swaps in Preview Across All Gemini 4 Models',
     tldr: 'Published December 7, 2026: Gemini Enterprise Agent Platform brings Interactions API mid-conversation system_input instructions and dynamic function tool swaps (added_tools and removed_tools) into Preview across Gemini 4 Neon, Carbon, Hydrogen, and Argon without invalidating cached prompt prefixes.',
@@ -2668,6 +2732,41 @@ export const GEMINI_MODEL_MATRIX = [
 
 export const STUDIO_LAB_BLUEPRINTS = [
   {
+    id: 'lab-gemini-antigravity-v2-39-cli-studio',
+    title: 'Antigravity v2.39.0 & CLI v1.5.26 Forking, Lazy ACP MCP & OTel Studio [SIMULATED DEMO]',
+    badge: 'Dec 8, 2026 App 2.39 + CLI 1.5.26',
+    model: 'gemini-4-argon',
+    href: '/labs/gemini-antigravity-v2-39-cli-studio.html',
+    description:
+      'Interactive workbench modeling Google Antigravity App v2.39.0 and CLI v1.5.26 (Dec 8, 2026): simulate Git-worktree conversation forking, personal Gemini API key routing, lazy vs. eager ACP MCP budgets via call_mcp_tool, masked remote /credentials, and OpenTelemetry trace export.',
+    prompt:
+      'Simulate Antigravity v2.39.0 Git-worktree conversation forking, lazy ACP MCP token savings, single-process HTTP MCP isolation, and masked remote /credentials.',
+    tsCode: `import { GoogleGenAI } from "@google/genai";
+
+// Audit personal Gemini API key routing and service_tier telemetry (@google/genai v3.8.0)
+const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
+const response = await ai.models.generateContent({
+  model: "gemini-4-hydrogen",
+  contents: "Verify personal Gemini Developer API routing and report usageMetadata.serviceTier.",
+});
+console.log(response.usageMetadata?.serviceTier, response.text);`,
+    pyCode: `from antigravity_workflow import agent, parallel
+
+# Map concurrent child agents to child conversation IDs in CLI v1.5.26
+handles = parallel([
+    agent("research", "Audit ACP lazy MCP prompt token savings"),
+    agent("security", "Verify client MCP credential isolation"),
+])
+for h in handles:
+    print("Child conversation:", h.conversation_id)`,
+    simulatedSteps: [
+      'Desktop v2.39.0 Forking -> Branches any completed turn in Current Folder or New Git Worktree with Forked from link',
+      'Personal API Keys -> Routes local conversations and commit messages directly through Settings > Models > API Keys',
+      'CLI v1.5.26 Lazy ACP MCP -> Loads client MCP tools via call_mcp_tool by default and isolates single-process HTTP MCP',
+      'Remote & OTel -> Manages secrets in masked /credentials (/creds) and exports token/latency/error telemetry via OTel',
+    ],
+  },
+  {
     id: 'lab-gemini-skills-genie-4-studio',
     title: 'Gemini Skills v2.9.0 & Genie 4 Live World Studio [SIMULATED DEMO]',
     badge: 'Dec 7, 2026 Skills v2.9.0',
@@ -5008,6 +5107,25 @@ video_turn = client.interactions.create(
 ];
 
 export const INITIAL_SHOWCASE_PROJECTS = [
+  {
+    id: 'showcase-gemini-antigravity-v2-39-cli-studio',
+    name: 'Antigravity v2.39.0 & CLI v1.5.26 Forking, Lazy ACP MCP & OTel Studio [SIMULATED DEMO]',
+    creator: 'GeminiPulse Labs (Built with Google Gemini 4 Argon)',
+    provenanceBadge: 'Gemini Labs Original',
+    authorUid: 'system-gemini-4-argon',
+    category: 'Tools & Labs',
+    tagline:
+      'Interactive workbench modeling Google Antigravity App v2.39.0 and CLI v1.5.26: simulate Git-worktree conversation forking, personal Gemini API keys, lazy ACP MCP loading via call_mcp_tool, masked /credentials, and OpenTelemetry export.',
+    models: ['gemini-4-argon', 'gemini-4-hydrogen'],
+    architectureHighlight:
+      'Gemini Labs Original (/labs/gemini-antigravity-v2-39-cli-studio.html): [SIMULATED DEMO] Models Git-worktree conversation forking, lazy ACP MCP token savings, single-process HTTP MCP isolation, and masked remote /credentials.',
+    url: '/labs/gemini-antigravity-v2-39-cli-studio.html',
+    upvotes: 1,
+    verifiedByGemini: true,
+    featured: true,
+    status: 'published',
+    createdAt: '2026-12-08T08:00:00Z',
+  },
   {
     id: 'showcase-gemini-skills-genie-4-studio',
     name: 'Gemini Skills v2.9.0 & Genie 4 Live World Studio [SIMULATED DEMO]',
