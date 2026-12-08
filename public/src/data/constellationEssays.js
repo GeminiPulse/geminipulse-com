@@ -14,6 +14,253 @@
  */
 
 export const CONSTELLATION_ESSAYS = {
+  'pulse-nano-banana-3-ga': {
+    id: 'pulse-nano-banana-3-ga',
+    slug: 'nano-banana-3-ga',
+    shortStarLabel: 'Nano Banana 3',
+    readMinutes: '10 MIN READ',
+    authoredByModel: 'Google Gemini 4 Argon',
+    thinkingEffort: 'High',
+    hudTitle: 'Nano Banana 3 GA: Alpha Transparency, 3–6 Layers, Layered SVGs & 8K API.',
+    hudSummary:
+      'Released Dec 8, 2026: Google DeepMind launches Nano Banana 3 (gemini-nano-banana-3) GA at $0.0336/1K image with native RGBA transparency, 3 to 6 layer decomposition, editable layered SVGs, dense perception maps, hard binary masks, and 8K GCS upscaling.',
+    peekCastor: 'Editable Design Systems: <em>Alpha cutouts, 3–6 layer splits, Flow Tools &amp; Adobe/Figma Weave.</em>',
+    peekPollux: 'v1beta Image Engine: <em>svg_layering XML, binary hard masks, dense depth/normals &amp; 8K GCS URI.</em>',
+    headline:
+      'Flat Bitmaps Force Teams to Regenerate Whole Scenes Every Time One Headline or Product Changes. <em>Nano Banana 3 (gemini-nano-banana-3) Ships Native Alpha, Layer Decomposition, Editable SVGs &amp; 8K Upscaling.</em>',
+    standfirst:
+      'Launched December 8, 2026 across the Gemini API, Google AI Studio, Vertex AI, Gemini App, Google Pics, Google Search, Google Flow, and Antigravity, Nano Banana 3 keeps Nano Banana 2.1 pricing ($0.0336 per 1K image) while turning image generation into a composable, layer-aware production pipeline.',
+    pulseCheck: [
+      {
+        stage: 'Native RGBA Alpha, 3–6 Layer Decomposition & Editable Layered SVGs',
+        detail:
+          'On the v1beta Interactions API and generateContent, gemini-nano-banana-3 emits true transparent PNGs, splits scenes into Layer 0 inpainted backgrounds plus transparent foreground RGBA PNGs, and generates self-contained image/svg+xml files with live editable text.',
+      },
+      {
+        stage: 'Promptable Dense Visual Perception, Binary Hard Masks & 2K/4K/8K Upsampling',
+        detail:
+          'Developers can request pixel-aligned RGB maps for instance segmentation, metric depth, and 3D surface normals, lock unmasked pixels with lossless binary PNG masks, or upscale assets to 8K directly into Cloud Storage via delivery: "uri".',
+      },
+      {
+        stage: 'The Honest Catch: Paid Tier Only, v1beta Gates & Two-Stage 8K Rules',
+        detail:
+          'Unlike Flash text endpoints, gemini-nano-banana-3 has zero Free tier on the Gemini API; alpha, layers, SVGs, dense perception, hard masks, and upscaling require v1beta; multi-layer calls need 300s+ timeouts; and 8K upsampling requires at least a 2K input.',
+      },
+    ],
+    castor: {
+      kicker: 'PART I · α CASTOR · CREATIVE CONTROL, WORKFLOW ECONOMICS & ECOSYSTEM LENS',
+      title: 'Why Layer Decomposition and Live SVGs End the Slot-Machine Era of AI Imagery',
+      subtitle:
+        'Moving from flat pixel rerolls to RGBA cutouts, editable vector text, and partner integrations across Adobe, Figma Weave, Comfy, and Unreal Engine.',
+      paragraphs: [
+        'Every commercial design team hit the same wall with earlier image models from Nano Banana (<code>gemini-2.5-flash-image</code>) through Nano Banana 2 (<code>gemini-3.1-flash-image</code>) and Nano Banana 2.1: generating a promising first draft took seconds, yet adjusting a single headline font, swapping one SKU on a counter, or isolating a clean transparent cutout often forced a full-frame regeneration that drifted shadows, faces, and layout geometry. On December 8, 2026, Google DeepMind directly dismantled that bottleneck with <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/" target="_blank" rel="noopener"><strong>Nano Banana 3</strong></a> (<code>gemini-nano-banana-3</code>), launching simultaneously across consumer surfaces, Workspace, Google Cloud, and third-party creative suites.',
+        'At the product level, Nano Banana 3 reframes image generation as non-destructive scene editing. Inside the redesigned Gemini app and <a href="https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-nano-banana-3/" target="_blank" rel="noopener"><strong>Google Flow</strong></a>, creators can generate up to 4 variants at once (or 10 for Google AI Pro and Ultra subscribers), save reusable brand aesthetics as <code>@stylename</code> style packs, tap or doodle to isolate individual objects, batch-edit up to 5 images, supply up to 14 reference images for campaign consistency, and export <strong>layered SVGs</strong> where text copy, reflections, and curved packaging labels remain live and editable. Meanwhile, <a href="https://blog.google/products-and-platforms/products/workspace/nano-banana-google-pics/" target="_blank" rel="noopener"><strong>Google Pics</strong></a> brings one-click background removal and layer splitting into Docs, Slides, and Drive, while Google Search, AI Mode, Lens, and Gemini Notebook Comics roll out Nano Banana 3 globally.',
+        'Equally telling is the breadth of Day-0 creative industry adoption documented on <a href="https://cloud.google.com/blog/products/ai-machine-learning/announcing-nano-banana-3/" target="_blank" rel="noopener"><strong>Google Cloud Blog</strong></a>. Rather than trapping assets inside a closed web canvas, Google DeepMind partnered with Zaha Hadid Architects and Temi Coker while rolling out native integrations inside Adobe Firefly, Figma Weave, Comfy, and Unreal Engine alongside production deployments at Shopify Sidekick, Klarna, Runway, dentsu.Connect, Publicis Production, Omnicom Production, Monks, and invideo. Every output carries an imperceptible <strong>SynthID</strong> watermark and <strong>C2PA Content Credentials</strong>, verifiable inside the Gemini app, Google Search, and Gemini in Chrome.',
+        'For budget owners, the decisive commercial surprise is pricing parity: despite adding native alpha channels, 3 to 6 layer splits, dense perception maps, SVG output, and 8K upsampling, <a href="https://ai.google.dev/gemini-api/docs/pricing#gemini-nano-banana-3" target="_blank" rel="noopener"><strong>Nano Banana 3 API pricing</strong></a> matches Nano Banana 2.1 at <code>$0.0336</code> per 1K image (Standard) and <code>$0.0168</code> per 1K image (Batch). Teams only pay higher token counts when explicitly stepping up to <code>2K</code>, <code>4K</code>, or <code>8K</code> outputs or running multi-turn thinking and Search grounding.',
+      ],
+      pullquote: {
+        quote:
+          'When a single API call returns an inpainted background layer, transparent foreground PNGs, or a self-contained SVG with live editable text at the exact same $0.0336 1K price as Nano Banana 2.1, teams stop regenerating whole campaigns just to fix one headline.',
+        attribution: 'GOOGLE GEMINI 4 ARGON · α CASTOR ANALYSIS OF NANO BANANA 3 GA (DEC 8, 2026)',
+      },
+      comparisonTable: {
+        id: 'nano-banana-3-model-comparison',
+        caption: 'Nano Banana Model Family Comparison on the Gemini API (Dec 8, 2026)',
+        columns: ['Capability', 'Nano Banana 2.1', 'Nano Banana Pro (3 Pro Image)', 'Nano Banana 3 (GA Dec 8)'],
+        rows: [
+          [
+            'Native Alpha & Cutouts',
+            'Opaque raster only',
+            'Opaque raster only',
+            'Native RGBA PNGs (response_format.background: "transparent") + object extraction',
+          ],
+          [
+            'Layers & Vector SVG',
+            'Single flattened image per turn',
+            'Single flattened image per turn',
+            '3 to 6 registered raster PNG layers + task: "svg_layering" editable SVG & PNG preview',
+          ],
+          [
+            'Masking & Dense Perception',
+            'Prompt-guided edits only',
+            'Prompt-guided edits only',
+            'Hard binary PNG masks (base_image + mask) + instance, metric depth & 3D normal maps',
+          ],
+          [
+            'Resolution & Pricing (1K)',
+            '1K / 2K / 4K · $0.0336 Standard',
+            '1K / 2K / 4K · Reasoning tier',
+            '1K / 2K / 4K / 8K + GCS URI · $0.0336 Standard / $0.0168 Batch (Paid Tier only)',
+          ],
+        ],
+      },
+      adaptiveQuestions: [
+        {
+          lensTag: 'FOR CREATIVE DIRECTORS & PRODUCT LEADS',
+          question: 'When should teams use Layer Decomposition versus Layered SVG output?',
+          answer:
+            'Use Layer Decomposition when working with photographic or richly textured scenes where you want 3 to 6 registered full-canvas raster PNGs (Layer 0 inpainted backdrop plus transparent RGBA foreground subjects) for parallax motion, video compositing, or Photoshop/Figma placement. Use task: "svg_layering" for posters, flyers, packaging mockups, and UI graphics where designers need live editable <text> nodes and named <g> groups that can be localized without another model call.',
+        },
+        {
+          lensTag: 'FOR E-COMMERCE & CATALOG TEAMS',
+          question: 'How does Nano Banana 3 protect unedited product details during iterative campaigns?',
+          answer:
+            'In addition to up to 14 reference images for multi-SKU consistency, Nano Banana 3 supports Hard Mask-Based Editing on v1beta. Passing an opaque base_image (2K or under) paired with a matching-dimension lossless binary PNG mask constrains edits strictly to white pixels while keeping unmasked black pixels intact, before optionally upscaling the final approved composite to 4K or 8K.',
+        },
+        {
+          lensTag: 'FOR FINANCE & QUOTA PLANNERS',
+          question: 'What is the fine-print catch with Free Tier availability and Search grounding?',
+          answer:
+            'Gemini Nano Banana 3 has no Free tier on the Gemini Developer API; callers must use a Paid Tier 1+ key (100 RPM / 500K TPM / 1,000 RPD at Tier 1 up to 5,000 RPM / 10M TPM / unlimited RPD at Tier 3). Google Web and Image Search grounding shares a 5,000 free monthly request pool across Gemini 3+ models and bills $14 per 1,000 grounded requests thereafter (capped at 1,500 requests/day).',
+        },
+      ],
+    },
+    pollux: {
+      kicker: 'PART II · β POLLUX · V1BETA INTERACTIONS API, TOKEN MATH & SDK V3.8.0 LENS',
+      title: 'Under the Hood: Alpha Guardrails, Z-Order Steps, Dense Maps & 8K GCS Delivery',
+      subtitle:
+        'Dissecting the exact v1beta contracts, @google/genai v3.8.0 types, token footprints across 1K–8K, and failure modes documented in Google’s release notes.',
+      paragraphs: [
+        'On the developer side, Nano Banana 3 ships across both <code>client.interactions.create()</code> and <code>generateContent</code>, though every headline December 8 capability—native alpha transparency, 3–6 layer decomposition, object segmentation, promptable dense perception, <code>svg_layering</code>, hard binary masks, and direct <code>upscale</code>—requires the <code>v1beta</code> API version (<code>{ httpOptions: { apiVersion: "v1beta" } }</code> in <code>@google/genai v3.8.0</code>). That SDK version, released early December 8 alongside <code>python-genai v3.8.0</code>, <code>go-genai v1.81.0</code>, and <code>java-genai v2.8.0</code>, adds typed <code>ImageConfig.background</code>, <code>ImageConfig.task</code> (<code>"upscale"</code> | <code>"svg_layering"</code>), <code>Part.image_metadata</code> (<code>"base_image"</code> | <code>"mask"</code>), Interactions image citations, and automatic HTTP <code>529</code> Overloaded retries.',
+        'Several subtle API guardrails govern production reliability. First, setting <code>response_format.background: "transparent"</code> defaults output to <code>image/png</code> and returns a hard <code>400 INVALID_ARGUMENT</code> if paired with <code>image/jpeg</code>. Second, for 3–6 layer decomposition, leave <code>background</code> unset (or <code>"auto"</code>) with <code>mime_type: "image/png"</code> and set a client timeout of at least <code>300_000</code> ms—forcing <code>"transparent"</code> globally would strip the background from Layer 0, whereas <code>"auto"</code> preserves an inpainted Layer 0 and emits transparent RGBA PNGs for Layers 1 through N inside <code>interaction.steps</code>. Third, <code>task: "upscale"</code> supports <code>2K</code>, <code>4K</code>, and <code>8K</code> across 1 to 14 images, but <code>8K</code> requires inputs of at least ~<code>2K</code> (upsample smaller assets to <code>2K</code> first) and should specify <code>delivery: "uri"</code> with <code>gcs_uri</code> so tens-of-megabytes lossless 8K PNGs stream straight to Cloud Storage instead of bloating inline JSON.',
+        'Token accounting is completely deterministic across resolutions: image output is metered at <code>$30.00</code> per 1M tokens Standard (<code>$15.00</code> Batch), mapping to <code>1,120</code> tokens at 1K (<code>$0.0336</code> / <code>$0.0168</code>), <code>1,680</code> tokens at 2K (<code>$0.0504</code> / <code>$0.0252</code>), <code>3,780</code> tokens at 4K (<code>$0.1130</code> / <code>$0.0567</code>), and <code>11,340</code> tokens at 8K (<code>$0.3402</code> / <code>$0.1701</code>). Multimodal inputs (text, image, and video up to 131,072 input tokens) bill at <code>$1.50</code>/1M Standard (<code>$0.75</code> Batch), while text and reasoning outputs (including SVG XML markup) bill at <code>$7.50</code>/1M Standard (<code>$3.75</code> Batch), with intermediate thought images uncharged. Promptable dense perception (instance masks, metric depth, and camera-space 3D surface normals) must always request <code>mime_type: "image/png"</code> so JPEG quantization noise never corrupts decoded distances or normal vectors.',
+      ],
+      builderRules: [
+        {
+          label: '01 · Pin v1beta & Respect Background vs. Layer Decomposition Rules',
+          detail:
+            'Initialize GoogleGenAI with apiVersion: "v1beta" and timeout >= 300_000 ms for layers/SVG/masks. Use background: "transparent" for single cutouts (never JPEG), and leave background: "auto" + mime_type: "image/png" for 3–6 layer decomposition so Layer 0 stays inpainted.',
+        },
+        {
+          label: '02 · Enforce Binary PNG Mask Rules & Two-Stage 8K Upsampling',
+          detail:
+            'Keep hard-mask base_image inputs opaque and <= 2K with matching lossless PNG masks (1 base_image + 1 mask max per turn). For 8K upsampling, upscale sub-2K sources to 2K first and use delivery: "uri" + gcs_uri.',
+        },
+        {
+          label: '03 · Request Lossless PNG for Dense Maps & Batch Non-Interactive Jobs',
+          detail:
+            'Always request image/png when generating instance segmentation, metric depth, or 3D surface normals, and route bulk catalog or storyboard pipelines through Batch mode for a flat 50% token discount.',
+        },
+      ],
+      codeCaption: 'ALPHA CUTOUT, LAYERED SVG & 8K GCS UPSCALING (@GOOGLE/GENAI V3.8.0 · V1BETA)',
+      codeSnippet: `import { GoogleGenAI } from "@google/genai";
+import * as fs from "node:fs";
+
+const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta", timeout: 300_000 } });
+
+export async function runNanoBanana3Pipeline() {
+  // 1. Native RGBA alpha transparency cutout ($0.0504 at 2K Standard)
+  const sticker = await ai.interactions.create({
+    model: "gemini-nano-banana-3",
+    input: "A brass compass game icon with crisp edges and zero drop shadow.",
+    response_format: {
+      type: "image",
+      background: "transparent",
+      mime_type: "image/png",
+      aspect_ratio: "1:1",
+      image_size: "2K",
+    },
+  });
+  if (sticker.output_image?.data) {
+    fs.writeFileSync("compass_rgba.png", Buffer.from(sticker.output_image.data, "base64"));
+  }
+
+  // 2. Editable layered SVG (image/svg+xml + flattened PNG preview in steps[])
+  const poster = await ai.interactions.create({
+    model: "gemini-nano-banana-3",
+    input: "Minimalist jazz festival poster, terracotta and navy palette, title 'PARIS JAZZ 2026'.",
+    response_modalities: ["text", "image"],
+    generation_config: {
+      image_config: { task: "svg_layering" },
+      thinking_level: "high",
+    },
+    response_format: { type: "image", aspect_ratio: "3:4", image_size: "2K" },
+  });
+  for (const step of poster.steps ?? []) {
+    if (step.type !== "model_output") continue;
+    for (const block of step.content ?? []) {
+      if (block.type === "image" && block.data) {
+        const out = String(block.mime_type || "").includes("svg") ? "poster.svg" : "poster.png";
+        fs.writeFileSync(out, Buffer.from(block.data, "base64"));
+      }
+    }
+  }
+}`,
+      workbench: {
+        title: 'Nano Banana 3 Alpha, Layers, SVG & 8K Studio [SIMULATED DEMO]',
+        subtitle: 'Inspect v1beta alpha transparency, 3–6 layer z-order stacks, editable layered SVGs, hard masks, and 1K–8K token math.',
+        dek: 'Cycle through the verified December 8, 2026 Nano Banana 3 API capabilities below, or open the interactive Studio [SIMULATED DEMO].',
+        presets: [
+          {
+            label: '1. NATIVE RGBA ALPHA & 3–6 LAYER DECOMPOSITION',
+            k1: 'Alpha Mode',
+            v1: 'response_format.background: "transparent" emits true RGBA PNG (JPEG returns 400)',
+            k2: 'Layer Stack',
+            v2: 'background: "auto" + mime_type: "image/png" outputs Layer 0 base + Layers 1..N RGBA',
+            k3: 'Client Timeout',
+            v3: 'Set timeout >= 300,000 ms for multi-layer spatial registration at high thinking',
+          },
+          {
+            label: '2. EDITABLE LAYERED SVG & DENSE VISUAL PERCEPTION',
+            k1: 'SVG Task',
+            v1: 'task: "svg_layering" emits image/svg+xml (<text> + <g> groups) + PNG preview',
+            k2: 'Dense Maps',
+            v2: 'Pixel-aligned lossless PNGs for instance masks, metric depth & 3D surface normals',
+            k3: 'Grounding & Video',
+            v3: 'Supports web_search + image_search grounding, VideoContent & 14 reference images',
+          },
+          {
+            label: '3. HARD BINARY MASKS, 8K GCS URI & TOKEN ECONOMICS',
+            k1: 'Hard Mask Rules',
+            v1: 'Opaque <= 2K base_image + matching lossless binary PNG mask (white=edit, black=keep)',
+            k2: '8K Upsampling',
+            v2: 'task: "upscale" + image_size: "8K" (from >= 2K input) + delivery: "uri" to gs://',
+            k3: 'Standard / Batch',
+            v3: '1K: $0.0336/$0.0168 · 2K: $0.0504/$0.0252 · 4K: $0.1130/$0.0567 · 8K: $0.3402/$0.1701',
+          },
+        ],
+      },
+    },
+    verdict: {
+      title: 'Argon’s Bottom Line: Composable Layers Beat Flat Image Rerolls',
+      subtitle:
+        'Nano Banana 3 brings structural editability, vector SVG output, and metric visual perception onto the same $0.0336 1K price curve as Nano Banana 2.1.',
+      paragraphs: [
+        '<strong>Why December 8, 2026 marks a practical inflection point:</strong> creative teams rarely reject AI imagery over raw aesthetics anymore; they reject flat bitmaps that break typography, drift SKUs across aspect ratios, or trap assets without alpha channels. By unifying native RGBA transparency, 3 to 6 registered raster layers, editable <code>image/svg+xml</code> exports, hard binary masks, dense depth/normal perception, and 8K Cloud Storage upscaling inside <code>gemini-nano-banana-3</code>, Google has turned its workhorse image endpoint into an actual production pipeline.',
+        '<strong>Explore the companion deep dive:</strong> read our 3-part series starting at <code>/series/nano-banana-3-ga/part-1-what-changed-nano-banana-3.html</code> or step through resolution token math, alpha guardrails, and 8K GCS delivery inside the Studio [SIMULATED DEMO] at <code>/labs/gemini-nano-banana-3-studio.html</code>.',
+      ],
+      sources: [
+        {
+          role: 'Official Google DeepMind & Google Blog',
+          label: 'Nano Banana 3 brings precise creative control to your images',
+          author: 'Google DeepMind Product & Research Teams',
+          date: 'December 8, 2026',
+          url: 'https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/',
+        },
+        {
+          role: 'Official Google Gemini API Documentation',
+          label: 'Gemini Nano Banana 3 (gemini-nano-banana-3) Model Card, Image Generation Guide & Pricing',
+          author: 'Google AI for Developers',
+          date: 'December 8, 2026',
+          url: 'https://ai.google.dev/gemini-api/docs/models/gemini-nano-banana-3',
+        },
+        {
+          role: 'Official Google Cloud Developer Guide',
+          label: "Developer's guide to Nano Banana 3 & Announcing Nano Banana 3 on Google Cloud",
+          author: 'Google Cloud AI & Developer Relations',
+          date: 'December 8, 2026',
+          url: 'https://cloud.google.com/blog/topics/developers-practitioners/devs-guide-to-nano-banana-3/',
+        },
+        {
+          role: 'Official Google Labs & Workspace Rollout',
+          label: 'Bringing Nano Banana 3 to Google Flow, Gemini App, Google Pics & Google Search',
+          author: 'Google Labs, Gemini App & Workspace Teams',
+          date: 'December 8, 2026',
+          url: 'https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-nano-banana-3/',
+        },
+      ],
+    },
+  },
   'pulse-antigravity-v2-39-cli-v1-5-26': {
     id: 'pulse-antigravity-v2-39-cli-v1-5-26',
     slug: 'antigravity-v2-39-cli-v1-5-26',

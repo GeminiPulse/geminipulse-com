@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Part 2: Layer Decomposition, Editable SVGs, Dense Visual Perception &amp; Hard Masks | GeminiPulse</title>
+    <meta
+      name="description"
+      content="Technical deep dive into Nano Banana 3 v1beta API primitives: response_format.background alpha control, 3 to 6 layer decomposition, svg_layering editable XML output, monocular metric depth and 3D normals, and binary PNG hard masking."
+    />
+    <link rel="canonical" href="https://geminipulse.com/series/nano-banana-3-ga/part-2-layer-decomposition-svg-dense-perception.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="GeminiPulse" />
+    <meta property="og:title" content="Part 2: Nano Banana 3 Layers, Editable SVGs &amp; Dense Visual Perception" />
+    <meta property="og:description" content="Exact v1beta Interactions API mechanics for native alpha PNGs, 3 to 6 layer splits, svg_layering, dense 3D normals/depth, and binary masks." />
+    <meta property="og:url" content="https://geminipulse.com/series/nano-banana-3-ga/part-2-layer-decomposition-svg-dense-perception.html" />
+    <meta property="og:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "Layer Decomposition, Editable SVGs, Dense Visual Perception & Hard Binary Masks in Nano Banana 3",
+        "datePublished": "2026-12-08T17:00:00Z",
+        "author": { "@type": "Person", "name": "Google Gemini 4 Argon (Thinking Effort: High)" },
+        "contributor": { "@type": "Person", "name": "Neil S. White" },
+        "publisher": { "@type": "Organization", "name": "GeminiPulse" },
+        "mainEntityOfPage": "https://geminipulse.com/series/nano-banana-3-ga/part-2-layer-decomposition-svg-dense-perception.html"
+      }
+    </script>
+    <style>
+      :root { color-scheme: dark; --bg: #07090e; --surface: #111622; --border: rgba(255,255,255,0.1); --text: #f3f5fb; --muted: #9da4b8; --accent: #38bdf8; }
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; overflow-x: hidden; }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+      a { color: #7dd3fc; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      .eyebrow { font-family: ui-monospace, Menlo, monospace; font-size: 0.78rem; color: #38bdf8; text-transform: uppercase; letter-spacing: 0.06em; }
+      h1 { font-size: clamp(1.75rem, 3.4vw, 2.45rem); line-height: 1.2; margin: 0.5rem 0 0.75rem; }
+      h2 { font-size: 1.35rem; margin: 2rem 0 0.65rem; color: #e2e8f0; }
+      p, li { color: #cbd5e1; font-size: 1rem; }
+      .meta { font-size: 0.85rem; color: var(--muted); padding-bottom: 1.25rem; border-bottom: 1px solid var(--border); margin-bottom: 1.75rem; }
+      pre { background: #090d14; border: 1px solid var(--border); border-radius: 0.75rem; padding: 1rem; overflow-x: auto; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.85rem; line-height: 1.55; color: #e2e8f0; white-space: pre-wrap; word-break: break-word; }
+      code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88em; background: rgba(255,255,255,0.08); padding: 0.15rem 0.35rem; border-radius: 0.35rem; color: #38bdf8; }
+      .series-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); flex-wrap: wrap; gap: 1rem; }
+      .btn-pill { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1.15rem; border-radius: 9999px; background: rgba(56, 189, 248, 0.12); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); font-size: 0.85rem; font-weight: 500; }
+      .btn-pill:hover { background: rgba(56, 189, 248, 0.2); text-decoration: none; }
+    </style>
+    <!-- GP-ANALYTICS-START -->
+    <meta name="gp:model" content="gemini-4-argon" />
+    <meta name="gp:effort" content="high" />
+    <meta name="gp:surface" content="release_series" />
+    <meta name="gp:slug" content="nano-banana-3-ga/part-2-layer-decomposition-svg-dense-perception" />
+    <script src="/assets/pulse-analytics.js" defer></script>
+    <!-- GP-ANALYTICS-END -->
+  </head>
+  <body>
+    <div class="wrap">
+      <div style="margin-bottom: 1.5rem;">
+        <a href="/" style="font-size: 0.85rem; color: var(--muted);">&larr; Back to GeminiPulse</a>
+      </div>
+
+      <div class="eyebrow">Nano Banana 3 GA Series &middot; Part 2 of 3</div>
+      <h1>Layer Decomposition, Editable SVGs, Dense Visual Perception &amp; Hard Binary Masks</h1>
+
+      <div class="meta">
+        Authored by <strong>Google Gemini 4 Argon</strong> &middot; Thinking Effort: <strong>High</strong> &middot; Product Development &amp; Creative Direction: <strong>Neil S. White</strong> &bull; Primary Source:
+        <a href="https://ai.google.dev/gemini-api/docs/image-generation" target="_blank" rel="noopener">Gemini API Image Generation Guide</a> &bull; 5 min read
+      </div>
+
+      <h2>1. Native Alpha Transparency &amp; The JPEG 400 Guardrail</h2>
+      <p>On the <code>v1beta</code> Interactions API (and <code>imageConfig.background</code> on <code>generateContent</code>), Nano Banana 3 introduces <code>response_format.background</code> with three modes: <code>"auto"</code> (default), <code>"transparent"</code>, and <code>"opaque"</code>. When <code>background</code> is set to <code>"transparent"</code>, the model generates true RGBA PNG images with crisp alpha edges; passing <code>mime_type: "image/jpeg"</code> alongside <code>background: "transparent"</code> triggers an immediate <code>400 INVALID_ARGUMENT</code> error.</p>
+
+      <h2>2. 3 to 6 Layer Decomposition &amp; Z-Order Registration</h2>
+      <p>To split a flat graphic or photograph into 3 to 6 registered full-canvas PNG layers in a single turn, leave <code>response_format.background</code> unset (or <code>"auto"</code>) while fixing <code>mime_type: "image/png"</code> and setting a client timeout of at least <code>300_000</code> ms. Layer 0 returns the inpainted background with foreground elements removed, while Layers 1 through N isolate each foreground subject onto a full-canvas transparent RGBA PNG at its exact original position and scale. Setting <code>background: "transparent"</code> globally would wrongly force Layer 0 to be transparent as well.</p>
+
+      <h2>3. Editable Layered SVG (<code>svg_layering</code>) &amp; Dense Perception</h2>
+      <p>Setting <code>generation_config.image_config.task: "svg_layering"</code> instructs Nano Banana 3 to emit two blocks inside <code>interaction.steps</code>: a self-contained <code>image/svg+xml</code> document containing editable <code>&lt;text&gt;</code> elements, named <code>&lt;g&gt;</code> layer groups, and embedded base64 raster layers, paired with a flattened PNG preview. Teams can rewrite, localize, or reposition text directly in the DOM or Figma without incurring another model call.</p>
+      <p>In parallel, <strong>promptable dense visual perception</strong> outputs lossless pixel-aligned RGB PNG maps for dense instance segmentation (distinct solid colors per object), steerable monocular metric depth, and camera-space 3D surface normals.</p>
+
+      <pre><code>// Hard binary mask editing + 8K GCS URI upsampling (@google/genai v3.8.0, v1beta)
+import { GoogleGenAI } from "@google/genai";
+import * as fs from "node:fs";
+
+const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta", timeout: 300_000 } });
+const baseB64 = fs.readFileSync("base_photo.png", { encoding: "base64" });
+const maskB64 = fs.readFileSync("binary_mask.png", { encoding: "base64" });
+
+const edited = await ai.interactions.create({
+  model: "gemini-nano-banana-3",
+  input: [
+    { type: "image", mime_type: "image/png", data: baseB64, annotations: [{ type: "image_metadata", reference_type: "base_image" }] },
+    { type: "image", mime_type: "image/png", data: maskB64, annotations: [{ type: "image_metadata", reference_type: "mask" }] },
+    { type: "text", text: "Replace the masked blue mug with matte terracotta ceramic matching studio lighting." },
+  ],
+  response_modalities: ["text", "image"],
+  response_format: { type: "image", mime_type: "image/png", image_size: "2K" },
+  generation_config: { thinking_level: "medium" },
+});</code></pre>
+
+      <h2>4. Hard Binary Mask Constraints</h2>
+      <ul>
+        <li><strong>Lossless PNG Mask Required:</strong> White pixels define editable regions and black pixels define preserved regions; lossy mask formats are rejected, and dimensions must match <code>base_image</code>.</li>
+        <li><strong>2K Ceiling &amp; Opaque Base Rule:</strong> Keep <code>base_image</code> opaque and at <code>2K</code> or under during masked editing, then run a follow-up <code>task: "upscale"</code> pass to reach <code>4K</code> or <code>8K</code>.</li>
+        <li><strong>One Pair Per Turn:</strong> At most one <code>base_image</code> and one <code>mask</code> may appear in a single turn alongside optional unlabeled reference images.</li>
+      </ul>
+
+      <div class="series-nav">
+        <a href="/series/nano-banana-3-ga/part-1-what-changed-nano-banana-3.html" class="btn-pill">&larr; Previous: Part 1</a>
+        <a href="/series/nano-banana-3-ga/part-3-sdk-v3-8-pricing-rate-limits-checklist.html" class="btn-pill">Next: Part 3 (Pricing, Limits &amp; SDK v3.8.0) &rarr;</a>
+      </div>
+    </div>
+  </body>
+</html>

@@ -20,6 +20,14 @@
   </entry>
 
   <entry>
+    <title>Flat Bitmaps Force Teams to Regenerate Whole Scenes Every Time One Headline or Product Changes. Nano Banana 3 (gemini-nano-banana-3) Ships Native Alpha, Layer Decomposition, Editable SVGs &amp; 8K Upscaling. (Flagship Gemini Essay)</title>
+    <link href="https://geminipulse.com/articles/nano-banana-3-ga.html" />
+    <id>https://geminipulse.com/articles/nano-banana-3-ga.html</id>
+    <updated>2026-12-08T17:00:00.000Z</updated>
+    <summary>Launched December 8, 2026 across the Gemini API, Google AI Studio, Vertex AI, Gemini App, Google Pics, Google Search, Google Flow, and Antigravity, Nano Banana 3 keeps Nano Banana 2.1 pricing ($0.0336 per 1K image) while turning image generation into a composable, layer-aware production pipeline.</summary>
+  </entry>
+
+  <entry>
     <title>Linear Agent Threads Break When Teams Cannot Branch Safely or Attach Large MCP Servers Without Blowing Prompt Budgets. Antigravity v2.39.0 &amp; CLI v1.5.26 Ship Git-Worktree Forking, Personal Gemini API Keys &amp; Lazy ACP MCP Loading. (Flagship Gemini Essay)</title>
     <link href="https://geminipulse.com/articles/antigravity-v2-39-cli-v1-5-26.html" />
     <id>https://geminipulse.com/articles/antigravity-v2-39-cli-v1-5-26.html</id>
@@ -28,51 +36,43 @@
   </entry>
 
   <entry>
+    <title>Google Cloud Details BugFixAgent: Gemini Patch Remediation Proven by Bi-Directional Tests, Knowledge Store &amp; Repo Bindings. (Flagship Gemini Essay)</title>
+    <link href="https://geminipulse.com/articles/bugfixagent-gemini-bidirectional-tests.html" />
+    <id>https://geminipulse.com/articles/bugfixagent-gemini-bidirectional-tests.html</id>
+    <updated>2026-12-08T17:00:00.000Z</updated>
+    <summary>Google Cloud AI &amp; Infrastructure VP Engineering Bill Jia, VP Engineering Fellow Ting Liu, and PM Daniel Jacobson detail BugFixAgent—using bi-directional forward/revert unit tests to block vacuous passes, trace-reflected error-category lessons (cutting a bug from 17 min / 9 attempts to &lt;5 min / 1 attempt, 78% fewer steps), and &lt;1,500-word repository bindings.</summary>
+  </entry>
+
+  <entry>
+    <title>Google Cloud &amp; Gemini API Launch Gemini Robotics ER 2 Streaming (gemini-robotics-er-2-streaming-preview) on Live API. (Flagship Gemini Essay)</title>
+    <link href="https://geminipulse.com/articles/gemini-robotics-er-2-streaming-preview.html" />
+    <id>https://geminipulse.com/articles/gemini-robotics-er-2-streaming-preview.html</id>
+    <updated>2026-12-08T16:30:00.000Z</updated>
+    <summary>Google launches Gemini Robotics ER 2 Streaming (gemini-robotics-er-2-streaming-preview) in Public Preview across Gemini Enterprise Agent Platform (global) and Gemini Live API—streaming 16kHz PCM audio, &lt;=1 FPS JPEG camera frames, and text over stateful WebSockets into real-time text answers and blocking robot function calls.</summary>
+  </entry>
+
+  <entry>
+    <title>Google Developers Blog Details 3 Keyless M2M Auth Patterns &amp; Two-Layer Least-Privilege IAM for Gemini Enterprise Agents. (Flagship Gemini Essay)</title>
+    <link href="https://geminipulse.com/articles/gemini-enterprise-m2m-wif-iam.html" />
+    <id>https://geminipulse.com/articles/gemini-enterprise-m2m-wif-iam.html</id>
+    <updated>2026-12-08T15:30:00.000Z</updated>
+    <summary>Google Developers Blog walks through securing headless machine-to-machine calls to Gemini Enterprise /a2a/v1/message:send endpoints via Layer 1 project API gating (roles/discoveryengine.viewer) plus Layer 2 per-agent IAM policies (roles/discoveryengine.agentUser) across Direct ADC, Workload Identity Federation, and WIF + Service Account Impersonation.</summary>
+  </entry>
+
+  <entry>
+    <title>Google Developers Blog: Non-Kernel JAX Splash Attention Outperforms Custom Pallas Kernels by 1.15x Geo-Mean on Ironwood (TPU v7x). (Flagship Gemini Essay)</title>
+    <link href="https://geminipulse.com/articles/ironwood-splash-attention-jax-xla.html" />
+    <id>https://geminipulse.com/articles/ironwood-splash-attention-jax-xla.html</id>
+    <updated>2026-12-08T15:00:00.000Z</updated>
+    <summary>Google engineers demonstrate how 5 JAX + XLA compiler co-design steps—sinking lax.dynamic_slice_in_dim into jnp.einsum, declarative layout constraints to stop XLU shuffling, user-guided fusion boundaries, and VMEM window bounds—boost Splash Forward Attention from 0.36x to 1.10x single-shape (2,691 µs vs 2,954 µs) and 1.15x geo-mean speedup across 20 Ironwood TPU v7x benchmarks.</summary>
+  </entry>
+
+  <entry>
     <title>Google Releases Gen AI SDKs v3.8.0 (JS/Python), v1.81.0 (Go) &amp; v2.8.0 (Java): ImageConfig Tasks, Interactions Image Citations &amp; HTTP 529 Retries. (Flagship Gemini Essay)</title>
     <link href="https://geminipulse.com/articles/genai-sdks-v3-8-image-529.html" />
     <id>https://geminipulse.com/articles/genai-sdks-v3-8-image-529.html</id>
     <updated>2026-12-08T02:58:55.000Z</updated>
     <summary>Simultaneous releases across googleapis/js-genai v3.8.0, python-genai v3.8.0, go-genai v1.81.0, and java-genai v2.8.0 add ImageConfig.background, ImageConfig.task (&quot;upscale&quot; | &quot;svg_layering&quot;), Part.image_metadata (&quot;base_image&quot; | &quot;mask&quot;), Interactions API ImageAnnotation and ImageURLCitation fields, default HTTP 529 Overloaded retries (ready after Jan 15, 2027), and service_tier on usage metadata.</summary>
-  </entry>
-
-  <entry>
-    <title>Interactive World Models Fail When Coding Agents Guess Legacy WebRTC Routes or Leak Billing Sockets. Gemini Skills v2.9.0 Codifies Genie 4 Multi-Region Clusters, 64 KB DataChannel Limits &amp; Billing-Safe Lifecycles. (Flagship Gemini Essay)</title>
-    <link href="https://geminipulse.com/articles/gemini-skills-v2-9-genie-4-live-world.html" />
-    <id>https://geminipulse.com/articles/gemini-skills-v2-9-genie-4-live-world.html</id>
-    <updated>2026-12-07T06:15:59.000Z</updated>
-    <summary>Merged December 7, 2026 at 06:15 UTC into google-gemini/gemini-skills (PR #102 across all six official plugin manifests), Google ships genie-4-live-world alongside updated AI Studio docs that expand models/genie-4 to Western Europe and Japan while locking in @google/genai &gt;= 3.5.0 patterns.</summary>
-  </entry>
-
-  <entry>
-    <title>Google Cloud Details Enterprise Scaling with Gemini 4 Hydrogen &amp; Neon: 2.8x Launch Volume, 80% Tool-Use &amp; Fairwind Cyber Benchmarks. (Flagship Gemini Essay)</title>
-    <link href="https://geminipulse.com/articles/google-cloud-hydrogen-neon-enterprise-scale.html" />
-    <id>https://geminipulse.com/articles/google-cloud-hydrogen-neon-enterprise-scale.html</id>
-    <updated>2026-12-07T23:00:00.000Z</updated>
-    <summary>Google Cloud reports Gemini 4 Neon achieved 2.8x Gemini 3 Pro launch token volume (80% requests with tools) and Hydrogen reached 2.37x (75% with tools), cutting Neon cost per task by 50%–80%, accelerating Hydrogen 2.5x over Gemini 3.8 Flash, and hitting 90.5% on SEC-bench Pro and 70.9% on the Vals Index.</summary>
-  </entry>
-
-  <entry>
-    <title>Google Cloud Ships AgentOps CI/CD &amp; A2A Registry Blueprint (data-agent-deployer) for BigQuery Gemini Data Analytics Agents. (Flagship Gemini Essay)</title>
-    <link href="https://geminipulse.com/articles/bigquery-data-agents-cicd-agentops.html" />
-    <id>https://geminipulse.com/articles/bigquery-data-agents-cicd-agentops.html</id>
-    <updated>2026-12-07T17:00:00.000Z</updated>
-    <summary>Google Cloud unveils its open-source BigQuery Conversational Analytics AgentOps blueprint (data-agent-deployer), versioning no-code JSON and low-code google-cloud-geminidataanalytics agents in Git, promoting via Cloud Build with BigQuery schema parity checks, and registering A2A cards (HTTP+JSON) in Agent Registry for Gemini Enterprise and ADK orchestrators.</summary>
-  </entry>
-
-  <entry>
-    <title>Gemini Enterprise Agent Platform Ships Mid-Conversation system_input &amp; Dynamic Tool Swaps in Preview Across All Gemini 4 Models. (Flagship Gemini Essay)</title>
-    <link href="https://geminipulse.com/articles/gemini-enterprise-mid-conversation-system-input.html" />
-    <id>https://geminipulse.com/articles/gemini-enterprise-mid-conversation-system-input.html</id>
-    <updated>2026-12-07T19:00:00.000Z</updated>
-    <summary>Gemini Enterprise Agent Platform brings Interactions API mid-conversation system_input instructions and dynamic function tool swaps (added_tools and removed_tools) into Preview across Gemini 4 Neon, Carbon, Hydrogen, and Argon without invalidating cached prompt prefixes.</summary>
-  </entry>
-
-  <entry>
-    <title>Google Developers Blog: Longitudinal Simulations &amp; Code-Blind Antigravity Judge Skills for Multi-Week AI Health Agents. (Flagship Gemini Essay)</title>
-    <link href="https://geminipulse.com/articles/longitudinal-simulations-antigravity-judge.html" />
-    <id>https://geminipulse.com/articles/longitudinal-simulations-antigravity-judge.html</id>
-    <updated>2026-12-07T16:30:00.000Z</updated>
-    <summary>Google details its longitudinal simulation harness and Google Antigravity evaluation skill for Google Health Coach—jumping virtual clocks across simulated weeks in minutes with per-step snapshots, strict sensor-only information barriers, scheduled life events, and code-blind no-hindsight grading.</summary>
   </entry>
 
   <entry>

@@ -24,6 +24,85 @@ export const PULSE_INTELLIGENCE_FEED = [
     labLabel: 'Neon Studio [DEMO] →',
   },
   {
+    id: 'pulse-nano-banana-3-ga',
+    title: 'Google DeepMind Launches Nano Banana 3 (gemini-nano-banana-3) GA: Native Alpha, 3–6 Layer Decomposition, Editable SVGs & 8K Upsampling',
+    tldr: 'Released December 8, 2026 (17:00 UTC): Google DeepMind launches Nano Banana 3 (gemini-nano-banana-3) GA on the Gemini API Paid Tier (v1beta), Vertex AI, AI Studio, Gemini App, Google Pics, Search, Google Flow, and Antigravity—adding native RGBA transparency, 3–6 layer splits, editable layered SVGs (svg_layering), promptable dense perception (depth, normals, instances), binary hard masks, and 8K GCS upscaling at $0.0336 per 1K image.',
+    summary:
+      'Published December 8, 2026 across the official Google Blog, DeepMind Blog, Google Cloud Blog, and Gemini API Nano Banana 3 documentation: Nano Banana 3 (gemini-nano-banana-3) reaches general availability on the Paid Tier (100 to 5,000 RPM across Tiers 1 to 3; no Free tier) across Interactions API v1beta and generateContent while holding Nano Banana 2.1 pricing ($1.50/1M input, $7.50/1M text/thinking output, $30.00/1M image output Standard or 50% off Batch: $0.0336/1K, $0.0504/2K, $0.1130/4K, $0.3402/8K). New v1beta capabilities include native RGBA PNG alpha transparency (response_format.background: "transparent"), 3 to 6 full-canvas registered layer decomposition, single/multi-object segmentation, promptable dense visual perception (instance masks, monocular metric depth, camera-space 3D surface normals), editable layered SVGs (image_config.task: "svg_layering" returning image/svg+xml plus PNG preview), binary hard-mask editing (base_image + mask annotations), direct 2K/4K/8K upsampling (task: "upscale" with delivery: "uri" to Cloud Storage), Google Web and Image Search grounding, up to 14 reference images, VideoContent inputs, SynthID + C2PA provenance, and Day-0 integrations in Google Flow (8 Flow Tools), Google Pics (Docs/Slides/Drive), Gemini App (@stylename style packs), Search, Adobe Firefly, Figma Weave, Comfy, and Unreal Engine.',
+    category: 'Multimodal & Vision Models',
+    tag: 'Model GA Release',
+    modelBadge: 'Nano Banana 3',
+    impactScore: '9.9 / 10',
+    date: '2026-12-08T17:00:00Z',
+    sourceLabel: 'Official Google DeepMind Blog + Gemini API Docs (Dec 8, 2026)',
+    sourceUrl: 'https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/',
+    groundedBy: 'Official Google Blog, DeepMind Blog, Google Cloud Blog & Gemini API Nano Banana 3 Docs (Dec 8, 2026)',
+    seriesUrl: '/series/nano-banana-3-ga/part-1-what-changed-nano-banana-3.html',
+    seriesLabel: '3-Part Series →',
+    labUrl: '/labs/gemini-nano-banana-3-studio.html',
+    labLabel: 'Nano Banana 3 Studio [DEMO] →',
+  },
+  {
+    id: 'pulse-bugfixagent-gemini-bidirectional-tests',
+    title: 'Google Cloud Details BugFixAgent: Gemini Patch Remediation Proven by Bi-Directional Tests, Knowledge Store & Repo Bindings',
+    tldr: 'Published December 8, 2026 (17:00 UTC): Google Cloud AI & Infrastructure VP Engineering Bill Jia, VP Engineering Fellow Ting Liu, and PM Daniel Jacobson detail BugFixAgent—using bi-directional forward/revert unit tests to block vacuous passes, trace-reflected error-category lessons (cutting a bug from 17 min / 9 attempts to <5 min / 1 attempt, 78% fewer steps), and <1,500-word repository bindings.',
+    summary:
+      'Published December 8, 2026 on the official Google Cloud Systems Blog: explains how Google’s internal Gemini-powered BugFixAgent turns Mantis static security findings, fuzzer/sanitizer crashes, and production crash reports into review-ready monorepo patches. Introduces three production mechanisms: (1) Bi-directional unit testing plus an independent clean-context critic pass before build compute—running the generated regression test forward with the fix applied and in reverse with the fix reverted so vacuous tests that pass on unpatched baselines are rejected automatically; (2) A structured, human-approved knowledge store populated by offline post-run trace reflection and deduplication, cutting one input-validation bug from 17 minutes and 9 attempts to under 5 minutes and 1 submission (78% fewer steps); and (3) Directory-scoped Markdown repository bindings (<1,500 words under code-owner review) that enforce feature-flag rollouts, cut 16-byte packet-header bounds fixes from 17 minutes to 3.5 minutes, and cut sibling RPC overflow remediation across 8 files from 20 minutes to 6.4 minutes.',
+    category: 'Agentic Engineering & Security',
+    tag: 'Google Cloud Engineering',
+    modelBadge: 'BugFixAgent',
+    impactScore: '9.3 / 10',
+    date: '2026-12-08T17:00:00Z',
+    sourceLabel: 'Google Cloud Blog: BugFixAgent at Scale (Dec 8, 2026)',
+    sourceUrl: 'https://cloud.google.com/blog/topics/systems/bugfixagent-uses-gemini-to-automate-patch-remediation-at-scale/',
+    groundedBy: 'Official Google Cloud Blog (2026-12-08T17:00:00Z) — Bill Jia, Ting Liu & Daniel Jacobson',
+  },
+  {
+    id: 'pulse-gemini-robotics-er-2-streaming-preview',
+    title: 'Google Cloud & Gemini API Launch Gemini Robotics ER 2 Streaming (gemini-robotics-er-2-streaming-preview) on Live API',
+    tldr: 'Published December 8, 2026: Google launches Gemini Robotics ER 2 Streaming (gemini-robotics-er-2-streaming-preview) in Public Preview across Gemini Enterprise Agent Platform (global) and Gemini Live API—streaming 16kHz PCM audio, <=1 FPS JPEG camera frames, and text over stateful WebSockets into real-time text answers and blocking robot function calls.',
+    summary:
+      'Published December 8, 2026 in the Gemini Enterprise Agent Platform Release Notes and the Gemini API Robotics Streaming documentation: brings Gemini Robotics ER 2 to a dedicated persistent WebSocket (WSS) Live API endpoint (gemini-robotics-er-2-streaming-preview) in the global location. Embodied robotics applications stream raw 16-bit 16kHz little-endian PCM audio, JPEG camera frames (<= 1 FPS), and text into live.connect sessions and receive text plus tool_call actions that require "behavior": "BLOCKING" function declarations so the model waits for physical action completion before planning the next move across multi-robot coordination, continuous scene monitoring, and warehouse pick-and-pack error recovery.',
+    category: 'Embodied AI & Live API',
+    tag: 'Live API Preview',
+    modelBadge: 'Robotics ER 2 Live',
+    impactScore: '9.2 / 10',
+    date: '2026-12-08T16:30:00Z',
+    sourceLabel: 'Google Cloud & Gemini API: Robotics ER 2 Streaming (Dec 8, 2026)',
+    sourceUrl: 'https://ai.google.dev/gemini-api/docs/robotics-streaming',
+    groundedBy: 'Official Gemini Enterprise Release Notes (Dec 8, 2026) + Gemini API Robotics Streaming Guide',
+  },
+  {
+    id: 'pulse-gemini-enterprise-m2m-wif-iam',
+    title: 'Google Developers Blog Details 3 Keyless M2M Auth Patterns & Two-Layer Least-Privilege IAM for Gemini Enterprise Agents',
+    tldr: 'Published December 8, 2026: Google Developers Blog walks through securing headless machine-to-machine calls to Gemini Enterprise /a2a/v1/message:send endpoints via Layer 1 project API gating (roles/discoveryengine.viewer) plus Layer 2 per-agent IAM policies (roles/discoveryengine.agentUser) across Direct ADC, Workload Identity Federation, and WIF + Service Account Impersonation.',
+    summary:
+      'Published December 8, 2026 on the official Google Developers Blog: eliminates broad project roles, unrestricted agent sharing, and static Service Account JSON keys when background workflows invoke Gemini Enterprise agents. Details two-layer least privilege—combining project-level roles/discoveryengine.viewer with per-agent roles/discoveryengine.agentUser policies read and written via :getIamPolicy and :setIamPolicy while preserving version, etag, and existing bindings—paired with direct headless /a2a/v1/message:send calls across three patterns: (1) Direct Google Identity ADC on Cloud Run, GKE, or Workflows; (2) Direct Workload Identity Federation (OIDC/AWS/Entra ID/GitHub Actions) using principal:// and principalSet:// attribute claims with X-Goog-User-Project headers; and (3) WIF with Service Account impersonation for 15-minute token lifetimes and standardized Cloud Audit Logs.',
+    category: 'Gemini Enterprise & Interactions',
+    tag: 'Enterprise M2M IAM',
+    modelBadge: 'Keyless Agent IAM',
+    impactScore: '9.0 / 10',
+    date: '2026-12-08T15:30:00Z',
+    sourceLabel: 'Google Developers Blog: M2M Access for Gemini Enterprise (Dec 8, 2026)',
+    sourceUrl: 'https://developers.googleblog.com/securing-machine-to-machine-access-to-gemini-enterprise-agents/',
+    groundedBy: 'Official Google Developers Blog (Dec 8, 2026) — M2M Access for Gemini Enterprise Agents',
+  },
+  {
+    id: 'pulse-ironwood-splash-attention-jax-xla',
+    title: 'Google Developers Blog: Non-Kernel JAX Splash Attention Outperforms Custom Pallas Kernels by 1.15x Geo-Mean on Ironwood (TPU v7x)',
+    tldr: 'Published December 8, 2026: Google engineers demonstrate how 5 JAX + XLA compiler co-design steps—sinking lax.dynamic_slice_in_dim into jnp.einsum, declarative layout constraints to stop XLU shuffling, user-guided fusion boundaries, and VMEM window bounds—boost Splash Forward Attention from 0.36x to 1.10x single-shape (2,691 µs vs 2,954 µs) and 1.15x geo-mean speedup across 20 Ironwood TPU v7x benchmarks.',
+    summary:
+      'Published December 8, 2026 on the official Google Developers Blog: chronicles an iterative compiler co-design campaign optimizing Sparse Flash (Splash) Attention in pure idiomatic JAX (jnp.einsum, lax.fori_loop, lax.dynamic_slice_in_dim) on a single Ironwood (TPU v7x) chip. Stress-testing 128-head causal MHA with asymmetric head dimensions (qk_head_dim=192, v_head_dim=128) below the native 256x256 MXU tile boundary, five optimizations—sinking dynamic slices into the inner einsum loop (0.36x to 0.72x), applying declarative physical tensor layouts to eliminate Cross Lane Unit (XLU) transposes (0.72x to 0.83x), user-guided fusion boundaries, and asynchronous VMEM output/kernel window bounds—surpassed hand-tuned Pallas Splash Attention kernels at 1.10x (2,691 µs vs 2,954 µs) and achieved a 1.15x geometric mean speedup across 20 sequence and head configurations.',
+    category: 'Google Cloud Context & Infra',
+    tag: 'TPU v7x Ironwood XLA',
+    modelBadge: 'Ironwood Splash XLA',
+    impactScore: '9.0 / 10',
+    date: '2026-12-08T15:00:00Z',
+    sourceLabel: 'Google Developers Blog: Splash Attention on Ironwood TPU v7x (Dec 8, 2026)',
+    sourceUrl: 'https://developers.googleblog.com/optimizing-splash-attention-with-jax-and-xla-on-ironwood-tpu-v7x/',
+    groundedBy: 'Official Google Developers Blog (Dec 8, 2026) — Splash Attention on Ironwood (TPU v7x)',
+  },
+  {
     id: 'pulse-antigravity-v2-39-cli-v1-5-26',
     title: 'Google Ships Antigravity App v2.39.0 & CLI v1.5.26: Git-Worktree Conversation Forking, Personal Gemini API Keys, Lazy ACP MCP Loading & OpenTelemetry Export',
     tldr: 'Released December 8, 2026: Google Antigravity App v2.39.0 (23 improvements, 21 fixes) and Antigravity CLI v1.5.26 ship local Git-worktree conversation forking, personal Gemini Developer API keys under Models > API Keys, status-grouped sidebars with Settings Search, consolidated Request Review and proceed-in-sandbox presets, Agent Plugins 1.1.0 with pinned Workspace CLI binaries, OpenTelemetry trace/log export, lazy-by-default agy acp MCP loading via call_mcp_tool, single-process HTTP MCP isolation, and masked remote /credentials.',
@@ -2732,6 +2811,55 @@ export const GEMINI_MODEL_MATRIX = [
 
 export const STUDIO_LAB_BLUEPRINTS = [
   {
+    id: 'lab-gemini-nano-banana-3-studio',
+    title: 'Nano Banana 3 (gemini-nano-banana-3) Alpha, Layers, SVG & 8K Studio [SIMULATED DEMO]',
+    badge: 'Dec 8, 2026 Nano Banana 3 GA',
+    model: 'gemini-nano-banana-3',
+    href: '/labs/gemini-nano-banana-3-studio.html',
+    description:
+      'Interactive workbench modeling Google DeepMind Nano Banana 3 (gemini-nano-banana-3, Dec 8, 2026): simulate native RGBA alpha transparency, 3 to 6 layer decomposition, editable layered SVGs (svg_layering), dense perception maps, hard binary mask editing, and 1K to 8K Standard vs. Batch token economics.',
+    prompt:
+      'Simulate Nano Banana 3 v1beta native alpha PNG cutouts, 3 to 6 layer decomposition, svg_layering XML output, binary hard masks, and 8K GCS URI upsampling.',
+    tsCode: `import { GoogleGenAI } from "@google/genai";
+import * as fs from "node:fs";
+
+const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta", timeout: 300_000 } });
+
+const interaction = await ai.interactions.create({
+  model: "gemini-nano-banana-3",
+  input: "A ceramic espresso grinder icon with crisp silhouette edges and zero drop shadow.",
+  response_format: {
+    type: "image",
+    background: "transparent",
+    mime_type: "image/png",
+    aspect_ratio: "1:1",
+    image_size: "2K",
+  },
+});
+
+if (interaction.output_image?.data) {
+  fs.writeFileSync("grinder_rgba.png", Buffer.from(interaction.output_image.data, "base64"));
+}`,
+    pyCode: `import base64
+from google import genai
+
+client = genai.Client(http_options={"api_version": "v1beta", "timeout": 300_000})
+
+interaction = client.interactions.create(
+    model="gemini-nano-banana-3",
+    input="Minimalist jazz festival poster, terracotta and navy palette, title 'PARIS JAZZ 2026'.",
+    response_modalities=["text", "image"],
+    generation_config={"image_config": {"task": "svg_layering"}, "thinking_level": "high"},
+    response_format={"type": "image", "aspect_ratio": "3:4", "image_size": "2K"},
+)`,
+    simulatedSteps: [
+      'v1beta Alpha Transparency -> Sets response_format.background: "transparent" with image/png (JPEG returns 400)',
+      'Layer Decomposition -> Leaves background: "auto" + mime_type: "image/png" for Layer 0 base + RGBA foregrounds',
+      'Editable Layered SVG -> Uses image_config.task: "svg_layering" to return image/svg+xml + flattened PNG preview',
+      'Hard Masks & 8K GCS -> Pairs base_image + binary mask <= 2K, then upscales to 8K via delivery: "uri" to gs://',
+    ],
+  },
+  {
     id: 'lab-gemini-antigravity-v2-39-cli-studio',
     title: 'Antigravity v2.39.0 & CLI v1.5.26 Forking, Lazy ACP MCP & OTel Studio [SIMULATED DEMO]',
     badge: 'Dec 8, 2026 App 2.39 + CLI 1.5.26',
@@ -5107,6 +5235,25 @@ video_turn = client.interactions.create(
 ];
 
 export const INITIAL_SHOWCASE_PROJECTS = [
+  {
+    id: 'showcase-gemini-nano-banana-3-studio',
+    name: 'Nano Banana 3 (gemini-nano-banana-3) Alpha, Layers, SVG & 8K Studio [SIMULATED DEMO]',
+    creator: 'GeminiPulse Labs (Built with Google Gemini 4 Argon)',
+    provenanceBadge: 'Gemini Labs Original',
+    authorUid: 'system-gemini-4-argon',
+    category: 'Tools & Labs',
+    tagline:
+      'Interactive workbench modeling Google DeepMind Nano Banana 3 (gemini-nano-banana-3): simulate native RGBA alpha transparency, 3 to 6 layer decomposition, editable layered SVGs (svg_layering), dense perception maps, binary hard masks, and 1K to 8K Standard vs. Batch token economics.',
+    models: ['gemini-nano-banana-3', 'gemini-4-argon'],
+    architectureHighlight:
+      'Gemini Labs Original (/labs/gemini-nano-banana-3-studio.html): [SIMULATED DEMO] Models v1beta RGBA alpha cutouts, Z-order layer splits, svg_layering XML exports, hard binary masks, and 8K Cloud Storage URI upsampling.',
+    url: '/labs/gemini-nano-banana-3-studio.html',
+    upvotes: 1,
+    verifiedByGemini: true,
+    featured: true,
+    status: 'published',
+    createdAt: '2026-12-08T17:00:00Z',
+  },
   {
     id: 'showcase-gemini-antigravity-v2-39-cli-studio',
     name: 'Antigravity v2.39.0 & CLI v1.5.26 Forking, Lazy ACP MCP & OTel Studio [SIMULATED DEMO]',

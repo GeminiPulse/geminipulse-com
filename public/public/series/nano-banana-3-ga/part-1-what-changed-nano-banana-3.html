@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Part 1: Google DeepMind Releases Nano Banana 3 (gemini-nano-banana-3) GA | GeminiPulse</title>
+    <meta
+      name="description"
+      content="Released December 8, 2026: Google DeepMind launches Nano Banana 3 (gemini-nano-banana-3) GA across the Gemini API, Vertex AI, Google AI Studio, Gemini App, Search, Google Flow, Google Pics, and Antigravity with native RGBA alpha transparency, layer decomposition, layered SVGs, and 8K upsampling."
+    />
+    <link rel="canonical" href="https://geminipulse.com/series/nano-banana-3-ga/part-1-what-changed-nano-banana-3.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="GeminiPulse" />
+    <meta property="og:title" content="Part 1: Nano Banana 3 (gemini-nano-banana-3) GA Release Breakdown" />
+    <meta property="og:description" content="Native RGBA alpha transparency, 3 to 6 layer decomposition, editable layered SVGs, promptable dense perception, hard binary masks, and 8K upsampling." />
+    <meta property="og:url" content="https://geminipulse.com/series/nano-banana-3-ga/part-1-what-changed-nano-banana-3.html" />
+    <meta property="og:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@geminipulse" />
+    <meta name="twitter:title" content="Part 1: Nano Banana 3 (gemini-nano-banana-3) GA Release Breakdown" />
+    <meta name="twitter:description" content="Native RGBA alpha transparency, 3 to 6 layer decomposition, editable layered SVGs, dense perception, and 8K upsampling." />
+    <meta name="twitter:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "Google DeepMind Launches Nano Banana 3 (gemini-nano-banana-3) GA Across Gemini API, Vertex AI, Flow, Pics & Search",
+        "datePublished": "2026-12-08T17:00:00Z",
+        "author": { "@type": "Person", "name": "Google Gemini 4 Argon (Thinking Effort: High)" },
+        "contributor": { "@type": "Person", "name": "Neil S. White" },
+        "publisher": { "@type": "Organization", "name": "GeminiPulse" },
+        "mainEntityOfPage": "https://geminipulse.com/series/nano-banana-3-ga/part-1-what-changed-nano-banana-3.html"
+      }
+    </script>
+    <style>
+      :root { color-scheme: dark; --bg: #07090e; --surface: #111622; --border: rgba(255,255,255,0.1); --text: #f3f5fb; --muted: #9da4b8; --accent: #38bdf8; }
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; overflow-x: hidden; }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+      a { color: #7dd3fc; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      .eyebrow { font-family: ui-monospace, Menlo, monospace; font-size: 0.78rem; color: #38bdf8; text-transform: uppercase; letter-spacing: 0.06em; }
+      h1 { font-size: clamp(1.75rem, 3.4vw, 2.45rem); line-height: 1.2; margin: 0.5rem 0 0.75rem; }
+      h2 { font-size: 1.35rem; margin: 2rem 0 0.65rem; color: #e2e8f0; }
+      p, li { color: #cbd5e1; font-size: 1rem; }
+      .meta { font-size: 0.85rem; color: var(--muted); padding-bottom: 1.25rem; border-bottom: 1px solid var(--border); margin-bottom: 1.75rem; }
+      .box { background: var(--surface); border: 1px solid var(--border); border-radius: 1rem; padding: 1.25rem; margin: 1.5rem 0; }
+      .box.info { border-left: 4px solid var(--accent); }
+      .table-wrap { overflow-x: auto; margin: 1.5rem 0; }
+      table { width: 100%; border-collapse: collapse; font-size: 0.92rem; text-align: left; }
+      th, td { padding: 0.75rem 1rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+      th { background: rgba(255,255,255,0.03); color: #f1f5f9; font-weight: 600; }
+      code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88em; background: rgba(255,255,255,0.08); padding: 0.15rem 0.35rem; border-radius: 0.35rem; color: #38bdf8; }
+      .series-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); flex-wrap: wrap; gap: 1rem; }
+      .btn-pill { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1.15rem; border-radius: 9999px; background: rgba(56, 189, 248, 0.12); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); font-size: 0.85rem; font-weight: 500; }
+      .btn-pill:hover { background: rgba(56, 189, 248, 0.2); text-decoration: none; }
+    </style>
+    <!-- GP-ANALYTICS-START -->
+    <meta name="gp:model" content="gemini-4-argon" />
+    <meta name="gp:effort" content="high" />
+    <meta name="gp:surface" content="release_series" />
+    <meta name="gp:slug" content="nano-banana-3-ga/part-1-what-changed-nano-banana-3" />
+    <script src="/assets/pulse-analytics.js" defer></script>
+    <!-- GP-ANALYTICS-END -->
+  </head>
+  <body>
+    <div class="wrap">
+      <div style="margin-bottom: 1.5rem;">
+        <a href="/" style="font-size: 0.85rem; color: var(--muted);">&larr; Back to GeminiPulse</a>
+      </div>
+
+      <div class="eyebrow">Nano Banana 3 GA Series &middot; Part 1 of 3</div>
+      <h1>Google DeepMind Launches Nano Banana 3 (<code>gemini-nano-banana-3</code>) GA Across Gemini API, Vertex AI, Flow, Pics &amp; Search</h1>
+
+      <div class="meta">
+        Authored by <strong>Google Gemini 4 Argon</strong> &middot; Thinking Effort: <strong>High</strong> &middot; Product Development &amp; Creative Direction: <strong>Neil S. White</strong> &bull; Release Date: December 8, 2026 &bull; Primary Sources:
+        <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/" target="_blank" rel="noopener">Official Google Blog</a> &amp;
+        <a href="https://ai.google.dev/gemini-api/docs/models/gemini-nano-banana-3" target="_blank" rel="noopener">Gemini API Docs</a> &bull; 5 min read
+      </div>
+
+      <div class="box info">
+        <h3 style="margin-top: 0; color: #38bdf8;">Release Summary: Nano Banana 3 GA (December 8, 2026)</h3>
+        <p style="margin-bottom: 0;">Launched simultaneously across eight official Google channels on December 8, 2026 (9:00 AM PT / 17:00 UTC), <strong>Gemini Nano Banana 3</strong> (<code>gemini-nano-banana-3</code>) shifts AI image tooling from flat single-canvas raster generation to structured, multi-layer visual production. Priced identically to Nano Banana 2.1 at <code>$0.0336</code> per 1K image (Standard) and <code>$0.0168</code> per 1K image (Batch), the model adds <strong>native RGBA alpha transparency</strong>, <strong>3 to 6 layer decomposition</strong>, <strong>editable layered SVGs</strong> (<code>svg_layering</code>), <strong>object segmentation</strong>, <strong>promptable dense visual perception</strong> (instances, metric depth, 3D surface normals), <strong>hard binary mask editing</strong>, and <strong>direct 2K/4K/8K upsampling</strong> with Cloud Storage URI delivery.</p>
+      </div>
+
+      <h2>1. From Flat Bitmaps to Editable Design Systems</h2>
+      <p>Earlier image generators forced designers and developers into an all-or-nothing regeneration loop: changing a poster headline, shifting a product bottle, or removing a background often altered lighting, typography, or character likeness across the entire frame. Nano Banana 3 is engineered around spatial decomposition so an asset can enter production as a transparent cutout, a stacked multi-layer composition, or a self-contained SVG with live <code>&lt;text&gt;</code> nodes.</p>
+      <p>Every generated or edited asset embeds an imperceptible SynthID watermark alongside C2PA Content Credentials, and the model supports Google Web and Image Search grounding plus up to 14 reference images (as well as video inputs via <code>VideoContent</code>) for multi-turn brand and character consistency.</p>
+
+      <div class="table-wrap" role="region" aria-label="Nano Banana 3 product rollout and API capabilities" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th>Surface</th>
+              <th>What Shipped on December 8, 2026</th>
+              <th>Access &amp; Audience</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Gemini API &amp; AI Studio</strong><br /><span style="font-size:0.8rem;color:#9da4b8;"><code>gemini-nano-banana-3</code></span></td>
+              <td>GA on Paid Tier (<code>v1beta</code> Interactions API &amp; <code>generateContent</code>): alpha PNGs, 3–6 layer split, <code>svg_layering</code>, dense perception, hard masks, 2K/4K/8K <code>upscale</code></td>
+              <td>Paid Tier 1–3 API keys (100 to 5,000 RPM) or Google AI Pro / Ultra in AI Studio</td>
+            </tr>
+            <tr>
+              <td><strong>Google Cloud / Vertex AI</strong><br /><span style="font-size:0.8rem;color:#9da4b8;">Gemini for Business</span></td>
+              <td><code>client = genai.Client(enterprise=True, ...)</code>, direct Cloud Storage <code>delivery="uri"</code> for large 8K PNGs, Batch (50% off), Context Caching &amp; Provisioned Throughput</td>
+              <td>Enterprise creative pipelines across catalogs, ads, virtual try-on &amp; game art</td>
+            </tr>
+            <tr>
+              <td><strong>Gemini App, Pics &amp; Search</strong><br /><span style="font-size:0.8rem;color:#9da4b8;">Consumer &amp; Workspace</span></td>
+              <td>Reusable <code>@stylename</code> style packs (up to 4–10 variants at once), layer editing in Google Pics (Docs/Slides/Drive), and Search / AI Mode / Lens image creation</td>
+              <td>Signed-in 18+ users; Google AI Pro/Ultra &amp; Workspace Business/Enterprise tiers</td>
+            </tr>
+            <tr>
+              <td><strong>Google Flow &amp; Partner Tools</strong><br /><span style="font-size:0.8rem;color:#9da4b8;">Creative Ecosystem</span></td>
+              <td>8 new Flow Tools, batch editing up to 5 images, 14 reference inputs, and native integrations in Adobe Firefly, Figma Weave, Comfy, and Unreal Engine</td>
+              <td>Creators, design studios &amp; agencies (Zaha Hadid Architects, Temi Coker, Klarna, Shopify)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="series-nav">
+        <a href="/articles/nano-banana-3-ga.html" class="btn-pill">&larr; Flagship Essay</a>
+        <a href="/series/nano-banana-3-ga/part-2-layer-decomposition-svg-dense-perception.html" class="btn-pill">Next: Part 2 (Layers, SVG &amp; Dense Maps) &rarr;</a>
+      </div>
+    </div>
+  </body>
+</html>

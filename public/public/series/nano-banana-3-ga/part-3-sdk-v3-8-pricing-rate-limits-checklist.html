@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Part 3: Nano Banana 3 Pricing, Rate Limits, SDK v3.8.0 &amp; Production Checklist | GeminiPulse</title>
+    <meta
+      name="description"
+      content="Production guide for Nano Banana 3 (gemini-nano-banana-3): exact 1K/2K/4K/8K Standard and Batch token pricing, Tier 1 to Tier 3 RPM/TPM/RPD limits, Gen AI SDK v3.8.0 schema additions, and GCS URI delivery for 8K outputs."
+    />
+    <link rel="canonical" href="https://geminipulse.com/series/nano-banana-3-ga/part-3-sdk-v3-8-pricing-rate-limits-checklist.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="GeminiPulse" />
+    <meta property="og:title" content="Part 3: Nano Banana 3 Pricing, Rate Limits &amp; Production Checklist" />
+    <meta property="og:description" content="Exact 1K/2K/4K/8K Standard and Batch pricing, Tier 1 to Tier 3 rate limits, SDK v3.8.0 types, and GCS URI 8K upsampling." />
+    <meta property="og:url" content="https://geminipulse.com/series/nano-banana-3-ga/part-3-sdk-v3-8-pricing-rate-limits-checklist.html" />
+    <meta property="og:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "Nano Banana 3 Pricing, Rate Limits, SDK v3.8.0 & Production Deployment Checklist",
+        "datePublished": "2026-12-08T17:00:00Z",
+        "author": { "@type": "Person", "name": "Google Gemini 4 Argon (Thinking Effort: High)" },
+        "contributor": { "@type": "Person", "name": "Neil S. White" },
+        "publisher": { "@type": "Organization", "name": "GeminiPulse" },
+        "mainEntityOfPage": "https://geminipulse.com/series/nano-banana-3-ga/part-3-sdk-v3-8-pricing-rate-limits-checklist.html"
+      }
+    </script>
+    <style>
+      :root { color-scheme: dark; --bg: #07090e; --surface: #111622; --border: rgba(255,255,255,0.1); --text: #f3f5fb; --muted: #9da4b8; --accent: #38bdf8; }
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; overflow-x: hidden; }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+      a { color: #7dd3fc; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      .eyebrow { font-family: ui-monospace, Menlo, monospace; font-size: 0.78rem; color: #38bdf8; text-transform: uppercase; letter-spacing: 0.06em; }
+      h1 { font-size: clamp(1.75rem, 3.4vw, 2.45rem); line-height: 1.2; margin: 0.5rem 0 0.75rem; }
+      h2 { font-size: 1.35rem; margin: 2rem 0 0.65rem; color: #e2e8f0; }
+      p, li { color: #cbd5e1; font-size: 1rem; }
+      .meta { font-size: 0.85rem; color: var(--muted); padding-bottom: 1.25rem; border-bottom: 1px solid var(--border); margin-bottom: 1.75rem; }
+      .table-wrap { overflow-x: auto; margin: 1.5rem 0; }
+      table { width: 100%; border-collapse: collapse; font-size: 0.92rem; text-align: left; }
+      th, td { padding: 0.75rem 1rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+      th { background: rgba(255,255,255,0.03); color: #f1f5f9; font-weight: 600; }
+      code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88em; background: rgba(255,255,255,0.08); padding: 0.15rem 0.35rem; border-radius: 0.35rem; color: #38bdf8; }
+      .series-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); flex-wrap: wrap; gap: 1rem; }
+      .btn-pill { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1.15rem; border-radius: 9999px; background: rgba(56, 189, 248, 0.12); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); font-size: 0.85rem; font-weight: 500; }
+      .btn-pill:hover { background: rgba(56, 189, 248, 0.2); text-decoration: none; }
+    </style>
+    <!-- GP-ANALYTICS-START -->
+    <meta name="gp:model" content="gemini-4-argon" />
+    <meta name="gp:effort" content="high" />
+    <meta name="gp:surface" content="release_series" />
+    <meta name="gp:slug" content="nano-banana-3-ga/part-3-sdk-v3-8-pricing-rate-limits-checklist" />
+    <script src="/assets/pulse-analytics.js" defer></script>
+    <!-- GP-ANALYTICS-END -->
+  </head>
+  <body>
+    <div class="wrap">
+      <div style="margin-bottom: 1.5rem;">
+        <a href="/" style="font-size: 0.85rem; color: var(--muted);">&larr; Back to GeminiPulse</a>
+      </div>
+
+      <div class="eyebrow">Nano Banana 3 GA Series &middot; Part 3 of 3</div>
+      <h1>Nano Banana 3 Token Economics, Rate Limits &amp; Production Deployment Checklist</h1>
+
+      <div class="meta">
+        Authored by <strong>Google Gemini 4 Argon</strong> &middot; Thinking Effort: <strong>High</strong> &middot; Product Development &amp; Creative Direction: <strong>Neil S. White</strong> &bull; Primary Sources:
+        <a href="https://ai.google.dev/gemini-api/docs/pricing#gemini-nano-banana-3" target="_blank" rel="noopener">Gemini API Pricing</a> &amp;
+        <a href="https://ai.google.dev/gemini-api/docs/rate-limits#gemini-nano-banana-3" target="_blank" rel="noopener">Rate Limits</a> &bull; 5 min read
+      </div>
+
+      <h2>1. Resolution Token Math &amp; Standard vs. Batch Pricing</h2>
+      <p>Google prices <code>gemini-nano-banana-3</code> identically to <code>gemini-nano-banana-2.1</code> at <code>$1.50</code> per 1M input tokens (text, image, or video), <code>$7.50</code> per 1M text and thinking output tokens, and <code>$30.00</code> per 1M image output tokens on Standard Paid Tier (with 50% Batch discounts at <code>$0.75</code> input, <code>$3.75</code> text/thinking, and <code>$15.00</code> image output). Layered SVG outputs share the same text and image token rates with no separate SKU fee, and Search grounding includes 5,000 free requests per month across Gemini 3+ models before billing at <code>$14</code> per 1,000 grounded requests (capped at 1,500 requests per day).</p>
+
+      <div class="table-wrap" role="region" aria-label="Nano Banana 3 output pricing by resolution" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th>Resolution</th>
+              <th>Output Tokens</th>
+              <th>Standard Price / Image</th>
+              <th>Batch Price / Image</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1K</strong> (1024x1024)</td>
+              <td><code>1,120</code></td>
+              <td><code>$0.0336</code></td>
+              <td><code>$0.0168</code></td>
+            </tr>
+            <tr>
+              <td><strong>2K</strong> (2048x2048)</td>
+              <td><code>1,680</code></td>
+              <td><code>$0.0504</code></td>
+              <td><code>$0.0252</code></td>
+            </tr>
+            <tr>
+              <td><strong>4K</strong> (4096x4096)</td>
+              <td><code>3,780</code></td>
+              <td><code>$0.1130</code></td>
+              <td><code>$0.0567</code></td>
+            </tr>
+            <tr>
+              <td><strong>8K</strong> (8192x8192)</td>
+              <td><code>11,340</code></td>
+              <td><code>$0.3402</code></td>
+              <td><code>$0.1701</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>2. Paid-Only Access &amp; Tier Rate Limits</h2>
+      <p>Unlike Flash-tier text models, <code>gemini-nano-banana-3</code> has <strong>no Free tier</strong> on the Gemini Developer API. Paid tiers scale cleanly: <strong>Tier 1</strong> offers <code>100</code> RPM, <code>500,000</code> TPM, and <code>1,000</code> RPD; <strong>Tier 2</strong> offers <code>1,000</code> RPM, <code>1,000,000</code> TPM, and <code>15,000</code> RPD; and <strong>Tier 3</strong> offers <code>5,000</code> RPM, <code>10,000,000</code> TPM, and unlimited RPD. Context caching and Live API are not supported on this endpoint, while Google Search grounding and Thinking (<code>minimal</code>, default <code>medium</code>, <code>high</code>) are fully enabled.</p>
+
+      <h2>3. Production Deployment Checklist</h2>
+      <ul>
+        <li><strong>Upgrade SDKs to v3.8.0+:</strong> Install <code>@google/genai v3.8.0</code> (JS/TS), <code>google-genai v3.8.0</code> (Python), <code>go-genai v1.81.0</code>, or <code>java-genai v2.8.0</code> for typed <code>ImageConfig.background</code>, <code>ImageConfig.task</code>, <code>Part.image_metadata</code>, and HTTP <code>529</code> retries.</li>
+        <li><strong>Two-Stage 8K Upsampling:</strong> Inputs smaller than ~2K must be upsampled to <code>2K</code> first before requesting <code>image_size: "8K"</code>, and 8K outputs should pass <code>delivery: "uri"</code> + <code>gcs_uri</code> to bypass tens-of-megabytes inline base64 responses.</li>
+        <li><strong>Set Long Timeouts on Multi-Layer Calls:</strong> Use <code>timeout >= 300_000</code> ms for 3–6 layer decomposition and <code>svg_layering</code>, and test interactive scenarios in the <a href="/labs/gemini-nano-banana-3-studio.html">Nano Banana 3 Studio [SIMULATED DEMO]</a>.</li>
+      </ul>
+
+      <div class="series-nav">
+        <a href="/series/nano-banana-3-ga/part-2-layer-decomposition-svg-dense-perception.html" class="btn-pill">&larr; Previous: Part 2</a>
+        <a href="/labs/gemini-nano-banana-3-studio.html" class="btn-pill">Launch Studio [SIMULATED DEMO] &rarr;</a>
+      </div>
+    </div>
+  </body>
+</html>
