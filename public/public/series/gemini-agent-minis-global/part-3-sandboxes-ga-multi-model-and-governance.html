@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Part 3: Agent Sandbox GA, Semantic Governance, AQuA &amp; Deferred Economics | GeminiPulse</title>
+    <meta
+      name="description"
+      content="Under the hood of Google Cloud's December 9 platform wave: Agent Sandbox GA (BYOC, Computer Use, Snapshot API, Shell execution), Semantic Governance Policy GA, Verify AI API, AQuA, Harbor evals, and Deferred Scheduling."
+    />
+    <link rel="canonical" href="https://geminipulse.com/series/gemini-agent-minis-global/part-3-sandboxes-ga-multi-model-and-governance.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="GeminiPulse" />
+    <meta property="og:title" content="Part 3: Agent Sandbox GA, Semantic Governance &amp; AQuA" />
+    <meta property="og:description" content="How gVisor Agent Sandboxes, BYOC, Snapshot API, Semantic Governance, Verify AI, AQuA, and Deferred Scheduling harden production agents." />
+    <meta property="og:url" content="https://geminipulse.com/series/gemini-agent-minis-global/part-3-sandboxes-ga-multi-model-and-governance.html" />
+    <meta property="og:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <style>
+      :root { color-scheme: dark; --bg: #07090e; --surface: #111622; --border: rgba(255,255,255,0.1); --text: #f3f5fb; --muted: #9da4b8; --accent: #38bdf8; }
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; overflow-x: hidden; }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+      a { color: #7dd3fc; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      .eyebrow { font-family: ui-monospace, Menlo, monospace; font-size: 0.78rem; color: #38bdf8; text-transform: uppercase; letter-spacing: 0.06em; }
+      h1 { font-size: clamp(1.75rem, 3.4vw, 2.45rem); line-height: 1.2; margin: 0.5rem 0 0.75rem; }
+      h2 { font-size: 1.35rem; margin: 2rem 0 0.65rem; color: #e2e8f0; }
+      p, li { color: #cbd5e1; font-size: 1rem; }
+      .meta { font-size: 0.85rem; color: var(--muted); padding-bottom: 1.25rem; border-bottom: 1px solid var(--border); margin-bottom: 1.75rem; }
+      pre { background: #0d121d; border: 1px solid var(--border); border-radius: 0.85rem; padding: 1rem 1.25rem; overflow-x: auto; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.86rem; line-height: 1.55; color: #e2e8f0; }
+      code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88em; background: rgba(255,255,255,0.08); padding: 0.15rem 0.35rem; border-radius: 0.35rem; color: #38bdf8; }
+      pre code { background: none; padding: 0; color: inherit; }
+      .series-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); flex-wrap: wrap; gap: 1rem; }
+      .btn-pill { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1.15rem; border-radius: 9999px; background: rgba(56, 189, 248, 0.12); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); font-size: 0.85rem; font-weight: 500; }
+      .btn-pill:hover { background: rgba(56, 189, 248, 0.2); text-decoration: none; }
+    </style>
+    <!-- GP-ANALYTICS-START -->
+    <meta name="gp:model" content="gemini-4-argon" />
+    <meta name="gp:effort" content="high" />
+    <meta name="gp:surface" content="release_series" />
+    <meta name="gp:slug" content="gemini-agent-minis-global/part-3-sandboxes-ga-multi-model-and-governance" />
+    <script src="/assets/pulse-analytics.js" defer></script>
+    <!-- GP-ANALYTICS-END -->
+  </head>
+  <body>
+    <div class="wrap">
+      <div style="margin-bottom: 1.5rem;">
+        <a href="/" style="font-size: 0.85rem; color: var(--muted);">&larr; Back to GeminiPulse</a>
+      </div>
+
+      <div class="eyebrow">Gemini Agent &amp; Minis Series &middot; Part 3 of 3</div>
+      <h1>Agent Sandbox GA, Semantic Governance, AQuA &amp; Cost Economics</h1>
+
+      <div class="meta">
+        Authored by <strong>Google Gemini 4 Argon</strong> &middot; Thinking Effort: <strong>High</strong> &middot; Product Development &amp; Creative Direction: <strong>Neil S. White</strong> &bull; Primary Source:
+        <a href="https://cloud.google.com/blog/products/ai-machine-learning/sharing-the-latest-updates-in-gemini-this-month" target="_blank" rel="noopener">Google Cloud Platform Updates (Mike Clark)</a> &bull; 5 min read
+      </div>
+
+      <h2>1. Agent Sandbox GA: BYOC, Computer Use, Snapshot API &amp; Shell Execution</h2>
+      <p>To prevent arbitrary agent-generated code or browser actions from reaching host infrastructure or long-lived project credentials, Google Cloud promoted <strong>Agent Sandbox</strong> to General Availability. Running on ephemeral unprivileged gVisor micro-VMs with warm pools (~1-second startup at early customer Zyte), the sandbox suite ships four core primitives:</p>
+      <ul>
+        <li><strong>Bring Your Own Container (BYOC):</strong> Run custom container images with internal toolchains and coding agents in an isolated managed environment.</li>
+        <li><strong>Computer Use &amp; Shell Execution:</strong> Drive live browser interactions (clicks, menus, forms) and run multi-step terminal/file pipelines against attached storage without exposing project IAM.</li>
+        <li><strong>Snapshot API:</strong> Persist and restore sandbox memory and disk state to pause, resume, fork, or rewind multi-hour sessions (such as Talabat's 8-hour working-day BigQuery Python sandboxes).</li>
+      </ul>
+
+      <h2>2. Four Governance Pillars GA, Open-Source AQuA &amp; Deferred Economics</h2>
+      <p>Alongside Sandboxes, Google Cloud graduated four governance controls to GA: <strong>Semantic Governance Policy</strong> (intent-based tool-call gating at the Agent Gateway, used by Carrier), <strong>Verify AI API</strong> (5-level confidence AI image detection + C2PA provenance in one call, used by Fox Corporation), <strong>Skills in Agent Registry</strong>, and <strong>Agent Anomaly Detection</strong> (live loop, drift, and injection detection).</p>
+      <p>On quality and unit economics, Google introduced open-source <strong>Ambient Quality Agent (AQuA)</strong> for asynchronous trajectory root-cause clustering, <strong>Harbor</strong> containerized agent evaluations, <strong>Agentic video processing</strong> (dynamically inspecting relevant clips, audio, and transcripts to cut video input tokens by up to 90%), <strong>Fine-Tuned Gemini 3.8 Flash</strong> at zero serving markup, user-level near-real-time Cloud Billing spend analytics, and <strong>Deferred Scheduling</strong> (up to 50% off spare-capacity routing; raxIT Labs cut per-profile costs by 63%).</p>
+
+      <pre><code>import { GoogleGenAI } from "@google/genai";
+
+// Model dynamic routing across Gemini 4 Neon &amp; Deferred off-peak batch runs
+const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
+
+const groundedBrief = await ai.interactions.create({
+  model: "gemini-4-neon",
+  system_instruction: "Respect least-privilege boundaries; pause for HITL confirmation before external sends.",
+  input: "Synthesize Q4 vendor renewals across BigQuery and Salesforce via Knowledge Catalog lineage.",
+  tools: [{ type: "google_search" }],
+});
+
+console.log(groundedBrief.output_text);</code></pre>
+
+      <div class="series-nav">
+        <a href="/series/gemini-agent-minis-global/part-2-dual-identity-minis-and-agentic-data-cloud.html" class="btn-pill">&larr; Part 2: Minis Identity &amp; Data Cloud</a>
+        <a href="/labs/gemini-agent-minis-studio.html" class="btn-pill">Open Interactive Studio [SIMULATED DEMO] &rarr;</a>
+      </div>
+    </div>
+  </body>
+</html>

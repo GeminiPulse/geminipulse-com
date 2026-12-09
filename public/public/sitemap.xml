@@ -31,7 +31,19 @@
     <priority>0.98</priority>
   </url>
   <url>
+    <loc>https://geminipulse.com/articles/gemini-agent-minis-global-rollout.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.98</priority>
+  </url>
+  <url>
     <loc>https://geminipulse.com/articles/gemini-api-cli-v0-7-0.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.98</priority>
+  </url>
+  <url>
+    <loc>https://geminipulse.com/articles/gemini-platform-sandboxes-governance-ga.html</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.98</priority>
@@ -43,32 +55,20 @@
     <priority>0.98</priority>
   </url>
   <url>
-    <loc>https://geminipulse.com/articles/nano-banana-3-ga.html</loc>
-    <lastmod>2026-12-08</lastmod>
+    <loc>https://geminipulse.com/articles/adk-kotlin-v2-0-graph-workflows.html</loc>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.98</priority>
   </url>
   <url>
-    <loc>https://geminipulse.com/articles/antigravity-v2-39-cli-v1-5-26.html</loc>
-    <lastmod>2026-12-08</lastmod>
+    <loc>https://geminipulse.com/articles/okf-v0-3-apache-ossie-semantic-metrics.html</loc>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.98</priority>
   </url>
   <url>
-    <loc>https://geminipulse.com/articles/aistudio-managed-agents-dashboard.html</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.98</priority>
-  </url>
-  <url>
-    <loc>https://geminipulse.com/articles/bugfixagent-gemini-bidirectional-tests.html</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.98</priority>
-  </url>
-  <url>
-    <loc>https://geminipulse.com/articles/gemini-enterprise-token-policies-slicing-ga.html</loc>
-    <lastmod>2026-12-08</lastmod>
+    <loc>https://geminipulse.com/articles/genaimil-year-one-and-notebook-reports.html</loc>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.98</priority>
   </url>

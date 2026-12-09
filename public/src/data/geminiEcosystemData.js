@@ -24,6 +24,85 @@ export const PULSE_INTELLIGENCE_FEED = [
     labLabel: 'Neon Studio [DEMO] →',
   },
   {
+    id: 'pulse-gemini-agent-minis-global-rollout',
+    title: 'Google Rolls Out Global Gemini Agent & “Minis” in Workspace, Multi-Model Perimeter (Claude & OpenAI) & 300+ MCP Connectors',
+    tldr: 'Announced December 9, 2026: Sundar Pichai, Thomas Kurian, and Workspace VPs launch global access to the Gemini agent optimized for Gemini 4 Neon (which crossed 100T tokens 50% faster), Preview Personal and Team Minis with dedicated corporate identities, admin opt-in for Claude Opus/Sonnet 5.5 and OpenAI (Preview next week), Knowledge Catalog grounding (~4x accuracy, -75% tokens), and 20+ partner plugins + 300+ MCP connectors.',
+    summary:
+      'Announced December 9, 2026 across the Official Google Blog (blog.google), Google Cloud Blog (whats-new-gemini-agent), Google Workspace Blog (introducing-the-gemini-agent-and-minis-in-google-workspace), and Partner Plugins Blog: expands the universal Gemini agent globally across Google Workspace (Business Standard/Plus inside apps + standalone web/mobile, Business Starter standalone, plus self-serve Team Standard 30-day free trial up to 5 seats and Team Premium with 5x usage). Introduces Personal Minis (employee-scoped short-lived tokens) and Team Minis (verified corporate identity in Google Cloud Identity with own Workspace account, email, Drive, Calendar, zero default private access, and live Docs cursor co-presence via @mentions, rolling out in Preview over 10 days), unified admin console (gemini.admin.google.com) with Entra ID and Okta federation, dynamic routing across Gemini 4 Neon/Argon/Hydrogen alongside admin opt-in for Anthropic Claude Opus 5.5 / Sonnet 5.5 today and OpenAI models in Preview next week, Knowledge Catalog default grounding (nearly 4x higher accuracy, up to 33% lower latency, up to 75% fewer tokens) with zero-copy Databricks/Snowflake querying, and 20+ validated partner plugins (including Salesforce Geminiforce) plus 300+ MCP connectors. Sundar Pichai also disclosed Antigravity DAUs up >60%, Google engineers seeing +35% code submissions and -30% rollbacks over 4 weeks on Gemini 4, nearly 90% Fortune 100 adoption, and >100M knowledge-work seats sold.',
+    category: 'Google Workspace & Gemini',
+    tag: 'Global Flagship Launch',
+    modelBadge: 'Gemini Agent & Minis',
+    impactScore: '9.9 / 10',
+    date: '2026-12-09T17:00:00Z',
+    sourceLabel: 'Official Google Blog, Cloud Blog & Workspace Blog (Dec 9, 2026)',
+    sourceUrl: 'https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion',
+    groundedBy: 'Official Google Blog (Sundar Pichai), Google Cloud Blog (Thomas Kurian), Workspace Blog & Partner Plugins Blog (Dec 9, 2026)',
+    seriesUrl: '/series/gemini-agent-minis-global/part-1-what-changed-gemini-agent-minis.html',
+    seriesLabel: '3-Part Series →',
+    labUrl: '/labs/gemini-agent-minis-studio.html',
+    labLabel: 'Agent & Minis Studio [DEMO] →',
+  },
+  {
+    id: 'pulse-gemini-platform-sandboxes-governance-ga',
+    title: 'Google Cloud Ships Agent Sandbox GA (BYOC, Computer Use, Snapshot API, Shell), Semantic Governance, Verify AI, AQuA & Deferred Scheduling',
+    tldr: 'Published December 9, 2026: Google Cloud graduates Agent Sandbox (gVisor micro-VMs with BYOC, browser Computer Use, Snapshot API, and Shell execution), Semantic Governance Policy, Verify AI API (5-level confidence + C2PA), Skills in Agent Registry, and Agent Anomaly Detection to GA, alongside Deferred Scheduling (up to 50% discount), fine-tuned Gemini 3.8 Flash at base rates, open-source AQuA, Harbor evals, and Agentic video processing (-90% tokens).',
+    summary:
+      'Published December 9, 2026 on the official Google Cloud Blog by Mike Clark (sharing-the-latest-updates-in-gemini-this-month): graduates five production platform pillars to General Availability—(1) Agent Sandbox GA providing isolated gVisor execution with Bring Your Own Container (BYOC), browser Computer Use, Snapshot API state pause/resume/fork, and attached-storage Shell execution (powering 8-hour analytics sandboxes at Talabat and ~1-second warm pools at Zyte); (2) Semantic Governance Policy GA for intent-based tool-call filtering at Agent Gateway (Carrier); (3) Verify AI API GA for single-call AI image detection and C2PA provenance with a 5-level confidence score (Fox Corporation); (4) Skills in Agent Registry GA; and (5) Agent Anomaly Detection GA blocking infinite loops, behavioral drift, and prompt injections. Also ships Deferred Scheduling (up to 50% off off-peak ADK/Interactions runs; 63% lower profile cost at raxIT Labs), near-real-time user-level Cloud Billing spend analytics, fine-tuned Gemini 3.8 Flash served at standard base rates, open-source Ambient Quality Agent (AQuA) trajectory root-cause clustering, Harbor containerized evaluations, and Agentic video processing cutting video input tokens by up to 90%.',
+    category: 'Gemini Enterprise & Interactions',
+    tag: 'Platform & Sandbox GA',
+    modelBadge: 'Agent Sandbox GA',
+    impactScore: '9.7 / 10',
+    date: '2026-12-09T16:30:00Z',
+    sourceLabel: 'Google Cloud Blog: Gemini Platform Updates (Dec 9, 2026)',
+    sourceUrl: 'https://cloud.google.com/blog/products/ai-machine-learning/sharing-the-latest-updates-in-gemini-this-month',
+    groundedBy: 'Official Google Cloud Blog — Mike Clark (Dec 9, 2026)',
+  },
+  {
+    id: 'pulse-adk-kotlin-v2-0-graph-workflows',
+    title: 'Google Announces ADK for Kotlin 2.0: Graph-Based Coroutine Workflows, ClassifierNode, Live Flows & OpenTelemetry',
+    tldr: 'Announced December 9, 2026: Google launches Agent Development Kit (ADK) for Kotlin 2.0 (google/adk-kotlin v2.0.0) for JVM and Android, unifying LlmAgent and Workflow under Node, adding typed node<In, Out> lambdas, ClassifierNode (Choice/Binary), JoinNode parallel fan-out/fan-in, NodeConfig retries, requestInput(...) HITL checkpoints, Runner.runLive real-time streaming workflows, and OpenTelemetry tracing.',
+    summary:
+      'Published December 9, 2026 on the official Google Developers Blog by Guillaume Laforge alongside GitHub release google/adk-kotlin v2.0.0: introduces deterministic graph-based workflows via both fluent and infix Kotlin DSLs (and Java Workflow.builder() / FunctionNodes). Both LlmAgent and nested Workflow extend Node, node<In, Out> passes typed schemas directly between steps without session-state shuttling, ClassifierNode provides Choice and probability-thresholded Binary routing, JoinNode synchronizes concurrent branches and loops, NodeConfig configures per-node timeouts and exponential backoff, and requestInput(...) suspends/rehydrates graphs for human review. Runner.runLive executes full graphs over one LiveRequestQueue with AgentMode (SINGLE_TURN, TASK, CHAT) and streaming @Tool Flow functions, paired with Dev UI graph rendering and OpenTelemetry invoke_workflow / invoke_node spans.',
+    category: 'Agentic Engineering & Security',
+    tag: 'ADK Kotlin 2.0',
+    modelBadge: 'ADK Kotlin 2.0',
+    impactScore: '9.5 / 10',
+    date: '2026-12-09T15:30:00Z',
+    sourceLabel: 'Google Developers Blog & GitHub google/adk-kotlin v2.0.0 (Dec 9, 2026)',
+    sourceUrl: 'https://developers.googleblog.com/announcing-adk-for-kotlin-20-graph-based-workflows-and-production-ready-agents-for-the-jvm/',
+    groundedBy: 'Official Google Developers Blog (Dec 9, 2026) + GitHub google/adk-kotlin v2.0.0',
+  },
+  {
+    id: 'pulse-okf-v0-3-apache-ossie-semantic-metrics',
+    title: 'Google Cloud Details Open Knowledge Format (OKF) v0.3 + Apache Ossie to Prevent Agent Metric Drift',
+    tldr: 'Published December 9, 2026 (17:00 UTC): Google Cloud publishes its first Open Knowledge Format (OKF v0.3) use-case guide pairing Markdown concepts with Apache Ossie semantic models—pinning SHA-256 model versions and #kind:name fragments in Stage 1 and declaring exhaustive approved query-surface dimensions in Stage 2 so agents cannot invent bad SQL joins or expose restricted fields.',
+    summary:
+      'Published December 9, 2026 (17:00 UTC) on the official Google Cloud Blog by BigQuery and Data Analytics Tech Leads Amir Hormati and Sam McVeety: introduces the first OKF v0.3 use-case blueprint (usecases/ossie/) pairing Open Knowledge Format Markdown concepts with Apache Ossie (formerly OSI) vendor-neutral semantic models. Separates business knowledge into business context, described metrics, and modeled metrics, then prevents LLM SQL hallucination in two incremental stages: Stage 1 pins semantic_model paths and SHA-256 semantic_model_version hashes with #kind:name references (flagging drift if the model changes and enforcing privacy policies like PRV-4); Stage 2 adds an exhaustive approved query surface (dimensions and default_time_dimension) so invalid granularities—such as requesting quarterly Net Revenue Retention by fiscal month—or restricted columns like employee.full_name are deterministically refused with a documented explanation.',
+    category: 'Google Cloud & Enterprise',
+    tag: 'OKF v0.3 + Ossie',
+    modelBadge: 'OKF + Apache Ossie',
+    impactScore: '9.0 / 10',
+    date: '2026-12-09T17:00:00Z',
+    sourceLabel: 'Google Cloud Blog: OKF Concepts & Apache Ossie (Dec 9, 2026)',
+    sourceUrl: 'https://cloud.google.com/blog/products/data-analytics/using-okf-with-apache-ossie-to-model-business-metrics/',
+    groundedBy: 'Official Google Cloud Data Analytics Blog (2026-12-09T17:00:00Z)',
+  },
+  {
+    id: 'pulse-genaimil-year-one-and-notebook-reports',
+    title: 'Google Marks Year One of Gemini on GenAI.mil (1.7M+ Active Users, 600K+ Agents) & Adds Gemini Notebook Admin Reports',
+    tldr: 'Published December 9, 2026: Google Cloud Public Sector details year one of GenAI.mil across 3M DoW personnel (1.7M+ active users, 600,000+ custom Gemini agents, ~300M queries, and 30,000+ Gemini Notebooks in week one on FedRAMP High/IL5), while Google Workspace Updates adds org-level and user-level Gemini Notebook usage metrics to the Admin console and Reports API.',
+    summary:
+      'Published December 9, 2026 across the Google Cloud Public Sector Blog (one-year-of-gemini-on-genaimil) and Google Workspace Updates (07:20 PST): details 12 months of production deployment on GenAI.mil—stood up in 54 days on FedRAMP High and IL5 infrastructure, now serving 1.7M+ active users who have built 600,000+ no-code Gemini agents, executed nearly 300M queries, and generated 30,000+ Gemini Notebooks in week one (compressing 9–12 month Army XVIII Airborne Corps planning packages to six weeks and 3–4 hour Navy SOWs to under 15 minutes). Simultaneously, Workspace Updates ships Org-level and User-level Gemini Notebook activity tables in the Admin console Gemini reports dashboard alongside Admin SDK Reports API (gemini_in_workspace_apps) and BigQuery log exports.',
+    category: 'Google Cloud & Enterprise',
+    tag: 'GenAI.mil & Admin Reports',
+    modelBadge: 'GenAI.mil + Notebook Admin',
+    impactScore: '8.9 / 10',
+    date: '2026-12-09T15:20:00Z',
+    sourceLabel: 'Google Cloud Public Sector Blog & Workspace Updates (Dec 9, 2026)',
+    sourceUrl: 'https://cloud.google.com/blog/topics/public-sector/one-year-of-gemini-on-genaimil/',
+    groundedBy: 'Official Google Cloud Blog (15:00 UTC) & Google Workspace Updates (07:20 PST) — Dec 9, 2026',
+  },
+  {
     id: 'pulse-gemini-api-cli-v0-7-0',
     title: 'Google Releases gemini-api-cli v0.7.0: gemini-api decide, Nano Banana 3 Default & Flags, cache_control: off & Guided auth login',
     tldr: 'Released December 9, 2026 (05:39 UTC): Official Google CLI google-gemini/gemini-api-cli v0.7.0 adds gemini-api decide for POST /v1beta/decisions (default gemini-decision-1), promotes gemini-nano-banana-3 as the default image model with transparency, mask, SVG, and 8K flags, adds request-level cache_control (mode = off), and ships guided AI Studio auth login with fail-fast billing error hints.',
@@ -1601,6 +1680,85 @@ export const PULSE_INTELLIGENCE_FEED = [
     labLabel: 'Neon Studio [DEMO] →',
   },
   {
+    id: 'pulse-gemini-agent-minis-global-rollout',
+    title: 'Google Rolls Out Global Gemini Agent & “Minis” in Workspace, Multi-Model Perimeter (Claude & OpenAI) & 300+ MCP Connectors',
+    tldr: 'Announced December 9, 2026: Sundar Pichai, Thomas Kurian, and Workspace VPs launch global access to the Gemini agent optimized for Gemini 4 Neon (which crossed 100T tokens 50% faster), Preview Personal and Team Minis with dedicated corporate identities, admin opt-in for Claude Opus/Sonnet 5.5 and OpenAI (Preview next week), Knowledge Catalog grounding (~4x accuracy, -75% tokens), and 20+ partner plugins + 300+ MCP connectors.',
+    summary:
+      'Announced December 9, 2026 across the Official Google Blog (blog.google), Google Cloud Blog (whats-new-gemini-agent), Google Workspace Blog (introducing-the-gemini-agent-and-minis-in-google-workspace), and Partner Plugins Blog: expands the universal Gemini agent globally across Google Workspace (Business Standard/Plus inside apps + standalone web/mobile, Business Starter standalone, plus self-serve Team Standard 30-day free trial up to 5 seats and Team Premium with 5x usage). Introduces Personal Minis (employee-scoped short-lived tokens) and Team Minis (verified corporate identity in Google Cloud Identity with own Workspace account, email, Drive, Calendar, zero default private access, and live Docs cursor co-presence via @mentions, rolling out in Preview over 10 days), unified admin console (gemini.admin.google.com) with Entra ID and Okta federation, dynamic routing across Gemini 4 Neon/Argon/Hydrogen alongside admin opt-in for Anthropic Claude Opus 5.5 / Sonnet 5.5 today and OpenAI models in Preview next week, Knowledge Catalog default grounding (nearly 4x higher accuracy, up to 33% lower latency, up to 75% fewer tokens) with zero-copy Databricks/Snowflake querying, and 20+ validated partner plugins (including Salesforce Geminiforce) plus 300+ MCP connectors. Sundar Pichai also disclosed Antigravity DAUs up >60%, Google engineers seeing +35% code submissions and -30% rollbacks over 4 weeks on Gemini 4, nearly 90% Fortune 100 adoption, and >100M knowledge-work seats sold.',
+    category: 'Google Workspace & Gemini',
+    tag: 'Global Flagship Launch',
+    modelBadge: 'Gemini Agent & Minis',
+    impactScore: '9.9 / 10',
+    date: '2026-12-09T17:00:00Z',
+    sourceLabel: 'Official Google Blog, Cloud Blog & Workspace Blog (Dec 9, 2026)',
+    sourceUrl: 'https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion',
+    groundedBy: 'Official Google Blog (Sundar Pichai), Google Cloud Blog (Thomas Kurian), Workspace Blog & Partner Plugins Blog (Dec 9, 2026)',
+    seriesUrl: '/series/gemini-agent-minis-global/part-1-what-changed-gemini-agent-minis.html',
+    seriesLabel: '3-Part Series →',
+    labUrl: '/labs/gemini-agent-minis-studio.html',
+    labLabel: 'Agent & Minis Studio [DEMO] →',
+  },
+  {
+    id: 'pulse-gemini-platform-sandboxes-governance-ga',
+    title: 'Google Cloud Ships Agent Sandbox GA (BYOC, Computer Use, Snapshot API, Shell), Semantic Governance, Verify AI, AQuA & Deferred Scheduling',
+    tldr: 'Published December 9, 2026: Google Cloud graduates Agent Sandbox (gVisor micro-VMs with BYOC, browser Computer Use, Snapshot API, and Shell execution), Semantic Governance Policy, Verify AI API (5-level confidence + C2PA), Skills in Agent Registry, and Agent Anomaly Detection to GA, alongside Deferred Scheduling (up to 50% discount), fine-tuned Gemini 3.8 Flash at base rates, open-source AQuA, Harbor evals, and Agentic video processing (-90% tokens).',
+    summary:
+      'Published December 9, 2026 on the official Google Cloud Blog by Mike Clark (sharing-the-latest-updates-in-gemini-this-month): graduates five production platform pillars to General Availability—(1) Agent Sandbox GA providing isolated gVisor execution with Bring Your Own Container (BYOC), browser Computer Use, Snapshot API state pause/resume/fork, and attached-storage Shell execution (powering 8-hour analytics sandboxes at Talabat and ~1-second warm pools at Zyte); (2) Semantic Governance Policy GA for intent-based tool-call filtering at Agent Gateway (Carrier); (3) Verify AI API GA for single-call AI image detection and C2PA provenance with a 5-level confidence score (Fox Corporation); (4) Skills in Agent Registry GA; and (5) Agent Anomaly Detection GA blocking infinite loops, behavioral drift, and prompt injections. Also ships Deferred Scheduling (up to 50% off off-peak ADK/Interactions runs; 63% lower profile cost at raxIT Labs), near-real-time user-level Cloud Billing spend analytics, fine-tuned Gemini 3.8 Flash served at standard base rates, open-source Ambient Quality Agent (AQuA) trajectory root-cause clustering, Harbor containerized evaluations, and Agentic video processing cutting video input tokens by up to 90%.',
+    category: 'Gemini Enterprise & Interactions',
+    tag: 'Platform & Sandbox GA',
+    modelBadge: 'Agent Sandbox GA',
+    impactScore: '9.7 / 10',
+    date: '2026-12-09T16:30:00Z',
+    sourceLabel: 'Google Cloud Blog: Gemini Platform Updates (Dec 9, 2026)',
+    sourceUrl: 'https://cloud.google.com/blog/products/ai-machine-learning/sharing-the-latest-updates-in-gemini-this-month',
+    groundedBy: 'Official Google Cloud Blog — Mike Clark (Dec 9, 2026)',
+  },
+  {
+    id: 'pulse-adk-kotlin-v2-0-graph-workflows',
+    title: 'Google Announces ADK for Kotlin 2.0: Graph-Based Coroutine Workflows, ClassifierNode, Live Flows & OpenTelemetry',
+    tldr: 'Announced December 9, 2026: Google launches Agent Development Kit (ADK) for Kotlin 2.0 (google/adk-kotlin v2.0.0) for JVM and Android, unifying LlmAgent and Workflow under Node, adding typed node<In, Out> lambdas, ClassifierNode (Choice/Binary), JoinNode parallel fan-out/fan-in, NodeConfig retries, requestInput(...) HITL checkpoints, Runner.runLive real-time streaming workflows, and OpenTelemetry tracing.',
+    summary:
+      'Published December 9, 2026 on the official Google Developers Blog by Guillaume Laforge alongside GitHub release google/adk-kotlin v2.0.0: introduces deterministic graph-based workflows via both fluent and infix Kotlin DSLs (and Java Workflow.builder() / FunctionNodes). Both LlmAgent and nested Workflow extend Node, node<In, Out> passes typed schemas directly between steps without session-state shuttling, ClassifierNode provides Choice and probability-thresholded Binary routing, JoinNode synchronizes concurrent branches and loops, NodeConfig configures per-node timeouts and exponential backoff, and requestInput(...) suspends/rehydrates graphs for human review. Runner.runLive executes full graphs over one LiveRequestQueue with AgentMode (SINGLE_TURN, TASK, CHAT) and streaming @Tool Flow functions, paired with Dev UI graph rendering and OpenTelemetry invoke_workflow / invoke_node spans.',
+    category: 'Agentic Engineering & Security',
+    tag: 'ADK Kotlin 2.0',
+    modelBadge: 'ADK Kotlin 2.0',
+    impactScore: '9.5 / 10',
+    date: '2026-12-09T15:30:00Z',
+    sourceLabel: 'Google Developers Blog & GitHub google/adk-kotlin v2.0.0 (Dec 9, 2026)',
+    sourceUrl: 'https://developers.googleblog.com/announcing-adk-for-kotlin-20-graph-based-workflows-and-production-ready-agents-for-the-jvm/',
+    groundedBy: 'Official Google Developers Blog (Dec 9, 2026) + GitHub google/adk-kotlin v2.0.0',
+  },
+  {
+    id: 'pulse-okf-v0-3-apache-ossie-semantic-metrics',
+    title: 'Google Cloud Details Open Knowledge Format (OKF) v0.3 + Apache Ossie to Prevent Agent Metric Drift',
+    tldr: 'Published December 9, 2026 (17:00 UTC): Google Cloud publishes its first Open Knowledge Format (OKF v0.3) use-case guide pairing Markdown concepts with Apache Ossie semantic models—pinning SHA-256 model versions and #kind:name fragments in Stage 1 and declaring exhaustive approved query-surface dimensions in Stage 2 so agents cannot invent bad SQL joins or expose restricted fields.',
+    summary:
+      'Published December 9, 2026 (17:00 UTC) on the official Google Cloud Blog by BigQuery and Data Analytics Tech Leads Amir Hormati and Sam McVeety: introduces the first OKF v0.3 use-case blueprint (usecases/ossie/) pairing Open Knowledge Format Markdown concepts with Apache Ossie (formerly OSI) vendor-neutral semantic models. Separates business knowledge into business context, described metrics, and modeled metrics, then prevents LLM SQL hallucination in two incremental stages: Stage 1 pins semantic_model paths and SHA-256 semantic_model_version hashes with #kind:name references (flagging drift if the model changes and enforcing privacy policies like PRV-4); Stage 2 adds an exhaustive approved query surface (dimensions and default_time_dimension) so invalid granularities—such as requesting quarterly Net Revenue Retention by fiscal month—or restricted columns like employee.full_name are deterministically refused with a documented explanation.',
+    category: 'Google Cloud & Enterprise',
+    tag: 'OKF v0.3 + Ossie',
+    modelBadge: 'OKF + Apache Ossie',
+    impactScore: '9.0 / 10',
+    date: '2026-12-09T17:00:00Z',
+    sourceLabel: 'Google Cloud Blog: OKF Concepts & Apache Ossie (Dec 9, 2026)',
+    sourceUrl: 'https://cloud.google.com/blog/products/data-analytics/using-okf-with-apache-ossie-to-model-business-metrics/',
+    groundedBy: 'Official Google Cloud Data Analytics Blog (2026-12-09T17:00:00Z)',
+  },
+  {
+    id: 'pulse-genaimil-year-one-and-notebook-reports',
+    title: 'Google Marks Year One of Gemini on GenAI.mil (1.7M+ Active Users, 600K+ Agents) & Adds Gemini Notebook Admin Reports',
+    tldr: 'Published December 9, 2026: Google Cloud Public Sector details year one of GenAI.mil across 3M DoW personnel (1.7M+ active users, 600,000+ custom Gemini agents, ~300M queries, and 30,000+ Gemini Notebooks in week one on FedRAMP High/IL5), while Google Workspace Updates adds org-level and user-level Gemini Notebook usage metrics to the Admin console and Reports API.',
+    summary:
+      'Published December 9, 2026 across the Google Cloud Public Sector Blog (one-year-of-gemini-on-genaimil) and Google Workspace Updates (07:20 PST): details 12 months of production deployment on GenAI.mil—stood up in 54 days on FedRAMP High and IL5 infrastructure, now serving 1.7M+ active users who have built 600,000+ no-code Gemini agents, executed nearly 300M queries, and generated 30,000+ Gemini Notebooks in week one (compressing 9–12 month Army XVIII Airborne Corps planning packages to six weeks and 3–4 hour Navy SOWs to under 15 minutes). Simultaneously, Workspace Updates ships Org-level and User-level Gemini Notebook activity tables in the Admin console Gemini reports dashboard alongside Admin SDK Reports API (gemini_in_workspace_apps) and BigQuery log exports.',
+    category: 'Google Cloud & Enterprise',
+    tag: 'GenAI.mil & Admin Reports',
+    modelBadge: 'GenAI.mil + Notebook Admin',
+    impactScore: '8.9 / 10',
+    date: '2026-12-09T15:20:00Z',
+    sourceLabel: 'Google Cloud Public Sector Blog & Workspace Updates (Dec 9, 2026)',
+    sourceUrl: 'https://cloud.google.com/blog/topics/public-sector/one-year-of-gemini-on-genaimil/',
+    groundedBy: 'Official Google Cloud Blog (15:00 UTC) & Google Workspace Updates (07:20 PST) — Dec 9, 2026',
+  },
+  {
     id: 'pulse-gemini-api-cli-v0-7-0',
     title: 'Google Releases gemini-api-cli v0.7.0: gemini-api decide, Nano Banana 3 Default & Flags, cache_control: off & Guided auth login',
     tldr: 'Released December 9, 2026 (05:39 UTC): Official Google CLI google-gemini/gemini-api-cli v0.7.0 adds gemini-api decide for POST /v1beta/decisions (default gemini-decision-1), promotes gemini-nano-banana-3 as the default image model with transparency, mask, SVG, and 8K flags, adds request-level cache_control (mode = off), and ships guided AI Studio auth login with fail-fast billing error hints.',
@@ -1716,6 +1874,85 @@ export const PULSE_INTELLIGENCE_FEED = [
     seriesLabel: 'SDK v3.6.1 Blueprint →',
     labUrl: '/labs/gemini-4-neon-studio.html',
     labLabel: 'Neon Studio [DEMO] →',
+  },
+  {
+    id: 'pulse-gemini-agent-minis-global-rollout',
+    title: 'Google Rolls Out Global Gemini Agent & “Minis” in Workspace, Multi-Model Perimeter (Claude & OpenAI) & 300+ MCP Connectors',
+    tldr: 'Announced December 9, 2026: Sundar Pichai, Thomas Kurian, and Workspace VPs launch global access to the Gemini agent optimized for Gemini 4 Neon (which crossed 100T tokens 50% faster), Preview Personal and Team Minis with dedicated corporate identities, admin opt-in for Claude Opus/Sonnet 5.5 and OpenAI (Preview next week), Knowledge Catalog grounding (~4x accuracy, -75% tokens), and 20+ partner plugins + 300+ MCP connectors.',
+    summary:
+      'Announced December 9, 2026 across the Official Google Blog (blog.google), Google Cloud Blog (whats-new-gemini-agent), Google Workspace Blog (introducing-the-gemini-agent-and-minis-in-google-workspace), and Partner Plugins Blog: expands the universal Gemini agent globally across Google Workspace (Business Standard/Plus inside apps + standalone web/mobile, Business Starter standalone, plus self-serve Team Standard 30-day free trial up to 5 seats and Team Premium with 5x usage). Introduces Personal Minis (employee-scoped short-lived tokens) and Team Minis (verified corporate identity in Google Cloud Identity with own Workspace account, email, Drive, Calendar, zero default private access, and live Docs cursor co-presence via @mentions, rolling out in Preview over 10 days), unified admin console (gemini.admin.google.com) with Entra ID and Okta federation, dynamic routing across Gemini 4 Neon/Argon/Hydrogen alongside admin opt-in for Anthropic Claude Opus 5.5 / Sonnet 5.5 today and OpenAI models in Preview next week, Knowledge Catalog default grounding (nearly 4x higher accuracy, up to 33% lower latency, up to 75% fewer tokens) with zero-copy Databricks/Snowflake querying, and 20+ validated partner plugins (including Salesforce Geminiforce) plus 300+ MCP connectors. Sundar Pichai also disclosed Antigravity DAUs up >60%, Google engineers seeing +35% code submissions and -30% rollbacks over 4 weeks on Gemini 4, nearly 90% Fortune 100 adoption, and >100M knowledge-work seats sold.',
+    category: 'Google Workspace & Gemini',
+    tag: 'Global Flagship Launch',
+    modelBadge: 'Gemini Agent & Minis',
+    impactScore: '9.9 / 10',
+    date: '2026-12-09T17:00:00Z',
+    sourceLabel: 'Official Google Blog, Cloud Blog & Workspace Blog (Dec 9, 2026)',
+    sourceUrl: 'https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion',
+    groundedBy: 'Official Google Blog (Sundar Pichai), Google Cloud Blog (Thomas Kurian), Workspace Blog & Partner Plugins Blog (Dec 9, 2026)',
+    seriesUrl: '/series/gemini-agent-minis-global/part-1-what-changed-gemini-agent-minis.html',
+    seriesLabel: '3-Part Series →',
+    labUrl: '/labs/gemini-agent-minis-studio.html',
+    labLabel: 'Agent & Minis Studio [DEMO] →',
+  },
+  {
+    id: 'pulse-gemini-platform-sandboxes-governance-ga',
+    title: 'Google Cloud Ships Agent Sandbox GA (BYOC, Computer Use, Snapshot API, Shell), Semantic Governance, Verify AI, AQuA & Deferred Scheduling',
+    tldr: 'Published December 9, 2026: Google Cloud graduates Agent Sandbox (gVisor micro-VMs with BYOC, browser Computer Use, Snapshot API, and Shell execution), Semantic Governance Policy, Verify AI API (5-level confidence + C2PA), Skills in Agent Registry, and Agent Anomaly Detection to GA, alongside Deferred Scheduling (up to 50% discount), fine-tuned Gemini 3.8 Flash at base rates, open-source AQuA, Harbor evals, and Agentic video processing (-90% tokens).',
+    summary:
+      'Published December 9, 2026 on the official Google Cloud Blog by Mike Clark (sharing-the-latest-updates-in-gemini-this-month): graduates five production platform pillars to General Availability—(1) Agent Sandbox GA providing isolated gVisor execution with Bring Your Own Container (BYOC), browser Computer Use, Snapshot API state pause/resume/fork, and attached-storage Shell execution (powering 8-hour analytics sandboxes at Talabat and ~1-second warm pools at Zyte); (2) Semantic Governance Policy GA for intent-based tool-call filtering at Agent Gateway (Carrier); (3) Verify AI API GA for single-call AI image detection and C2PA provenance with a 5-level confidence score (Fox Corporation); (4) Skills in Agent Registry GA; and (5) Agent Anomaly Detection GA blocking infinite loops, behavioral drift, and prompt injections. Also ships Deferred Scheduling (up to 50% off off-peak ADK/Interactions runs; 63% lower profile cost at raxIT Labs), near-real-time user-level Cloud Billing spend analytics, fine-tuned Gemini 3.8 Flash served at standard base rates, open-source Ambient Quality Agent (AQuA) trajectory root-cause clustering, Harbor containerized evaluations, and Agentic video processing cutting video input tokens by up to 90%.',
+    category: 'Gemini Enterprise & Interactions',
+    tag: 'Platform & Sandbox GA',
+    modelBadge: 'Agent Sandbox GA',
+    impactScore: '9.7 / 10',
+    date: '2026-12-09T16:30:00Z',
+    sourceLabel: 'Google Cloud Blog: Gemini Platform Updates (Dec 9, 2026)',
+    sourceUrl: 'https://cloud.google.com/blog/products/ai-machine-learning/sharing-the-latest-updates-in-gemini-this-month',
+    groundedBy: 'Official Google Cloud Blog — Mike Clark (Dec 9, 2026)',
+  },
+  {
+    id: 'pulse-adk-kotlin-v2-0-graph-workflows',
+    title: 'Google Announces ADK for Kotlin 2.0: Graph-Based Coroutine Workflows, ClassifierNode, Live Flows & OpenTelemetry',
+    tldr: 'Announced December 9, 2026: Google launches Agent Development Kit (ADK) for Kotlin 2.0 (google/adk-kotlin v2.0.0) for JVM and Android, unifying LlmAgent and Workflow under Node, adding typed node<In, Out> lambdas, ClassifierNode (Choice/Binary), JoinNode parallel fan-out/fan-in, NodeConfig retries, requestInput(...) HITL checkpoints, Runner.runLive real-time streaming workflows, and OpenTelemetry tracing.',
+    summary:
+      'Published December 9, 2026 on the official Google Developers Blog by Guillaume Laforge alongside GitHub release google/adk-kotlin v2.0.0: introduces deterministic graph-based workflows via both fluent and infix Kotlin DSLs (and Java Workflow.builder() / FunctionNodes). Both LlmAgent and nested Workflow extend Node, node<In, Out> passes typed schemas directly between steps without session-state shuttling, ClassifierNode provides Choice and probability-thresholded Binary routing, JoinNode synchronizes concurrent branches and loops, NodeConfig configures per-node timeouts and exponential backoff, and requestInput(...) suspends/rehydrates graphs for human review. Runner.runLive executes full graphs over one LiveRequestQueue with AgentMode (SINGLE_TURN, TASK, CHAT) and streaming @Tool Flow functions, paired with Dev UI graph rendering and OpenTelemetry invoke_workflow / invoke_node spans.',
+    category: 'Agentic Engineering & Security',
+    tag: 'ADK Kotlin 2.0',
+    modelBadge: 'ADK Kotlin 2.0',
+    impactScore: '9.5 / 10',
+    date: '2026-12-09T15:30:00Z',
+    sourceLabel: 'Google Developers Blog & GitHub google/adk-kotlin v2.0.0 (Dec 9, 2026)',
+    sourceUrl: 'https://developers.googleblog.com/announcing-adk-for-kotlin-20-graph-based-workflows-and-production-ready-agents-for-the-jvm/',
+    groundedBy: 'Official Google Developers Blog (Dec 9, 2026) + GitHub google/adk-kotlin v2.0.0',
+  },
+  {
+    id: 'pulse-okf-v0-3-apache-ossie-semantic-metrics',
+    title: 'Google Cloud Details Open Knowledge Format (OKF) v0.3 + Apache Ossie to Prevent Agent Metric Drift',
+    tldr: 'Published December 9, 2026 (17:00 UTC): Google Cloud publishes its first Open Knowledge Format (OKF v0.3) use-case guide pairing Markdown concepts with Apache Ossie semantic models—pinning SHA-256 model versions and #kind:name fragments in Stage 1 and declaring exhaustive approved query-surface dimensions in Stage 2 so agents cannot invent bad SQL joins or expose restricted fields.',
+    summary:
+      'Published December 9, 2026 (17:00 UTC) on the official Google Cloud Blog by BigQuery and Data Analytics Tech Leads Amir Hormati and Sam McVeety: introduces the first OKF v0.3 use-case blueprint (usecases/ossie/) pairing Open Knowledge Format Markdown concepts with Apache Ossie (formerly OSI) vendor-neutral semantic models. Separates business knowledge into business context, described metrics, and modeled metrics, then prevents LLM SQL hallucination in two incremental stages: Stage 1 pins semantic_model paths and SHA-256 semantic_model_version hashes with #kind:name references (flagging drift if the model changes and enforcing privacy policies like PRV-4); Stage 2 adds an exhaustive approved query surface (dimensions and default_time_dimension) so invalid granularities—such as requesting quarterly Net Revenue Retention by fiscal month—or restricted columns like employee.full_name are deterministically refused with a documented explanation.',
+    category: 'Google Cloud & Enterprise',
+    tag: 'OKF v0.3 + Ossie',
+    modelBadge: 'OKF + Apache Ossie',
+    impactScore: '9.0 / 10',
+    date: '2026-12-09T17:00:00Z',
+    sourceLabel: 'Google Cloud Blog: OKF Concepts & Apache Ossie (Dec 9, 2026)',
+    sourceUrl: 'https://cloud.google.com/blog/products/data-analytics/using-okf-with-apache-ossie-to-model-business-metrics/',
+    groundedBy: 'Official Google Cloud Data Analytics Blog (2026-12-09T17:00:00Z)',
+  },
+  {
+    id: 'pulse-genaimil-year-one-and-notebook-reports',
+    title: 'Google Marks Year One of Gemini on GenAI.mil (1.7M+ Active Users, 600K+ Agents) & Adds Gemini Notebook Admin Reports',
+    tldr: 'Published December 9, 2026: Google Cloud Public Sector details year one of GenAI.mil across 3M DoW personnel (1.7M+ active users, 600,000+ custom Gemini agents, ~300M queries, and 30,000+ Gemini Notebooks in week one on FedRAMP High/IL5), while Google Workspace Updates adds org-level and user-level Gemini Notebook usage metrics to the Admin console and Reports API.',
+    summary:
+      'Published December 9, 2026 across the Google Cloud Public Sector Blog (one-year-of-gemini-on-genaimil) and Google Workspace Updates (07:20 PST): details 12 months of production deployment on GenAI.mil—stood up in 54 days on FedRAMP High and IL5 infrastructure, now serving 1.7M+ active users who have built 600,000+ no-code Gemini agents, executed nearly 300M queries, and generated 30,000+ Gemini Notebooks in week one (compressing 9–12 month Army XVIII Airborne Corps planning packages to six weeks and 3–4 hour Navy SOWs to under 15 minutes). Simultaneously, Workspace Updates ships Org-level and User-level Gemini Notebook activity tables in the Admin console Gemini reports dashboard alongside Admin SDK Reports API (gemini_in_workspace_apps) and BigQuery log exports.',
+    category: 'Google Cloud & Enterprise',
+    tag: 'GenAI.mil & Admin Reports',
+    modelBadge: 'GenAI.mil + Notebook Admin',
+    impactScore: '8.9 / 10',
+    date: '2026-12-09T15:20:00Z',
+    sourceLabel: 'Google Cloud Public Sector Blog & Workspace Updates (Dec 9, 2026)',
+    sourceUrl: 'https://cloud.google.com/blog/topics/public-sector/one-year-of-gemini-on-genaimil/',
+    groundedBy: 'Official Google Cloud Blog (15:00 UTC) & Google Workspace Updates (07:20 PST) — Dec 9, 2026',
   },
   {
     id: 'pulse-gemini-api-cli-v0-7-0',
@@ -3047,6 +3284,45 @@ export const GEMINI_MODEL_MATRIX = [
 ];
 
 export const STUDIO_LAB_BLUEPRINTS = [
+  {
+    id: 'lab-gemini-agent-minis-studio',
+    title: 'Gemini Agent, Minis & Agent Sandbox GA Studio [SIMULATED DEMO]',
+    badge: 'Dec 9, 2026 Global Rollout',
+    model: 'gemini-4-neon',
+    href: '/labs/gemini-agent-minis-studio.html',
+    description:
+      'Interactive workbench modeling Google’s December 9, 2026 global Gemini agent rollout: compare Personal vs. Team Minis corporate identity boundaries, simulate dynamic routing across Gemini 4 Neon/Argon/Hydrogen alongside Claude Opus 5.5 and OpenAI Preview, inspect Knowledge Catalog ~4x accuracy / -75% token savings, and trace gVisor Agent Sandbox GA isolation.',
+    prompt:
+      'Simulate Team Mini least-privilege onboarding, Gmail AI Inbox HITL approval gates, Knowledge Catalog grounding, and gVisor Agent Sandbox BYOC execution.',
+    tsCode: `import { GoogleGenAI } from "@google/genai";
+
+// Model dynamic routing & grounded agent orchestration via @google/genai v3.8.0
+const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
+
+const brief = await ai.interactions.create({
+  model: "gemini-4-neon",
+  system_instruction: "Inherit caller RBAC; stage external outreach for explicit human approval.",
+  input: "Summarize Q4 Databricks renewal risks and draft a Slides executive overview.",
+  tools: [{ type: "google_search" }],
+});
+console.log(brief.output_text);`,
+    pyCode: `from google import genai
+
+client = genai.Client(http_options={"api_version": "v1beta"})
+
+interaction = client.interactions.create(
+    model="gemini-4-neon",
+    system_instruction="Enforce Knowledge Catalog definitions; never expose private drafts.",
+    input="Audit vendor invoice discrepancies and prepare a Sheets tracker for team review.",
+)
+print(interaction.output_text)`,
+    simulatedSteps: [
+      'Dual-Agent Identity -> Separates user-scoped Personal Minis from Team Minis (own Workspace account, zero default private access)',
+      'Multi-Model Perimeter -> Optimized for Gemini 4 Neon w/ Argon & Hydrogen routing; opt-in Claude Opus/Sonnet 5.5 + OpenAI Preview',
+      'Agentic Data Cloud -> Knowledge Catalog (~4x accuracy, -75% tokens) + zero-copy Databricks/Snowflake querying + 300+ MCP connectors',
+      'Agent Sandbox GA -> Ephemeral gVisor micro-VMs (BYOC, Computer Use, Snapshot API, Shell) + Semantic Governance, Verify AI & AQuA',
+    ],
+  },
   {
     id: 'lab-gemini-api-cli-v0-7-studio',
     title: 'gemini-api-cli v0.7.0 Decisions, Nano Banana 3 & Cache Studio [SIMULATED DEMO]',
@@ -5516,6 +5792,25 @@ video_turn = client.interactions.create(
 ];
 
 export const INITIAL_SHOWCASE_PROJECTS = [
+  {
+    id: 'showcase-gemini-agent-minis-studio',
+    name: 'Gemini Agent, Minis & Agent Sandbox GA Studio [SIMULATED DEMO]',
+    creator: 'GeminiPulse Labs (Built with Google Gemini 4 Argon)',
+    provenanceBadge: 'Gemini Labs Original',
+    authorUid: 'system-gemini-4-argon',
+    category: 'Tools & Labs',
+    tagline:
+      'Interactive workbench modeling Google’s December 9, 2026 global Gemini agent rollout: simulate Team vs. Personal Minis identity boundaries, multi-model routing (Neon, Claude Opus 5.5, OpenAI Preview), Knowledge Catalog token reductions, and gVisor Agent Sandbox GA.',
+    models: ['gemini-4-neon', 'gemini-4-argon', 'gemini-4-hydrogen'],
+    architectureHighlight:
+      'Gemini Labs Original (/labs/gemini-agent-minis-studio.html): [SIMULATED DEMO] Models Team Mini corporate identity isolation, Gmail AI Inbox HITL gates, 300+ MCP connectors, and Agent Sandbox GA primitives.',
+    url: '/labs/gemini-agent-minis-studio.html',
+    upvotes: 1,
+    verifiedByGemini: true,
+    featured: true,
+    status: 'published',
+    createdAt: '2026-12-09T17:00:00Z',
+  },
   {
     id: 'showcase-gemini-api-cli-v0-7-studio',
     name: 'gemini-api-cli v0.7.0 Decisions, Nano Banana 3 & Cache Studio [SIMULATED DEMO]',

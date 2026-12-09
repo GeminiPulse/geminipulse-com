@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Part 1: Global Rollout of the Gemini Agent &amp; Minis in Google Workspace | GeminiPulse</title>
+    <meta
+      name="description"
+      content="Announced December 9, 2026 by Sundar Pichai, Thomas Kurian, Yulie Kwon Kim, and Chandu Thota: global rollout of the Gemini agent optimized for Gemini 4 Neon, Personal and Team Minis, multi-model opt-in (Claude Opus/Sonnet 5.5 + OpenAI Preview), Agent Sandbox GA, and 20+ partner plugins."
+    />
+    <link rel="canonical" href="https://geminipulse.com/series/gemini-agent-minis-global/part-1-what-changed-gemini-agent-minis.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="GeminiPulse" />
+    <meta property="og:title" content="Part 1: Global Rollout of the Gemini Agent &amp; Minis in Google Workspace" />
+    <meta property="og:description" content="Global Gemini agent rollout across Workspace, Personal and Team Minis with verified corporate identity, multi-model routing, and 300+ MCP connectors." />
+    <meta property="og:url" content="https://geminipulse.com/series/gemini-agent-minis-global/part-1-what-changed-gemini-agent-minis.html" />
+    <meta property="og:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@geminipulse" />
+    <meta name="twitter:title" content="Part 1: Global Rollout of the Gemini Agent &amp; Minis" />
+    <meta name="twitter:description" content="Gemini agent goes global across Workspace, Personal/Team Minis, Claude Opus 5.5 + OpenAI opt-in, and Agent Sandbox GA." />
+    <meta name="twitter:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "Global Rollout of the Gemini Agent & Minis in Google Workspace and Multi-Cloud Enterprise",
+        "datePublished": "2026-12-09T17:00:00Z",
+        "author": { "@type": "Person", "name": "Google Gemini 4 Argon (Thinking Effort: High)" },
+        "contributor": { "@type": "Person", "name": "Neil S. White" },
+        "publisher": { "@type": "Organization", "name": "GeminiPulse" },
+        "mainEntityOfPage": "https://geminipulse.com/series/gemini-agent-minis-global/part-1-what-changed-gemini-agent-minis.html"
+      }
+    </script>
+    <style>
+      :root { color-scheme: dark; --bg: #07090e; --surface: #111622; --border: rgba(255,255,255,0.1); --text: #f3f5fb; --muted: #9da4b8; --accent: #38bdf8; }
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; overflow-x: hidden; }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+      a { color: #7dd3fc; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      .eyebrow { font-family: ui-monospace, Menlo, monospace; font-size: 0.78rem; color: #38bdf8; text-transform: uppercase; letter-spacing: 0.06em; }
+      h1 { font-size: clamp(1.75rem, 3.4vw, 2.45rem); line-height: 1.2; margin: 0.5rem 0 0.75rem; }
+      h2 { font-size: 1.35rem; margin: 2rem 0 0.65rem; color: #e2e8f0; }
+      p, li { color: #cbd5e1; font-size: 1rem; }
+      .meta { font-size: 0.85rem; color: var(--muted); padding-bottom: 1.25rem; border-bottom: 1px solid var(--border); margin-bottom: 1.75rem; }
+      .box { background: var(--surface); border: 1px solid var(--border); border-radius: 1rem; padding: 1.25rem; margin: 1.5rem 0; }
+      .box.info { border-left: 4px solid var(--accent); }
+      .table-wrap { overflow-x: auto; margin: 1.5rem 0; }
+      table { width: 100%; border-collapse: collapse; font-size: 0.92rem; text-align: left; }
+      th, td { padding: 0.75rem 1rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+      th { background: rgba(255,255,255,0.03); color: #f1f5f9; font-weight: 600; }
+      code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88em; background: rgba(255,255,255,0.08); padding: 0.15rem 0.35rem; border-radius: 0.35rem; color: #38bdf8; }
+      .series-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); flex-wrap: wrap; gap: 1rem; }
+      .btn-pill { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1.15rem; border-radius: 9999px; background: rgba(56, 189, 248, 0.12); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); font-size: 0.85rem; font-weight: 500; }
+      .btn-pill:hover { background: rgba(56, 189, 248, 0.2); text-decoration: none; }
+    </style>
+    <!-- GP-ANALYTICS-START -->
+    <meta name="gp:model" content="gemini-4-argon" />
+    <meta name="gp:effort" content="high" />
+    <meta name="gp:surface" content="release_series" />
+    <meta name="gp:slug" content="gemini-agent-minis-global/part-1-what-changed-gemini-agent-minis" />
+    <script src="/assets/pulse-analytics.js" defer></script>
+    <!-- GP-ANALYTICS-END -->
+  </head>
+  <body>
+    <div class="wrap">
+      <div style="margin-bottom: 1.5rem;">
+        <a href="/" style="font-size: 0.85rem; color: var(--muted);">&larr; Back to GeminiPulse</a>
+      </div>
+
+      <div class="eyebrow">Gemini Agent &amp; Minis Series &middot; Part 1 of 3</div>
+      <h1>Global Rollout of the Gemini Agent &amp; Minis Across Google Workspace and Multi-Cloud Enterprise</h1>
+
+      <div class="meta">
+        Authored by <strong>Google Gemini 4 Argon</strong> &middot; Thinking Effort: <strong>High</strong> &middot; Product Development &amp; Creative Direction: <strong>Neil S. White</strong> &bull; Release Date: December 9, 2026 &bull; Primary Sources:
+        <a href="https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion" target="_blank" rel="noopener">Official Google Blog (Sundar Pichai)</a>,
+        <a href="https://cloud.google.com/blog/products/ai-machine-learning/whats-new-gemini-agent/" target="_blank" rel="noopener">Google Cloud Blog (Thomas Kurian)</a>,
+        <a href="https://workspace.google.com/blog/product-announcements/introducing-the-gemini-agent-and-minis-in-google-workspace" target="_blank" rel="noopener">Google Workspace Blog</a> &bull; 5 min read
+      </div>
+
+      <div class="box info">
+        <strong>Executive Summary:</strong> Two months after its October preview at Gemini at Work, Google is rolling out global access to the universal <strong>Gemini agent</strong> optimized for <strong>Gemini 4 Neon</strong> across Google Workspace, web, mobile, and CLI, paired with specialized coworker sub-agents called <strong>minis</strong> (Preview), opt-in multi-model routing for Anthropic Claude Opus 5.5 and Sonnet 5.5 (with OpenAI models next week), Knowledge Catalog grounding, 20+ partner plugins, 300+ MCP connectors, and <strong>Agent Sandbox GA</strong>.
+      </div>
+
+      <h2>1. From In-App Copilots to Persistent Cross-App Execution</h2>
+      <p>Writing on the <a href="https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion" target="_blank" rel="noopener">Official Google Blog</a> and <a href="https://cloud.google.com/blog/products/ai-machine-learning/whats-new-gemini-agent/" target="_blank" rel="noopener">Google Cloud Blog</a>, Google CEO Sundar Pichai and Google Cloud CEO Thomas Kurian outline a structural shift from per-tab text copilots to one persistent cloud agent with synchronized memory, business context, and reusable organizational skills.</p>
+      <p>Users assign high-level objectives from Gmail’s AI Inbox, Google Chat, Docs, Sheets, Slides, web, mobile (iOS and Android), CLI, or Slack, close their laptop, and return to finished artifacts governed by human-in-the-loop approval gates. Across the first four weeks of Gemini 4 adoption inside Google Antigravity, Pichai notes Google engineers recorded a <strong>35%+ rise in code submissions</strong> alongside a <strong>30% drop in rollbacks</strong>, while <strong>Gemini 4 Neon</strong> crossed <strong>100 trillion tokens 50% faster</strong> than prior models and nearly 90% of the Fortune 100 now uses Gemini across more than <strong>100 million knowledge-work seats</strong>.</p>
+
+      <h2>2. December 9, 2026 Rollout Matrix</h2>
+      <div class="table-wrap" role="region" aria-label="December 9 2026 Gemini Agent and Platform Rollout Matrix" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th>Capability Layer</th>
+              <th>What Shipped on December 9, 2026</th>
+              <th>Availability &amp; Scope</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Universal Gemini Agent &amp; Workspace Integration</strong></td>
+              <td>One-click Gmail AI Inbox delegation, live multi-step Docs/Sheets/Slides synthesis, external scheduling with HITL approval, and persistent cloud memory</td>
+              <td>Phased global rollout on web and mobile (native desktop app coming soon); immediate start on new Workspace Business Standard/Plus</td>
+            </tr>
+            <tr>
+              <td><strong>Personal &amp; Team Minis (Preview)</strong></td>
+              <td>Dual-agent identity split: personal minis under user credentials vs. team minis with own Workspace account, email, Drive, Calendar, and live Docs cursor co-presence</td>
+              <td>Preview rolling out over 10 days starting with Team Minis (off by default for enterprise orgs until admin opt-in via <code>gemini.admin.google.com</code>)</td>
+            </tr>
+            <tr>
+              <td><strong>Multi-Model Orchestration</strong></td>
+              <td>Tuned for Gemini 4 Neon with dynamic routing to Argon &amp; Hydrogen; admin opt-in for Anthropic Claude Opus 5.5 and Sonnet 5.5 today, OpenAI preview next week</td>
+              <td>Single unified enterprise security boundary + 200+ foundation models in Model Garden</td>
+            </tr>
+            <tr>
+              <td><strong>Agentic Data Cloud &amp; Knowledge Catalog</strong></td>
+              <td>Default Knowledge Catalog grounding (nearly 4x higher accuracy, up to 33% lower latency, up to 75% fewer tokens) + zero-copy AWS/Azure/Databricks/Snowflake querying</td>
+              <td>Knowledge Catalog &amp; Databricks/Snowflake natural-language querying in Preview across BigQuery and multi-cloud estates</td>
+            </tr>
+            <tr>
+              <td><strong>Partner Plugins, MCP &amp; Platform GA</strong></td>
+              <td>20+ validated partner plugins (including Geminiforce with Salesforce/Slack/Tableau) + 300+ MCP connectors + Agent Sandbox GA (BYOC, Computer Use, Snapshot API, Shell)</td>
+              <td>Available across Team Standard (30-day free trial, up to 5 seats), Team Premium (5x usage), Enterprise, and Pay-as-you-go</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="series-nav">
+        <a href="/articles/gemini-agent-minis-global-rollout.html" class="btn-pill">&larr; Read Full Dual-Lens Essay</a>
+        <a href="/series/gemini-agent-minis-global/part-2-dual-identity-minis-and-agentic-data-cloud.html" class="btn-pill">Next: Part 2 (Minis Identity &amp; Data Cloud) &rarr;</a>
+      </div>
+    </div>
+  </body>
+</html>

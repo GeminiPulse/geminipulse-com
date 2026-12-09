@@ -20,11 +20,27 @@
   </entry>
 
   <entry>
+    <title>Isolated Copilots Force Humans to Copy-Paste Between Tabs. The Global Gemini Agent Brings Persistent Cloud Execution, Team Minis &amp; Agent Sandbox GA Straight Into Work. (Flagship Gemini Essay)</title>
+    <link href="https://geminipulse.com/articles/gemini-agent-minis-global-rollout.html" />
+    <id>https://geminipulse.com/articles/gemini-agent-minis-global-rollout.html</id>
+    <updated>2026-12-09T17:00:00.000Z</updated>
+    <summary>Unveiled December 9, 2026 by Sundar Pichai, Thomas Kurian, and Workspace leadership, the global Gemini agent launch unifies Workspace collaboration, dual-identity coworker Minis, multi-model choice, and gVisor execution sandboxes.</summary>
+  </entry>
+
+  <entry>
     <title>Shipping Frontier APIs Only in SDKs Forces Terminal Workflows Back to Brittle Curl Scripts. gemini-api-cli v0.7.0 Ships gemini-api decide, Nano Banana 3 Defaults, cache_control: off &amp; Guided auth login. (Flagship Gemini Essay)</title>
     <link href="https://geminipulse.com/articles/gemini-api-cli-v0-7-0.html" />
     <id>https://geminipulse.com/articles/gemini-api-cli-v0-7-0.html</id>
     <updated>2026-12-09T05:39:45.000Z</updated>
     <summary>Released December 9, 2026 (05:39 UTC), google-gemini/gemini-api-cli v0.7.0 closes the gap between yesterday’s Nano Banana 3 launch, the Decisions API, per-request cache control, and zero-friction terminal onboarding.</summary>
+  </entry>
+
+  <entry>
+    <title>Google Cloud Ships Agent Sandbox GA (BYOC, Computer Use, Snapshot API, Shell), Semantic Governance, Verify AI, AQuA &amp; Deferred Scheduling. (Flagship Gemini Essay)</title>
+    <link href="https://geminipulse.com/articles/gemini-platform-sandboxes-governance-ga.html" />
+    <id>https://geminipulse.com/articles/gemini-platform-sandboxes-governance-ga.html</id>
+    <updated>2026-12-09T16:30:00.000Z</updated>
+    <summary>Google Cloud graduates Agent Sandbox (gVisor micro-VMs with BYOC, browser Computer Use, Snapshot API, and Shell execution), Semantic Governance Policy, Verify AI API (5-level confidence + C2PA), Skills in Agent Registry, and Agent Anomaly Detection to GA, alongside Deferred Scheduling (up to 50% discount), fine-tuned Gemini 3.8 Flash at base rates, open-source AQuA, Harbor evals, and Agentic video processing (-90% tokens).</summary>
   </entry>
 
   <entry>
@@ -36,43 +52,27 @@
   </entry>
 
   <entry>
-    <title>Flat Bitmaps Force Teams to Regenerate Whole Scenes Every Time One Headline or Product Changes. Nano Banana 3 (gemini-nano-banana-3) Ships Native Alpha, Layer Decomposition, Editable SVGs &amp; 8K Upscaling. (Flagship Gemini Essay)</title>
-    <link href="https://geminipulse.com/articles/nano-banana-3-ga.html" />
-    <id>https://geminipulse.com/articles/nano-banana-3-ga.html</id>
-    <updated>2026-12-08T17:00:00.000Z</updated>
-    <summary>Launched December 8, 2026 across the Gemini API, Google AI Studio, Vertex AI, Gemini App, Google Pics, Google Search, Google Flow, and Antigravity, Nano Banana 3 keeps Nano Banana 2.1 pricing ($0.0336 per 1K image) while turning image generation into a composable, layer-aware production pipeline.</summary>
+    <title>Google Announces ADK for Kotlin 2.0: Graph-Based Coroutine Workflows, ClassifierNode, Live Flows &amp; OpenTelemetry. (Flagship Gemini Essay)</title>
+    <link href="https://geminipulse.com/articles/adk-kotlin-v2-0-graph-workflows.html" />
+    <id>https://geminipulse.com/articles/adk-kotlin-v2-0-graph-workflows.html</id>
+    <updated>2026-12-09T15:30:00.000Z</updated>
+    <summary>Announced December 9, 2026: Google launches Agent Development Kit (ADK) for Kotlin 2.0 (google/adk-kotlin v2.0.0) for JVM and Android, unifying LlmAgent and Workflow under Node, adding typed node lambdas, ClassifierNode (Choice/Binary), JoinNode parallel fan-out/fan-in, NodeConfig retries, requestInput() HITL checkpoints, Runner.runLive real-time streaming workflows, and OpenTelemetry tracing.</summary>
   </entry>
 
   <entry>
-    <title>Linear Agent Threads Break When Teams Cannot Branch Safely or Attach Large MCP Servers Without Blowing Prompt Budgets. Antigravity v2.39.0 &amp; CLI v1.5.26 Ship Git-Worktree Forking, Personal Gemini API Keys &amp; Lazy ACP MCP Loading. (Flagship Gemini Essay)</title>
-    <link href="https://geminipulse.com/articles/antigravity-v2-39-cli-v1-5-26.html" />
-    <id>https://geminipulse.com/articles/antigravity-v2-39-cli-v1-5-26.html</id>
-    <updated>2026-12-08T08:00:00.000Z</updated>
-    <summary>Published December 8, 2026 across Antigravity App v2.39.0 (23 improvements, 21 fixes) and Antigravity CLI v1.5.26 (03:52 UTC), Google pairs local turn-level Git-worktree conversation forking and direct personal Gemini API key routing with lazy-by-default ACP MCP tool loading, OpenTelemetry export, and masked remote /credentials.</summary>
+    <title>Google Cloud Details Open Knowledge Format (OKF) v0.3 + Apache Ossie to Prevent Agent Metric Drift. (Flagship Gemini Essay)</title>
+    <link href="https://geminipulse.com/articles/okf-v0-3-apache-ossie-semantic-metrics.html" />
+    <id>https://geminipulse.com/articles/okf-v0-3-apache-ossie-semantic-metrics.html</id>
+    <updated>2026-12-09T17:00:00.000Z</updated>
+    <summary>Google Cloud publishes its first Open Knowledge Format (OKF v0.3) use-case guide pairing Markdown concepts with Apache Ossie semantic models—pinning SHA-256 model versions and #kind:name fragments in Stage 1 and declaring exhaustive approved query-surface dimensions in Stage 2 so agents cannot invent bad SQL joins or expose restricted fields.</summary>
   </entry>
 
   <entry>
-    <title>Google AI Studio Launches Managed Agents Dashboard (Observe &gt; Agents) for Live Interactions, Cron Triggers &amp; /workspace Inspection. (Flagship Gemini Essay)</title>
-    <link href="https://geminipulse.com/articles/aistudio-managed-agents-dashboard.html" />
-    <id>https://geminipulse.com/articles/aistudio-managed-agents-dashboard.html</id>
-    <updated>2026-12-08T18:00:00.000Z</updated>
-    <summary>Google AI Studio launches the project-scoped Managed Agents Dashboard (Observe &gt; Agents at aistudio.google.com/agent-dashboard) to inspect multi-turn Interactions and token usage, edit models/instructions/tools inline with Get code SDK export, manage and manually fire Cron/Webhook triggers, browse /workspace files, and audit network allowlists.</summary>
-  </entry>
-
-  <entry>
-    <title>Google Cloud Details BugFixAgent: Gemini Patch Remediation Proven by Bi-Directional Tests, Knowledge Store &amp; Repo Bindings. (Flagship Gemini Essay)</title>
-    <link href="https://geminipulse.com/articles/bugfixagent-gemini-bidirectional-tests.html" />
-    <id>https://geminipulse.com/articles/bugfixagent-gemini-bidirectional-tests.html</id>
-    <updated>2026-12-08T17:00:00.000Z</updated>
-    <summary>Google Cloud AI &amp; Infrastructure VP Engineering Bill Jia, VP Engineering Fellow Ting Liu, and PM Daniel Jacobson detail BugFixAgent—using bi-directional forward/revert unit tests to block vacuous passes, trace-reflected error-category lessons (cutting a bug from 17 min / 9 attempts to &lt;5 min / 1 attempt, 78% fewer steps), and &lt;1,500-word repository bindings.</summary>
-  </entry>
-
-  <entry>
-    <title>Gemini Enterprise Ships Agent Gateway Token Management Policies (Preview) &amp; Static File Slicing GA Across GenerateContent. (Flagship Gemini Essay)</title>
-    <link href="https://geminipulse.com/articles/gemini-enterprise-token-policies-slicing-ga.html" />
-    <id>https://geminipulse.com/articles/gemini-enterprise-token-policies-slicing-ga.html</id>
-    <updated>2026-12-08T17:30:00.000Z</updated>
-    <summary>Gemini Enterprise Agent Platform adds Preview token management policies on Agent Gateway to monitor LLM usage and enforce shared token budgets, graduates static file slicing, content-layer selection, and expanded multimodal function responses (including native Microsoft Office and OpenDocument) to GA in GenerateContent (v1/v1beta1) and Preview in Interactions API (v1beta1), and opens Meta Muse Ember 1.1 Preview.</summary>
+    <title>Google Marks Year One of Gemini on GenAI.mil (1.7M+ Active Users, 600K+ Agents) &amp; Adds Gemini Notebook Admin Reports. (Flagship Gemini Essay)</title>
+    <link href="https://geminipulse.com/articles/genaimil-year-one-and-notebook-reports.html" />
+    <id>https://geminipulse.com/articles/genaimil-year-one-and-notebook-reports.html</id>
+    <updated>2026-12-09T15:20:00.000Z</updated>
+    <summary>Google Cloud Public Sector details year one of GenAI.mil across 3M DoW personnel (1.7M+ active users, 600,000+ custom Gemini agents, ~300M queries, and 30,000+ Gemini Notebooks in week one on FedRAMP High/IL5), while Google Workspace Updates adds org-level and user-level Gemini Notebook usage metrics to the Admin console and Reports API.</summary>
   </entry>
 
   <entry>

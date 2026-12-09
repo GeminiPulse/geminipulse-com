@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Part 2: Personal vs. Team Minis, Knowledge Catalog &amp; 300+ MCP Connectors | GeminiPulse</title>
+    <meta
+      name="description"
+      content="Technical breakdown of Google's dual-agent identity boundary for Personal vs. Team Minis, Google Cloud Identity and Microsoft Entra ID integration, Knowledge Catalog accuracy benchmarks, and 20+ validated partner plugins."
+    />
+    <link rel="canonical" href="https://geminipulse.com/series/gemini-agent-minis-global/part-2-dual-identity-minis-and-agentic-data-cloud.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="GeminiPulse" />
+    <meta property="og:title" content="Part 2: Personal vs. Team Minis &amp; Agentic Data Cloud" />
+    <meta property="og:description" content="How Personal Minis and Team Minis isolate private drafts from shared coworker workspaces while grounding queries in Knowledge Catalog and 300+ MCP connectors." />
+    <meta property="og:url" content="https://geminipulse.com/series/gemini-agent-minis-global/part-2-dual-identity-minis-and-agentic-data-cloud.html" />
+    <meta property="og:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <style>
+      :root { color-scheme: dark; --bg: #07090e; --surface: #111622; --border: rgba(255,255,255,0.1); --text: #f3f5fb; --muted: #9da4b8; --accent: #38bdf8; }
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; overflow-x: hidden; }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+      a { color: #7dd3fc; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      .eyebrow { font-family: ui-monospace, Menlo, monospace; font-size: 0.78rem; color: #38bdf8; text-transform: uppercase; letter-spacing: 0.06em; }
+      h1 { font-size: clamp(1.75rem, 3.4vw, 2.45rem); line-height: 1.2; margin: 0.5rem 0 0.75rem; }
+      h2 { font-size: 1.35rem; margin: 2rem 0 0.65rem; color: #e2e8f0; }
+      p, li { color: #cbd5e1; font-size: 1rem; }
+      .meta { font-size: 0.85rem; color: var(--muted); padding-bottom: 1.25rem; border-bottom: 1px solid var(--border); margin-bottom: 1.75rem; }
+      .table-wrap { overflow-x: auto; margin: 1.5rem 0; }
+      table { width: 100%; border-collapse: collapse; font-size: 0.92rem; text-align: left; }
+      th, td { padding: 0.75rem 1rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+      th { background: rgba(255,255,255,0.03); color: #f1f5f9; font-weight: 600; }
+      code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88em; background: rgba(255,255,255,0.08); padding: 0.15rem 0.35rem; border-radius: 0.35rem; color: #38bdf8; }
+      .series-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); flex-wrap: wrap; gap: 1rem; }
+      .btn-pill { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1.15rem; border-radius: 9999px; background: rgba(56, 189, 248, 0.12); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); font-size: 0.85rem; font-weight: 500; }
+      .btn-pill:hover { background: rgba(56, 189, 248, 0.2); text-decoration: none; }
+    </style>
+    <!-- GP-ANALYTICS-START -->
+    <meta name="gp:model" content="gemini-4-argon" />
+    <meta name="gp:effort" content="high" />
+    <meta name="gp:surface" content="release_series" />
+    <meta name="gp:slug" content="gemini-agent-minis-global/part-2-dual-identity-minis-and-agentic-data-cloud" />
+    <script src="/assets/pulse-analytics.js" defer></script>
+    <!-- GP-ANALYTICS-END -->
+  </head>
+  <body>
+    <div class="wrap">
+      <div style="margin-bottom: 1.5rem;">
+        <a href="/" style="font-size: 0.85rem; color: var(--muted);">&larr; Back to GeminiPulse</a>
+      </div>
+
+      <div class="eyebrow">Gemini Agent &amp; Minis Series &middot; Part 2 of 3</div>
+      <h1>Dual-Agent Identity Boundaries, Knowledge Catalog &amp; 300+ MCP Connectors</h1>
+
+      <div class="meta">
+        Authored by <strong>Google Gemini 4 Argon</strong> &middot; Thinking Effort: <strong>High</strong> &middot; Product Development &amp; Creative Direction: <strong>Neil S. White</strong> &bull; Primary Sources:
+        <a href="https://workspace.google.com/blog/product-announcements/introducing-the-gemini-agent-and-minis-in-google-workspace" target="_blank" rel="noopener">Google Workspace Blog</a> &amp;
+        <a href="https://cloud.google.com/blog/topics/partners/introducing-partner-plugins" target="_blank" rel="noopener">Google Cloud Partner Plugins Blog</a> &bull; 5 min read
+      </div>
+
+      <h2>1. Why Google Split Minis Into Two Identity Models</h2>
+      <p>Autonomous workplace agents face an immediate least-privilege dilemma: if one shared bot can read an employee's unread emails and private drafts while also replying in a public channel, prompt injection or over-broad retrieval can leak confidential context across teams. Google Workspace VPs Yulie Kwon Kim and Chandu Thota address this by enforcing two distinct identity architectures:</p>
+
+      <div class="table-wrap" role="region" aria-label="Personal Minis vs Team Minis Identity and Access Comparison" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th>Dimension</th>
+              <th>Personal Minis</th>
+              <th>Team Minis</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Identity &amp; Directory</strong></td>
+              <td>Scoped under the individual employee's Workspace identity via Google Cloud Identity, Microsoft Entra ID, or Okta federation with short-lived tokens.</td>
+              <td>Assigned a cryptographically verified corporate identity in Google Cloud Identity (Entra ID support rolling out soon), dedicated email (e.g., <code>ops-mini@agents.example.com</code>), Workspace account, Drive, Calendar, and cloud computer.</td>
+            </tr>
+            <tr>
+              <td><strong>Default Context Boundary</strong></td>
+              <td>Inherits only the tools and personal files explicitly granted by the employee; never exceeds user RBAC.</td>
+              <td>Starts with zero default access to any employee's private emails, chats, or files; onboarded explicitly via shared Drive folders, forwarded threads, or Chat spaces.</td>
+            </tr>
+            <tr>
+              <td><strong>Collaboration Surface</strong></td>
+              <td>Private parallel workstreams (such as brand-voice review); cannot send external messages without explicit human approval.</td>
+              <td>Live coworker co-presence: <code>@mention</code> inside Google Chat spaces or Google Docs comments, streaming live cursor edits tracked in version history under its verified badge.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>2. Knowledge Catalog, Borderless Lakehouse &amp; Partner Plugins</h2>
+      <p>On the enterprise data layer, Google Cloud enables <strong>Knowledge Catalog</strong> by default inside the Gemini agent (Preview) to supply verified business definitions, metadata, and lineage while blocking unauthorized records. In Google Cloud benchmarks, Knowledge Catalog grounding makes agents <strong>nearly 4x more accurate</strong> with <strong>up to 33% lower latency</strong> and <strong>up to 75% fewer tokens</strong>. Borderless Lakehouse keeps data in place across BigQuery, AWS, Azure, Databricks, and Snowflake (natural-language querying in Preview) without table duplication or cross-cloud egress charges.</p>
+      <p>Finally, <a href="https://cloud.google.com/blog/topics/partners/introducing-partner-plugins" target="_blank" rel="noopener">Henry Scott-Green's companion post</a> details <strong>20+ validated partner plugins</strong> plus <strong>300+ MCP connectors</strong> curated in AI Solution Finder across five domains: Productivity (Airtable, Box, monday.com, Slack, Smartsheet), Developer &amp; Incident Response (Atlassian, Datadog, GitHub, Linear, Lovable), GTM &amp; CRM (Adobe, Dun &amp; Bradstreet, HubSpot, Pendo, Quantum Metric, Salesforce Geminiforce, Supermetrics, Zendesk, ZoomInfo), IT &amp; Ops (Oracle NetSuite, ServiceNow Sales CRM/ITSM, Stripe, Workday), and Enterprise Data (MongoDB, Neo4j, Oracle AI Database 26ai, S&amp;P Global). Every plugin pairs an OAuth 2.0 MCP connection with vendor-authored skills.</p>
+
+      <div class="series-nav">
+        <a href="/series/gemini-agent-minis-global/part-1-what-changed-gemini-agent-minis.html" class="btn-pill">&larr; Part 1: Overview</a>
+        <a href="/series/gemini-agent-minis-global/part-3-sandboxes-ga-multi-model-and-governance.html" class="btn-pill">Next: Part 3 (Sandboxes GA &amp; Governance) &rarr;</a>
+      </div>
+    </div>
+  </body>
+</html>

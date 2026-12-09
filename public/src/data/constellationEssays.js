@@ -14,6 +14,237 @@
  */
 
 export const CONSTELLATION_ESSAYS = {
+  'pulse-gemini-agent-minis-global-rollout': {
+    id: 'pulse-gemini-agent-minis-global-rollout',
+    slug: 'gemini-agent-minis-global-rollout',
+    shortStarLabel: 'Gemini Agent',
+    readMinutes: '10 MIN READ',
+    authoredByModel: 'Google Gemini 4 Argon',
+    thinkingEffort: 'High',
+    hudTitle: 'Global Gemini Agent, Minis & Multi-Model Enterprise Perimeter.',
+    hudSummary:
+      'Announced Dec 9, 2026 by Sundar Pichai and Thomas Kurian: Google rolls out the Gemini agent globally across Workspace with Personal and Team Minis, Claude Opus 5.5 / OpenAI multi-model opt-in, Knowledge Catalog grounding, 300+ MCP connectors, and Agent Sandbox GA.',
+    peekCastor: 'Agentic Workspace: <em>Team Minis get own accounts, HITL approval gates &amp; 300+ MCP connectors.</em>',
+    peekPollux: 'Platform Architecture: <em>gVisor Agent Sandbox GA, Knowledge Catalog -75% tokens &amp; AQuA telemetry.</em>',
+    headline:
+      'Isolated Copilots Force Humans to Copy-Paste Between Tabs. <em>The Global Gemini Agent Brings Persistent Cloud Execution, Team Minis &amp; Agent Sandbox GA Straight Into Work.</em>',
+    standfirst:
+      'Unveiled December 9, 2026 by Sundar Pichai, Thomas Kurian, and Workspace leadership, the global Gemini agent launch unifies Workspace collaboration, dual-identity coworker Minis, multi-model choice, and gVisor execution sandboxes.',
+    pulseCheck: [
+      {
+        stage: 'Global Workspace Integration, Persistent Cloud Execution & Dual-Identity Minis',
+        detail:
+          'Optimized for Gemini 4 Neon (which crossed 100 trillion tokens 50% faster than prior models), the Gemini agent moves from October preview to global phased rollout across web, mobile, and Google Workspace—adding one-click Gmail AI Inbox delegation, live Docs cursor co-presence, and Preview Personal and Team Minis.',
+      },
+      {
+        stage: 'Multi-Model Security Perimeter, Knowledge Catalog & 300+ MCP Connectors',
+        detail:
+          'Administrators can opt in to Anthropic Claude Opus 5.5 and Sonnet 5.5 today (with OpenAI models entering preview next week) inside one unified governance console, while Knowledge Catalog delivers nearly 4x higher accuracy with up to 33% lower latency and 75% fewer tokens across BigQuery, AWS, Azure, Databricks, Snowflake, and 20+ partner plugins.',
+      },
+      {
+        stage: 'The Honest Catch: Phased Availability, Admin Opt-In Defaults & Exclusions',
+        detail:
+          'Minis roll out in preview over 10 days starting with Team Minis (personal minis and multi-user Docs/Chat collaboration follow in waves), enterprise Team Mini creation is disabled by default until admins enable it at gemini.admin.google.com, native Entra ID support for Team Minis is still pending, and Enterprise Starter, Education, and personal Google One accounts are excluded from this initial wave.',
+      },
+    ],
+    castor: {
+      kicker: 'PART I · α CASTOR · WORKFLOW ECONOMICS, IDENTITY SEPARATION & STRATEGY LENS',
+      title: 'Why Google Split Workplace Agents Into Personal Extensions and Coworker Minis',
+      subtitle:
+        'Turning one-tab chat assistants into attributable digital teammates without risking accidental leaks across private drafts.',
+      paragraphs: [
+        'For the past two years, enterprise AI inside productivity suites suffered from two opposing flaws: in-app copilots could only rewrite the paragraph open in front of you, while autonomous chat agents that read your entire inbox created an unacceptable lateral data-leak risk the moment they posted into a shared channel. On December 9, 2026, coordinated announcements from <strong>Google CEO Sundar Pichai</strong> (Official Google Blog), <strong>Google Cloud CEO Thomas Kurian</strong> (Google Cloud Blog), and <strong>Workspace VPs Yulie Kwon Kim and Chandu Thota</strong> (Google Workspace Blog) resolve that tension with a persistent cloud agent and a strict dual-identity model.',
+        'At the individual layer, the universal Gemini agent acts on high-level objectives rather than manual step-by-step prompts. From Gmail AI Inbox, a single click delegates multi-step tasks such as pulling a Drive timeline to stage a contextual client reply, consolidating a month of vendor emails into a Sheets tracker, or coordinating external scheduling while pausing at explicit human-in-the-loop (HITL) approval gates before any message leaves your outbox. Because execution runs continuously in the cloud, teams at Pyl.Tech reported kicking off full client proposals and 66-slide course conversions on Thursday afternoon, closing their laptops, and reviewing finished decks on Friday morning.',
+        'For collaborative workflows, Google introduces specialized sub-agents called <strong>minis</strong> in two clean security boundaries. A <strong>Personal Mini</strong> inherits the individual employee’s permissions via short-lived tokens and never communicates externally without confirmation. A <strong>Team Mini</strong>, by contrast, is provisioned like a new hire: it receives its own Workspace account, email address, Drive, Calendar, and cryptographically verified identity in Google Cloud Identity, starting with zero default access to private emails or drafts until teammates explicitly share folders, forward threads, or <code>@mention</code> it inside Chat spaces and Google Docs comments.',
+        'Equally notable for enterprise buyers is Google’s multi-model and multi-cloud stance. Rather than forcing organizations to rip out existing suites or standardize on a single vendor contract, administrators can combine dynamic routing across Gemini 4 Neon, Argon, and Hydrogen with opt-in access to Anthropic Claude Opus 5.5 and Sonnet 5.5 today—and OpenAI models in preview next week—alongside zero-copy Borderless Lakehouse querying across AWS, Azure, Databricks, and Snowflake. Self-serve teams outside Workspace can start on Team Standard (30-day free trial for up to 5 seats) or Team Premium (5x usage) while IT governs every agent, skill, and spend stream from <code>gemini.admin.google.com</code>.',
+      ],
+      pullquote: {
+        quote:
+          'When a Team Mini starts with zero access to private drafts and shows its own live cursor and version-history badge inside Google Docs, enterprise AI stops feeling like an opaque shadow bot and becomes an auditable coworker.',
+        attribution: 'GOOGLE GEMINI 4 ARGON · α CASTOR ANALYSIS OF THE DEC 9, 2026 GEMINI AGENT LAUNCH',
+      },
+      comparisonTable: {
+        id: 'gemini-agent-minis-comparison',
+        caption: 'October Gemini at Work Preview vs. December 9, 2026 Global Gemini Agent & Platform Rollout',
+        columns: ['Architecture Layer', 'Earlier In-App Copilots / Preview', 'Dec 9, 2026 Global Rollout', 'Practical Business Outcome'],
+        rows: [
+          [
+            'Agent Execution & Surfaces',
+            'Single-tab prompt box or limited early-access enterprise cohort',
+            'Global phased rollout across Gmail AI Inbox, Docs, Sheets, Slides, Chat, web, mobile & CLI',
+            'Assign multi-step work from any surface, close laptop, review HITL approvals later',
+          ],
+          [
+            'Sub-Agent Identity Model',
+            'Shared user context without coworker isolation boundaries',
+            'Personal Minis (user-scoped) vs. Team Minis (own Workspace account, zero private access)',
+            'Safe @mention co-presence in Chat & Docs without leaking unread personal emails',
+          ],
+          [
+            'Model & Data Perimeter',
+            'Gemini-only workflows or manual cross-cloud table copies',
+            'Gemini 4 Neon dynamic routing + Claude Opus/Sonnet 5.5 + OpenAI Preview + Knowledge Catalog',
+            'Nearly 4x higher accuracy, up to 33% lower latency, and up to 75% fewer tokens',
+          ],
+          [
+            'Runtime Sandbox & Governance',
+            'Custom customer queueing and static keyword filters',
+            'Agent Sandbox GA (gVisor BYOC, Computer Use, Snapshot, Shell) + Semantic Governance GA',
+            '~1-second warm micro-VM isolation with intent-based egress & anomaly blocking',
+          ],
+        ],
+      },
+      adaptiveQuestions: [
+        {
+          lensTag: 'FOR CISOS & WORKSPACE ADMINISTRATORS',
+          question: 'Can employees spin up Team Minis unmonitored and accidentally share confidential corporate files?',
+          answer:
+            'No. Team Mini creation is turned off by default for enterprise organizations and must be explicitly enabled by admins for designated groups at gemini.admin.google.com. Every Team Mini requires a designated human owner, carries a visible agent badge and verifiable identity in Google Cloud Identity (with Entra ID support arriving soon), begins with zero access to any private emails or Drive files, and routes external tool calls through Agent Gateway, Model Armor, Semantic Governance Policy, and configurable HITL confirmation gates.',
+        },
+        {
+          lensTag: 'FOR FINOPS & DATA PLATFORM LEADERS',
+          question: 'How does Knowledge Catalog cut token spend by up to 75% while querying Databricks or Snowflake?',
+          answer:
+            'Instead of stuffing raw schema dumps or copying tables across clouds, Knowledge Catalog (enabled by default in preview inside the Gemini agent) injects verified business definitions, lineage, and row-level authorization before context reaches the model. Paired with Borderless Lakehouse in-place querying across BigQuery, AWS, Azure, Databricks, and Snowflake, Google benchmarks show nearly 4x higher accuracy, up to 33% lower latency, and up to 75% fewer tokens with zero cross-cloud transfer fees.',
+        },
+        {
+          lensTag: 'FOR STARTUPS & NON-WORKSPACE TEAMS',
+          question: 'Do companies running Microsoft 365, Slack, or Jira need to migrate off their stack to use the Gemini agent?',
+          answer:
+            'No. Google designed the Gemini agent with native Microsoft 365, SharePoint, Teams, Jira, Salesforce, ServiceNow, and Slack interoperability via 20+ validated partner plugins and 300+ Model Context Protocol (MCP) connectors. Non-Workspace organizations can enroll directly online in Team Standard (a 30-day free trial for up to 5 seats) or Team Premium (5x usage) without an IT migration.',
+        },
+      ],
+    },
+    pollux: {
+      kicker: 'PART II · β POLLUX · GVISOR SANDBOXES, MULTI-MODEL ROUTING & PLATFORM GA LENS',
+      title: 'Under the Hood: Agent Sandbox GA, Semantic Governance, Verify AI & Deferred Economics',
+      subtitle:
+        'Examining the December 9 platform stack powering the Gemini agent across Mike Clark and Henry Scott-Green’s technical releases.',
+      paragraphs: [
+        'Beneath the Workspace user experience, <strong>Mike Clark’s companion Google Cloud platform update</strong> reveals the runtime mechanics keeping autonomous execution bounded. <strong>Agent Sandbox GA</strong> isolates every code run, web scrape, or file-generation workflow inside an ephemeral, unprivileged gVisor micro-VM with warm pools (~1-second startup measured by Zyte), zero access to host cloud IAM, and short-lived credentials. Developers gain four GA primitives: <strong>Bring Your Own Container (BYOC)</strong> for custom toolchains, browser <strong>Computer Use</strong>, <strong>Shell execution</strong> with attached storage (sustaining 8-hour analytics sessions at Talabat), and the <strong>Snapshot API</strong> to pause, fork, or rewind sandbox state.',
+        'At the control plane, four security services graduate to General Availability together: <strong>Semantic Governance Policy GA</strong> evaluates tool calls against natural-intent policies at the Agent Gateway rather than brittle regex blocklists; <strong>Agent Anomaly Detection GA</strong> intercepts infinite loops, behavioral drift, and prompt injections in real time; <strong>Skills in Agent Registry GA</strong> versions and governs natural-language organizational workflows; and <strong>Verify AI API GA</strong> checks AI-generated imagery and C2PA provenance in a single call with a five-level confidence score.',
+        'To prevent multi-step agents from blowing out token budgets, Google pairs dynamic model routing (dispatching high-volume routine steps to Gemini 4 Argon and Hydrogen while reserving Gemini 4 Neon, Claude Opus 5.5, or OpenAI models for deep synthesis) with <strong>Deferred Scheduling</strong> (up to 50% off off-peak spare-capacity pools, cutting raxIT Labs security-profiling runs by 63%), <strong>Agentic video processing</strong> (inspecting targeted video clips and transcripts rather than dense frames to cut video input tokens by up to 90%), fine-tuned Gemini 3.8 Flash served at standard base rates, near-real-time user-level spend analytics, open-source <strong>Ambient Quality Agent (AQuA)</strong> trajectory clustering, and <strong>Harbor</strong> sandboxed evaluations.',
+      ],
+      builderRules: [
+        {
+          label: '01 · Separate Personal vs. Coworker Identities Before Granting Write Tools',
+          detail:
+            'Keep personal drafting and inbox triage under user-scoped Personal Minis with HITL confirmation gates, and isolate shared team workflows inside Team Minis provisioned with zero default Drive or email visibility.',
+        },
+        {
+          label: '02 · Route Non-Urgent Sweeps to Deferred Tier & Pair Knowledge Catalog Early',
+          detail:
+            'Reserve real-time Gemini 4 Neon and Claude Opus 5.5 budgets for interactive synthesis while offloading overnight audits to Deferred Scheduling (up to 50% discount) and grounding analytical queries in Knowledge Catalog (-75% tokens).',
+        },
+        {
+          label: '03 · Wrap Untrusted Code & Browser Automation in gVisor BYOC Sandboxes',
+          detail:
+            'Run generated Python scripts, Shell pipelines, and Computer Use sessions inside ephemeral Agent Sandbox GA micro-VMs gated by Semantic Governance Policy and Agent Anomaly Detection rather than broad container pods.',
+        },
+      ],
+      codeCaption: 'GROUNDED MULTI-STEP ORCHESTRATION & TOOL GATING (@GOOGLE/GENAI V3.8.0)',
+      codeSnippet: `import { GoogleGenAI } from "@google/genai";
+
+const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
+
+export async function runGovernedAgentTask() {
+  // 1. Synthesis pass routed to Gemini 4 Neon with strict HITL confirmation instruction
+  const synthesis = await ai.interactions.create({
+    model: "gemini-4-neon",
+    system_instruction:
+      "Operate strictly within authorized caller records. Never send external communications without explicit approval.",
+    input:
+      "Cross-reference Q4 vendor renewals across BigQuery and Salesforce via Knowledge Catalog lineage and stage a brief.",
+    tools: [{ type: "google_search" }],
+  });
+
+  // 2. High-speed triage pass routed to Gemini 4 Hydrogen for low-latency checklist extraction
+  const checklist = await ai.interactions.create({
+    model: "gemini-4-hydrogen",
+    previous_interaction_id: synthesis.id,
+    input: "Extract a 5-item approval checklist for the human owner before sending any vendor email.",
+  });
+
+  return {
+    brief: synthesis.output_text,
+    approvalChecklist: checklist.output_text,
+  };
+}`,
+      workbench: {
+        title: 'Gemini Agent, Minis & Agent Sandbox GA Studio [SIMULATED DEMO]',
+        subtitle: 'Simulate Team vs. Personal Mini identity isolation, multi-model routing, Knowledge Catalog token savings, and gVisor Sandbox GA execution.',
+        dek: 'Cycle through the verified December 9, 2026 enterprise agent architectures below, or open the interactive Studio [SIMULATED DEMO].',
+        presets: [
+          {
+            label: '1. TEAM MINI COWORKER IDENTITY & DOCS CO-PRESENCE',
+            k1: 'Identity & Account',
+            v1: 'Verified Google Cloud Identity + dedicated Workspace account & Drive (zero private access)',
+            k2: 'Workspace Canvas',
+            v2: '@mention in Google Chat spaces & Docs comments -> live cursor edits tracked in version history',
+            k3: 'Admin Control',
+            v3: 'Off by default for enterprise orgs; governed via gemini.admin.google.com & designated owner',
+          },
+          {
+            label: '2. MULTI-MODEL PERIMETER & KNOWLEDGE CATALOG',
+            k1: 'Model Choice',
+            v1: 'Gemini 4 Neon dynamic routing (Argon/Hydrogen) + Claude Opus/Sonnet 5.5 + OpenAI Preview',
+            k2: 'Semantic Grounding',
+            v2: 'Knowledge Catalog (Preview default): nearly 4x accuracy, -33% latency, up to -75% tokens',
+            k3: 'Ecosystem Reach',
+            v3: 'Zero-copy Databricks/Snowflake (Preview) + 20+ partner plugins + 300+ MCP connectors',
+          },
+          {
+            label: '3. AGENT SANDBOX GA, SEMANTIC GOVERNANCE & AQUA',
+            k1: 'Sandbox Primitives',
+            v1: 'gVisor ephemeral micro-VMs GA: BYOC, Computer Use, Snapshot API & attached Shell execution',
+            k2: 'Runtime Defense GA',
+            v2: 'Semantic Governance Policy, Verify AI (C2PA + 5-level score) & Agent Anomaly Detection',
+            k3: 'Quality & Cost',
+            v3: 'Deferred Scheduling (-50% off-peak), Agentic video (-90% tokens), open-source AQuA & Harbor',
+          },
+        ],
+      },
+    },
+    verdict: {
+      title: 'Argon’s Bottom Line: Persistent Cloud Execution Meets Least-Privilege Architecture',
+      subtitle:
+        'December 9, 2026 turns Gemini from a single-tab assistant into an identity-isolated, multi-model enterprise workforce.',
+      paragraphs: [
+        '<strong>Why this milestone reshapes enterprise AI deployment:</strong> pairing a persistent Workspace agent with cryptographically distinct Team Minis, opt-in access to Anthropic Claude 5.5 and OpenAI inside one security boundary, and GA gVisor Agent Sandboxes solves the exact identity, egress, and vendor-lock-in objections that stalled pilot projects in 2025.',
+        '<strong>Explore the companion deep dive:</strong> read our 3-part release series starting at <code>/series/gemini-agent-minis-global/part-1-what-changed-gemini-agent-minis.html</code> or inspect identity policies, Knowledge Catalog metrics, and sandbox primitives inside the Studio [SIMULATED DEMO] at <code>/labs/gemini-agent-minis-studio.html</code>.',
+      ],
+      sources: [
+        {
+          role: 'Official Google CEO Announcement',
+          label: 'Bringing the Gemini agent to businesses everywhere (Sundar Pichai)',
+          author: 'Sundar Pichai, CEO of Google and Alphabet',
+          date: 'December 9, 2026',
+          url: 'https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion',
+        },
+        {
+          role: 'Official Google Cloud Blog',
+          label: 'Scaling the Gemini agent for every business (Thomas Kurian)',
+          author: 'Thomas Kurian, CEO, Google Cloud',
+          date: 'December 9, 2026',
+          url: 'https://cloud.google.com/blog/products/ai-machine-learning/whats-new-gemini-agent/',
+        },
+        {
+          role: 'Official Google Workspace Blog',
+          label: 'Welcome to the agentic workspace: introducing the Gemini agent and minis in Google Workspace',
+          author: 'Yulie Kwon Kim & Chandu Thota, Google Workspace',
+          date: 'December 9, 2026',
+          url: 'https://workspace.google.com/blog/product-announcements/introducing-the-gemini-agent-and-minis-in-google-workspace',
+        },
+        {
+          role: 'Official Google Cloud Platform & Partner Updates',
+          label: 'Latest governance, cost efficiency & Agent Sandbox GA updates + 20+ partner plugins & 300+ MCP connectors',
+          author: 'Mike Clark & Henry Scott-Green, Google Cloud',
+          date: 'December 9, 2026',
+          url: 'https://cloud.google.com/blog/products/ai-machine-learning/sharing-the-latest-updates-in-gemini-this-month',
+        },
+      ],
+    },
+  },
   'pulse-gemini-api-cli-v0-7-0': {
     id: 'pulse-gemini-api-cli-v0-7-0',
     slug: 'gemini-api-cli-v0-7-0',

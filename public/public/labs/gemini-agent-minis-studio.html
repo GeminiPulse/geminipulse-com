@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gemini Agent, Minis &amp; Agent Sandbox GA Studio [SIMULATED DEMO] | Agile Labs</title>
+    <meta
+      name="description"
+      content="Interactive [SIMULATED DEMO] workbench modeling Google's December 9, 2026 global Gemini agent rollout: compare Personal vs. Team Minis identity boundaries, test multi-model routing (Gemini 4 Neon, Claude Opus 5.5, OpenAI Preview), simulate Knowledge Catalog token savings, and inspect Agent Sandbox GA isolation."
+    />
+    <link rel="canonical" href="https://geminipulse.com/labs/gemini-agent-minis-studio.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="GeminiPulse" />
+    <meta property="og:title" content="Gemini Agent, Minis &amp; Agent Sandbox GA Studio [SIMULATED DEMO]" />
+    <meta property="og:description" content="Simulate Personal vs. Team Minis RBAC, multi-model routing, Knowledge Catalog 75% token reduction, and gVisor Agent Sandbox GA execution." />
+    <meta property="og:url" content="https://geminipulse.com/labs/gemini-agent-minis-studio.html" />
+    <meta property="og:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Gemini Agent, Minis & Agent Sandbox GA Studio [SIMULATED DEMO]",
+        "url": "https://geminipulse.com/labs/gemini-agent-minis-studio.html",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "All",
+        "creator": { "@type": "Organization", "name": "Agile Labs (via GeminiPulse.com)" },
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      }
+    </script>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #07090e;
+        --surface: #111622;
+        --surface-high: #182030;
+        --border: rgba(255, 255, 255, 0.1);
+        --text: #f3f5fb;
+        --muted: #9da4b8;
+        --accent: #38bdf8;
+        --success: #34d399;
+        --warning: #fbbf24;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.6;
+        overflow-x: hidden;
+      }
+      .wrap { max-width: 1080px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+      a { color: #7dd3fc; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      .badge-sim {
+        display: inline-block;
+        font-family: ui-monospace, Menlo, monospace;
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        padding: 0.25rem 0.65rem;
+        border-radius: 9999px;
+        background: rgba(245, 158, 11, 0.15);
+        color: #fbbf24;
+        border: 1px solid rgba(245, 158, 11, 0.35);
+        text-transform: uppercase;
+      }
+      .header-title { font-size: clamp(1.55rem, 3.2vw, 2.25rem); font-weight: 800; margin: 0.6rem 0 0.3rem; line-height: 1.2; }
+      .header-sub { font-size: 1rem; color: var(--muted); margin: 0 0 1.5rem; }
+      .grid-2 {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.25rem;
+        min-inline-size: 0;
+      }
+      @media (max-width: 820px) {
+        .grid-2 { grid-template-columns: minmax(0, 1fr); }
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 1rem;
+        padding: 1.25rem;
+        min-inline-size: 0;
+      }
+      .card-title { font-size: 1.05rem; font-weight: 700; margin: 0 0 0.85rem; color: #f8fafc; }
+      .preset-btn {
+        display: block;
+        width: 100%;
+        text-align: left;
+        background: var(--surface-high);
+        border: 1px solid var(--border);
+        border-radius: 0.75rem;
+        padding: 0.75rem 0.9rem;
+        margin-bottom: 0.6rem;
+        color: var(--text);
+        cursor: pointer;
+        font-family: inherit;
+      }
+      .preset-btn.active {
+        border-color: var(--accent);
+        background: rgba(56, 189, 248, 0.12);
+      }
+      .preset-title { display: block; font-size: 0.9rem; font-weight: 600; }
+      .preset-meta { display: block; font-size: 0.78rem; color: var(--muted); margin-top: 0.15rem; }
+      select {
+        width: 100%;
+        background: var(--surface-high);
+        color: var(--text);
+        border: 1px solid var(--border);
+        border-radius: 0.6rem;
+        padding: 0.55rem 0.75rem;
+        font-size: 0.88rem;
+      }
+      .metric-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.65rem;
+        margin-bottom: 0.9rem;
+      }
+      @media (max-width: 560px) {
+        .metric-grid { grid-template-columns: minmax(0, 1fr); }
+      }
+      .metric-box {
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid var(--border);
+        border-radius: 0.7rem;
+        padding: 0.65rem 0.75rem;
+      }
+      .metric-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+      .metric-val { font-size: 0.98rem; font-weight: 700; color: var(--accent); margin-top: 0.15rem; }
+      pre {
+        margin: 0;
+        background: #090d14;
+        border: 1px solid var(--border);
+        border-radius: 0.75rem;
+        padding: 0.95rem;
+        font-family: ui-monospace, Menlo, Consolas, monospace;
+        font-size: 0.8rem;
+        line-height: 1.5;
+        color: #e2e8f0;
+        overflow-x: auto;
+        white-space: pre-wrap;
+        word-break: break-word;
+      }
+      .footer-links {
+        margin-top: 2rem;
+        padding-top: 1.25rem;
+        border-top: 1px solid var(--border);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        font-size: 0.88rem;
+        color: var(--muted);
+      }
+    </style>
+    <!-- GP-ANALYTICS-START -->
+    <meta name="gp:model" content="gemini-4-argon" />
+    <meta name="gp:effort" content="high" />
+    <meta name="gp:surface" content="interactive_lab" />
+    <meta name="gp:slug" content="gemini-agent-minis-studio" />
+    <script src="/assets/pulse-analytics.js" defer></script>
+    <!-- GP-ANALYTICS-END -->
+  </head>
+  <body>
+    <div class="wrap">
+      <div style="margin-bottom: 1.25rem;">
+        <a href="/" style="font-size: 0.85rem; color: var(--muted);">&larr; Back to GeminiPulse</a>
+      </div>
+
+      <span class="badge-sim">[SIMULATED DEMO] &middot; Gemini Agent &amp; Minis Workbench</span>
+      <h1 class="header-title">Gemini Agent, Minis &amp; Agent Sandbox GA Studio</h1>
+      <p class="header-sub">
+        Interactive client-side simulation modeling Google’s December 9, 2026 global Gemini agent rollout: inspect Personal vs. Team Minis identity isolation, compare dynamic model routing (Gemini 4 Neon, Claude Opus 5.5, OpenAI Preview), verify Knowledge Catalog latency/token reductions, and trace gVisor Agent Sandbox GA execution.
+      </p>
+
+      <div class="grid-2">
+        <div class="card">
+          <h2 class="card-title">1. Select Enterprise Agent Architecture</h2>
+          <button class="preset-btn active" data-mode="teamMini" type="button">
+            <span class="preset-title">Team Mini Coworker (Preview)</span>
+            <span class="preset-meta">Verified corporate identity, zero default private access, @mention in Chat/Docs</span>
+          </button>
+          <button class="preset-btn" data-mode="personalMini" type="button">
+            <span class="preset-title">Personal Mini &amp; Gmail AI Inbox</span>
+            <span class="preset-meta">User-scoped short-lived tokens + HITL approval before external sends</span>
+          </button>
+          <button class="preset-btn" data-mode="dataCloud" type="button">
+            <span class="preset-title">Knowledge Catalog &amp; 300+ MCP Connectors</span>
+            <span class="preset-meta">~4x accuracy, -33% latency, -75% tokens + Databricks/Snowflake in-place</span>
+          </button>
+          <button class="preset-btn" data-mode="sandboxGa" type="button">
+            <span class="preset-title">Agent Sandbox GA &amp; Semantic Governance</span>
+            <span class="preset-meta">gVisor BYOC, Computer Use, Snapshot API, Shell + AQuA / Verify AI</span>
+          </button>
+
+          <div style="margin-top: 1.1rem;">
+            <label for="model-select" style="display: block; font-size: 0.84rem; color: var(--muted); margin-bottom: 0.4rem;">
+              Admin-Governed Model Perimeter
+            </label>
+            <select id="model-select">
+              <option value="neon" selected>Gemini 4 Neon (Dynamic Routing w/ Argon &amp; Hydrogen)</option>
+              <option value="claude">Anthropic Claude Opus 5.5 / Sonnet 5.5 (Admin Opt-In Today)</option>
+              <option value="openai">OpenAI Frontier Models (Preview Next Week)</option>
+              <option value="deferred">Deferred Scheduling Off-Peak Pool (Up to 50% Discount)</option>
+            </select>
+          </div>
+
+          <div style="margin-top: 1.1rem;">
+            <label for="snippet-select" style="display: block; font-size: 0.84rem; color: var(--muted); margin-bottom: 0.4rem;">
+              Verified Integration Pattern
+            </label>
+            <select id="snippet-select">
+              <option value="tsInteractions">Interactions API + Grounded Routing (@google/genai v3.8.0)</option>
+              <option value="teamMiniPolicy">Team Mini Least-Privilege Policy Manifest</option>
+              <option value="sandboxWorkflow">Agent Sandbox BYOC + Snapshot Lifecycle</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title">2. Simulated Policy, Identity &amp; Telemetry [SIMULATED DEMO]</h2>
+          <div class="metric-grid">
+            <div class="metric-box">
+              <div class="metric-label">Identity Scope</div>
+              <div class="metric-val" id="m-identity">Team Mini</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">Control Plane</div>
+              <div class="metric-val" id="m-plane" style="color: var(--success);">Cloud Identity</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">Efficiency Gain</div>
+              <div class="metric-val" id="m-gain">Zero Default Leak</div>
+            </div>
+          </div>
+
+          <pre id="sim-log"></pre>
+
+          <h3 style="font-size: 0.9rem; margin: 1rem 0 0.5rem; color: var(--muted);">Architecture Contract / SDK Snippet</h3>
+          <pre id="code-view"></pre>
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <a href="/articles/gemini-agent-minis-global-rollout.html">Read Flagship Essay &rarr;</a>
+        <a href="/series/gemini-agent-minis-global/part-1-what-changed-gemini-agent-minis.html">3-Part Series &rarr;</a>
+        <a href="https://cloud.google.com/blog/products/ai-machine-learning/whats-new-gemini-agent/" target="_blank" rel="noopener">Google Cloud Blog &rarr;</a>
+        <a href="https://workspace.google.com/blog/product-announcements/introducing-the-gemini-agent-and-minis-in-google-workspace" target="_blank" rel="noopener">Google Workspace Blog &rarr;</a>
+      </div>
+    </div>
+
+    <script>
+      const MODEL_MAP = {
+        neon: { label: 'Gemini 4 Neon (Dynamic -> Argon/Hydrogen)', note: 'Frontier synthesis on Neon; high-volume steps routed dynamically to Argon & Hydrogen.' },
+        claude: { label: 'Anthropic Claude Opus 5.5 / Sonnet 5.5', note: 'Admin opt-in enabled inside one Google Cloud security boundary and unified audit trail.' },
+        openai: { label: 'OpenAI Models (Preview Next Week)', note: 'Rolling out in preview inside the Gemini agent under identical governance policies.' },
+        deferred: { label: 'Deferred Scheduling Off-Peak Pool', note: 'Up to 50% discount on non-urgent background runs without consuming real-time quota.' },
+      };
+
+      const MODES = {
+        teamMini: {
+          identity: 'Team Mini',
+          plane: 'gemini.admin.google.com',
+          gain: 'Zero Private Leak',
+          log: (m) => `[IDENTITY] Provisioned dedicated Workspace account (ops-mini@agents.example.com) + verified badge
+[ACCESS BOUNDARY] Zero default access to private emails, drafts, or Drive; scoped strictly to shared folders & Chat spaces
+[CO-PRESENCE] @mentioned in Google Docs comments -> live cursor edits tracked in version history
+[MODEL ROUTING] ${m.label} — ${m.note}`,
+        },
+        personalMini: {
+          identity: 'Personal Mini',
+          plane: 'Cloud Identity / Entra ID',
+          gain: '1-Click AI Inbox',
+          log: (m) => `[IDENTITY] Runs under employee Workspace identity with short-lived OAuth tokens
+[ORCHESTRATION] Gmail AI Inbox surfaces urgent vendor email -> pulls Drive timeline -> stages reply
+[HUMAN-IN-THE-LOOP] Pauses at mandatory confirmation gate before external email or Calendar invite send
+[MODEL ROUTING] ${m.label} — ${m.note}`,
+        },
+        dataCloud: {
+          identity: 'OAuth 2.0 RBAC',
+          plane: 'Knowledge Catalog',
+          gain: '~4x Acc / -75% Tok',
+          log: (m) => `[SEMANTIC CONTEXT] Knowledge Catalog (Preview default) enforces verified business definitions & lineage
+[BENCHMARK GAIN] Nearly 4x accuracy, up to 33% lower latency, up to 75% fewer tokens per outcome
+[IN-PLACE DATA] Queries BigQuery, AWS, Azure, Databricks & Snowflake (Preview) with zero table copies
+[ECOSYSTEM] 20+ validated partner plugins + 300+ MCP connectors inheriting user RBAC`,
+        },
+        sandboxGa: {
+          identity: 'Unprivileged VM',
+          plane: 'Agent Gateway + Model Armor',
+          gain: '~1s Warm Pool',
+          log: (m) => `[AGENT SANDBOX GA] Ephemeral gVisor micro-VM w/ BYOC image, Computer Use, Shell & Snapshot API
+[GOVERNANCE GA] Semantic Governance Policy checks intent; Agent Anomaly Detection blocks loops & injection
+[PROVENANCE GA] Verify AI API returns 5-level confidence score + C2PA credentials in a single call
+[QUALITY & VIDEO] Open-source AQuA + Harbor evals; agentic video cuts input tokens up to 90%`,
+        },
+      };
+
+      const SNIPPETS = {
+        tsInteractions: `import { GoogleGenAI } from "@google/genai";
+
+const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
+
+const run = await ai.interactions.create({
+  model: "gemini-4-neon",
+  system_instruction: "Operate strictly within user RBAC; require approval before external sends.",
+  input: "Cross-check Q4 Databricks renewal metrics and stage an executive summary.",
+  tools: [{ type: "google_search" }],
+});
+console.log(run.output_text);`,
+        teamMiniPolicy: `{
+  "agentType": "team_mini",
+  "identityProvider": "google_cloud_identity",
+  "verifiedAccount": "ops-mini@agents.example.com",
+  "humanOwner": "team-lead@example.com",
+  "defaultPrivateAccess": false,
+  "creationDefault": "admin_opt_in_only",
+  "hitlGates": ["external_email_send", "crm_record_write", "pricing_update"]
+}`,
+        sandboxWorkflow: `sandbox:
+  runtime: gvisor-ephemeral-vm
+  image: custom-byoc-python-analytics:latest
+  capabilities: [shell_execution, computer_use, snapshot_api]
+  egressPolicy: agent_gateway_semantic_allowlist
+  credentials: short_lived_scoped_tokens_only
+  telemetry: [agent_anomaly_detection, aqua_trajectory_audit]`,
+      };
+
+      let activeMode = 'teamMini';
+      const idEl = document.getElementById('m-identity');
+      const planeEl = document.getElementById('m-plane');
+      const gainEl = document.getElementById('m-gain');
+      const logEl = document.getElementById('sim-log');
+      const modelEl = document.getElementById('model-select');
+      const snippetEl = document.getElementById('snippet-select');
+      const codeEl = document.getElementById('code-view');
+
+      function render() {
+        const mode = MODES[activeMode];
+        const m = MODEL_MAP[modelEl.value];
+        idEl.textContent = mode.identity;
+        planeEl.textContent = mode.plane;
+        gainEl.textContent = mode.gain;
+        logEl.textContent = mode.log(m);
+      }
+
+      document.querySelectorAll('.preset-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.preset-btn').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          activeMode = btn.dataset.mode;
+          render();
+        });
+      });
+
+      modelEl.addEventListener('change', render);
+      snippetEl.addEventListener('change', () => {
+        codeEl.textContent = SNIPPETS[snippetEl.value];
+      });
+
+      codeEl.textContent = SNIPPETS.tsInteractions;
+      render();
+    </script>
+  </body>
+</html>
