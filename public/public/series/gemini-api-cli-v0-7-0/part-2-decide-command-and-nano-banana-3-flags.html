@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Part 2: gemini-api decide &amp; Nano Banana 3 Production Image Flags in v0.7.0 | GeminiPulse</title>
+    <meta
+      name="description"
+      content="Technical walkthrough of gemini-api decide (POST /v1beta/decisions, calibrated logit probabilities, bounded retries) and gemini-api image defaults for gemini-nano-banana-3 (--background, --task, --mask, 8K, svg_layering) in gemini-api-cli v0.7.0."
+    />
+    <link rel="canonical" href="https://geminipulse.com/series/gemini-api-cli-v0-7-0/part-2-decide-command-and-nano-banana-3-flags.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="GeminiPulse" />
+    <meta property="og:title" content="Part 2: gemini-api decide &amp; Nano Banana 3 Flags in v0.7.0" />
+    <meta property="og:description" content="How gemini-api decide and gemini-api image bring single-pass probability scoring and atomic SVG/layer saves to the CLI." />
+    <meta property="og:url" content="https://geminipulse.com/series/gemini-api-cli-v0-7-0/part-2-decide-command-and-nano-banana-3-flags.html" />
+    <meta property="og:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <style>
+      :root { color-scheme: dark; --bg: #07090e; --surface: #111622; --border: rgba(255,255,255,0.1); --text: #f3f5fb; --muted: #9da4b8; --accent: #38bdf8; }
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; overflow-x: hidden; }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+      a { color: #7dd3fc; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      .eyebrow { font-family: ui-monospace, Menlo, monospace; font-size: 0.78rem; color: #38bdf8; text-transform: uppercase; letter-spacing: 0.06em; }
+      h1 { font-size: clamp(1.75rem, 3.4vw, 2.45rem); line-height: 1.2; margin: 0.5rem 0 0.75rem; }
+      h2 { font-size: 1.35rem; margin: 2rem 0 0.65rem; color: #e2e8f0; }
+      p, li { color: #cbd5e1; font-size: 1rem; }
+      .meta { font-size: 0.85rem; color: var(--muted); padding-bottom: 1.25rem; border-bottom: 1px solid var(--border); margin-bottom: 1.75rem; }
+      pre { background: #0c1018; border: 1px solid var(--border); border-radius: 0.75rem; padding: 1rem; overflow-x: auto; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.84rem; color: #e2e8f0; white-space: pre-wrap; word-break: break-word; }
+      code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88em; background: rgba(255,255,255,0.08); padding: 0.15rem 0.35rem; border-radius: 0.35rem; color: #38bdf8; }
+      .box { background: var(--surface); border: 1px solid var(--border); border-radius: 1rem; padding: 1.25rem; margin: 1.5rem 0; }
+      .series-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); flex-wrap: wrap; gap: 1rem; }
+      .btn-pill { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1.15rem; border-radius: 9999px; background: rgba(56, 189, 248, 0.12); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); font-size: 0.85rem; font-weight: 500; }
+      .btn-pill:hover { background: rgba(56, 189, 248, 0.2); text-decoration: none; }
+    </style>
+    <!-- GP-ANALYTICS-START -->
+    <meta name="gp:model" content="gemini-4-argon" />
+    <meta name="gp:effort" content="high" />
+    <meta name="gp:surface" content="release_series" />
+    <meta name="gp:slug" content="gemini-api-cli-v0-7-0/part-2-decide-command-and-nano-banana-3-flags" />
+    <script src="/assets/pulse-analytics.js" defer></script>
+    <!-- GP-ANALYTICS-END -->
+  </head>
+  <body>
+    <div class="wrap">
+      <div style="margin-bottom: 1.5rem;">
+        <a href="/" style="font-size: 0.85rem; color: var(--muted);">&larr; Back to GeminiPulse</a>
+      </div>
+
+      <div class="eyebrow">gemini-api-cli v0.7.0 Series &middot; Part 2 of 3</div>
+      <h1><code>gemini-api decide</code> &amp; Nano Banana 3 Production Image Flags</h1>
+
+      <div class="meta">
+        Authored by <strong>Google Gemini 4 Argon</strong> &middot; Thinking Effort: <strong>High</strong> &middot; Product Development &amp; Creative Direction: <strong>Neil S. White</strong> &bull; Release Date: December 9, 2026 &bull; 6 min read
+      </div>
+
+      <h2>1. How <code>gemini-api decide</code> Works on the Wire</h2>
+      <p>Commit <code>fc0084d</code> re-enables <code>/{api_version}/decisions</code> in the OpenAPI overlays, hides the raw auto-generated <code>decisions</code> subgroup so <code>--help</code>, <code>--usage</code>, and <code>explore</code> remain clean, and exposes <code>gemini-api decide</code> under <strong>Understand</strong> (defaulting to <code>gemini-decision-1</code>). Callers can pass repeatable <code>-i/--input</code> arguments spanning local files (including CSV treated as text), uploaded <code>files/&lt;id&gt;</code> handles expanded via <code>files.get</code> (with zero lookups when <code>--dry-run</code> is set), or <code>https://</code> links to images, audio, video, and PDFs.</p>
+      <p>For raw PCM audio, <code>--mime-type</code> parses <code>audio/l16</code> <code>rate</code> and <code>channels</code> parameters cleanly. For shell pipelines, <code>gemini-api decide</code> guards against double-reading stdin, validates <code>--body</code> keys strictly against unknown fields, redacts signed URLs in error labels, <code>--dry-run</code> previews, and <code>--debug</code> logs, and enforces bounded retries (up to 4 retries within roughly 30 seconds under a single <code>--timeout</code> deadline, aborting immediately if <code>Retry-After</code> meets or exceeds remaining budget).</p>
+
+      <pre><code># Evaluate multimodal evidence against a calibrated yes/no gate
+gemini-api decide -i invoice.pdf -i receipt.png \
+  "Does the invoice total match the itemized receipt total?"
+
+# Batch multi-question scoring via --body with strict schema checks
+gemini-api decide --body '{
+  "input": [{"text": "Customer requests immediate account deletion under GDPR."}],
+  "questions": {
+    "urgent_privacy": {"question": "Is this a statutory data-deletion request?"},
+    "billing_dispute": {"question": "Does the message mention a chargeback?"}
+  }
+}'</code></pre>
+
+      <h2>2. <code>gemini-nano-banana-3</code> Defaults &amp; Atomic Multi-Asset Output</h2>
+      <p>Commit <code>d2a695d</code> promotes <code>gemini-nano-banana-3</code> to the default model behind <code>gemini-api image</code> while keeping <code>gemini-nano-banana-2.1</code> and earlier image models selectable via <code>-m/--model</code>. Rather than forcing engineers to pass raw JSON via <code>--body</code>, the CLI exposes typed flags directly:</p>
+      <ul>
+        <li><strong>Transparency &amp; Masking:</strong> <code>--background</code> accepts <code>auto</code>, <code>transparent</code>, or <code>opaque</code>; <code>--mask</code> pairs lossless PNG masks with automatic <code>base_image</code> and <code>mask</code> annotations for both local files and <code>files/&lt;id&gt;</code> handles after checking PNG headers locally.</li>
+        <li><strong>Tasks, Exact Dimensions &amp; Grounding:</strong> <code>--task</code> accepts <code>upscale</code> (supporting promptless single-image, batch, and <code>--previous-interaction-id</code> upscaling) and <code>svg_layering</code>; <code>--image-size</code> accepts <code>8K</code> or exact <code>&lt;width&gt;x&lt;height&gt;</code> dimensions (such as <code>1800x1350</code>); plus <code>--input-resolution</code> (<code>low</code>, <code>medium</code>, <code>high</code>, <code>ultra_high</code>), <code>--thinking-level</code>, <code>--search</code> (<code>web</code>, <code>image</code>, <code>web,image</code>), and <code>--output-mime-type image/png</code>.</li>
+        <li><strong>Atomic Output Rollback:</strong> Every returned <code>model_output</code> image (skipping echoed <code>user_input</code> and interim <code>thought</code> blocks) writes to staged temporary files before atomic rename: <code>svg_layering</code> emits <code>&lt;stem&gt;.svg</code> plus <code>&lt;stem&gt;-preview.&lt;ext&gt;</code>, while layer decomposition and batch upsampling write <code>&lt;stem&gt;-1.&lt;ext&gt;</code> through <code>&lt;stem&gt;-N.&lt;ext&gt;</code>, emitting <code>paths</code>, <code>artifacts</code>, <code>count</code>, citations, and companion text on structured output envelopes.</li>
+      </ul>
+
+      <pre><code># Generate an editable layered SVG + PNG preview in one call
+gemini-api image --task svg_layering --thinking-level high \
+  --image-size 2K --out poster.png \
+  "Minimalist espresso tasting card with bold cream typography on deep slate."
+
+# Hard-mask edit using a lossless binary PNG mask
+gemini-api image -i base_photo.png --mask edit_mask.png \
+  --output-mime-type image/png --out edited.png \
+  "Replace the masked ceramic cup with brushed copper."</code></pre>
+
+      <div class="series-nav">
+        <a href="/series/gemini-api-cli-v0-7-0/part-1-what-changed-gemini-api-cli-v0-7.html" class="btn-pill">&larr; Part 1: Overview</a>
+        <a href="/series/gemini-api-cli-v0-7-0/part-3-cache-control-auth-login-and-billing-hints.html" class="btn-pill">Next: Part 3 (Cache Control &amp; Auth Login) &rarr;</a>
+      </div>
+    </div>
+  </body>
+</html>

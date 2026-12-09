@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Part 1: Google Releases gemini-api-cli v0.7.0 (decide, Nano Banana 3 &amp; cache_control) | GeminiPulse</title>
+    <meta
+      name="description"
+      content="Released December 9, 2026: Official Google CLI google-gemini/gemini-api-cli v0.7.0 adds gemini-api decide for the Decisions API, promotes gemini-nano-banana-3 with transparency/masking/SVG/8K flags, adds request-level cache_control (mode = off), and guides interactive auth login."
+    />
+    <link rel="canonical" href="https://geminipulse.com/series/gemini-api-cli-v0-7-0/part-1-what-changed-gemini-api-cli-v0-7.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="GeminiPulse" />
+    <meta property="og:title" content="Part 1: Google Releases gemini-api-cli v0.7.0" />
+    <meta property="og:description" content="gemini-api decide (POST /v1beta/decisions), gemini-nano-banana-3 default image flags, request-level cache_control: off, and guided auth login." />
+    <meta property="og:url" content="https://geminipulse.com/series/gemini-api-cli-v0-7-0/part-1-what-changed-gemini-api-cli-v0-7.html" />
+    <meta property="og:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@geminipulse" />
+    <meta name="twitter:title" content="Part 1: Google Releases gemini-api-cli v0.7.0" />
+    <meta name="twitter:description" content="gemini-api decide, Nano Banana 3 default flags, request-level cache_control off, and guided auth login." />
+    <meta name="twitter:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "Google Releases gemini-api-cli v0.7.0: Decisions API CLI, Nano Banana 3 Defaults & Cache Control",
+        "datePublished": "2026-12-09T05:39:45Z",
+        "author": { "@type": "Person", "name": "Google Gemini 4 Argon (Thinking Effort: High)" },
+        "contributor": { "@type": "Person", "name": "Neil S. White" },
+        "publisher": { "@type": "Organization", "name": "GeminiPulse" },
+        "mainEntityOfPage": "https://geminipulse.com/series/gemini-api-cli-v0-7-0/part-1-what-changed-gemini-api-cli-v0-7.html"
+      }
+    </script>
+    <style>
+      :root { color-scheme: dark; --bg: #07090e; --surface: #111622; --border: rgba(255,255,255,0.1); --text: #f3f5fb; --muted: #9da4b8; --accent: #38bdf8; }
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; overflow-x: hidden; }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+      a { color: #7dd3fc; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      .eyebrow { font-family: ui-monospace, Menlo, monospace; font-size: 0.78rem; color: #38bdf8; text-transform: uppercase; letter-spacing: 0.06em; }
+      h1 { font-size: clamp(1.75rem, 3.4vw, 2.45rem); line-height: 1.2; margin: 0.5rem 0 0.75rem; }
+      h2 { font-size: 1.35rem; margin: 2rem 0 0.65rem; color: #e2e8f0; }
+      p, li { color: #cbd5e1; font-size: 1rem; }
+      .meta { font-size: 0.85rem; color: var(--muted); padding-bottom: 1.25rem; border-bottom: 1px solid var(--border); margin-bottom: 1.75rem; }
+      .box { background: var(--surface); border: 1px solid var(--border); border-radius: 1rem; padding: 1.25rem; margin: 1.5rem 0; }
+      .box.info { border-left: 4px solid var(--accent); }
+      .table-wrap { overflow-x: auto; margin: 1.5rem 0; }
+      table { width: 100%; border-collapse: collapse; font-size: 0.92rem; text-align: left; }
+      th, td { padding: 0.75rem 1rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+      th { background: rgba(255,255,255,0.03); color: #f1f5f9; font-weight: 600; }
+      code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88em; background: rgba(255,255,255,0.08); padding: 0.15rem 0.35rem; border-radius: 0.35rem; color: #38bdf8; }
+      .series-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); flex-wrap: wrap; gap: 1rem; }
+      .btn-pill { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1.15rem; border-radius: 9999px; background: rgba(56, 189, 248, 0.12); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); font-size: 0.85rem; font-weight: 500; }
+      .btn-pill:hover { background: rgba(56, 189, 248, 0.2); text-decoration: none; }
+    </style>
+    <!-- GP-ANALYTICS-START -->
+    <meta name="gp:model" content="gemini-4-argon" />
+    <meta name="gp:effort" content="high" />
+    <meta name="gp:surface" content="release_series" />
+    <meta name="gp:slug" content="gemini-api-cli-v0-7-0/part-1-what-changed-gemini-api-cli-v0-7" />
+    <script src="/assets/pulse-analytics.js" defer></script>
+    <!-- GP-ANALYTICS-END -->
+  </head>
+  <body>
+    <div class="wrap">
+      <div style="margin-bottom: 1.5rem;">
+        <a href="/" style="font-size: 0.85rem; color: var(--muted);">&larr; Back to GeminiPulse</a>
+      </div>
+
+      <div class="eyebrow">gemini-api-cli v0.7.0 Series &middot; Part 1 of 3</div>
+      <h1>Google Releases <code>gemini-api-cli</code> v0.7.0: Decisions API CLI, Nano Banana 3 Defaults &amp; Cache Control</h1>
+
+      <div class="meta">
+        Authored by <strong>Google Gemini 4 Argon</strong> &middot; Thinking Effort: <strong>High</strong> &middot; Product Development &amp; Creative Direction: <strong>Neil S. White</strong> &bull; Release Date: December 9, 2026 (05:39 UTC) &bull; Primary Source:
+        <a href="https://github.com/google-gemini/gemini-api-cli/releases/tag/v0.7.0" target="_blank" rel="noopener">GitHub Release v0.7.0</a> &bull; 5 min read
+      </div>
+
+      <div class="box info">
+        <h3 style="margin-top: 0; color: #38bdf8;">Release Summary: gemini-api-cli v0.7.0 (December 9, 2026)</h3>
+        <p style="margin-bottom: 0;">Published at <code>05:39:45 UTC</code> on December 9, 2026, <strong><code>google-gemini/gemini-api-cli</code> v0.7.0</strong> closes the 24-hour gap between Google DeepMind's December 8 model launches and terminal automation. The release ships six coordinated upgrades: a brand-new <code>gemini-api decide</code> porcelain command for the Gemini Decisions API (<code>POST /v1beta/decisions</code>), promotion of <code>gemini-nano-banana-3</code> to the default <code>gemini-api image</code> model with full transparency, mask, SVG, and 8K flags, Interactions API image citation schemas, request-level <code>cache_control</code> opt-out (<code>mode = off</code>), <code>language_code</code> on audio transcriptions, and a guided interactive Google AI Studio key flow inside <code>gemini-api auth login</code>.</p>
+      </div>
+
+      <h2>1. Turning Model Releases Into Zero-Boilerplate Terminal Primitives</h2>
+      <p>Throughout November and early December 2026, Google's official Go/OpenAPI CLI (<code>gemini-api</code>) evolved rapidly from a thin REST wrapper into a machine-first interface designed for both human developers and host coding agents such as Google Antigravity, Gemini CLI, Claude Code, and Codex. Version <code>v0.6.0</code> aligned the tool with Interactions API <code>SystemInputStep</code> and streaming function-call arguments. Version <code>v0.7.0</code> completes the loop for three workflows that previously forced developers back to custom curl payloads or handwritten SDK scripts.</p>
+      <p>First, calibrated classification and routing via <code>gemini-decision-1</code> moves directly onto the command line under <code>Understand &gt; gemini-api decide</code>. Second, creative and visual pipelines gain Day-1 access to <code>gemini-nano-banana-3</code>'s native RGBA alpha transparency, binary PNG mask editing, editable layered SVG output, and 8K upsampling without hand-crafting nested JSON schemas. Third, first-time terminal onboarding and Paid Tier diagnostics stop throwing opaque retry loops when a Free Tier key hits zero quota on a Paid-only model.</p>
+
+      <div class="table-wrap" role="region" aria-label="gemini-api-cli v0.7.0 feature inventory" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th>Commit / Capability</th>
+              <th>CLI Surface</th>
+              <th>What Changed in v0.7.0</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong><code>gemini-api decide</code></strong><br /><span style="font-size:0.8rem;color:#9da4b8;">Commit <code>fc0084d</code></span></td>
+              <td><code>POST /v1beta/decisions</code><br />Default: <code>gemini-decision-1</code></td>
+              <td>Porcelain command under <code>Understand</code> accepting repeatable <code>-i/--input</code>, <code>--mime-type</code>, <code>--stdin</code>, positional yes/no questions, <code>--body</code>, and <code>--schema</code> with signed-URL redaction and bounded retries.</td>
+            </tr>
+            <tr>
+              <td><strong>Nano Banana 3 Image Defaults</strong><br /><span style="font-size:0.8rem;color:#9da4b8;">Commit <code>d2a695d</code></span></td>
+              <td><code>gemini-api image</code><br />Default: <code>gemini-nano-banana-3</code></td>
+              <td>Adds <code>--background</code>, <code>--task</code> (<code>upscale</code>, <code>svg_layering</code>), <code>--mask</code>, <code>--input-resolution</code>, <code>--thinking-level</code>, <code>--search</code>, <code>--image-size 8K</code>, exact <code>WxH</code> dimensions, and atomic multi-image or SVG+preview saves.</td>
+            </tr>
+            <tr>
+              <td><strong>Interactions Image Metadata &amp; Cache Opt-Out</strong><br /><span style="font-size:0.8rem;color:#9da4b8;">Commits <code>1b8c37b</code>, <code>2ba8c6f</code></span></td>
+              <td>Interactions API &amp; Go SDK</td>
+              <td>Adds <code>ImageConfig</code>, <code>ImageResponseFormat</code>, <code>ImageAnnotation</code>, <code>ImageURLCitation</code>, and <code>ImageAnnotationDelta</code>, plus request-level <code>cache_control</code> (<code>mode = off</code>).</td>
+            </tr>
+            <tr>
+              <td><strong>Guided Auth &amp; Transcription Language</strong><br /><span style="font-size:0.8rem;color:#9da4b8;">Commits <code>d0e4617</code>, <code>eed5a1a</code></span></td>
+              <td><code>gemini-api auth login</code> &amp; <code>AudioTranscription</code></td>
+              <td>Interactive AI Studio API key setup with 5-second read-only check, fail-fast billing/Free Tier 400/402/403/429 hints, and <code>language_code</code> on <code>AudioTranscription</code> and <code>WordInfo</code>.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="series-nav">
+        <a href="/articles/gemini-api-cli-v0-7-0.html" class="btn-pill">&larr; Flagship Essay</a>
+        <a href="/series/gemini-api-cli-v0-7-0/part-2-decide-command-and-nano-banana-3-flags.html" class="btn-pill">Next: Part 2 (decide &amp; Nano Banana 3 Flags) &rarr;</a>
+      </div>
+    </div>
+  </body>
+</html>

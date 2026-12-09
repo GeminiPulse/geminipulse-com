@@ -24,6 +24,70 @@ export const PULSE_INTELLIGENCE_FEED = [
     labLabel: 'Neon Studio [DEMO] →',
   },
   {
+    id: 'pulse-gemini-api-cli-v0-7-0',
+    title: 'Google Releases gemini-api-cli v0.7.0: gemini-api decide, Nano Banana 3 Default & Flags, cache_control: off & Guided auth login',
+    tldr: 'Released December 9, 2026 (05:39 UTC): Official Google CLI google-gemini/gemini-api-cli v0.7.0 adds gemini-api decide for POST /v1beta/decisions (default gemini-decision-1), promotes gemini-nano-banana-3 as the default image model with transparency, mask, SVG, and 8K flags, adds request-level cache_control (mode = off), and ships guided AI Studio auth login with fail-fast billing error hints.',
+    summary:
+      'Published December 9, 2026 (05:39:45 UTC) on GitHub (github.com/google-gemini/gemini-api-cli/releases/tag/v0.7.0), advancing v0.6.0 across six major upgrades: (1) Decisions API CLI (gemini-api decide, commit fc0084d): re-enables POST /v1beta/decisions under Understand with repeatable -i/--input (local files, CSV, files/<id>, https:// media), --mime-type audio/l16 parsing, --body strict validation, signed-URL redaction, and bounded 4-retry backoff under a single --timeout deadline; (2) Nano Banana 3 Default Image Engine (commit d2a695d): sets gemini-nano-banana-3 as the default for gemini-api image and adds --background, --task (upscale, svg_layering), --mask, --input-resolution, --thinking-level, --search, --image-size 8K and exact WxH dimensions, and atomic rollback saving (<stem>.svg + <stem>-preview.<ext> and <stem>-1..<stem>-N); (3) Interactions Image & Cache Controls (commits 1b8c37b, 2ba8c6f): adds request-level cache_control (mode = off), ImageConfig, ImageResponseFormat, and ImageAnnotation / ImageURLCitation types; (4) Guided Auth Login & Billing Hints (commit d0e4617): upgrades gemini-api auth login with a 5-second read-only key check and non-blocking CI (exit 3) / non-TTY (exit 2) / --agent-mode handling, plus fail-fast 400/402/403/429 billing guidance; and (5) AudioTranscription language_code (commit eed5a1a).',
+    category: 'Gemini Developer CLIs & SDKs',
+    tag: 'gemini-api-cli v0.7.0',
+    modelBadge: 'gemini-api-cli v0.7.0',
+    impactScore: '9.8 / 10',
+    date: '2026-12-09T05:39:45Z',
+    sourceLabel: 'GitHub Official Release: google-gemini/gemini-api-cli v0.7.0 (Dec 9, 2026)',
+    sourceUrl: 'https://github.com/google-gemini/gemini-api-cli/releases/tag/v0.7.0',
+    groundedBy: 'Official Google GitHub Release: google-gemini/gemini-api-cli v0.7.0 (2026-12-09T05:39:45Z)',
+    seriesUrl: '/series/gemini-api-cli-v0-7-0/part-1-what-changed-gemini-api-cli-v0-7.html',
+    seriesLabel: '3-Part Series →',
+    labUrl: '/labs/gemini-api-cli-v0-7-studio.html',
+    labLabel: 'CLI v0.7 Studio [DEMO] →',
+  },
+  {
+    id: 'pulse-antigravity-cli-v1-5-27',
+    title: 'Google Ships Antigravity CLI v1.5.27: Multimodal ACP Audio/Video/PDF Prompts, 64 KiB Remote Caps & Local Auth Isolation',
+    tldr: 'Released December 9, 2026 (00:07 UTC): Google Antigravity CLI v1.5.27 adds inline audio plus embedded audio, video, and PDF prompt support to agy acp (with JSON-RPC -32602 size/format checks), speeds up /plugin, /resume, and /diff, caps Remote Control inline tool outputs at 64 KiB, prevents shell/sidecar calls to local auth/delete server routes, and fixes 34 reliability, hook, and Enterprise billing bugs.',
+    summary:
+      'Published December 9, 2026 (00:07:18 UTC) on GitHub (github.com/google-antigravity/antigravity-cli/releases/tag/1.5.27): (1) Multimodal agy acp Prompts: advertises promptCapabilities.audio in initialize, accepts inline audio content blocks and embedded audio/*, video/*, and application/pdf resources in session/prompt, and rejects malformed or oversized payloads up front with JSON-RPC -32602; (2) Responsiveness & Memory: reuses cached marketplace catalogs within TTL and scans installed plugins in parallel, loads /resume details once per switch, caches /diff line layout offsets, filters one-sided lines before Remote Control Diff rendering, and caps multi-megabyte inline tool outputs at 64 KiB in Remote Control; and (3) Security & Reliability Fixes: blocks shell commands and plugin sidecars from invoking account sign-in, plan/project selection, or user-data deletion on the local server; enforces PreToolUse ask/deny hooks on tools without static permission resources; stops non-ADC Enterprise sessions from omitting X-Goog-User-Project; fixes >64-step conversation tool call id reloads and /compact failures; makes file-backed OAuth token writes atomic; disables unused gRPC DNS TXT lookups stalling /voice; and fixes /swarm worker subagent prompt leaks and unread @mention cursors.',
+    category: 'Antigravity App & CLI',
+    tag: 'Antigravity CLI 1.5.27',
+    modelBadge: 'Antigravity CLI 1.5.27',
+    impactScore: '9.6 / 10',
+    date: '2026-12-09T00:07:18Z',
+    sourceLabel: 'GitHub Official Release: google-antigravity/antigravity-cli 1.5.27 (Dec 9, 2026)',
+    sourceUrl: 'https://github.com/google-antigravity/antigravity-cli/releases/tag/1.5.27',
+    groundedBy: 'Official Google GitHub Release: google-antigravity/antigravity-cli 1.5.27 (2026-12-09T00:07:18Z)',
+  },
+  {
+    id: 'pulse-aistudio-managed-agents-dashboard',
+    title: 'Google AI Studio Launches Managed Agents Dashboard (Observe > Agents) for Live Interactions, Cron Triggers & /workspace Inspection',
+    tldr: 'Published December 8, 2026: Google AI Studio launches the project-scoped Managed Agents Dashboard (Observe > Agents at aistudio.google.com/agent-dashboard) to inspect multi-turn Interactions and token usage, edit models/instructions/tools inline with Get code SDK export, manage and manually fire Cron/Webhook triggers, browse /workspace files, and audit network allowlists.',
+    summary:
+      'Published December 8, 2026 in the Gemini API Changelog (ai.google.dev/gemini-api/docs/changelog) and Agents in Google AI Studio Guide (ai.google.dev/gemini-api/docs/aistudio-agents#managed-agents-dashboard): gives developers a unified console per Google Cloud project for API-deployed Gemini Managed Agents. Inside Observe > Agents, teams filter deployed agents in the left rail and inspect five dedicated tabs: Configuration (inline-editing display name, description, model, system instructions, built-in Code Execution / Google Search / URL Context tools, custom function schemas, and MCP servers with Get code export), Triggers (creating, editing, pausing, or running Cron and Webhook triggers on demand via Run now), Interactions (tracing chronological API and trigger runs with status, token usage, and step-by-step tool calls), Files & environment (browsing, uploading, and editing /workspace files), and Network & credentials (verifying read-only outbound egress domain allowlists and bound credentials while keeping write-only secrets hidden).',
+    category: 'Agents & Antigravity',
+    tag: 'AI Studio Dashboard',
+    modelBadge: 'Observe > Agents',
+    impactScore: '9.5 / 10',
+    date: '2026-12-08T18:00:00Z',
+    sourceLabel: 'Gemini API Changelog & AI Studio Agents Guide (Dec 8, 2026)',
+    sourceUrl: 'https://ai.google.dev/gemini-api/docs/aistudio-agents#managed-agents-dashboard',
+    groundedBy: 'Official Google AI Studio Gemini API Changelog & Agents Guide (Dec 8, 2026)',
+  },
+  {
+    id: 'pulse-gemini-enterprise-token-policies-slicing-ga',
+    title: 'Gemini Enterprise Ships Agent Gateway Token Management Policies (Preview) & Static File Slicing GA Across GenerateContent',
+    tldr: 'Published December 8, 2026: Gemini Enterprise Agent Platform adds Preview token management policies on Agent Gateway to monitor LLM usage and enforce shared token budgets, graduates static file slicing, content-layer selection, and expanded multimodal function responses (including native Microsoft Office and OpenDocument) to GA in GenerateContent (v1/v1beta1) and Preview in Interactions API (v1beta1), and opens Meta Muse Ember 1.1 Preview.',
+    summary:
+      'Published December 8, 2026 in the official Gemini Enterprise Agent Platform Release Notes (docs.cloud.google.com/gemini-enterprise-agent-platform/docs/release-notes): (1) Agent Gateway Token Management Policies (Preview) let platform teams track LLM token consumption and enforce shared token budgets across Agent Gateway deployments; (2) Static File Slicing & Multimodal Function Responses reach General Availability in GenerateContent (v1 and v1beta1) and Preview in Interactions API (v1beta1) for eligible Gemini 4 models, covering native Microsoft Office and OpenDocument documents, presentations, and spreadsheets alongside video content layers and audio interval clipping; and (3) Meta Muse Ember 1.1 (meta/muse-ember-1.1) enters Preview on the global endpoint via the OpenAI-compatible Responses API with a 1M-token context window and up to 524,288 output tokens.',
+    category: 'Gemini Enterprise & Interactions',
+    tag: 'Agent Gateway & Slicing GA',
+    modelBadge: 'Enterprise Token Budgets',
+    impactScore: '9.2 / 10',
+    date: '2026-12-08T17:30:00Z',
+    sourceLabel: 'Gemini Enterprise Agent Platform Release Notes (Dec 8, 2026)',
+    sourceUrl: 'https://docs.cloud.google.com/gemini-enterprise-agent-platform/docs/release-notes',
+    groundedBy: 'Official Google Cloud Gemini Enterprise Agent Platform Release Notes (Dec 8, 2026)',
+  },
+  {
     id: 'pulse-gemini-cli-v0-73-0',
     title: 'Google Releases gemini-cli v0.73.0: ACP session/close Lifecycle, RFC 8414 MCP OAuth Origin Lock & Shell Wrapper Hardening',
     tldr: 'Released December 8, 2026 (22:45 UTC): Google ships gemini-cli v0.73.0 (alongside v0.74.0-preview.0), adding ACP session/close capability advertisement and resource cleanup (#30568), RFC 8414 Section 3.3 MCP OAuth issuer and origin consistency enforcement (#30454), wrapped shell command-substitution policy checks (#30451), env-prefixed hook name normalization (#30448), full extension install/update consent disclosure (#30441), GOOGLE_CLOUD_PROJECT_ID fallback (#30493), and Windows IDE path quoting (#30390).',
@@ -1537,6 +1601,70 @@ export const PULSE_INTELLIGENCE_FEED = [
     labLabel: 'Neon Studio [DEMO] →',
   },
   {
+    id: 'pulse-gemini-api-cli-v0-7-0',
+    title: 'Google Releases gemini-api-cli v0.7.0: gemini-api decide, Nano Banana 3 Default & Flags, cache_control: off & Guided auth login',
+    tldr: 'Released December 9, 2026 (05:39 UTC): Official Google CLI google-gemini/gemini-api-cli v0.7.0 adds gemini-api decide for POST /v1beta/decisions (default gemini-decision-1), promotes gemini-nano-banana-3 as the default image model with transparency, mask, SVG, and 8K flags, adds request-level cache_control (mode = off), and ships guided AI Studio auth login with fail-fast billing error hints.',
+    summary:
+      'Published December 9, 2026 (05:39:45 UTC) on GitHub (github.com/google-gemini/gemini-api-cli/releases/tag/v0.7.0), advancing v0.6.0 across six major upgrades: (1) Decisions API CLI (gemini-api decide, commit fc0084d): re-enables POST /v1beta/decisions under Understand with repeatable -i/--input (local files, CSV, files/<id>, https:// media), --mime-type audio/l16 parsing, --body strict validation, signed-URL redaction, and bounded 4-retry backoff under a single --timeout deadline; (2) Nano Banana 3 Default Image Engine (commit d2a695d): sets gemini-nano-banana-3 as the default for gemini-api image and adds --background, --task (upscale, svg_layering), --mask, --input-resolution, --thinking-level, --search, --image-size 8K and exact WxH dimensions, and atomic rollback saving (<stem>.svg + <stem>-preview.<ext> and <stem>-1..<stem>-N); (3) Interactions Image & Cache Controls (commits 1b8c37b, 2ba8c6f): adds request-level cache_control (mode = off), ImageConfig, ImageResponseFormat, and ImageAnnotation / ImageURLCitation types; (4) Guided Auth Login & Billing Hints (commit d0e4617): upgrades gemini-api auth login with a 5-second read-only key check and non-blocking CI (exit 3) / non-TTY (exit 2) / --agent-mode handling, plus fail-fast 400/402/403/429 billing guidance; and (5) AudioTranscription language_code (commit eed5a1a).',
+    category: 'Gemini Developer CLIs & SDKs',
+    tag: 'gemini-api-cli v0.7.0',
+    modelBadge: 'gemini-api-cli v0.7.0',
+    impactScore: '9.8 / 10',
+    date: '2026-12-09T05:39:45Z',
+    sourceLabel: 'GitHub Official Release: google-gemini/gemini-api-cli v0.7.0 (Dec 9, 2026)',
+    sourceUrl: 'https://github.com/google-gemini/gemini-api-cli/releases/tag/v0.7.0',
+    groundedBy: 'Official Google GitHub Release: google-gemini/gemini-api-cli v0.7.0 (2026-12-09T05:39:45Z)',
+    seriesUrl: '/series/gemini-api-cli-v0-7-0/part-1-what-changed-gemini-api-cli-v0-7.html',
+    seriesLabel: '3-Part Series →',
+    labUrl: '/labs/gemini-api-cli-v0-7-studio.html',
+    labLabel: 'CLI v0.7 Studio [DEMO] →',
+  },
+  {
+    id: 'pulse-antigravity-cli-v1-5-27',
+    title: 'Google Ships Antigravity CLI v1.5.27: Multimodal ACP Audio/Video/PDF Prompts, 64 KiB Remote Caps & Local Auth Isolation',
+    tldr: 'Released December 9, 2026 (00:07 UTC): Google Antigravity CLI v1.5.27 adds inline audio plus embedded audio, video, and PDF prompt support to agy acp (with JSON-RPC -32602 size/format checks), speeds up /plugin, /resume, and /diff, caps Remote Control inline tool outputs at 64 KiB, prevents shell/sidecar calls to local auth/delete server routes, and fixes 34 reliability, hook, and Enterprise billing bugs.',
+    summary:
+      'Published December 9, 2026 (00:07:18 UTC) on GitHub (github.com/google-antigravity/antigravity-cli/releases/tag/1.5.27): (1) Multimodal agy acp Prompts: advertises promptCapabilities.audio in initialize, accepts inline audio content blocks and embedded audio/*, video/*, and application/pdf resources in session/prompt, and rejects malformed or oversized payloads up front with JSON-RPC -32602; (2) Responsiveness & Memory: reuses cached marketplace catalogs within TTL and scans installed plugins in parallel, loads /resume details once per switch, caches /diff line layout offsets, filters one-sided lines before Remote Control Diff rendering, and caps multi-megabyte inline tool outputs at 64 KiB in Remote Control; and (3) Security & Reliability Fixes: blocks shell commands and plugin sidecars from invoking account sign-in, plan/project selection, or user-data deletion on the local server; enforces PreToolUse ask/deny hooks on tools without static permission resources; stops non-ADC Enterprise sessions from omitting X-Goog-User-Project; fixes >64-step conversation tool call id reloads and /compact failures; makes file-backed OAuth token writes atomic; disables unused gRPC DNS TXT lookups stalling /voice; and fixes /swarm worker subagent prompt leaks and unread @mention cursors.',
+    category: 'Antigravity App & CLI',
+    tag: 'Antigravity CLI 1.5.27',
+    modelBadge: 'Antigravity CLI 1.5.27',
+    impactScore: '9.6 / 10',
+    date: '2026-12-09T00:07:18Z',
+    sourceLabel: 'GitHub Official Release: google-antigravity/antigravity-cli 1.5.27 (Dec 9, 2026)',
+    sourceUrl: 'https://github.com/google-antigravity/antigravity-cli/releases/tag/1.5.27',
+    groundedBy: 'Official Google GitHub Release: google-antigravity/antigravity-cli 1.5.27 (2026-12-09T00:07:18Z)',
+  },
+  {
+    id: 'pulse-aistudio-managed-agents-dashboard',
+    title: 'Google AI Studio Launches Managed Agents Dashboard (Observe > Agents) for Live Interactions, Cron Triggers & /workspace Inspection',
+    tldr: 'Published December 8, 2026: Google AI Studio launches the project-scoped Managed Agents Dashboard (Observe > Agents at aistudio.google.com/agent-dashboard) to inspect multi-turn Interactions and token usage, edit models/instructions/tools inline with Get code SDK export, manage and manually fire Cron/Webhook triggers, browse /workspace files, and audit network allowlists.',
+    summary:
+      'Published December 8, 2026 in the Gemini API Changelog (ai.google.dev/gemini-api/docs/changelog) and Agents in Google AI Studio Guide (ai.google.dev/gemini-api/docs/aistudio-agents#managed-agents-dashboard): gives developers a unified console per Google Cloud project for API-deployed Gemini Managed Agents. Inside Observe > Agents, teams filter deployed agents in the left rail and inspect five dedicated tabs: Configuration (inline-editing display name, description, model, system instructions, built-in Code Execution / Google Search / URL Context tools, custom function schemas, and MCP servers with Get code export), Triggers (creating, editing, pausing, or running Cron and Webhook triggers on demand via Run now), Interactions (tracing chronological API and trigger runs with status, token usage, and step-by-step tool calls), Files & environment (browsing, uploading, and editing /workspace files), and Network & credentials (verifying read-only outbound egress domain allowlists and bound credentials while keeping write-only secrets hidden).',
+    category: 'Agents & Antigravity',
+    tag: 'AI Studio Dashboard',
+    modelBadge: 'Observe > Agents',
+    impactScore: '9.5 / 10',
+    date: '2026-12-08T18:00:00Z',
+    sourceLabel: 'Gemini API Changelog & AI Studio Agents Guide (Dec 8, 2026)',
+    sourceUrl: 'https://ai.google.dev/gemini-api/docs/aistudio-agents#managed-agents-dashboard',
+    groundedBy: 'Official Google AI Studio Gemini API Changelog & Agents Guide (Dec 8, 2026)',
+  },
+  {
+    id: 'pulse-gemini-enterprise-token-policies-slicing-ga',
+    title: 'Gemini Enterprise Ships Agent Gateway Token Management Policies (Preview) & Static File Slicing GA Across GenerateContent',
+    tldr: 'Published December 8, 2026: Gemini Enterprise Agent Platform adds Preview token management policies on Agent Gateway to monitor LLM usage and enforce shared token budgets, graduates static file slicing, content-layer selection, and expanded multimodal function responses (including native Microsoft Office and OpenDocument) to GA in GenerateContent (v1/v1beta1) and Preview in Interactions API (v1beta1), and opens Meta Muse Ember 1.1 Preview.',
+    summary:
+      'Published December 8, 2026 in the official Gemini Enterprise Agent Platform Release Notes (docs.cloud.google.com/gemini-enterprise-agent-platform/docs/release-notes): (1) Agent Gateway Token Management Policies (Preview) let platform teams track LLM token consumption and enforce shared token budgets across Agent Gateway deployments; (2) Static File Slicing & Multimodal Function Responses reach General Availability in GenerateContent (v1 and v1beta1) and Preview in Interactions API (v1beta1) for eligible Gemini 4 models, covering native Microsoft Office and OpenDocument documents, presentations, and spreadsheets alongside video content layers and audio interval clipping; and (3) Meta Muse Ember 1.1 (meta/muse-ember-1.1) enters Preview on the global endpoint via the OpenAI-compatible Responses API with a 1M-token context window and up to 524,288 output tokens.',
+    category: 'Gemini Enterprise & Interactions',
+    tag: 'Agent Gateway & Slicing GA',
+    modelBadge: 'Enterprise Token Budgets',
+    impactScore: '9.2 / 10',
+    date: '2026-12-08T17:30:00Z',
+    sourceLabel: 'Gemini Enterprise Agent Platform Release Notes (Dec 8, 2026)',
+    sourceUrl: 'https://docs.cloud.google.com/gemini-enterprise-agent-platform/docs/release-notes',
+    groundedBy: 'Official Google Cloud Gemini Enterprise Agent Platform Release Notes (Dec 8, 2026)',
+  },
+  {
     id: 'pulse-antigravity-v2-38-cli-v1-5-24',
     title: 'Google Antigravity v2.38.0 & Antigravity CLI v1.5.24 Ship Continuing Automations, Non-Strict Path Guards & Fail-Closed MCP Allowlists',
     tldr: 'Released December 3 and 4, 2026: Antigravity App v2.38.0 (12 improvements, 22 fixes) adds Same-conversation scheduled automations, Hide name and email privacy masking, personal-plan context/quota toggles, browser tab auto-muting, per-site cookies, @path large-file mentions, and Windows full-file signing, while CLI v1.5.24 adds /theme, --remote-agent voice dictation, Rex Kitty graphics, workspace-first eviction, and fixes for non-strict .env/.git path guards and fail-closed mcp_allowlist validation.',
@@ -1588,6 +1716,70 @@ export const PULSE_INTELLIGENCE_FEED = [
     seriesLabel: 'SDK v3.6.1 Blueprint →',
     labUrl: '/labs/gemini-4-neon-studio.html',
     labLabel: 'Neon Studio [DEMO] →',
+  },
+  {
+    id: 'pulse-gemini-api-cli-v0-7-0',
+    title: 'Google Releases gemini-api-cli v0.7.0: gemini-api decide, Nano Banana 3 Default & Flags, cache_control: off & Guided auth login',
+    tldr: 'Released December 9, 2026 (05:39 UTC): Official Google CLI google-gemini/gemini-api-cli v0.7.0 adds gemini-api decide for POST /v1beta/decisions (default gemini-decision-1), promotes gemini-nano-banana-3 as the default image model with transparency, mask, SVG, and 8K flags, adds request-level cache_control (mode = off), and ships guided AI Studio auth login with fail-fast billing error hints.',
+    summary:
+      'Published December 9, 2026 (05:39:45 UTC) on GitHub (github.com/google-gemini/gemini-api-cli/releases/tag/v0.7.0), advancing v0.6.0 across six major upgrades: (1) Decisions API CLI (gemini-api decide, commit fc0084d): re-enables POST /v1beta/decisions under Understand with repeatable -i/--input (local files, CSV, files/<id>, https:// media), --mime-type audio/l16 parsing, --body strict validation, signed-URL redaction, and bounded 4-retry backoff under a single --timeout deadline; (2) Nano Banana 3 Default Image Engine (commit d2a695d): sets gemini-nano-banana-3 as the default for gemini-api image and adds --background, --task (upscale, svg_layering), --mask, --input-resolution, --thinking-level, --search, --image-size 8K and exact WxH dimensions, and atomic rollback saving (<stem>.svg + <stem>-preview.<ext> and <stem>-1..<stem>-N); (3) Interactions Image & Cache Controls (commits 1b8c37b, 2ba8c6f): adds request-level cache_control (mode = off), ImageConfig, ImageResponseFormat, and ImageAnnotation / ImageURLCitation types; (4) Guided Auth Login & Billing Hints (commit d0e4617): upgrades gemini-api auth login with a 5-second read-only key check and non-blocking CI (exit 3) / non-TTY (exit 2) / --agent-mode handling, plus fail-fast 400/402/403/429 billing guidance; and (5) AudioTranscription language_code (commit eed5a1a).',
+    category: 'Gemini Developer CLIs & SDKs',
+    tag: 'gemini-api-cli v0.7.0',
+    modelBadge: 'gemini-api-cli v0.7.0',
+    impactScore: '9.8 / 10',
+    date: '2026-12-09T05:39:45Z',
+    sourceLabel: 'GitHub Official Release: google-gemini/gemini-api-cli v0.7.0 (Dec 9, 2026)',
+    sourceUrl: 'https://github.com/google-gemini/gemini-api-cli/releases/tag/v0.7.0',
+    groundedBy: 'Official Google GitHub Release: google-gemini/gemini-api-cli v0.7.0 (2026-12-09T05:39:45Z)',
+    seriesUrl: '/series/gemini-api-cli-v0-7-0/part-1-what-changed-gemini-api-cli-v0-7.html',
+    seriesLabel: '3-Part Series →',
+    labUrl: '/labs/gemini-api-cli-v0-7-studio.html',
+    labLabel: 'CLI v0.7 Studio [DEMO] →',
+  },
+  {
+    id: 'pulse-antigravity-cli-v1-5-27',
+    title: 'Google Ships Antigravity CLI v1.5.27: Multimodal ACP Audio/Video/PDF Prompts, 64 KiB Remote Caps & Local Auth Isolation',
+    tldr: 'Released December 9, 2026 (00:07 UTC): Google Antigravity CLI v1.5.27 adds inline audio plus embedded audio, video, and PDF prompt support to agy acp (with JSON-RPC -32602 size/format checks), speeds up /plugin, /resume, and /diff, caps Remote Control inline tool outputs at 64 KiB, prevents shell/sidecar calls to local auth/delete server routes, and fixes 34 reliability, hook, and Enterprise billing bugs.',
+    summary:
+      'Published December 9, 2026 (00:07:18 UTC) on GitHub (github.com/google-antigravity/antigravity-cli/releases/tag/1.5.27): (1) Multimodal agy acp Prompts: advertises promptCapabilities.audio in initialize, accepts inline audio content blocks and embedded audio/*, video/*, and application/pdf resources in session/prompt, and rejects malformed or oversized payloads up front with JSON-RPC -32602; (2) Responsiveness & Memory: reuses cached marketplace catalogs within TTL and scans installed plugins in parallel, loads /resume details once per switch, caches /diff line layout offsets, filters one-sided lines before Remote Control Diff rendering, and caps multi-megabyte inline tool outputs at 64 KiB in Remote Control; and (3) Security & Reliability Fixes: blocks shell commands and plugin sidecars from invoking account sign-in, plan/project selection, or user-data deletion on the local server; enforces PreToolUse ask/deny hooks on tools without static permission resources; stops non-ADC Enterprise sessions from omitting X-Goog-User-Project; fixes >64-step conversation tool call id reloads and /compact failures; makes file-backed OAuth token writes atomic; disables unused gRPC DNS TXT lookups stalling /voice; and fixes /swarm worker subagent prompt leaks and unread @mention cursors.',
+    category: 'Antigravity App & CLI',
+    tag: 'Antigravity CLI 1.5.27',
+    modelBadge: 'Antigravity CLI 1.5.27',
+    impactScore: '9.6 / 10',
+    date: '2026-12-09T00:07:18Z',
+    sourceLabel: 'GitHub Official Release: google-antigravity/antigravity-cli 1.5.27 (Dec 9, 2026)',
+    sourceUrl: 'https://github.com/google-antigravity/antigravity-cli/releases/tag/1.5.27',
+    groundedBy: 'Official Google GitHub Release: google-antigravity/antigravity-cli 1.5.27 (2026-12-09T00:07:18Z)',
+  },
+  {
+    id: 'pulse-aistudio-managed-agents-dashboard',
+    title: 'Google AI Studio Launches Managed Agents Dashboard (Observe > Agents) for Live Interactions, Cron Triggers & /workspace Inspection',
+    tldr: 'Published December 8, 2026: Google AI Studio launches the project-scoped Managed Agents Dashboard (Observe > Agents at aistudio.google.com/agent-dashboard) to inspect multi-turn Interactions and token usage, edit models/instructions/tools inline with Get code SDK export, manage and manually fire Cron/Webhook triggers, browse /workspace files, and audit network allowlists.',
+    summary:
+      'Published December 8, 2026 in the Gemini API Changelog (ai.google.dev/gemini-api/docs/changelog) and Agents in Google AI Studio Guide (ai.google.dev/gemini-api/docs/aistudio-agents#managed-agents-dashboard): gives developers a unified console per Google Cloud project for API-deployed Gemini Managed Agents. Inside Observe > Agents, teams filter deployed agents in the left rail and inspect five dedicated tabs: Configuration (inline-editing display name, description, model, system instructions, built-in Code Execution / Google Search / URL Context tools, custom function schemas, and MCP servers with Get code export), Triggers (creating, editing, pausing, or running Cron and Webhook triggers on demand via Run now), Interactions (tracing chronological API and trigger runs with status, token usage, and step-by-step tool calls), Files & environment (browsing, uploading, and editing /workspace files), and Network & credentials (verifying read-only outbound egress domain allowlists and bound credentials while keeping write-only secrets hidden).',
+    category: 'Agents & Antigravity',
+    tag: 'AI Studio Dashboard',
+    modelBadge: 'Observe > Agents',
+    impactScore: '9.5 / 10',
+    date: '2026-12-08T18:00:00Z',
+    sourceLabel: 'Gemini API Changelog & AI Studio Agents Guide (Dec 8, 2026)',
+    sourceUrl: 'https://ai.google.dev/gemini-api/docs/aistudio-agents#managed-agents-dashboard',
+    groundedBy: 'Official Google AI Studio Gemini API Changelog & Agents Guide (Dec 8, 2026)',
+  },
+  {
+    id: 'pulse-gemini-enterprise-token-policies-slicing-ga',
+    title: 'Gemini Enterprise Ships Agent Gateway Token Management Policies (Preview) & Static File Slicing GA Across GenerateContent',
+    tldr: 'Published December 8, 2026: Gemini Enterprise Agent Platform adds Preview token management policies on Agent Gateway to monitor LLM usage and enforce shared token budgets, graduates static file slicing, content-layer selection, and expanded multimodal function responses (including native Microsoft Office and OpenDocument) to GA in GenerateContent (v1/v1beta1) and Preview in Interactions API (v1beta1), and opens Meta Muse Ember 1.1 Preview.',
+    summary:
+      'Published December 8, 2026 in the official Gemini Enterprise Agent Platform Release Notes (docs.cloud.google.com/gemini-enterprise-agent-platform/docs/release-notes): (1) Agent Gateway Token Management Policies (Preview) let platform teams track LLM token consumption and enforce shared token budgets across Agent Gateway deployments; (2) Static File Slicing & Multimodal Function Responses reach General Availability in GenerateContent (v1 and v1beta1) and Preview in Interactions API (v1beta1) for eligible Gemini 4 models, covering native Microsoft Office and OpenDocument documents, presentations, and spreadsheets alongside video content layers and audio interval clipping; and (3) Meta Muse Ember 1.1 (meta/muse-ember-1.1) enters Preview on the global endpoint via the OpenAI-compatible Responses API with a 1M-token context window and up to 524,288 output tokens.',
+    category: 'Gemini Enterprise & Interactions',
+    tag: 'Agent Gateway & Slicing GA',
+    modelBadge: 'Enterprise Token Budgets',
+    impactScore: '9.2 / 10',
+    date: '2026-12-08T17:30:00Z',
+    sourceLabel: 'Gemini Enterprise Agent Platform Release Notes (Dec 8, 2026)',
+    sourceUrl: 'https://docs.cloud.google.com/gemini-enterprise-agent-platform/docs/release-notes',
+    groundedBy: 'Official Google Cloud Gemini Enterprise Agent Platform Release Notes (Dec 8, 2026)',
   },
   {
     id: 'pulse-antigravity-v2-38-cli-v1-5-24',
@@ -2855,6 +3047,50 @@ export const GEMINI_MODEL_MATRIX = [
 ];
 
 export const STUDIO_LAB_BLUEPRINTS = [
+  {
+    id: 'lab-gemini-api-cli-v0-7-studio',
+    title: 'gemini-api-cli v0.7.0 Decisions, Nano Banana 3 & Cache Studio [SIMULATED DEMO]',
+    badge: 'Dec 9, 2026 CLI v0.7.0',
+    model: 'gemini-decision-1',
+    href: '/labs/gemini-api-cli-v0-7-studio.html',
+    description:
+      'Interactive workbench modeling google-gemini/gemini-api-cli v0.7.0 (Dec 9, 2026): simulate gemini-api decide probability payloads, test Nano Banana 3 default CLI flags (--background, --task svg_layering, --mask, 8K, WxH), toggle request-level cache_control (mode = off), and inspect non-blocking auth login exit codes.',
+    prompt:
+      'Simulate gemini-api decide multimodal gating, Nano Banana 3 atomic SVG/multi-image saves, request-level cache_control: off, and guided AI Studio auth login.',
+    tsCode: `import { GoogleGenAI } from "@google/genai";
+
+// Request-level cache_control opt-out and Nano Banana 3 via @google/genai v3.8.0 (v1beta)
+const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
+
+const decision = await ai.decisions.create({
+  model: "gemini-decision-1",
+  input: [{ text: "Customer requests immediate account deletion under GDPR." }],
+  questions: {
+    urgent_privacy: { question: "Is this a statutory data-deletion request?" },
+  },
+});
+
+const uncached = await ai.interactions.create({
+  model: "gemini-4-neon",
+  input: "Run latency test without reusing prior implicit prompt caches.",
+  cache_control: { mode: "off" },
+});
+console.log(decision, uncached.output_text);`,
+    pyCode: `import subprocess
+
+# Invoke official Go CLI v0.7.0 for Decisions API and Nano Banana 3 layered SVGs
+decide_out = subprocess.run(
+    ["gemini-api", "decide", "-i", "invoice.pdf", "Does total match receipt?"],
+    capture_output=True, text=True, check=True,
+)
+print(decide_out.stdout)`,
+    simulatedSteps: [
+      'gemini-api decide -> Calls POST /v1beta/decisions (default gemini-decision-1) with signed-URL redaction & 4-retry cap',
+      'Nano Banana 3 Default -> Sets gemini-nano-banana-3 on gemini-api image with --background, --mask, --task, and 8K/WxH flags',
+      'Interactions Parity -> Adds request-level cache_control (mode = off), ImageAnnotation types, and AudioTranscription language_code',
+      'Guided Auth & Billing -> auth login runs 5s models check; permanent 400/402/403/429 billing errors fail fast with hints',
+    ],
+  },
   {
     id: 'lab-gemini-nano-banana-3-studio',
     title: 'Nano Banana 3 (gemini-nano-banana-3) Alpha, Layers, SVG & 8K Studio [SIMULATED DEMO]',
@@ -5280,6 +5516,25 @@ video_turn = client.interactions.create(
 ];
 
 export const INITIAL_SHOWCASE_PROJECTS = [
+  {
+    id: 'showcase-gemini-api-cli-v0-7-studio',
+    name: 'gemini-api-cli v0.7.0 Decisions, Nano Banana 3 & Cache Studio [SIMULATED DEMO]',
+    creator: 'GeminiPulse Labs (Built with Google Gemini 4 Argon)',
+    provenanceBadge: 'Gemini Labs Original',
+    authorUid: 'system-gemini-4-argon',
+    category: 'Tools & Labs',
+    tagline:
+      'Interactive workbench modeling google-gemini/gemini-api-cli v0.7.0 (Dec 9, 2026): simulate gemini-api decide probability scoring, Nano Banana 3 default CLI flags (--background, --task, --mask, 8K), cache_control mode=off, and guided auth login.',
+    models: ['gemini-decision-1', 'gemini-nano-banana-3', 'gemini-4-argon'],
+    architectureHighlight:
+      'Gemini Labs Original (/labs/gemini-api-cli-v0-7-studio.html): [SIMULATED DEMO] Models POST /v1beta/decisions CLI flags, atomic <stem>.svg + multi-image rollback, cache_control opt-out, and fail-fast billing diagnostics.',
+    url: '/labs/gemini-api-cli-v0-7-studio.html',
+    upvotes: 1,
+    verifiedByGemini: true,
+    featured: true,
+    status: 'published',
+    createdAt: '2026-12-09T05:39:45Z',
+  },
   {
     id: 'showcase-gemini-nano-banana-3-studio',
     name: 'Nano Banana 3 (gemini-nano-banana-3) Alpha, Layers, SVG & 8K Studio [SIMULATED DEMO]',

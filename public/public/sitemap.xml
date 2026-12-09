@@ -31,6 +31,18 @@
     <priority>0.98</priority>
   </url>
   <url>
+    <loc>https://geminipulse.com/articles/gemini-api-cli-v0-7-0.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.98</priority>
+  </url>
+  <url>
+    <loc>https://geminipulse.com/articles/antigravity-cli-v1-5-27.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.98</priority>
+  </url>
+  <url>
     <loc>https://geminipulse.com/articles/nano-banana-3-ga.html</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
@@ -43,34 +55,46 @@
     <priority>0.98</priority>
   </url>
   <url>
+    <loc>https://geminipulse.com/articles/aistudio-managed-agents-dashboard.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.98</priority>
+  </url>
+  <url>
     <loc>https://geminipulse.com/articles/bugfixagent-gemini-bidirectional-tests.html</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.98</priority>
   </url>
   <url>
-    <loc>https://geminipulse.com/articles/gemini-robotics-er-2-streaming-preview.html</loc>
+    <loc>https://geminipulse.com/articles/gemini-enterprise-token-policies-slicing-ga.html</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.98</priority>
   </url>
   <url>
-    <loc>https://geminipulse.com/articles/gemini-cli-v0-73-0.html</loc>
-    <lastmod>2026-12-08</lastmod>
+    <loc>https://geminipulse.com/labs/gemini-api-cli-v0-7-studio.html</loc>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.98</priority>
+    <priority>0.92</priority>
   </url>
   <url>
-    <loc>https://geminipulse.com/articles/gemini-enterprise-m2m-wif-iam.html</loc>
-    <lastmod>2026-12-08</lastmod>
+    <loc>https://geminipulse.com/series/gemini-api-cli-v0-7-0/part-1-what-changed-gemini-api-cli-v0-7.html</loc>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.98</priority>
+    <priority>0.90</priority>
   </url>
   <url>
-    <loc>https://geminipulse.com/articles/ironwood-splash-attention-jax-xla.html</loc>
-    <lastmod>2026-12-08</lastmod>
+    <loc>https://geminipulse.com/series/gemini-api-cli-v0-7-0/part-2-decide-command-and-nano-banana-3-flags.html</loc>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.98</priority>
+    <priority>0.88</priority>
+  </url>
+  <url>
+    <loc>https://geminipulse.com/series/gemini-api-cli-v0-7-0/part-3-cache-control-auth-login-and-billing-hints.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
   </url>
   <url>
     <loc>https://geminipulse.com/labs/gemini-antigravity-v2-39-cli-studio.html</loc>

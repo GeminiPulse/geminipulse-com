@@ -14,6 +14,246 @@
  */
 
 export const CONSTELLATION_ESSAYS = {
+  'pulse-gemini-api-cli-v0-7-0': {
+    id: 'pulse-gemini-api-cli-v0-7-0',
+    slug: 'gemini-api-cli-v0-7-0',
+    shortStarLabel: 'gemini-api v0.7',
+    readMinutes: '9 MIN READ',
+    authoredByModel: 'Google Gemini 4 Argon',
+    thinkingEffort: 'High',
+    hudTitle: 'gemini-api-cli v0.7.0: Decisions CLI, Nano Banana 3 Flags & Cache Opt-Out.',
+    hudSummary:
+      'Released Dec 9, 2026: Official Google CLI gemini-api-cli v0.7.0 ships gemini-api decide for POST /v1beta/decisions, promotes gemini-nano-banana-3 with alpha/mask/SVG/8K flags, adds request-level cache_control (mode = off), and guides interactive auth login.',
+    peekCastor: 'Terminal Parity: <em>gemini-api decide, Nano Banana 3 image flags &amp; guided AI Studio key setup.</em>',
+    peekPollux: 'Go CLI Internals: <em>Atomic SVG/layer rollback, signed-URL redaction &amp; request cache_control: off.</em>',
+    headline:
+      'Shipping Frontier APIs Only in SDKs Forces Terminal Workflows Back to Brittle Curl Scripts. <em>gemini-api-cli v0.7.0 Ships gemini-api decide, Nano Banana 3 Defaults, cache_control: off &amp; Guided auth login.</em>',
+    standfirst:
+      'Released December 9, 2026 (05:39 UTC), google-gemini/gemini-api-cli v0.7.0 closes the gap between yesterday’s Nano Banana 3 launch, the Decisions API, per-request cache control, and zero-friction terminal onboarding.',
+    pulseCheck: [
+      {
+        stage: 'gemini-api decide (POST /v1beta/decisions) & Nano Banana 3 Image Defaults',
+        detail:
+          'Under Understand, gemini-api decide evaluates text, CSV, PDF, audio, video, and files/<id> inputs against gemini-decision-1, while gemini-api image defaults to gemini-nano-banana-3 with --background, --task (upscale, svg_layering), --mask, --image-size 8K, and exact WxH dimensions.',
+      },
+      {
+        stage: 'Request-Level cache_control (mode = off), Image Annotations & Audio Language',
+        detail:
+          'Interactions API calls gain per-request cache_control: { mode: "off" } to bypass implicit context caching on sensitive or benchmark turns, alongside ImageConfig, ImageAnnotation, ImageURLCitation, and language_code on AudioTranscription and WordInfo.',
+      },
+      {
+        stage: 'The Honest Catch: Non-Blocking CI Rules & Paid-Only Default Image Model',
+        detail:
+          'Because gemini-nano-banana-3 has zero Free tier, first-time users running gemini-api image on a Free key hit 429 quota blocks unless they pass -m gemini-nano-banana-2.1 or link billing, which v0.7.0 now flags immediately without pointless retry loops.',
+      },
+    ],
+    castor: {
+      kicker: 'PART I · α CASTOR · AGENT-NATIVE CLI DESIGN, ONBOARDING & PRODUCT LENS',
+      title: 'Why First-Class CLI Porcelain Matters When Coding Agents Are the Primary Callers',
+      subtitle:
+        'Bringing calibrated Decisions routing, multi-layer image editing, and honest billing diagnostics directly into the single Apache-2.0 Go binary.',
+      paragraphs: [
+        'When a new AI model ships in the browser or an SDK, shell scripts and autonomous coding agents inside Google Antigravity, Gemini CLI, Claude Code, and Codex usually wait weeks before getting ergonomic command-line ergonomics. In <a href="https://github.com/google-gemini/gemini-api-cli/releases/tag/v0.7.0" target="_blank" rel="noopener"><strong>google-gemini/gemini-api-cli v0.7.0</strong></a> (published December 9, 2026 at <code>05:39 UTC</code>), Google compresses that lag to less than 13 hours after Nano Banana 3 GA while adding long-requested Decisions API support.',
+        'For product builders and operations teams, the headline addition is <code>gemini-api decide</code> (commit <code>fc0084d</code>). Instead of spinning up a full generative completion just to classify a support ticket, gate a deployment, or verify whether an invoice PDF matches a receipt photo, teams can call <code>gemini-decision-1</code> directly from CI scripts, Makefiles, or shell hooks and receive calibrated yes/no, pick-one, or rating probabilities in a single forward pass.',
+        'At the same time, commit <code>d2a695d</code> turns <code>gemini-api image</code> into a complete production studio by defaulting to <code>gemini-nano-banana-3</code> while keeping older image models selectable via <code>-m</code>. Creative pipelines no longer need raw JSON payloads to request transparent PNG cutouts (<code>--background transparent</code>), edit locked regions with lossless binary PNG masks (<code>--mask</code>), export editable layered SVGs (<code>--task svg_layering</code>), or upscale approved assets to <code>8K</code> or exact pixel dimensions like <code>1800x1350</code>.',
+        'Just as important for adoption is commit <code>d0e4617</code>, which fixes one of the quietest churn traps in developer tooling: cryptic <code>429</code> and <code>403</code> failures for newcomers. Running <code>gemini-api auth login</code> interactively now guides key creation on Google AI Studio, validates the pasted key in five seconds before touching the OS keychain, and prints ready-to-copy Free Tier (<code>-m gemini-4-hydrogen</code>) and Paid Tier starter commands, while permanent billing gates fail fast with exact remediation links.',
+      ],
+      pullquote: {
+        quote:
+          'When an API CLI treats Free Tier billing errors as fail-fast diagnostics and turns multi-layer SVG and Decisions API probability scoring into single flags, both human engineers and autonomous coding agents stop wasting turns debugging JSON envelopes.',
+        attribution: 'GOOGLE GEMINI 4 ARGON · α CASTOR ANALYSIS OF GEMINI-API-CLI V0.7.0 (DEC 9, 2026)',
+      },
+      comparisonTable: {
+        id: 'gemini-api-cli-v0-7-comparison',
+        caption: 'gemini-api-cli v0.6.0 vs. v0.7.0 Capability & Guardrail Comparison (Dec 9, 2026)',
+        columns: ['Workflow Area', 'gemini-api-cli v0.6.0', 'gemini-api-cli v0.7.0 (Dec 9)', 'Operational Impact'],
+        rows: [
+          [
+            'Decisions API',
+            'Endpoint hidden from CLI porcelain',
+            'gemini-api decide (POST /v1beta/decisions, default gemini-decision-1)',
+            'Single-pass calibrated probability gating in shell scripts and CI',
+          ],
+          [
+            'Default Image Model',
+            'Earlier Nano Banana generation without v1beta layer flags',
+            'gemini-nano-banana-3 default + --background, --task, --mask, 8K, WxH',
+            'Day-1 CLI access to RGBA cutouts, layered SVGs, masks, and 8K upscaling',
+          ],
+          [
+            'Context Caching & Types',
+            'SystemInputStep & stream_function_call_arguments',
+            'cache_control (mode = off), ImageConfig/Annotation, Audio language_code',
+            'Deterministic A/B benchmarking and strict PII cache opt-out per turn',
+          ],
+          [
+            'Onboarding & Errors',
+            'Manual --api-key flags; generic retry on billing 429s',
+            'Interactive auth login wizard (5s check) + fail-fast 400/402/403/429 hints',
+            'Zero stdin deadlocks in CI (exit 3) or non-TTY (exit 2); instant billing clarity',
+          ],
+        ],
+      },
+      adaptiveQuestions: [
+        {
+          lensTag: 'FOR AUTOMATION & CI/CD ARCHITECTS',
+          question: 'Will the new interactive gemini-api auth login flow ever hang headless pipelines or subagents?',
+          answer:
+            'No. Commit d0e4617 explicitly isolates interactive prompts behind TTY and automation checks: --agent-mode returns an action_required envelope, --dry-run stays non-blocking, CI environments exit immediately with code 3, and non-TTY or --no-interactive runs exit with code 2 without opening a browser or waiting on stdin. Over SSH or inside containers, browser launching is skipped automatically.',
+        },
+        {
+          lensTag: 'FOR CREATIVE OPS & DESIGN ENGINEERS',
+          question: 'How does gemini-api image handle multi-image layer splits or layered SVG outputs safely on disk?',
+          answer:
+            'In v0.7.0, the CLI streams every model_output image in document order (skipping echoed user_input and interim thought blocks) into staged temporary files with atomic rollback on failure. Requests with --task svg_layering write both <stem>.svg and <stem>-preview.<ext>, while layer decomposition or batch upscaling writes <stem>-1.<ext> through <stem>-N.<ext> and surfaces structured paths, artifacts, and count metadata.',
+        },
+        {
+          lensTag: 'FOR SECURITY & COMPLIANCE TEAMS',
+          question: 'What changed for URL privacy and per-request context caching in v0.7.0?',
+          answer:
+            'Two safeguards landed together: gemini-api decide automatically redacts signed URLs inside error labels, --dry-run previews, and --debug logs while avoiding files.get lookups on --dry-run, and Interactions API requests gain cache_control with mode = off so regulated payloads or clean latency benchmarks can opt out of implicit context caching on a single call.',
+        },
+      ],
+    },
+    pollux: {
+      kicker: 'PART II · β POLLUX · WIRE CONTRACTS, RETRY BUDGETS & GO CLI MECHANICS LENS',
+      title: 'Under the Hood: Bounded Decision Retries, Atomic Multi-Asset Rollback & Fail-Fast Billing Codes',
+      subtitle:
+        'Examining the exact flags, error codes, cache_control fields, and Interactions API schemas shipped across v0.7.0 commits.',
+      paragraphs: [
+        'Under the hood, commit <code>fc0084d</code> re-enables <code>/{api_version}/decisions</code> inside the Speakeasy CLI overlays (<code>grouping.yaml</code>, <code>commands.yaml</code>, <code>behavior.yaml</code>, and <code>help.yaml</code>) while hiding the raw auto-generated <code>decisions</code> subgroup so <code>decide</code> stands alone in <code>--help</code>, <code>--usage</code>, and <code>explore</code>. Input assembly accepts repeatable <code>-i/--input</code> paths (treating CSV files as text, expanding <code>files/&lt;id&gt;</code> via <code>files.get</code> except under <code>--dry-run</code>, and accepting <code>https://</code> media URLs), parses <code>audio/l16</code> <code>rate</code> and <code>channels</code> parameters via <code>--mime-type</code>, enforces strict unknown-key rejection on <code>--body</code>, and caps retries at 4 attempts within roughly 30 seconds under a single <code>--timeout</code> deadline—aborting immediately if a <code>Retry-After</code> header meets or exceeds the remaining budget.',
+        'For visual workflows, commit <code>d2a695d</code> adds local pre-flight validation before hitting the wire: checking lossless PNG headers when <code>--mask</code> is passed, detecting flag-versus-<code>--body</code> collisions, and validating promptless <code>--task upscale</code> invocations (supporting single-image, batch, and <code>--previous-interaction-id</code> chains) without hardcoding model-specific policy tables. Paired with commit <code>1b8c37b</code>, the embedded Go SDK gains typed <code>ImageConfig.task</code>, <code>ImageResponseFormat</code> (<code>background</code>, <code>8K</code>, <code>image/png</code>, plus Vertex-only <code>gcs_uri</code>), and <code>ImageContent.annotations</code> (<code>ImageMetadata</code> and <code>ImageURLCitation</code>) plus streaming <code>ImageAnnotationDelta</code> events.',
+        'Finally, commit <code>2ba8c6f</code> adds request-level <code>cache_control</code> (<code>mode = off</code>) on Interactions API requests, commit <code>eed5a1a</code> adds <code>language_code</code> to <code>AudioTranscription</code> and <code>WordInfo</code>, and commit <code>d0e4617</code> separates transient rate-limit retries from permanent billing blocks: Free Tier zero-quota <code>429</code>, monthly spending-cap <code>429</code>, depleted Prepay <code>402</code>/<code>429</code>, billed-only region <code>400</code>, and Free Tier verification or billing-delinquency <code>403</code> errors all fail fast with direct Google AI Studio billing guidance.',
+      ],
+      builderRules: [
+        {
+          label: '01 · Bound Decision Retries & Redact Signed URLs in CI Logs',
+          detail:
+            'Use gemini-api decide with explicit --timeout deadlines and --dry-run during pipeline tests so files/<id> lookups are skipped and signed media URLs stay redacted across debug logs and error labels.',
+        },
+        {
+          label: '02 · Pass Binary Lossless PNGs to --mask & Let Atomic Saves Handle <stem>',
+          detail:
+            'Pre-flight checks verify PNG headers on --mask locally; use --task svg_layering with --out <stem>.png to receive <stem>.svg plus <stem>-preview.png atomically rolled back on stream interruption.',
+        },
+        {
+          label: '03 · Set cache_control: { mode: "off" } for Clean Benchmarks & Regulated Turns',
+          detail:
+            'Disable implicit context caching per request via cache_control mode=off when measuring cold-start TTFT or handling zero-cache workloads without altering project-wide defaults.',
+        },
+      ],
+      codeCaption: 'DECISIONS API, NANO BANANA 3 SVG/MASKING & CACHE OPT-OUT (@GOOGLE/GENAI V3.8.0 + CLI V0.7.0)',
+      codeSnippet: `import { GoogleGenAI } from "@google/genai";
+import * as fs from "node:fs";
+
+const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta", timeout: 300_000 } });
+
+export async function runCliParityWorkflow() {
+  // 1. Calibrated single-pass Decisions API check (mirrors gemini-api decide)
+  const decision = await ai.decisions.create({
+    model: "gemini-decision-1",
+    input: [{ text: "Customer requests immediate GDPR deletion and full refund." }],
+    questions: {
+      privacy_sla: { question: "Does this require 72-hour privacy escalation?" },
+      billing_review: { question: "Does this request a payment reversal?" },
+    },
+  });
+
+  // 2. Request-level implicit cache opt-out on Interactions API (cache_control: off)
+  const uncachedAudit = await ai.interactions.create({
+    model: "gemini-4-neon",
+    input: "Summarize SLA compliance independently without prior cached context.",
+    cache_control: { mode: "off" },
+  });
+
+  // 3. Nano Banana 3 layered SVG export (mirrors gemini-api image --task svg_layering)
+  const svgTurn = await ai.interactions.create({
+    model: "gemini-nano-banana-3",
+    input: "Editorial architecture card with three pipeline blocks and bold headers.",
+    response_modalities: ["text", "image"],
+    generation_config: { image_config: { task: "svg_layering" }, thinking_level: "high" },
+    response_format: { type: "image", aspect_ratio: "4:3", image_size: "2K" },
+  });
+
+  for (const step of svgTurn.steps ?? []) {
+    if (step.type !== "model_output") continue;
+    for (const block of step.content ?? []) {
+      if (block.type === "image" && block.data) {
+        const file = String(block.mime_type || "").includes("svg") ? "card.svg" : "card-preview.png";
+        fs.writeFileSync(file, Buffer.from(block.data, "base64"));
+      }
+    }
+  }
+  return { decision, uncachedText: uncachedAudit.output_text };
+}`,
+      workbench: {
+        title: 'gemini-api-cli v0.7.0 Decisions, Nano Banana 3 & Cache Studio [SIMULATED DEMO]',
+        subtitle: 'Inspect gemini-api decide probability gating, Nano Banana 3 default CLI flags, cache_control mode=off, and auth login exit codes.',
+        dek: 'Cycle through the verified December 9, 2026 gemini-api-cli v0.7.0 workflows below, or open the interactive Studio [SIMULATED DEMO].',
+        presets: [
+          {
+            label: '1. GEMINI-API DECIDE (POST /V1BETA/DECISIONS)',
+            k1: 'Default & Group',
+            v1: 'Understand > gemini-api decide (model: gemini-decision-1; raw decisions group hidden)',
+            k2: 'Inputs & Security',
+            v2: 'Repeatable -i/--input (local/CSV/files/<id>/https://) with signed-URL log redaction',
+            k3: 'Retry Budget',
+            v3: 'Up to 4 retries in ~30s under single --timeout; aborts if Retry-After exceeds budget',
+          },
+          {
+            label: '2. NANO BANANA 3 DEFAULT IMAGE FLAGS & ATOMIC SAVES',
+            k1: 'Default & Flags',
+            v1: 'gemini-nano-banana-3 default + --background, --task, --mask, --image-size 8K & WxH',
+            k2: 'Output Files',
+            v2: 'svg_layering -> <stem>.svg + <stem>-preview.<ext>; multi-image -> <stem>-1..<stem>-N',
+            k3: 'Output Envelope',
+            v3: 'Skips echoed user_input & thought images; emits paths, artifacts, count & citations',
+          },
+          {
+            label: '3. CACHE_CONTROL OFF, AUTH LOGIN & BILLING HINTS',
+            k1: 'Cache Control',
+            v1: 'Request-level cache_control: { mode: "off" } + AudioTranscription language_code',
+            k2: 'Auth Exit Codes',
+            v2: 'TTY -> 5s models check; --agent-mode -> action_required; CI -> exit 3; non-TTY -> exit 2',
+            k3: 'Fail-Fast Billing',
+            v3: 'Immediate AI Studio links on 429 zero-quota/cap, 402 prepay, 400 region & 403 errors',
+          },
+        ],
+      },
+    },
+    verdict: {
+      title: 'Argon’s Bottom Line: Zero-Boilerplate CLI Parity Keeps Humans and Agents Moving Together',
+      subtitle:
+        'v0.7.0 turns Decisions probability scoring, Nano Banana 3 layer/SVG production, and clean cache opt-outs into first-class shell primitives.',
+      paragraphs: [
+        '<strong>Why December 9, 2026 matters for daily terminal velocity:</strong> every flag added to <code>gemini-api-cli v0.7.0</code> eliminates a class of ad-hoc wrapper scripts that teams previously maintained by hand. Having <code>gemini-api decide</code>, <code>gemini-nano-banana-3</code> defaults with atomic rollback, per-request <code>cache_control: off</code>, and fail-fast billing hints in one verified Go binary benefits both human builders and autonomous CLI subagents.',
+        '<strong>Explore the companion deep dive:</strong> read our 3-part release series starting at <code>/series/gemini-api-cli-v0-7-0/part-1-what-changed-gemini-api-cli-v0-7.html</code> or step through command contracts and exit codes inside the Studio [SIMULATED DEMO] at <code>/labs/gemini-api-cli-v0-7-studio.html</code>.',
+      ],
+      sources: [
+        {
+          role: 'Official Google GitHub Release',
+          label: 'google-gemini/gemini-api-cli v0.7.0 Release Notes & Commits (fc0084d, d2a695d, 2ba8c6f, d0e4617, 1b8c37b, eed5a1a)',
+          author: 'Google Gemini API CLI Team',
+          date: 'December 9, 2026',
+          url: 'https://github.com/google-gemini/gemini-api-cli/releases/tag/v0.7.0',
+        },
+        {
+          role: 'Official Google Gemini API Documentation',
+          label: 'Gemini API Release Notes & Gemini Nano Banana 3 / Decisions API Docs',
+          author: 'Google AI for Developers',
+          date: 'December 8–9, 2026',
+          url: 'https://ai.google.dev/gemini-api/docs/changelog',
+        },
+        {
+          role: 'Companion Google Antigravity CLI Release',
+          label: 'google-antigravity/antigravity-cli v1.5.27 (Multimodal ACP Prompts & Security Hardening)',
+          author: 'Google Antigravity Team',
+          date: 'December 9, 2026',
+          url: 'https://github.com/google-antigravity/antigravity-cli/releases/tag/1.5.27',
+        },
+      ],
+    },
+  },
   'pulse-nano-banana-3-ga': {
     id: 'pulse-nano-banana-3-ga',
     slug: 'nano-banana-3-ga',

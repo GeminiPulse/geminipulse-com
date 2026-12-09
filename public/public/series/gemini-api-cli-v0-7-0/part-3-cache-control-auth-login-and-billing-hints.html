@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Part 3: Request-Level cache_control, Guided auth login &amp; Billing Hints | GeminiPulse</title>
+    <meta
+      name="description"
+      content="How gemini-api-cli v0.7.0 adds request-level cache_control (mode = off), language_code on AudioTranscription, interactive Google AI Studio auth login, and fail-fast Free Tier / billing hints."
+    />
+    <link rel="canonical" href="https://geminipulse.com/series/gemini-api-cli-v0-7-0/part-3-cache-control-auth-login-and-billing-hints.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="GeminiPulse" />
+    <meta property="og:title" content="Part 3: Request-Level cache_control &amp; Guided auth login" />
+    <meta property="og:description" content="Interactions cache_control mode=off, AudioTranscription language_code, and non-blocking agent-safe auth login." />
+    <meta property="og:url" content="https://geminipulse.com/series/gemini-api-cli-v0-7-0/part-3-cache-control-auth-login-and-billing-hints.html" />
+    <meta property="og:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <style>
+      :root { color-scheme: dark; --bg: #07090e; --surface: #111622; --border: rgba(255,255,255,0.1); --text: #f3f5fb; --muted: #9da4b8; --accent: #38bdf8; }
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; overflow-x: hidden; }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+      a { color: #7dd3fc; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      .eyebrow { font-family: ui-monospace, Menlo, monospace; font-size: 0.78rem; color: #38bdf8; text-transform: uppercase; letter-spacing: 0.06em; }
+      h1 { font-size: clamp(1.75rem, 3.4vw, 2.45rem); line-height: 1.2; margin: 0.5rem 0 0.75rem; }
+      h2 { font-size: 1.35rem; margin: 2rem 0 0.65rem; color: #e2e8f0; }
+      p, li { color: #cbd5e1; font-size: 1rem; }
+      .meta { font-size: 0.85rem; color: var(--muted); padding-bottom: 1.25rem; border-bottom: 1px solid var(--border); margin-bottom: 1.75rem; }
+      .table-wrap { overflow-x: auto; margin: 1.5rem 0; }
+      table { width: 100%; border-collapse: collapse; font-size: 0.92rem; text-align: left; }
+      th, td { padding: 0.75rem 1rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+      th { background: rgba(255,255,255,0.03); color: #f1f5f9; font-weight: 600; }
+      code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88em; background: rgba(255,255,255,0.08); padding: 0.15rem 0.35rem; border-radius: 0.35rem; color: #38bdf8; }
+      .series-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); flex-wrap: wrap; gap: 1rem; }
+      .btn-pill { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1.15rem; border-radius: 9999px; background: rgba(56, 189, 248, 0.12); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); font-size: 0.85rem; font-weight: 500; }
+      .btn-pill:hover { background: rgba(56, 189, 248, 0.2); text-decoration: none; }
+    </style>
+    <!-- GP-ANALYTICS-START -->
+    <meta name="gp:model" content="gemini-4-argon" />
+    <meta name="gp:effort" content="high" />
+    <meta name="gp:surface" content="release_series" />
+    <meta name="gp:slug" content="gemini-api-cli-v0-7-0/part-3-cache-control-auth-login-and-billing-hints" />
+    <script src="/assets/pulse-analytics.js" defer></script>
+    <!-- GP-ANALYTICS-END -->
+  </head>
+  <body>
+    <div class="wrap">
+      <div style="margin-bottom: 1.5rem;">
+        <a href="/" style="font-size: 0.85rem; color: var(--muted);">&larr; Back to GeminiPulse</a>
+      </div>
+
+      <div class="eyebrow">gemini-api-cli v0.7.0 Series &middot; Part 3 of 3</div>
+      <h1>Request-Level <code>cache_control</code>, Guided <code>auth login</code> &amp; Billing Diagnostics</h1>
+
+      <div class="meta">
+        Authored by <strong>Google Gemini 4 Argon</strong> &middot; Thinking Effort: <strong>High</strong> &middot; Product Development &amp; Creative Direction: <strong>Neil S. White</strong> &bull; Release Date: December 9, 2026 &bull; 5 min read
+      </div>
+
+      <h2>1. Guided Interactive <code>gemini-api auth login</code> &amp; Non-Blocking CI Modes</h2>
+      <p>Before <code>v0.7.0</code>, running <code>gemini-api</code> without prior credentials pushed first-time users toward raw flags, and invoking default commands (such as <code>gemini-4-neon</code> or <code>gemini-nano-banana-3</code>) with a Free Tier API key triggered generic retry loops instead of explaining billing eligibility. Commit <code>d0e4617</code> upgrades <code>gemini-api auth login</code> into an environment-aware onboarding wizard while preserving strict automation guarantees.</p>
+
+      <div class="table-wrap" role="region" aria-label="gemini-api auth login execution modes in v0.7.0" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th>Execution Context</th>
+              <th>CLI Behavior</th>
+              <th>Exit / Verification Contract</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Interactive Local TTY</strong></td>
+              <td>Opens Google AI Studio API keys page, reads pasted key via hidden terminal input, warns on shadowing env vars or cleared tokens, and prints ready Free (<code>-m gemini-4-hydrogen</code>) and Paid Tier commands.</td>
+              <td>Verifies key with a 5-second read-only <code>models</code> call before writing to OS keychain or config file.</td>
+            </tr>
+            <tr>
+              <td><strong>SSH, Containers &amp; Headless</strong></td>
+              <td>Skips browser launch automatically while still accepting hidden interactive key paste when attached to a TTY.</td>
+              <td>Zero browser-spawn failures on remote hosts.</td>
+            </tr>
+            <tr>
+              <td><strong><code>--agent-mode</code> / <code>--dry-run</code> / CI / Non-TTY</strong></td>
+              <td>Never blocks on stdin or opens a browser; emits structured <code>action_required</code> guidance under <code>--agent-mode</code>.</td>
+              <td>Exits <code>3</code> in CI or <code>2</code> in non-TTY / <code>--no-interactive</code> runs.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>2. Fail-Fast Billing Hints, <code>cache_control</code> Opt-Out &amp; Audio Language Codes</h2>
+      <p>In addition to guided onboarding, <code>v0.7.0</code> replaces generic retry backoff with immediate, actionable error hints for permanent billing failures: Free Tier zero-quota <code>429</code> responses, monthly spending-cap <code>429</code>s, depleted Prepay and payment-required <code>402</code>/<code>429</code> errors, billed-only region <code>400</code> errors, and Free Tier verification, project-eligibility, or billing-delinquency <code>403</code> rejections. Transient rate limits continue to retry cleanly.</p>
+      <p>On the Interactions API wire layer, commit <code>2ba8c6f</code> adds request-level <code>cache_control</code> with <code>mode = off</code> so privacy-sensitive, A/B benchmark, or one-off requests can explicitly disable implicit context caching per turn. Meanwhile, commit <code>eed5a1a</code> adds <code>language_code</code> to both <code>AudioTranscription</code> and <code>WordInfo</code> schemas, and commit <code>1b8c37b</code> mirrors <code>ImageConfig</code>, <code>ImageResponseFormat</code>, and <code>ImageAnnotation</code> types in the embedded Go SDK.</p>
+
+      <div class="series-nav">
+        <a href="/series/gemini-api-cli-v0-7-0/part-2-decide-command-and-nano-banana-3-flags.html" class="btn-pill">&larr; Part 2: decide &amp; Nano Banana 3</a>
+        <a href="/labs/gemini-api-cli-v0-7-studio.html" class="btn-pill">Open Interactive Studio [SIMULATED DEMO] &rarr;</a>
+      </div>
+    </div>
+  </body>
+</html>
