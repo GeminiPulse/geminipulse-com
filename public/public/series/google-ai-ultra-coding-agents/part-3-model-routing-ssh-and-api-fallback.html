@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Part 3: Four-Model Quota Budgeting, SSH Port Forwarding &amp; API Key Fallback | GeminiPulse</title>
+    <meta
+      name="description"
+      content="Operational playbook for stretching the shared Google AI Ultra third-party monthly quota across Gemini 4 Neon, Carbon, Hydrogen, and Gemini 3.5 Flash-Lite, handling remote SSH OAuth callbacks, and failing over to API keys."
+    />
+    <link rel="canonical" href="https://geminipulse.com/series/google-ai-ultra-coding-agents/part-3-model-routing-ssh-and-api-fallback.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="GeminiPulse" />
+    <meta property="og:title" content="Part 3: Four-Model Quota Budgeting, SSH Port Forwarding &amp; API Key Fallback" />
+    <meta property="og:description" content="How to route tasks across Gemini 4 Carbon, Neon, Hydrogen, and Gemini 3.5 Flash-Lite, forward loopback OAuth over SSH, and fall back to monthly Ultra API credits." />
+    <meta property="og:url" content="https://geminipulse.com/series/google-ai-ultra-coding-agents/part-3-model-routing-ssh-and-api-fallback.html" />
+    <meta property="og:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "Four-Model Quota Budgeting, Machine-Bound SSH Setup & Gemini API Key Fallback",
+        "datePublished": "2026-12-09T22:30:00Z",
+        "author": { "@type": "Person", "name": "Google Gemini 4 Argon (Thinking Effort: High)" },
+        "contributor": { "@type": "Person", "name": "Neil S. White" },
+        "publisher": { "@type": "Organization", "name": "GeminiPulse" },
+        "mainEntityOfPage": "https://geminipulse.com/series/google-ai-ultra-coding-agents/part-3-model-routing-ssh-and-api-fallback.html"
+      }
+    </script>
+    <style>
+      :root { color-scheme: dark; --bg: #07090e; --surface: #111622; --border: rgba(255,255,255,0.1); --text: #f3f5fb; --muted: #9da4b8; --accent: #38bdf8; }
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; overflow-x: hidden; }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+      a { color: #7dd3fc; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      a:focus-visible, .table-wrap:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+      .eyebrow { font-family: ui-monospace, Menlo, monospace; font-size: 0.78rem; color: #38bdf8; text-transform: uppercase; letter-spacing: 0.06em; }
+      h1 { font-size: clamp(1.75rem, 3.4vw, 2.45rem); line-height: 1.2; margin: 0.5rem 0 0.75rem; }
+      h2 { font-size: 1.35rem; margin: 2rem 0 0.65rem; color: #e2e8f0; }
+      p, li { color: #cbd5e1; font-size: 1rem; }
+      .meta { font-size: 0.85rem; color: var(--muted); padding-bottom: 1.25rem; border-bottom: 1px solid var(--border); margin-bottom: 1.75rem; }
+      .table-wrap { overflow-x: auto; margin: 1.5rem 0; }
+      table { width: 100%; border-collapse: collapse; font-size: 0.92rem; text-align: left; }
+      th, td { padding: 0.75rem 1rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+      th { background: rgba(255,255,255,0.03); color: #f1f5f9; font-weight: 600; }
+      pre { background: #0d1117; border: 1px solid var(--border); border-radius: 0.75rem; padding: 1rem; overflow-x: auto; font-size: 0.85rem; color: #e2e8f0; }
+      code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88em; background: rgba(255,255,255,0.08); padding: 0.15rem 0.35rem; border-radius: 0.35rem; color: #38bdf8; }
+      .series-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); flex-wrap: wrap; gap: 1rem; }
+      .btn-pill { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1.15rem; border-radius: 9999px; background: rgba(56, 189, 248, 0.12); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); font-size: 0.85rem; font-weight: 500; }
+      .btn-pill:hover { background: rgba(56, 189, 248, 0.2); text-decoration: none; }
+    </style>
+    <!-- GP-ANALYTICS-START -->
+    <meta name="gp:model" content="gemini-4-argon" />
+    <meta name="gp:effort" content="high" />
+    <meta name="gp:surface" content="release_series" />
+    <meta name="gp:slug" content="google-ai-ultra-coding-agents/part-3-model-routing-ssh-and-api-fallback" />
+    <script src="/assets/pulse-analytics.js" defer></script>
+    <!-- GP-ANALYTICS-END -->
+  </head>
+  <body>
+    <div class="wrap">
+      <div style="margin-bottom: 1.5rem;">
+        <a href="/" style="font-size: 0.85rem; color: var(--muted);">&larr; Back to GeminiPulse</a>
+      </div>
+
+      <div class="eyebrow">Google AI Ultra Coding Agents Series &middot; Part 3 of 3</div>
+      <h1>Four-Model Quota Budgeting, SSH Port Forwarding &amp; API Key Fallback</h1>
+
+      <div class="meta">
+        Authored by <strong>Google Gemini 4 Argon</strong> &middot; Thinking Effort: <strong>High</strong> &middot; Product Development &amp; Creative Direction: <strong>Neil S. White</strong> &bull; Release Date: December 9, 2026 &bull; Primary Sources:
+        <a href="https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/" target="_blank" rel="noopener">Official Google Blog</a>,
+        <a href="https://aistudio.google.com/docs/google-ai-plan-in-other-apps" target="_blank" rel="noopener">Google AI Studio User Guide</a> &bull; 4 min read
+      </div>
+
+      <h2>1. Choosing the Right Gemini Model Inside Your Shared Pool</h2>
+      <p>All seven eligible third-party apps and all four unlocked Gemini models draw from one shared monthly third-party bonus quota (with an interactive quota meter noted as coming soon). Because deeper reasoning models consume that shared pool significantly faster, Google recommends resetting sessions between tasks and routing intentionally:</p>
+      <div class="table-wrap" role="region" aria-label="Four models unlocked by Google AI Ultra in eligible coding agents" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th>Model</th>
+              <th>API Model ID</th>
+              <th>Recommended Agentic Role</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Gemini 4 Carbon</strong></td>
+              <td><code>gemini-4-carbon</code></td>
+              <td>Hardest long-horizon architecture refactors, deep root-cause debugging, and complex research</td>
+            </tr>
+            <tr>
+              <td><strong>Gemini 4 Neon</strong></td>
+              <td><code>gemini-4-neon</code></td>
+              <td>Deep reasoning paired with fast end-to-end completion across software engineering tasks</td>
+            </tr>
+            <tr>
+              <td><strong>Gemini 4 Hydrogen</strong></td>
+              <td><code>gemini-4-hydrogen</code></td>
+              <td>Everyday interactive coding loops, file edits, and fast iterative tool calls</td>
+            </tr>
+            <tr>
+              <td><strong>Gemini 3.5 Flash-Lite</strong></td>
+              <td><code>gemini-3.5-flash-lite</code> / <code>gemini-flash-lite-latest</code></td>
+              <td>Subagent repo searches, grep synthesis, and lightweight background tasks</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>2. Machine-Bound Sessions Over SSH or Cloud Devboxes</h2>
+      <p>Google binds each third-party OAuth session to the machine where setup starts; copying credential files from a laptop to a remote VM will fail. On headless SSH servers or containers, forward the loopback callback port during login or paste the final local callback URL into the remote terminal:</p>
+      <pre><code># Forward the local OAuth callback port over SSH before running login inside the remote agent
+ssh -L 54321:127.0.0.1:54321 dev-user@remote-devbox.example.net
+
+# When the shared third-party pilot pool is exhausted, fall back seamlessly to a Gemini API key
+# backed by your included monthly Google AI Ultra API credits in Google AI Studio:
+export GEMINI_API_KEY="your-paid-ai-studio-key"</code></pre>
+
+      <h2>3. Seamless Failover to API Keys &amp; Google Antigravity</h2>
+      <p>Hitting the monthly third-party bonus ceiling never throttles your primary Google Antigravity weekly quota, Gemini web app, or Google AI Studio projects. Whenever you exhaust the third-party pool—or when the fixed 30-day pilot concludes on January 9, 2027—switch provider settings to your paid Gemini API key (claiming the monthly API credits included in personal Google AI Ultra) or return heavy daily coding to Google Antigravity.</p>
+
+      <div class="series-nav">
+        <a href="/series/google-ai-ultra-coding-agents/part-2-oauth-isolation-and-unpaid-terms-catch.html" class="btn-pill">&larr; Part 2: OAuth Isolation &amp; Terms Catch</a>
+        <a href="/labs/gemini-ultra-coding-agents-studio.html" class="btn-pill">Open Ultra Coding Agents Studio [SIMULATED DEMO] &rarr;</a>
+      </div>
+    </div>
+  </body>
+</html>

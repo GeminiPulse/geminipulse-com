@@ -36,6 +36,14 @@
   </entry>
 
   <entry>
+    <title>Subscription Silos Forced Terminal Developers to Risk Token-Proxy Bans or Pay Double. Google AI Ultra Now Unlocks Gemini 4 Inside 7 Third-Party Coding Agents With a Separate Bonus Pool. (Flagship Gemini Essay)</title>
+    <link href="https://geminipulse.com/articles/google-ai-ultra-eligible-coding-agents.html" />
+    <id>https://geminipulse.com/articles/google-ai-ultra-eligible-coding-agents.html</id>
+    <updated>2026-12-09T22:30:00.000Z</updated>
+    <summary>Published December 9, 2026 by Google DeepMind engineers Seth Odoom and Evan Otero, the 30-day Google AI Ultra coding-agent pilot extends Gemini 4 Neon, Carbon, and Hydrogen into third-party harnesses without touching Google Antigravity quotas.</summary>
+  </entry>
+
+  <entry>
     <title>Google Cloud Ships Agent Sandbox GA (BYOC, Computer Use, Snapshot API, Shell), Semantic Governance, Verify AI, AQuA &amp; Deferred Scheduling. (Flagship Gemini Essay)</title>
     <link href="https://geminipulse.com/articles/gemini-platform-sandboxes-governance-ga.html" />
     <id>https://geminipulse.com/articles/gemini-platform-sandboxes-governance-ga.html</id>
@@ -65,14 +73,6 @@
     <id>https://geminipulse.com/articles/okf-v0-3-apache-ossie-semantic-metrics.html</id>
     <updated>2026-12-09T17:00:00.000Z</updated>
     <summary>Google Cloud publishes its first Open Knowledge Format (OKF v0.3) use-case guide pairing Markdown concepts with Apache Ossie semantic models—pinning SHA-256 model versions and #kind:name fragments in Stage 1 and declaring exhaustive approved query-surface dimensions in Stage 2 so agents cannot invent bad SQL joins or expose restricted fields.</summary>
-  </entry>
-
-  <entry>
-    <title>Google Marks Year One of Gemini on GenAI.mil (1.7M+ Active Users, 600K+ Agents) &amp; Adds Gemini Notebook Admin Reports. (Flagship Gemini Essay)</title>
-    <link href="https://geminipulse.com/articles/genaimil-year-one-and-notebook-reports.html" />
-    <id>https://geminipulse.com/articles/genaimil-year-one-and-notebook-reports.html</id>
-    <updated>2026-12-09T15:20:00.000Z</updated>
-    <summary>Google Cloud Public Sector details year one of GenAI.mil across 3M DoW personnel (1.7M+ active users, 600,000+ custom Gemini agents, ~300M queries, and 30,000+ Gemini Notebooks in week one on FedRAMP High/IL5), while Google Workspace Updates adds org-level and user-level Gemini Notebook usage metrics to the Admin console and Reports API.</summary>
   </entry>
 
   <entry>

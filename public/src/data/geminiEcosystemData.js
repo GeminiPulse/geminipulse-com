@@ -24,6 +24,70 @@ export const PULSE_INTELLIGENCE_FEED = [
     labLabel: 'Neon Studio [DEMO] →',
   },
   {
+    id: 'pulse-google-ai-ultra-eligible-coding-agents',
+    title: 'Google Opens Personal Google AI Ultra Plans in 7 Eligible Coding Agents (Amp, fx, Hermes Agent, omp, OpenClaw, OpenCode & Pi)',
+    tldr: 'Announced December 9, 2026 (22:30 UTC): Google DeepMind launches a 30-day pilot through January 9, 2027 letting personal Google AI Ultra subscribers run Gemini 4 Neon, Carbon, Hydrogen, and Gemini 3.5 Flash-Lite inside Amp, fx from Vercel, Hermes Agent, omp, OpenClaw, OpenCode, and Pi using a separate monthly bonus quota with zero impact on Google Antigravity limits.',
+    summary:
+      'Published December 9, 2026 (22:30 UTC) on the Official Google Blog by Google DeepMind MTS Seth Odoom and Evan Otero alongside the new Google AI Studio guide (aistudio.google.com/docs/google-ai-plan-in-other-apps): launches a fixed 30-day pilot through January 9, 2027 giving individual Google AI Ultra subscribers and paying family plan managers a dedicated monthly bonus quota for Gemini 4 Neon, Gemini 4 Carbon, Gemini 4 Hydrogen, and Gemini 3.5 Flash-Lite inside seven officially listed coding agents—Amp (ampcode.com), fx from Vercel (fx.sh), Hermes Agent (hermes-agent.nousresearch.com), omp (stencil.so), OpenClaw (openclaw.ai), OpenCode (opencode.ai), and Pi (pi.dev)—at no extra charge from Google and with zero impact on Google Antigravity, Gemini app, or AI Studio limits. Connections use machine-bound loopback OAuth granting strictly inference-only access (blocking Gmail, Drive, Chat, Gemini chats, Cloud Billing, and API keys), while pilot requests fall under Gemini API Unpaid Services terms and Google warns against confidential enterprise code, unlisted proxies, or reusing Antigravity logins.',
+    category: 'Antigravity & Coding Agents',
+    tag: 'Google AI Ultra Pilot',
+    modelBadge: 'AI Ultra Coding Agents',
+    impactScore: '9.7 / 10',
+    date: '2026-12-09T22:30:00Z',
+    sourceLabel: 'Official Google Blog & AI Studio Guide (Dec 9, 2026)',
+    sourceUrl: 'https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/',
+    groundedBy: 'Official Google Blog (2026-12-09T22:30:00Z) & Google AI Studio Documentation',
+    seriesUrl: '/series/google-ai-ultra-coding-agents/part-1-what-changed-ultra-coding-agents.html',
+    seriesLabel: '3-Part Series →',
+    labUrl: '/labs/gemini-ultra-coding-agents-studio.html',
+    labLabel: 'Ultra Agents Studio [DEMO] →',
+  },
+  {
+    id: 'pulse-adk-python-v2-16-1-adk-go-v2-9-1',
+    title: 'Google Releases ADK for Python v2.16.1 (Gemini 4 Live & mTLS Rotation) & ADK for Go v2.9.1 (A2A FileURIPolicy Security Fix)',
+    tldr: 'Released December 9, 2026 (18:01–18:38 UTC): google/adk-python v2.16.1 adds out-of-the-box forward compatibility for Gemini 4 and later Live models plus automatic mTLS certificate and service-account token reloads on 401 errors in GoogleApiToolset, while google/adk-go v2.9.1 ships a deliberate FileURIPolicy security gate blocking untrusted A2A file URIs by default.',
+    summary:
+      'Published December 9, 2026 across two official Google Agent Development Kit patch releases: (1) google/adk-python v2.16.1 (18:38:31 UTC) routes Gemini 4 and later Live models cleanly through Gemini 3 Live handling out of the box (3e4a6a7) and adds automatic reloading of rotated mTLS client certificates and service-account tokens upon HTTP 401 responses in GoogleApiToolset (7296be4, 2cd8530); and (2) google/adk-go v2.9.1 (18:01:13 UTC, PR #2904) introduces FileURIPolicy enforcement in adka2a so untrusted file URIs in A2A parts (such as gs:// links) are withheld as "[File reference not loaded]" unless explicitly permitted via fileuri.AllowPrefixes or -a2a_file_uri_prefixes.',
+    category: 'Gemini Developer CLIs & SDKs',
+    tag: 'SDK Milestone',
+    modelBadge: 'ADK Python 2.16.1 + Go 2.9.1',
+    impactScore: '8.9 / 10',
+    date: '2026-12-09T18:38:31Z',
+    sourceLabel: 'GitHub Official ADK Python v2.16.1 & ADK Go v2.9.1 (Dec 9, 2026)',
+    sourceUrl: 'https://github.com/google/adk-python/releases/tag/v2.16.1',
+    groundedBy: 'Official GitHub Releases google/adk-python v2.16.1 (18:38Z) & google/adk-go v2.9.1 (18:01Z)',
+  },
+  {
+    id: 'pulse-gemini-skills-v2-10-nano-banana-3',
+    title: 'Google Ships Official gemini-skills v2.10.0: Nano Banana 3 Interactions Guide, v3.8.0 SDK Floor, Lyria 3.5 & Voice Remixing',
+    tldr: 'Merged December 9, 2026 (01:21 UTC): PR #106 upgrades google-gemini/gemini-skills across all 6 coding-agent manifests to v2.10.0, adding Nano Banana 3 (gemini-nano-banana-3) RGBA transparency, 3–6 layer splits, editable SVGs, 8K upscaling, hard masks, and dense visual perception patterns alongside >=3.8.0 SDK floors, lyria-3.5, and Voice Remixing.',
+    summary:
+      'Merged December 9, 2026 (01:21:04 UTC) into google-gemini/gemini-skills (PR #106, bumping all 6 plugin and marketplace manifests to v2.10.0): updates skills/gemini-api-dev/SKILL.md, skills/gemini-api-cli/SKILL.md, and references/migration.md for Nano Banana 3 (gemini-nano-banana-3, Paid Tier only, 131K input / 65K output tokens, 1K/2K/4K/8K), raising recommended SDK floors to @google/genai >= 3.8.0 and google-genai >= 3.8.0. Documents exact v1beta Interactions API payloads for RGBA PNG transparency, 3–6 layer decomposition (thinking_level="high"), svg_layering, 8K upscaling, hard ImageContent.annotations masks, promptable depth/normals/instance perception, >=300s HTTP timeouts, plus lyria-3.5 and gemini-3.8-flash-tts Voice Remixing.',
+    category: 'Antigravity & Coding Agents',
+    tag: 'gemini-skills v2.10.0',
+    modelBadge: 'Gemini Skills v2.10.0',
+    impactScore: '9.0 / 10',
+    date: '2026-12-09T01:21:04Z',
+    sourceLabel: 'GitHub Official Release: google-gemini/gemini-skills PR #106 v2.10.0 (Dec 9, 2026)',
+    sourceUrl: 'https://github.com/google-gemini/gemini-skills/pull/106',
+    groundedBy: 'Official Google GitHub PR #106 (google-gemini/gemini-skills v2.10.0, 2026-12-09T01:21:04Z)',
+  },
+  {
+    id: 'pulse-ai-edge-gallery-structured-decisions',
+    title: 'Google Developers Ship On-Device Structured Decisions in Google AI Edge Gallery (ML Kit GenAI Alpha & MediaPipe Decision Maker)',
+    tldr: 'Published December 8, 2026: Google AI Edge and Android ML teams launch Decision Lab inside Google AI Edge Gallery (60 FPS AI Dino Run, live Photo Check, Video Moment Finder), pairing Android ML Kit GenAI Decisions API (Alpha on Gemini Nano / Gemma 4, 3.8x–5.5x faster, >50% less energy) with cross-platform MediaPipe Decision Maker across LiteRT.',
+    summary:
+      'Published December 8, 2026 on the Official Google Developers Blog by Google AI Edge and Android ML teams: introduces single-pass calibrated on-device structured decisions (Boolean, Choice, and Score) across Android, iOS, macOS, Windows, Linux, Web, Python, and Flutter with zero per-token cloud cost. On Android, ML Kit GenAI Decisions API (Alpha) evaluates shared multimodal context via Gemini Nano (built on Gemma 4) inside Android AICore—bundling 0 MB of weights in the APK, running 3.8x to 5.5x faster with over 50% lower energy than multi-token decoding, and returning calibrated 0–1 confidence scores to gate UI actions or route low-confidence edge cases to cloud Gemini Decisions API. Cross-platform apps use MediaPipe Decision Maker on LiteRT with EmbeddingGemma 2 (270M/440M/740M), Gemma 4 E2B/E4B, Laya, and GLiNER2.5-Decide, showcased inside Google AI Edge Gallery alongside Hugging Face QR testing, iOS 27 ANE background indexing, and slash-command Agent Skills.',
+    category: 'On-Device & Edge AI',
+    tag: 'AI Edge & ML Kit Alpha',
+    modelBadge: 'Edge Gallery Decisions',
+    impactScore: '9.2 / 10',
+    date: '2026-12-08T19:00:00Z',
+    sourceLabel: 'Google Developers Blog: AI Edge Gallery Decisions (Dec 8, 2026)',
+    sourceUrl: 'https://developers.googleblog.com/on-device-structured-decisions-in-google-ai-edge-gallery/',
+    groundedBy: 'Official Google Developers Blog (Dec 8, 2026) — Google AI Edge & Android ML Teams',
+  },
+  {
     id: 'pulse-gemini-agent-minis-global-rollout',
     title: 'Google Rolls Out Global Gemini Agent & “Minis” in Workspace, Multi-Model Perimeter (Claude & OpenAI) & 300+ MCP Connectors',
     tldr: 'Announced December 9, 2026: Sundar Pichai, Thomas Kurian, and Workspace VPs launch global access to the Gemini agent optimized for Gemini 4 Neon (which crossed 100T tokens 50% faster), Preview Personal and Team Minis with dedicated corporate identities, admin opt-in for Claude Opus/Sonnet 5.5 and OpenAI (Preview next week), Knowledge Catalog grounding (~4x accuracy, -75% tokens), and 20+ partner plugins + 300+ MCP connectors.',
@@ -3285,6 +3349,44 @@ export const GEMINI_MODEL_MATRIX = [
 
 export const STUDIO_LAB_BLUEPRINTS = [
   {
+    id: 'lab-gemini-ultra-coding-agents-studio',
+    title: 'Google AI Ultra in Eligible Coding Agents Studio [SIMULATED DEMO]',
+    badge: 'Dec 9, 2026 AI Ultra Pilot',
+    model: 'gemini-4-neon',
+    href: '/labs/gemini-ultra-coding-agents-studio.html',
+    description:
+      'Interactive workbench modeling Google’s December 9, 2026 pilot (through January 9, 2027): verify personal vs. Workspace account eligibility across Amp, fx from Vercel, Hermes Agent, omp, OpenClaw, OpenCode, and Pi, compare Unpaid Services vs. Paid API key terms, simulate shared quota routing across Gemini 4 Neon/Carbon/Hydrogen/3.5 Flash-Lite, and configure SSH loopback OAuth.',
+    prompt:
+      'Simulate Google AI Ultra inference-only OAuth scopes, SSH port-forwarded loopback login, Unpaid Services governance alerts, and Gemini API key failover.',
+    tsCode: `import { GoogleGenAI } from "@google/genai";
+
+// For commercial or confidential codebases, switch from personal AI Ultra pilot OAuth
+// to a Paid Services API key backed by Google Cloud Billing (@google/genai v3.8.0)
+const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
+
+const patch = await ai.interactions.create({
+  model: "gemini-4-neon",
+  system_instruction: "Return minimal verified TypeScript fixes without leaking credentials.",
+  input: "Inspect the auth callback handler and validate localhost loopback origin checks.",
+});
+console.log(patch.output_text);`,
+    pyCode: `from google import genai
+
+client = genai.Client(http_options={"api_version": "v1beta"})
+
+response = client.interactions.create(
+    model="gemini-4-hydrogen",
+    input="Search repository routes and list unauthenticated endpoints.",
+)
+print(response.output_text)`,
+    simulatedSteps: [
+      '7 Eligible Coding Harnesses -> Amp, fx from Vercel, Hermes Agent, omp, OpenClaw, OpenCode, and Pi (through Jan 9, 2027)',
+      'Zero Antigravity Impact -> Separate monthly third-party bonus quota leaves Google Antigravity, Gemini app, and AI Studio untouched',
+      'Inference-Only OAuth -> Grants profile + inference permission only; blocks Gmail, Drive, Chat, Gemini chats, Billing, and API keys',
+      'Governance & Failover -> Pilot requests use Unpaid Services terms; confidential work requires a Paid Gemini API key + Cloud Billing',
+    ],
+  },
+  {
     id: 'lab-gemini-agent-minis-studio',
     title: 'Gemini Agent, Minis & Agent Sandbox GA Studio [SIMULATED DEMO]',
     badge: 'Dec 9, 2026 Global Rollout',
@@ -5792,6 +5894,25 @@ video_turn = client.interactions.create(
 ];
 
 export const INITIAL_SHOWCASE_PROJECTS = [
+  {
+    id: 'showcase-gemini-ultra-coding-agents-studio',
+    name: 'Google AI Ultra in Eligible Coding Agents Studio [SIMULATED DEMO]',
+    creator: 'GeminiPulse Labs (Built with Google Gemini 4 Argon)',
+    provenanceBadge: 'Gemini Labs Original',
+    authorUid: 'system-gemini-4-argon',
+    category: 'Tools & Labs',
+    tagline:
+      'Interactive workbench modeling Google’s December 9, 2026 pilot opening personal Google AI Ultra subscriptions to Amp, fx from Vercel, Hermes Agent, omp, OpenClaw, OpenCode, and Pi with separate monthly bonus quota, inference-only OAuth, SSH loopback setup, and Unpaid vs. Paid terms checks.',
+    models: ['gemini-4-neon', 'gemini-4-carbon', 'gemini-4-hydrogen', 'gemini-3.5-flash-lite'],
+    architectureHighlight:
+      'Gemini Labs Original (/labs/gemini-ultra-coding-agents-studio.html): [SIMULATED DEMO] Models the 7-app pilot, separate bonus quota preservation for Google Antigravity, machine-bound SSH forwarding, and Paid API key compliance boundaries.',
+    url: '/labs/gemini-ultra-coding-agents-studio.html',
+    upvotes: 1,
+    verifiedByGemini: true,
+    featured: true,
+    status: 'published',
+    createdAt: '2026-12-09T22:30:00Z',
+  },
   {
     id: 'showcase-gemini-agent-minis-studio',
     name: 'Gemini Agent, Minis & Agent Sandbox GA Studio [SIMULATED DEMO]',
@@ -8426,9 +8547,60 @@ export const GET_STARTED_WITH_GEMINI_TRACKS = [
 
 export const GEMINI_VIDEO_SHOWCASE = [
   {
+    id: 'vid-google-developers-gemini-4-neon-builds',
+    videoId: 'wr_RP850CIY',
+    featuredOfTheDay: true,
+    category: 'Gemini 4 Neon · 7 Googler Builds',
+    badge: 'FEATURED VIDEO OF THE DAY • OFFICIAL GOOGLE FOR DEVELOPERS',
+    title: 'What Googlers built with Gemini 4 Neon',
+    creatorName: 'Google for Developers',
+    creatorHandle: '@GoogleDevelopers',
+    creatorUrl: 'https://www.youtube.com/@GoogleDevelopers',
+    watchUrl: 'https://www.youtube.com/watch?v=wr_RP850CIY',
+    thumbnailUrl: 'https://i.ytimg.com/vi/wr_RP850CIY/hqdefault.jpg',
+    geminiSummary:
+      'Published December 9, 2026 (00:00 UTC, 411s / 6m 51s, 104.5K+ views) by Google for Developers (@GoogleDevelopers): Jack and Sam demo seven interactive builds Googlers created with Gemini 4 Neon across Google AI Studio and Google Antigravity—including a Mont Blanc elevation-data ski simulator with zero pre-made 3D assets, Alan Turing’s 1936 King’s College study built by an Antigravity multi-agent swarm, a Blender MCP chemistry lab bench, John Keats’s Ode to Autumn in library-free vanilla JS, native-formula computer vision in Google Sheets, and 1M-token video archive search.',
+    whyFeatured:
+      'Verified HTTP 200 oEmbed Dec 9 official @GoogleDevelopers flagship showcase (104.5K+ views) demonstrating 7 real Gemini 4 Neon builds spanning Antigravity swarms, Blender MCP, and 1M-token media workflows.',
+  },
+  {
+    id: 'vid-google-cloud-tech-gemini-agent-live-demos',
+    videoId: '-RuXtqLT0Cc',
+    featuredOfTheDay: false,
+    category: 'Gemini Agent Rollout · Live Demos',
+    badge: 'OFFICIAL GOOGLE CLOUD TECH • DEC 9, 2026',
+    title: "What's new with the Gemini agent: live demos from Google team",
+    creatorName: 'Google Cloud Tech',
+    creatorHandle: '@googlecloudtech',
+    creatorUrl: 'https://www.youtube.com/@googlecloudtech',
+    watchUrl: 'https://www.youtube.com/watch?v=-RuXtqLT0Cc',
+    thumbnailUrl: 'https://i.ytimg.com/vi/-RuXtqLT0Cc/hqdefault.jpg',
+    geminiSummary:
+      'Published December 9, 2026 (21:27 UTC, 5,060s / 84m 20s, 2.8K+ views) by Google Cloud Tech (@googlecloudtech): Advent of Agents live episode with Molly Pettit, Shubham Sabu, Lavi Nigam, and Terrence Ryan demonstrating the December 9 global Gemini agent rollout—turning a single voice brain dump into a 30-person SF dinner plan, RSVP form, slide deck, calendar hold, and draft email in roughly two minutes plus a two-hour run organizing 35 global events.',
+    whyFeatured:
+      'Verified HTTP 200 oEmbed Dec 9 official @googlecloudtech live deep dive showing persistent cloud execution and multi-hour Workspace orchestration.',
+  },
+  {
+    id: 'vid-google-cloud-tech-fix-unpredictable-agents',
+    videoId: 'PZcC-7r2RIg',
+    featuredOfTheDay: false,
+    category: 'Google Antigravity · Agent Debugging',
+    badge: 'OFFICIAL GOOGLE CLOUD TECH • DEC 9, 2026',
+    title: 'Fix unpredictable AI agent responses (no code)',
+    creatorName: 'Google Cloud Tech',
+    creatorHandle: '@googlecloudtech',
+    creatorUrl: 'https://www.youtube.com/@googlecloudtech',
+    watchUrl: 'https://www.youtube.com/watch?v=PZcC-7r2RIg',
+    thumbnailUrl: 'https://i.ytimg.com/vi/PZcC-7r2RIg/hqdefault.jpg',
+    geminiSummary:
+      'Published December 9, 2026 (17:00 UTC, 428s / 7m 08s, 2.1K+ views) by Google Cloud Tech (@googlecloudtech): walks through debugging an AI trainer app returning single-day cards instead of full weekly plans by running a post-build interrogation session inside Google Antigravity to inspect server endpoints and schema ambiguities without writing manual code.',
+    whyFeatured:
+      'Verified HTTP 200 oEmbed Dec 9 official @googlecloudtech Build It tutorial demonstrating schema interrogation and root-cause debugging inside Google Antigravity.',
+  },
+  {
     id: 'vid-google-deepmind-nano-banana-3-creative-work',
     videoId: 'Np09kWcQXzU',
-    featuredOfTheDay: true,
+    featuredOfTheDay: false,
     category: 'Nano Banana 3 GA · DeepMind Launch',
     badge: 'FEATURED VIDEO OF THE DAY • OFFICIAL GOOGLE DEEPMIND',
     title: 'Nano Banana 3: Built for creative work',

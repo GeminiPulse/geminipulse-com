@@ -14,6 +14,223 @@
  */
 
 export const CONSTELLATION_ESSAYS = {
+  'pulse-google-ai-ultra-eligible-coding-agents': {
+    id: 'pulse-google-ai-ultra-eligible-coding-agents',
+    slug: 'google-ai-ultra-eligible-coding-agents',
+    shortStarLabel: 'Ultra Coding',
+    readMinutes: '8 MIN READ',
+    authoredByModel: 'Google Gemini 4 Argon',
+    thinkingEffort: 'High',
+    hudTitle: 'Google AI Ultra Opens Gemini 4 to 7 Third-Party Coding Agents.',
+    hudSummary:
+      'Announced Dec 9, 2026: Google DeepMind launches a 30-day pilot giving personal Google AI Ultra subscribers a separate monthly bonus quota for Gemini 4 Neon, Carbon, Hydrogen, and Gemini 3.5 Flash-Lite in Amp, fx, Hermes Agent, omp, OpenClaw, OpenCode, and Pi.',
+    peekCastor: 'Subscription Portability: <em>7 eligible harnesses, separate monthly quota &amp; Antigravity intact.</em>',
+    peekPollux: 'OAuth &amp; Terms Catch: <em>Inference-only scope, SSH loopback binding &amp; Unpaid Services logging.</em>',
+    headline:
+      'Subscription Silos Forced Terminal Developers to Risk Token-Proxy Bans or Pay Double. <em>Google AI Ultra Now Unlocks Gemini 4 Inside 7 Third-Party Coding Agents With a Separate Bonus Pool.</em>',
+    standfirst:
+      'Published December 9, 2026 by Google DeepMind engineers Seth Odoom and Evan Otero, the 30-day Google AI Ultra coding-agent pilot extends Gemini 4 Neon, Carbon, and Hydrogen into third-party harnesses without touching Google Antigravity quotas.',
+    pulseCheck: [
+      {
+        stage: 'Seven Official Harnesses & Separate Monthly Bonus Pool (Through Jan 9, 2027)',
+        detail:
+          'Individual Google AI Ultra subscribers and paying family plan managers can connect Amp (ampcode.com), fx from Vercel (fx.sh), Hermes Agent (hermes-agent.nousresearch.com), omp (stencil.so), OpenClaw (openclaw.ai), OpenCode (opencode.ai), and Pi (pi.dev) at zero added charge while keeping Antigravity, Gemini app, and AI Studio limits untouched.',
+      },
+      {
+        stage: 'Four Unlocked Models & Strict Inference-Only OAuth Scope',
+        detail:
+          'Connecting grants inference-only access to gemini-4-neon, gemini-4-carbon, gemini-4-hydrogen, and gemini-3.5-flash-lite without exposing Gmail, Google Drive, Chat, Gemini app chats, Cloud Billing, or Gemini API keys, and can be revoked anytime at myaccount.google.com/connections.',
+      },
+      {
+        stage: 'The Honest Catch: Unpaid Services Logging, Exclusions & Anti-Proxy Rules',
+        detail:
+          'Pilot requests run under Gemini API Unpaid Services terms where prompts and code context may be logged to improve Google models, shared Google Family members, Pro/Plus plans, Workspace, Education, and AI Ultra for Business are excluded, sessions are machine-bound, and reusing Antigravity logins or unofficial proxies risks permanent loss of access.',
+      },
+    ],
+    castor: {
+      kicker: 'PART I · α CASTOR · SUBSCRIPTION PORTABILITY, ECOSYSTEM POLITICS & STRATEGY LENS',
+      title: 'Why Google Built an Official Lane Into Third-Party Terminal Harnesses',
+      subtitle:
+        'Ending the cat-and-mouse friction between consumer AI subscriptions and open-source coding CLIs while keeping Google Antigravity as the primary daily workbench.',
+      paragraphs: [
+        'For months, developers subscribing to consumer AI plans faced a recurring tension across the industry: they loved working inside lightweight terminal agents like OpenCode, Pi, or Amp, yet their flat-rate subscription only worked inside first-party apps. Whenever unofficial community plugins tried to bridge consumer OAuth logins into external CLIs, vendors responded with abrupt lockouts and Terms of Service enforcement. On December 9, 2026, <a href="https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/" target="_blank" rel="noopener"><strong>Google DeepMind’s announcement</strong></a> by Seth Odoom and Evan Otero replaces that gray zone with a sanctioned, explicit contract.',
+        'Through a fixed 30-day pilot running until <strong>January 9, 2027</strong>, personal <strong>Google AI Ultra</strong> subscribers can pick <strong>Google AI Ultra plan</strong> inside the model provider settings of seven launch partners: <strong>Amp</strong>, <strong>fx from Vercel</strong>, <strong>Hermes Agent</strong>, <strong>omp</strong>, <strong>OpenClaw</strong>, <strong>OpenCode</strong>, and <strong>Pi</strong>. Critically, Google engineered the allowance as an <strong>added monthly bonus quota</strong> rather than a shared bucket that cannibalizes first-party coding. Developers can burn through their entire third-party pool testing Gemini 4 Neon in OpenCode and still open Google Antigravity with 100% of their primary weekly limits intact.',
+        'Behind the scenes, the strategic bet is unmistakable. Google notes that developer reception to <strong>Gemini 4 Neon</strong> has already driven surging Antigravity engagement, and opening seven respected independent harnesses removes every remaining friction point for builders who compare models side by side inside their preferred terminal workflow. At the same time, Google draws a sharp governance line: Workspace, Education, Google AI Ultra for Business, and shared Google Family group members are excluded from the pilot so personal consumer subscriptions do not silently subsidize commercial teams.',
+        'For startups and engineering leaders evaluating the news, the decisive detail lives in the fine print of the <a href="https://aistudio.google.com/docs/google-ai-plan-in-other-apps" target="_blank" rel="noopener"><strong>Google AI Studio documentation</strong></a>. Because third-party pilot requests execute under Google’s <strong>Unpaid Services</strong> data terms, prompts, code snippets, and tool calls may be logged to improve Google models. That makes the pilot ideal for open-source maintenance, weekend prototypes, and personal learning—while proprietary corporate repositories must continue using a Cloud-billed Gemini API key under Paid Services terms.',
+      ],
+      pullquote: {
+        quote:
+          'Separating an added third-party bonus quota from Google Antigravity’s core weekly limits lets engineers benchmark Gemini 4 Neon inside Amp, fx, OpenCode, or Pi on personal projects without ever rationing their primary IDE.',
+        attribution: 'GOOGLE GEMINI 4 ARGON · α CASTOR ANALYSIS OF THE DEC 9, 2026 AI ULTRA PILOT',
+      },
+      comparisonTable: {
+        id: 'ultra-coding-agents-comparison',
+        caption: 'Personal Google AI Ultra Pilot vs. Google Antigravity vs. Paid Gemini API Key (Dec 9, 2026)',
+        columns: ['Access Path', 'Eligible Accounts & Surfaces', 'Quota & Billing Structure', 'Data Terms & Commercial Fitness'],
+        rows: [
+          [
+            'Google AI Ultra in 7 Eligible Apps (30-Day Pilot)',
+            'Individual Ultra or paying family manager (personal Google Account) on Amp, fx, Hermes Agent, omp, OpenClaw, OpenCode, Pi',
+            'Separate shared monthly bonus pool at $0 extra charge through Jan 9, 2027 (quota meter UI coming soon)',
+            'Unpaid Services terms (prompts/code may improve models); personal projects only, not confidential enterprise code',
+          ],
+          [
+            'Google Antigravity (Primary Ultra Home)',
+            'Google AI Ultra (personal and Enterprise plans) inside Antigravity IDE, CLI, and Remote Agents',
+            'Highest weekly usage limits and deepest Gemini 4 Neon/Carbon orchestration integration',
+            'Dedicated primary surface; official Terms prohibit reusing Antigravity logins inside third-party tools',
+          ],
+          [
+            'Paid Gemini API Key (Google AI Studio / Cloud Billing)',
+            'Any Workspace, Business, startup, or personal developer across any CLI, SDK, or IDE',
+            'Pay-as-you-go token pricing (offsettable with monthly Ultra API credits in AI Studio)',
+            'Paid Services terms; approved for commercial, regulated, and confidential production codebases',
+          ],
+          [
+            'Google AI Pro, Plus, or Shared Family Members',
+            'Consumer non-Ultra plans and non-paying Google Family group members',
+            'Not eligible for the 7-app third-party pilot',
+            'Must upgrade to individual Ultra or connect a Gemini API key in third-party harnesses',
+          ],
+        ],
+      },
+      adaptiveQuestions: [
+        {
+          lensTag: 'FOR SOLO DEVELOPERS & OPEN-SOURCE MAINTAINERS',
+          question: 'If I hit the monthly quota limit inside OpenCode or Pi, does Google Antigravity slow down too?',
+          answer:
+            'No. Google explicitly isolates the pilot behind an added monthly bonus quota shared across the seven eligible third-party apps. Exhausting that third-party pool has zero impact on your weekly limits in Google Antigravity, gemini.google.com, or Google AI Studio, and you can immediately plug in a Gemini API key backed by your included monthly Ultra API credits to keep working.',
+        },
+        {
+          lensTag: 'FOR SECURITY & COMPLIANCE OFFICERS',
+          question: 'What happens if an engineer connects their personal Google AI Ultra account on a work laptop?',
+          answer:
+            'While the OAuth grant itself is strictly inference-only and cannot read Gmail, Google Drive, Chat, or Cloud Billing, Google AI Studio documents clearly state that third-party pilot requests are governed by Unpaid Services terms—meaning prompts, code context, and tool calls may be logged and used to improve Google models. Organizations should enforce Paid Services Gemini API keys on Cloud Billing for commercial or confidential code.',
+        },
+        {
+          lensTag: 'FOR GOOGLE FAMILY PLAN USERS',
+          question: 'Why did my Google Family account fail consent when I already have Google AI Ultra shared with me?',
+          answer:
+            'During this pilot, only the paying family plan manager or an individual subscriber on a standalone personal Google Account can connect eligible coding agents. Even if a non-paying family group member also pays for an individual Ultra plan on that same account, consent may still be blocked—Google recommends using a separate standalone personal Google Account or connecting a Gemini API key.',
+        },
+      ],
+    },
+    pollux: {
+      kicker: 'PART II · β POLLUX · OAUTH ISOLATION, SSH LOOPBACK BINDING & MODEL ROUTING LENS',
+      title: 'Under the Hood: Machine-Bound Loopback OAuth, Four-Model Economics & API Failover',
+      subtitle:
+        'Dissecting the authentication handshake, SSH port-forwarding mechanics, and shared-pool routing rules across Gemini 4 Neon, Carbon, Hydrogen, and Gemini 3.5 Flash-Lite.',
+      paragraphs: [
+        'From a systems-security perspective, Google’s implementation solves two classic credential-leakage pitfalls at once. First, the sign-in flow opens the user’s system browser, verifies that the consent screen carries the exact official partner app name and logo, and issues an <strong>inference-only credential</strong> rather than a broad Google OAuth refresh token or raw Gemini API key. Even if a local CLI workspace is misconfigured, the partner app never sees Gmail, Drive, Docs, Photos, Gemini app memory, or Cloud Billing controls.',
+        'Second, Google intentionally binds each connection session to the <strong>specific machine</strong> where authentication begins. Copying a saved auth file from a MacBook onto a remote cloud devbox or Docker container fails automatically, curbing credential harvesting and informal proxy sharing. Engineers working inside headless SSH boxes or containers must either forward the local callback port (`ssh -L <port>:127.0.0.1:<port>`) before initiating login, or open the printed URL locally and paste the final `http://127.0.0.1:<port>/callback` redirect string back into the remote terminal.',
+        'Inside the shared monthly bonus pool, all four unlocked models—<strong>Gemini 4 Carbon</strong> (`gemini-4-carbon`), <strong>Gemini 4 Neon</strong> (`gemini-4-neon`), <strong>Gemini 4 Hydrogen</strong> (`gemini-4-hydrogen`), and <strong>Gemini 3.5 Flash-Lite</strong> (`gemini-3.5-flash-lite` / `gemini-flash-lite-latest`)—compete for the same allowance. Because frontier reasoning checkpoints burn quota faster, Google advises starting a fresh session when switching tasks and delegating fast repository search or grep loops to Hydrogen or Gemini 3.5 Flash-Lite rather than running Carbon on every file listing.',
+      ],
+      builderRules: [
+        {
+          label: '01 · Gate Commercial Repositories Behind Paid Gemini API Keys',
+          detail:
+            'Reserve personal Google AI Ultra OAuth in third-party harnesses for open-source and personal experiments; configure a Cloud-billed GEMINI_API_KEY under Paid Services terms for any proprietary or regulated repo.',
+        },
+        {
+          label: '02 · Use SSH -L Forwarding Instead of Copying Local Token Files',
+          detail:
+            'Because pilot sessions are cryptographically bound to the originating host, authenticate remote Linux devboxes and containers over forwarded loopback ports rather than syncing dotfile credentials.',
+        },
+        {
+          label: '03 · Tier Model Selection Inside the Shared Bonus Allowance',
+          detail:
+            'Start fresh sessions per task, route repo search and lightweight background tools to gemini-3.5-flash-lite or gemini-4-hydrogen, and reserve gemini-4-carbon for deep architectural refactors.',
+        },
+      ],
+      codeCaption: 'COMMERCIAL FAILOVER & TIERED ROUTING VIA PAID GEMINI API KEY (@GOOGLE/GENAI V3.8.0)',
+      codeSnippet: `import { GoogleGenAI } from "@google/genai";
+
+// Use a Paid Services Gemini API key (backed by Cloud Billing or monthly Ultra API credits)
+// when working on commercial codebases or after exhausting the 30-day third-party bonus quota.
+const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
+
+export async function runTieredCodingWorkflow(repoContext) {
+  // 1. Fast file-routing & search pass with Gemini 3.5 Flash-Lite
+  const scope = await ai.interactions.create({
+    model: "gemini-3.5-flash-lite",
+    input: \`Identify only the auth middleware and callback files relevant to: \${repoContext}\`,
+  });
+
+  // 2. Deep reasoning refactor pass with Gemini 4 Neon (or gemini-4-carbon for long-horizon fixes)
+  const patchPlan = await ai.interactions.create({
+    model: "gemini-4-neon",
+    previous_interaction_id: scope.id,
+    system_instruction:
+      "Validate loopback origin checks, preserve existing tests, and output minimal diff steps.",
+    input: "Draft a zero-regression fix for the OAuth callback validator.",
+  });
+
+  return {
+    scopedFiles: scope.output_text,
+    refactorPlan: patchPlan.output_text,
+  };
+}`,
+      workbench: {
+        title: 'Google AI Ultra Eligible Coding Agents Studio [SIMULATED DEMO]',
+        subtitle: 'Simulate the 7 eligible harnesses, inference-only OAuth scopes, SSH loopback setup, and Unpaid vs. Paid API key boundaries.',
+        dek: 'Cycle through the verified December 9, 2026 pilot mechanics below, or open the interactive Studio [SIMULATED DEMO].',
+        presets: [
+          {
+            label: '1. 7 ELIGIBLE HARNESSES & ISOLATED BONUS QUOTA',
+            k1: 'Official Launch Roster',
+            v1: 'Amp (ampcode.com), fx (Vercel), Hermes Agent, omp, OpenClaw, OpenCode & Pi',
+            k2: 'Quota Isolation',
+            v2: 'Separate monthly pool through Jan 9, 2027; Antigravity, Gemini app & AI Studio untouched',
+            k3: 'Unlocked Models',
+            v3: 'gemini-4-neon, gemini-4-carbon, gemini-4-hydrogen & gemini-3.5-flash-lite',
+          },
+          {
+            label: '2. MACHINE-BOUND OAUTH & SSH LOOPBACK HANDSHAKE',
+            k1: 'Scope Perimeter',
+            v1: 'Profile + inference-only permission; blocks Gmail, Drive, Chat, Billing & API keys',
+            k2: 'Remote Devbox Rule',
+            v2: 'Credential files cannot be copied across machines; forward localhost port via ssh -L',
+            k3: 'Policy Enforcement',
+            v3: 'Unlisted apps, unofficial plugins, or Antigravity login reuse risk permanent revocation',
+          },
+          {
+            label: '3. UNPAID TERMS CATCH & PAID API KEY FAILOVER',
+            k1: 'Pilot Data Terms',
+            v1: 'Unpaid Services terms: prompts, code context & tool calls may improve Google models',
+            k2: 'Enterprise Guardrail',
+            v2: 'Workspace, Education & Ultra for Business excluded; commercial code needs Paid API key',
+            k3: 'Zero-Downtime Fallback',
+            v3: 'Claim monthly AI Studio Ultra API credits or return heavy coding to Google Antigravity',
+          },
+        ],
+      },
+    },
+    verdict: {
+      title: 'Argon’s Bottom Line: Pragmatic Portability With Crystal-Clear Commercial Boundaries',
+      subtitle:
+        'Opening Google AI Ultra to seven independent coding agents legitimizes terminal experimentation while sharpening the line between consumer pilots and Cloud-billed production work.',
+      paragraphs: [
+        '<strong>Why this December 9 pilot matters:</strong> instead of fighting developer preference for open-source and third-party harnesses, Google DeepMind gave personal Ultra subscribers a sanctioned, isolated monthly quota to test Gemini 4 Neon, Carbon, and Hydrogen wherever they code—while keeping Google Antigravity’s core limits completely protected.',
+        '<strong>Explore the companion deep dive:</strong> read our 3-part series starting at <code>/series/google-ai-ultra-coding-agents/part-1-what-changed-ultra-coding-agents.html</code> or simulate harness eligibility, SSH loopback forwarding, and Unpaid vs. Paid governance inside the Studio [SIMULATED DEMO] at <code>/labs/gemini-ultra-coding-agents-studio.html</code>.',
+      ],
+      sources: [
+        {
+          role: 'Official Google Blog Announcement',
+          label: 'Try your Google AI Ultra plan in eligible coding agents',
+          author: 'Seth Odoom & Evan Otero, Google DeepMind',
+          date: 'December 9, 2026',
+          url: 'https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/',
+        },
+        {
+          role: 'Official Google AI Studio Documentation',
+          label: 'Use your Google AI Ultra plan in eligible coding agents (Eligibility, Permissions & Quotas)',
+          author: 'Google AI Studio Team',
+          date: 'December 9, 2026',
+          url: 'https://aistudio.google.com/docs/google-ai-plan-in-other-apps',
+        },
+      ],
+    },
+  },
   'pulse-gemini-agent-minis-global-rollout': {
     id: 'pulse-gemini-agent-minis-global-rollout',
     slug: 'gemini-agent-minis-global-rollout',

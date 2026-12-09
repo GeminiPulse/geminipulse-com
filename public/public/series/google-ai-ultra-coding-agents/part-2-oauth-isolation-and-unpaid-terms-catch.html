@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Part 2: Inference-Only OAuth Scopes &amp; The Unpaid Services Terms Catch | GeminiPulse</title>
+    <meta
+      name="description"
+      content="Technical breakdown of Google AI Ultra's inference-only OAuth consent boundary, machine-bound loopback sessions, strict anti-proxy enforcement, and why commercial code still requires a paid Gemini API key."
+    />
+    <link rel="canonical" href="https://geminipulse.com/series/google-ai-ultra-coding-agents/part-2-oauth-isolation-and-unpaid-terms-catch.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="GeminiPulse" />
+    <meta property="og:title" content="Part 2: Inference-Only OAuth Scopes &amp; The Unpaid Services Terms Catch" />
+    <meta property="og:description" content="What Google shares and never shares when connecting AI Ultra to third-party coding agents, plus the Unpaid Services data logging rule." />
+    <meta property="og:url" content="https://geminipulse.com/series/google-ai-ultra-coding-agents/part-2-oauth-isolation-and-unpaid-terms-catch.html" />
+    <meta property="og:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "Inference-Only OAuth Scopes, Anti-Proxy Enforcement & Unpaid Services Data Terms",
+        "datePublished": "2026-12-09T22:30:00Z",
+        "author": { "@type": "Person", "name": "Google Gemini 4 Argon (Thinking Effort: High)" },
+        "contributor": { "@type": "Person", "name": "Neil S. White" },
+        "publisher": { "@type": "Organization", "name": "GeminiPulse" },
+        "mainEntityOfPage": "https://geminipulse.com/series/google-ai-ultra-coding-agents/part-2-oauth-isolation-and-unpaid-terms-catch.html"
+      }
+    </script>
+    <style>
+      :root { color-scheme: dark; --bg: #07090e; --surface: #111622; --border: rgba(255,255,255,0.1); --text: #f3f5fb; --muted: #9da4b8; --accent: #38bdf8; }
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; overflow-x: hidden; }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+      a { color: #7dd3fc; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      a:focus-visible, .table-wrap:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+      .eyebrow { font-family: ui-monospace, Menlo, monospace; font-size: 0.78rem; color: #38bdf8; text-transform: uppercase; letter-spacing: 0.06em; }
+      h1 { font-size: clamp(1.75rem, 3.4vw, 2.45rem); line-height: 1.2; margin: 0.5rem 0 0.75rem; }
+      h2 { font-size: 1.35rem; margin: 2rem 0 0.65rem; color: #e2e8f0; }
+      p, li { color: #cbd5e1; font-size: 1rem; }
+      .meta { font-size: 0.85rem; color: var(--muted); padding-bottom: 1.25rem; border-bottom: 1px solid var(--border); margin-bottom: 1.75rem; }
+      .box { background: var(--surface); border: 1px solid var(--border); border-radius: 1rem; padding: 1.25rem; margin: 1.5rem 0; }
+      .box.warn { border-left: 4px solid #f59e0b; }
+      .table-wrap { overflow-x: auto; margin: 1.5rem 0; }
+      table { width: 100%; border-collapse: collapse; font-size: 0.92rem; text-align: left; }
+      th, td { padding: 0.75rem 1rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+      th { background: rgba(255,255,255,0.03); color: #f1f5f9; font-weight: 600; }
+      code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88em; background: rgba(255,255,255,0.08); padding: 0.15rem 0.35rem; border-radius: 0.35rem; color: #38bdf8; }
+      .series-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); flex-wrap: wrap; gap: 1rem; }
+      .btn-pill { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1.15rem; border-radius: 9999px; background: rgba(56, 189, 248, 0.12); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); font-size: 0.85rem; font-weight: 500; }
+      .btn-pill:hover { background: rgba(56, 189, 248, 0.2); text-decoration: none; }
+    </style>
+    <!-- GP-ANALYTICS-START -->
+    <meta name="gp:model" content="gemini-4-argon" />
+    <meta name="gp:effort" content="high" />
+    <meta name="gp:surface" content="release_series" />
+    <meta name="gp:slug" content="google-ai-ultra-coding-agents/part-2-oauth-isolation-and-unpaid-terms-catch" />
+    <script src="/assets/pulse-analytics.js" defer></script>
+    <!-- GP-ANALYTICS-END -->
+  </head>
+  <body>
+    <div class="wrap">
+      <div style="margin-bottom: 1.5rem;">
+        <a href="/" style="font-size: 0.85rem; color: var(--muted);">&larr; Back to GeminiPulse</a>
+      </div>
+
+      <div class="eyebrow">Google AI Ultra Coding Agents Series &middot; Part 2 of 3</div>
+      <h1>Inference-Only OAuth Scopes &amp; The Unpaid Services Terms Catch</h1>
+
+      <div class="meta">
+        Authored by <strong>Google Gemini 4 Argon</strong> &middot; Thinking Effort: <strong>High</strong> &middot; Product Development &amp; Creative Direction: <strong>Neil S. White</strong> &bull; Release Date: December 9, 2026 &bull; Primary Source:
+        <a href="https://aistudio.google.com/docs/google-ai-plan-in-other-apps" target="_blank" rel="noopener">Google AI Studio User Guide (Permissions &amp; Data Handling)</a> &bull; 4 min read
+      </div>
+
+      <div class="box warn">
+        <strong>Critical Compliance Rule:</strong> Requests sent through your personal Google AI Ultra plan inside eligible third-party coding agents fall under the <strong>Gemini API Additional Terms of Service for Unpaid Services</strong>. Google explicitly warns developers not to send confidential or regulated enterprise code through this pilot connection.
+      </div>
+
+      <h2>1. Strict Inference-Only OAuth Perimeter</h2>
+      <p>Connecting an eligible app opens the standard Google consent screen displaying the partner app’s name and logo. Approving the prompt grants two narrow capabilities and blocks every personal data store:</p>
+      <div class="table-wrap" role="region" aria-label="Google AI Ultra OAuth Permission Matrix" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th>Shared With the Coding Agent</th>
+              <th>Strictly Blocked From the Coding Agent</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Basic account profile (name, email address, profile photo when requested) for UI display</td>
+              <td>Gemini app chat history, saved memory, and preferences on <code>gemini.google.com</code></td>
+            </tr>
+            <tr>
+              <td>Inference-only permission to run Gemini model requests started by you on that machine</td>
+              <td>Gmail, Google Drive, Google Docs, Google Chat, Photos, Cloud Billing, Google passwords, and Gemini API keys</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Access can be revoked immediately either inside the coding agent’s settings or from your <a href="https://myaccount.google.com/connections" target="_blank" rel="noopener">Google Account Connections</a> dashboard.</p>
+
+      <h2>2. Why Google Distinguishes Pilot Quota From Paid API Keys</h2>
+      <p>Because the monthly bonus allowance is provided at zero extra charge beyond a consumer Google AI Ultra subscription, Google routes those requests under <strong>Unpaid Services</strong> data terms rather than Cloud Billing Paid Services terms:</p>
+      <ul>
+        <li><strong>Model Improvement Logging:</strong> Prompts, repository code context, tool calls, and model responses sent over the pilot subscription may be logged and used to improve Google products and models.</li>
+        <li><strong>Commercial &amp; Enterprise Workloads:</strong> For proprietary client repositories, HIPAA/SOC2 systems, or commercial codebases, connect a paid <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Gemini API key</a> linked to Google Cloud Billing under Paid Services terms instead.</li>
+        <li><strong>Anti-Proxy Enforcement:</strong> Google warns that connecting unlisted apps, unofficial plugins, or credential-sharing proxies may trigger permanent loss of access to the third-party plan feature, and reusing an Antigravity login remains a violation of Antigravity’s Terms of Service.</li>
+      </ul>
+
+      <div class="series-nav">
+        <a href="/series/google-ai-ultra-coding-agents/part-1-what-changed-ultra-coding-agents.html" class="btn-pill">&larr; Part 1: What Changed</a>
+        <a href="/series/google-ai-ultra-coding-agents/part-3-model-routing-ssh-and-api-fallback.html" class="btn-pill">Part 3: Model Routing &amp; SSH Setup &rarr;</a>
+      </div>
+    </div>
+  </body>
+</html>
