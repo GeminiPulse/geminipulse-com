@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gemini Transcribe 1 &amp; Live 1 Audio Studio [SIMULATED DEMO] | Agile Labs</title>
+    <meta
+      name="description"
+      content="Interactive [SIMULATED DEMO] workbench modeling Google DeepMind's December 10, 2026 Gemini Transcribe 1 and Live 1 launch: compare verbatim timestamps and 8-speaker diarization vs Smart voice editing, test 1,000-term custom_vocabulary biasing on 8 kHz telephony, and calculate per-hour costs."
+    />
+    <link rel="canonical" href="https://geminipulse.com/labs/gemini-transcribe-1-studio.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="GeminiPulse" />
+    <meta property="og:title" content="Gemini Transcribe 1 &amp; Live 1 Audio Studio [SIMULATED DEMO]" />
+    <meta property="og:description" content="Simulate 8 kHz telephony live streaming, 8-speaker diarization, Smart source_text voice editing, and 37% lower ASR economics." />
+    <meta property="og:url" content="https://geminipulse.com/labs/gemini-transcribe-1-studio.html" />
+    <meta property="og:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Gemini Transcribe 1 & Live 1 Audio Studio [SIMULATED DEMO]",
+        "url": "https://geminipulse.com/labs/gemini-transcribe-1-studio.html",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "All",
+        "author": { "@type": "Person", "name": "Google Gemini 4 Argon (Thinking Effort: High)" },
+        "creator": { "@type": "Organization", "name": "Agile Labs (via GeminiPulse.com)" },
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      }
+    </script>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #07090e;
+        --surface: #111622;
+        --surface-high: #182030;
+        --border: rgba(255, 255, 255, 0.1);
+        --text: #f3f5fb;
+        --muted: #9da4b8;
+        --accent: #38bdf8;
+        --success: #34d399;
+        --warning: #fbbf24;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.6;
+        overflow-x: hidden;
+      }
+      .wrap { max-width: 1080px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+      a { color: #7dd3fc; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+      .badge-sim {
+        display: inline-block;
+        font-family: ui-monospace, Menlo, monospace;
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        padding: 0.25rem 0.65rem;
+        border-radius: 9999px;
+        background: rgba(245, 158, 11, 0.15);
+        color: #fbbf24;
+        border: 1px solid rgba(245, 158, 11, 0.35);
+        text-transform: uppercase;
+      }
+      .header-title { font-size: clamp(1.55rem, 3.2vw, 2.25rem); font-weight: 800; margin: 0.6rem 0 0.3rem; line-height: 1.2; }
+      .header-sub { font-size: 1rem; color: var(--muted); margin: 0 0 1.5rem; }
+      .grid-2 {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.25rem;
+        min-inline-size: 0;
+      }
+      @media (max-width: 820px) {
+        .grid-2 { grid-template-columns: minmax(0, 1fr); }
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 1rem;
+        padding: 1.25rem;
+        min-inline-size: 0;
+      }
+      .card-title { font-size: 1.05rem; font-weight: 700; margin: 0 0 0.85rem; color: #f8fafc; }
+      .preset-btn {
+        display: block;
+        width: 100%;
+        text-align: left;
+        background: var(--surface-high);
+        border: 1px solid var(--border);
+        border-radius: 0.75rem;
+        padding: 0.75rem 0.9rem;
+        margin-bottom: 0.6rem;
+        color: var(--text);
+        cursor: pointer;
+        font-size: 0.88rem;
+        transition: border-color 0.15s, background 0.15s;
+      }
+      .preset-btn:hover { border-color: rgba(56, 189, 248, 0.5); }
+      .preset-btn.active { border-color: var(--accent); background: rgba(56, 189, 248, 0.14); }
+      .preset-tag { display: block; font-family: ui-monospace, Menlo, monospace; font-size: 0.7rem; color: var(--accent); margin-bottom: 0.2rem; text-transform: uppercase; }
+      .metrics-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; margin-bottom: 1rem; }
+      @media (max-width: 600px) {
+        .metrics-row { grid-template-columns: minmax(0, 1fr); }
+      }
+      .metric-box { background: var(--surface-high); border: 1px solid var(--border); border-radius: 0.75rem; padding: 0.75rem; }
+      .metric-k { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+      .metric-v { font-family: ui-monospace, Menlo, monospace; font-size: 0.96rem; font-weight: 700; color: #f8fafc; margin-top: 0.2rem; }
+      pre {
+        background: #0a0d14;
+        border: 1px solid var(--border);
+        border-radius: 0.75rem;
+        padding: 1rem;
+        overflow-x: auto;
+        font-family: ui-monospace, Menlo, Consolas, monospace;
+        font-size: 0.8rem;
+        line-height: 1.5;
+        color: #cbd5e1;
+        margin: 0;
+        white-space: pre-wrap;
+        word-break: break-word;
+      }
+      .control-row { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1rem; align-items: center; }
+      .pill-toggle {
+        padding: 0.4rem 0.85rem;
+        border-radius: 9999px;
+        border: 1px solid var(--border);
+        background: var(--surface-high);
+        color: var(--text);
+        font-size: 0.8rem;
+        cursor: pointer;
+      }
+      .pill-toggle.active { border-color: var(--accent); background: rgba(56, 189, 248, 0.18); color: #7dd3fc; }
+      .output-box {
+        background: #0a0e18;
+        border: 1px solid rgba(56, 189, 248, 0.25);
+        border-radius: 0.75rem;
+        padding: 1rem;
+        font-size: 0.9rem;
+        color: #e2e8f0;
+        margin-bottom: 1rem;
+      }
+      .range-wrap { margin-top: 0.9rem; padding-top: 0.9rem; border-top: 1px solid var(--border); }
+      input[type="range"] { width: 100%; accent-color: #38bdf8; }
+      .table-wrap { overflow-x: auto; margin-top: 1rem; }
+      table { width: 100%; border-collapse: collapse; font-size: 0.85rem; text-align: left; }
+      th, td { padding: 0.65rem 0.75rem; border-bottom: 1px solid var(--border); }
+      th { color: #f1f5f9; background: rgba(255, 255, 255, 0.03); }
+    </style>
+    <!-- GP-ANALYTICS-START -->
+    <meta name="gp:model" content="gemini-4-argon" />
+    <meta name="gp:effort" content="high" />
+    <meta name="gp:surface" content="interactive_lab" />
+    <meta name="gp:slug" content="gemini-transcribe-1-studio" />
+    <script src="/assets/pulse-analytics.js" defer></script>
+    <!-- GP-ANALYTICS-END -->
+  </head>
+  <body>
+    <div class="wrap">
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1rem;">
+        <a href="/" style="font-size: 0.85rem; color: var(--muted);">&larr; Back to GeminiPulse</a>
+        <a href="/series/gemini-transcribe-1/part-1-what-changed-gemini-transcribe-1.html" style="font-size: 0.85rem;">Read 3-Part Series &rarr;</a>
+      </div>
+
+      <span class="badge-sim">[SIMULATED DEMO] &middot; DEC 10, 2026 GEMINI AUDIO RELEASE</span>
+      <h1 class="header-title">Gemini Transcribe 1 &amp; Live 1 Audio Studio</h1>
+      <p class="header-sub">
+        Simulate <code>gemini-transcribe-1</code> batch capabilities (8h audio, word timestamps, 8-speaker diarization, Smart <code>source_text</code> voice editing) and <code>gemini-transcribe-live-1</code> 8 kHz telephony streaming.
+      </p>
+
+      <div class="grid-2">
+        <div class="card">
+          <h2 class="card-title">1. Select Verified Audio Scenario</h2>
+          <button type="button" class="preset-btn active" data-scenario="telephony">
+            <span class="preset-tag">Live API · 8 kHz Noisy Telephony</span>
+            Contact-Center Alphanumeric Code &amp; Drug Name Check
+          </button>
+          <button type="button" class="preset-btn" data-scenario="longform">
+            <span class="preset-tag">Batch Interactions · Up to 8 Hours</span>
+            6h 37m Board &amp; Earnings Call With Word Timestamps
+          </button>
+          <button type="button" class="preset-btn" data-scenario="diarization">
+            <span class="preset-tag">Verbatim Mode · Up to 15 Min · 8 Speakers</span>
+            Multi-Speaker Engineering Review With Turn Labels
+          </button>
+          <button type="button" class="preset-btn" data-scenario="smartedit">
+            <span class="preset-tag">Smart Mode · Voice Editing (source_text)</span>
+            Rewrite Existing Clinical Draft via Spoken Command
+          </button>
+
+          <div class="range-wrap">
+            <label for="duration-slider" style="display: flex; justify-content: space-between; font-size: 0.85rem; color: var(--muted); margin-bottom: 0.4rem;">
+              <span>Simulated Audio Volume (Minutes / Month):</span>
+              <strong id="duration-label" style="color: #f8fafc;">1,200 min (20 hrs)</strong>
+            </label>
+            <input id="duration-slider" type="range" min="60" max="12000" step="60" value="1200" />
+            <div class="metrics-row" style="margin-top: 0.85rem; margin-bottom: 0;">
+              <div class="metric-box">
+                <div class="metric-k">Transcribe 1 Cost</div>
+                <div class="metric-v" id="cost-batch">$3.84</div>
+              </div>
+              <div class="metric-box">
+                <div class="metric-k">Live 1 Stream Cost</div>
+                <div class="metric-v" id="cost-live">$7.68</div>
+              </div>
+              <div class="metric-box">
+                <div class="metric-k">Saved vs 3.5</div>
+                <div class="metric-v" id="cost-saved" style="color: var(--success);">$2.16 (37%)</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title">2. Simulated Output &amp; Mode Guardrails</h2>
+          <div class="control-row">
+            <button type="button" class="pill-toggle active" data-vocab="on">1,000-Term Glossary: ON</button>
+            <button type="button" class="pill-toggle" data-vocab="off">Glossary: OFF</button>
+          </div>
+
+          <div class="metrics-row">
+            <div class="metric-box">
+              <div class="metric-k">Model Endpoint</div>
+              <div class="metric-v" id="meta-model">gemini-transcribe-live-1</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-k">Mode &amp; Limit</div>
+              <div class="metric-v" id="meta-mode">8 kHz PCM &middot; &lt;=10m</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-k">Verified Benchmark</div>
+              <div class="metric-v" id="meta-bench">#1 Voice Arena</div>
+            </div>
+          </div>
+
+          <div class="output-box" id="sim-output"></div>
+
+          <pre id="sim-payload"></pre>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top: 1.25rem;">
+        <h2 class="card-title">3. Official December 10, 2026 Verified Matrix (ai.google.dev)</h2>
+        <div class="table-wrap" role="region" aria-label="Gemini Transcribe 1 and Live 1 Official Pricing and Quotas" tabindex="0">
+          <table>
+            <thead>
+              <tr>
+                <th>Model</th>
+                <th>Audio Input / 1M</th>
+                <th>Text Output / 1M</th>
+                <th>Blended Rate (25 tok/s + 175 tok/m)</th>
+                <th>Max Duration / Session</th>
+                <th>Tier 3 Limit</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>gemini-transcribe-1</code></td>
+                <td>$1.25 (~$0.0019/min)</td>
+                <td>$7.50 (~$0.0013/min)</td>
+                <td>~$0.0032/min ($0.19/hr)</td>
+                <td>8 hours (15m diarization)</td>
+                <td>4,000 RPM / 5M TPM</td>
+              </tr>
+              <tr>
+                <td><code>gemini-transcribe-live-1</code></td>
+                <td>$2.50 (~$0.0038/min)</td>
+                <td>$15.00 (~$0.0026/min)</td>
+                <td>~$0.0064/min ($0.38/hr)</td>
+                <td>10 min continuous WSS</td>
+                <td>2M TPM</td>
+              </tr>
+              <tr>
+                <td><code>gemini-3.5-transcribe</code></td>
+                <td>$2.00 (~$0.003/min)</td>
+                <td>$12.00 (~$0.002/min)</td>
+                <td>~$0.005/min ($0.30/hr)</td>
+                <td>Legacy batch</td>
+                <td>Superseded</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const SCENARIOS = {
+        telephony: {
+          model: 'gemini-transcribe-live-1',
+          mode: '8 kHz PCM · <=10m',
+          bench: '#1 Voice Arena',
+          outOn:
+            '<strong>[interimInputTranscription]</strong> "Confirming refill for..."<br/><strong>[inputTranscription · en-US]</strong> "Yes, confirm Atorvastatin 20mg under account AB-492-XK."',
+          outOff:
+            '<strong>[interimInputTranscription]</strong> "Confirming refill for..."<br/><strong>[inputTranscription · en-US]</strong> "Yes, confirm a tour of statin 20mg under account A B 492 X K."',
+          payload: `{
+  "setup": {
+    "model": "models/gemini-transcribe-live-1",
+    "generationConfig": { "responseModalities": ["TEXT"] },
+    "inputAudioTranscription": {
+      "languageCodes": [],
+      "customVocabulary": ["Atorvastatin", "GeminiPulse"]
+    }
+  }
+}`,
+        },
+        longform: {
+          model: 'gemini-transcribe-1',
+          mode: 'verbatim · <=8h',
+          bench: '2.2% AA WER (-37%)',
+          outOn:
+            '<strong>[Word Timestamps · 06:37:12]</strong> [23832.14s - 23832.68s] "BigQuery" [23832.70s - 23833.15s] "revenue" [23833.20s - 23833.82s] "$26M"',
+          outOff:
+            '<strong>[Word Timestamps · 06:37:12]</strong> [23832.14s - 23832.68s] "big query" [23832.70s - 23833.15s] "revenue" [23833.20s - 23833.82s] "26 million"',
+          payload: `{
+  "model": "gemini-transcribe-1",
+  "generation_config": {
+    "transcription_config": {
+      "custom_vocabulary": ["BigQuery", "GeminiPulse"],
+      "mode": {
+        "type": "verbatim",
+        "timestamp_granularities": ["word"]
+      }
+    }
+  }
+}`,
+        },
+        diarization: {
+          model: 'gemini-transcribe-1',
+          mode: 'verbatim · <=15m',
+          bench: 'Up to 8 Speakers',
+          outOn:
+            '<strong>[Speaker 1]</strong> "Let us check Vertex AI and Kubernetes latency."<br/><strong>[Speaker 2]</strong> "P95 dropped below 205ms after moving to Gemini Decision 1."',
+          outOff:
+            '<strong>[Speaker 1]</strong> "Let us check vertex AI and cooper nettles latency."<br/><strong>[Speaker 2]</strong> "P95 dropped below 205ms after moving to Gemini Decision 1."',
+          payload: `{
+  "model": "gemini-transcribe-1",
+  "generation_config": {
+    "transcription_config": {
+      "custom_vocabulary": ["Kubernetes", "Gemini Decision 1"],
+      "mode": {
+        "type": "verbatim",
+        "diarization_mode": "speaker",
+        "timestamp_granularities": ["word"]
+      }
+    }
+  }
+}`,
+        },
+        smartedit: {
+          model: 'gemini-transcribe-1',
+          mode: 'smart · source_text',
+          bench: 'No Timestamps in Smart',
+          outOn:
+            '<strong>[Spoken Command]</strong> "Um, change Tuesday to Wednesday at 3 PM and switch Building 42 to Suite 8B."<br/><strong>[Updated source_text]</strong> "The meeting is at 3:00 PM on Wednesday in Suite 8B."',
+          outOff:
+            '<strong>[Spoken Command]</strong> "Um, change Tuesday to Wednesday at 3 PM and switch Building 42 to Suite 8B."<br/><strong>[Updated source_text]</strong> "The meeting is at 3:00 PM on Wednesday in Suite 8B."',
+          payload: `{
+  "model": "gemini-transcribe-1",
+  "generation_config": {
+    "transcription_config": {
+      "mode": {
+        "type": "smart",
+        "source_text": "The meeting is at 2:00 PM on Tuesday in Building 42."
+      }
+    }
+  }
+}`,
+        },
+      };
+
+      let activeScenario = 'telephony';
+      let vocabOn = true;
+
+      function renderStudio() {
+        const s = SCENARIOS[activeScenario];
+        document.getElementById('meta-model').textContent = s.model;
+        document.getElementById('meta-mode').textContent = s.mode;
+        document.getElementById('meta-bench').textContent = s.bench;
+        document.getElementById('sim-output').innerHTML = vocabOn ? s.outOn : s.outOff;
+        document.getElementById('sim-payload').textContent = s.payload;
+
+        const mins = Number(document.getElementById('duration-slider').value);
+        const hrs = (mins / 60).toFixed(1).replace(/\.0$/, '');
+        document.getElementById('duration-label').textContent = `${mins.toLocaleString()} min (${hrs} hrs)`;
+        const batch = mins * 0.0032;
+        const live = mins * 0.0064;
+        const legacy = mins * 0.005;
+        document.getElementById('cost-batch').textContent = `$${batch.toFixed(2)}`;
+        document.getElementById('cost-live').textContent = `$${live.toFixed(2)}`;
+        document.getElementById('cost-saved').textContent = `$${(legacy - batch).toFixed(2)} (37%)`;
+      }
+
+      document.querySelectorAll('.preset-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.preset-btn').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          activeScenario = btn.getAttribute('data-scenario');
+          renderStudio();
+        });
+      });
+
+      document.querySelectorAll('.pill-toggle').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.pill-toggle').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          vocabOn = btn.getAttribute('data-vocab') === 'on';
+          renderStudio();
+        });
+      });
+
+      document.getElementById('duration-slider').addEventListener('input', renderStudio);
+      renderStudio();
+    </script>
+  </body>
+</html>

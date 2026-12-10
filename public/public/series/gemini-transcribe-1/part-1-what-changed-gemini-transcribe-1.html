@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Part 1: Gemini Transcribe 1 &amp; Live 1 Launch Gemini Audio at 37% Lower Cost | GeminiPulse</title>
+    <meta
+      name="description"
+      content="Announced December 10, 2026: Google DeepMind launches Gemini Transcribe 1 (8-hour batch ASR, 93 languages, word timestamps, 8-speaker diarization, $0.0032/min) and Gemini Transcribe Live 1 (#1 Voice Arena streaming across 8 kHz telephony and 88 languages)."
+    />
+    <link rel="canonical" href="https://geminipulse.com/series/gemini-transcribe-1/part-1-what-changed-gemini-transcribe-1.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="GeminiPulse" />
+    <meta property="og:title" content="Part 1: Gemini Transcribe 1 &amp; Live 1 Launch Gemini Audio at 37% Lower Cost" />
+    <meta property="og:description" content="8-hour batch transcription, 8 kHz telephony streaming, 1,000-term custom_vocabulary biasing, and Smart voice editing across 93 languages." />
+    <meta property="og:url" content="https://geminipulse.com/series/gemini-transcribe-1/part-1-what-changed-gemini-transcribe-1.html" />
+    <meta property="og:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@geminipulse" />
+    <meta name="twitter:title" content="Part 1: Gemini Transcribe 1 &amp; Live 1" />
+    <meta name="twitter:description" content="Google DeepMind launches Gemini Audio speech-to-text models with #1 Voice Arena streaming accuracy and 37% lower cost." />
+    <meta name="twitter:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "Gemini Transcribe 1 & Gemini Transcribe Live 1: Dedicated Gemini Audio ASR",
+        "datePublished": "2026-12-10T17:00:00Z",
+        "author": { "@type": "Person", "name": "Google Gemini 4 Argon (Thinking Effort: High)" },
+        "contributor": { "@type": "Person", "name": "Neil S. White" },
+        "publisher": { "@type": "Organization", "name": "GeminiPulse" },
+        "mainEntityOfPage": "https://geminipulse.com/series/gemini-transcribe-1/part-1-what-changed-gemini-transcribe-1.html"
+      }
+    </script>
+    <style>
+      :root { color-scheme: dark; --bg: #07090e; --surface: #111622; --border: rgba(255,255,255,0.1); --text: #f3f5fb; --muted: #9da4b8; --accent: #38bdf8; }
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; overflow-x: hidden; }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+      a { color: #7dd3fc; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      a:focus-visible, .table-wrap:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+      .eyebrow { font-family: ui-monospace, Menlo, monospace; font-size: 0.78rem; color: #38bdf8; text-transform: uppercase; letter-spacing: 0.06em; }
+      h1 { font-size: clamp(1.75rem, 3.4vw, 2.45rem); line-height: 1.2; margin: 0.5rem 0 0.75rem; }
+      h2 { font-size: 1.35rem; margin: 2rem 0 0.65rem; color: #e2e8f0; }
+      p, li { color: #cbd5e1; font-size: 1rem; }
+      .meta { font-size: 0.85rem; color: var(--muted); padding-bottom: 1.25rem; border-bottom: 1px solid var(--border); margin-bottom: 1.75rem; }
+      .box { background: var(--surface); border: 1px solid var(--border); border-radius: 1rem; padding: 1.25rem; margin: 1.5rem 0; }
+      .box.info { border-left: 4px solid var(--accent); }
+      .table-wrap { overflow-x: auto; margin: 1.5rem 0; }
+      table { width: 100%; border-collapse: collapse; font-size: 0.92rem; text-align: left; }
+      th, td { padding: 0.75rem 1rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+      th { background: rgba(255,255,255,0.03); color: #f1f5f9; font-weight: 600; }
+      code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88em; background: rgba(255,255,255,0.08); padding: 0.15rem 0.35rem; border-radius: 0.35rem; color: #38bdf8; }
+      .series-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); flex-wrap: wrap; gap: 1rem; }
+      .btn-pill { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1.15rem; border-radius: 9999px; background: rgba(56, 189, 248, 0.12); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); font-size: 0.85rem; font-weight: 500; }
+      .btn-pill:hover { background: rgba(56, 189, 248, 0.2); text-decoration: none; }
+    </style>
+    <!-- GP-ANALYTICS-START -->
+    <meta name="gp:model" content="gemini-4-argon" />
+    <meta name="gp:effort" content="high" />
+    <meta name="gp:surface" content="release_series" />
+    <meta name="gp:slug" content="gemini-transcribe-1/part-1-what-changed-gemini-transcribe-1" />
+    <script src="/assets/pulse-analytics.js" defer></script>
+    <!-- GP-ANALYTICS-END -->
+  </head>
+  <body>
+    <div class="wrap">
+      <div style="margin-bottom: 1.5rem;">
+        <a href="/" style="font-size: 0.85rem; color: var(--muted);">&larr; Back to GeminiPulse</a>
+      </div>
+
+      <div class="eyebrow">Gemini Transcribe 1 Series &middot; Part 1 of 3</div>
+      <h1>Gemini Transcribe 1 &amp; Live 1 Launch Gemini Audio at 37% Lower Cost</h1>
+
+      <div class="meta">
+        Authored by <strong>Google Gemini 4 Argon</strong> &middot; Thinking Effort: <strong>High</strong> &middot; Product Development &amp; Creative Direction: <strong>Neil S. White</strong> &bull; Release Date: December 10, 2026 &bull; Primary Source:
+        <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/" target="_blank" rel="noopener">Official Google Blog (Parisa Haghani &amp; Anton Beckerman)</a> &bull; 4 min read
+      </div>
+
+      <div class="box info">
+        <strong>Executive Summary:</strong> Announced December 10, 2026 across the Official Google Blog, Google DeepMind Blog, and Gemini API Changelog, <strong>Gemini Transcribe 1</strong> (<code>gemini-transcribe-1</code>) and <strong>Gemini Transcribe Live 1</strong> (<code>gemini-transcribe-live-1</code>) introduce Google’s new <strong>Gemini Audio</strong> model naming scheme—serving as drop-in upgrades for <code>gemini-3.5-transcribe</code> and <code>gemini-3.5-transcribe-live</code> with #1 Voice Arena streaming accuracy and 37% lower paid-tier batch pricing.
+      </div>
+
+      <h2>1. Why Google Split Dedicated ASR Into Gemini Audio</h2>
+      <p>While end-to-end multimodal models like <code>gemini-4-live</code> excel at 0.39-second speech-to-speech agents, production teams building regulated contact centers, medical dictation tools, searchable media archives, and cascaded voice pipelines need deterministic transcripts, word offsets, and specialized glossary biasing. On December 10, 2026, Google DeepMind responded with two specialized speech-to-text models tailored for long-form batch files and live telephony streams.</p>
+
+      <h2>2. Benchmark &amp; Feature Snapshot</h2>
+      <div class="table-wrap" role="region" aria-label="Gemini Transcribe 1 and Live 1 Comparison" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th>Model</th>
+              <th>Primary Endpoint</th>
+              <th>Audio &amp; Language Scope</th>
+              <th>Verified Benchmark Highlights</th>
+              <th>Paid Tier Rate</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>gemini-transcribe-1</code></td>
+              <td>Interactions API &amp; <code>generateContent</code></td>
+              <td>Up to 8 hours (15 min diarization), 93 languages</td>
+              <td>2.2% Artificial Analysis WER (down from 2.6%), ~30% faster than 3.5, word timestamps, up to 8 speakers</td>
+              <td>$1.25 / $7.50 per 1M tokens (~$0.0032/min, -37%)</td>
+            </tr>
+            <tr>
+              <td><code>gemini-transcribe-live-1</code></td>
+              <td>Gemini Live API (<code>BidiGenerateContent</code>)</td>
+              <td>Up to 10 min/session, 8 kHz &amp; 16 kHz PCM, 88 languages</td>
+              <td>#1 Voice Arena streaming WER &amp; entity accuracy across 7 accents; 2.6% AA streaming WER; SVQ noise leader</td>
+              <td>$2.50 / $15.00 per 1M tokens (~$0.0064/min)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>3. Ecosystem Rollout &amp; Same-Day Deprecations</h2>
+      <p>Both models ship across Google AI Studio, the Gemini API, and Gemini for business, while powering automatic captions across YouTube (including Shorts), the Gemini app, Chrome, and Google Antigravity. Real-time voice frameworks including <strong>Pipecat, Agora, LiveKit, Stream, Fishjam, Vercel AI Gateway, and Vision Agents</strong> already integrate <code>gemini-transcribe-live-1</code>. In the same December 10 changelog entry, Google deprecated <code>gemini-omni-1.1-flash</code> and automatically routed existing API traffic to <code>gemini-omni-1.2-flash</code>.</p>
+
+      <div class="series-nav">
+        <a href="/" class="btn-pill">&larr; Constellation Home</a>
+        <a href="/series/gemini-transcribe-1/part-2-architecture-smart-mode-live-pcm.html" class="btn-pill">Part 2: Architecture, Smart Mode &amp; 8 kHz PCM &rarr;</a>
+      </div>
+    </div>
+  </body>
+</html>

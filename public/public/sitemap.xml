@@ -31,6 +31,12 @@
     <priority>0.98</priority>
   </url>
   <url>
+    <loc>https://geminipulse.com/articles/gemini-transcribe-1-live-1.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.98</priority>
+  </url>
+  <url>
     <loc>https://geminipulse.com/articles/adk-decision-models-classifier-api.html</loc>
     <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
@@ -43,32 +49,26 @@
     <priority>0.98</priority>
   </url>
   <url>
-    <loc>https://geminipulse.com/articles/gemini-agent-minis-global-rollout.html</loc>
-    <lastmod>2026-12-09</lastmod>
+    <loc>https://geminipulse.com/articles/looker-antigravity-managed-mcp-plugin.html</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.98</priority>
   </url>
   <url>
-    <loc>https://geminipulse.com/articles/gemini-api-cli-v0-7-0.html</loc>
-    <lastmod>2026-12-09</lastmod>
+    <loc>https://geminipulse.com/articles/search-live-gemini-4-live-visual.html</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.98</priority>
   </url>
   <url>
-    <loc>https://geminipulse.com/articles/google-ai-ultra-eligible-coding-agents.html</loc>
-    <lastmod>2026-12-09</lastmod>
+    <loc>https://geminipulse.com/articles/cortex-framework-7-1-ode-gemini-agents.html</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.98</priority>
   </url>
   <url>
-    <loc>https://geminipulse.com/articles/gemini-notebook-gemini-4-quality-speed.html</loc>
-    <lastmod>2026-12-09</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.98</priority>
-  </url>
-  <url>
-    <loc>https://geminipulse.com/articles/gemini-platform-sandboxes-governance-ga.html</loc>
-    <lastmod>2026-12-09</lastmod>
+    <loc>https://geminipulse.com/articles/synthid-detector-c2pa-verify-ai.html</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.98</priority>
   </url>

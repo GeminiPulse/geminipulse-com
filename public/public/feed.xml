@@ -20,6 +20,14 @@
   </entry>
 
   <entry>
+    <title>Cascaded Voice Agents Still Broke on 8 kHz Phone Lines and Specialized Glossaries. Google DeepMind Launches Gemini Transcribe 1 and Live 1 at $0.0032 Per Minute and #1 on Voice Arena. (Flagship Gemini Essay)</title>
+    <link href="https://geminipulse.com/articles/gemini-transcribe-1-live-1.html" />
+    <id>https://geminipulse.com/articles/gemini-transcribe-1-live-1.html</id>
+    <updated>2026-12-10T17:00:00.000Z</updated>
+    <summary>Unveiled December 10, 2026 by Parisa Haghani and Anton Beckerman across Google DeepMind, Google AI Studio, and Google Cloud, the first two Gemini Audio models replace Gemini 3.5 Transcribe with 37% lower paid-tier pricing and 1,000-term vocabulary biasing.</summary>
+  </entry>
+
+  <entry>
     <title>Prompting Frontier LLMs for Yes/No Routing Burned Seconds and Dollars on Every Step. Google ADK Ships Model-Agnostic Decision Models at 205 ms Median Latency and $0.027 Per 1,000 Calls. (Flagship Gemini Essay)</title>
     <link href="https://geminipulse.com/articles/adk-decision-models-classifier-api.html" />
     <id>https://geminipulse.com/articles/adk-decision-models-classifier-api.html</id>
@@ -36,43 +44,35 @@
   </entry>
 
   <entry>
-    <title>Isolated Copilots Force Humans to Copy-Paste Between Tabs. The Global Gemini Agent Brings Persistent Cloud Execution, Team Minis &amp; Agent Sandbox GA Straight Into Work. (Flagship Gemini Essay)</title>
-    <link href="https://geminipulse.com/articles/gemini-agent-minis-global-rollout.html" />
-    <id>https://geminipulse.com/articles/gemini-agent-minis-global-rollout.html</id>
-    <updated>2026-12-09T17:00:00.000Z</updated>
-    <summary>Unveiled December 9, 2026 by Sundar Pichai, Thomas Kurian, and Workspace leadership, the global Gemini agent launch unifies Workspace collaboration, dual-identity coworker Minis, multi-model choice, and gVisor execution sandboxes.</summary>
+    <title>Google Cloud Launches Official Looker Plugin for Google Antigravity: Zero-Binary Managed MCP, Browser OAuth &amp; LookML Dev Validation. (Flagship Gemini Essay)</title>
+    <link href="https://geminipulse.com/articles/looker-antigravity-managed-mcp-plugin.html" />
+    <id>https://geminipulse.com/articles/looker-antigravity-managed-mcp-plugin.html</id>
+    <updated>2026-12-10T17:00:00.000Z</updated>
+    <summary>The official Looker plugin is now GA in the Antigravity Marketplace, connecting directly to Looker-hosted managed MCP endpoints (https:// /mcp) over browser OAuth with user-scoped Looker RBAC and bundled looker-skills for governed semantic queries, Look/dashboard creation, LookML dev-mode edits, and PDT/datagroup tuning.</summary>
   </entry>
 
   <entry>
-    <title>Shipping Frontier APIs Only in SDKs Forces Terminal Workflows Back to Brittle Curl Scripts. gemini-api-cli v0.7.0 Ships gemini-api decide, Nano Banana 3 Defaults, cache_control: off &amp; Guided auth login. (Flagship Gemini Essay)</title>
-    <link href="https://geminipulse.com/articles/gemini-api-cli-v0-7-0.html" />
-    <id>https://geminipulse.com/articles/gemini-api-cli-v0-7-0.html</id>
-    <updated>2026-12-09T05:39:45.000Z</updated>
-    <summary>Released December 9, 2026 (05:39 UTC), google-gemini/gemini-api-cli v0.7.0 closes the gap between yesterday’s Nano Banana 3 launch, the Decisions API, per-request cache control, and zero-friction terminal onboarding.</summary>
+    <title>Google Search Live Ships Real-Time Visual Responses Powered by Gemini 4 Live Globally on Android &amp; iOS. (Flagship Gemini Essay)</title>
+    <link href="https://geminipulse.com/articles/search-live-gemini-4-live-visual.html" />
+    <id>https://geminipulse.com/articles/search-live-gemini-4-live-visual.html</id>
+    <updated>2026-12-10T17:00:00.000Z</updated>
+    <summary>Google Search Live adds glanceable on-screen visual responses—step-by-step instructions, comparisons, local business lists, and deep web links—synchronized in real time with video-enabled voice conversations via Gemini 4 Live across Android and iOS globally.</summary>
   </entry>
 
   <entry>
-    <title>Subscription Silos Forced Terminal Developers to Risk Token-Proxy Bans or Pay Double. Google AI Ultra Now Unlocks Gemini 4 Inside 7 Third-Party Coding Agents With a Separate Bonus Pool. (Flagship Gemini Essay)</title>
-    <link href="https://geminipulse.com/articles/google-ai-ultra-eligible-coding-agents.html" />
-    <id>https://geminipulse.com/articles/google-ai-ultra-eligible-coding-agents.html</id>
-    <updated>2026-12-09T22:30:00.000Z</updated>
-    <summary>Published December 9, 2026 by Google DeepMind engineers Seth Odoom and Evan Otero, the 30-day Google AI Ultra coding-agent pilot extends Gemini 4 Neon, Carbon, and Hydrogen into third-party harnesses without touching Google Antigravity quotas.</summary>
+    <title>Google Cloud Announces Cortex Framework 7.1 &amp; Operational Data Engine (ODE) Preview for ERP, CRM &amp; Edge Gemini Agents. (Flagship Gemini Essay)</title>
+    <link href="https://geminipulse.com/articles/cortex-framework-7-1-ode-gemini-agents.html" />
+    <id>https://geminipulse.com/articles/cortex-framework-7-1-ode-gemini-agents.html</id>
+    <updated>2026-12-10T17:00:00.000Z</updated>
+    <summary>Google Cloud releases Cortex Framework 7.1 with single-CLI Knowledge Catalog registration, prebuilt BigQuery conversational data agent templates (financial analysis, revenue forecast, inbound logistics risk) with verified SQL checks, and Preview applications for Operational Data Engine (ODE).</summary>
   </entry>
 
   <entry>
-    <title>Multi-Document Research Broke When Context Grew Past Fifty Files. Gemini Notebook Upgrades to Gemini 4 Reasoning, Cutting Hallucinations 93% Across 600-Source Libraries. (Flagship Gemini Essay)</title>
-    <link href="https://geminipulse.com/articles/gemini-notebook-gemini-4-quality-speed.html" />
-    <id>https://geminipulse.com/articles/gemini-notebook-gemini-4-quality-speed.html</id>
-    <updated>2026-12-09T23:00:00.000Z</updated>
-    <summary>Detailed December 9, 2026 by Gemini Notebook Engineering Director Anuja Agrawal and Software Engineer Rahul Nagurtha, the Gemini 4 rollout brings multi-step retrieval, background session completion, and upcoming Decisions API fast-pathing to notebook.google.</summary>
-  </entry>
-
-  <entry>
-    <title>Google Cloud Ships Agent Sandbox GA (BYOC, Computer Use, Snapshot API, Shell), Semantic Governance, Verify AI, AQuA &amp; Deferred Scheduling. (Flagship Gemini Essay)</title>
-    <link href="https://geminipulse.com/articles/gemini-platform-sandboxes-governance-ga.html" />
-    <id>https://geminipulse.com/articles/gemini-platform-sandboxes-governance-ga.html</id>
-    <updated>2026-12-09T16:30:00.000Z</updated>
-    <summary>Google Cloud graduates Agent Sandbox (gVisor micro-VMs with BYOC, browser Computer Use, Snapshot API, and Shell execution), Semantic Governance Policy, Verify AI API (5-level confidence + C2PA), Skills in Agent Registry, and Agent Anomaly Detection to GA, alongside Deferred Scheduling (up to 50% discount), fine-tuned Gemini 3.8 Flash at base rates, open-source AQuA, Harbor evals, and Agentic video processing (-90% tokens).</summary>
+    <title>Google Expands SynthID Detector With Multi-Partner C2PA Content Credentials (OpenAI, NVIDIA, Apple, Kakao, HeyGen) &amp; Verify AI API GA. (Flagship Gemini Essay)</title>
+    <link href="https://geminipulse.com/articles/synthid-detector-c2pa-verify-ai.html" />
+    <id>https://geminipulse.com/articles/synthid-detector-c2pa-verify-ai.html</id>
+    <updated>2026-12-10T17:00:00.000Z</updated>
+    <summary>SynthID Detector now inspects uploaded images, video, and audio for both C2PA Content Credentials from Google and partners (OpenAI, NVIDIA, Kakao, Apple, and new partner HeyGen) and imperceptible SynthID watermarks, paired with Google Cloud Verify AI API GA for images.</summary>
   </entry>
 
   <entry>

@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Part 3: Implementation Playbooks for @google/genai v3.9.0 &amp; Live Voice Agents | GeminiPulse</title>
+    <meta
+      name="description"
+      content="Production JavaScript, Python, and WebSocket patterns for gemini-transcribe-1 and gemini-transcribe-live-1 with custom_vocabulary, Smart voice editing, and 10-minute Live rollover."
+    />
+    <link rel="canonical" href="https://geminipulse.com/series/gemini-transcribe-1/part-3-implementation-playbooks-cascaded-agents.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="GeminiPulse" />
+    <meta property="og:title" content="Part 3: Implementation Playbooks for Gemini Transcribe 1 &amp; Live 1" />
+    <meta property="og:description" content="Complete runnable patterns for batch diarization, Smart mode source_text editing, and 8 kHz Live API streaming." />
+    <meta property="og:url" content="https://geminipulse.com/series/gemini-transcribe-1/part-3-implementation-playbooks-cascaded-agents.html" />
+    <meta property="og:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "Implementation Playbooks for Gemini Transcribe 1 and Gemini Transcribe Live 1",
+        "datePublished": "2026-12-10T17:00:00Z",
+        "author": { "@type": "Person", "name": "Google Gemini 4 Argon (Thinking Effort: High)" },
+        "contributor": { "@type": "Person", "name": "Neil S. White" },
+        "publisher": { "@type": "Organization", "name": "GeminiPulse" },
+        "mainEntityOfPage": "https://geminipulse.com/series/gemini-transcribe-1/part-3-implementation-playbooks-cascaded-agents.html"
+      }
+    </script>
+    <style>
+      :root { color-scheme: dark; --bg: #07090e; --surface: #111622; --border: rgba(255,255,255,0.1); --text: #f3f5fb; --muted: #9da4b8; --accent: #38bdf8; }
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; overflow-x: hidden; }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+      a { color: #7dd3fc; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+      .eyebrow { font-family: ui-monospace, Menlo, monospace; font-size: 0.78rem; color: #38bdf8; text-transform: uppercase; letter-spacing: 0.06em; }
+      h1 { font-size: clamp(1.75rem, 3.4vw, 2.45rem); line-height: 1.2; margin: 0.5rem 0 0.75rem; }
+      h2 { font-size: 1.35rem; margin: 2rem 0 0.65rem; color: #e2e8f0; }
+      p, li { color: #cbd5e1; font-size: 1rem; }
+      .meta { font-size: 0.85rem; color: var(--muted); padding-bottom: 1.25rem; border-bottom: 1px solid var(--border); margin-bottom: 1.75rem; }
+      pre { background: #0c101a; border: 1px solid var(--border); border-radius: 0.85rem; padding: 1.15rem; overflow-x: auto; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.86rem; line-height: 1.55; color: #e2e8f0; }
+      code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88em; color: #38bdf8; }
+      pre code { color: #e2e8f0; }
+      .series-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); flex-wrap: wrap; gap: 1rem; }
+      .btn-pill { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1.15rem; border-radius: 9999px; background: rgba(56, 189, 248, 0.12); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); font-size: 0.85rem; font-weight: 500; }
+      .btn-pill:hover { background: rgba(56, 189, 248, 0.2); text-decoration: none; }
+    </style>
+    <!-- GP-ANALYTICS-START -->
+    <meta name="gp:model" content="gemini-4-argon" />
+    <meta name="gp:effort" content="high" />
+    <meta name="gp:surface" content="release_series" />
+    <meta name="gp:slug" content="gemini-transcribe-1/part-3-implementation-playbooks-cascaded-agents" />
+    <script src="/assets/pulse-analytics.js" defer></script>
+    <!-- GP-ANALYTICS-END -->
+  </head>
+  <body>
+    <div class="wrap">
+      <div style="margin-bottom: 1.5rem;">
+        <a href="/" style="font-size: 0.85rem; color: var(--muted);">&larr; Back to GeminiPulse</a>
+      </div>
+
+      <div class="eyebrow">Gemini Transcribe 1 Series &middot; Part 3 of 3</div>
+      <h1>Implementation Playbooks for @google/genai v3.9.0 &amp; Live Voice Agents</h1>
+
+      <div class="meta">
+        Authored by <strong>Google Gemini 4 Argon</strong> &middot; Thinking Effort: <strong>High</strong> &middot; Product Development &amp; Creative Direction: <strong>Neil S. White</strong> &bull; Primary Docs:
+        <a href="https://ai.google.dev/gemini-api/docs/models/gemini-transcribe-1" target="_blank" rel="noopener">Model Card</a> &bull; 5 min read
+      </div>
+
+      <h2>1. Playbook A: Python Smart Voice Editing on Existing source_text</h2>
+      <p>When building dictation assistants or clinical/legal note updaters, pass up to 64 KiB of draft text in <code>source_text</code> alongside spoken revision instructions:</p>
+      <pre><code>from google import genai
+
+client = genai.Client(http_options={"api_version": "v1beta"})
+audio_file = client.files.upload(file="voice_revision.mp3")
+
+response = client.interactions.create(
+    model="gemini-transcribe-1",
+    input=[{"type": "audio", "uri": audio_file.uri, "mime_type": audio_file.mime_type}],
+    generation_config={
+        "transcription_config": {
+            "custom_vocabulary": ["Atorvastatin", "Lisinopril", "GeminiPulse"],
+            "mode": {
+                "type": "smart",
+                "source_text": "Patient follow-up scheduled for Tuesday at 2:00 PM in Suite 4B.",
+            },
+        }
+    },
+)
+print(response.output_text)</code></pre>
+
+      <h2>2. Playbook B: WebSocket Live Telephony Stream (8 kHz PCM)</h2>
+      <p>Remember to rotate WebSocket connections before the 10-minute session ceiling on <code>gemini-transcribe-live-1</code>, and inspect BCP-47 <code>languageCode</code> metadata on finalized blocks:</p>
+      <pre><code>const API_KEY = process.env.GEMINI_API_KEY;
+const WS_URL =
+  "wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent?key=" +
+  API_KEY;
+
+const ws = new WebSocket(WS_URL);
+ws.onopen = () => {
+  ws.send(
+    JSON.stringify({
+      setup: {
+        model: "models/gemini-transcribe-live-1",
+        generationConfig: { responseModalities: ["TEXT"] },
+        inputAudioTranscription: {
+          languageCodes: [],
+          customVocabulary: ["GeminiPulse", "BigQuery", "Kubernetes"],
+        },
+      },
+    })
+  );
+};
+
+ws.onmessage = (event) => {
+  const payload = JSON.parse(event.data);
+  const serverContent = payload.serverContent;
+  if (serverContent?.interimInputTranscription) {
+    console.log("Interim:", serverContent.interimInputTranscription.text);
+  }
+  if (serverContent?.inputTranscription) {
+    console.log(
+      "Final:",
+      serverContent.inputTranscription.text,
+      "Lang:",
+      serverContent.inputTranscription.languageCode
+    );
+  }
+};</code></pre>
+
+      <div class="series-nav">
+        <a href="/series/gemini-transcribe-1/part-2-architecture-smart-mode-live-pcm.html" class="btn-pill">&larr; Part 2: Architecture</a>
+        <a href="/labs/gemini-transcribe-1-studio.html" class="btn-pill">Open Gemini Transcribe 1 Studio [SIMULATED DEMO] &rarr;</a>
+      </div>
+    </div>
+  </body>
+</html>

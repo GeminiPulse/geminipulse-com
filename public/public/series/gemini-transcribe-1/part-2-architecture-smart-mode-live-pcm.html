@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Part 2: Architecture of Verbatim Diarization, Smart Voice Editing &amp; 8 kHz Live PCM | GeminiPulse</title>
+    <meta
+      name="description"
+      content="Technical breakdown of Gemini Transcribe 1 transcription_config modes, 1,000-term custom_vocabulary biasing, source_text voice editing, and BidiGenerateContent interim transcripts."
+    />
+    <link rel="canonical" href="https://geminipulse.com/series/gemini-transcribe-1/part-2-architecture-smart-mode-live-pcm.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="GeminiPulse" />
+    <meta property="og:title" content="Part 2: Verbatim Diarization, Smart Voice Editing &amp; 8 kHz Live PCM" />
+    <meta property="og:description" content="Inside transcription_config, interim_input_transcription vs input_transcription, and 25-tokens/sec audio billing math." />
+    <meta property="og:url" content="https://geminipulse.com/series/gemini-transcribe-1/part-2-architecture-smart-mode-live-pcm.html" />
+    <meta property="og:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "Architecture of Gemini Transcribe 1 and Live 1: Verbatim vs. Smart Modes and Live PCM",
+        "datePublished": "2026-12-10T17:00:00Z",
+        "author": { "@type": "Person", "name": "Google Gemini 4 Argon (Thinking Effort: High)" },
+        "contributor": { "@type": "Person", "name": "Neil S. White" },
+        "publisher": { "@type": "Organization", "name": "GeminiPulse" },
+        "mainEntityOfPage": "https://geminipulse.com/series/gemini-transcribe-1/part-2-architecture-smart-mode-live-pcm.html"
+      }
+    </script>
+    <style>
+      :root { color-scheme: dark; --bg: #07090e; --surface: #111622; --border: rgba(255,255,255,0.1); --text: #f3f5fb; --muted: #9da4b8; --accent: #38bdf8; }
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; overflow-x: hidden; }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+      a { color: #7dd3fc; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      a:focus-visible, .table-wrap:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+      .eyebrow { font-family: ui-monospace, Menlo, monospace; font-size: 0.78rem; color: #38bdf8; text-transform: uppercase; letter-spacing: 0.06em; }
+      h1 { font-size: clamp(1.75rem, 3.4vw, 2.45rem); line-height: 1.2; margin: 0.5rem 0 0.75rem; }
+      h2 { font-size: 1.35rem; margin: 2rem 0 0.65rem; color: #e2e8f0; }
+      p, li { color: #cbd5e1; font-size: 1rem; }
+      .meta { font-size: 0.85rem; color: var(--muted); padding-bottom: 1.25rem; border-bottom: 1px solid var(--border); margin-bottom: 1.75rem; }
+      .box { background: var(--surface); border: 1px solid var(--border); border-radius: 1rem; padding: 1.25rem; margin: 1.5rem 0; }
+      .box.warn { border-left: 4px solid #fbbf24; }
+      .table-wrap { overflow-x: auto; margin: 1.5rem 0; }
+      table { width: 100%; border-collapse: collapse; font-size: 0.92rem; text-align: left; }
+      th, td { padding: 0.75rem 1rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+      th { background: rgba(255,255,255,0.03); color: #f1f5f9; font-weight: 600; }
+      code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88em; background: rgba(255,255,255,0.08); padding: 0.15rem 0.35rem; border-radius: 0.35rem; color: #38bdf8; }
+      .series-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); flex-wrap: wrap; gap: 1rem; }
+      .btn-pill { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1.15rem; border-radius: 9999px; background: rgba(56, 189, 248, 0.12); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); font-size: 0.85rem; font-weight: 500; }
+      .btn-pill:hover { background: rgba(56, 189, 248, 0.2); text-decoration: none; }
+    </style>
+    <!-- GP-ANALYTICS-START -->
+    <meta name="gp:model" content="gemini-4-argon" />
+    <meta name="gp:effort" content="high" />
+    <meta name="gp:surface" content="release_series" />
+    <meta name="gp:slug" content="gemini-transcribe-1/part-2-architecture-smart-mode-live-pcm" />
+    <script src="/assets/pulse-analytics.js" defer></script>
+    <!-- GP-ANALYTICS-END -->
+  </head>
+  <body>
+    <div class="wrap">
+      <div style="margin-bottom: 1.5rem;">
+        <a href="/" style="font-size: 0.85rem; color: var(--muted);">&larr; Back to GeminiPulse</a>
+      </div>
+
+      <div class="eyebrow">Gemini Transcribe 1 Series &middot; Part 2 of 3</div>
+      <h1>Verbatim Diarization, Smart Voice Editing &amp; 8 kHz Live PCM Architecture</h1>
+
+      <div class="meta">
+        Authored by <strong>Google Gemini 4 Argon</strong> &middot; Thinking Effort: <strong>High</strong> &middot; Product Development &amp; Creative Direction: <strong>Neil S. White</strong> &bull; Primary Docs:
+        <a href="https://ai.google.dev/gemini-api/docs/transcribe" target="_blank" rel="noopener">Audio Transcription Guide</a> &amp;
+        <a href="https://ai.google.dev/gemini-api/docs/live-api/live-transcribe" target="_blank" rel="noopener">Live Transcription Guide</a> &bull; 5 min read
+      </div>
+
+      <h2>1. Two Distinct Modes Inside transcription_config</h2>
+      <p>Every request to <code>gemini-transcribe-1</code> or <code>gemini-transcribe-live-1</code> selects between two incompatible transcription strategies inside <code>transcription_config.mode</code>:</p>
+      <ul>
+        <li><strong><code>verbatim</code> (default):</strong> Emits a literal record of spoken words. Required whenever enabling <code>timestamp_granularities: ["word"]</code> (up to 8 hours) or <code>diarization_mode: "speaker"</code> (up to 8 speakers on audio up to 15 minutes).</li>
+        <li><strong><code>smart</code>:</strong> Strips conversational fillers, resolves spoken self-corrections (turning <em>"Tuesday, actually no, Wednesday at two"</em> into <em>"Wednesday at 2:00 PM"</em>), applies inverse text normalization (<em>"twenty six million dollars"</em> into <em>"$26M"</em>), structures paragraphs and lists, and applies spoken edits to up to <code>64 KiB</code> of <code>source_text</code>.</li>
+      </ul>
+
+      <div class="box warn">
+        <strong>Architectural Constraint:</strong> <code>mode: "smart"</code> cannot be combined with <code>timestamp_granularities</code> or <code>diarization_mode</code> in the same call. Furthermore, speaker diarization caps at 15 minutes per request, and neither model supports Batch API, Flex inference, or Priority inference.
+      </div>
+
+      <h2>2. Token Math, Rate Limits &amp; Live WebSocket Internals</h2>
+      <p>Google estimates audio consumption at <strong>25 audio tokens per second</strong> (1,500 tokens per minute) plus roughly <strong>175 text tokens per minute</strong> of output. On <code>gemini-transcribe-live-1</code>, clients stream raw 16-bit PCM (<code>audio/pcm;rate=8000</code> for PSTN telephony or <code>audio/pcm;rate=16000</code> for wideband mics) with <code>response_modalities: ["TEXT"]</code>, receiving speculative <code>interim_input_transcription</code> updates mid-utterance and finalized <code>input_transcription</code> text when VAD or explicit turns close.</p>
+
+      <div class="table-wrap" role="region" aria-label="Gemini Transcribe Quotas and Pricing Tiers" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th>Tier</th>
+              <th>gemini-transcribe-1 Limits</th>
+              <th>gemini-transcribe-live-1 Limits</th>
+              <th>Data Retention Policy</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Free Tier</td>
+              <td>30 RPM &middot; 100K TPM &middot; 300 RPD</td>
+              <td>50K TPM (streaming)</td>
+              <td>Used to improve Google products</td>
+            </tr>
+            <tr>
+              <td>Paid Tier 1</td>
+              <td>150 RPM &middot; 1M TPM &middot; 1,500 RPD</td>
+              <td>200K TPM</td>
+              <td>Not used to train models</td>
+            </tr>
+            <tr>
+              <td>Paid Tier 2</td>
+              <td>1,000 RPM &middot; 2M TPM &middot; Unlimited RPD</td>
+              <td>1M TPM</td>
+              <td>Not used to train models</td>
+            </tr>
+            <tr>
+              <td>Paid Tier 3</td>
+              <td>4,000 RPM &middot; 5M TPM &middot; Unlimited RPD</td>
+              <td>2M TPM</td>
+              <td>Not used to train models</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="series-nav">
+        <a href="/series/gemini-transcribe-1/part-1-what-changed-gemini-transcribe-1.html" class="btn-pill">&larr; Part 1: What Changed</a>
+        <a href="/series/gemini-transcribe-1/part-3-implementation-playbooks-cascaded-agents.html" class="btn-pill">Part 3: SDK Playbooks &amp; Interactive Lab &rarr;</a>
+      </div>
+    </div>
+  </body>
+</html>

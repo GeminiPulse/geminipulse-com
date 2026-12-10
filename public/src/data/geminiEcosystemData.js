@@ -24,6 +24,115 @@ export const PULSE_INTELLIGENCE_FEED = [
     labLabel: 'Neon Studio [DEMO] →',
   },
   {
+    id: 'pulse-gemini-transcribe-1-live-1',
+    title: 'Google DeepMind Launches Gemini Transcribe 1 & Gemini Transcribe Live 1: 8-Hour Batch ASR, 8 kHz Telephony & 1,000-Term Biasing at 37% Lower Cost',
+    tldr: 'Announced December 10, 2026 (17:00 UTC): Google DeepMind introduces the new Gemini Audio naming system with Gemini Transcribe 1 (up to 8-hour pre-recorded audio, 93 languages, word timestamps, 8-speaker diarization, Smart mode voice editing, 2.2% Artificial Analysis WER at $0.0032/min—37% cheaper) and Gemini Transcribe Live 1 (#1 Voice Arena streaming WER & entity accuracy, 8 kHz/16 kHz PCM, 88 languages, 1,000-term custom vocabulary).',
+    summary:
+      'Announced December 10, 2026 (17:00 UTC) on the Official Google Blog, Google DeepMind Blog, and Gemini API Release Notes (Parisa Haghani & Anton Beckerman): debuts Google’s Gemini Audio naming tier with drop-in upgrades from gemini-3.5-transcribe and gemini-3.5-transcribe-live. Gemini Transcribe 1 (gemini-transcribe-1) handles pre-recorded files up to 8 hours in a single Interactions API v1beta or generateContent request (~30% faster, 1,048,576 input / 262,144 output tokens), supports 93 languages with automatic language detection and code-switching, provides word-level timestamps up to 8 hours, separates up to 8 speakers on recordings up to 15 minutes, accepts up to 1,000 custom_vocabulary terms, and adds Smart transcription (disfluency removal, inline self-corrections, inverse text normalization, and source_text voice editing up to 64 KiB) at $1.25 audio input / $7.50 text output per 1M tokens (~$0.0032/min blended, 37% below gemini-3.5-transcribe). Gemini Transcribe Live 1 (gemini-transcribe-live-1) streams 8 kHz and 16 kHz raw 16-bit PCM over Gemini Live API WebSockets (up to 10-minute sessions, 88 languages, 1,000-term biasing, interim_input_transcription + input_transcription) at $2.50 / $15.00 per 1M tokens (~$0.0064/min blended), ranking #1 on Voice Arena for streaming WER and entity accuracy across 7 accents, 2.6% streaming WER (#3) on Artificial Analysis, and leading SVQ noisy streaming benchmarks—integrating with Pipecat, Agora, LiveKit, Stream, Fishjam, Vercel AI Gateway, Vision Agents, YouTube captions, Chrome, and Antigravity. Same-day Gemini API changelog also deprecates gemini-omni-1.1-flash with automatic routing to gemini-omni-1.2-flash.',
+    category: 'Gemini Models & Benchmarks',
+    tag: 'Gemini Audio Launch',
+    modelBadge: 'Gemini Transcribe 1',
+    impactScore: '9.8 / 10',
+    date: '2026-12-10T17:00:00Z',
+    sourceLabel: 'Official Google Blog, DeepMind & Gemini API Docs (Dec 10, 2026)',
+    sourceUrl: 'https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/',
+    groundedBy: 'Official Google Blog, Google DeepMind Blog & ai.google.dev Changelog (2026-12-10T17:00:00Z)',
+    seriesUrl: '/series/gemini-transcribe-1/part-1-what-changed-gemini-transcribe-1.html',
+    seriesLabel: '3-Part Series →',
+    labUrl: '/labs/gemini-transcribe-1-studio.html',
+    labLabel: 'Transcribe Studio [DEMO] →',
+  },
+  {
+    id: 'pulse-looker-antigravity-managed-mcp-plugin',
+    title: 'Google Cloud Launches Official Looker Plugin for Google Antigravity: Zero-Binary Managed MCP, Browser OAuth & LookML Dev Validation',
+    tldr: 'Published December 10, 2026 (17:00 UTC): The official Looker plugin is now GA in the Antigravity Marketplace, connecting directly to Looker-hosted managed MCP endpoints (https://<looker-domain>/mcp) over browser OAuth with user-scoped Looker RBAC and bundled looker-skills for governed semantic queries, Look/dashboard creation, LookML dev-mode edits, and PDT/datagroup tuning.',
+    summary:
+      'Published December 10, 2026 (17:00 UTC) on the Google Cloud Business Intelligence Blog by Mike DeAngelo and Minhaz Kazi: makes the Looker plugin generally available in the Antigravity Marketplace (Customizations > Plugins or /plugin). Eliminates downloading local MCP server binaries or managing static Client ID/Secret files by pairing Looker-hosted HTTPS MCP endpoints (/mcp) with browser OAuth (redirect_uri https://antigravity.google/oauth-callback) so every query and LookML edit runs strictly under the signed-in user’s Looker roles and row-level permissions. Bundles open-source looker-skills (including looker-performance-optimizer) across five workflows: governed semantic exploration, running/creating Looks and dashboards, dev-mode LookML authoring and data-test validation, slow Explore/join/datagroup/PDT optimization, and MCP instance pulse checks.',
+    category: 'Antigravity App & CLI',
+    tag: 'Antigravity Marketplace GA',
+    modelBadge: 'Looker + Antigravity',
+    impactScore: '9.3 / 10',
+    date: '2026-12-10T17:00:00Z',
+    sourceLabel: 'Google Cloud BI Blog: Build & Query Looker From Antigravity (Dec 10, 2026)',
+    sourceUrl: 'https://cloud.google.com/blog/products/business-intelligence/build-and-query-looker-from-antigravity-with-new-plugin/',
+    groundedBy: 'Official Google Cloud Business Intelligence Blog (2026-12-10T17:00:00Z) — Mike DeAngelo & Minhaz Kazi',
+  },
+  {
+    id: 'pulse-search-live-gemini-4-live-visual',
+    title: 'Google Search Live Ships Real-Time Visual Responses Powered by Gemini 4 Live Globally on Android & iOS',
+    tldr: 'Published December 10, 2026 (17:00 UTC): Google Search Live adds glanceable on-screen visual responses—step-by-step instructions, comparisons, local business lists, and deep web links—synchronized in real time with video-enabled voice conversations via Gemini 4 Live across Android and iOS globally.',
+    summary:
+      'Published December 10, 2026 (17:00 UTC) on the Official Google Blog by Search Product Manager Tejas Mehta: upgrades Search Live in the Google app for Android and iOS using Gemini 4 Live so live voice-and-video conversations simultaneously render structured, glanceable on-screen text, step-by-step checklists, comparison panels, local store listings, and follow-up web links without interrupting spoken turn-taking.',
+    category: 'Gemini Models & Benchmarks',
+    tag: 'Search Live + Gemini 4',
+    modelBadge: 'Search Live Visuals',
+    impactScore: '9.2 / 10',
+    date: '2026-12-10T17:00:00Z',
+    sourceLabel: 'Official Google Blog: Search Live Visual Responses (Dec 10, 2026)',
+    sourceUrl: 'https://blog.google/products-and-platforms/products/search/search-live-visual-responses-gemini-4-live/',
+    groundedBy: 'Official Google Blog (2026-12-10T17:00:00Z) — Tejas Mehta',
+  },
+  {
+    id: 'pulse-cortex-framework-7-1-ode-gemini-agents',
+    title: 'Google Cloud Announces Cortex Framework 7.1 & Operational Data Engine (ODE) Preview for ERP, CRM & Edge Gemini Agents',
+    tldr: 'Published December 10, 2026 (17:00 UTC): Google Cloud releases Cortex Framework 7.1 with single-CLI Knowledge Catalog registration, prebuilt BigQuery conversational data agent templates (financial analysis, revenue forecast, inbound logistics risk) with verified SQL checks, and Preview applications for Operational Data Engine (ODE).',
+    summary:
+      'Published December 10, 2026 (17:00 UTC) on the Google Cloud Data Analytics Blog by Snehanshu Shah: launches Google Cloud Cortex Framework 7.1 and opens Preview signups for the Operational Data Engine (ODE) alongside Manufacturing Data Engine (MDE). Bridges fragmented SAP ERP, Salesforce CRM, and factory/warehouse edge telemetry into governed BigQuery data products registered via a single CLI command in Knowledge Catalog with business ownership and governance tags, plus configurable BigQuery conversational data agent templates for financial analysis, sales performance and revenue forecasting, and inbound logistics risk backed by verified SQL validation.',
+    category: 'Google Cloud & Enterprise',
+    tag: 'Cortex Framework 7.1',
+    modelBadge: 'Cortex 7.1 + ODE',
+    impactScore: '9.1 / 10',
+    date: '2026-12-10T17:00:00Z',
+    sourceLabel: 'Google Cloud Blog: Cortex Framework 7.1 & ODE (Dec 10, 2026)',
+    sourceUrl: 'https://cloud.google.com/blog/products/data-analytics/whats-new-with-cortex-framework-ground-gemini-agents-faster/',
+    groundedBy: 'Official Google Cloud Data Analytics Blog (2026-12-10T17:00:00Z) — Snehanshu Shah',
+  },
+  {
+    id: 'pulse-synthid-detector-c2pa-verify-ai',
+    title: 'Google Expands SynthID Detector With Multi-Partner C2PA Content Credentials (OpenAI, NVIDIA, Apple, Kakao, HeyGen) & Verify AI API GA',
+    tldr: 'Published December 10, 2026 (17:00 UTC): SynthID Detector now inspects uploaded images, video, and audio for both C2PA Content Credentials from Google and partners (OpenAI, NVIDIA, Kakao, Apple, and new partner HeyGen) and imperceptible SynthID watermarks, paired with Google Cloud Verify AI API GA for images.',
+    summary:
+      'Published December 10, 2026 (17:00 UTC) on the Official Google Blog: expands SynthID Detector so users can verify uploaded images, video, and audio in one portal against both Google SynthID imperceptible watermarks and C2PA Content Credentials from Google and ecosystem partners OpenAI, NVIDIA, Kakao, Apple, and newly added HeyGen, complementing the general availability of Google Cloud Verify AI API (:detectContent) for JPEG, PNG, and WebP provenance checks.',
+    category: 'Agentic Engineering & Security',
+    tag: 'Provenance & C2PA',
+    modelBadge: 'SynthID + C2PA',
+    impactScore: '9.0 / 10',
+    date: '2026-12-10T17:00:00Z',
+    sourceLabel: 'Official Google Blog: New Updates to SynthID Detector (Dec 10, 2026)',
+    sourceUrl: 'https://blog.google/innovation-and-ai/technology/ai/new-updates-to-synthid-detector/',
+    groundedBy: 'Official Google Blog (2026-12-10T17:00:00Z)',
+  },
+  {
+    id: 'pulse-gemini-app-connected-apps-70-plus',
+    title: 'Google Expands Gemini App Past 70 Connected Apps: any.do, ReadAI, GoDaddy, Hublocal, Realtor.com, Calm & Cost Plus Drugs',
+    tldr: 'Published December 10, 2026 (17:00 UTC): Surpassing 70 connected apps in Gemini, Google adds @mention integrations for any.do, ReadAI, GoDaddy, Hublocal, Realtor.com, Calm, and Cost Plus Drugs across productivity, SMB, real estate, and wellness, with Apple Health fitness insights coming soon.',
+    summary:
+      'Published December 10, 2026 (17:00 UTC) on the Official Google Blog by Gemini App Group Product Manager Mai Lowe and Google Workspace Updates: expands Gemini connected apps beyond 70 integrations via Settings or @mentions—adding any.do (calendars/to-dos), ReadAI (meeting recaps), GoDaddy (domain availability), Hublocal (storefront insights), Realtor.com (home search), Calm (mindfulness), and Cost Plus Drugs (medication pricing and local pharmacy comparison), while previewing upcoming Apple Health and fitness app integrations in Gemini and Search.',
+    category: 'Google Workspace & Gemini',
+    tag: 'Gemini Connected Apps',
+    modelBadge: '70+ Gemini Plugins',
+    impactScore: '8.9 / 10',
+    date: '2026-12-10T17:00:00Z',
+    sourceLabel: 'Official Google Blog: Connected Apps in Gemini (Dec 10, 2026)',
+    sourceUrl: 'https://blog.google/innovation-and-ai/products/gemini-app/connected-apps/',
+    groundedBy: 'Official Google Blog (2026-12-10T17:00:00Z) & Workspace Updates',
+  },
+  {
+    id: 'pulse-java-genai-v2-9-0-graalvm-agent-env',
+    title: 'Google Releases Java Gen AI SDK v2.9.0: GraalVM Native-Image Metadata, AgentEnvironment, cache_control & language_code',
+    tldr: 'Released December 10, 2026 (16:16 UTC): googleapis/java-genai v2.9.0 adds deterministic GraalVM native-image reflection metadata for SDK models, exposes Agent.environment/environment_id/AgentEnvironment, adds request-level cache_control (mode=off) on GenerateContentConfig and Interactions, adds language_code on AudioTranscription/WordInfo, and validates URL path params.',
+    summary:
+      'Published December 10, 2026 (16:16:21 UTC) on GitHub (googleapis/java-genai/releases/tag/v2.9.0): brings Java parity with JS/Python v3.9.0 by adding Agent.environment, Agent.environment_id, and AgentEnvironment, exposing cache_control on GenerateContentConfig and Interactions API (mode = off), adding BCP-47 language_code to AudioTranscription and WordInfo, generating deterministic GraalVM native-image metadata for SDK models (7f4baea), validating URL path parameters in request routing (745df17), and redacting sensitive fields in Java toString (b32addf).',
+    category: 'Gemini Developer CLIs & SDKs',
+    tag: 'SDK Milestone v2.9.0',
+    modelBadge: 'java-genai v2.9.0',
+    impactScore: '8.8 / 10',
+    date: '2026-12-10T16:16:21Z',
+    sourceLabel: 'GitHub Official Release: googleapis/java-genai v2.9.0 (Dec 10, 2026)',
+    sourceUrl: 'https://github.com/googleapis/java-genai/releases/tag/v2.9.0',
+    groundedBy: 'Official GitHub Release: googleapis/java-genai v2.9.0 (2026-12-10T16:16:21Z)',
+  },
+  {
     id: 'pulse-adk-decision-models-classifier-api',
     title: 'Google Cloud Ships Decision Models in ADK: Model-Agnostic Classifier API, ClassifierNode Routing & 205 ms Tool Gating',
     tldr: 'Published December 10, 2026 (09:00 UTC): Google Cloud introduces google.adk.labs.classifiers in Agent Development Kit (ADK Python v2.16.0+), replacing full LLM routing turns with single-forward-pass calibrated probabilities (Choice, Binary, Score) across Gemini Decision 1 (99.4% accuracy, 205 ms median, $0.027 per 1k calls—14x to 35x faster and up to 155x cheaper than LLMs), GPT-6 Luna, TypeSafe Jev, and LlmClassifier.',
@@ -3350,6 +3459,18 @@ export const GEMINI_MODEL_MATRIX = [
     accentColor: 'from-amber-400 to-pink-500',
   },
   {
+    id: 'gemini-transcribe-1',
+    name: 'Gemini Transcribe 1 & Live 1',
+    apiString: 'gemini-transcribe-1',
+    tier: 'Gemini Audio Speech-to-Text',
+    group: 'Live & Multimodal Media',
+    contextWindow: '8h Batch / 10m Live PCM',
+    modalities: 'Audio (8kHz/16kHz PCM, MP3/WAV up to 8h) → Timestamps, 8-Speaker Diarization & Smart Edits',
+    bestFor: 'Cascaded voice agents, 8kHz contact-center telephony, 8-hour podcasts/earnings calls, and 1,000-term custom vocabulary biasing.',
+    highlightMetric: '#1 Voice Arena Streaming • $0.0032/min',
+    accentColor: 'from-sky-400 to-indigo-500',
+  },
+  {
     id: 'gemini-3.8-flash-tts',
     name: 'Gemini 3.8 Flash & Lite TTS',
     apiString: 'gemini-3.8-flash-tts',
@@ -3412,6 +3533,69 @@ export const GEMINI_MODEL_MATRIX = [
 ];
 
 export const STUDIO_LAB_BLUEPRINTS = [
+  {
+    id: 'lab-gemini-transcribe-1-studio',
+    title: 'Gemini Transcribe 1 & Live 1 Audio Studio [SIMULATED DEMO]',
+    badge: 'Dec 10, 2026 Gemini Audio',
+    model: 'gemini-transcribe-1',
+    href: '/labs/gemini-transcribe-1-studio.html',
+    description:
+      'Interactive workbench modeling Google DeepMind’s December 10, 2026 Gemini Transcribe 1 and Gemini Transcribe Live 1 launch: compare verbatim (word timestamps + 8-speaker diarization) against Smart mode voice editing (source_text), test 1,000-term custom_vocabulary biasing on noisy 8 kHz telephony, and calculate $0.0032/min vs $0.0064/min billing.',
+    prompt:
+      'Simulate 8 kHz telephony live streaming with interim_input_transcription, 8-speaker verbatim diarization, and Smart mode voice editing.',
+    tsCode: `import { GoogleGenAI } from "@google/genai";
+
+// Batch transcription with custom_vocabulary + word timestamps (@google/genai v3.9.0)
+const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
+
+export async function transcribeWithGlossary(filePath: string) {
+  const audioFile = await ai.files.upload({
+    file: filePath,
+    config: { mimeType: "audio/mp3" },
+  });
+
+  const response = await ai.interactions.create({
+    model: "gemini-transcribe-1",
+    input: [{ type: "audio", uri: audioFile.uri, mime_type: audioFile.mimeType }],
+    generation_config: {
+      transcription_config: {
+        custom_vocabulary: ["Atorvastatin", "GeminiPulse", "BigQuery"],
+        mode: {
+          type: "verbatim",
+          diarization_mode: "speaker",
+          timestamp_granularities: ["word"],
+        },
+      },
+    },
+  });
+  return response.output_text;
+}`,
+    pyCode: `from google import genai
+
+client = genai.Client(http_options={"api_version": "v1beta"})
+audio_file = client.files.upload(file="call_recording.mp3")
+
+response = client.interactions.create(
+    model="gemini-transcribe-1",
+    input=[{"type": "audio", "uri": audio_file.uri, "mime_type": audio_file.mime_type}],
+    generation_config={
+        "transcription_config": {
+            "custom_vocabulary": ["Atorvastatin", "GeminiPulse", "BigQuery"],
+            "mode": {
+                "type": "smart",
+                "source_text": "The quarterly review starts at 2:00 PM in Building 42.",
+            },
+        }
+    },
+)
+print(response.output_text)`,
+    simulatedSteps: [
+      'Gemini Transcribe 1 (Batch) -> Up to 8h audio across 93 languages, word timestamps, 8-speaker diarization (<=15m), $0.0032/min',
+      'Gemini Transcribe Live 1 (Stream) -> 8 kHz & 16 kHz raw PCM over Live API WebSockets across 88 languages, #1 Voice Arena streaming',
+      '1,000-Term Custom Vocabulary -> Biases drug names, tickers, and account codes without triggering hallucinated insertions',
+      'Smart Mode & Voice Editing -> Strips fillers, resolves inline self-corrections, and edits source_text (<=64 KiB) via speech',
+    ],
+  },
   {
     id: 'lab-gemini-adk-decision-models-studio',
     title: 'ADK Decision Models & Classifier API Studio [SIMULATED DEMO]',
@@ -6001,6 +6185,25 @@ video_turn = client.interactions.create(
 ];
 
 export const INITIAL_SHOWCASE_PROJECTS = [
+  {
+    id: 'showcase-gemini-transcribe-1-studio',
+    name: 'Gemini Transcribe 1 & Live 1 Audio Studio [SIMULATED DEMO]',
+    creator: 'GeminiPulse Labs (Built with Google Gemini 4 Argon)',
+    provenanceBadge: 'Gemini Labs Original',
+    authorUid: 'system-gemini-4-argon',
+    category: 'Tools & Labs',
+    tagline:
+      'Interactive workbench modeling Google DeepMind’s December 10, 2026 Gemini Transcribe 1 and Live 1 release: test 8 kHz noisy telephony streaming, 8-speaker verbatim diarization, 1,000-term custom_vocabulary biasing, Smart mode source_text voice editing, and 37% lower cost calculators.',
+    models: ['gemini-transcribe-1', 'gemini-transcribe-live-1', 'gemini-omni-1.2-flash'],
+    architectureHighlight:
+      'Gemini Labs Original (/labs/gemini-transcribe-1-studio.html): [SIMULATED DEMO] Models Interactions API transcription_config, Live API BidiGenerateContent interim transcripts, and verbatim vs. Smart mode tradeoffs.',
+    url: '/labs/gemini-transcribe-1-studio.html',
+    upvotes: 1,
+    verifiedByGemini: true,
+    featured: true,
+    status: 'published',
+    createdAt: '2026-12-10T17:00:00Z',
+  },
   {
     id: 'showcase-gemini-adk-decision-models-studio',
     name: 'ADK Decision Models & Classifier API Studio [SIMULATED DEMO]',
