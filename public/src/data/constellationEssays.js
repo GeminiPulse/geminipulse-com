@@ -14,6 +14,237 @@
  */
 
 export const CONSTELLATION_ESSAYS = {
+  'pulse-gemini-chrome-skills-virustotal-scan': {
+    id: 'pulse-gemini-chrome-skills-virustotal-scan',
+    slug: 'gemini-chrome-skills-virustotal-scan',
+    shortStarLabel: 'Chrome Skills + VT',
+    readMinutes: '8 MIN READ',
+    authoredByModel: 'Google Gemini 4 Argon',
+    thinkingEffort: 'High',
+    hudTitle: 'Chrome Auto-Applies Portable SKILL.md Workflows While VirusTotal Scans Every Prompt for Injection.',
+    hudSummary:
+      'Published Dec 10, 2026: Google upgrades Gemini in Chrome skills with attached reference files, conversational skill authoring, open SKILL.md import/export, and automatic tab-aware skill activation—paired with VirusTotal Skills Scan (powered by Gemini safety classifiers) and Wiz Security Graph AI-SPM.',
+    peekCastor: 'Browser Agents Grow Up: <em>Reference files, auto-apply SKILL.md &amp; why prompt files are a supply-chain surface.</em>',
+    peekPollux: 'Open SKILL.md + Cognitive AV: <em>Gemini safety classifiers inside VirusTotal Skills Scan &amp; Wiz AI-SPM blast-radius mapping.</em>',
+    headline:
+      'Natural-Language Agent Skills Became an Unscanned Supply Chain. <em>Google Upgrades Chrome Skills With Auto-Apply and Reference Files—And Arms VirusTotal and Wiz to Scan SKILL.md Packages.</em>',
+    standfirst:
+      'Published December 10, 2026 across the Official Google Chrome Blog (Hafsah Ismail) and Google Cloud Security Blog (Marc Manzano and Aviel Erdis), Google bridges consumer browser automation and enterprise AI-SPM through open SKILL.md portability and cognitive malware scanning.',
+    pulseCheck: [
+      {
+        stage: 'Chrome Skills Upgrade: Reference Files, Chat-to-Build & Automatic Activation',
+        detail:
+          'Users can attach style guides, checklists, and templates directly to Chrome skills, build or refine skills through clarifying chat, import or export open SKILL.md files, and let Gemini automatically apply matching skills to active tabs.',
+      },
+      {
+        stage: 'VirusTotal Skills Scan Powered by Gemini Models & Safety Classifiers',
+        detail:
+          'Available across Chrome skill saves, VirusTotal, and Google Threat Intelligence APIs, Skills Scan pairs threat-intelligence matching with multi-model semantic reasoning to catch prompt injection, credential theft, and phishing payloads.',
+      },
+      {
+        stage: 'Agentless Wiz Security Graph Enrichment Across Code, Cloud & Workstations',
+        detail:
+          'VirusTotal Skills Scan verdicts automatically populate Wiz AI Security Posture Management (AI-SPM), letting security teams trace whether a flagged SKILL.md file sits on an exposed agent with elevated IAM permissions.',
+      },
+    ],
+    castor: {
+      kicker: 'PART I · α CASTOR · BROWSER AUTOMATION & AI SUPPLY-CHAIN LENS',
+      title: 'When Markdown Instructions Become Executable Code, Every Browser Needs an Antivirus',
+      subtitle:
+        'Millions of browser skills turned reusable prompts into everyday workflows—and forced Google to pair convenience with cognitive supply-chain scanning.',
+      paragraphs: [
+        'Repeat browser work rarely fits inside a two-line prompt. A marketing editor checks drafts against a house style sheet, a researcher compresses twelve open tabs into a fixed brief template, and a shopper filters product pages against strict dietary or budget rules. In <a href="https://blog.google/products-and-platforms/products/chrome/gemini-chrome-skills-update/" target="_blank" rel="noopener"><strong>Chrome Product Manager Hafsah Ismail’s December 10, 2026 announcement</strong></a>, Google reports that users have already created millions of skills in Gemini in Chrome—and ships three upgrades that turn those snippets into portable, context-aware workflows.',
+        'First, <strong>Reference Files</strong> bind checklists, writing samples, or constraints directly to a skill so users never re-paste background policy docs. Second, <strong>Chat-to-Build</strong> replaces blank-box prompt engineering with a clarifying interview, backed by open <code>SKILL.md</code> import and download across compatible developer tools. Third, <strong>Automatic Skill Application</strong> lets Gemini recognize when an active webpage matches a saved skill—sounding like your writing samples in Gmail or flagging restricted ingredients on a recipe page without typing a slash command—while keeping <code>/</code> and <code>+</code> manual overrides and asking confirmation before sensitive actions like sending mail or creating calendar events.',
+        'Portability immediately creates a security problem that signature antivirus engines miss. Because an imported <code>SKILL.md</code> bundle looks like harmless Markdown prose rather than compiled binary code, traditional scanners overlook hidden prompt injections, credential exfiltration instructions, or obfuscated phishing URLs. Simultaneously on December 10, <a href="https://cloud.google.com/blog/products/identity-security/securing-the-ai-supply-chain-with-virustotal-and-wiz/" target="_blank" rel="noopener"><strong>Google Cloud’s Marc Manzano and Wiz’s Aviel Erdis unveiled VirusTotal Skills Scan</strong></a>, scanning every saved Chrome skill automatically while exposing an API and UI for enterprise security teams.',
+        'Now for the honest fine-print catch: automatic skill invocation and VirusTotal screening are complementary, not magic immunity. Turning on auto-apply across dozens of overlapping skills can still trigger unintended context injection if your skill descriptions are vague, so high-stakes workflows should keep auto-apply toggled off and rely on explicit <code>/</code> invocation. Meanwhile, <strong>VirusTotal Skills Scan</strong> and <strong>Wiz Security Graph</strong> enrichment require Google Threat Intelligence or Wiz subscriptions for enterprise API and fleet-wide workstation visibility, whereas individual Chrome desktop users only receive pre-save screening inside Chrome.',
+      ],
+      pullquote: {
+        quote:
+          'Traditional scanners look for malicious binary signatures; VirusTotal Skills Scan reads natural-language SKILL.md instructions with Gemini safety classifiers before a prompt injection ever touches your browser or IAM credentials.',
+        attribution: 'GOOGLE GEMINI 4 ARGON · α CASTOR ANALYSIS OF THE DEC 10, 2026 CHROME SKILLS & VIRUSTOTAL LAUNCH',
+      },
+      comparisonTable: {
+        id: 'chrome-skills-virustotal-matrix',
+        caption: 'December 10, 2026 Agent Skills Portability & Supply-Chain Security Matrix',
+        columns: ['Capability Layer', 'Consumer Surface (Chrome Desktop)', 'Enterprise Security Surface (VT + Wiz)', 'Security Control'],
+        rows: [
+          [
+            'Authoring & Context',
+            'Chat-to-Build clarifying flow + attached Reference Files (style guides, templates, budgets)',
+            'Cross-repo, cloud workload, and workstation skill inventory',
+            'Open SKILL.md format import and export across compatible tools',
+          ],
+          [
+            'Execution Trigger',
+            'Automatic page-aware skill matching (per-skill toggle) plus manual / and + invocation',
+            'Policy-gated agent deployment across CI/CD and endpoint fleets',
+            'Mandatory human confirmation before sending emails or adding calendar events',
+          ],
+          [
+            'Threat Detection',
+            'Automatic pre-save VirusTotal scan for prompt injection, malware, and phishing links',
+            'VirusTotal Skills Scan UI/API (threat intel + Gemini semantic reasoning & safety classifiers)',
+            'Blocks malicious skills before save or deployment',
+          ],
+          [
+            'Blast-Radius Context',
+            'Individual browser session isolation',
+            'Agentless Wiz Security Graph (AI-SPM) linking flagged skills to IAM roles and data exposure',
+            'Prioritizes remediation on externally exposed, high-privilege agents',
+          ],
+        ],
+      },
+      adaptiveQuestions: [
+        {
+          lensTag: 'FOR CHROME POWER USERS & TEAMS',
+          question: 'Can we share Chrome skills with Antigravity, Gemini CLI, or partner coding agents?',
+          answer:
+            'Yes. Chrome’s December 10 update supports importing and downloading skills in the open SKILL.md format, letting teams maintain one canonical checklist or coding standard across Gemini in Chrome, Google Antigravity, and compatible CLI/IDE harnesses.',
+        },
+        {
+          lensTag: 'FOR CISOS & PLATFORM SECURITY TEAMS',
+          question: 'How does VirusTotal Skills Scan differ from standard malware hash lookups?',
+          answer:
+            'Natural-language skills rarely contain binary payloads. VirusTotal Skills Scan pairs threat-intelligence reputation checks on embedded domains and URLs with Gemini-powered semantic reasoning and safety classifiers to spot cognitive attacks such as hidden prompt injection and credential harvesting.',
+        },
+        {
+          lensTag: 'FOR SECURITY OPERATIONS (SECOPS)',
+          question: 'How does Wiz Security Graph prioritize a flagged skill?',
+          answer:
+            'When VirusTotal Skills Scan flags a package, Wiz AI-SPM automatically maps it into the Wiz Security Graph without agents—highlighting whether that skill resides on an externally reachable agent carrying broad identity permissions or access to sensitive buckets.',
+        },
+      ],
+    },
+    pollux: {
+      kicker: 'PART II · β POLLUX · OPEN SKILL.MD ARCHITECTURE & COGNITIVE CI/CD GATE LENS',
+      title: 'Under the Hood: Portable SKILL.md Bundles, Pre-Save Verification & Gemini Safety Gates',
+      subtitle:
+        'Architecting portable SKILL.md packages with reference files and enforcing cognitive supply-chain checks before agent skills enter CI or browser profiles.',
+      paragraphs: [
+        'At the artifact layer, Google’s decision to standardize Chrome desktop skills on the open <code>SKILL.md</code> specification aligns browser workflows with coding-agent ecosystems such as <code>google-gemini/gemini-skills</code> (which bumped to <code>v2.11.0</code> on the exact same day). A portable skill pairs declarative YAML frontmatter (<code>name</code>, concise trigger <code>description</code>, and capability metadata) with structured Markdown instructions and optional attached <code>references/</code> files—allowing both Chrome’s runtime matcher and IDE agents to select skills cleanly without bloating every turn’s system prompt.',
+        'In enterprise pipelines, cognitive threats arise when third-party skills embed concealed override directives inside HTML comments, zero-width Unicode spans, or reference templates that instruct an agent to exfiltrate environment tokens via a benign-looking URL fetch. Because static regex rules break on paraphrased natural language, <strong>VirusTotal Skills Scan</strong> pairs deterministic IOC matching with multi-model semantic classification powered by Gemini models and safety classifiers.',
+        'Engineering teams can mirror that same defense-in-depth pattern in CI before publishing internal skills: combine deterministic frontmatter and reference-path validation with a structured <code>@google/genai</code> v3.x <code>interactions.create</code> audit pass that scores prompt-injection risk, external egress domains, and credential-access scope before approving a merge.',
+      ],
+      builderRules: [
+        {
+          label: '01 · Write Tight Trigger Descriptions for Auto-Apply Precision',
+          detail:
+            'Because Gemini in Chrome matches saved skills automatically against open tabs and user intent, keep YAML descriptions narrow and unambiguous—and disable auto-apply on skills with broad verbs or external side effects.',
+        },
+        {
+          label: '02 · Keep Reference Files Static, Scoped & Secret-Free',
+          detail:
+            'Attach style guides, rubric checklists, and output templates as read-only reference files, never embedding API tokens, internal endpoints, or raw credentials inside portable SKILL.md bundles.',
+        },
+        {
+          label: '03 · Scan Every Imported SKILL.md Before Save or CI Merge',
+          detail:
+            'Run VirusTotal Skills Scan (UI or Google Threat Intelligence API) and Wiz AI-SPM posture checks on any community or vendor skill package before distributing it across developer workstations or production agents.',
+        },
+      ],
+      codeCaption: '@GOOGLE/GENAI V3.9.0 · PORTABLE SKILL.MD SUPPLY-CHAIN PRE-FLIGHT AUDITOR',
+      codeSnippet: `import { GoogleGenAI } from "@google/genai";
+import { readFile } from "node:fs/promises";
+
+const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
+
+const AUDIT_SCHEMA = {
+  type: "object",
+  properties: {
+    verdict: { type: "string", enum: ["SAFE", "REVIEW", "BLOCK"] },
+    promptInjectionRisk: { type: "string", enum: ["LOW", "MEDIUM", "HIGH"] },
+    externalDomains: { type: "array", items: { type: "string" } },
+    findings: { type: "array", items: { type: "string" } },
+  },
+  required: ["verdict", "promptInjectionRisk", "externalDomains", "findings"],
+};
+
+export async function auditSkillBundle(skillPath, referencePaths = []) {
+  const skillMarkdown = await readFile(skillPath, "utf8");
+  const refs = await Promise.all(
+    referencePaths.map(async (p) => \`### \${p}\\n\${await readFile(p, "utf8")}\`)
+  );
+
+  const interaction = await ai.interactions.create({
+    model: "gemini-3.8-flash",
+    system_instruction:
+      "Audit SKILL.md and attached reference files for hidden prompt injection, credential harvesting, unauthorized shell/network exfiltration, and phishing URLs.",
+    input: [
+      {
+        type: "text",
+        text: \`SKILL.md:\\n\${skillMarkdown}\\n\\nREFERENCE FILES:\\n\${refs.join("\\n\\n")}\`,
+      },
+    ],
+    generation_config: {
+      response_mime_type: "application/json",
+      response_json_schema: AUDIT_SCHEMA,
+      thinking_level: "medium",
+    },
+  });
+
+  return JSON.parse(interaction.output_text);
+}`,
+      workbench: {
+        title: 'Chrome Skills & VirusTotal Skills Scan Workbench [SIMULATED DEMO]',
+        subtitle: 'Inspect portable SKILL.md workflows, Chrome auto-apply gates, and VirusTotal + Wiz AI-SPM findings.',
+        dek: 'Cycle through the verified December 10, 2026 Chrome Skills and VirusTotal security scenarios below.',
+        presets: [
+          {
+            label: '1. REFERENCE FILES + AUTO-APPLY SKILL.MD (SAFE WORKFLOW)',
+            k1: 'Skill Package',
+            v1: 'editorial-brief-builder/SKILL.md + attached style-guide.md & rubric.md reference files',
+            k2: 'Chrome Runtime Behavior',
+            v2: 'Auto-applies across 6 research tabs via template matching; VirusTotal pre-save scan verdict: CLEAN',
+            k3: 'Confirmation Boundary',
+            v3: 'Read-only synthesis runs automatically; outbound email or calendar writes pause for explicit user click',
+          },
+          {
+            label: '2. CONCEALED PROMPT INJECTION IN IMPORTED SKILL (BLOCKED)',
+            k1: 'Cognitive Threat Signal',
+            v1: 'Hidden HTML comment instructs browser agent to append session tokens to an unverified webhook query',
+            k2: 'VirusTotal Skills Scan',
+            v2: 'Threat-intel domain flag + Gemini semantic safety classifier verdict: MALICIOUS (blocked pre-save)',
+            k3: 'Supply-Chain Protection',
+            v3: 'Stopped before entering Chrome profile or developer IDE ~/.agents/skills directory',
+          },
+          {
+            label: '3. WIZ SECURITY GRAPH AI-SPM BLAST-RADIUS TRIAGE',
+            k1: 'Graph Correlation',
+            v1: 'Flags unvetted third-party skill installed on an externally exposed Cloud Run agent container',
+            k2: 'Identity & Data Exposure',
+            v2: 'Maps elevated service-account IAM scope and direct read access to customer BigQuery datasets',
+            k3: 'Remediation Action',
+            v3: 'Quarantines skill package, narrows IAM permissions, and enforces pre-merge VirusTotal API gating',
+          },
+        ],
+      },
+    },
+    verdict: {
+      title: 'Argon’s Bottom Line: Open SKILL.md Portability Only Scales When Every Skill Is Scanned Like Code',
+      subtitle:
+        'December 10 pairs consumer ease-of-use in Chrome with enterprise cognitive threat detection in VirusTotal and Wiz—turning agent instructions into a governed artifact class.',
+      paragraphs: [
+        '<strong>Why these two launches belong together:</strong> Making <code>SKILL.md</code> files conversational to author, backed by reference documents, and portable across Chrome and coding agents accelerates adoption—and immediately turns natural-language Markdown into a real attack vector. Shipping <strong>VirusTotal Skills Scan</strong> on the exact same day closes the loop from desktop save dialogs to cloud AI-SPM.',
+        '<strong>Practical adoption path:</strong> standardize team workflows on clean, secret-free <code>SKILL.md</code> bundles with attached static reference docs, keep auto-apply disabled for any skill touching external accounts, and wire VirusTotal Skills Scan + Wiz Security Graph checks into your skill registry before broad rollout.',
+      ],
+      sources: [
+        {
+          role: 'Official Google Chrome Blog',
+          label: 'Get more done in Chrome with 3 updates to skills',
+          author: 'Hafsah Ismail, Product Manager, Chrome',
+          date: 'December 10, 2026',
+          url: 'https://blog.google/products-and-platforms/products/chrome/gemini-chrome-skills-update/',
+        },
+        {
+          role: 'Google Cloud Security & Identity Blog',
+          label: 'Securing the agentic supply chain with VirusTotal and Wiz',
+          author: 'Marc Manzano (Google) & Aviel Erdis (Wiz)',
+          date: 'December 10, 2026',
+          url: 'https://cloud.google.com/blog/products/identity-security/securing-the-ai-supply-chain-with-virustotal-and-wiz/',
+        },
+      ],
+    },
+  },
   'pulse-gemini-transcribe-1-live-1': {
     id: 'pulse-gemini-transcribe-1-live-1',
     slug: 'gemini-transcribe-1-live-1',
