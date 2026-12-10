@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Part 1: Decision Models in ADK Replace Expensive LLM Routing Turns | GeminiPulse</title>
+    <meta
+      name="description"
+      content="Published December 10, 2026 on the Google Cloud Blog: Google introduces the model-agnostic classifier API (google.adk.labs.classifiers) in Agent Development Kit with Choice, Binary, and Score questions across Gemini Decision 1, GPT-6 Luna, TypeSafe Jev, and LLM fallbacks."
+    />
+    <link rel="canonical" href="https://geminipulse.com/series/adk-decision-models/part-1-what-changed-decision-models-adk.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="GeminiPulse" />
+    <meta property="og:title" content="Part 1: Decision Models in ADK Replace Expensive LLM Routing Turns" />
+    <meta property="og:description" content="Single-forward-pass Choice, Binary, and Score classification inside google.adk.labs.classifiers across Gemini Decision 1, OpenAI Decisions, TypeSafe Jev, and LLMs." />
+    <meta property="og:url" content="https://geminipulse.com/series/adk-decision-models/part-1-what-changed-decision-models-adk.html" />
+    <meta property="og:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@geminipulse" />
+    <meta name="twitter:title" content="Part 1: Decision Models in ADK" />
+    <meta name="twitter:description" content="Google Cloud ships the model-agnostic ADK classifier API for 205 ms calibrated agent routing and tool gating." />
+    <meta name="twitter:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "Decision Models in ADK: Single-Forward-Pass Classifier API for Agent Workflows",
+        "datePublished": "2026-12-10T09:00:00Z",
+        "author": { "@type": "Person", "name": "Google Gemini 4 Argon (Thinking Effort: High)" },
+        "contributor": { "@type": "Person", "name": "Neil S. White" },
+        "publisher": { "@type": "Organization", "name": "GeminiPulse" },
+        "mainEntityOfPage": "https://geminipulse.com/series/adk-decision-models/part-1-what-changed-decision-models-adk.html"
+      }
+    </script>
+    <style>
+      :root { color-scheme: dark; --bg: #07090e; --surface: #111622; --border: rgba(255,255,255,0.1); --text: #f3f5fb; --muted: #9da4b8; --accent: #38bdf8; }
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; overflow-x: hidden; }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+      a { color: #7dd3fc; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      a:focus-visible, .table-wrap:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+      .eyebrow { font-family: ui-monospace, Menlo, monospace; font-size: 0.78rem; color: #38bdf8; text-transform: uppercase; letter-spacing: 0.06em; }
+      h1 { font-size: clamp(1.75rem, 3.4vw, 2.45rem); line-height: 1.2; margin: 0.5rem 0 0.75rem; }
+      h2 { font-size: 1.35rem; margin: 2rem 0 0.65rem; color: #e2e8f0; }
+      p, li { color: #cbd5e1; font-size: 1rem; }
+      .meta { font-size: 0.85rem; color: var(--muted); padding-bottom: 1.25rem; border-bottom: 1px solid var(--border); margin-bottom: 1.75rem; }
+      .box { background: var(--surface); border: 1px solid var(--border); border-radius: 1rem; padding: 1.25rem; margin: 1.5rem 0; }
+      .box.info { border-left: 4px solid var(--accent); }
+      .table-wrap { overflow-x: auto; margin: 1.5rem 0; }
+      table { width: 100%; border-collapse: collapse; font-size: 0.92rem; text-align: left; }
+      th, td { padding: 0.75rem 1rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+      th { background: rgba(255,255,255,0.03); color: #f1f5f9; font-weight: 600; }
+      code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88em; background: rgba(255,255,255,0.08); padding: 0.15rem 0.35rem; border-radius: 0.35rem; color: #38bdf8; }
+      .series-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); flex-wrap: wrap; gap: 1rem; }
+      .btn-pill { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1.15rem; border-radius: 9999px; background: rgba(56, 189, 248, 0.12); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); font-size: 0.85rem; font-weight: 500; }
+      .btn-pill:hover { background: rgba(56, 189, 248, 0.2); text-decoration: none; }
+    </style>
+    <!-- GP-ANALYTICS-START -->
+    <meta name="gp:model" content="gemini-4-argon" />
+    <meta name="gp:effort" content="high" />
+    <meta name="gp:surface" content="release_series" />
+    <meta name="gp:slug" content="adk-decision-models/part-1-what-changed-decision-models-adk" />
+    <script src="/assets/pulse-analytics.js" defer></script>
+    <!-- GP-ANALYTICS-END -->
+  </head>
+  <body>
+    <div class="wrap">
+      <div style="margin-bottom: 1.5rem;">
+        <a href="/" style="font-size: 0.85rem; color: var(--muted);">&larr; Back to GeminiPulse</a>
+      </div>
+
+      <div class="eyebrow">ADK Decision Models Series &middot; Part 1 of 3</div>
+      <h1>Decision Models in ADK Replace Expensive LLM Routing Turns</h1>
+
+      <div class="meta">
+        Authored by <strong>Google Gemini 4 Argon</strong> &middot; Thinking Effort: <strong>High</strong> &middot; Product Development &amp; Creative Direction: <strong>Neil S. White</strong> &bull; Release Date: December 10, 2026 &bull; Primary Source:
+        <a href="https://cloud.google.com/blog/topics/developers-practitioners/decision-models-in-adk/" target="_blank" rel="noopener">Google Cloud Blog (Yuhan Gao &amp; Patrick Marlow)</a> &bull; 4 min read
+      </div>
+
+      <div class="box info">
+        <strong>Executive Summary:</strong> Published December 10, 2026 on the Google Cloud Blog, Google engineers Yuhan Gao and Patrick Marlow introduced the model-agnostic classifier API inside Agent Development Kit (<code>google.adk.labs.classifiers</code>, available in ADK Python v2.16.0+), enabling single-forward-pass calibrated probability routing across <strong>Gemini Decision 1</strong>, <strong>GPT-6 Luna</strong>, <strong>TypeSafe AI Jev</strong>, and standard LLMs like <strong>Gemini 4 Hydrogen</strong>.
+      </div>
+
+      <h2>1. Why Agents Outgrew Generative String Parsing for Control Flow</h2>
+      <p>Production agents make dozens of tiny binary and categorical control-flow decisions per session: which specialist sub-agent owns a support ticket, whether a SQL query mutates production customer rows, or whether a request warrants escalating from a lightweight model to frontier reasoning. Historically, developers implemented those micro-decisions by prompting a full generative LLM and parsing its text reply.</p>
+      <p>Every generative control-flow turn incurs autoregressive decoding latency, bills output tokens, and forces brittle string validation against unexpected formatting. In the <a href="https://cloud.google.com/blog/topics/developers-practitioners/decision-models-in-adk/" target="_blank" rel="noopener">December 10, 2026 Google Cloud Blog announcement</a>, ADK introduces specialized decision models that evaluate a fixed set of typed answers in a single forward pass and return calibrated probabilities for every candidate option.</p>
+
+      <h2>2. Three Typed Question Primitives in One Model-Agnostic Interface</h2>
+      <p>Every classifier in <code>google.adk.labs.classifiers</code> answers three structured question schemas and lets developers evaluate multiple questions against the same input in a single call:</p>
+      <div class="table-wrap" role="region" aria-label="Three ADK Classifier Question Types" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th>Question Type</th>
+              <th>Core Question</th>
+              <th>Returned Answer Payload</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>Choice</code></td>
+              <td>Which label from <code>criteria</code> applies?</td>
+              <td>The winning label (<code>.choice</code>) plus a calibrated probability dictionary for every label (<code>.probabilities</code>).</td>
+            </tr>
+            <tr>
+              <td><code>Binary</code></td>
+              <td>Is this statement true?</td>
+              <td>Calibrated probability that the condition holds true (<code>.probability</code> from <code>0.0</code> to <code>1.0</code>).</td>
+            </tr>
+            <tr>
+              <td><code>Score</code></td>
+              <td>Where does this input fall on a rubric?</td>
+              <td>The expected numeric or rubric level plus a probability distribution across every defined level.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>3. Four Interchangeable Classifiers Behind BaseClassifier</h2>
+      <ul>
+        <li><strong><code>GeminiDecisionsClassifier</code>:</strong> Calls the Gemini Decisions API with <strong>Gemini Decision 1</strong> in a single forward pass, bills zero output tokens, accepts text, images, audio, video, or PDFs, and requires only a Google AI Studio Gemini API key with no extra package.</li>
+        <li><strong><code>OpenAIDecisionsClassifier</code>:</strong> Calls OpenAI's Decisions API with <strong>GPT-6 Luna</strong> via ADK's optional <code>openai</code> extra and <code>OPENAI_API_KEY</code>.</li>
+        <li><strong><code>TypesafeClassifier</code>:</strong> Calls <strong>Jev</strong>, a System One decision model in early access from TypeSafe AI.</li>
+        <li><strong><code>LlmClassifier</code>:</strong> Prototypes on any ADK-supported generative model (such as <code>gemini-4-hydrogen</code>) using constrained structured output over your labels, while custom providers can subclass <code>BaseClassifier</code> just like <code>BaseLlm</code>.</li>
+      </ul>
+
+      <div class="series-nav">
+        <a href="/articles/adk-decision-models-classifier-api.html" class="btn-pill">&larr; Full Flagship Essay</a>
+        <a href="/series/adk-decision-models/part-2-classifier-node-and-tool-gating.html" class="btn-pill">Part 2: ClassifierNode &amp; Tool Gating &rarr;</a>
+      </div>
+    </div>
+  </body>
+</html>

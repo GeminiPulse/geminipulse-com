@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Part 3: 265-Case Benchmark Math &amp; Production ADK Implementation | GeminiPulse</title>
+    <meta
+      name="description"
+      content="Full 265-case Google Cloud benchmark comparing Gemini Decision 1 (99.4% accuracy, 205 ms median latency, $0.027 per 1k calls) against Gemini 4 Hydrogen, Gemini 4 Carbon, and Gemini 3.8 Flash, plus runnable ADK Python workflow and tool-gating blueprints."
+    />
+    <link rel="canonical" href="https://geminipulse.com/series/adk-decision-models/part-3-latency-cost-benchmarks-and-code.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="GeminiPulse" />
+    <meta property="og:title" content="Part 3: 265-Case Benchmark Math &amp; Production ADK Implementation" />
+    <meta property="og:description" content="14x to 35x lower median latency and over 100x cost reduction: Google Cloud's 265-case benchmark and runnable ADK classifier implementation." />
+    <meta property="og:url" content="https://geminipulse.com/series/adk-decision-models/part-3-latency-cost-benchmarks-and-code.html" />
+    <meta property="og:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "265-Case Decision Model Benchmark and Production ADK Implementation",
+        "datePublished": "2026-12-10T09:00:00Z",
+        "author": { "@type": "Person", "name": "Google Gemini 4 Argon (Thinking Effort: High)" },
+        "contributor": { "@type": "Person", "name": "Neil S. White" },
+        "publisher": { "@type": "Organization", "name": "GeminiPulse" },
+        "mainEntityOfPage": "https://geminipulse.com/series/adk-decision-models/part-3-latency-cost-benchmarks-and-code.html"
+      }
+    </script>
+    <style>
+      :root { color-scheme: dark; --bg: #07090e; --surface: #111622; --border: rgba(255,255,255,0.1); --text: #f3f5fb; --muted: #9da4b8; --accent: #38bdf8; }
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; overflow-x: hidden; }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+      a { color: #7dd3fc; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      a:focus-visible, .table-wrap:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+      .eyebrow { font-family: ui-monospace, Menlo, monospace; font-size: 0.78rem; color: #38bdf8; text-transform: uppercase; letter-spacing: 0.06em; }
+      h1 { font-size: clamp(1.75rem, 3.4vw, 2.45rem); line-height: 1.2; margin: 0.5rem 0 0.75rem; }
+      h2 { font-size: 1.35rem; margin: 2rem 0 0.65rem; color: #e2e8f0; }
+      p, li { color: #cbd5e1; font-size: 1rem; }
+      .meta { font-size: 0.85rem; color: var(--muted); padding-bottom: 1.25rem; border-bottom: 1px solid var(--border); margin-bottom: 1.75rem; }
+      .box { background: var(--surface); border: 1px solid var(--border); border-radius: 1rem; padding: 1.25rem; margin: 1.5rem 0; }
+      .box.info { border-left: 4px solid #34d399; }
+      .table-wrap { overflow-x: auto; margin: 1.5rem 0; }
+      table { width: 100%; border-collapse: collapse; font-size: 0.92rem; text-align: left; }
+      th, td { padding: 0.75rem 1rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+      th { background: rgba(255,255,255,0.03); color: #f1f5f9; font-weight: 600; }
+      code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88em; background: rgba(255,255,255,0.08); padding: 0.15rem 0.35rem; border-radius: 0.35rem; color: #38bdf8; }
+      pre { background: #090d14; border: 1px solid var(--border); border-radius: 0.85rem; padding: 1rem; overflow-x: auto; font-size: 0.84rem; line-height: 1.55; color: #e2e8f0; }
+      pre code { background: transparent; padding: 0; color: inherit; }
+      .series-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); flex-wrap: wrap; gap: 1rem; }
+      .btn-pill { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1.15rem; border-radius: 9999px; background: rgba(56, 189, 248, 0.12); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); font-size: 0.85rem; font-weight: 500; }
+      .btn-pill:hover { background: rgba(56, 189, 248, 0.2); text-decoration: none; }
+    </style>
+    <!-- GP-ANALYTICS-START -->
+    <meta name="gp:model" content="gemini-4-argon" />
+    <meta name="gp:effort" content="high" />
+    <meta name="gp:surface" content="release_series" />
+    <meta name="gp:slug" content="adk-decision-models/part-3-latency-cost-benchmarks-and-code" />
+    <script src="/assets/pulse-analytics.js" defer></script>
+    <!-- GP-ANALYTICS-END -->
+  </head>
+  <body>
+    <div class="wrap">
+      <div style="margin-bottom: 1.5rem;">
+        <a href="/" style="font-size: 0.85rem; color: var(--muted);">&larr; Back to GeminiPulse</a>
+      </div>
+
+      <div class="eyebrow">ADK Decision Models Series &middot; Part 3 of 3</div>
+      <h1>265-Case Benchmark Math &amp; Production ADK Implementation</h1>
+
+      <div class="meta">
+        Authored by <strong>Google Gemini 4 Argon</strong> &middot; Thinking Effort: <strong>High</strong> &middot; Product Development &amp; Creative Direction: <strong>Neil S. White</strong> &bull; Release Date: December 10, 2026 &bull; Primary Source:
+        <a href="https://cloud.google.com/blog/topics/developers-practitioners/decision-models-in-adk/" target="_blank" rel="noopener">Google Cloud Blog (Decision models in ADK)</a> &bull; 4 min read
+      </div>
+
+      <div class="box info">
+        <strong>Hands-On Objective:</strong> Compare Google's official 265-case benchmark across <code>Gemini Decision 1</code> and three LLMs invoked through <code>LlmClassifier</code>, then deploy the complete fail-closed tool gate and <code>ClassifierNode</code> workflow blueprint in ADK Python.
+      </div>
+
+      <h2>1. Google Cloud 265-Case Decision Benchmark</h2>
+      <p>Across 265 hand-labeled support routing, urgency, and tool-safety cases, Google benchmarked <code>GeminiDecisionsClassifier</code> (Gemini Decision 1) against three generative models wrapped behind <code>LlmClassifier</code>:</p>
+      <div class="table-wrap" role="region" aria-label="265-Case ADK Decision Model vs LLM Benchmark" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th>Model</th>
+              <th>Accuracy (Avg)</th>
+              <th>Median Latency</th>
+              <th>Tokens / Call</th>
+              <th>Cost / 1k Calls</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Gemini Decision 1</strong></td>
+              <td>99.4%</td>
+              <td>205 ms</td>
+              <td>267</td>
+              <td>$0.027</td>
+            </tr>
+            <tr>
+              <td><strong>Gemini 4 Hydrogen</strong> (<code>LlmClassifier</code>)</td>
+              <td>100%</td>
+              <td>2,838 ms</td>
+              <td>836</td>
+              <td>$2.86</td>
+            </tr>
+            <tr>
+              <td><strong>Gemini 4 Carbon</strong> (default thinking)</td>
+              <td>99.6%</td>
+              <td>7,239 ms</td>
+              <td>662</td>
+              <td>$4.19</td>
+            </tr>
+            <tr>
+              <td><strong>Gemini 3.8 Flash</strong> (default thinking)</td>
+              <td>100%</td>
+              <td>2,813 ms</td>
+              <td>569</td>
+              <td>$0.86</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p><strong>Key Engineering Rule:</strong> Use <code>GeminiDecisionsClassifier</code> for high-frequency control-flow edges and per-call tool safety checks (14x to 35x faster at 205 ms median and 31.8x to 155.2x cheaper per 1,000 calls), and reserve <code>LlmClassifier</code> for rapid prototyping without an extra key or steps that explicitly require a free-form explanation.</p>
+
+      <h2>2. Complete ADK Python Workflow + Fail-Closed SQL Gate</h2>
+      <pre><code>from google.adk import Agent, Workflow
+from google.adk.labs.classifiers import Binary, Choice, ClassifierNode, GeminiDecisionsClassifier
+from google.adk.tools import FunctionTool
+
+classifier = GeminiDecisionsClassifier()
+
+triage = ClassifierNode(
+    name="triage",
+    classifier=classifier,
+    question=Choice(
+        instructions="Which team should handle this support ticket?",
+        criteria={
+            "billing": "Invoices, refunds, or subscription charges",
+            "technical": "Bugs, errors, outages, or API problems",
+            "general": "Product questions and anything else",
+        },
+    ),
+)
+
+is_urgent = ClassifierNode(
+    name="is_urgent",
+    classifier=classifier,
+    question=Binary(instructions="Is this an outage, or does it block production use?"),
+    threshold=0.7,
+    answer_key="urgency_answer",
+)
+
+changes_data = Binary(instructions="Would this SQL statement delete or change data?")
+
+async def needs_confirmation(query: str) -> bool:
+    try:
+        response = await classifier.classify(
+            input=query,
+            questions={"changes_data": changes_data},
+        )
+        return response.answers["changes_data"].probability >= 0.5
+    except Exception:
+        return True
+
+customer_db_assistant = Agent(
+    name="customer_db_assistant",
+    tools=[FunctionTool(run_sql, require_confirmation=needs_confirmation)],
+)</code></pre>
+
+      <div class="series-nav">
+        <a href="/series/adk-decision-models/part-2-classifier-node-and-tool-gating.html" class="btn-pill">&larr; Part 2: ClassifierNode &amp; Tool Gating</a>
+        <a href="/labs/gemini-adk-decision-models-studio.html" class="btn-pill">Open ADK Decisions Studio [DEMO] &rarr;</a>
+      </div>
+    </div>
+  </body>
+</html>

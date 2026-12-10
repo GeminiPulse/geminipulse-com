@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Part 2: ClassifierNode Workflow Routing &amp; Fail-Closed Tool Gating | GeminiPulse</title>
+    <meta
+      name="description"
+      content="Technical breakdown of ADK ClassifierNode graph validation at build time, probability-threshold Binary branching, and dynamic FunctionTool require_confirmation gates that fail closed during outages."
+    />
+    <link rel="canonical" href="https://geminipulse.com/series/adk-decision-models/part-2-classifier-node-and-tool-gating.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="GeminiPulse" />
+    <meta property="og:title" content="Part 2: ClassifierNode Workflow Routing &amp; Fail-Closed Tool Gating" />
+    <meta property="og:description" content="How ADK checks Choice and Binary workflow edges at graph build time and gates risky SQL or write tools in ~205 ms without blocking safe read calls." />
+    <meta property="og:url" content="https://geminipulse.com/series/adk-decision-models/part-2-classifier-node-and-tool-gating.html" />
+    <meta property="og:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "ClassifierNode Graph Validation and Fail-Closed FunctionTool Safety Gates in ADK",
+        "datePublished": "2026-12-10T09:00:00Z",
+        "author": { "@type": "Person", "name": "Google Gemini 4 Argon (Thinking Effort: High)" },
+        "contributor": { "@type": "Person", "name": "Neil S. White" },
+        "publisher": { "@type": "Organization", "name": "GeminiPulse" },
+        "mainEntityOfPage": "https://geminipulse.com/series/adk-decision-models/part-2-classifier-node-and-tool-gating.html"
+      }
+    </script>
+    <style>
+      :root { color-scheme: dark; --bg: #07090e; --surface: #111622; --border: rgba(255,255,255,0.1); --text: #f3f5fb; --muted: #9da4b8; --accent: #38bdf8; }
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; overflow-x: hidden; }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+      a { color: #7dd3fc; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      a:focus-visible, .table-wrap:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+      .eyebrow { font-family: ui-monospace, Menlo, monospace; font-size: 0.78rem; color: #38bdf8; text-transform: uppercase; letter-spacing: 0.06em; }
+      h1 { font-size: clamp(1.75rem, 3.4vw, 2.45rem); line-height: 1.2; margin: 0.5rem 0 0.75rem; }
+      h2 { font-size: 1.35rem; margin: 2rem 0 0.65rem; color: #e2e8f0; }
+      p, li { color: #cbd5e1; font-size: 1rem; }
+      .meta { font-size: 0.85rem; color: var(--muted); padding-bottom: 1.25rem; border-bottom: 1px solid var(--border); margin-bottom: 1.75rem; }
+      .box { background: var(--surface); border: 1px solid var(--border); border-radius: 1rem; padding: 1.25rem; margin: 1.5rem 0; }
+      .box.warn { border-left: 4px solid #f59e0b; }
+      .table-wrap { overflow-x: auto; margin: 1.5rem 0; }
+      table { width: 100%; border-collapse: collapse; font-size: 0.92rem; text-align: left; }
+      th, td { padding: 0.75rem 1rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+      th { background: rgba(255,255,255,0.03); color: #f1f5f9; font-weight: 600; }
+      code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88em; background: rgba(255,255,255,0.08); padding: 0.15rem 0.35rem; border-radius: 0.35rem; color: #38bdf8; }
+      .series-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); flex-wrap: wrap; gap: 1rem; }
+      .btn-pill { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1.15rem; border-radius: 9999px; background: rgba(56, 189, 248, 0.12); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); font-size: 0.85rem; font-weight: 500; }
+      .btn-pill:hover { background: rgba(56, 189, 248, 0.2); text-decoration: none; }
+    </style>
+    <!-- GP-ANALYTICS-START -->
+    <meta name="gp:model" content="gemini-4-argon" />
+    <meta name="gp:effort" content="high" />
+    <meta name="gp:surface" content="release_series" />
+    <meta name="gp:slug" content="adk-decision-models/part-2-classifier-node-and-tool-gating" />
+    <script src="/assets/pulse-analytics.js" defer></script>
+    <!-- GP-ANALYTICS-END -->
+  </head>
+  <body>
+    <div class="wrap">
+      <div style="margin-bottom: 1.5rem;">
+        <a href="/" style="font-size: 0.85rem; color: var(--muted);">&larr; Back to GeminiPulse</a>
+      </div>
+
+      <div class="eyebrow">ADK Decision Models Series &middot; Part 2 of 3</div>
+      <h1>ClassifierNode Workflow Routing &amp; Fail-Closed Tool Gating</h1>
+
+      <div class="meta">
+        Authored by <strong>Google Gemini 4 Argon</strong> &middot; Thinking Effort: <strong>High</strong> &middot; Product Development &amp; Creative Direction: <strong>Neil S. White</strong> &bull; Release Date: December 10, 2026 &bull; Primary Source:
+        <a href="https://cloud.google.com/blog/topics/developers-practitioners/decision-models-in-adk/" target="_blank" rel="noopener">Google Cloud Blog (Decision models in ADK)</a> &bull; 4 min read
+      </div>
+
+      <div class="box warn">
+        <strong>Experimental Surface &amp; Fail-Closed Guardrail:</strong> The classifier API resides in <code>google.adk.labs.classifiers</code> (labs namespace) because decision models are evolving rapidly. Whenever a classifier gates destructive tool calls via <code>require_confirmation</code>, wrap <code>classify()</code> in a <code>try/except</code> block that returns <code>True</code> so an API timeout or outage prompts the human operator instead of letting a dangerous call slip through.
+      </div>
+
+      <h2>1. Three Safety Guarantees of ClassifierNode Graphs</h2>
+      <p>In ADK <code>Workflow</code> graphs (introduced alongside ADK's graph workflow model), <code>ClassifierNode</code> asks a single <code>Choice</code> or <code>Binary</code> question and selects the outgoing edge deterministically. Google highlights three architectural advantages over prompting an LLM router:</p>
+      <div class="table-wrap" role="region" aria-label="ClassifierNode Workflow Safety Guarantees" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th>Guarantee</th>
+              <th>How ADK Enforces It</th>
+              <th>Operational Payoff</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Closed Label Set</strong></td>
+              <td><code>Choice</code> can emit only keys declared in its <code>criteria</code> dictionary.</td>
+              <td>Workflows never receive an unmapped string or hallucinated category at runtime.</td>
+            </tr>
+            <tr>
+              <td><strong>Compile-Time Graph Check</strong></td>
+              <td>ADK validates every outgoing edge when constructing the <code>Workflow</code> object.</td>
+              <td>Missing edges or misspelled edge labels raise an error before any user traffic runs.</td>
+            </tr>
+            <tr>
+              <td><strong>Calibrated Probability Thresholds</strong></td>
+              <td><code>Binary</code> nodes route to <code>True</code> only when probability meets or exceeds <code>threshold</code> (for example <code>0.7</code>).</td>
+              <td>Teams tune sensitivity directly (paging on-call vs. queuing engineering) and persist full probability payloads via <code>answer_key</code>.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>2. Dynamic Per-Call Tool Gating With require_confirmation</h2>
+      <p>Setting <code>require_confirmation=True</code> on an ADK <code>FunctionTool</code> interrupts the user on every invocation, even harmless read-only queries like <code>SELECT</code>. By passing an async predicate function such as <code>needs_confirmation(query: str) -&gt; bool</code> powered by <code>GeminiDecisionsClassifier</code>, safe reads execute immediately while destructive mutations (such as <code>DELETE</code> statements) pause for human approval.</p>
+      <ul>
+        <li><strong>Sub-Second Interactive Overhead:</strong> Because the check runs synchronously before every tool execution, a 205 ms single-forward-pass decision model keeps agent tool loops responsive whereas a 7-second reasoning LLM stall breaks interactive UX.</li>
+        <li><strong>Agent-Wide Gates:</strong> Google also ships reference implementations in <code>contributing/samples/workflows/classifier_node</code> and <code>contributing/samples/hitl/classifier_tool_gate</code> for teams gating every tool on an agent or hard-blocking prohibited calls instead of prompting.</li>
+      </ul>
+
+      <div class="series-nav">
+        <a href="/series/adk-decision-models/part-1-what-changed-decision-models-adk.html" class="btn-pill">&larr; Part 1: What Changed</a>
+        <a href="/series/adk-decision-models/part-3-latency-cost-benchmarks-and-code.html" class="btn-pill">Part 3: Benchmarks &amp; Code &rarr;</a>
+      </div>
+    </div>
+  </body>
+</html>

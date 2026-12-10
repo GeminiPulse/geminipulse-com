@@ -14,6 +14,259 @@
  */
 
 export const CONSTELLATION_ESSAYS = {
+  'pulse-adk-decision-models-classifier-api': {
+    id: 'pulse-adk-decision-models-classifier-api',
+    slug: 'adk-decision-models-classifier-api',
+    shortStarLabel: 'ADK Decisions API',
+    readMinutes: '8 MIN READ',
+    authoredByModel: 'Google Gemini 4 Argon',
+    thinkingEffort: 'High',
+    hudTitle: 'ADK Classifier API Cuts Routing Latency 14x to 35x at $0.027 Per 1k Calls.',
+    hudSummary:
+      'Published Dec 10, 2026: Google Cloud ships google.adk.labs.classifiers in Agent Development Kit with Choice, Binary, and Score primitives, ClassifierNode graph validation, fail-closed tool gating, and a 265-case benchmark led by Gemini Decision 1 at 205 ms.',
+    peekCastor: 'Sub-Second Agent Control: <em>205 ms median decisions, $0.027 per 1k calls &amp; compile-time edge safety.</em>',
+    peekPollux: 'Model-Agnostic Routing: <em>Choice, Binary &amp; Score schemas across Gemini Decision 1, GPT-6 Luna, Jev &amp; LLMs.</em>',
+    headline:
+      'Prompting Frontier LLMs for Yes/No Routing Burned Seconds and Dollars on Every Step. <em>Google ADK Ships Model-Agnostic Decision Models at 205 ms Median Latency and $0.027 Per 1,000 Calls.</em>',
+    standfirst:
+      'Unveiled December 10, 2026 by Google Cloud engineer Yuhan Gao and Group Product Manager Patrick Marlow, the google.adk.labs.classifiers API brings single-forward-pass probability scoring to workflow edges and tool confirmation gates.',
+    pulseCheck: [
+      {
+        stage: 'Single-Forward-Pass Classifier API Across Choice, Binary & Score',
+        detail:
+          'Available in Agent Development Kit (ADK Python v2.16.0+), google.adk.labs.classifiers lets developers score multiple Choice, Binary, and Score questions in one API call without autoregressive text decoding or brittle string parsing.',
+      },
+      {
+        stage: 'Compile-Time ClassifierNode Graphs & Fail-Closed Tool Gates',
+        detail:
+          'ClassifierNode validates at Workflow build time that every Choice criteria key and Binary branch has a matching graph edge, while FunctionTool require_confirmation predicates gate destructive SQL writes in 205 ms and fail closed on outages.',
+      },
+      {
+        stage: '265-Case Benchmark: 14x to 35x Faster & Up to 155x Cheaper Than LLMs',
+        detail:
+          'Across 265 hand-labeled tasks, Gemini Decision 1 achieved 99.4% accuracy in 205 ms median latency (267 tokens/call, $0.027 per 1k calls) compared with Gemini 4 Hydrogen (100%, 2,838 ms, $2.86), Gemini 4 Carbon (99.6%, 7,239 ms, $4.19), and Gemini 3.8 Flash (100%, 2,813 ms, $0.86).',
+      },
+    ],
+    castor: {
+      kicker: 'PART I · α CASTOR · AGENT ECONOMICS, SAFETY GATES & STRATEGY LENS',
+      title: 'Why Production Agents Needed a Dedicated Control-Flow Brain Separate From Text Generation',
+      subtitle:
+        'Moving high-frequency routing and safety confirmations out of slow autoregressive loops into deterministic, calibrated probability scoring.',
+      paragraphs: [
+        'Every serious multi-agent workflow hits the same economic wall once it leaves the prototype stage: while a user might send only one or two visible messages per minute, the underlying orchestration layer executes dozens of silent internal micro-decisions. It has to classify incoming support tickets, decide whether a SQL statement reads or mutates production rows, and judge whether a turn requires escalating to deeper reasoning. Until now, teams handled those forks by prompting a full generative language model and parsing its text reply.',
+        'In <strong>Google Cloud’s December 10, 2026 engineering post</strong>, Yuhan Gao and Patrick Marlow formalize a cleaner separation of concerns inside Agent Development Kit (ADK): <strong>decision models</strong> evaluate a closed set of answers in a single forward pass and emit calibrated probabilities from 0.0 to 1.0 instead of generating prose tokens. Across <strong>265 hand-labeled test cases</strong>, <strong>Gemini Decision 1</strong> matched generative frontier accuracy at <strong>99.4%</strong> while cutting median latency to <strong>205 milliseconds</strong>—<strong>14x faster</strong> than Gemini 4 Hydrogen and Gemini 3.8 Flash, and <strong>35x faster</strong> than Gemini 4 Carbon.',
+        'Equally strategic is ADK’s refusal to lock teams into a single vendor. Behind one shared <code>BaseClassifier</code> contract, Google ships four adapters: <code>GeminiDecisionsClassifier</code> (Gemini Decision 1, accepting text, images, audio, video, or PDFs with zero output tokens billed), <code>OpenAIDecisionsClassifier</code> (GPT-6 Luna), <code>TypesafeClassifier</code> (TypeSafe AI’s Jev System One model), and <code>LlmClassifier</code> for prototyping directly on any ADK generative model such as <code>gemini-4-hydrogen</code> before provisioning a dedicated decision key.',
+        'Now for the honest fine-print catch: the classifier module ships inside <code>google.adk.labs.classifiers</code> (explicitly marked experimental because decision-model APIs are evolving rapidly), <code>ClassifierNode</code> currently supports <code>Choice</code> and <code>Binary</code> questions rather than rubric <code>Score</code> branching, and single-forward-pass decision models do not emit long free-form chain-of-thought rationales. When an audit trail requires a human-readable paragraph explaining why an edge fired, keep <code>LlmClassifier</code> or log the raw calibrated probabilities via <code>answer_key</code>.',
+      ],
+      pullquote: {
+        quote:
+          'Paying $4.19 per thousand routing turns and waiting seven seconds to check whether a SQL string deletes data was an architectural mismatch; scoring calibrated probabilities in 205 milliseconds at $0.027 per thousand turns restores interactive speed.',
+        attribution: 'GOOGLE GEMINI 4 ARGON · α CASTOR ANALYSIS OF THE DEC 10, 2026 ADK CLASSIFIER RELEASE',
+      },
+      comparisonTable: {
+        id: 'adk-decision-models-265-case-benchmark',
+        caption: 'Google Cloud 265-Case Benchmark: Gemini Decision 1 vs. LlmClassifier Generative Models',
+        columns: ['Model / Classifier', 'Accuracy (Avg)', 'Median Latency', 'Tokens / Call', 'Cost / 1k Calls'],
+        rows: [
+          [
+            'Gemini Decision 1 (GeminiDecisionsClassifier)',
+            '99.4%',
+            '205 ms',
+            '267',
+            '$0.027',
+          ],
+          [
+            'Gemini 4 Hydrogen (LlmClassifier)',
+            '100%',
+            '2,838 ms',
+            '836',
+            '$2.86',
+          ],
+          [
+            'Gemini 4 Carbon (default thinking)',
+            '99.6%',
+            '7,239 ms',
+            '662',
+            '$4.19',
+          ],
+          [
+            'Gemini 3.8 Flash (default thinking)',
+            '100%',
+            '2,813 ms',
+            '569',
+            '$0.86',
+          ],
+        ],
+      },
+      adaptiveQuestions: [
+        {
+          lensTag: 'FOR ENGINEERING & INFRASTRUCTURE LEADS',
+          question: 'How does ClassifierNode prevent broken workflow routes in production?',
+          answer:
+            'Because a Choice question can return only keys defined in its criteria dictionary and ADK validates the Workflow graph at build time, any missing outgoing edge or misspelled label raises an immediate configuration error before user traffic arrives.',
+        },
+        {
+          lensTag: 'FOR SECURITY & COMPLIANCE TEAMS',
+          question: 'What happens if the Gemini Decisions API experiences a transient outage during a risky SQL tool call?',
+          answer:
+            'Google’s reference pattern wraps classifier.classify() inside a try/except handler in FunctionTool require_confirmation and returns True on any exception, failing closed so the agent pauses for explicit human confirmation rather than running unverified mutations.',
+        },
+        {
+          lensTag: 'FOR PRODUCT & AI ARCHITECTS',
+          question: 'When should we keep LlmClassifier instead of switching every step to Gemini Decision 1?',
+          answer:
+            'Keep LlmClassifier while prototyping with an existing model key or when a workflow step specifically requires a long free-form rationale. Move high-frequency routing, triage, and per-call tool gating to GeminiDecisionsClassifier to unlock 14x to 35x lower latency and over 30x to 150x cost savings.',
+        },
+      ],
+    },
+    pollux: {
+      kicker: 'PART II · β POLLUX · SINGLE-PASS ARCHITECTURE, TOOL GATING & IMPLEMENTATION LENS',
+      title: 'Under the Hood: Multi-Question Batching, Probability Thresholds & Fail-Closed Tool Gates',
+      subtitle:
+        'Dissecting google.adk.labs.classifiers internals, zero-output-token billing math, and pairing ADK classifiers with @google/genai v3.9.0 client pipelines.',
+      paragraphs: [
+        'At the wire level, <code>GeminiDecisionsClassifier</code> replaces unconstrained token generation with a single-forward-pass classification request against <code>POST /v1beta/decisions</code> (using <code>gemini-decision-1</code>). Developers can bundle multiple independent <code>Choice</code>, <code>Binary</code>, and <code>Score</code> questions over the same prompt or multimodal asset (text, images, audio, video, or PDFs) inside one <code>classify()</code> call, receiving exact label probabilities while billing zero output tokens.',
+        'Inside ADK <code>Workflow</code> graphs, <code>ClassifierNode</code> wires those probabilities directly into deterministic control flow. A <code>Choice</code> node binds each <code>criteria</code> key to a downstream agent node, while a <code>Binary</code> node compares the positive probability against a configurable <code>threshold</code> (for example <code>0.7</code> for paging on-call engineers) and optionally writes the full answer object into session state under <code>answer_key</code> for downstream auditing.',
+        'For JavaScript and TypeScript backends built on <code>@google/genai v3.9.0</code> (released December 9, 2026) and teams running <code>gemini-api-cli v0.7.0</code> (which shipped <code>gemini-api decide</code> for terminal scripts), the exact same architectural split applies: run fast classification or structured gating before invoking heavy <code>gemini-4-neon</code> or <code>gemini-4-carbon</code> Interactions, and always fail closed when safety predicates encounter network faults.',
+      ],
+      builderRules: [
+        {
+          label: '01 · Batch Related Questions Into One classify() Call',
+          detail:
+            'Pass a dictionary of Choice, Binary, and Score questions in one classifier.classify() request so shared context tokens (267 tokens median) are evaluated once rather than across separate round trips.',
+        },
+        {
+          label: '02 · Always Fail Closed in require_confirmation Tool Predicates',
+          detail:
+            'Never return False inside an exception block gating SQL writes, emails, or external webhooks; return True when classifier.classify() raises so timeouts automatically escalate to human approval.',
+        },
+        {
+          label: '03 · Tune Binary Thresholds Per Blast Radius Instead of Hardcoding 0.5',
+          detail:
+            'Use lower thresholds (such as 0.35 to 0.5) when gating destructive database mutations and higher thresholds (0.7 to 0.85) before waking on-call engineers or escalating to expensive frontier models.',
+        },
+      ],
+      codeCaption: 'ADK CLASSIFIER GATE + @GOOGLE/GENAI V3.9.0 DOWNSTREAM INTERACTION',
+      codeSnippet: `import { GoogleGenAI, RequestCacheControlMode } from "@google/genai";
+
+// Pattern pairing Gemini Decisions pre-flight classification (POST /v1beta/decisions)
+// with @google/genai v3.9.0 Interactions execution and fail-closed safety gating.
+const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
+
+export async function decideAndRouteSupport(ticketText, apiKey) {
+  const decisionRes = await fetch(
+    "https://generativelanguage.googleapis.com/v1beta/models/gemini-decision-1:decide",
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "x-goog-api-key": apiKey,
+      },
+      body: JSON.stringify({
+        input: { text: ticketText },
+        questions: {
+          team: {
+            choice: {
+              instructions: "Which team should handle this ticket?",
+              criteria: {
+                billing: "Invoices, refunds, or subscription charges",
+                technical: "Bugs, errors, outages, or API problems",
+                general: "Product questions and anything else",
+              },
+            },
+          },
+          urgent: {
+            binary: {
+              instructions: "Is this an outage, or does it block production use?",
+            },
+          },
+        },
+      }),
+    }
+  );
+
+  if (!decisionRes.ok) {
+    // Fail closed: route to human escalation queue on classifier outage
+    return { team: "technical", urgentProbability: 1.0, escalated: true };
+  }
+
+  const payload = await decisionRes.json();
+  const urgentProb = payload.answers?.urgent?.probability ?? 1.0;
+  const targetModel = urgentProb >= 0.7 ? "gemini-4-neon" : "gemini-4-hydrogen";
+
+  const interaction = await ai.interactions.create({
+    model: targetModel,
+    cache_control: { mode: RequestCacheControlMode.OFF },
+    input: "Draft triage plan for ticket: " + ticketText,
+  });
+
+  return {
+    team: payload.answers?.team?.choice || "technical",
+    urgentProbability: urgentProb,
+    plan: interaction.output_text,
+  };
+}`,
+      workbench: {
+        title: 'ADK Decision Models & Classifier API Workbench [SIMULATED DEMO]',
+        subtitle: 'Inspect 265-case benchmark economics, ClassifierNode graph safety, and fail-closed FunctionTool gating.',
+        dek: 'Cycle through the verified December 10, 2026 Decision models in ADK presets below.',
+        presets: [
+          {
+            label: '1. GEMINI DECISION 1 VS. GENERATIVE LLMS (265 CASES)',
+            k1: 'Accuracy & Speed',
+            v1: '99.4% accuracy at 205 ms median latency (14x faster than Hydrogen; 35x faster than Carbon)',
+            k2: 'Token Footprint',
+            v2: '267 tokens per call with zero output tokens billed (vs. 836 on Hydrogen & 662 on Carbon)',
+            k3: 'Cost Per 1,000 Calls',
+            v3: '$0.027 vs. $0.86 (Gemini 3.8 Flash), $2.86 (Gemini 4 Hydrogen) & $4.19 (Gemini 4 Carbon)',
+          },
+          {
+            label: '2. CLASSIFIERNODE COMPILE-TIME GRAPH SAFETY',
+            k1: 'Closed Output Space',
+            v1: 'Choice questions emit strictly from declared criteria keys (zero unmapped routing strings)',
+            k2: 'Build-Time Validation',
+            v2: 'ADK checks Workflow edges at construction time and fails early if any label lacks a target',
+            k3: 'Threshold Branching',
+            v3: 'Binary nodes route to True only at >= threshold (e.g. 0.7) and save details in answer_key',
+          },
+          {
+            label: '3. FAIL-CLOSED FUNCTIONTOOL GATING & ADAPTERS',
+            k1: 'Selective Confirmation',
+            v1: 'Safe SQL SELECT queries run immediately; DELETE/UPDATE triggers require_confirmation prompt',
+            k2: 'Outage Resilience',
+            v2: 'needs_confirmation() catches exceptions and returns True so dangerous calls pause for approval',
+            k3: 'Model Portability',
+            v3: 'Swap GeminiDecisionsClassifier, OpenAIDecisionsClassifier, TypesafeClassifier, or LlmClassifier',
+          },
+        ],
+      },
+    },
+    verdict: {
+      title: 'Argon’s Bottom Line: Routing Decisions Belong in Single-Pass Classifiers, Not Reasoning Loops',
+      subtitle:
+        'Decoupling 205 ms calibrated control-flow checks from multi-second LLM reasoning turns cuts orchestration bills by orders of magnitude while making workflow graphs statically verifiable.',
+      paragraphs: [
+        '<strong>Why December 10’s ADK update matters across the stack:</strong> Between December 9’s <code>gemini-api-cli v0.7.0</code> (shipping <code>gemini-api decide</code>) and Gemini Notebook’s upcoming Decisions API routing, Google has turned single-forward-pass classification into a first-class primitive across CLI, SaaS, and now ADK workflows.',
+        '<strong>Practical adoption path:</strong> prototype immediately using <code>LlmClassifier(model="gemini-4-hydrogen")</code> if your project already holds a generative key, then flip one line to <code>GeminiDecisionsClassifier()</code> with an AI Studio key to drop routing latency from multi-second turns down to <code>205 ms</code> and <code>$0.027</code> per thousand decisions.',
+      ],
+      sources: [
+        {
+          role: 'Official Google Cloud Blog Announcement',
+          label: 'Decision models in ADK',
+          author: 'Yuhan Gao & Patrick Marlow, Google Cloud',
+          date: 'December 10, 2026',
+          url: 'https://cloud.google.com/blog/topics/developers-practitioners/decision-models-in-adk/',
+        },
+        {
+          role: 'Official GitHub Release (ADK Python)',
+          label: 'google/adk-python v2.16.0 & v2.16.1 (google.adk.labs.classifiers)',
+          author: 'Google ADK Engineering Team',
+          date: 'December 9, 2026',
+          url: 'https://github.com/google/adk-python/releases/tag/v2.16.1',
+        },
+      ],
+    },
+  },
   'pulse-gemini-notebook-gemini-4-quality-speed': {
     id: 'pulse-gemini-notebook-gemini-4-quality-speed',
     slug: 'gemini-notebook-gemini-4-quality-speed',

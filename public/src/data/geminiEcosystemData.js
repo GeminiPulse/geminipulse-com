@@ -24,6 +24,40 @@ export const PULSE_INTELLIGENCE_FEED = [
     labLabel: 'Neon Studio [DEMO] →',
   },
   {
+    id: 'pulse-adk-decision-models-classifier-api',
+    title: 'Google Cloud Ships Decision Models in ADK: Model-Agnostic Classifier API, ClassifierNode Routing & 205 ms Tool Gating',
+    tldr: 'Published December 10, 2026 (09:00 UTC): Google Cloud introduces google.adk.labs.classifiers in Agent Development Kit (ADK Python v2.16.0+), replacing full LLM routing turns with single-forward-pass calibrated probabilities (Choice, Binary, Score) across Gemini Decision 1 (99.4% accuracy, 205 ms median, $0.027 per 1k calls—14x to 35x faster and up to 155x cheaper than LLMs), GPT-6 Luna, TypeSafe Jev, and LlmClassifier.',
+    summary:
+      'Published December 10, 2026 (09:00 UTC) on the Google Cloud Blog by Yuhan Gao and Patrick Marlow: introduces the model-agnostic classifier API (google.adk.labs.classifiers, available in ADK Python v2.16.0+) with three typed question schemas (Choice, Binary, and Score), ClassifierNode workflow routing with build-time graph edge verification and probability thresholds, and dynamic FunctionTool require_confirmation predicates that fail closed during outages. Ships four drop-in classifiers behind BaseClassifier—GeminiDecisionsClassifier (Gemini Decision 1, zero output tokens billed, supporting text, images, audio, video, and PDFs), OpenAIDecisionsClassifier (GPT-6 Luna), TypesafeClassifier (TypeSafe AI Jev), and LlmClassifier (for prototyping on LLMs like gemini-4-hydrogen). Across 265 hand-labeled benchmark cases, Gemini Decision 1 achieved 99.4% accuracy at 205 ms median latency, 267 tokens/call, and $0.027 per 1,000 calls, compared against Gemini 4 Hydrogen (100%, 2,838 ms, $2.86), Gemini 4 Carbon (99.6%, 7,239 ms, $4.19), and Gemini 3.8 Flash (100%, 2,813 ms, $0.86).',
+    category: 'Agentic Engineering & Security',
+    tag: 'ADK Classifier API',
+    modelBadge: 'ADK Decision Models',
+    impactScore: '9.6 / 10',
+    date: '2026-12-10T09:00:00Z',
+    sourceLabel: 'Google Cloud Blog: Decision Models in ADK (Dec 10, 2026)',
+    sourceUrl: 'https://cloud.google.com/blog/topics/developers-practitioners/decision-models-in-adk/',
+    groundedBy: 'Official Google Cloud Blog (2026-12-10T09:00:00Z) — Yuhan Gao & Patrick Marlow',
+    seriesUrl: '/series/adk-decision-models/part-1-what-changed-decision-models-adk.html',
+    seriesLabel: '3-Part Series →',
+    labUrl: '/labs/gemini-adk-decision-models-studio.html',
+    labLabel: 'ADK Decisions Studio [DEMO] →',
+  },
+  {
+    id: 'pulse-antigravity-cli-v1-5-28',
+    title: 'Google Releases Antigravity CLI v1.5.28: agy login/logout, Opt-In Context/Quota Indicators, OSC 9;4 & Per-Turn ACP Forking',
+    tldr: 'Released December 10, 2026 (07:34 UTC): google-antigravity/antigravity-cli v1.5.28 adds top-level agy login (--no-browser, --status) and agy logout shell commands, OSC 9;4 attention progress bars, opt-in /config Usage Indicators (context, quota, reset), dynamic Enterprise/Vertex Orchestrator model selection, live remote /swarm board tailing, per-turn agy acp session/fork via messageId, GOMAXPROCS=4 cap, and canonical MCP OAuth binding.',
+    summary:
+      'Published December 10, 2026 (07:34:16 UTC) on GitHub (github.com/google-antigravity/antigravity-cli/releases/tag/1.5.28): (1) Shell Auth & Terminal Telemetry: adds top-level agy login (--no-browser, --status exit 0/1) and agy logout with automatic SSH/headless paste-code fallback, OSC 9;4 terminal progress bars when attention is needed (AGY_CLI_OSC94=on|off), and opt-in /config Usage Indicators (usageIndicators: context, quota, reset); (2) Enterprise & Remote Swarm: adds dynamic Orchestrator planner/executor model selection from enabled account catalogs on Gemini Enterprise, Vertex AI pay-as-you-go, and ADC sessions, plus live /swarm board and active-items tray tailing in --remote-agent sessions without waking stopped sandboxes; (3) ACP Per-Turn Forking & Runtime Efficiency: attaches step-keyed messageId on agent_message_chunk and agent_thought_chunk updates for _meta.jetbrains.air.fork in session/fork (JSON-RPC -32602 validation), removes deprecated /codesearch aliases, caps default in-process GOMAXPROCS at 4, runs concurrent command/workflow/skill discovery, and binds pre-registered MCP OAuth clients to canonical HTTPS URLs; and (4) 30 Security & Reliability Fixes covering ALL_PROXY/OS proxy fallback, altscreen copy borders, statusLine child approval aggregation, run_workflow workspace leak cleanup, stale remote credentials on /logout, and Remote Control WebSocket/voice error isolation.',
+    category: 'Antigravity App & CLI',
+    tag: 'Antigravity CLI 1.5.28',
+    modelBadge: 'Antigravity CLI 1.5.28',
+    impactScore: '9.4 / 10',
+    date: '2026-12-10T07:34:16Z',
+    sourceLabel: 'GitHub Official Release: google-antigravity/antigravity-cli 1.5.28 (Dec 10, 2026)',
+    sourceUrl: 'https://github.com/google-antigravity/antigravity-cli/releases/tag/1.5.28',
+    groundedBy: 'Official Google GitHub Release: google-antigravity/antigravity-cli 1.5.28 (2026-12-10T07:34:16Z)',
+  },
+  {
     id: 'pulse-genai-sdks-v3-9-agent-env-cache',
     title: 'Google Releases Gen AI SDKs v3.9.0 (JS/Python) & v1.82.0 (Go): AgentEnvironment, Request cache_control (mode=off), Live historyConfig & Secret Redaction',
     tldr: 'Released December 9, 2026 (23:41–23:44 UTC): Simultaneous releases across googleapis/js-genai v3.9.0, python-genai v3.9.0, and go-genai v1.82.0 expose Agent.environment, Agent.environment_id, and AgentEnvironment, add request-level cache_control (mode = off) on both GenerateContentConfig and Interactions API, add LiveConnectConfig.historyConfig in JS, add verbatim BCP-47 language_code on AudioTranscription and WordInfo, auto-redact Python _sensitive_fields in repr/str, and harden Go tokenizer caching.',
@@ -3379,6 +3413,49 @@ export const GEMINI_MODEL_MATRIX = [
 
 export const STUDIO_LAB_BLUEPRINTS = [
   {
+    id: 'lab-gemini-adk-decision-models-studio',
+    title: 'ADK Decision Models & Classifier API Studio [SIMULATED DEMO]',
+    badge: 'Dec 10, 2026 ADK Classifiers',
+    model: 'gemini-decision-1',
+    href: '/labs/gemini-adk-decision-models-studio.html',
+    description:
+      'Interactive workbench modeling Google Cloud’s December 10, 2026 Decision models in ADK release: inspect Choice, Binary, and Score question schemas, ClassifierNode compile-time edge checks, fail-closed FunctionTool require_confirmation SQL gates, 1-line classifier swaps across Gemini Decision 1 / GPT-6 Luna / Jev / LlmClassifier, and the 265-case benchmark.',
+    prompt:
+      'Simulate ClassifierNode support routing, fail-closed SQL deletion gating, classifier outage handling, and 205 ms vs 7,239 ms benchmark latency.',
+    tsCode: `import { GoogleGenAI } from "@google/genai";
+
+// Gate destructive tool calls with Gemini Decision 1 or fall back to fail-closed confirmation
+const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
+
+export async function gateSqlWithGemini(sqlQuery: string) {
+  const res = await ai.models.generateContent({
+    model: "gemini-4-hydrogen",
+    contents: "Return JSON {\"changesData\": boolean} for SQL: " + sqlQuery,
+    config: { responseMimeType: "application/json" },
+  });
+  return JSON.parse(res.text || "{\"changesData\": true}");
+}`,
+    pyCode: `from google.adk.labs.classifiers import Binary, Choice, GeminiDecisionsClassifier
+
+classifier = GeminiDecisionsClassifier()
+response = await classifier.classify(
+    input="Our API has returned 500s for 20 minutes and orders are failing.",
+    questions={
+        "team": Choice(
+            instructions="Which team should handle this ticket?",
+            criteria={"billing": "Invoices or refunds", "technical": "Bugs or outages"},
+        ),
+        "urgent": Binary(instructions="Does this block the customer's production use?"),
+    },
+)`,
+    simulatedSteps: [
+      'Single Forward Pass -> Calibrated probabilities for Choice, Binary, and Score without generating text tokens',
+      'Compile-Time Graph Safety -> ClassifierNode verifies every criteria key maps to an outgoing Workflow edge before execution',
+      'Fail-Closed Tool Gate -> FunctionTool(run_sql, require_confirmation=needs_confirmation) returns True on exception',
+      '265-Case Benchmark -> Gemini Decision 1 hits 99.4% accuracy in 205 ms at $0.027 per 1k calls (14x to 35x faster than LLMs)',
+    ],
+  },
+  {
     id: 'lab-gemini-ultra-coding-agents-studio',
     title: 'Google AI Ultra in Eligible Coding Agents Studio [SIMULATED DEMO]',
     badge: 'Dec 9, 2026 AI Ultra Pilot',
@@ -5924,6 +6001,25 @@ video_turn = client.interactions.create(
 ];
 
 export const INITIAL_SHOWCASE_PROJECTS = [
+  {
+    id: 'showcase-gemini-adk-decision-models-studio',
+    name: 'ADK Decision Models & Classifier API Studio [SIMULATED DEMO]',
+    creator: 'GeminiPulse Labs (Built with Google Gemini 4 Argon)',
+    provenanceBadge: 'Gemini Labs Original',
+    authorUid: 'system-gemini-4-argon',
+    category: 'Tools & Labs',
+    tagline:
+      'Interactive workbench modeling Google Cloud’s December 10, 2026 google.adk.labs.classifiers release: simulate Choice/Binary/Score routing, fail-closed SQL FunctionTool gates, 1-line provider swaps, and the 265-case benchmark (205 ms, $0.027/1k calls).',
+    models: ['gemini-decision-1', 'gemini-4-hydrogen', 'gemini-4-carbon', 'gemini-3.8-flash'],
+    architectureHighlight:
+      'Gemini Labs Original (/labs/gemini-adk-decision-models-studio.html): [SIMULATED DEMO] Models ClassifierNode build-time graph validation, fail-closed require_confirmation predicates, and single-forward-pass probability calibration.',
+    url: '/labs/gemini-adk-decision-models-studio.html',
+    upvotes: 1,
+    verifiedByGemini: true,
+    featured: true,
+    status: 'published',
+    createdAt: '2026-12-10T09:00:00Z',
+  },
   {
     id: 'showcase-gemini-ultra-coding-agents-studio',
     name: 'Google AI Ultra in Eligible Coding Agents Studio [SIMULATED DEMO]',

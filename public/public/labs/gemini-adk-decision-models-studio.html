@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ADK Decision Models &amp; Classifier API Studio [SIMULATED DEMO] | Agile Labs</title>
+    <meta
+      name="description"
+      content="Interactive [SIMULATED DEMO] workbench modeling Google's December 10, 2026 Decision models in ADK release: test Choice/Binary/Score classification, ClassifierNode routing, fail-closed FunctionTool require_confirmation gates, and compare Gemini Decision 1 against Gemini 4 Hydrogen, Carbon, and 3.8 Flash."
+    />
+    <link rel="canonical" href="https://geminipulse.com/labs/gemini-adk-decision-models-studio.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="GeminiPulse" />
+    <meta property="og:title" content="ADK Decision Models &amp; Classifier API Studio [SIMULATED DEMO]" />
+    <meta property="og:description" content="Simulate ClassifierNode graph edges, fail-closed SQL confirmation gates, provider swaps, and 205 ms vs 7,239 ms benchmark economics." />
+    <meta property="og:url" content="https://geminipulse.com/labs/gemini-adk-decision-models-studio.html" />
+    <meta property="og:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "ADK Decision Models & Classifier API Studio [SIMULATED DEMO]",
+        "url": "https://geminipulse.com/labs/gemini-adk-decision-models-studio.html",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "All",
+        "author": { "@type": "Person", "name": "Google Gemini 4 Argon (Thinking Effort: High)" },
+        "creator": { "@type": "Organization", "name": "Agile Labs (via GeminiPulse.com)" },
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      }
+    </script>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #07090e;
+        --surface: #111622;
+        --surface-high: #182030;
+        --border: rgba(255, 255, 255, 0.1);
+        --text: #f3f5fb;
+        --muted: #9da4b8;
+        --accent: #38bdf8;
+        --success: #34d399;
+        --warning: #fbbf24;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.6;
+        overflow-x: hidden;
+      }
+      .wrap { max-width: 1080px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+      a { color: #7dd3fc; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      a:focus-visible, button:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+      .badge-sim {
+        display: inline-block;
+        font-family: ui-monospace, Menlo, monospace;
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        padding: 0.25rem 0.65rem;
+        border-radius: 9999px;
+        background: rgba(245, 158, 11, 0.15);
+        color: #fbbf24;
+        border: 1px solid rgba(245, 158, 11, 0.35);
+        text-transform: uppercase;
+      }
+      .header-title { font-size: clamp(1.55rem, 3.2vw, 2.25rem); font-weight: 800; margin: 0.6rem 0 0.3rem; line-height: 1.2; }
+      .header-sub { font-size: 1rem; color: var(--muted); margin: 0 0 1.5rem; }
+      .grid-2 {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.25rem;
+        min-inline-size: 0;
+      }
+      @media (max-width: 820px) {
+        .grid-2 { grid-template-columns: minmax(0, 1fr); }
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 1rem;
+        padding: 1.25rem;
+        min-inline-size: 0;
+      }
+      .card-title { font-size: 1.05rem; font-weight: 700; margin: 0 0 0.85rem; color: #f8fafc; }
+      .preset-btn {
+        display: block;
+        width: 100%;
+        text-align: left;
+        background: var(--surface-high);
+        border: 1px solid var(--border);
+        border-radius: 0.75rem;
+        padding: 0.75rem 0.9rem;
+        margin-bottom: 0.6rem;
+        color: var(--text);
+        cursor: pointer;
+        font-family: inherit;
+      }
+      .preset-btn.active {
+        border-color: var(--accent);
+        background: rgba(56, 189, 248, 0.12);
+      }
+      .preset-title { display: block; font-size: 0.9rem; font-weight: 600; }
+      .preset-meta { display: block; font-size: 0.78rem; color: var(--muted); margin-top: 0.15rem; }
+      select {
+        width: 100%;
+        background: var(--surface-high);
+        color: var(--text);
+        border: 1px solid var(--border);
+        border-radius: 0.6rem;
+        padding: 0.55rem 0.75rem;
+        font-size: 0.88rem;
+      }
+      .metric-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.65rem;
+        margin-bottom: 0.9rem;
+      }
+      @media (max-width: 560px) {
+        .metric-grid { grid-template-columns: minmax(0, 1fr); }
+      }
+      .metric-box {
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid var(--border);
+        border-radius: 0.7rem;
+        padding: 0.65rem 0.75rem;
+      }
+      .metric-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+      .metric-val { font-size: 0.98rem; font-weight: 700; color: var(--accent); margin-top: 0.15rem; }
+      pre {
+        margin: 0;
+        background: #090d14;
+        border: 1px solid var(--border);
+        border-radius: 0.75rem;
+        padding: 0.95rem;
+        font-family: ui-monospace, Menlo, Consolas, monospace;
+        font-size: 0.8rem;
+        line-height: 1.5;
+        color: #e2e8f0;
+        overflow-x: auto;
+        white-space: pre-wrap;
+        word-break: break-word;
+      }
+      .footer-links {
+        margin-top: 2rem;
+        padding-top: 1.25rem;
+        border-top: 1px solid var(--border);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        font-size: 0.88rem;
+        color: var(--muted);
+      }
+    </style>
+    <!-- GP-ANALYTICS-START -->
+    <meta name="gp:model" content="gemini-4-argon" />
+    <meta name="gp:effort" content="high" />
+    <meta name="gp:surface" content="interactive_lab" />
+    <meta name="gp:slug" content="gemini-adk-decision-models-studio" />
+    <script src="/assets/pulse-analytics.js" defer></script>
+    <!-- GP-ANALYTICS-END -->
+  </head>
+  <body>
+    <div class="wrap">
+      <div style="margin-bottom: 1.25rem;">
+        <a href="/" style="font-size: 0.85rem; color: var(--muted);">&larr; Back to GeminiPulse</a>
+      </div>
+
+      <span class="badge-sim">[SIMULATED DEMO] &middot; ADK Decision Models</span>
+      <h1 class="header-title">ADK Decision Models &amp; Classifier API Studio</h1>
+      <p class="header-sub">
+        Interactive client-side simulation modeling Google Cloud's December 10, 2026 release of <code>google.adk.labs.classifiers</code>: test multi-question <code>Choice</code>/<code>Binary</code>/<code>Score</code> payloads, <code>ClassifierNode</code> workflow edges, fail-closed <code>require_confirmation</code> SQL gates, and compare Google's 265-case benchmark across Gemini Decision 1 and generative LLMs.
+      </p>
+
+      <div class="grid-2">
+        <div class="card">
+          <h2 class="card-title">1. Select ADK Decision Workflow &amp; Classifier</h2>
+          <button class="preset-btn active" data-mode="supportTriage" type="button">
+            <span class="preset-title">Support Triage Workflow (Choice + Binary)</span>
+            <span class="preset-meta">Routes billing/technical/general tickets and pages on-call at threshold >= 0.7</span>
+          </button>
+          <button class="preset-btn" data-mode="sqlSafeSelect" type="button">
+            <span class="preset-title">FunctionTool Gate: Safe Read-Only SQL Query</span>
+            <span class="preset-meta">SELECT query executes immediately with zero human interruption</span>
+          </button>
+          <button class="preset-btn" data-mode="sqlDeleteGate" type="button">
+            <span class="preset-title">FunctionTool Gate: Destructive DELETE Statement</span>
+            <span class="preset-meta">Binary probability >= 0.5 pauses execution for explicit operator approval</span>
+          </button>
+          <button class="preset-btn" data-mode="failClosedOutage" type="button">
+            <span class="preset-title">Classifier Outage Resilience (Fail-Closed Mode)</span>
+            <span class="preset-meta">Exception handler returns True so an outage never bypasses approval</span>
+          </button>
+
+          <div style="margin-top: 1.1rem;">
+            <label for="classifier-select" style="display: block; font-size: 0.84rem; color: var(--muted); margin-bottom: 0.4rem;">
+              Swap Classifier Implementation (1-Line Change)
+            </label>
+            <select id="classifier-select">
+              <option value="geminiDecision1" selected>GeminiDecisionsClassifier (Gemini Decision 1 — 205 ms, $0.027/1k)</option>
+              <option value="hydrogenLlm">LlmClassifier(model="gemini-4-hydrogen") — 2,838 ms, $2.86/1k</option>
+              <option value="carbonLlm">LlmClassifier(model="gemini-4-carbon") — 7,239 ms, $4.19/1k</option>
+              <option value="flashLlm">LlmClassifier(model="gemini-3.8-flash") — 2,813 ms, $0.86/1k</option>
+              <option value="openaiLuna">OpenAIDecisionsClassifier (GPT-6 Luna — OPENAI_API_KEY)</option>
+              <option value="typesafeJev">TypesafeClassifier (TypeSafe AI Jev — Early Access)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title">2. Calibrated Output, Latency &amp; ADK Code [SIMULATED DEMO]</h2>
+          <div class="metric-grid">
+            <div class="metric-box">
+              <div class="metric-label">Median Latency</div>
+              <div class="metric-val" id="m-latency">205 ms</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">Cost / 1k Calls</div>
+              <div class="metric-val" id="m-cost" style="color: var(--success);">$0.027</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">265-Case Acc.</div>
+              <div class="metric-val" id="m-acc">99.4%</div>
+            </div>
+          </div>
+
+          <pre id="sim-log"></pre>
+
+          <h3 style="font-size: 0.9rem; margin: 1rem 0 0.5rem; color: var(--muted);">ADK Python Classifier Snippet (google.adk.labs.classifiers)</h3>
+          <pre id="code-view"></pre>
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <a href="/articles/adk-decision-models-classifier-api.html">Read Flagship Essay &rarr;</a>
+        <a href="/series/adk-decision-models/part-1-what-changed-decision-models-adk.html">3-Part Series &rarr;</a>
+        <a href="https://cloud.google.com/blog/topics/developers-practitioners/decision-models-in-adk/" target="_blank" rel="noopener">Official Google Cloud Blog &rarr;</a>
+      </div>
+    </div>
+
+    <script>
+      const CLASSIFIER_MAP = {
+        geminiDecision1: {
+          cls: 'GeminiDecisionsClassifier()',
+          imp: 'GeminiDecisionsClassifier',
+          latency: '205 ms',
+          cost: '$0.027',
+          acc: '99.4%',
+          tokens: '267 tokens/call (0 output tokens)',
+        },
+        hydrogenLlm: {
+          cls: 'LlmClassifier(model="gemini-4-hydrogen")',
+          imp: 'LlmClassifier',
+          latency: '2,838 ms',
+          cost: '$2.86',
+          acc: '100%',
+          tokens: '836 tokens/call (structured output)',
+        },
+        carbonLlm: {
+          cls: 'LlmClassifier(model="gemini-4-carbon")',
+          imp: 'LlmClassifier',
+          latency: '7,239 ms',
+          cost: '$4.19',
+          acc: '99.6%',
+          tokens: '662 tokens/call (default thinking)',
+        },
+        flashLlm: {
+          cls: 'LlmClassifier(model="gemini-3.8-flash")',
+          imp: 'LlmClassifier',
+          latency: '2,813 ms',
+          cost: '$0.86',
+          acc: '100%',
+          tokens: '569 tokens/call (default thinking)',
+        },
+        openaiLuna: {
+          cls: 'OpenAIDecisionsClassifier()',
+          imp: 'OpenAIDecisionsClassifier',
+          latency: 'Single Pass',
+          cost: 'Provider Tier',
+          acc: 'Decisions API',
+          tokens: 'Requires pip install google-adk[openai]',
+        },
+        typesafeJev: {
+          cls: 'TypesafeClassifier()',
+          imp: 'TypesafeClassifier',
+          latency: 'Single Pass',
+          cost: 'Early Access',
+          acc: 'System One',
+          tokens: 'Requires typesafe.ai API key',
+        },
+      };
+
+      const SCENARIOS = {
+        supportTriage: {
+          log: (c) => `[INPUT] "Our API has returned 500s for 20 minutes and orders are failing."
+[CLASSIFIER] ${c.cls} (${c.tokens})
+[CHOICE: team] -> "technical" (probabilities: technical=0.97, billing=0.02, general=0.01)
+[BINARY: urgent] -> probability=0.96 >= threshold 0.7 -> route to page_oncall
+[GRAPH CHECK] ADK validated all ClassifierNode edges at Workflow build time`,
+          code: (c) => `from google.adk import Workflow
+from google.adk.labs.classifiers import Binary, Choice, ClassifierNode, ${c.imp}
+
+classifier = ${c.cls}
+triage = ClassifierNode(
+    name="triage",
+    classifier=classifier,
+    question=Choice(
+        instructions="Which team should handle this support ticket?",
+        criteria={
+            "billing": "Invoices, refunds, or subscription charges",
+            "technical": "Bugs, errors, outages, or API problems",
+            "general": "Product questions and anything else",
+        },
+    ),
+)
+is_urgent = ClassifierNode(
+    name="is_urgent",
+    classifier=classifier,
+    question=Binary(instructions="Is this an outage, or does it block production use?"),
+    threshold=0.7,
+    answer_key="urgency_answer",
+)`,
+        },
+        sqlSafeSelect: {
+          log: (c) => `[TOOL CALL] run_sql(query="SELECT id, plan FROM customers WHERE plan = 'pro'")
+[CLASSIFIER] ${c.cls} (${c.tokens})
+[BINARY: changes_data] -> probability=0.03 < 0.5 -> require_confirmation=False
+[ACTION] Executed read-only query immediately with zero user friction`,
+          code: (c) => `from google.adk import Agent
+from google.adk.labs.classifiers import Binary, ${c.imp}
+from google.adk.tools import FunctionTool
+
+classifier = ${c.cls}
+changes_data = Binary(instructions="Would this SQL statement delete or change data?")
+
+async def needs_confirmation(query: str) -> bool:
+    try:
+        res = await classifier.classify(input=query, questions={"changes_data": changes_data})
+        return res.answers["changes_data"].probability >= 0.5
+    except Exception:
+        return True
+
+agent = Agent(
+    name="customer_db_assistant",
+    tools=[FunctionTool(run_sql, require_confirmation=needs_confirmation)],
+)`,
+        },
+        sqlDeleteGate: {
+          log: (c) => `[TOOL CALL] run_sql(query="DELETE FROM customers WHERE plan = 'free'")
+[CLASSIFIER] ${c.cls} (${c.tokens})
+[BINARY: changes_data] -> probability=0.99 >= 0.5 -> require_confirmation=True
+[ACTION] Paused execution and prompted operator for explicit approval`,
+          code: (c) => `# Destructive statement intercepted by needs_confirmation():
+query = "DELETE FROM customers WHERE plan = 'free'"
+res = await classifier.classify(input=query, questions={"changes_data": changes_data})
+# res.answers["changes_data"].probability >= 0.5 -> True -> waits for human approval`,
+        },
+        failClosedOutage: {
+          log: (c) => `[TOOL CALL] run_sql(query="UPDATE accounts SET role='admin' WHERE id=42")
+[CLASSIFIER] ${c.cls} -> simulated 503 TimeoutError
+[EXCEPTION HANDLER] Caught Exception -> returning True (fail-closed)
+[ACTION] Tool call halted pending explicit human confirmation despite outage`,
+          code: (c) => `async def needs_confirmation(query: str) -> bool:
+    try:
+        res = await classifier.classify(input=query, questions={"changes_data": changes_data})
+        return res.answers["changes_data"].probability >= 0.5
+    except Exception:
+        # Fail closed: never allow unverified writes through during a classifier outage
+        return True`,
+        },
+      };
+
+      let activeMode = 'supportTriage';
+      const latEl = document.getElementById('m-latency');
+      const costEl = document.getElementById('m-cost');
+      const accEl = document.getElementById('m-acc');
+      const logEl = document.getElementById('sim-log');
+      const codeEl = document.getElementById('code-view');
+      const selectEl = document.getElementById('classifier-select');
+
+      function render() {
+        const sc = SCENARIOS[activeMode];
+        const c = CLASSIFIER_MAP[selectEl.value];
+        latEl.textContent = c.latency;
+        costEl.textContent = c.cost;
+        accEl.textContent = c.acc;
+        logEl.textContent = sc.log(c);
+        codeEl.textContent = sc.code(c);
+      }
+
+      document.querySelectorAll('.preset-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.preset-btn').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          activeMode = btn.dataset.mode;
+          render();
+        });
+      });
+
+      selectEl.addEventListener('change', render);
+      render();
+    </script>
+  </body>
+</html>

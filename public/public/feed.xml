@@ -20,6 +20,22 @@
   </entry>
 
   <entry>
+    <title>Prompting Frontier LLMs for Yes/No Routing Burned Seconds and Dollars on Every Step. Google ADK Ships Model-Agnostic Decision Models at 205 ms Median Latency and $0.027 Per 1,000 Calls. (Flagship Gemini Essay)</title>
+    <link href="https://geminipulse.com/articles/adk-decision-models-classifier-api.html" />
+    <id>https://geminipulse.com/articles/adk-decision-models-classifier-api.html</id>
+    <updated>2026-12-10T09:00:00.000Z</updated>
+    <summary>Unveiled December 10, 2026 by Google Cloud engineer Yuhan Gao and Group Product Manager Patrick Marlow, the google.adk.labs.classifiers API brings single-forward-pass probability scoring to workflow edges and tool confirmation gates.</summary>
+  </entry>
+
+  <entry>
+    <title>Google Releases Antigravity CLI v1.5.28: agy login/logout, Opt-In Context/Quota Indicators, OSC 9;4 &amp; Per-Turn ACP Forking. (Flagship Gemini Essay)</title>
+    <link href="https://geminipulse.com/articles/antigravity-cli-v1-5-28.html" />
+    <id>https://geminipulse.com/articles/antigravity-cli-v1-5-28.html</id>
+    <updated>2026-12-10T07:34:16.000Z</updated>
+    <summary>google-antigravity/antigravity-cli v1.5.28 adds top-level agy login (--no-browser, --status) and agy logout shell commands, OSC 9;4 attention progress bars, opt-in /config Usage Indicators (context, quota, reset), dynamic Enterprise/Vertex Orchestrator model selection, live remote /swarm board tailing, per-turn agy acp session/fork via messageId, GOMAXPROCS=4 cap, and canonical MCP OAuth binding.</summary>
+  </entry>
+
+  <entry>
     <title>Isolated Copilots Force Humans to Copy-Paste Between Tabs. The Global Gemini Agent Brings Persistent Cloud Execution, Team Minis &amp; Agent Sandbox GA Straight Into Work. (Flagship Gemini Essay)</title>
     <link href="https://geminipulse.com/articles/gemini-agent-minis-global-rollout.html" />
     <id>https://geminipulse.com/articles/gemini-agent-minis-global-rollout.html</id>
@@ -57,22 +73,6 @@
     <id>https://geminipulse.com/articles/gemini-platform-sandboxes-governance-ga.html</id>
     <updated>2026-12-09T16:30:00.000Z</updated>
     <summary>Google Cloud graduates Agent Sandbox (gVisor micro-VMs with BYOC, browser Computer Use, Snapshot API, and Shell execution), Semantic Governance Policy, Verify AI API (5-level confidence + C2PA), Skills in Agent Registry, and Agent Anomaly Detection to GA, alongside Deferred Scheduling (up to 50% discount), fine-tuned Gemini 3.8 Flash at base rates, open-source AQuA, Harbor evals, and Agentic video processing (-90% tokens).</summary>
-  </entry>
-
-  <entry>
-    <title>Google Ships Antigravity CLI v1.5.27: Multimodal ACP Audio/Video/PDF Prompts, 64 KiB Remote Caps &amp; Local Auth Isolation. (Flagship Gemini Essay)</title>
-    <link href="https://geminipulse.com/articles/antigravity-cli-v1-5-27.html" />
-    <id>https://geminipulse.com/articles/antigravity-cli-v1-5-27.html</id>
-    <updated>2026-12-09T00:07:18.000Z</updated>
-    <summary>Google Antigravity CLI v1.5.27 adds inline audio plus embedded audio, video, and PDF prompt support to agy acp (with JSON-RPC -32602 size/format checks), speeds up /plugin, /resume, and /diff, caps Remote Control inline tool outputs at 64 KiB, prevents shell/sidecar calls to local auth/delete server routes, and fixes 34 reliability, hook, and Enterprise billing bugs.</summary>
-  </entry>
-
-  <entry>
-    <title>Google Announces ADK for Kotlin 2.0: Graph-Based Coroutine Workflows, ClassifierNode, Live Flows &amp; OpenTelemetry. (Flagship Gemini Essay)</title>
-    <link href="https://geminipulse.com/articles/adk-kotlin-v2-0-graph-workflows.html" />
-    <id>https://geminipulse.com/articles/adk-kotlin-v2-0-graph-workflows.html</id>
-    <updated>2026-12-09T15:30:00.000Z</updated>
-    <summary>Announced December 9, 2026: Google launches Agent Development Kit (ADK) for Kotlin 2.0 (google/adk-kotlin v2.0.0) for JVM and Android, unifying LlmAgent and Workflow under Node, adding typed node lambdas, ClassifierNode (Choice/Binary), JoinNode parallel fan-out/fan-in, NodeConfig retries, requestInput() HITL checkpoints, Runner.runLive real-time streaming workflows, and OpenTelemetry tracing.</summary>
   </entry>
 
   <entry>
