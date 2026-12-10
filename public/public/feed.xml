@@ -44,6 +44,14 @@
   </entry>
 
   <entry>
+    <title>Multi-Document Research Broke When Context Grew Past Fifty Files. Gemini Notebook Upgrades to Gemini 4 Reasoning, Cutting Hallucinations 93% Across 600-Source Libraries. (Flagship Gemini Essay)</title>
+    <link href="https://geminipulse.com/articles/gemini-notebook-gemini-4-quality-speed.html" />
+    <id>https://geminipulse.com/articles/gemini-notebook-gemini-4-quality-speed.html</id>
+    <updated>2026-12-09T23:00:00.000Z</updated>
+    <summary>Detailed December 9, 2026 by Gemini Notebook Engineering Director Anuja Agrawal and Software Engineer Rahul Nagurtha, the Gemini 4 rollout brings multi-step retrieval, background session completion, and upcoming Decisions API fast-pathing to notebook.google.</summary>
+  </entry>
+
+  <entry>
     <title>Google Cloud Ships Agent Sandbox GA (BYOC, Computer Use, Snapshot API, Shell), Semantic Governance, Verify AI, AQuA &amp; Deferred Scheduling. (Flagship Gemini Essay)</title>
     <link href="https://geminipulse.com/articles/gemini-platform-sandboxes-governance-ga.html" />
     <id>https://geminipulse.com/articles/gemini-platform-sandboxes-governance-ga.html</id>
@@ -65,14 +73,6 @@
     <id>https://geminipulse.com/articles/adk-kotlin-v2-0-graph-workflows.html</id>
     <updated>2026-12-09T15:30:00.000Z</updated>
     <summary>Announced December 9, 2026: Google launches Agent Development Kit (ADK) for Kotlin 2.0 (google/adk-kotlin v2.0.0) for JVM and Android, unifying LlmAgent and Workflow under Node, adding typed node lambdas, ClassifierNode (Choice/Binary), JoinNode parallel fan-out/fan-in, NodeConfig retries, requestInput() HITL checkpoints, Runner.runLive real-time streaming workflows, and OpenTelemetry tracing.</summary>
-  </entry>
-
-  <entry>
-    <title>Google Cloud Details Open Knowledge Format (OKF) v0.3 + Apache Ossie to Prevent Agent Metric Drift. (Flagship Gemini Essay)</title>
-    <link href="https://geminipulse.com/articles/okf-v0-3-apache-ossie-semantic-metrics.html" />
-    <id>https://geminipulse.com/articles/okf-v0-3-apache-ossie-semantic-metrics.html</id>
-    <updated>2026-12-09T17:00:00.000Z</updated>
-    <summary>Google Cloud publishes its first Open Knowledge Format (OKF v0.3) use-case guide pairing Markdown concepts with Apache Ossie semantic models—pinning SHA-256 model versions and #kind:name fragments in Stage 1 and declaring exhaustive approved query-surface dimensions in Stage 2 so agents cannot invent bad SQL joins or expose restricted fields.</summary>
   </entry>
 
   <entry>

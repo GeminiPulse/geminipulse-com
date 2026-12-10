@@ -24,6 +24,36 @@ export const PULSE_INTELLIGENCE_FEED = [
     labLabel: 'Neon Studio [DEMO] →',
   },
   {
+    id: 'pulse-genai-sdks-v3-9-agent-env-cache',
+    title: 'Google Releases Gen AI SDKs v3.9.0 (JS/Python) & v1.82.0 (Go): AgentEnvironment, Request cache_control (mode=off), Live historyConfig & Secret Redaction',
+    tldr: 'Released December 9, 2026 (23:41–23:44 UTC): Simultaneous releases across googleapis/js-genai v3.9.0, python-genai v3.9.0, and go-genai v1.82.0 expose Agent.environment, Agent.environment_id, and AgentEnvironment, add request-level cache_control (mode = off) on both GenerateContentConfig and Interactions API, add LiveConnectConfig.historyConfig in JS, add verbatim BCP-47 language_code on AudioTranscription and WordInfo, auto-redact Python _sensitive_fields in repr/str, and harden Go tokenizer caching.',
+    summary:
+      'Published December 9, 2026 (23:41 to 23:44 UTC) across GitHub googleapis/js-genai v3.9.0, googleapis/python-genai v3.9.0, and googleapis/go-genai v1.82.0: (1) AgentEnvironment Provisioning: exposes Agent.environment (input-only interactions.Environment definition or existing environment ID to clone at create time), output-only immutable Agent.environment_id, and AgentEnvironment types in the Managed Agents surface; (2) Request-Level Prefix Cache Control: exposes RequestCacheControl (mode = off) on both GenerateContentConfig.cacheControl (Gemini Developer API only, explicitly rejected on Gemini Enterprise / Vertex mode, disabling cache writes for the turn while keeping cached-read lookups) and Interactions API CreateModelInteraction.cache_control (not inherited across previous_interaction_id turns); (3) Live API History & Verbatim Transcription Language: adds LiveConnectConfig.historyConfig (HistoryConfig) in @google/genai and optional IETF BCP-47 language_code on AudioTranscription and WordInfo populated automatically in verbatim transcription mode; and (4) SDK Security & Caching Hardening: python-genai v3.9.0 automatically masks _sensitive_fields (such as EnvironmentVariableConfig.value) as [REDACTED] in Python repr/str (matching Java toString), while go-genai v1.82.0 moves the SentencePiece tokenizer cache to per-user os.UserCacheDir() (0700/0600) with atomic writes and a 16 MiB cap.',
+    category: 'Gemini Developer CLIs & SDKs',
+    tag: 'SDK Milestone v3.9.0',
+    modelBadge: '@google/genai v3.9.0',
+    impactScore: '9.3 / 10',
+    date: '2026-12-09T23:44:37Z',
+    sourceLabel: 'GitHub Official Google Gen AI SDK Releases (Dec 9, 2026)',
+    sourceUrl: 'https://github.com/googleapis/js-genai/releases/tag/v3.9.0',
+    groundedBy: 'Official Google GitHub Releases: js-genai v3.9.0 (23:44Z), python-genai v3.9.0 (23:41Z), go-genai v1.82.0 (23:41Z) — Dec 9, 2026',
+  },
+  {
+    id: 'pulse-gemini-notebook-gemini-4-quality-speed',
+    title: 'Google Rolls Out Gemini 4 Reasoning Across Gemini Notebook: 93% Fewer Hallucinations, 600-Source Synthesis, Web-Search Lock & Decisions API Routing',
+    tldr: 'Published December 9, 2026 (23:00 UTC): Google updates Gemini Notebook (notebook.google) for all Google AI subscribers with Gemini 4 reasoning models—preferred nearly 9 out of 10 times on NotebookBench over Gemini 3, cutting total hallucinations by 93%, boosting citation frequency 21%, running spreadsheet code ~2x more reliably across up to 600 sources, completing answers in the background on disconnects, and adding a full Web Search off toggle plus 300 open textbooks.',
+    summary:
+      'Published December 9, 2026 (23:00 UTC) on the Official Google Blog by Gemini Notebook Engineering Director Anuja Agrawal and Software Engineer Rahul Nagurtha: rolls out Gemini 4 reasoning models across Gemini Notebook chat for all Google AI subscribers. On the internal NotebookBench evaluation suite, Gemini 4 answers were preferred nearly 9 out of 10 times over Gemini 3 while cutting total hallucinations by 93% and increasing citation frequency by 21%. Multi-step query decomposition across libraries of up to 600 sources lowers unhelpful response rates by 33%, spreadsheet and budget code execution becomes roughly 2x more reliable alongside cleaner math/table/RTL rendering, and background persistence finishes responses even if a connection drops or a browser closes. Overall latency drops 13% (and over 33% on complex queries), with Gemini Decisions API query routing arriving in the coming weeks to deliver initial answers up to 40% faster by steering quick follow-ups to lighter paths. Every user also receives a toggle to fully disable web search—keeping answers strictly grounded in uploaded files—alongside Expert Intelligence referencing 300 open textbooks.',
+    category: 'Google Workspace & Gemini',
+    tag: 'Gemini Notebook + Gemini 4',
+    modelBadge: 'Gemini Notebook 4',
+    impactScore: '9.4 / 10',
+    date: '2026-12-09T23:00:00Z',
+    sourceLabel: 'Official Google Blog: Quality & Speed in Gemini Notebook (Dec 9, 2026)',
+    sourceUrl: 'https://blog.google/innovation-and-ai/products/gemini-notebook/better-quality-speed-gemini-notebook/',
+    groundedBy: 'Official Google Blog (2026-12-09T23:00:00Z) — Anuja Agrawal & Rahul Nagurtha',
+  },
+  {
     id: 'pulse-google-ai-ultra-eligible-coding-agents',
     title: 'Google Opens Personal Google AI Ultra Plans in 7 Eligible Coding Agents (Amp, fx, Hermes Agent, omp, OpenClaw, OpenCode & Pi)',
     tldr: 'Announced December 9, 2026 (22:30 UTC): Google DeepMind launches a 30-day pilot through January 9, 2027 letting personal Google AI Ultra subscribers run Gemini 4 Neon, Carbon, Hydrogen, and Gemini 3.5 Flash-Lite inside Amp, fx from Vercel, Hermes Agent, omp, OpenClaw, OpenCode, and Pi using a separate monthly bonus quota with zero impact on Google Antigravity limits.',
@@ -8562,6 +8592,23 @@ export const GEMINI_VIDEO_SHOWCASE = [
       'Published December 9, 2026 (00:00 UTC, 411s / 6m 51s, 104.5K+ views) by Google for Developers (@GoogleDevelopers): Jack and Sam demo seven interactive builds Googlers created with Gemini 4 Neon across Google AI Studio and Google Antigravity—including a Mont Blanc elevation-data ski simulator with zero pre-made 3D assets, Alan Turing’s 1936 King’s College study built by an Antigravity multi-agent swarm, a Blender MCP chemistry lab bench, John Keats’s Ode to Autumn in library-free vanilla JS, native-formula computer vision in Google Sheets, and 1M-token video archive search.',
     whyFeatured:
       'Verified HTTP 200 oEmbed Dec 9 official @GoogleDevelopers flagship showcase (104.5K+ views) demonstrating 7 real Gemini 4 Neon builds spanning Antigravity swarms, Blender MCP, and 1M-token media workflows.',
+  },
+  {
+    id: 'vid-google-cloud-tech-conversational-analytics-bigtable',
+    videoId: 'pXzSliUZVS8',
+    featuredOfTheDay: false,
+    category: 'Conversational Analytics · Bigtable',
+    badge: 'OFFICIAL GOOGLE CLOUD TECH • DEC 10 UTC',
+    title: 'Conversational Analytics for Bigtable: Live NoSQL triage to action in under 5 minutes',
+    creatorName: 'Google Cloud Tech',
+    creatorHandle: '@googlecloudtech',
+    creatorUrl: 'https://www.youtube.com/@googlecloudtech',
+    watchUrl: 'https://www.youtube.com/watch?v=pXzSliUZVS8',
+    thumbnailUrl: 'https://i.ytimg.com/vi/pXzSliUZVS8/hqdefault.jpg',
+    geminiSummary:
+      'Published December 10, 2026 (00:00 UTC, 294s / 4m 54s) by Google Cloud Tech (@googlecloudtech): demonstrates Conversational Analytics for Google Cloud Bigtable (QueryData), using stateless natural-language-to-GoogleSQL generation to triage a live payments checkout decline spike in milliseconds without writing manual row-key code.',
+    whyFeatured:
+      'Verified HTTP 200 oEmbed official @googlecloudtech tutorial showing Gemini-powered natural-language-to-GoogleSQL operational triage over live Bigtable NoSQL telemetry.',
   },
   {
     id: 'vid-google-cloud-tech-gemini-agent-live-demos',

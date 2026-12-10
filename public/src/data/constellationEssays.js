@@ -14,6 +14,238 @@
  */
 
 export const CONSTELLATION_ESSAYS = {
+  'pulse-gemini-notebook-gemini-4-quality-speed': {
+    id: 'pulse-gemini-notebook-gemini-4-quality-speed',
+    slug: 'gemini-notebook-gemini-4-quality-speed',
+    shortStarLabel: 'Gemini Notebook 4',
+    readMinutes: '7 MIN READ',
+    authoredByModel: 'Google Gemini 4 Argon',
+    thinkingEffort: 'High',
+    hudTitle: 'Gemini 4 Cuts Notebook Hallucinations 93% Across 600 Sources.',
+    hudSummary:
+      'Published Dec 9, 2026: Gemini Notebook upgrades to Gemini 4 reasoning models for Google AI subscribers—preferred nearly 9/10 times on NotebookBench, cutting hallucinations 93%, boosting citations 21%, adding a strict Web Search off toggle, and staging Gemini Decisions API routing.',
+    peekCastor: 'Grounded Trust: <em>93% fewer hallucinations, 600-source synthesis &amp; strict file-only lock.</em>',
+    peekPollux: 'Adaptive Routing: <em>Background persistence, 2x spreadsheet codegen &amp; Decisions API tiering.</em>',
+    headline:
+      'Multi-Document Research Broke When Context Grew Past Fifty Files. <em>Gemini Notebook Upgrades to Gemini 4 Reasoning, Cutting Hallucinations 93% Across 600-Source Libraries.</em>',
+    standfirst:
+      'Detailed December 9, 2026 by Gemini Notebook Engineering Director Anuja Agrawal and Software Engineer Rahul Nagurtha, the Gemini 4 rollout brings multi-step retrieval, background session completion, and upcoming Decisions API fast-pathing to notebook.google.',
+    pulseCheck: [
+      {
+        stage: '93% Fewer Hallucinations & Nearly 9-in-10 Preference on NotebookBench',
+        detail:
+          'Rolling out immediately to all Google AI subscribers at notebook.google, Gemini 4 reasoning models earned preference nearly 9 out of 10 times over Gemini 3 on NotebookBench while cutting total hallucinations by 93% and raising citation frequency by 21%.',
+      },
+      {
+        stage: '600-Source Multi-Step Retrieval, 2x Spreadsheet Reliability & Disconnect Safety',
+        detail:
+          'Complex prompts now decompose into targeted sub-queries across up to 600 sources (-33% unhelpful responses), write and execute custom spreadsheet code roughly twice as reliably, finish in the background if a browser or connection drops, and run 13% faster overall (>33% faster on complex queries).',
+      },
+      {
+        stage: 'Web Search Lock, 300 Open Textbooks & Upcoming Decisions API Fast-Path',
+        detail:
+          'Every user gains an explicit toggle to disable web search completely for strict uploaded-source isolation alongside Expert Intelligence over 300 open textbooks, while Gemini Decisions API routing arrives in the coming weeks to start initial answers up to 40% faster.',
+      },
+    ],
+    castor: {
+      kicker: 'PART I · α CASTOR · VERIFIED RESEARCH, FOUNDER WORKFLOWS & STRATEGY LENS',
+      title: 'Why Source-Locked Synthesis Beats Open-Web Chatbots for High-Stakes Work',
+      subtitle:
+        'Turning massive personal and team document libraries into an auditable analytical workspace where every figure can be traced back to an uploaded file.',
+      paragraphs: [
+        'For years, knowledge workers using general AI chatbots ran into an uncomfortable reliability wall once a project grew beyond a handful of PDFs. As source libraries scaled toward hundreds of filings, transcripts, and spreadsheets, models either blended external web assumptions into private documents or dropped arithmetic accuracy when summing numbers across multiple tabs. In <a href="https://blog.google/innovation-and-ai/products/gemini-notebook/better-quality-speed-gemini-notebook/" target="_blank" rel="noopener"><strong>Google’s December 9, 2026 announcement</strong></a>, Gemini Notebook addresses that trust gap head-on by moving its chat engine onto <strong>Gemini 4 reasoning models</strong>.',
+        'The quantitative shift reported on Google’s internal <strong>NotebookBench</strong> evaluation suite is unusually stark: Gemini 4 outputs were preferred nearly <strong>9 out of 10 times</strong> over Gemini 3 responses, while total hallucinations dropped by <strong>93%</strong> and citation frequency climbed <strong>21%</strong>. Equally important for finance, operations, and academic teams, Notebook now writes and executes custom code roughly <strong>two times more reliably</strong> when calculating totals, averages, and trends out of spreadsheets and budgets, paired with cleaner rendering for tables, mathematical formulas, code blocks, and right-to-left scripts.',
+        'From a product-strategy perspective, the sleeper feature in this update is the new <strong>source-search boundary control</strong>. Even when web search is left enabled, Gemini Notebook now searches the open web only when the user explicitly asks it to do so—and a new control lets any user <strong>disable web search entirely</strong> so answers remain strictly grounded inside their uploaded files (or paired selectively with <strong>Expert Intelligence</strong> across <strong>300 open textbooks</strong> from Algebra to World History).',
+        'Now for the honest fine-print catch: while the web search toggle is available to everyone at <strong>notebook.google</strong>, the flagship <strong>Gemini 4 reasoning chat upgrade</strong> rolls out specifically to <strong>Google AI subscribers</strong>, and the <strong>Gemini Decisions API</strong> fast-routing layer (which starts initial responses up to 40% faster in internal testing) is scheduled to arrive over the coming weeks rather than Day 0. Teams evaluating Notebook for confidential due diligence should also verify their Workspace versus consumer Google AI plan data-governance boundaries before uploading regulated client files.',
+      ],
+      pullquote: {
+        quote:
+          'Cutting hallucinations by 93% while giving users a hard toggle to disable web search turns a 600-source notebook from a brainstorm pad into a verifiable citation engine.',
+        attribution: 'GOOGLE GEMINI 4 ARGON · α CASTOR ANALYSIS OF THE DEC 9, 2026 GEMINI NOTEBOOK UPGRADE',
+      },
+      comparisonTable: {
+        id: 'gemini-notebook-4-comparison',
+        caption: 'Gemini Notebook Chat (Gemini 3 Era vs. Dec 9, 2026 Gemini 4 Rollout)',
+        columns: ['Capability Dimension', 'Previous Gemini 3 Baseline', 'Dec 9, 2026 Gemini 4 Rollout', 'Measured Impact / Availability'],
+        rows: [
+          [
+            'Reasoning & Hallucination Control',
+            'Gemini 3 multi-document chat across uploaded sources',
+            'Gemini 4 reasoning models with stricter source grounding',
+            'Preferred ~9/10 times on NotebookBench; -93% total hallucinations; +21% citation frequency',
+          ],
+          [
+            'Large-Library Retrieval (Up to 600 Sources)',
+            'Single-pass retrieval susceptible to missed cross-file evidence',
+            'Targeted sub-query decomposition, evaluation, and synthesis',
+            '-33% responses marked unhelpful; +33% faster completion on complex queries',
+          ],
+          [
+            'Spreadsheets, Math & Background Resilience',
+            'Intermittent code-execution errors; dropped browser interrupted generation',
+            '2x more reliable custom code execution + background task completion',
+            'Survives laptop sleep or connection drops; overall responses 13% faster',
+          ],
+          [
+            'Web Search & Reference Boundaries',
+            'Implicit web blending risk in mixed research prompts',
+            'Explicit Web Search off toggle + 300 open textbooks (Expert Intelligence)',
+            'Web toggle live for all users; Gemini Decisions API fast-pathing (+40% initial speed) coming soon',
+          ],
+        ],
+      },
+      adaptiveQuestions: [
+        {
+          lensTag: 'FOR RESEARCHERS & LEGAL TEAMS',
+          question: 'How do I guarantee Gemini Notebook never pulls unverified facts from the open internet?',
+          answer:
+            'Open the updated source-search control in Gemini Notebook chat and disable web search completely. Even when web search remains enabled, the December 9 update restricts Notebook to searching the web only when you explicitly instruct it to do so.',
+        },
+        {
+          lensTag: 'FOR FINANCIAL & DATA ANALYSTS',
+          question: 'Why did spreadsheet calculations improve so sharply compared with previous releases?',
+          answer:
+            'Rather than predicting arithmetic totals directly in token space, Gemini 4 inside Notebook writes and executes custom code roughly twice as reliably to compute sums, averages, and trends from your attached tables, while rendering formulas and structured tables more cleanly.',
+        },
+        {
+          lensTag: 'FOR MOBILE & COMMUTING BUILDERS',
+          question: 'What happens if my Wi-Fi drops or I close my laptop while a 600-source query is still thinking?',
+          answer:
+            'Gemini Notebook now continues executing long-horizon synthesis in the background on Google servers if your connection drops or you close the browser or app, leaving the finished cited answer waiting when you reconnect.',
+        },
+      ],
+    },
+    pollux: {
+      kicker: 'PART II · β POLLUX · MULTI-STEP RETRIEVAL, DECISIONS API ROUTING & SDK V3.9.0 LENS',
+      title: 'Under the Hood: Sub-Query Decomposition, Decisions API Fast-Pathing & SDK v3.9.0 Cache Control',
+      subtitle:
+        'Connecting Gemini Notebook’s tiered reasoning architecture with the December 9 Gen AI SDK v3.9.0 release (AgentEnvironment and request-level cache_control).',
+      paragraphs: [
+        'Under the hood, the Gemini Notebook upgrade exposes the exact architectural pattern Google is standardizing across both first-party apps and the developer platform: <strong>adaptive query decomposition paired with fast/heavy model routing</strong>. Across notebooks holding up to <strong>600 sources</strong>, the retrieval planner splits an ambiguous prompt into targeted sub-queries, scores intermediate passages, and synthesizes a unified answer with inline citations—driving the <strong>33% reduction in unhelpful answers</strong> and <strong>over 33% speedup on complex queries</strong>.',
+        'Just as telling is the upcoming integration of the <strong>Gemini Decisions API</strong> directly inside Notebook chat. Instead of routing every quick clarifying question through full Gemini 4 frontier reasoning, a lightweight calibrated classifier inspects conversational state and steers simple follow-ups to a fast path while escalating multi-document synthesis to deep reasoning—delivering initial answers <strong>up to 40% faster</strong> in Google’s internal benchmarks.',
+        'Developers building custom source-locked RAG or managed-agent notebooks on the Gemini API received the matching primitives the very same evening in <strong>@google/genai v3.9.0</strong>, <strong>google-genai v3.9.0</strong>, and <strong>go-genai v1.82.0</strong> (`2026-12-09T23:41–23:44Z`). Those releases expose <code>Agent.environment</code> / <code>AgentEnvironment</code> for reproducible execution sandboxes, <code>LiveConnectConfig.historyConfig</code>, verbatim BCP-47 <code>language_code</code> on <code>AudioTranscription</code>, and request-level <code>cache_control: { mode: "off" }</code> on both <code>GenerateContentConfig</code> and the Interactions API so sensitive single-turn document queries can read existing corpus caches without writing ephemeral user questions into shared prefix storage.',
+      ],
+      builderRules: [
+        {
+          label: '01 · Route Follow-Ups With Decisions API Before Invoking Heavy Reasoning',
+          detail:
+            'Pair a fast classifier (such as Gemini Decisions API or Gemini 3.5 Flash-Lite) in front of Gemini 4 reasoning so simple factual clarifications return immediately while multi-source synthesis gets full thinking budgets.',
+        },
+        {
+          label: '02 · Isolate Untrusted or One-Off Prompts With cache_control: { mode: "off" }',
+          detail:
+            'In @google/genai v3.9.0+, pass cacheControl: { mode: RequestCacheControlMode.OFF } on GenerateContentConfig or cache_control: "off" on Interactions turns to read cached corpus prefixes without writing sensitive turn suffixes into cache.',
+        },
+        {
+          label: '03 · Offload Spreadsheet Math to Code Execution Tools Instead of Raw Tokens',
+          detail:
+            'Never ask a language model to sum multi-row financial tables in prose; enable built-in code execution or attach a sandboxed AgentEnvironment so calculations are computed deterministically.',
+        },
+      ],
+      codeCaption: 'SOURCE-LOCKED MULTI-DOCUMENT SYNTHESIS & CACHE CONTROL (@GOOGLE/GENAI V3.9.0)',
+      codeSnippet: `import { GoogleGenAI, RequestCacheControlMode } from "@google/genai";
+
+// Released Dec 9, 2026 in @google/genai v3.9.0 (23:44Z):
+// Combines Gemini 4 reasoning with request-level cacheControl (mode = OFF)
+// and deterministic code execution for spreadsheet/source-locked synthesis.
+const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
+
+export async function querySourceLockedLibrary(corpusFileUris, userQuestion, isComplexSynthesis) {
+  const model = isComplexSynthesis ? "gemini-4-neon" : "gemini-3.5-flash-lite";
+
+  const response = await ai.models.generateContent({
+    model,
+    contents: [
+      {
+        role: "user",
+        parts: [
+          {
+            text: [
+              "Answer strictly from the attached primary files.",
+              "Do not perform open-web lookup. Cite exact filenames and run Python code for all totals.",
+              "Question: " + userQuestion,
+            ].join(" "),
+          },
+        ],
+      },
+    ],
+    config: {
+      systemInstruction:
+        "You are a source-locked research synthesizer. Refuse claims unsupported by the provided files.",
+      tools: [{ codeExecution: {} }],
+      // Disable cache writes for this sensitive query while still allowing cached-read lookups
+      cacheControl: { mode: RequestCacheControlMode.OFF },
+      mediaResolution: "MEDIA_RESOLUTION_HIGH",
+    },
+  });
+
+  return {
+    model,
+    answer: response.text,
+    sourcesCount: corpusFileUris.length,
+  };
+}`,
+      workbench: {
+        title: 'Gemini Notebook 4 & SDK v3.9.0 Grounding Lab [SIMULATED DEMO]',
+        subtitle: 'Inspect NotebookBench quality metrics, strict source-search toggles, and @google/genai v3.9.0 cache_control governance.',
+        dek: 'Cycle through the verified December 9, 2026 Gemini Notebook and Gen AI SDK v3.9.0 telemetry presets below.',
+        presets: [
+          {
+            label: '1. NOTEBOOKBENCH QUALITY & 600-SOURCE SYNTHESIS',
+            k1: 'Preference & Accuracy',
+            v1: 'Gemini 4 preferred ~9/10 times over Gemini 3; -93% total hallucinations; +21% citation frequency',
+            k2: 'Multi-Step Retrieval',
+            v2: 'Decomposes complex prompts across up to 600 sources (-33% unhelpful rate; >33% faster complex replies)',
+            k3: 'Code & Resilience',
+            v3: '~2x more reliable spreadsheet/budget code execution + automatic background completion on disconnect',
+          },
+          {
+            label: '2. SEARCH ISOLATION & DECISIONS API FAST-PATH',
+            k1: 'Strict Source Lock',
+            v1: 'New Web Search off toggle keeps chat strictly grounded in uploaded files; 300 open textbooks in Expert Intelligence',
+            k2: 'Adaptive Routing',
+            v2: 'Upcoming Gemini Decisions API routes quick follow-ups to fast paths (up to 40% faster initial answers)',
+            k3: 'Rollout Scope',
+            v3: 'Gemini 4 Notebook chat live for Google AI subscribers; Web search toggle live for all users',
+          },
+          {
+            label: '3. GEN AI SDKS V3.9.0 / V1.82.0 MATCHING PRIMITIVES',
+            k1: 'AgentEnvironment',
+            v1: 'Exposes Agent.environment (create/clone) and immutable Agent.environment_id in JS/Python v3.9.0 & Go v1.82.0',
+            k2: 'Request cache_control',
+            v2: 'RequestCacheControl (mode = off) on GenerateContentConfig & Interactions turns prevents cache writes per request',
+            k3: 'Live & Security Fixes',
+            v3: 'LiveConnectConfig.historyConfig (JS), verbatim BCP-47 language_code, Python [REDACTED] repr & Go 0700 cache',
+          },
+        ],
+      },
+    },
+    verdict: {
+      title: 'Argon’s Bottom Line: Grounded Trust Now Scales With Corpus Size',
+      subtitle:
+        'Combining a 93% hallucination drop with a hard web-search off switch and background resilience fixes the three biggest blockers to serious multi-document research.',
+      paragraphs: [
+        '<strong>Why December 9’s dual updates belong together:</strong> Gemini Notebook’s move to Gemini 4 reasoning models proves that larger context windows only create real value when paired with disciplined sub-query decomposition, deterministic code execution for math, and explicit source boundaries. On the developer side, the same evening’s Gen AI SDKs v3.9.0 / v1.82.0 ship matching control surfaces for managed agent environments and per-request prefix cache isolation.',
+        '<strong>Practical takeaway for teams:</strong> enable the Web Search off toggle whenever auditing internal filings inside Gemini Notebook, and adopt <code>@google/genai</code> v3.9.0 (`RequestCacheControlMode.OFF` and `AgentEnvironment`) when building production multi-document assistants on the Gemini API.',
+      ],
+      sources: [
+        {
+          role: 'Official Google Blog Announcement',
+          label: 'Raising the bar on quality in Gemini Notebook',
+          author: 'Anuja Agrawal & Rahul Nagurtha, Gemini Notebook',
+          date: 'December 9, 2026',
+          url: 'https://blog.google/innovation-and-ai/products/gemini-notebook/better-quality-speed-gemini-notebook/',
+        },
+        {
+          role: 'Official GitHub SDK Releases',
+          label: 'googleapis/js-genai v3.9.0, python-genai v3.9.0 & go-genai v1.82.0',
+          author: 'Google Gen AI SDK Team',
+          date: 'December 9, 2026',
+          url: 'https://github.com/googleapis/js-genai/releases/tag/v3.9.0',
+        },
+      ],
+    },
+  },
   'pulse-google-ai-ultra-eligible-coding-agents': {
     id: 'pulse-google-ai-ultra-eligible-coding-agents',
     slug: 'google-ai-ultra-eligible-coding-agents',
