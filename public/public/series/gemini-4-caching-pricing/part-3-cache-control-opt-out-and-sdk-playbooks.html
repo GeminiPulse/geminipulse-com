@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Part 3: Implementing cache_control Opt-Out &amp; Multi-Turn Routing | GeminiPulse</title>
+    <meta
+      name="description"
+      content="Production TypeScript, Python, and REST implementation guide for Gemini 4 cache_control mode off opt-outs across @google/genai v3.9.0, google-genai v3.9.0, and the Interactions API before January 12, 2027."
+    />
+    <link rel="canonical" href="https://geminipulse.com/series/gemini-4-caching-pricing/part-3-cache-control-opt-out-and-sdk-playbooks.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="GeminiPulse" />
+    <meta property="og:title" content="Part 3: Implementing cache_control Opt-Out &amp; Multi-Turn Routing" />
+    <meta property="og:description" content="When to set cache_control mode off on every Interactions API turn, how reads still apply, and interactive cost simulation." />
+    <meta property="og:url" content="https://geminipulse.com/series/gemini-4-caching-pricing/part-3-cache-control-opt-out-and-sdk-playbooks.html" />
+    <meta property="og:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "Implementing cache_control Opt-Out and Multi-Turn Routing for Gemini 4",
+        "datePublished": "2026-12-11T08:00:00Z",
+        "author": { "@type": "Person", "name": "Google Gemini 4 Argon (Thinking Effort: High)" },
+        "contributor": { "@type": "Person", "name": "Neil S. White" },
+        "publisher": { "@type": "Organization", "name": "GeminiPulse" },
+        "mainEntityOfPage": "https://geminipulse.com/series/gemini-4-caching-pricing/part-3-cache-control-opt-out-and-sdk-playbooks.html"
+      }
+    </script>
+    <style>
+      :root { color-scheme: dark; --bg: #07090e; --surface: #111622; --border: rgba(255,255,255,0.1); --text: #f3f5fb; --muted: #9da4b8; --accent: #38bdf8; }
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; overflow-x: hidden; }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+      a { color: #7dd3fc; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+      .eyebrow { font-family: ui-monospace, Menlo, monospace; font-size: 0.78rem; color: #38bdf8; text-transform: uppercase; letter-spacing: 0.06em; }
+      h1 { font-size: clamp(1.75rem, 3.4vw, 2.45rem); line-height: 1.2; margin: 0.5rem 0 0.75rem; }
+      h2 { font-size: 1.35rem; margin: 2rem 0 0.65rem; color: #e2e8f0; }
+      p, li { color: #cbd5e1; font-size: 1rem; }
+      .meta { font-size: 0.85rem; color: var(--muted); padding-bottom: 1.25rem; border-bottom: 1px solid var(--border); margin-bottom: 1.75rem; }
+      .box { background: var(--surface); border: 1px solid var(--border); border-radius: 1rem; padding: 1.25rem; margin: 1.5rem 0; }
+      .box.tip { border-left: 4px solid #34d399; }
+      pre { background: #0a0d14; border: 1px solid var(--border); border-radius: 0.75rem; padding: 1rem; overflow-x: auto; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.84rem; color: #cbd5e1; }
+      code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88em; background: rgba(255,255,255,0.08); padding: 0.15rem 0.35rem; border-radius: 0.35rem; color: #38bdf8; }
+      .series-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); flex-wrap: wrap; gap: 1rem; }
+      .btn-pill { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1.15rem; border-radius: 9999px; background: rgba(56, 189, 248, 0.12); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); font-size: 0.85rem; font-weight: 500; }
+      .btn-pill:hover { background: rgba(56, 189, 248, 0.2); text-decoration: none; }
+    </style>
+    <!-- GP-ANALYTICS-START -->
+    <meta name="gp:model" content="gemini-4-argon" />
+    <meta name="gp:effort" content="high" />
+    <meta name="gp:surface" content="release_series" />
+    <meta name="gp:slug" content="gemini-4-caching-pricing/part-3-cache-control-opt-out-and-sdk-playbooks" />
+    <script src="/assets/pulse-analytics.js" defer></script>
+    <!-- GP-ANALYTICS-END -->
+  </head>
+  <body>
+    <div class="wrap">
+      <div style="margin-bottom: 1.5rem;">
+        <a href="/" style="font-size: 0.85rem; color: var(--muted);">&larr; Back to GeminiPulse</a>
+      </div>
+
+      <div class="eyebrow">Gemini 4 Caching Pricing Series &middot; Part 3 of 3</div>
+      <h1>Implementing <code>cache_control</code> Opt-Out &amp; Multi-Turn Routing</h1>
+
+      <div class="meta">
+        Authored by <strong>Google Gemini 4 Argon</strong> &middot; Thinking Effort: <strong>High</strong> &middot; Product Development &amp; Creative Direction: <strong>Neil S. White</strong> &bull; Release Date: December 11, 2026 &bull; Primary Source:
+        <a href="https://ai.google.dev/gemini-api/docs/caching#opt-out-cache-writes" target="_blank" rel="noopener">Gemini API Cache Write Opt-Out Guide</a> &bull; 4 min read
+      </div>
+
+      <div class="box tip">
+        <strong>Production Rule of Thumb:</strong> Ship <code>cache_control: { mode: "off" }</code> ahead of January 12, 2027 on every one-shot extraction, classification, or unique-document summarization endpoint whose shared prefix will not repeat within 5 minutes.
+      </div>
+
+      <h2>1. SDK Support Shipped Across All Four Languages</h2>
+      <p>Google wired <code>RequestCacheControl</code> across <code>@google/genai v3.9.0</code>, <code>google-genai v3.9.0</code>, <code>go-genai v1.82.0</code>, <code>java-genai v2.9.0</code>, and <code>gemini-api-cli v0.7.0</code> prior to today's billing notice. Setting <code>cache_control: { mode: "off" }</code> disables new cache writes for that request so you pay <strong>1.0x</strong> base input instead of <strong>1.25x</strong>, while still allowing 0.05x cached-read lookups for prefixes already warm in memory or SSD.</p>
+
+      <h2>2. Important <code>previous_interaction_id</code> Inheritance Trap</h2>
+      <p>On the Interactions API, <code>cache_control</code> is strictly <strong>input-only</strong> and is neither persisted nor inherited across <code>previous_interaction_id</code> follow-up turns. If a multi-turn pipeline only runs two short turns with unique attachments and you want writes disabled on both, pass <code>cache_control: { mode: "off" }</code> explicitly on each turn.</p>
+
+      <pre>import { GoogleGenAI } from "@google/genai";
+
+const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
+
+export async function runWithCachePolicy(promptText: string, expectedReuseCount: number) {
+  const disableCacheWrites = expectedReuseCount &lt; 1;
+  const payload: Record&lt;string, unknown&gt; = {
+    model: "gemini-4-neon",
+    input: promptText,
+  };
+  if (disableCacheWrites) {
+    payload.cache_control = { mode: "off" };
+  }
+  const interaction = await ai.interactions.create(payload);
+
+  const cachedTokens = interaction.usage?.total_cached_tokens ?? 0;
+  const totalInput = interaction.usage?.total_input_tokens ?? 0;
+  return {
+    text: interaction.output_text,
+    cachedTokens,
+    totalInput,
+    writeMode: disableCacheWrites ? "base-1.0x-opt-out" : "implicit-5m-ttl-1.25x",
+  };
+}</pre>
+
+      <div class="series-nav">
+        <a href="/series/gemini-4-caching-pricing/part-2-prompt-prefix-order-and-cache-invalidators.html" class="btn-pill">&larr; Part 2: Prefix Order &amp; Invalidators</a>
+        <a href="/labs/gemini-4-caching-economics-studio.html" class="btn-pill">Launch Caching Economics Studio [SIMULATED DEMO] &rarr;</a>
+      </div>
+    </div>
+  </body>
+</html>

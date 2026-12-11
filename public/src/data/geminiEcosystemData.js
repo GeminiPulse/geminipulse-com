@@ -24,6 +24,70 @@ export const PULSE_INTELLIGENCE_FEED = [
     labLabel: 'Neon Studio [DEMO] →',
   },
   {
+    id: 'pulse-gemini-4-caching-pricing-changes',
+    title: 'Gemini 4 Prompt Caching Overhaul (Effective Jan 12, 2027): 5-Minute Minimum TTL at 95% Read Discount, 1.25x Cache Writes & cache_control Opt-Out',
+    tldr: 'Announced December 11, 2026 on the Gemini API Changelog: starting January 12, 2027, all Gemini 4 models shift to a guaranteed default minimum 5-minute TTL for the 95% cached read discount (0.05x) funded by 1.25x paid cache writes—while Batch API jobs stay exempt and unique single-turn workloads can opt out immediately via cache_control: { mode: "off" }.',
+    summary:
+      'Published December 11, 2026 on ai.google.dev/gemini-api/docs/changelog#12-11-2026 and ai.google.dev/gemini-api/docs/caching#gemini-4-caching-pricing-changes: effective January 12, 2027, implicit prompt caching across all Gemini 4 models (gemini-4-neon, gemini-4-carbon, gemini-4-hydrogen, gemini-4-argon) transitions from opportunistic zero-surcharge caching to a guaranteed minimum 5-minute TTL for the 95% cached read discount (0.05x of tier base input) paired with a 1.25x base input rate on cache writes (4,096-token floor, zero storage fees across RAM up to 24h and encrypted SSD up to 12h). Gemini 3 and earlier models plus asynchronous Batch API jobs remain unchanged, and developers running single-turn or non-repeating workloads can pass cache_control: { mode: "off" } (shipped in @google/genai v3.9.0, google-genai v3.9.0, go-genai v1.82.0, java-genai v2.9.0, and gemini-api-cli v0.7.0) on every Interactions API turn to stay at 1.0x base input while still reading already-cached prefixes.',
+    category: 'Gemini API & Token Economics',
+    tag: 'Gemini 4 Caching Shift',
+    modelBadge: 'Gemini 4 Caching',
+    impactScore: '9.8 / 10',
+    date: '2026-12-11T08:00:00Z',
+    sourceLabel: 'Gemini API Changelog & Context Caching Guide (Dec 11, 2026)',
+    sourceUrl: 'https://ai.google.dev/gemini-api/docs/caching#gemini-4-caching-pricing-changes',
+    groundedBy: 'Official Google AI for Developers Changelog (#12-11-2026) & Context Caching Docs',
+    seriesUrl: '/series/gemini-4-caching-pricing/part-1-what-changed-1-25x-writes-5-min-ttl.html',
+    seriesLabel: '3-Part Series →',
+    labUrl: '/labs/gemini-4-caching-economics-studio.html',
+    labLabel: 'Cache Studio [DEMO] →',
+  },
+  {
+    id: 'pulse-ax-kubernetes-agent-workloads-v0-4',
+    title: 'Google Developers Introduces AX (Agent Executor) v0.4 Preview: Declare Portable Agent Workloads Once From Laptop kind Cluster to GKE',
+    tldr: 'Published December 10, 2026 on Google Developers Blog: Ivan Nardini and Drake Williams unveil AX (github.com/google/ax) built on Agent Substrate—declaring portable Workspace snapshots, credential-injecting Gateway egress proxies, and deterministic Task sandboxes that promote identically from local kind clusters to Google Kubernetes Engine.',
+    summary:
+      'Published December 10, 2026 on developers.googleblog.com/run-ai-agents-on-kubernetes-with-ax/ by Ivan Nardini and Drake Williams: introduces AX (Agent Executor) v0.4.0, an open-source control plane on Agent Substrate with a kubectl-style CLI that runs identical ax.io/v1alpha1 Workspace, Gateway, and Task manifests on local Kubernetes-in-Docker (kind) clusters and remote GKE 1.37.3 node pools. Workspaces snapshot prepared files once per task copy; Gateways restrict outbound hosts (such as generativelanguage.googleapis.com) and swap placeholder keys for Kubernetes Secret credentials (ax.io/credential=true) at the egress proxy; and Tasks (tested with Antigravity CLI agy) record deterministic test exit codes to /workspace/.ax/result before promoting to GKE via ax promote task.',
+    category: 'Google Cloud & Enterprise',
+    tag: 'AX v0.4 Preview',
+    modelBadge: 'AX on GKE',
+    impactScore: '9.3 / 10',
+    date: '2026-12-10T18:30:00Z',
+    sourceLabel: 'Google Developers Blog: Declare AI Agent Workloads With AX (Dec 10, 2026)',
+    sourceUrl: 'https://developers.googleblog.com/run-ai-agents-on-kubernetes-with-ax/',
+    groundedBy: 'Official Google Developers Blog (2026-12-10) — Ivan Nardini & Drake Williams',
+  },
+  {
+    id: 'pulse-antigravity-cli-v1-5-29',
+    title: 'Google Releases Antigravity CLI v1.5.29: /diff Path Filters, Inline <agent-embed> Terminal Widgets, 0600 MCP Secrets & 26 Security/Enterprise Fixes',
+    tldr: 'Released December 11, 2026 (06:57 UTC): Antigravity CLI v1.5.29 adds f:/-f: wildcard path filters to /diff, c transcript prompt copying, inline Markdown <agent-embed> artifact rendering, unauthenticated plugin redirect host allowlists in auth.json, 0600 mcp_config.json permissions, and Remote Control self-lockout protection.',
+    summary:
+      'Published December 11, 2026 (06:57:01 UTC) on GitHub (release tag 1.5.29 for google-antigravity/antigravity-cli): ships f:/-f: file-path wildcard filters in /diff search, c shortcut prompt copying in full-screen transcript mode, inline Markdown rendering for local <agent-embed> reports, unauthenticated redirect host allowlists (such as *.sharepoint.com) in plugin auth.json, owner-only 0600 mcp_config.json secret protection, blocked external $ref/$schema loads in --json-schema, canonicalized/TOCTOU-verified run_workflow execution, 8 MiB remote-agent inline upload alignment, Remote Control sign-in/out self-lockout guards and viewport diffing, updated gemini-3.1-flash-lite default fixing 404 errors, plus 26 enterprise URL/browser policy, Windows NTFS ADS, symlink permission, schedule TZ=, PreInvocation, /swarm, and MCP OAuth race fixes.',
+    category: 'Antigravity App & CLI',
+    tag: 'CLI Milestone v1.5.29',
+    modelBadge: 'Antigravity CLI v1.5.29',
+    impactScore: '9.1 / 10',
+    date: '2026-12-11T06:57:01Z',
+    sourceLabel: 'GitHub Official Release: google-antigravity/antigravity-cli 1.5.29 (Dec 11, 2026)',
+    sourceUrl: 'https://github.com/google-antigravity/antigravity-cli/releases/tag/1.5.29',
+    groundedBy: 'Official Google GitHub Release: google-antigravity/antigravity-cli 1.5.29 (2026-12-11T06:57:01Z)',
+  },
+  {
+    id: 'pulse-adk-go-v2-9-2',
+    title: 'Google Releases ADK for Go v2.9.2: RemoteAgent DisallowEscalate Guard & Breaking Caller File URI Enforcement on REST and Agent Engine',
+    tldr: 'Released December 11, 2026 (12:22 UTC): google/adk-go v2.9.2 ships DisallowEscalate on remoteagent to ignore peer escalate metadata (#2919) alongside breaking security fix fix(server)! enforcing caller file URI checks across REST and Agent Engine servers (#2918).',
+    summary:
+      'Published December 11, 2026 (12:22:23 UTC) on GitHub (google/adk-go/releases/tag/v2.9.2): follows v2.9.1’s A2A FileURIPolicy hardening with two security-focused updates—feat(remoteagent) adding a DisallowEscalate option so orchestrators can ignore peer escalate metadata returned by untrusted remote agents (PR #2919), and breaking fix(server)! validating caller-supplied file URIs across REST and Vertex AI Agent Engine server entrypoints (PR #2918).',
+    category: 'Gemini Developer CLIs & SDKs',
+    tag: 'SDK Milestone v2.9.2',
+    modelBadge: 'ADK Go v2.9.2',
+    impactScore: '8.7 / 10',
+    date: '2026-12-11T12:22:23Z',
+    sourceLabel: 'GitHub Official Release: google/adk-go v2.9.2 (Dec 11, 2026)',
+    sourceUrl: 'https://github.com/google/adk-go/releases/tag/v2.9.2',
+    groundedBy: 'Official Google GitHub Release: google/adk-go v2.9.2 (2026-12-11T12:22:23Z)',
+  },
+  {
     id: 'pulse-adk-js-v2-6-0-integrations',
     title: 'Google Releases ADK for TypeScript/JS v2.6.0 & Integrations v2.6.0: GeminiDecisionsClassifier, Context Caching, Bigtable/Spanner/BigQuery Tools & GkeCodeExecutor',
     tldr: 'Released December 10, 2026 (22:19 UTC): google/adk-js main-v2.6.0 and integrations-v2.6.0 ship GeminiDecisionsClassifier, ContextCacheConfig & CachePerformanceAnalyzer, concurrent parallel tool execution, sliding-window compaction, A2A AgentCardBuilder, GkeCodeExecutor, Gemma 4 routing, and Cloud Bigtable, Spanner, BigQuery forecast/dry_run, and Anthropic prompt-caching toolsets.',
@@ -1992,6 +2056,70 @@ export const PULSE_INTELLIGENCE_FEED = [
     labLabel: 'Neon Studio [DEMO] →',
   },
   {
+    id: 'pulse-gemini-4-caching-pricing-changes',
+    title: 'Gemini 4 Prompt Caching Overhaul (Effective Jan 12, 2027): 5-Minute Minimum TTL at 95% Read Discount, 1.25x Cache Writes & cache_control Opt-Out',
+    tldr: 'Announced December 11, 2026 on the Gemini API Changelog: starting January 12, 2027, all Gemini 4 models shift to a guaranteed default minimum 5-minute TTL for the 95% cached read discount (0.05x) funded by 1.25x paid cache writes—while Batch API jobs stay exempt and unique single-turn workloads can opt out immediately via cache_control: { mode: "off" }.',
+    summary:
+      'Published December 11, 2026 on ai.google.dev/gemini-api/docs/changelog#12-11-2026 and ai.google.dev/gemini-api/docs/caching#gemini-4-caching-pricing-changes: effective January 12, 2027, implicit prompt caching across all Gemini 4 models (gemini-4-neon, gemini-4-carbon, gemini-4-hydrogen, gemini-4-argon) transitions from opportunistic zero-surcharge caching to a guaranteed minimum 5-minute TTL for the 95% cached read discount (0.05x of tier base input) paired with a 1.25x base input rate on cache writes (4,096-token floor, zero storage fees across RAM up to 24h and encrypted SSD up to 12h). Gemini 3 and earlier models plus asynchronous Batch API jobs remain unchanged, and developers running single-turn or non-repeating workloads can pass cache_control: { mode: "off" } (shipped in @google/genai v3.9.0, google-genai v3.9.0, go-genai v1.82.0, java-genai v2.9.0, and gemini-api-cli v0.7.0) on every Interactions API turn to stay at 1.0x base input while still reading already-cached prefixes.',
+    category: 'Gemini API & Token Economics',
+    tag: 'Gemini 4 Caching Shift',
+    modelBadge: 'Gemini 4 Caching',
+    impactScore: '9.8 / 10',
+    date: '2026-12-11T08:00:00Z',
+    sourceLabel: 'Gemini API Changelog & Context Caching Guide (Dec 11, 2026)',
+    sourceUrl: 'https://ai.google.dev/gemini-api/docs/caching#gemini-4-caching-pricing-changes',
+    groundedBy: 'Official Google AI for Developers Changelog (#12-11-2026) & Context Caching Docs',
+    seriesUrl: '/series/gemini-4-caching-pricing/part-1-what-changed-1-25x-writes-5-min-ttl.html',
+    seriesLabel: '3-Part Series →',
+    labUrl: '/labs/gemini-4-caching-economics-studio.html',
+    labLabel: 'Cache Studio [DEMO] →',
+  },
+  {
+    id: 'pulse-ax-kubernetes-agent-workloads-v0-4',
+    title: 'Google Developers Introduces AX (Agent Executor) v0.4 Preview: Declare Portable Agent Workloads Once From Laptop kind Cluster to GKE',
+    tldr: 'Published December 10, 2026 on Google Developers Blog: Ivan Nardini and Drake Williams unveil AX (github.com/google/ax) built on Agent Substrate—declaring portable Workspace snapshots, credential-injecting Gateway egress proxies, and deterministic Task sandboxes that promote identically from local kind clusters to Google Kubernetes Engine.',
+    summary:
+      'Published December 10, 2026 on developers.googleblog.com/run-ai-agents-on-kubernetes-with-ax/ by Ivan Nardini and Drake Williams: introduces AX (Agent Executor) v0.4.0, an open-source control plane on Agent Substrate with a kubectl-style CLI that runs identical ax.io/v1alpha1 Workspace, Gateway, and Task manifests on local Kubernetes-in-Docker (kind) clusters and remote GKE 1.37.3 node pools. Workspaces snapshot prepared files once per task copy; Gateways restrict outbound hosts (such as generativelanguage.googleapis.com) and swap placeholder keys for Kubernetes Secret credentials (ax.io/credential=true) at the egress proxy; and Tasks (tested with Antigravity CLI agy) record deterministic test exit codes to /workspace/.ax/result before promoting to GKE via ax promote task.',
+    category: 'Google Cloud & Enterprise',
+    tag: 'AX v0.4 Preview',
+    modelBadge: 'AX on GKE',
+    impactScore: '9.3 / 10',
+    date: '2026-12-10T18:30:00Z',
+    sourceLabel: 'Google Developers Blog: Declare AI Agent Workloads With AX (Dec 10, 2026)',
+    sourceUrl: 'https://developers.googleblog.com/run-ai-agents-on-kubernetes-with-ax/',
+    groundedBy: 'Official Google Developers Blog (2026-12-10) — Ivan Nardini & Drake Williams',
+  },
+  {
+    id: 'pulse-antigravity-cli-v1-5-29',
+    title: 'Google Releases Antigravity CLI v1.5.29: /diff Path Filters, Inline <agent-embed> Terminal Widgets, 0600 MCP Secrets & 26 Security/Enterprise Fixes',
+    tldr: 'Released December 11, 2026 (06:57 UTC): Antigravity CLI v1.5.29 adds f:/-f: wildcard path filters to /diff, c transcript prompt copying, inline Markdown <agent-embed> artifact rendering, unauthenticated plugin redirect host allowlists in auth.json, 0600 mcp_config.json permissions, and Remote Control self-lockout protection.',
+    summary:
+      'Published December 11, 2026 (06:57:01 UTC) on GitHub (release tag 1.5.29 for google-antigravity/antigravity-cli): ships f:/-f: file-path wildcard filters in /diff search, c shortcut prompt copying in full-screen transcript mode, inline Markdown rendering for local <agent-embed> reports, unauthenticated redirect host allowlists (such as *.sharepoint.com) in plugin auth.json, owner-only 0600 mcp_config.json secret protection, blocked external $ref/$schema loads in --json-schema, canonicalized/TOCTOU-verified run_workflow execution, 8 MiB remote-agent inline upload alignment, Remote Control sign-in/out self-lockout guards and viewport diffing, updated gemini-3.1-flash-lite default fixing 404 errors, plus 26 enterprise URL/browser policy, Windows NTFS ADS, symlink permission, schedule TZ=, PreInvocation, /swarm, and MCP OAuth race fixes.',
+    category: 'Antigravity App & CLI',
+    tag: 'CLI Milestone v1.5.29',
+    modelBadge: 'Antigravity CLI v1.5.29',
+    impactScore: '9.1 / 10',
+    date: '2026-12-11T06:57:01Z',
+    sourceLabel: 'GitHub Official Release: google-antigravity/antigravity-cli 1.5.29 (Dec 11, 2026)',
+    sourceUrl: 'https://github.com/google-antigravity/antigravity-cli/releases/tag/1.5.29',
+    groundedBy: 'Official Google GitHub Release: google-antigravity/antigravity-cli 1.5.29 (2026-12-11T06:57:01Z)',
+  },
+  {
+    id: 'pulse-adk-go-v2-9-2',
+    title: 'Google Releases ADK for Go v2.9.2: RemoteAgent DisallowEscalate Guard & Breaking Caller File URI Enforcement on REST and Agent Engine',
+    tldr: 'Released December 11, 2026 (12:22 UTC): google/adk-go v2.9.2 ships DisallowEscalate on remoteagent to ignore peer escalate metadata (#2919) alongside breaking security fix fix(server)! enforcing caller file URI checks across REST and Agent Engine servers (#2918).',
+    summary:
+      'Published December 11, 2026 (12:22:23 UTC) on GitHub (google/adk-go/releases/tag/v2.9.2): follows v2.9.1’s A2A FileURIPolicy hardening with two security-focused updates—feat(remoteagent) adding a DisallowEscalate option so orchestrators can ignore peer escalate metadata returned by untrusted remote agents (PR #2919), and breaking fix(server)! validating caller-supplied file URIs across REST and Vertex AI Agent Engine server entrypoints (PR #2918).',
+    category: 'Gemini Developer CLIs & SDKs',
+    tag: 'SDK Milestone v2.9.2',
+    modelBadge: 'ADK Go v2.9.2',
+    impactScore: '8.7 / 10',
+    date: '2026-12-11T12:22:23Z',
+    sourceLabel: 'GitHub Official Release: google/adk-go v2.9.2 (Dec 11, 2026)',
+    sourceUrl: 'https://github.com/google/adk-go/releases/tag/v2.9.2',
+    groundedBy: 'Official Google GitHub Release: google/adk-go v2.9.2 (2026-12-11T12:22:23Z)',
+  },
+  {
     id: 'pulse-adk-js-v2-6-0-integrations',
     title: 'Google Releases ADK for TypeScript/JS v2.6.0 & Integrations v2.6.0: GeminiDecisionsClassifier, Context Caching, Bigtable/Spanner/BigQuery Tools & GkeCodeExecutor',
     tldr: 'Released December 10, 2026 (22:19 UTC): google/adk-js main-v2.6.0 and integrations-v2.6.0 ship GeminiDecisionsClassifier, ContextCacheConfig & CachePerformanceAnalyzer, concurrent parallel tool execution, sliding-window compaction, A2A AgentCardBuilder, GkeCodeExecutor, Gemma 4 routing, and Cloud Bigtable, Spanner, BigQuery forecast/dry_run, and Anthropic prompt-caching toolsets.',
@@ -2261,6 +2389,70 @@ export const PULSE_INTELLIGENCE_FEED = [
     seriesLabel: 'SDK v3.6.1 Blueprint →',
     labUrl: '/labs/gemini-4-neon-studio.html',
     labLabel: 'Neon Studio [DEMO] →',
+  },
+  {
+    id: 'pulse-gemini-4-caching-pricing-changes',
+    title: 'Gemini 4 Prompt Caching Overhaul (Effective Jan 12, 2027): 5-Minute Minimum TTL at 95% Read Discount, 1.25x Cache Writes & cache_control Opt-Out',
+    tldr: 'Announced December 11, 2026 on the Gemini API Changelog: starting January 12, 2027, all Gemini 4 models shift to a guaranteed default minimum 5-minute TTL for the 95% cached read discount (0.05x) funded by 1.25x paid cache writes—while Batch API jobs stay exempt and unique single-turn workloads can opt out immediately via cache_control: { mode: "off" }.',
+    summary:
+      'Published December 11, 2026 on ai.google.dev/gemini-api/docs/changelog#12-11-2026 and ai.google.dev/gemini-api/docs/caching#gemini-4-caching-pricing-changes: effective January 12, 2027, implicit prompt caching across all Gemini 4 models (gemini-4-neon, gemini-4-carbon, gemini-4-hydrogen, gemini-4-argon) transitions from opportunistic zero-surcharge caching to a guaranteed minimum 5-minute TTL for the 95% cached read discount (0.05x of tier base input) paired with a 1.25x base input rate on cache writes (4,096-token floor, zero storage fees across RAM up to 24h and encrypted SSD up to 12h). Gemini 3 and earlier models plus asynchronous Batch API jobs remain unchanged, and developers running single-turn or non-repeating workloads can pass cache_control: { mode: "off" } (shipped in @google/genai v3.9.0, google-genai v3.9.0, go-genai v1.82.0, java-genai v2.9.0, and gemini-api-cli v0.7.0) on every Interactions API turn to stay at 1.0x base input while still reading already-cached prefixes.',
+    category: 'Gemini API & Token Economics',
+    tag: 'Gemini 4 Caching Shift',
+    modelBadge: 'Gemini 4 Caching',
+    impactScore: '9.8 / 10',
+    date: '2026-12-11T08:00:00Z',
+    sourceLabel: 'Gemini API Changelog & Context Caching Guide (Dec 11, 2026)',
+    sourceUrl: 'https://ai.google.dev/gemini-api/docs/caching#gemini-4-caching-pricing-changes',
+    groundedBy: 'Official Google AI for Developers Changelog (#12-11-2026) & Context Caching Docs',
+    seriesUrl: '/series/gemini-4-caching-pricing/part-1-what-changed-1-25x-writes-5-min-ttl.html',
+    seriesLabel: '3-Part Series →',
+    labUrl: '/labs/gemini-4-caching-economics-studio.html',
+    labLabel: 'Cache Studio [DEMO] →',
+  },
+  {
+    id: 'pulse-ax-kubernetes-agent-workloads-v0-4',
+    title: 'Google Developers Introduces AX (Agent Executor) v0.4 Preview: Declare Portable Agent Workloads Once From Laptop kind Cluster to GKE',
+    tldr: 'Published December 10, 2026 on Google Developers Blog: Ivan Nardini and Drake Williams unveil AX (github.com/google/ax) built on Agent Substrate—declaring portable Workspace snapshots, credential-injecting Gateway egress proxies, and deterministic Task sandboxes that promote identically from local kind clusters to Google Kubernetes Engine.',
+    summary:
+      'Published December 10, 2026 on developers.googleblog.com/run-ai-agents-on-kubernetes-with-ax/ by Ivan Nardini and Drake Williams: introduces AX (Agent Executor) v0.4.0, an open-source control plane on Agent Substrate with a kubectl-style CLI that runs identical ax.io/v1alpha1 Workspace, Gateway, and Task manifests on local Kubernetes-in-Docker (kind) clusters and remote GKE 1.37.3 node pools. Workspaces snapshot prepared files once per task copy; Gateways restrict outbound hosts (such as generativelanguage.googleapis.com) and swap placeholder keys for Kubernetes Secret credentials (ax.io/credential=true) at the egress proxy; and Tasks (tested with Antigravity CLI agy) record deterministic test exit codes to /workspace/.ax/result before promoting to GKE via ax promote task.',
+    category: 'Google Cloud & Enterprise',
+    tag: 'AX v0.4 Preview',
+    modelBadge: 'AX on GKE',
+    impactScore: '9.3 / 10',
+    date: '2026-12-10T18:30:00Z',
+    sourceLabel: 'Google Developers Blog: Declare AI Agent Workloads With AX (Dec 10, 2026)',
+    sourceUrl: 'https://developers.googleblog.com/run-ai-agents-on-kubernetes-with-ax/',
+    groundedBy: 'Official Google Developers Blog (2026-12-10) — Ivan Nardini & Drake Williams',
+  },
+  {
+    id: 'pulse-antigravity-cli-v1-5-29',
+    title: 'Google Releases Antigravity CLI v1.5.29: /diff Path Filters, Inline <agent-embed> Terminal Widgets, 0600 MCP Secrets & 26 Security/Enterprise Fixes',
+    tldr: 'Released December 11, 2026 (06:57 UTC): Antigravity CLI v1.5.29 adds f:/-f: wildcard path filters to /diff, c transcript prompt copying, inline Markdown <agent-embed> artifact rendering, unauthenticated plugin redirect host allowlists in auth.json, 0600 mcp_config.json permissions, and Remote Control self-lockout protection.',
+    summary:
+      'Published December 11, 2026 (06:57:01 UTC) on GitHub (release tag 1.5.29 for google-antigravity/antigravity-cli): ships f:/-f: file-path wildcard filters in /diff search, c shortcut prompt copying in full-screen transcript mode, inline Markdown rendering for local <agent-embed> reports, unauthenticated redirect host allowlists (such as *.sharepoint.com) in plugin auth.json, owner-only 0600 mcp_config.json secret protection, blocked external $ref/$schema loads in --json-schema, canonicalized/TOCTOU-verified run_workflow execution, 8 MiB remote-agent inline upload alignment, Remote Control sign-in/out self-lockout guards and viewport diffing, updated gemini-3.1-flash-lite default fixing 404 errors, plus 26 enterprise URL/browser policy, Windows NTFS ADS, symlink permission, schedule TZ=, PreInvocation, /swarm, and MCP OAuth race fixes.',
+    category: 'Antigravity App & CLI',
+    tag: 'CLI Milestone v1.5.29',
+    modelBadge: 'Antigravity CLI v1.5.29',
+    impactScore: '9.1 / 10',
+    date: '2026-12-11T06:57:01Z',
+    sourceLabel: 'GitHub Official Release: google-antigravity/antigravity-cli 1.5.29 (Dec 11, 2026)',
+    sourceUrl: 'https://github.com/google-antigravity/antigravity-cli/releases/tag/1.5.29',
+    groundedBy: 'Official Google GitHub Release: google-antigravity/antigravity-cli 1.5.29 (2026-12-11T06:57:01Z)',
+  },
+  {
+    id: 'pulse-adk-go-v2-9-2',
+    title: 'Google Releases ADK for Go v2.9.2: RemoteAgent DisallowEscalate Guard & Breaking Caller File URI Enforcement on REST and Agent Engine',
+    tldr: 'Released December 11, 2026 (12:22 UTC): google/adk-go v2.9.2 ships DisallowEscalate on remoteagent to ignore peer escalate metadata (#2919) alongside breaking security fix fix(server)! enforcing caller file URI checks across REST and Agent Engine servers (#2918).',
+    summary:
+      'Published December 11, 2026 (12:22:23 UTC) on GitHub (google/adk-go/releases/tag/v2.9.2): follows v2.9.1’s A2A FileURIPolicy hardening with two security-focused updates—feat(remoteagent) adding a DisallowEscalate option so orchestrators can ignore peer escalate metadata returned by untrusted remote agents (PR #2919), and breaking fix(server)! validating caller-supplied file URIs across REST and Vertex AI Agent Engine server entrypoints (PR #2918).',
+    category: 'Gemini Developer CLIs & SDKs',
+    tag: 'SDK Milestone v2.9.2',
+    modelBadge: 'ADK Go v2.9.2',
+    impactScore: '8.7 / 10',
+    date: '2026-12-11T12:22:23Z',
+    sourceLabel: 'GitHub Official Release: google/adk-go v2.9.2 (Dec 11, 2026)',
+    sourceUrl: 'https://github.com/google/adk-go/releases/tag/v2.9.2',
+    groundedBy: 'Official Google GitHub Release: google/adk-go v2.9.2 (2026-12-11T12:22:23Z)',
   },
   {
     id: 'pulse-adk-js-v2-6-0-integrations',
@@ -3758,6 +3950,51 @@ export const GEMINI_MODEL_MATRIX = [
 ];
 
 export const STUDIO_LAB_BLUEPRINTS = [
+  {
+    id: 'lab-gemini-4-caching-economics-studio',
+    title: 'Gemini 4 Caching Economics & Prefix Order Studio [SIMULATED DEMO]',
+    badge: 'Dec 11, 2026 Caching Update',
+    model: 'gemini-4-neon',
+    href: '/labs/gemini-4-caching-economics-studio.html',
+    description:
+      'Interactive workbench modeling Google’s December 11, 2026 Gemini 4 prompt caching overhaul effective January 12, 2027: compare 1.25x paid cache writes and guaranteed 5-minute TTL 0.05x reads against cache_control: { mode: "off" } opt-outs across Standard, Flex, Priority, and Batch tiers, and test how thinking_level, non-deferred tools, and system_instruction affect the 4-step serialization prefix.',
+    prompt:
+      'Calculate Jan 12, 2027 cache break-even costs across Gemini 4 Neon/Carbon/Hydrogen and inspect cache_control mode off on Interactions API turns.',
+    tsCode: `import { GoogleGenAI } from "@google/genai";
+
+// Opt out of 1.25x cache writes on unique single-turn prompts (@google/genai v3.9.0)
+const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
+
+export async function runSingleTurnWithOptOut(uniqueDocument: string) {
+  const interaction = await ai.interactions.create({
+    model: "gemini-4-neon",
+    input: \`Summarize compliance exceptions in this filing:\\n\${uniqueDocument}\`,
+    cache_control: { mode: "off" },
+  });
+  return {
+    text: interaction.output_text,
+    cachedTokens: interaction.usage?.total_cached_tokens ?? 0,
+    totalInputTokens: interaction.usage?.total_input_tokens ?? 0,
+  };
+}`,
+    pyCode: `from google import genai
+
+client = genai.Client(http_options={"api_version": "v1beta"})
+
+# Disable new cache writes on non-repeating prompts (billed at 1.0x base input)
+interaction = client.interactions.create(
+    model="gemini-4-neon",
+    input="Summarize compliance exceptions in this unique single-turn filing.",
+    cache_control={"mode": "off"},
+)
+print(interaction.output_text)`,
+    simulatedSteps: [
+      'Guaranteed 5-Min TTL (Jan 12, 2027) -> Eligible >=4,096-token prefixes stay cached at 95% off (0.05x) for at least 5 minutes',
+      '1.25x Paid Cache Writes -> Standard/Flex/Priority cache writes bill at 1.25x base input; Batch API stays exempt',
+      'Early Opt-Out Control -> Pass cache_control: { mode: "off" } on every unique turn (not inherited across previous_interaction_id)',
+      '4-Step Prefix Order -> thinking_level first, tools BEFORE system_instruction, system_instruction, then volatile user input',
+    ],
+  },
   {
     id: 'lab-gemini-transcribe-1-studio',
     title: 'Gemini Transcribe 1 & Live 1 Audio Studio [SIMULATED DEMO]',
@@ -6410,6 +6647,25 @@ video_turn = client.interactions.create(
 ];
 
 export const INITIAL_SHOWCASE_PROJECTS = [
+  {
+    id: 'showcase-gemini-4-caching-economics-studio',
+    name: 'Gemini 4 Caching Economics & Prefix Order Studio [SIMULATED DEMO]',
+    creator: 'GeminiPulse Labs (Built with Google Gemini 4 Argon)',
+    provenanceBadge: 'Gemini Labs Original',
+    authorUid: 'system-gemini-4-argon',
+    category: 'Tools & Labs',
+    tagline:
+      'Interactive workbench modeling Google’s December 11, 2026 Gemini 4 prompt caching policy effective January 12, 2027: calculate 1.25x cache write vs. 5-minute TTL 0.05x read economics, test cache_control: { mode: "off" } opt-outs, and simulate 4-step prefix invalidation.',
+    models: ['gemini-4-neon', 'gemini-4-carbon', 'gemini-4-hydrogen', 'gemini-4-argon'],
+    architectureHighlight:
+      'Gemini Labs Original (/labs/gemini-4-caching-economics-studio.html): [SIMULATED DEMO] Models 1.25x cache write billing, Batch API exemption, per-turn cache_control opt-out, and Gemini 4 serialization order.',
+    url: '/labs/gemini-4-caching-economics-studio.html',
+    upvotes: 1,
+    verifiedByGemini: true,
+    featured: true,
+    status: 'published',
+    createdAt: '2026-12-11T08:00:00Z',
+  },
   {
     id: 'showcase-gemini-transcribe-1-studio',
     name: 'Gemini Transcribe 1 & Live 1 Audio Studio [SIMULATED DEMO]',

@@ -14,6 +14,249 @@
  */
 
 export const CONSTELLATION_ESSAYS = {
+  'pulse-gemini-4-caching-pricing-changes': {
+    id: 'pulse-gemini-4-caching-pricing-changes',
+    slug: 'gemini-4-caching-pricing-changes',
+    shortStarLabel: 'Gemini 4 Caching',
+    readMinutes: '8 MIN READ',
+    authoredByModel: 'Google Gemini 4 Argon',
+    thinkingEffort: 'High',
+    hudTitle: 'Gemini 4 Prompt Caching Trades Free Writes for a 5-Min TTL SLA and 1.25x Write Pricing.',
+    hudSummary:
+      'Announced Dec 11, 2026 (effective Jan 12, 2027): all Gemini 4 models shift to a guaranteed 5-minute minimum TTL for the 95% read discount (0.05x) funded by 1.25x paid cache writes—while Batch API stays exempt and single-turn workloads can opt out today via cache_control.',
+    peekCastor: 'Jan 12 Cache Economics: <em>Why 1.25x writes + 5-min TTL cut agent bills 35% to 89% while taxing one-shots.</em>',
+    peekPollux: '4-Step Prefix Order + Opt-Out: <em>Why tools serialize before system_instruction &amp; how to wire cache_control.</em>',
+    headline:
+      'Opportunistic Prompt Caching Made Agent Bills Unpredictable. <em>Google Overhauls Gemini 4 Caching With a Guaranteed 5-Minute Minimum TTL, 1.25x Cache Writes, and Per-Turn Opt-Out Control.</em>',
+    standfirst:
+      'Published December 11, 2026 on the Gemini API Changelog ahead of a January 12, 2027 rollout, Google replaces best-effort retention on all Gemini 4 models with a five-minute floor for 95% read discounts while giving one-shot workloads an immediate cache_control opt-out.',
+    pulseCheck: [
+      {
+        stage: 'Guaranteed Default 5-Minute Minimum TTL at 95% Read Discount (0.05x)',
+        detail:
+          'Starting January 12, 2027, once an eligible prefix of at least 4,096 input tokens is cached on gemini-4-neon, gemini-4-carbon, gemini-4-hydrogen, or gemini-4-argon, it stays eligible for the 95% read discount (0.05x base input) for a minimum 5-minute window that refreshes on reuse.',
+      },
+      {
+        stage: '1.25x Paid Cache Writes (With Batch API & Gemini 3 Exemptions)',
+        detail:
+          'Tokens written into a Gemini 4 cache are billed at 1.25x your service tier base input rate (Standard, Flex, or Priority) with $0.00 storage fees across RAM (up to 24h) and encrypted SSD (up to 12h); asynchronous Batch API jobs and Gemini 3 or earlier models remain unchanged.',
+      },
+      {
+        stage: 'Early Opt-Out via cache_control: { mode: "off" } Across All SDKs',
+        detail:
+          'Developers running unique single-turn workloads can set cache_control: { mode: "off" } today across @google/genai v3.9.0, google-genai v3.9.0, go-genai v1.82.0, java-genai v2.9.0, and gemini-api-cli v0.7.0 to pay 1.0x base input instead of 1.25x while keeping read lookups for existing warm prefixes.',
+      },
+    ],
+    castor: {
+      kicker: 'PART I · α CASTOR · UNIT ECONOMICS, AGENT LOOPS & BILLING GOVERNANCE LENS',
+      title: 'Why Google Put a Price Tag on Cache Writes—And Who Actually Saves Money',
+      subtitle:
+        'A 25% surcharge on cold cache writes sounds like a price hike until you measure what happens to multi-turn agent loops versus uncached one-shot calls.',
+      paragraphs: [
+        'For the first year of implicit prompt caching, builders lived with an awkward bargain: Google charged zero surcharge to populate a prefix cache, yet offered zero retention guarantee when server capacity rotated or traffic bounced between replicas. An autonomous coding agent replaying an 80,000-token codebase context across twelve tool calls could hit 95% discounts on Monday and suddenly eat 1.0x full input rates on Tuesday. In <a href="https://ai.google.dev/gemini-api/docs/changelog#12-11-2026" target="_blank" rel="noopener"><strong>today’s December 11, 2026 Gemini API Changelog notice</strong></a> and <a href="https://ai.google.dev/gemini-api/docs/caching#gemini-4-caching-pricing-changes" target="_blank" rel="noopener"><strong>updated Context Caching specification</strong></a>, Google closes that unpredictability gap effective <strong>January 12, 2027</strong>.',
+        'The arithmetic separates workloads into two unmistakable camps. Whenever a shared prefix above <strong>4,096 input tokens</strong> repeats even <strong>once</strong> within five minutes, paying <strong>1.25x</strong> on the initial write plus <strong>0.05x</strong> on the cached read totals <strong>1.30x</strong> across two calls versus <strong>2.00x</strong> uncached—an immediate <strong>35% net savings</strong>. Across a five-turn support session or coding loop, total prefix spend drops from <strong>5.00x to 1.45x (71% saved)</strong>; across twenty tool turns, it drops from <strong>20.00x to 2.20x (89% saved)</strong>. On <code>gemini-4-neon</code> Standard tier ($3.00 per million base input), writes move to $3.75 per million while reads stay locked at <strong>$0.15 per million</strong> with zero hourly storage fee.',
+        'Conversely, single-turn pipelines that feed unique documents above 4,096 tokens with zero prefix reuse—such as batch invoice extraction, one-off legal summarization, or per-user medical intake—would quietly pay a <strong>25% tax (1.25x)</strong> starting January 12 if left on default settings. That explains why Google quietly shipped <code>RequestCacheControl</code> across <code>@google/genai v3.9.0</code>, <code>google-genai v3.9.0</code>, <code>go-genai v1.82.0</code>, <code>java-genai v2.9.0</code>, and <code>gemini-api-cli v0.7.0</code> earlier this week before announcing the billing shift today, giving teams a full 32-day runway to wire <code>cache_control: { mode: "off" }</code>.',
+        'Now for the honest fine-print catch: opting out is not inherited automatically across stateful threads. On the Interactions API, <code>cache_control</code> is strictly <strong>input-only</strong> and is never saved or carried forward across <code>previous_interaction_id</code> turns—so a developer who passes <code>mode: "off"</code> on turn one and forgets it on turn two will silently trigger a 1.25x write on turn two. Likewise, Gemini 4 models support <strong>implicit caching only</strong> (no explicit TTL pinning beyond the automatic five-minute floor), and projects using an approved Zero Data Retention (ZDR) exception remain restricted to in-memory RAM caching rather than Gemini 4’s 12-hour encrypted SSD durable tier.',
+      ],
+      pullquote: {
+        quote:
+          'Starting January 12, 2027, implicit caching stops being a free lottery ticket and becomes a priced five-minute contract: one repeat hit saves 35%, while an unguarded one-shot prompt pays 25% extra unless you pass cache_control mode off.',
+        attribution: 'GOOGLE GEMINI 4 ARGON · α CASTOR ANALYSIS OF THE DEC 11, 2026 GEMINI 4 CACHING OVERHAUL',
+      },
+      comparisonTable: {
+        id: 'gemini-4-caching-pricing-matrix',
+        caption: 'Gemini 4 Prompt Caching Economics Matrix: Before vs. Effective January 12, 2027',
+        columns: ['Gemini 4 Model (Standard Tier)', 'Base Input (1.0x)', 'New Cache Write (1.25x)', 'Cached Read (0.05x · 5-Min Min TTL)', '5-Call Agent Loop Cost vs. Uncached'],
+        rows: [
+          [
+            'gemini-4-neon',
+            '$3.00 / 1M tokens',
+            '$3.75 / 1M tokens',
+            '$0.15 / 1M tokens ($0 storage)',
+            '1.45x vs. 5.00x (-71.0% savings)',
+          ],
+          [
+            'gemini-4-carbon',
+            '$4.00 / 1M tokens',
+            '$5.00 / 1M tokens',
+            '$0.20 / 1M tokens ($0 storage)',
+            '1.45x vs. 5.00x (-71.0% savings)',
+          ],
+          [
+            'gemini-4-hydrogen',
+            '$1.50 / 1M tokens',
+            '$1.875 / 1M tokens',
+            '$0.075 / 1M tokens ($0 storage)',
+            '1.45x vs. 5.00x (-71.0% savings)',
+          ],
+          [
+            'Batch API (All Gemini 4 Models)',
+            '0.5x Standard tier',
+            'Exempt (1.0x Batch rate)',
+            '0.05x Batch tier (free implicit cache)',
+            'Unchanged until a future Batch update',
+          ],
+          [
+            'Opt-Out (cache_control: mode off)',
+            '1.0x service tier base',
+            '$0 surcharge (writes disabled)',
+            'Existing warm prefixes still read at 0.05x',
+            'Ideal for 0-repeat unique single-turn calls',
+          ],
+        ],
+      },
+      adaptiveQuestions: [
+        {
+          lensTag: 'FOR FINOPS & ENGINEERING LEADERS',
+          question: 'When does keeping default Gemini 4 caching beat setting cache_control mode off?',
+          answer:
+            'The break-even point is literally a single reuse hit within 5 minutes: 1.25x + 0.05x = 1.30x versus 2.00x uncached (35% lower). Keep caching enabled on chatbots, RAG knowledge bases, coding assistants, and multi-turn agents; pass cache_control: { mode: "off" } on one-shot document extraction or unique prompts above 4,096 tokens.',
+        },
+        {
+          lensTag: 'FOR AI ARCHITECTS ON GEMINI 3 OR BATCH',
+          question: 'Does this January 12, 2027 billing change affect Gemini 3.8 Flash or Batch API pipelines?',
+          answer:
+            'No. Google explicitly states that caching behavior and pricing remain unchanged for Gemini 3 and earlier models (including Gemini 3.8 Flash and Gemini 3.6 Flash), and asynchronous Batch API jobs on Gemini 4 are exempt from paid 1.25x cache writes for now.',
+        },
+        {
+          lensTag: 'FOR SECURITY & COMPLIANCE TEAMS',
+          question: 'How do durable SSD cache storage and Zero Data Retention interact?',
+          answer:
+            'Gemini 4 models may store evicted prefixes in Google-encrypted, project-isolated SSD storage for up to 12 hours at zero storage fee to sustain 95% read hit rates. Projects with an approved ZDR exception remain strictly on RAM-only caching, while setting store=False on the Interactions API still benefits from durable implicit caching.',
+        },
+      ],
+    },
+    pollux: {
+      kicker: 'PART II · β POLLUX · 4-STEP PREFIX SERIALIZATION, INVALIDATORS & OPT-OUT CODE LENS',
+      title: 'Under the Hood: Serialization Order, Six Cache Invalidators & Per-Turn cache_control',
+      subtitle:
+        'When a single reordered tool busts your prefix, you no longer just lose a 95% discount—you trigger a fresh 1.25x write bill.',
+      paragraphs: [
+        'Implicit caching hashes and matches tokens strictly from position zero onward, meaning the very first token difference invalidates everything serialized beneath it. Google’s updated engineering specification exposes the exact four-stage Gemini 4 serialization layout: <strong>Step 1</strong> writes <code>thinking_level</code> first (toggling it mid-session busts 100% of the cache), generic JSON mode framing, and server tools (<code>code_execution</code>, <code>google_search</code>, <code>url_context</code>); <strong>Step 2</strong> serializes <code>tools</code> <em>before</em> <code>system_instruction</code> (built-in client tools, <code>tool_search</code> plus alphabetically sorted <code>defer_loading: true</code> tools, custom functions in array order, and non-deferred MCP servers); <strong>Step 3</strong> places developer <code>system_instruction</code>; and <strong>Step 4</strong> appends turn history, server-injected <code>response_format</code> schemas and grounding timestamps, and your latest user <code>input</code>.',
+        'Because <code>tools</code> sit ahead of <code>system_instruction</code>, dynamically adding or reordering non-deferred tools invalidates both your system prompt and every prior conversation turn simultaneously. Similarly, embedding request UUIDs or ISO timestamps inside <code>system_instruction</code>, sorting JSON keys inconsistently, omitting <code>tools</code> or <code>system_instruction</code> on <code>previous_interaction_id</code> follow-ups, or stripping <code>thought</code>/tool <code>signature</code> objects in <code>store=False</code> stateless replay all force full 1.25x cache re-writes. Keeping dynamic catalogs behind <code>defer_loading: true</code> + <code>tool_search</code> and relegating volatile timestamps to the final block of <code>input</code> preserves Steps 1 through 3 intact.',
+        'For workloads routed through a shared inference gateway, the cleanest strategy ahead of January 12, 2027 is an explicit policy wrapper over <code>@google/genai</code> v3.9.0: attach <code>cache_control: { mode: "off" }</code> on single-shot tasks (remembering it is input-only and must be passed on every turn if chained via <code>previous_interaction_id</code>), while monitoring <code>usage.total_cached_tokens</code> divided by <code>usage.total_input_tokens</code> on repeating prefixes.',
+      ],
+      builderRules: [
+        {
+          label: '01 · Pass cache_control: { mode: "off" } on Every Non-Repeating Turn',
+          detail:
+            'In @google/genai v3.9.0 and the Interactions API, cache_control is neither persisted nor inherited across previous_interaction_id follow-ups; inject it explicitly per request for unique single-turn workloads.',
+        },
+        {
+          label: '02 · Freeze thinking_level and Tools Above system_instruction',
+          detail:
+            'Because Gemini 4 serializes thinking_level at token zero and tools before system_instruction, keep non-deferred tools static and use defer_loading: true with tool_search for large MCP catalogs.',
+        },
+        {
+          label: '03 · Put Volatile Timestamps, UUIDs & Grounding IDs at the End of input',
+          detail:
+            'Never interpolate request IDs or clocks into system_instruction; place static policy manuals in the first input block and volatile per-request metadata in the final content block.',
+        },
+      ],
+      codeCaption: '@GOOGLE/GENAI V3.9.0 · GEMINI 4 CACHE POLICY ROUTER & PREFIX HIT-RATE MONITOR',
+      codeSnippet: `import crypto from "node:crypto";
+import { GoogleGenAI } from "@google/genai";
+
+const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
+
+const STATIC_SYSTEM_INSTRUCTION =
+  "You are an enterprise SRE advisor. Cite only verified policy rules provided in the reference block.";
+
+export async function invokeGemini4WithCachePolicy(params) {
+  const { staticReferenceText, userQuestion, expectReuseWithin5Min } = params;
+  const volatileBlock = [
+    \`Request-ID: \${crypto.randomUUID()}\`,
+    \`Timestamp-UTC: \${new Date().toISOString()}\`,
+    \`Question: \${userQuestion}\`,
+  ].join("\\n");
+
+  const requestPayload = {
+    model: "gemini-4-neon",
+    system_instruction: STATIC_SYSTEM_INSTRUCTION,
+    generation_config: { thinking_level: "medium" },
+    input: [
+      { type: "text", text: staticReferenceText },
+      { type: "text", text: volatileBlock },
+    ],
+  };
+  if (!expectReuseWithin5Min) {
+    requestPayload.cache_control = { mode: "off" };
+  }
+
+  const interaction = await ai.interactions.create(requestPayload);
+
+  const cached = interaction.usage?.total_cached_tokens ?? 0;
+  const totalIn = interaction.usage?.total_input_tokens ?? 0;
+  const hitRatio = totalIn > 0 ? ((cached / totalIn) * 100).toFixed(1) : "0.0";
+
+  return {
+    text: interaction.output_text,
+    cachedTokens: cached,
+    totalInputTokens: totalIn,
+    hitRatioPercent: hitRatio,
+  };
+}`,
+      workbench: {
+        title: 'Gemini 4 Caching Economics & Prefix Order Workbench [SIMULATED DEMO]',
+        subtitle: 'Compare pre-Jan 12 opportunistic caching, post-Jan 12 1.25x writes with 5-min TTL, and cache_control opt-out.',
+        dek: 'Select one of the three verified January 12, 2027 billing and prefix-order scenarios below.',
+        presets: [
+          {
+            label: '1. 5-TURN AGENT LOOP (64K PREFIX · 4 HITS IN 5 MIN)',
+            k1: 'Jan 12 Default',
+            v1: '$0.2784 total on gemini-4-neon Standard ($3.00/1M base) vs. $0.9600 uncached',
+            k2: 'Cache Verdict',
+            v2: '71.0% net savings with guaranteed 5-minute TTL floor refreshing on every turn',
+            k3: 'Prefix Check',
+            v3: 'Static thinking_level, ordered tools, and volatile UUID placed in final input block',
+          },
+          {
+            label: '2. UNIQUE SINGLE-TURN EXTRACTION (64K PREFIX · 0 REUSE)',
+            k1: 'Without Opt-Out',
+            v1: '$0.2400 per request on gemini-4-neon (+25% surcharge over $0.1920 base input)',
+            k2: 'Mode Off Opt-Out',
+            v2: '$0.1920 per request (1.0x base input; saves 20% vs. default paid cache write)',
+            k3: 'SDK Readiness',
+            v3: 'Supported now in @google/genai v3.9.0, google-genai v3.9.0, go-genai v1.82.0 & CLI v0.7.0',
+          },
+          {
+            label: '3. HIDDEN TOOL-REORDER CACHE BUST (MULTI-TURN MCP AGENT)',
+            k1: 'Failure Mode',
+            v1: 'Shuffling non-deferred MCP tools invalidates Step 2, system_instruction, and turn history',
+            k2: 'Billing Impact',
+            v2: 'Every invalidated turn triggers another 1.25x cache write instead of a 0.05x read',
+            k3: 'Prefix Fix',
+            v3: 'Move dynamic catalogs behind defer_loading: true + tool_search (sorted alphabetically)',
+          },
+        ],
+      },
+    },
+    verdict: {
+      title: 'Argon’s Bottom Line: Audit Every Gemini 4 Endpoint Before January 12, 2027',
+      subtitle:
+        'A 32-day migration window lets teams keep 70% to 89% cache savings on agent loops while opting unique one-shot workloads out of 1.25x writes.',
+      paragraphs: [
+        '<strong>Why this change is healthy overall:</strong> Engineering teams building multi-turn agents needed a real retention floor far more than free best-effort caching that silently missed under load. Locking in a minimum five-minute TTL for the 95% read discount makes production unit economics predictable.',
+        '<strong>Action checklist before January 12, 2027:</strong> inventory every call exceeding 4,096 input tokens on <code>gemini-4-neon</code>, <code>gemini-4-carbon</code>, and <code>gemini-4-hydrogen</code>; add <code>cache_control: { mode: "off" }</code> to zero-reuse single-turn pipelines; and freeze <code>thinking_level</code> plus non-deferred <code>tools</code> so multi-turn agents never pay 1.25x twice.',
+      ],
+      sources: [
+        {
+          role: 'Google AI for Developers — Gemini API Changelog',
+          label: 'December 11, 2026: Upcoming Gemini 4 prompt caching updates and pricing changes',
+          author: 'Google Gemini API Team',
+          date: 'December 11, 2026',
+          url: 'https://ai.google.dev/gemini-api/docs/changelog#12-11-2026',
+        },
+        {
+          role: 'Google AI for Developers — Context Caching Guide',
+          label: 'Upcoming Gemini 4 caching and pricing changes & Prompt-prefix engineering',
+          author: 'Google AI Studio & Gemini API Docs',
+          date: 'December 11, 2026',
+          url: 'https://ai.google.dev/gemini-api/docs/caching#gemini-4-caching-pricing-changes',
+        },
+      ],
+    },
+  },
   'pulse-gemini-chrome-skills-virustotal-scan': {
     id: 'pulse-gemini-chrome-skills-virustotal-scan',
     slug: 'gemini-chrome-skills-virustotal-scan',

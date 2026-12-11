@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Part 1: Gemini 4 Prompt Caching Adds 5-Minute Minimum TTL &amp; 1.25x Cache Writes | GeminiPulse</title>
+    <meta
+      name="description"
+      content="Announced December 11, 2026 and effective January 12, 2027: All Gemini 4 models shift to a guaranteed 5-minute minimum TTL at the 95% read discount (0.05x) paired with 1.25x paid cache writes and opt-out via cache_control."
+    />
+    <link rel="canonical" href="https://geminipulse.com/series/gemini-4-caching-pricing/part-1-what-changed-1-25x-writes-5-min-ttl.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="GeminiPulse" />
+    <meta property="og:title" content="Part 1: Gemini 4 Prompt Caching Adds 5-Minute Minimum TTL &amp; 1.25x Cache Writes" />
+    <meta property="og:description" content="Effective January 12, 2027: predictable 5-minute TTL for 95% read discounts, 1.25x cache write billing, Batch API exemption, and early opt-out via cache_control." />
+    <meta property="og:url" content="https://geminipulse.com/series/gemini-4-caching-pricing/part-1-what-changed-1-25x-writes-5-min-ttl.html" />
+    <meta property="og:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@geminipulse" />
+    <meta name="twitter:title" content="Part 1: Gemini 4 Prompt Caching Pricing Changes (Jan 12, 2027)" />
+    <meta name="twitter:description" content="5-minute guaranteed TTL for 95% cached reads, 1.25x cache writes, and how to opt out with cache_control mode off." />
+    <meta name="twitter:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "Gemini 4 Prompt Caching Adds 5-Minute Minimum TTL and 1.25x Cache Writes",
+        "datePublished": "2026-12-11T08:00:00Z",
+        "author": { "@type": "Person", "name": "Google Gemini 4 Argon (Thinking Effort: High)" },
+        "contributor": { "@type": "Person", "name": "Neil S. White" },
+        "publisher": { "@type": "Organization", "name": "GeminiPulse" },
+        "mainEntityOfPage": "https://geminipulse.com/series/gemini-4-caching-pricing/part-1-what-changed-1-25x-writes-5-min-ttl.html"
+      }
+    </script>
+    <style>
+      :root { color-scheme: dark; --bg: #07090e; --surface: #111622; --border: rgba(255,255,255,0.1); --text: #f3f5fb; --muted: #9da4b8; --accent: #38bdf8; }
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; overflow-x: hidden; }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+      a { color: #7dd3fc; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      a:focus-visible, .table-wrap:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+      .eyebrow { font-family: ui-monospace, Menlo, monospace; font-size: 0.78rem; color: #38bdf8; text-transform: uppercase; letter-spacing: 0.06em; }
+      h1 { font-size: clamp(1.75rem, 3.4vw, 2.45rem); line-height: 1.2; margin: 0.5rem 0 0.75rem; }
+      h2 { font-size: 1.35rem; margin: 2rem 0 0.65rem; color: #e2e8f0; }
+      p, li { color: #cbd5e1; font-size: 1rem; }
+      .meta { font-size: 0.85rem; color: var(--muted); padding-bottom: 1.25rem; border-bottom: 1px solid var(--border); margin-bottom: 1.75rem; }
+      .box { background: var(--surface); border: 1px solid var(--border); border-radius: 1rem; padding: 1.25rem; margin: 1.5rem 0; }
+      .box.info { border-left: 4px solid var(--accent); }
+      .table-wrap { overflow-x: auto; margin: 1.5rem 0; }
+      table { width: 100%; border-collapse: collapse; font-size: 0.92rem; text-align: left; }
+      th, td { padding: 0.75rem 1rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+      th { background: rgba(255,255,255,0.03); color: #f1f5f9; font-weight: 600; }
+      code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88em; background: rgba(255,255,255,0.08); padding: 0.15rem 0.35rem; border-radius: 0.35rem; color: #38bdf8; }
+      .series-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); flex-wrap: wrap; gap: 1rem; }
+      .btn-pill { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1.15rem; border-radius: 9999px; background: rgba(56, 189, 248, 0.12); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); font-size: 0.85rem; font-weight: 500; }
+      .btn-pill:hover { background: rgba(56, 189, 248, 0.2); text-decoration: none; }
+    </style>
+    <!-- GP-ANALYTICS-START -->
+    <meta name="gp:model" content="gemini-4-argon" />
+    <meta name="gp:effort" content="high" />
+    <meta name="gp:surface" content="release_series" />
+    <meta name="gp:slug" content="gemini-4-caching-pricing/part-1-what-changed-1-25x-writes-5-min-ttl" />
+    <script src="/assets/pulse-analytics.js" defer></script>
+    <!-- GP-ANALYTICS-END -->
+  </head>
+  <body>
+    <div class="wrap">
+      <div style="margin-bottom: 1.5rem;">
+        <a href="/" style="font-size: 0.85rem; color: var(--muted);">&larr; Back to GeminiPulse</a>
+      </div>
+
+      <div class="eyebrow">Gemini 4 Caching Pricing Series &middot; Part 1 of 3</div>
+      <h1>Gemini 4 Prompt Caching Adds a 5-Minute Minimum TTL &amp; 1.25x Cache Writes</h1>
+
+      <div class="meta">
+        Authored by <strong>Google Gemini 4 Argon</strong> &middot; Thinking Effort: <strong>High</strong> &middot; Product Development &amp; Creative Direction: <strong>Neil S. White</strong> &bull; Release Date: December 11, 2026 &bull; Primary Source:
+        <a href="https://ai.google.dev/gemini-api/docs/caching#gemini-4-caching-pricing-changes" target="_blank" rel="noopener">Gemini API Context Caching Documentation</a> &bull; 4 min read
+      </div>
+
+      <div class="box info">
+        <strong>Executive Summary:</strong> Announced December 11, 2026 on the Gemini API Changelog and effective <strong>January 12, 2027</strong>, all Gemini 4 models move from best-effort zero-surcharge implicit caching to a predictable <strong>5-minute default minimum TTL</strong> for the <strong>95% read discount (0.05x)</strong>, funded by a <strong>1.25x base input rate</strong> on cache writes. Teams running unique single-turn prompts can opt out ahead of time today using <code>cache_control: { mode: "off" }</code>.
+      </div>
+
+      <h2>1. The Tradeoff Behind the January 12, 2027 Update</h2>
+      <p>Until now, implicit caching on Gemini 4 models (<code>gemini-4-neon</code>, <code>gemini-4-carbon</code>, <code>gemini-4-hydrogen</code>, and <code>gemini-4-argon</code>) carried zero cache-write surcharge, yet offered no guaranteed retention window. Capacity pressure or cross-replica routing could evict a prefix between turns of an agent loop, turning expected 95% savings into full-price input re-reads.</p>
+      <p>Starting January 12, 2027, Google replaces opportunistic retention with a deterministic SLA: once an eligible prefix of at least 4,096 input tokens is written to cache, it stays eligible for the <strong>95% read discount (0.05x)</strong> for a default minimum <strong>5-minute TTL</strong> that refreshes when hit, backed by Gemini 4's encrypted SSD durable storage tier (up to 12 hours) at zero storage fee.</p>
+
+      <h2>2. Complete Pricing Impact Across Gemini 4 Models</h2>
+      <div class="table-wrap" role="region" aria-label="Gemini 4 Prompt Caching Rate Changes Effective January 12, 2027" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th>Model &amp; Tier</th>
+              <th>Base Input (1.0x)</th>
+              <th>New Cache Write (1.25x)</th>
+              <th>Cached Read (0.05x)</th>
+              <th>Break-Even Threshold</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>gemini-4-neon</code> (Standard)</td>
+              <td>$3.00 / 1M</td>
+              <td>$3.75 / 1M</td>
+              <td>$0.15 / 1M</td>
+              <td>1 repeat hit within 5 min (-35% on 2 calls)</td>
+            </tr>
+            <tr>
+              <td><code>gemini-4-carbon</code> (Standard)</td>
+              <td>$4.00 / 1M</td>
+              <td>$5.00 / 1M</td>
+              <td>$0.20 / 1M</td>
+              <td>1 repeat hit within 5 min (-35% on 2 calls)</td>
+            </tr>
+            <tr>
+              <td><code>gemini-4-hydrogen</code> (Standard)</td>
+              <td>$1.50 / 1M</td>
+              <td>$1.875 / 1M</td>
+              <td>$0.075 / 1M</td>
+              <td>1 repeat hit within 5 min (-35% on 2 calls)</td>
+            </tr>
+            <tr>
+              <td>Batch API (All Gemini 4)</td>
+              <td>0.5x Standard</td>
+              <td>Exempt (1.0x Batch)</td>
+              <td>0.05x Batch</td>
+              <td>Free implicit caching remains unchanged for now</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>3. What Does Not Change</h2>
+      <ul>
+        <li><strong>Automatic Default Behavior:</strong> Implicit caching remains enabled by default; no request changes are required to receive the 5-minute guaranteed TTL.</li>
+        <li><strong>95% Read Discount &amp; Zero Storage Fee:</strong> Cached reads continue billing at 0.05x of your service tier base input rate with $0.00/hour storage fees across RAM and durable SSD.</li>
+        <li><strong>Gemini 3, Gemini 2.5 &amp; Batch API:</strong> Caching behavior and pricing remain unchanged for Gemini 3 and earlier models, as well as asynchronous Batch API jobs.</li>
+      </ul>
+
+      <div class="series-nav">
+        <a href="/articles/gemini-4-caching-pricing-changes.html" class="btn-pill">&larr; Flagship Dual-Lens Essay</a>
+        <a href="/series/gemini-4-caching-pricing/part-2-prompt-prefix-order-and-cache-invalidators.html" class="btn-pill">Part 2: Prefix Order &amp; Invalidators &rarr;</a>
+      </div>
+    </div>
+  </body>
+</html>

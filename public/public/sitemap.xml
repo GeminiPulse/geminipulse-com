@@ -31,6 +31,24 @@
     <priority>0.98</priority>
   </url>
   <url>
+    <loc>https://geminipulse.com/articles/gemini-4-caching-pricing-changes.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.98</priority>
+  </url>
+  <url>
+    <loc>https://geminipulse.com/articles/antigravity-cli-v1-5-29.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.98</priority>
+  </url>
+  <url>
+    <loc>https://geminipulse.com/articles/adk-go-v2-9-2.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.98</priority>
+  </url>
+  <url>
     <loc>https://geminipulse.com/articles/gemini-transcribe-1-live-1.html</loc>
     <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
@@ -55,22 +73,28 @@
     <priority>0.98</priority>
   </url>
   <url>
-    <loc>https://geminipulse.com/articles/looker-antigravity-managed-mcp-plugin.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <loc>https://geminipulse.com/labs/gemini-4-caching-economics-studio.html</loc>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.98</priority>
+    <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://geminipulse.com/articles/search-live-gemini-4-live-visual.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <loc>https://geminipulse.com/series/gemini-4-caching-pricing/part-1-what-changed-1-25x-writes-5-min-ttl.html</loc>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.98</priority>
+    <priority>0.92</priority>
   </url>
   <url>
-    <loc>https://geminipulse.com/articles/cortex-framework-7-1-ode-gemini-agents.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <loc>https://geminipulse.com/series/gemini-4-caching-pricing/part-2-prompt-prefix-order-and-cache-invalidators.html</loc>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.98</priority>
+    <priority>0.90</priority>
+  </url>
+  <url>
+    <loc>https://geminipulse.com/series/gemini-4-caching-pricing/part-3-cache-control-opt-out-and-sdk-playbooks.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
   </url>
   <url>
     <loc>https://geminipulse.com/labs/gemini-api-cli-v0-7-studio.html</loc>
