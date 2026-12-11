@@ -31,7 +31,19 @@
     <priority>0.98</priority>
   </url>
   <url>
+    <loc>https://geminipulse.com/articles/designing-better-loops-swarm-coordinator.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.98</priority>
+  </url>
+  <url>
     <loc>https://geminipulse.com/articles/gemini-4-caching-pricing-changes.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.98</priority>
+  </url>
+  <url>
+    <loc>https://geminipulse.com/articles/live-multimodal-agents-reference-architecture.html</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.98</priority>
@@ -43,34 +55,46 @@
     <priority>0.98</priority>
   </url>
   <url>
+    <loc>https://geminipulse.com/articles/thales-bigquery-graph-gemini-attack-stories.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.98</priority>
+  </url>
+  <url>
+    <loc>https://geminipulse.com/articles/litert-v2-4-2.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.98</priority>
+  </url>
+  <url>
     <loc>https://geminipulse.com/articles/adk-go-v2-9-2.html</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.98</priority>
   </url>
   <url>
-    <loc>https://geminipulse.com/articles/gemini-transcribe-1-live-1.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <loc>https://geminipulse.com/labs/gemini-swarm-guardrails-studio.html</loc>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.98</priority>
+    <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://geminipulse.com/articles/adk-decision-models-classifier-api.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <loc>https://geminipulse.com/series/designing-better-loops/part-1-why-self-tests-and-20-swarms-fail.html</loc>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.98</priority>
+    <priority>0.92</priority>
   </url>
   <url>
-    <loc>https://geminipulse.com/articles/gemini-chrome-skills-virustotal-scan.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <loc>https://geminipulse.com/series/designing-better-loops/part-2-cross-family-sentinel-councils.html</loc>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.98</priority>
+    <priority>0.90</priority>
   </url>
   <url>
-    <loc>https://geminipulse.com/articles/antigravity-cli-v1-5-28.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <loc>https://geminipulse.com/series/designing-better-loops/part-3-jujutsu-ratchet-and-okf-memory.html</loc>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.98</priority>
+    <priority>0.90</priority>
   </url>
   <url>
     <loc>https://geminipulse.com/labs/gemini-4-caching-economics-studio.html</loc>

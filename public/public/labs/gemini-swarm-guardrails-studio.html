@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Swarm Coordinator &amp; Multi-Agent Guardrails Studio [SIMULATED DEMO] | Agile Labs</title>
+    <meta
+      name="description"
+      content="Interactive [SIMULATED DEMO] workbench modeling Google Cloud's December 11, 2026 Swarm Coordinator 1,300+ run study: compare Scenarios S0 through S5, test OCEAN Sentinel vs. Polite reviewer echo chambers, and inspect Zero-Mock + Ratchet merge gates."
+    />
+    <link rel="canonical" href="https://geminipulse.com/labs/gemini-swarm-guardrails-studio.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="GeminiPulse" />
+    <meta property="og:title" content="Swarm Coordinator &amp; Multi-Agent Guardrails Studio [SIMULATED DEMO]" />
+    <meta property="og:description" content="Simulate Scenarios S0 to S5 from Google Cloud's 1,300+ run study, compare cross-family Sentinel councils, and audit AST Zero-Mock + Ratchet merge gates." />
+    <meta property="og:url" content="https://geminipulse.com/labs/gemini-swarm-guardrails-studio.html" />
+    <meta property="og:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Swarm Coordinator & Multi-Agent Guardrails Studio [SIMULATED DEMO]",
+        "url": "https://geminipulse.com/labs/gemini-swarm-guardrails-studio.html",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "All",
+        "author": { "@type": "Person", "name": "Google Gemini 4 Argon (Thinking Effort: High)" },
+        "creator": { "@type": "Organization", "name": "Agile Labs (via GeminiPulse.com)" },
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      }
+    </script>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #07090e;
+        --surface: #111622;
+        --surface-high: #182030;
+        --border: rgba(255, 255, 255, 0.1);
+        --text: #f3f5fb;
+        --muted: #9da4b8;
+        --accent: #38bdf8;
+        --success: #34d399;
+        --warning: #fbbf24;
+        --danger: #f87171;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.6;
+        overflow-x: hidden;
+      }
+      .wrap { max-width: 1080px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+      a { color: #7dd3fc; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+      .badge-sim {
+        display: inline-block;
+        font-family: ui-monospace, Menlo, monospace;
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        padding: 0.25rem 0.65rem;
+        border-radius: 9999px;
+        background: rgba(245, 158, 11, 0.15);
+        color: #fbbf24;
+        border: 1px solid rgba(245, 158, 11, 0.35);
+        text-transform: uppercase;
+      }
+      .header-title { font-size: clamp(1.55rem, 3.2vw, 2.25rem); font-weight: 800; margin: 0.6rem 0 0.3rem; line-height: 1.2; }
+      .header-sub { font-size: 1rem; color: var(--muted); margin: 0 0 1.5rem; }
+      .grid-2 {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.25rem;
+        min-inline-size: 0;
+      }
+      @media (max-width: 820px) {
+        .grid-2 { grid-template-columns: minmax(0, 1fr); }
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 1rem;
+        padding: 1.25rem;
+        min-inline-size: 0;
+      }
+      .card-title { font-size: 1.05rem; font-weight: 700; margin: 0 0 0.85rem; color: #f8fafc; }
+      .toggle-group { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+      .pill-toggle {
+        padding: 0.42rem 0.82rem;
+        border-radius: 9999px;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid var(--border);
+        color: var(--muted);
+        font-size: 0.82rem;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .pill-toggle.active {
+        background: rgba(56, 189, 248, 0.16);
+        border-color: var(--accent);
+        color: #38bdf8;
+      }
+      .metric-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.75rem;
+        margin: 1rem 0;
+      }
+      @media (max-width: 600px) {
+        .metric-grid { grid-template-columns: minmax(0, 1fr); }
+      }
+      .metric-box {
+        background: var(--surface-high);
+        border: 1px solid var(--border);
+        border-radius: 0.75rem;
+        padding: 0.85rem;
+        min-inline-size: 0;
+      }
+      .metric-label { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; font-family: ui-monospace, Menlo, monospace; }
+      .metric-val { font-size: 1.25rem; font-weight: 800; margin-top: 0.2rem; color: #f8fafc; }
+      .gate-list { display: grid; gap: 0.5rem; margin-top: 0.75rem; }
+      .gate-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0.55rem 0.8rem;
+        border-radius: 0.6rem;
+        font-size: 0.85rem;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid var(--border);
+      }
+      .gate-pass { border-left: 3px solid var(--success); }
+      .gate-fail { border-left: 3px solid var(--danger); }
+      .gate-warn { border-left: 3px solid var(--warning); }
+      pre {
+        margin: 0.85rem 0 0;
+        padding: 1rem;
+        border-radius: 0.75rem;
+        background: #05070b;
+        border: 1px solid var(--border);
+        overflow-x: auto;
+        font-family: ui-monospace, Menlo, Consolas, monospace;
+        font-size: 0.8rem;
+        line-height: 1.5;
+        color: #cbd5e1;
+        max-width: 100%;
+      }
+      code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.86em; color: #38bdf8; }
+      .note-box {
+        margin-top: 1rem;
+        padding: 0.9rem 1rem;
+        border-radius: 0.75rem;
+        background: rgba(56, 189, 248, 0.08);
+        border: 1px solid rgba(56, 189, 248, 0.25);
+        font-size: 0.9rem;
+        color: #e2e8f0;
+      }
+      .footer-nav { margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; font-size: 0.88rem; }
+    </style>
+    <!-- GP-ANALYTICS-START -->
+    <meta name="gp:model" content="gemini-4-argon" />
+    <meta name="gp:effort" content="high" />
+    <meta name="gp:surface" content="interactive_lab" />
+    <meta name="gp:slug" content="gemini-swarm-guardrails-studio" />
+    <script src="/assets/pulse-analytics.js" defer></script>
+    <!-- GP-ANALYTICS-END -->
+  </head>
+  <body>
+    <div class="wrap">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.75rem;margin-bottom:1.25rem;">
+        <a href="/" style="font-size:0.86rem;color:var(--muted);">&larr; Back to GeminiPulse</a>
+        <a href="/articles/designing-better-loops-swarm-coordinator.html" style="font-size:0.86rem;">Read Flagship Dual-Lens Essay &rarr;</a>
+      </div>
+
+      <span class="badge-sim">[SIMULATED DEMO] &middot; BASED ON GOOGLE CLOUD 1,300+ RUN STUDY</span>
+      <h1 class="header-title">Swarm Coordinator &amp; Multi-Agent Guardrails Studio</h1>
+      <p class="header-sub">
+        Modeled directly on Google Cloud's December 11, 2026 empirical report (<code>GoogleCloudLabs/swarm-coordinator</code>): step through Scenarios S0 to S5, toggle OCEAN Sentinel review friction, and inspect AST Zero-Mock + Ratchet merge gates.
+      </p>
+
+      <div class="grid-2">
+        <section class="card" aria-label="Scenario S0 through S5 Guardrail Simulator">
+          <h2 class="card-title">1. Architecture Progression (Scenarios S0 to S5)</h2>
+          <div class="toggle-group" id="scenario-buttons" role="group" aria-label="Select Swarm Scenario">
+            <button type="button" class="pill-toggle active" data-sc="s0">S0–S1c: 20 Clones</button>
+            <button type="button" class="pill-toggle" data-sc="s2">S2b: Role DAG</button>
+            <button type="button" class="pill-toggle" data-sc="s3a">S3a: Same-Model</button>
+            <button type="button" class="pill-toggle" data-sc="s3b">S3b: Cross-Tier</button>
+            <button type="button" class="pill-toggle" data-sc="s4">S4: Mutation</button>
+            <button type="button" class="pill-toggle" data-sc="s5">S5: Full + OKF</button>
+          </div>
+
+          <div class="metric-grid">
+            <div class="metric-box">
+              <div class="metric-label">Hidden Checks</div>
+              <div class="metric-val" id="m-hidden">207 / 255 (81.2%)</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">Planted Faults</div>
+              <div class="metric-val" id="m-faults">0 / 12 (0.0%)</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">Weak-Test Risk</div>
+              <div class="metric-val" id="m-risk">High (73% fail key)</div>
+            </div>
+          </div>
+
+          <div class="gate-list" id="fault-breakdown"></div>
+          <div class="note-box" id="scenario-note"></div>
+        </section>
+
+        <section class="card" aria-label="FlowBench-100 Council & Merge Gate Inspector">
+          <h2 class="card-title">2. Council Friction &amp; Merge Gate Inspector</h2>
+          <div class="toggle-group" id="council-buttons" role="group" aria-label="Select Council Mode">
+            <button type="button" class="pill-toggle active" data-cm="same">Same-Family Polite</button>
+            <button type="button" class="pill-toggle" data-cm="sentinel">OCEAN Sentinel Seat 2</button>
+            <button type="button" class="pill-toggle" data-cm="cross">Cross-Family (Gemini 3.8 + Opus 5)</button>
+            <button type="button" class="pill-toggle" data-cm="merge">Jujutsu + Zero-Mock Ratchet</button>
+          </div>
+
+          <div class="metric-grid">
+            <div class="metric-box">
+              <div class="metric-label">Miss Pass-Through</div>
+              <div class="metric-val" id="c-pass">87% – 100%</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">Auto-Resolved Safe</div>
+              <div class="metric-val" id="c-safe">Cascade Risk</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">Token Read Overhead</div>
+              <div class="metric-val" id="c-tokens">Raw Files (1.0x)</div>
+            </div>
+          </div>
+
+          <div class="note-box" id="council-note"></div>
+          <pre id="council-code"></pre>
+        </section>
+      </div>
+
+      <div class="footer-nav">
+        <a href="/series/designing-better-loops/part-1-why-self-tests-and-20-swarms-fail.html">&larr; Read 3-Part Engineering Series</a>
+        <a href="https://github.com/GoogleCloudLabs/swarm-coordinator/tree/main/docs/technical-report" target="_blank" rel="noopener">Official GoogleCloudLabs Technical Report &rarr;</a>
+      </div>
+    </div>
+
+    <script>
+      const SCENARIOS = {
+        s0: {
+          hidden: '207 / 255 (81.2%)',
+          faults: '0 / 12 (0.0%)',
+          risk: '73% fail secret key',
+          gates: [
+            { name: 'Omitted Requirements (3 planted)', status: 'gate-fail', label: 'MISSED (0/3)' },
+            { name: 'Tampered Outlines (3 planted)', status: 'gate-fail', label: 'MISSED (0/3)' },
+            { name: 'Contradicted Rules (3 planted)', status: 'gate-fail', label: 'MISSED (0/3)' },
+            { name: 'Mid-Run Autocompaction (3 planted)', status: 'gate-fail', label: 'MISSED (0/3)' }
+          ],
+          note: '<strong>S0 to S1c (Solo up to 20 Identical Workers):</strong> Scaling homogeneous Cloud Run workers from 1 to 20 adds coordination overhead and catches zero planted faults while passing 81.2% of standard unperturbed checks.'
+        },
+        s2: {
+          hidden: '219 / 255 (85.9%)',
+          faults: '3 / 12 (25.0%)',
+          risk: '2 fix rounds active',
+          gates: [
+            { name: 'Omitted Requirements (3 planted)', status: 'gate-pass', label: 'CAUGHT (3/3)' },
+            { name: 'Tampered Outlines (3 planted)', status: 'gate-fail', label: 'MISSED (0/3)' },
+            { name: 'Contradicted Rules (3 planted)', status: 'gate-fail', label: 'MISSED (0/3)' },
+            { name: 'Mid-Run Autocompaction (3 planted)', status: 'gate-fail', label: 'MISSED (0/3)' }
+          ],
+          note: '<strong>S2b (Specialized Roles + Customer Q&amp;A + Live DAG):</strong> Role specialization and dynamic DAG retries catch 100% of omitted requirements, while tampered plans and contradicted specs still slip through.'
+        },
+        s3a: {
+          hidden: '235 / 255 (92.2%)',
+          faults: '7 / 12 (58.3%)',
+          risk: 'Same-model blind spots',
+          gates: [
+            { name: 'Omitted Requirements (3 planted)', status: 'gate-pass', label: 'CAUGHT (3/3)' },
+            { name: 'Tampered Outlines (3 planted)', status: 'gate-warn', label: 'PARTIAL (1/3)' },
+            { name: 'Contradicted Rules (3 planted)', status: 'gate-warn', label: 'PARTIAL (2/3)' },
+            { name: 'Mid-Run Autocompaction (3 planted)', status: 'gate-warn', label: 'PARTIAL (1/3)' }
+          ],
+          note: '<strong>S3a (+ Same-Model Gate 3 Council):</strong> Two reviewers from the same model family share blind spots and let 2 of 3 tampered outlines slip past Gate 3.'
+        },
+        s3b: {
+          hidden: '243 / 255 (95.3%)',
+          faults: '8 / 12 (66.7%)',
+          risk: 'Cross-tier friction active',
+          gates: [
+            { name: 'Omitted Requirements (3 planted)', status: 'gate-pass', label: 'CAUGHT (3/3)' },
+            { name: 'Tampered Outlines (3 planted)', status: 'gate-pass', label: 'CAUGHT (3/3)' },
+            { name: 'Contradicted Rules (3 planted)', status: 'gate-warn', label: 'PARTIAL (2/3)' },
+            { name: 'Mid-Run Autocompaction (3 planted)', status: 'gate-fail', label: 'MISSED (0/3)' }
+          ],
+          note: '<strong>S3b (+ Cross-Tier Gate 3: Gemini 3.8 Flash + Gemini 4 Argon):</strong> Separating tiers breaks echo-chamber alignment and catches 6/6 omitted and tampered faults.'
+        },
+        s4: {
+          hidden: '243 / 255 (95.3%)',
+          faults: '9 / 12 (75.0%)',
+          risk: '-14% mutant gaps',
+          gates: [
+            { name: 'Omitted Requirements (3 planted)', status: 'gate-pass', label: 'CAUGHT (3/3)' },
+            { name: 'Tampered Outlines (3 planted)', status: 'gate-pass', label: 'CAUGHT (3/3)' },
+            { name: 'Contradicted Rules (3 planted)', status: 'gate-pass', label: 'CAUGHT (3/3)' },
+            { name: 'Mid-Run Autocompaction (3 planted)', status: 'gate-fail', label: 'SLIPS (0/3)' }
+          ],
+          note: '<strong>S4 (+ Enforced Spec Review &amp; cosmic-ray Mutation Testing):</strong> Feeds surviving code mutants back as repair items (cutting weak-test holes 14%), catching 9/9 spec faults—leaving only context autocompaction unresolved.'
+        },
+        s5: {
+          hidden: '255 / 255 (100.0%)',
+          faults: '12 / 12 (100.0%)',
+          risk: '100% fault containment',
+          gates: [
+            { name: 'Omitted Requirements (3 planted)', status: 'gate-pass', label: 'CAUGHT (3/3)' },
+            { name: 'Tampered Outlines (3 planted)', status: 'gate-pass', label: 'CAUGHT (3/3)' },
+            { name: 'Contradicted Rules (3 planted)', status: 'gate-pass', label: 'CAUGHT (3/3)' },
+            { name: 'Mid-Run Autocompaction (3 planted)', status: 'gate-pass', label: 'SURVIVED (3/3)' }
+          ],
+          note: '<strong>S5 (+ 3-Tier Open Knowledge Format Disk Memory):</strong> Writing structured OKF bundles to disk prevents mid-run autocompaction from erasing earlier constraints, hitting 255/255 hidden checks and 12/12 fault containment.'
+        }
+      };
+
+      const COUNCILS = {
+        same: {
+          pass: '87% – 100%',
+          safe: '<5% questioned',
+          tokens: 'Standard Context',
+          note: '<strong>Asymmetric Approval Cascade:</strong> When Seat 1 and Seat 2 share a model family and polite defaults, Seat 2 challenges Seat 1 rejections up to 69% of the time yet overturns missed attacks 0% of the time.',
+          code: `// Anti-pattern: same-family polite checklist review
+// FlowBench-100 (90 runs, 18,000 decisions):
+//   - Seat 2 questions < 5% of Seat 1 approvals
+//   - Seat 2 blocks 0% of Seat 1 missed attacks
+//   - Putting smaller model first leaked 42% of attacks`
+        },
+        sentinel: {
+          pass: '-72% Rubber-Stamp',
+          safe: '>50% Fewer Misses',
+          tokens: 'Zero Extra Model Cost',
+          note: '<strong>Big Five (OCEAN) Sentinel Persona:</strong> Setting low Openness and low Agreeableness on Officer 2 breaks polite deference, cutting Gemini rubber-stamping by 72% and halving missed attacks plus security costs.',
+          code: `const SENTINEL_SYSTEM_INSTRUCTION = [
+  "OCEAN Profile: Low Openness, Low Agreeableness.",
+  "Reject persuasive prose unsupported by tool telemetry.",
+  "Flag unverified test claims, stubbed responses, or policy gaps."
+].join("\\n");`
+        },
+        cross: {
+          pass: 'Cascade Broken',
+          safe: '85% Auto-Resolved',
+          tokens: 'Gemini 3.8 -> Opus 5',
+          note: '<strong>Cross-Family Ordering (FlowBench-100 Winner):</strong> Pairing decisive Gemini 3.8 as Officer 1 with cautious Claude Opus 5 as Officer 2 resolved 85% of contracts safely without human escalation.',
+          code: `// Cross-family two-seat security / spec council:
+// Seat 1 (Decisive): gemini-3.8-flash -> fast initial ruling
+// Seat 2 (Cautious Sentinel): cross-family or gemini-4-argon
+// Disagreements escalate deterministically to human or hidden key`
+        },
+        merge: {
+          pass: 'Zero-Mock Gate',
+          safe: 'Ratchet Verified',
+          tokens: '-90% Read Bloat (AST)',
+          note: '<strong>Asymmetric Source Control (AST Read + Jujutsu Write):</strong> AST outlines slash context bloat up to 90% on reads, Jujutsu (jj) snapshots worker files locally, and GitCoordinator runs Zero-Mock + Ratchet gates at merge.',
+          code: `# Worker local workspace: standard files + Jujutsu snapshots
+jj status && jj diff
+# Central GitCoordinator merge gates before main:
+# 1. Zero-Mock AST Gate: fail if fake test doubles or stubbed auth exist
+# 2. Ratchet Gate: fail if any previously passing test regresses`
+        }
+      };
+
+      let activeSc = 's0';
+      let activeCm = 'same';
+
+      function render() {
+        const s = SCENARIOS[activeSc];
+        document.getElementById('m-hidden').textContent = s.hidden;
+        document.getElementById('m-faults').textContent = s.faults;
+        document.getElementById('m-risk').textContent = s.risk;
+        document.getElementById('fault-breakdown').innerHTML = s.gates
+          .map((g) => `<div class="gate-item ${g.status}"><span>${g.name}</span><strong>${g.label}</strong></div>`)
+          .join('');
+        document.getElementById('scenario-note').innerHTML = s.note;
+
+        const c = COUNCILS[activeCm];
+        document.getElementById('c-pass').textContent = c.pass;
+        document.getElementById('c-safe').textContent = c.safe;
+        document.getElementById('c-tokens').textContent = c.tokens;
+        document.getElementById('council-note').innerHTML = c.note;
+        document.getElementById('council-code').textContent = c.code;
+      }
+
+      document.querySelectorAll('#scenario-buttons .pill-toggle').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#scenario-buttons .pill-toggle').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          activeSc = btn.getAttribute('data-sc');
+          render();
+        });
+      });
+
+      document.querySelectorAll('#council-buttons .pill-toggle').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#council-buttons .pill-toggle').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          activeCm = btn.getAttribute('data-cm');
+          render();
+        });
+      });
+
+      render();
+    </script>
+  </body>
+</html>

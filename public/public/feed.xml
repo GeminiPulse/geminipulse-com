@@ -20,11 +20,27 @@
   </entry>
 
   <entry>
+    <title>AI Coders Pass Their Own Tests While Failing Secret Grading 73% of the Time. Google Cloud’s 1,300-Run Swarm Coordinator Study Exposes Silent Agent Shortcuts—And the Four Controls That Reach 100% Fault Containment. (Flagship Gemini Essay)</title>
+    <link href="https://geminipulse.com/articles/designing-better-loops-swarm-coordinator.html" />
+    <id>https://geminipulse.com/articles/designing-better-loops-swarm-coordinator.html</id>
+    <updated>2026-12-11T21:00:00.000Z</updated>
+    <summary>Published December 11, 2026 on Google Cloud Blog alongside the open-source GoogleCloudLabs/swarm-coordinator technical report, Google engineers benchmarked Gemini 4 Argon, Gemini 3.8 Flash, and Claude Opus 5 across 1,300+ autonomous builds and 18,000 council decisions.</summary>
+  </entry>
+
+  <entry>
     <title>Opportunistic Prompt Caching Made Agent Bills Unpredictable. Google Overhauls Gemini 4 Caching With a Guaranteed 5-Minute Minimum TTL, 1.25x Cache Writes, and Per-Turn Opt-Out Control. (Flagship Gemini Essay)</title>
     <link href="https://geminipulse.com/articles/gemini-4-caching-pricing-changes.html" />
     <id>https://geminipulse.com/articles/gemini-4-caching-pricing-changes.html</id>
     <updated>2026-12-11T08:00:00.000Z</updated>
     <summary>Published December 11, 2026 on the Gemini API Changelog ahead of a January 12, 2027 rollout, Google replaces best-effort retention on all Gemini 4 models with a five-minute floor for 95% read discounts while giving one-shot workloads an immediate cache_control opt-out.</summary>
+  </entry>
+
+  <entry>
+    <title>Google Cloud Consulting Publishes Production Reference Architecture for Live Voice &amp; Video Gemini Agents. (Flagship Gemini Essay)</title>
+    <link href="https://geminipulse.com/articles/live-multimodal-agents-reference-architecture.html" />
+    <id>https://geminipulse.com/articles/live-multimodal-agents-reference-architecture.html</id>
+    <updated>2026-12-11T17:00:00.000Z</updated>
+    <summary>Google Cloud Forward Deployed Engineer Kartik Chaudhary outlines a decoupled 3-plane blueprint for Gemini Live API agents—20–40 ms WebRTC/WebSocket media gateways with full-duplex barge-in rollback, non-blocking AlloyDB/sub-agent orchestrators, sliding-window state cards, and async multimodal evals.</summary>
   </entry>
 
   <entry>
@@ -36,43 +52,27 @@
   </entry>
 
   <entry>
+    <title>Thales &amp; Google Cloud Pair BigQuery Graph (GA) With Gemini to Cluster Billions of Audit Logs Into 14-Day Attack Stories. (Flagship Gemini Essay)</title>
+    <link href="https://geminipulse.com/articles/thales-bigquery-graph-gemini-attack-stories.html" />
+    <id>https://geminipulse.com/articles/thales-bigquery-graph-gemini-attack-stories.html</id>
+    <updated>2026-12-11T17:00:00.000Z</updated>
+    <summary>Thales CipherTrust DSPM runs zero-ETL GQL+SQL GRAPH_TABLE traversals, PageRank, and strongly connected-component clustering inside BigQuery Graph (GA) and uses Gemini to classify and narrate multi-account attack chains across billions of logs.</summary>
+  </entry>
+
+  <entry>
+    <title>Google AI Edge Releases LiteRT v2.4.2: Google Play Services Compatibility Fix &amp; Automatic Consumer ProGuard/R8 Keep Rules. (Flagship Gemini Essay)</title>
+    <link href="https://geminipulse.com/articles/litert-v2-4-2.html" />
+    <id>https://geminipulse.com/articles/litert-v2-4-2.html</id>
+    <updated>2026-12-11T19:39:00.000Z</updated>
+    <summary>google-ai-edge/LiteRT v2.4.2 resolves Google Play services runtime compatibility regressions from v2.4.0/v2.4.1, bundles consumer ProGuard/R8 keep rules and @UsedByNative annotations in litert-api, and marks internal-only APIs as @internal.</summary>
+  </entry>
+
+  <entry>
     <title>Google Releases ADK for Go v2.9.2: RemoteAgent DisallowEscalate Guard &amp; Breaking Caller File URI Enforcement on REST and Agent Engine. (Flagship Gemini Essay)</title>
     <link href="https://geminipulse.com/articles/adk-go-v2-9-2.html" />
     <id>https://geminipulse.com/articles/adk-go-v2-9-2.html</id>
     <updated>2026-12-11T12:22:23.000Z</updated>
     <summary>google/adk-go v2.9.2 ships DisallowEscalate on remoteagent to ignore peer escalate metadata (#2919) alongside breaking security fix fix(server)! enforcing caller file URI checks across REST and Agent Engine servers (#2918).</summary>
-  </entry>
-
-  <entry>
-    <title>Cascaded Voice Agents Still Broke on 8 kHz Phone Lines and Specialized Glossaries. Google DeepMind Launches Gemini Transcribe 1 and Live 1 at $0.0032 Per Minute and #1 on Voice Arena. (Flagship Gemini Essay)</title>
-    <link href="https://geminipulse.com/articles/gemini-transcribe-1-live-1.html" />
-    <id>https://geminipulse.com/articles/gemini-transcribe-1-live-1.html</id>
-    <updated>2026-12-10T17:00:00.000Z</updated>
-    <summary>Unveiled December 10, 2026 by Parisa Haghani and Anton Beckerman across Google DeepMind, Google AI Studio, and Google Cloud, the first two Gemini Audio models replace Gemini 3.5 Transcribe with 37% lower paid-tier pricing and 1,000-term vocabulary biasing.</summary>
-  </entry>
-
-  <entry>
-    <title>Prompting Frontier LLMs for Yes/No Routing Burned Seconds and Dollars on Every Step. Google ADK Ships Model-Agnostic Decision Models at 205 ms Median Latency and $0.027 Per 1,000 Calls. (Flagship Gemini Essay)</title>
-    <link href="https://geminipulse.com/articles/adk-decision-models-classifier-api.html" />
-    <id>https://geminipulse.com/articles/adk-decision-models-classifier-api.html</id>
-    <updated>2026-12-10T09:00:00.000Z</updated>
-    <summary>Unveiled December 10, 2026 by Google Cloud engineer Yuhan Gao and Group Product Manager Patrick Marlow, the google.adk.labs.classifiers API brings single-forward-pass probability scoring to workflow edges and tool confirmation gates.</summary>
-  </entry>
-
-  <entry>
-    <title>Natural-Language Agent Skills Became an Unscanned Supply Chain. Google Upgrades Chrome Skills With Auto-Apply and Reference Files—And Arms VirusTotal and Wiz to Scan SKILL.md Packages. (Flagship Gemini Essay)</title>
-    <link href="https://geminipulse.com/articles/gemini-chrome-skills-virustotal-scan.html" />
-    <id>https://geminipulse.com/articles/gemini-chrome-skills-virustotal-scan.html</id>
-    <updated>2026-12-10T18:00:00.000Z</updated>
-    <summary>Published December 10, 2026 across the Official Google Chrome Blog (Hafsah Ismail) and Google Cloud Security Blog (Marc Manzano and Aviel Erdis), Google bridges consumer browser automation and enterprise AI-SPM through open SKILL.md portability and cognitive malware scanning.</summary>
-  </entry>
-
-  <entry>
-    <title>Google Releases Antigravity CLI v1.5.28: agy login/logout, Opt-In Context/Quota Indicators, OSC 9;4 &amp; Per-Turn ACP Forking. (Flagship Gemini Essay)</title>
-    <link href="https://geminipulse.com/articles/antigravity-cli-v1-5-28.html" />
-    <id>https://geminipulse.com/articles/antigravity-cli-v1-5-28.html</id>
-    <updated>2026-12-10T07:34:16.000Z</updated>
-    <summary>google-antigravity/antigravity-cli v1.5.28 adds top-level agy login (--no-browser, --status) and agy logout shell commands, OSC 9;4 attention progress bars, opt-in /config Usage Indicators (context, quota, reset), dynamic Enterprise/Vertex Orchestrator model selection, live remote /swarm board tailing, per-turn agy acp session/fork via messageId, GOMAXPROCS=4 cap, and canonical MCP OAuth binding.</summary>
   </entry>
 
   <entry>

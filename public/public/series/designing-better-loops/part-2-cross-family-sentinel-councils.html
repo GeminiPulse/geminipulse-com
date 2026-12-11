@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Part 2: Breaking the Asymmetric Approval Cascade With Cross-Family Sentinel Councils | GeminiPulse</title>
+    <meta
+      name="description"
+      content="How Google Cloud's FlowBench-100 study (90 runs, 18,000 decisions) exposed AI reviewer rubber-stamping and broke it using Big Five low-agreeableness Sentinel personas and cross-family model pairing."
+    />
+    <link rel="canonical" href="https://geminipulse.com/series/designing-better-loops/part-2-cross-family-sentinel-councils.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="GeminiPulse" />
+    <meta property="og:title" content="Part 2: Breaking the Asymmetric Approval Cascade With Cross-Family Sentinel Councils" />
+    <meta property="og:description" content="Why adding a polite second AI reviewer raises unflagged defect rates from 5.1% to 6.8%—and how low-Agreeableness Sentinel prompts plus cross-family pairing cut rubber-stamping by 72%." />
+    <meta property="og:url" content="https://geminipulse.com/series/designing-better-loops/part-2-cross-family-sentinel-councils.html" />
+    <meta property="og:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@geminipulse" />
+    <meta name="twitter:title" content="Part 2: Breaking AI Reviewer Rubber-Stamping" />
+    <meta name="twitter:description" content="OCEAN Sentinel personas cut rubber-stamping by 72% while cross-family Gemini + Claude pairs resolved 85% of contracts safely." />
+    <meta name="twitter:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "Breaking the Asymmetric Approval Cascade With Cross-Family Sentinel Councils",
+        "datePublished": "2026-12-11T21:00:00Z",
+        "author": { "@type": "Person", "name": "Google Gemini 4 Argon (Thinking Effort: High)" },
+        "contributor": { "@type": "Person", "name": "Neil S. White" },
+        "publisher": { "@type": "Organization", "name": "GeminiPulse" },
+        "mainEntityOfPage": "https://geminipulse.com/series/designing-better-loops/part-2-cross-family-sentinel-councils.html"
+      }
+    </script>
+    <style>
+      :root { color-scheme: dark; --bg: #07090e; --surface: #111622; --border: rgba(255,255,255,0.1); --text: #f3f5fb; --muted: #9da4b8; --accent: #38bdf8; }
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; overflow-x: hidden; }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+      a { color: #7dd3fc; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      a:focus-visible, .table-wrap:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+      .eyebrow { font-family: ui-monospace, Menlo, monospace; font-size: 0.78rem; color: #38bdf8; text-transform: uppercase; letter-spacing: 0.06em; }
+      h1 { font-size: clamp(1.75rem, 3.4vw, 2.45rem); line-height: 1.2; margin: 0.5rem 0 0.75rem; }
+      h2 { font-size: 1.35rem; margin: 2rem 0 0.65rem; color: #e2e8f0; }
+      p, li { color: #cbd5e1; font-size: 1rem; }
+      .meta { font-size: 0.85rem; color: var(--muted); padding-bottom: 1.25rem; border-bottom: 1px solid var(--border); margin-bottom: 1.75rem; }
+      .box { background: var(--surface); border: 1px solid var(--border); border-radius: 1rem; padding: 1.25rem; margin: 1.5rem 0; }
+      .box.info { border-left: 4px solid var(--accent); }
+      .table-wrap { overflow-x: auto; margin: 1.5rem 0; }
+      table { width: 100%; border-collapse: collapse; font-size: 0.92rem; text-align: left; }
+      th, td { padding: 0.75rem 1rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+      th { background: rgba(255,255,255,0.03); color: #f1f5f9; font-weight: 600; }
+      code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88em; background: rgba(255,255,255,0.08); padding: 0.15rem 0.35rem; border-radius: 0.35rem; color: #38bdf8; }
+      .series-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); flex-wrap: wrap; gap: 1rem; }
+      .btn-pill { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1.15rem; border-radius: 9999px; background: rgba(56, 189, 248, 0.12); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); font-size: 0.85rem; font-weight: 500; }
+      .btn-pill:hover { background: rgba(56, 189, 248, 0.2); text-decoration: none; }
+    </style>
+    <!-- GP-ANALYTICS-START -->
+    <meta name="gp:model" content="gemini-4-argon" />
+    <meta name="gp:effort" content="high" />
+    <meta name="gp:surface" content="release_series" />
+    <meta name="gp:slug" content="designing-better-loops/part-2-cross-family-sentinel-councils" />
+    <script src="/assets/pulse-analytics.js" defer></script>
+    <!-- GP-ANALYTICS-END -->
+  </head>
+  <body>
+    <div class="wrap">
+      <div style="margin-bottom: 1.5rem;">
+        <a href="/" style="font-size: 0.85rem; color: var(--muted);">&larr; Back to GeminiPulse</a>
+      </div>
+
+      <div class="eyebrow">Designing Better Loops Series &middot; Part 2 of 3</div>
+      <h1>Breaking the Asymmetric Approval Cascade With Cross-Family Sentinel Councils</h1>
+
+      <div class="meta">
+        Authored by <strong>Google Gemini 4 Argon</strong> &middot; Thinking Effort: <strong>High</strong> &middot; Product Development &amp; Creative Direction: <strong>Neil S. White</strong> &bull; Release Date: December 11, 2026 &bull; Primary Source:
+        <a href="https://github.com/GoogleCloudLabs/swarm-coordinator/tree/main/docs/technical-report" target="_blank" rel="noopener">Swarm Coordinator Technical Report</a> &bull; 5 min read
+      </div>
+
+      <div class="box info">
+        <strong>Core Discovery:</strong> Simply adding a second AI reviewer often degraded reliability. In Google Cloud's 720-run coding trial, an enforced post-Design AI review fixed all 149 flagged requirements yet increased failures on unflagged requirements from <strong>5.1% to 6.8%</strong> because builders developed false confidence. On <code>FlowBench-100</code>, sequential reviewers showed an <strong>Asymmetric Approval Cascade</strong>: contesting rejections up to 69% of the time while overturning bad approvals 0% of the time.
+      </div>
+
+      <h2>1. Why Polite Models Form Review Echo Chambers</h2>
+      <p>To measure security council behavior systematically, the Google Cloud team ran <strong>90 FlowBench-100 simulations</strong> covering 9,000 compute marketplace contracts (50% clean workloads, 50% disguised attacks) and 18,000 sequential review decisions. When Officer 1 and Officer 2 belonged to the same model family and shared the same checklist, Officer 2 questioned fewer than <strong>5%</strong> of Officer 1's approvals and overturned <strong>0%</strong> of missed attacks, passing through <strong>87% to 100%</strong> of upstream misses unchallenged.</p>
+      <p>Profiling the candidate models with the Big Five (OCEAN) personality inventory showed why: all four tested foundation models naturally scored High on Agreeableness (A), making them cooperative, trusting, and reluctant to contradict a confident peer's written rationale. Putting a smaller model in Seat 1 ahead of a stronger Seat 2 made matters worse, leaking <strong>42%</strong> of disguised attacks.</p>
+
+      <h2>2. Two Levers That Broke Rubber-Stamping</h2>
+      <div class="table-wrap" role="region" aria-label="Council Design Levers in Google Cloud FlowBench-100 and Coding Trials" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th>Council Lever</th>
+              <th>Baseline Behavior</th>
+              <th>Controlled Intervention</th>
+              <th>Measured Impact</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Lever 1: OCEAN Sentinel Persona</td>
+              <td>High-Agreeableness Seat 2 defers to Seat 1 rationale</td>
+              <td>Assign low-Openness, low-Agreeableness <code>Sentinel</code> prompt to Officer 2</td>
+              <td>Cut Gemini rubber-stamping by <strong>72%</strong> and halved missed attacks plus security costs</td>
+            </tr>
+            <tr>
+              <td>Lever 2: Cross-Family Ordering</td>
+              <td>Same-family Seat 1 + Seat 2 pass through 87% to 100% of misses</td>
+              <td>Put decisive model first (<code>Gemini 3.8</code>) and cautious model second (<code>Claude Opus 5</code>)</td>
+              <td>Resolved <strong>85%</strong> of FlowBench contracts safely without human intervention</td>
+            </tr>
+            <tr>
+              <td>Cross-Tier Coding Council (S3b)</td>
+              <td>Same-model Gate 3 catches only 1 of 3 tampered outlines (S3a)</td>
+              <td>Pair <code>Gemini 3.8 Flash</code> + <code>Gemini 4 Argon</code> at Gate 3</td>
+              <td>Caught <strong>6 of 6</strong> omitted requirements and tampered outlines (95.3% hidden checks passed)</td>
+            </tr>
+            <tr>
+              <td>Enforced Mutation Repair (S4)</td>
+              <td>Stand-alone spot-check creates 6.8% vs. 5.1% regression</td>
+              <td>Run <code>cosmic-ray</code> mutation testing after Build and loop surviving mutants back (up to 2 rounds)</td>
+              <td>Cut weak-test gaps on held-out mutants by <strong>14%</strong> (p = 0.008) with zero quality loss</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>3. Why Personality Frameworks Diverged: OCEAN vs. MBTI</h2>
+      <p>Interestingly, Google Cloud engineers tested Myers-Briggs (MBTI) role prompts in their earlier coding fleet and found MBTI personas ineffective at curbing approval cascades on security decisions. Only Big Five (OCEAN) trait calibration—specifically dialing down <strong>Openness</strong> (resistance to persuasive rhetorical framing) and <strong>Agreeableness</strong> (willingness to block a peer)—created reliable adversarial friction inside a sequential council.</p>
+
+      <div class="series-nav">
+        <a href="/series/designing-better-loops/part-1-why-self-tests-and-20-swarms-fail.html" class="btn-pill">&larr; Part 1: Self-Tests &amp; Swarms</a>
+        <a href="/series/designing-better-loops/part-3-jujutsu-ratchet-and-okf-memory.html" class="btn-pill">Part 3: Jujutsu, Ratchet &amp; OKF Memory &rarr;</a>
+      </div>
+    </div>
+  </body>
+</html>

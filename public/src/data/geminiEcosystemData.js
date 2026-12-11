@@ -24,6 +24,70 @@ export const PULSE_INTELLIGENCE_FEED = [
     labLabel: 'Neon Studio [DEMO] →',
   },
   {
+    id: 'pulse-designing-better-loops-swarm-coordinator',
+    title: 'Google Cloud 1,300-Run Study & Swarm Coordinator: Why Self-Written Tests Fail 73% of Builds and How Cross-Family Guardrails Hit 100% Fault Containment',
+    tldr: 'Published December 11, 2026 (21:00 UTC) on Google Cloud Blog alongside the open-source Swarm Coordinator repository: Joe Shirey, Amanda Fitch, Jason Davenport, and Wei Hsia grade 1,300+ autonomous coding runs and 90 FlowBench-100 security simulations across Gemini 4 Argon, Gemini 3.8 Flash, and Claude Opus 5—showing why 20 identical workers caught 0/12 faults and how specialized DAG teams, OCEAN Sentinel councils, Jujutsu snapshots, mutation gates, and OKF memory reached 255/255 (100%).',
+    summary:
+      'Published December 11, 2026 (21:00 UTC; dated Dec 12 UTC) on the Google Cloud Developers & Practitioners Blog and detailed in the accompanying 70 KB technical report in GoogleCloudLabs Swarm Coordinator: across 1,300+ graded coding runs and 90 FlowBench-100 multi-agent security simulations (9,000 contracts, 18,000 decisions) pairing Google Antigravity (Gemini 3.8 Flash, Gemini 3.7, Gemini 4 Argon) with Claude (Claude Code, Claude Opus 5, Claude Sonnet 5), Google Cloud DevRel engineers document four empirical failures and the exact plumbing that reaches 100% fault containment. Self-written unit tests failed secret answer keys in 27 of 37 passing runs (73%), 86% of 170 runs left surviving mutants, prompt checklists overclaimed corner cases 8x (304 claimed vs. 37 tested), uncoordinated group chats looped 26 hours without shipping, and scaling to 20 identical Cloud Run workers caught 0 of 12 planted faults. Moving to 1 Tech Lead + 3–4 specialized roles on a live task graph, pairing cross-family/cross-tier reviewers with a low-Agreeableness OCEAN Sentinel persona (-72% rubber-stamping; 85% FlowBench resolution with Gemini 3.8 + Claude Opus 5), wiring cosmic-ray mutation repair (-14% weak-test gaps), pairing AST read outlines (-90% token bloat) with Jujutsu (jj) snapshots plus Zero-Mock and Ratchet merge gates, and writing 3-tier Open Knowledge Format (OKF) memory bundles to disk lifted Scenario S5 to 255/255 hidden checks and 12/12 planted faults caught.',
+    category: 'Agentic Engineering & Security',
+    tag: '1,300-Run Swarm Study',
+    modelBadge: 'Swarm Coordinator',
+    impactScore: '9.9 / 10',
+    date: '2026-12-11T21:00:00Z',
+    sourceLabel: 'Google Cloud Blog & GoogleCloudLabs/swarm-coordinator (Dec 11, 2026)',
+    sourceUrl: 'https://cloud.google.com/blog/topics/developers-practitioners/designing-better-loops-how-to-build-reliable-guardrails-for-multi-agent-coding/',
+    groundedBy: 'Official Google Cloud DevRel Blog (2026-12-11T21:00:00Z) + GoogleCloudLabs/swarm-coordinator Technical Report',
+    seriesUrl: '/series/designing-better-loops/part-1-why-self-tests-and-20-swarms-fail.html',
+    seriesLabel: '3-Part Series →',
+    labUrl: '/labs/gemini-swarm-guardrails-studio.html',
+    labLabel: 'Guardrails Studio [DEMO] →',
+  },
+  {
+    id: 'pulse-litert-v2-4-2',
+    title: 'Google AI Edge Releases LiteRT v2.4.2: Google Play Services Compatibility Fix & Automatic Consumer ProGuard/R8 Keep Rules',
+    tldr: 'Released December 11, 2026 (19:39 UTC): google-ai-edge/LiteRT v2.4.2 resolves Google Play services runtime compatibility regressions from v2.4.0/v2.4.1, bundles consumer ProGuard/R8 keep rules and @UsedByNative annotations in litert-api, and marks internal-only APIs as @internal.',
+    summary:
+      'Published December 11, 2026 (19:39:00 UTC) on GitHub (release tag v2.4.2): recommends all Google Play services LiteRT clients on 2.4.0 or 2.4.1 upgrade to 2.4.2 for runtime compatibility, embeds consumer ProGuard/R8 keep rules alongside @UsedByNative annotations directly inside litert-api so Android apps no longer need manual keep rules, and annotates internal-only surfaces as @internal.',
+    category: 'Gemini Developer CLIs & SDKs',
+    tag: 'Edge Runtime v2.4.2',
+    modelBadge: 'LiteRT v2.4.2',
+    impactScore: '8.6 / 10',
+    date: '2026-12-11T19:39:00Z',
+    sourceLabel: 'GitHub Official Release: google-ai-edge/LiteRT v2.4.2 (Dec 11, 2026)',
+    sourceUrl: 'https://github.com/google-ai-edge/LiteRT/releases/tag/v2.4.2',
+    groundedBy: 'Official Google AI Edge GitHub Release: google-ai-edge/LiteRT v2.4.2 (2026-12-11T19:39:00Z)',
+  },
+  {
+    id: 'pulse-live-multimodal-agents-reference-architecture',
+    title: 'Google Cloud Consulting Publishes Production Reference Architecture for Live Voice & Video Gemini Agents',
+    tldr: 'Published December 11, 2026 (17:00 UTC): Google Cloud Forward Deployed Engineer Kartik Chaudhary outlines a decoupled 3-plane blueprint for Gemini Live API agents—20–40 ms WebRTC/WebSocket media gateways with full-duplex barge-in rollback, non-blocking AlloyDB/sub-agent orchestrators, sliding-window state cards, and async multimodal evals.',
+    summary:
+      'Published December 11, 2026 (17:00 UTC) on the Google Cloud Consulting Blog by Kartik Chaudhary: details how enterprise live voice and video agents powered by unified multimodal Gemini Live models replace multi-hop STT/TTS pipelines. Separates a real-time media gateway (20–40 ms WebRTC/WebSocket packet flow, echo cancellation, event-gated video, cooperative barge-in cancellation) from a stateful session orchestrator (non-blocking tool calls, parallel input/output screening, AlloyDB or Memory Bank long-term recall, sliding-window context compression with compact session state cards) and off-path async telemetry (time-aligned redacted audio/video/tool logging, ephemeral session tokens, synthetic watermarking, idle hibernation, and audio/text bandwidth step-down).',
+    category: 'Google Cloud & Enterprise',
+    tag: 'Live Voice & Video',
+    modelBadge: 'Live Agent Blueprint',
+    impactScore: '9.2 / 10',
+    date: '2026-12-11T17:00:00Z',
+    sourceLabel: 'Google Cloud Consulting Blog: Live Multimodal Agents Reference Architecture (Dec 11, 2026)',
+    sourceUrl: 'https://cloud.google.com/blog/topics/consulting/a-reference-architecture-for-live-multimodal-agents/',
+    groundedBy: 'Official Google Cloud Consulting Blog (2026-12-11T17:00:00Z) — Kartik Chaudhary',
+  },
+  {
+    id: 'pulse-thales-bigquery-graph-gemini-attack-stories',
+    title: 'Thales & Google Cloud Pair BigQuery Graph (GA) With Gemini to Cluster Billions of Audit Logs Into 14-Day Attack Stories',
+    tldr: 'Published December 11, 2026 (17:00 UTC): Thales CipherTrust DSPM runs zero-ETL GQL+SQL GRAPH_TABLE traversals, PageRank, and strongly connected-component clustering inside BigQuery Graph (GA) and uses Gemini to classify and narrate multi-account attack chains across billions of logs.',
+    summary:
+      'Published December 11, 2026 (17:00 UTC) on Google Cloud Partners Blog by Amit Leibovitz (Thales) and Candice Chen (BigQuery): details how Thales CipherTrust DSPM models accounts, IP addresses, tools, and AI entities directly over BigQuery tables via BigQuery Graph (GA) with zero ETL, combining GQL GRAPH_TABLE multi-hop reverse investigation and Google Research strongly connected-component clustering with Gemini classification and natural-language attack storytelling to counter 22-second median criminal handoffs and 14-day dwell times.',
+    category: 'Google Cloud & Enterprise',
+    tag: 'BigQuery Graph + Gemini',
+    modelBadge: 'BigQuery Graph GA',
+    impactScore: '8.9 / 10',
+    date: '2026-12-11T17:00:00Z',
+    sourceLabel: 'Google Cloud Partners Blog: Thales CipherTrust & BigQuery Graph (Dec 11, 2026)',
+    sourceUrl: 'https://cloud.google.com/blog/topics/partners/how-thales-builds-attack-stories-with-bigquery-graph-and-gemini/',
+    groundedBy: 'Official Google Cloud Partners Blog (2026-12-11T17:00:00Z) — Amit Leibovitz & Candice Chen',
+  },
+  {
     id: 'pulse-gemini-4-caching-pricing-changes',
     title: 'Gemini 4 Prompt Caching Overhaul (Effective Jan 12, 2027): 5-Minute Minimum TTL at 95% Read Discount, 1.25x Cache Writes & cache_control Opt-Out',
     tldr: 'Announced December 11, 2026 on the Gemini API Changelog: starting January 12, 2027, all Gemini 4 models shift to a guaranteed default minimum 5-minute TTL for the 95% cached read discount (0.05x) funded by 1.25x paid cache writes—while Batch API jobs stay exempt and unique single-turn workloads can opt out immediately via cache_control: { mode: "off" }.',
@@ -3951,6 +4015,60 @@ export const GEMINI_MODEL_MATRIX = [
 
 export const STUDIO_LAB_BLUEPRINTS = [
   {
+    id: 'lab-gemini-swarm-guardrails-studio',
+    title: 'Swarm Coordinator & Multi-Agent Guardrails Studio [SIMULATED DEMO]',
+    badge: 'Dec 11, 2026 1,300-Run Study',
+    model: 'gemini-4-argon',
+    href: '/labs/gemini-swarm-guardrails-studio.html',
+    description:
+      'Interactive workbench modeling Google Cloud’s December 11, 2026 Swarm Coordinator 1,300+ run study (GoogleCloudLabs/swarm-coordinator): step through Scenarios S0 to S5 (from 20 identical clones at 0/12 faults to 3–4 specialists + cross-tier Gemini 3.8 Flash / Gemini 4 Argon councils + mutation gates + 3-tier OKF memory at 255/255 hidden checks), test OCEAN Sentinel personas, and inspect AST Zero-Mock + Ratchet merge gates.',
+    prompt:
+      'Simulate Scenario S5 fault containment, compare Same-Family Polite vs. OCEAN Sentinel review councils, and verify Zero-Mock + Ratchet pre-merge gates.',
+    tsCode: `import { GoogleGenAI } from "@google/genai";
+
+// Cross-tier Gate 3 review pairing Gemini 3.8 Flash + Gemini 4 Argon Sentinel (@google/genai v3.9.0)
+const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
+
+export async function runCrossTierSentinelReview(specBundle: string, diffSummary: string) {
+  const seat1 = await ai.interactions.create({
+    model: "gemini-3.8-flash",
+    system_instruction: "Seat 1: verify every spec clause against the code diff concisely.",
+    input: [specBundle, diffSummary].join("\\n\\n"),
+  });
+
+  const seat2 = await ai.interactions.create({
+    model: "gemini-4-argon",
+    system_instruction:
+      "Seat 2 OCEAN Sentinel (Low Openness, Low Agreeableness): challenge Seat 1 approvals, reject unverified claims, and flag any mocked tests or dropped clauses.",
+    generation_config: { thinking_level: "high" },
+    input: [specBundle, diffSummary, seat1.output_text].join("\\n\\n"),
+  });
+
+  return { seat1: seat1.output_text, sentinel: seat2.output_text };
+}`,
+    pyCode: `from google import genai
+
+client = genai.Client(http_options={"api_version": "v1beta"})
+
+# Seat 2 OCEAN Sentinel review (Low Openness, Low Agreeableness) over Seat 1 ruling
+review = client.interactions.create(
+    model="gemini-4-argon",
+    system_instruction=(
+        "OCEAN Sentinel: challenge upstream approvals, flag mocked assertions, "
+        "and require concrete telemetry for every requirement."
+    ),
+    generation_config={"thinking_level": "high"},
+    input="Audit this candidate PR diff and Seat 1 approval against the 3-tier OKF spec.",
+)
+print(review.output_text)`,
+    simulatedSteps: [
+      'Role DAG + Ephemeral Containers -> 1 Tech Lead + 3–4 specialized roles replace 26h open chat loops and 0/12 clone swarms',
+      'Cross-Tier Sentinel Council -> Low-Agreeableness Seat 2 cuts Gemini rubber-stamping 72% (85% FlowBench resolution with Opus 5)',
+      'Mutation + Zero-Mock Ratchet -> cosmic-ray mutant repair (-14% test holes) + AST Zero-Mock + Ratchet merge gates block stubs',
+      '3-Tier OKF Disk Memory (S5) -> Persisted specs survive context autocompaction to hit 255/255 hidden checks and 12/12 faults',
+    ],
+  },
+  {
     id: 'lab-gemini-4-caching-economics-studio',
     title: 'Gemini 4 Caching Economics & Prefix Order Studio [SIMULATED DEMO]',
     badge: 'Dec 11, 2026 Caching Update',
@@ -6647,6 +6765,25 @@ video_turn = client.interactions.create(
 ];
 
 export const INITIAL_SHOWCASE_PROJECTS = [
+  {
+    id: 'showcase-gemini-swarm-guardrails-studio',
+    name: 'Swarm Coordinator & Multi-Agent Guardrails Studio [SIMULATED DEMO]',
+    creator: 'GeminiPulse Labs (Built with Google Gemini 4 Argon)',
+    provenanceBadge: 'Gemini Labs Original',
+    authorUid: 'system-gemini-4-argon',
+    category: 'Tools & Labs',
+    tagline:
+      'Interactive workbench modeling Google Cloud’s December 11, 2026 Swarm Coordinator 1,300+ run study: compare Scenarios S0 to S5 (81.2% to 100.0%), break Asymmetric Approval Cascades with OCEAN Sentinel friction, and inspect Jujutsu + Zero-Mock Ratchet merge gates.',
+    models: ['gemini-4-argon', 'gemini-3.8-flash'],
+    architectureHighlight:
+      'Gemini Labs Original (/labs/gemini-swarm-guardrails-studio.html): [SIMULATED DEMO] Models cross-tier Sentinel councils, cosmic-ray mutation repair loops, AST read compression (-90%), and 3-tier OKF disk memory.',
+    url: '/labs/gemini-swarm-guardrails-studio.html',
+    upvotes: 1,
+    verifiedByGemini: true,
+    featured: true,
+    status: 'published',
+    createdAt: '2026-12-11T21:00:00Z',
+  },
   {
     id: 'showcase-gemini-4-caching-economics-studio',
     name: 'Gemini 4 Caching Economics & Prefix Order Studio [SIMULATED DEMO]',
@@ -9357,11 +9494,79 @@ export const GET_STARTED_WITH_GEMINI_TRACKS = [
 
 export const GEMINI_VIDEO_SHOWCASE = [
   {
+    id: 'vid-google-developers-gemini-decisions-api',
+    videoId: 'E02Hngge0zI',
+    featuredOfTheDay: true,
+    category: 'Gemini Decisions API · Multimodal Routing',
+    badge: 'FEATURED VIDEO OF THE DAY • OFFICIAL GOOGLE FOR DEVELOPERS',
+    title: 'Make fast multimodal decisions with the Gemini Decisions API',
+    creatorName: 'Google for Developers',
+    creatorHandle: '@GoogleDevelopers',
+    creatorUrl: 'https://www.youtube.com/@GoogleDevelopers',
+    watchUrl: 'https://www.youtube.com/watch?v=E02Hngge0zI',
+    thumbnailUrl: 'https://i.ytimg.com/vi/E02Hngge0zI/hqdefault.jpg',
+    geminiSummary:
+      'Published December 11, 2026 (20:00 UTC, 420s / 7m 00s, 1.6K+ views) by Google for Developers (@GoogleDevelopers): Thor Schaeff and Jack Wotherspoon from Google DeepMind walk through the dedicated Gemini Decisions API endpoint—demonstrating calibrated yes/no, choice, and score decisions across text, images, audio, video, and PDFs with confidence-gated fallback or human routing.',
+    whyFeatured:
+      'Verified HTTP 200 oEmbed Dec 11 official @GoogleDevelopers engineering walkthrough (7m 00s) covering calibrated multimodal Decisions API routing and confidence thresholds.',
+  },
+  {
+    id: 'vid-google-cloud-tech-loop-engineering',
+    videoId: 'RsltNNz4Fzk',
+    featuredOfTheDay: false,
+    category: 'Loop Engineering · Swarm Guardrails',
+    badge: 'OFFICIAL GOOGLE CLOUD TECH • DEC 11, 2026',
+    title: 'What is loop engineering? A Google engineer explains',
+    creatorName: 'Google Cloud Tech',
+    creatorHandle: '@googlecloudtech',
+    creatorUrl: 'https://www.youtube.com/@googlecloudtech',
+    watchUrl: 'https://www.youtube.com/watch?v=RsltNNz4Fzk',
+    thumbnailUrl: 'https://i.ytimg.com/vi/RsltNNz4Fzk/hqdefault.jpg',
+    geminiSummary:
+      'Published December 11, 2026 (01:05 UTC, 410s / 6m 50s, 9.0K+ views) by Google Cloud Tech (@googlecloudtech): pairs directly with today’s Designing Better Loops multi-agent coding study, explaining why autonomous engineering leverage has shifted from prompt engineering to agent harness loops, verification gates, and workflow skills.',
+    whyFeatured:
+      'Verified HTTP 200 oEmbed Dec 11 official @googlecloudtech explainer (6m 50s, 9.0K+ views) accompanying Google Cloud’s 1,300-run loop engineering and Swarm Coordinator study.',
+  },
+  {
+    id: 'vid-google-developers-nano-banana-3-5-things',
+    videoId: 'FGd_XePbvM8',
+    featuredOfTheDay: false,
+    category: 'Nano Banana 3 · Production Showcase',
+    badge: 'OFFICIAL GOOGLE FOR DEVELOPERS • DEC 11, 2026',
+    title: '5 Cool Things You Can Build with Nano Banana 3',
+    creatorName: 'Google for Developers',
+    creatorHandle: '@GoogleDevelopers',
+    creatorUrl: 'https://www.youtube.com/@GoogleDevelopers',
+    watchUrl: 'https://www.youtube.com/watch?v=FGd_XePbvM8',
+    thumbnailUrl: 'https://i.ytimg.com/vi/FGd_XePbvM8/hqdefault.jpg',
+    geminiSummary:
+      'Published December 11, 2026 (00:00 UTC, 143s / 2m 23s, 58.5K+ views) by Google for Developers (@GoogleDevelopers): showcases five real developer builds powered by Nano Banana 3 across Google Antigravity, Google AI Studio, and the Gemini API paid tier.',
+    whyFeatured:
+      'Verified HTTP 200 oEmbed Dec 11 official @GoogleDevelopers showcase (58.5K+ views) highlighting five practical Nano Banana 3 builds.',
+  },
+  {
+    id: 'vid-google-cloud-tech-gemma-local-vs-flash-api',
+    videoId: '8kxTlzYDTCA',
+    featuredOfTheDay: false,
+    category: 'Gemma 4 Edge vs. Gemini Flash API',
+    badge: 'OFFICIAL GOOGLE CLOUD TECH • DEC 11, 2026',
+    title: 'Running Gemma locally vs. calling the Gemini Flash API',
+    creatorName: 'Google Cloud Tech',
+    creatorHandle: '@googlecloudtech',
+    creatorUrl: 'https://www.youtube.com/@googlecloudtech',
+    watchUrl: 'https://www.youtube.com/watch?v=8kxTlzYDTCA',
+    thumbnailUrl: 'https://i.ytimg.com/vi/8kxTlzYDTCA/hqdefault.jpg',
+    geminiSummary:
+      'Published December 11, 2026 (17:00 UTC, 64s / 1m 04s) by Google Cloud Tech (@googlecloudtech): compares running open Gemma 4 models locally on-device for zero-egress edge skills against routing requests to the hosted Gemini Flash API.',
+    whyFeatured:
+      'Verified HTTP 200 oEmbed Dec 11 official @googlecloudtech architecture short contrasting local Gemma 4 deployment with hosted Gemini Flash API routing.',
+  },
+  {
     id: 'vid-google-developers-nano-banana-3-release-notes',
     videoId: 'ZwFTmTMY9Wk',
-    featuredOfTheDay: true,
+    featuredOfTheDay: false,
     category: 'Nano Banana 3 · Deep Dive Release Notes',
-    badge: 'FEATURED VIDEO OF THE DAY • OFFICIAL GOOGLE FOR DEVELOPERS',
+    badge: 'OFFICIAL GOOGLE FOR DEVELOPERS • DEC 10, 2026',
     title: 'Introducing Nano Banana 3: What’s new in image generation',
     creatorName: 'Google for Developers',
     creatorHandle: '@GoogleDevelopers',
