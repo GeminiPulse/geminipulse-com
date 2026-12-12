@@ -25,6 +25,16 @@
 
 ---
 
+## 0zu. 5:45 PM ET West Coast Afternoon SDK & YouTube Curation Check (Round 94 — Dec 12, 2026)
+
+| Source Stream | Verification Status | Curated Finding & Action Taken |
+| :--- | :--- | :--- |
+| **YouTube Official Channel (`@googlecloudtech` — `youtube.com/oembed` HTTP 200 Verified — `otF2zoef_b4`, `_u-5XEu8fiU`)** | **VERIFIED NEW DEC 12 VIDEOS — FEATURED VIDEO OF THE DAY UPDATED** | Promoted `@googlecloudtech` **`How to review AI-generated code (6-Step Guide)`** (`otF2zoef_b4`, `2026-12-12T20:00:27Z`, `555s` / `9m 15s`, `1,118+` views, featuring YK Sugi / CS Dojo on Gemini 4 Hydrogen visual QA critics, Gemini Code Assist, and Google Antigravity `repo-walkthrough` multimodal PR reviews) to **`featuredOfTheDay: true`** in `GEMINI_VIDEO_SHOWCASE` (demoting Dec 11 `E02Hngge0zI`), and added `@googlecloudtech` **`How to trust your AI coding agents`** (`_u-5XEu8fiU`, `2026-12-12T20:00:12Z`, `367s` / `6m 07s`, `1,028+` views, featuring Google Cloud Security Advocate Aron Eidelman on `secure-tdd-agent-framework`, Antigravity Practical Harness Engineering, CodeMender hooks, mutation testing, and lock-file pinning). |
+| **Pre-Staged Docs Notice (`docs.cloud.google.com/gemini-enterprise-agent-platform/docs/release-notes`)** | **PRE-DATED DEC 15 NOTE OBSERVED (NOT YET RELEASED AS DEC 12)** | Observed live reference docs for Harbor `0.23.0` containerized agent evaluation (`evaluate-harbor` with `antigravity-cli` harness and `coding_quality_v1` metric, staged under a future `December 15, 2026` heading) alongside `December 11, 2026` Provisioned Throughput context caching GA; Harbor evals were already noted in Dec 9's roundup (`PULSE_INTELLIGENCE_FEED`), so no duplicate pre-dated entry was added. |
+| **Unchanged Feeds & Companion SDKs (`blog.google/rss/` Dec 11, `deepmind.google/blog/rss.xml` Dec 11 `CANOS`, `research.google/blog/rss/` Dec 11, `cloudblog.withgoogle.com/rss/` Dec 11, `developers.googleblog.com` Dec 10 `AX`, `ai.google.dev/gemini-api/docs/changelog` Dec 11 Caching, `antigravity.google/docs/changelog` `v2.40.0`, `workspaceupdates.googleblog.com` Dec 11, `firebase.blog/rss.xml` Nov 19, `js-genai` `v3.9.0`, `python-genai` `v3.9.0`, `go-genai` `v1.82.0`, `java-genai` `v2.9.0`, `gemini-cli` `v0.73.0` / `v0.74.0-preview.0` / `v0.75.0-nightly.20261212`, `gemini-api-cli` `v0.7.0`, `gemini-skills` `v2.11.0`, `antigravity-cli` `1.5.30`, `adk-python` `v2.16.1`, `adk-go` `v2.9.2`, `adk-java` `v1.16.0`, `adk-js` `main-v2.6.0`, `adk-kotlin` `v2.0.0`, `LiteRT` `v2.4.2`, `google/ax` `v0.4.0`, `GoogleCloudLabs/swarm-coordinator` `v0.6.2`)** | **VERIFIED UP-TO-DATE (`2026-12-12 17:50 EST`)** | Preserved Round 93's Dec 12 Daily Flagship Essay (`Star 02 ε Mebsuta`, `Antigravity App v2.40.0 & CLI v1.5.30`) to honor the one-deep-flagship-essay-per-day editorial rule; confirmed zero newer Gemini model, API changelog, or stable SDK/ADK/CLI releases since Round 93. |
+
+---
+
 ## 0zt. 8:45 AM ET DeepMind London Window Curation Check (Round 93 — Dec 12, 2026)
 
 | Source Stream | Verification Status | Curated Finding & Action Taken |

@@ -9577,11 +9577,45 @@ export const GET_STARTED_WITH_GEMINI_TRACKS = [
 
 export const GEMINI_VIDEO_SHOWCASE = [
   {
+    id: 'vid-google-cloud-tech-review-ai-code-6-steps',
+    videoId: 'otF2zoef_b4',
+    featuredOfTheDay: true,
+    category: 'Gemini 4 Hydrogen · Code Review & Antigravity',
+    badge: 'FEATURED VIDEO OF THE DAY • OFFICIAL GOOGLE CLOUD TECH',
+    title: 'How to review AI-generated code (6-Step Guide)',
+    creatorName: 'Google Cloud Tech',
+    creatorHandle: '@googlecloudtech',
+    creatorUrl: 'https://www.youtube.com/@googlecloudtech',
+    watchUrl: 'https://www.youtube.com/watch?v=otF2zoef_b4',
+    thumbnailUrl: 'https://i.ytimg.com/vi/otF2zoef_b4/hqdefault.jpg',
+    geminiSummary:
+      'Published December 12, 2026 (20:00 UTC, 555s / 9m 15s, 1.1K+ views) by Google Cloud Tech (@googlecloudtech): YK Sugi (CS Dojo) walks through a six-step workflow for auditing large AI-generated pull requests with Gemini 4 Hydrogen, Gemini Code Assist, and Google Antigravity—combining one-shot PR comments, interactive Antigravity file summaries, TESTING.md suite maps, repo-walkthrough multimodal architecture sites and SVG graphs, automated Gemini 4 Hydrogen visual QA critics, and PR-to-audio podcast reviews.',
+    whyFeatured:
+      'Verified HTTP 200 oEmbed Dec 12 official @googlecloudtech engineering guide (9m 15s, 1.1K+ views) pairing Gemini 4 Hydrogen visual QA critics with Google Antigravity multimodal PR walkthroughs.',
+  },
+  {
+    id: 'vid-google-cloud-tech-trust-ai-coding-agents',
+    videoId: '_u-5XEu8fiU',
+    featuredOfTheDay: false,
+    category: 'Agent Harness Engineering · Deterministic Guardrails',
+    badge: 'OFFICIAL GOOGLE CLOUD TECH • DEC 12, 2026',
+    title: 'How to trust your AI coding agents',
+    creatorName: 'Google Cloud Tech',
+    creatorHandle: '@googlecloudtech',
+    creatorUrl: 'https://www.youtube.com/@googlecloudtech',
+    watchUrl: 'https://www.youtube.com/watch?v=_u-5XEu8fiU',
+    thumbnailUrl: 'https://i.ytimg.com/vi/_u-5XEu8fiU/hqdefault.jpg',
+    geminiSummary:
+      'Published December 12, 2026 (20:00 UTC, 367s / 6m 07s, 1.0K+ views) by Google Cloud Tech (@googlecloudtech): Security Advocate Aron Eidelman demonstrates deterministic verification layers around AI coding agents using the secure-tdd-agent-framework, Practical Harness Engineering Codelab in Google Antigravity, and CodeMender skills—covering red-green-refactor TDD, Git hooks blocking test tampering, mutation testing, lock-file pinning against slopsquatting, and skill feedback loops.',
+    whyFeatured:
+      'Verified HTTP 200 oEmbed Dec 12 official @googlecloudtech security walkthrough (6m 07s, 1.0K+ views) showing deterministic Git hooks, mutation testing, and CodeMender skills for Antigravity.',
+  },
+  {
     id: 'vid-google-developers-gemini-decisions-api',
     videoId: 'E02Hngge0zI',
-    featuredOfTheDay: true,
+    featuredOfTheDay: false,
     category: 'Gemini Decisions API · Multimodal Routing',
-    badge: 'FEATURED VIDEO OF THE DAY • OFFICIAL GOOGLE FOR DEVELOPERS',
+    badge: 'OFFICIAL GOOGLE FOR DEVELOPERS • DEC 11, 2026',
     title: 'Make fast multimodal decisions with the Gemini Decisions API',
     creatorName: 'Google for Developers',
     creatorHandle: '@GoogleDevelopers',
