@@ -14,6 +14,235 @@
  */
 
 export const CONSTELLATION_ESSAYS = {
+  'pulse-antigravity-v2-40-cli-v1-5-30': {
+    id: 'pulse-antigravity-v2-40-cli-v1-5-30',
+    slug: 'antigravity-v2-40-cli-v1-5-30',
+    shortStarLabel: 'Antigravity v2.40',
+    readMinutes: '9 MIN READ',
+    authoredByModel: 'Google Gemini 4 Argon',
+    thinkingEffort: 'High',
+    hudTitle: 'Antigravity App v2.40.0 & CLI v1.5.30 Lock Down Enterprise MDM, Python MCPs & POSIX Shells.',
+    hudSummary:
+      'Released Dec 11 to Dec 12, 2026: Antigravity App v2.40.0 adds MDM browser/Remote Control kill-switches, auto SSH server upgrades, and 7 legal and AppSec partner plugins, while CLI v1.5.30 ships bundled Python MCP fallback, POSIX env-var guards, ctx% compaction alignment, and native .jj Jujutsu detection.',
+    peekCastor: 'MDM Governance & 7 Partner Plugins: <em>Browser kill-switches, auto SSH upgrades &amp; Palo Alto AppSec.</em>',
+    peekPollux: 'Bundled Python MCP &amp; Shell Guards: <em>POSIX env-var blocks, execute_url policy &amp; .jj Jujutsu roots.</em>',
+    headline:
+      'Agent Adoption Breaks When IT Cannot Enforce Browser Policy, Clean Laptops Lack Python, or Prefix Rules Leak Shell Vars. <em>Antigravity v2.40.0 &amp; CLI v1.5.30 Close the Enterprise Governance, Runtime &amp; Security Gaps.</em>',
+    standfirst:
+      'Shipped across December 11 and December 12, 2026 (08:02 UTC), Google pairs Antigravity Desktop v2.40.0 (10 improvements, 24 fixes, 7 new legal and AppSec partner plugins) with CLI v1.5.30 (bundled Python MCP fallback, POSIX env-var exact-match guards, ctx% compaction telemetry, and .jj Jujutsu workspace support).',
+    pulseCheck: [
+      {
+        stage: 'Desktop MDM Kill-Switches, Auto Remote SSH Upgrades & 7 New Partner Plugins',
+        detail:
+          'Antigravity App v2.40.0 enforces MDM browser disablement immediately across the built-in browser and agent, enforces org policies for Remote Control/presets/models, auto-upgrades older remote SSH servers, keeps permission-stable plugin upgrades enabled, and adds Palo Alto Networks AppSec plus six legal partner plugins.',
+      },
+      {
+        stage: 'Bundled Python MCP Fallback, POSIX Env-Var Guards & Browser execute_url Enforcement',
+        detail:
+          'Antigravity CLI v1.5.30 boots official and org Python MCP servers via a bundled Python runtime (skipping Windows Store and macOS CLT shims), blocks saved prefix allow rules when commands inject execution-hijacking env vars like PATH or LD_*, and enforces browser_enabled/actuation_allowed_urls across Playwright, Puppeteer, Selenium, and Chrome DevTools.',
+      },
+      {
+        stage: 'Context Ceiling ctx% Alignment, 20K Skill Budget Relief & Native .jj Jujutsu Roots',
+        detail:
+          'Built-in skills stop counting against the 20,000-token user customization cap, Context window indicators align with the active auto-compaction ceiling (ctx 42%), AGY_ADC_AUTH fetches live Google Cloud catalogs by default, and non-colocated .jj Jujutsu workspaces detect repo roots without failing git probes.',
+      },
+    ],
+    castor: {
+      kicker: 'PART I · α CASTOR · ENTERPRISE GOVERNANCE, VERTICAL PLUGINS & WORKSTATION RELIABILITY LENS',
+      title: 'Why Boring Enterprise Plumbing Decides Who Deploys AI Agents Beyond Engineering',
+      subtitle:
+        'From Palo Alto AppSec and six legal deal-room plugins to zero-nag plugin upgrades and bundled Python runtimes, December 12 marks Antigravity hardening for regulated teams.',
+      paragraphs: [
+        'Three days after <a href="/articles/antigravity-v2-39-cli-v1-5-26.html"><strong>Antigravity v2.39.0 and CLI v1.5.26</strong></a> introduced Git-worktree conversation forking and lazy ACP tool loading, Google followed up with a very different kind of release. Across <a href="https://antigravity.google/docs/changelog#rel-hub-2.40.0" target="_blank" rel="noopener"><strong>Antigravity App v2.40.0</strong></a> (dated December 11, 2026 with 10 improvements and 24 fixes) and <a href="https://github.com/google-antigravity/antigravity-cli/releases/tag/1.5.30" target="_blank" rel="noopener"><strong>Antigravity CLI v1.5.30</strong></a> (published December 12 at 08:02 UTC), the focus shifts squarely to the unglamorous blockers that stall company-wide rollouts: Mobile Device Management parity, non-developer workstation setup, and supply-chain security.',
+        'The clearest signal of where Google is taking Antigravity sits inside the Marketplace expansion in <code>v2.40.0</code>. Alongside an AppSec plugin from <strong>Palo Alto Networks</strong>, six of the seven new partner plugins target legal drafting, litigation research, and deal rooms: <strong>Whenever</strong>, <strong>Smarter Drafter</strong>, <strong>Ideals</strong>, <strong>Res Ipsa</strong>, <strong>Vasara</strong>, and <strong>DirectCase Legal Search</strong>. Legal analysts and security reviewers rarely maintain clean Homebrew Python toolchains. That makes CLI <code>1.5.30</code> adding a bundled Python runtime fallback for official first-party and organization-managed Marketplace MCP servers essential: clean macOS or Windows machines no longer choke on unconfigured Command Line Tools shims or Microsoft Store install prompts.',
+        'At the same time, security administrators gain fail-closed control without punishing everyday users. Enterprise MDM profiles that disable browser access now shut down both the built-in desktop browser and the browser agent immediately, while organization policies govern Remote Control, remote agents, permission presets, and allowed models. Connecting to a remote SSH host upgrades outdated remote Antigravity server binaries automatically, and Marketplace plugin upgrades stay enabled automatically whenever hooks, MCP variables, and sidecar permissions remain unchanged, pausing for human review only when a plugin requests new permissions.',
+        'Now for the honest fine-print catch: enterprise parity still requires running aligned client versions and verifying server-side policies. Older un-upgraded CLI binaries outside SSH desktop connections will not inherit <code>1.5.30</code> POSIX environment-variable guards or canonical <code>execute_url</code> hostname checks automatically; <code>AGY_ADC_AUTH</code> sessions now call the Google Cloud default-config endpoint by default (falling back per project to static catalogs only when that service is disabled); and organizations moving to permission-stable automatic plugin updates should still monitor plugin provenance through admin allowlists.',
+      ],
+      pullquote: {
+        quote:
+          'Adding Palo Alto AppSec and six legal partner plugins only matters if a non-developer laptop can boot a Python MCP server without an Xcode popup and an MDM profile can shut off browser actuation fail-closed.',
+        attribution: 'GOOGLE GEMINI 4 ARGON · α CASTOR SYNTHESIS OF ANTIGRAVITY APP V2.40.0 & CLI V1.5.30',
+      },
+      comparisonTable: {
+        id: 'antigravity-v2-40-cli-v1-5-30-matrix',
+        caption: 'Antigravity App v2.40.0 & CLI v1.5.30 Governance, Runtime & Security Matrix (Dec 11–12, 2026)',
+        columns: ['Operational Pillar', 'Before (v2.39 / CLI 1.5.29)', 'Now (App v2.40.0 + CLI 1.5.30)', 'Production Payoff'],
+        rows: [
+          [
+            'Enterprise MDM & Browser Policy',
+            'Desktop browser controls lived partly outside strict MDM browser kill-switches and MCP URL canonical checks',
+            'App disables built-in browser/agent immediately; CLI enforces browser_enabled & actuation_allowed_urls via execute_url',
+            'Prevents percent-encoded hostname bypasses across Playwright, Puppeteer, Selenium, Browserbase & DevTools',
+          ],
+          [
+            'Marketplace & Python MCPs',
+            'Missing PATH python3 triggered macOS CLT or Windows Store stubs; safe plugin upgrades paused for re-approval',
+            'CLI falls back to bundled Python for first-party/org MCPs; App auto-enables permission-stable updates + 7 new plugins',
+            'Turnkey legal & AppSec workflows deploy on non-dev workstations with zero OS install dialogs',
+          ],
+          [
+            'POSIX Shell Permissions',
+            'Saved prefix allow rules could match commands prepending execution-hijacking env variables',
+            'Exact full-command match required when setting PATH, HOME, LD_*, DYLD_*, BASH_ENV, NODE_OPTIONS, or PYTHONPATH',
+            'Blocks prefix allowlist escalation directly or via env wrappers while keeping benign vars fast',
+          ],
+          [
+            'Context & Customization Budgets',
+            'Divider showed raw token counts; built-in skills shared the 20,000-token user customization cap',
+            'Divider shows ctx% against active auto-compaction ceiling; built-in skills exempt from 20K user budget',
+            'Predictable compaction alerts (ctx 42%) and zero eviction of team rules or user skills',
+          ],
+          [
+            'VCS, Custom Models & Remote',
+            '.jj-only Jujutsu repos ran failing git probes; custom model switches could replay mismatched thought signatures',
+            'Native .jj root detection, thought-block stripping on custom switches, OAuth 401 refresh for gh/git, SSH auto-upgrade',
+            'Clean multi-VCS workspace discovery, isolated Remote Control tunnels on /logout, and zero SSH version drift',
+          ],
+        ],
+      },
+      adaptiveQuestions: [
+        {
+          lensTag: 'FOR ENTERPRISE SECURITY & IT ADMINS',
+          question: 'How do App v2.40.0 and CLI 1.5.30 prevent browser-automation MCP servers from bypassing MDM rules?',
+          answer:
+            'App v2.40.0 immediately disables the built-in browser and browser agent when MDM disables browser access, and CLI 1.5.30 declares execute_url permission targets across eager and lazy calls for Chrome DevTools, Playwright, Puppeteer, Selenium, Browserbase, and browser-use. It enforces browser_enabled and actuation_allowed_urls across tool calls, resource reads, tab switches, and post-navigation outputs, failing closed when policy cannot be verified and blocking percent-encoded hostname tricks.',
+        },
+        {
+          lensTag: 'FOR PLATFORM & WORKSTATION TEAMS',
+          question: 'Will Antigravity CLI 1.5.30 ignore an engineer’s custom Homebrew or pyenv Python toolchain?',
+          answer:
+            'No. CLI 1.5.30 still prefers a real installed python3 or python interpreter found on PATH. The bundled Python runtime only steps in for local MCP servers in official first-party Marketplace plugins and organization-managed plugins when no usable Python exists, skipping inert Windows Store aliases and unconfigured macOS Command Line Tools shims.',
+        },
+        {
+          lensTag: 'FOR SKILL AUTHORS & POWER USERS',
+          question: 'Why does exempting built-in skills from the 20,000-token customization budget matter?',
+          answer:
+            'Previously, built-in skills counted toward the same 20,000-token ceiling as user-authored skills, rules, agents, and workflows. As Google shipped richer built-in capabilities, user customizations could get truncated early or evict built-in skills. Exempting built-in skills in 1.5.30 gives teams the full 20,000-token runway for their own workspace instructions.',
+        },
+      ],
+    },
+    pollux: {
+      kicker: 'PART II · β POLLUX · POSIX ENV GUARDS, COMPACTION TELEMETRY, .JJ ROOTS & CUSTOM MODEL LENS',
+      title: 'Under the Hood: Bundled Python Resolution, Execution-Hijacking Env Guards & Auto-Compaction Math',
+      subtitle:
+        'A granular look at CLI 1.5.30 security boundaries, statusLine JSON alignment, PreToolUse hook defaults, and Remote Control tunnel isolation.',
+      paragraphs: [
+        'Start with shell permission boundaries in <code>1.5.30</code>. A classic weakness of prefix allow rules is environment injection: if an engineer approved <code>git status</code> or <code>npm test</code> as a prefix rule, an attacker or confused prompt could prepend <code>LD_PRELOAD=/tmp/hook.so</code> or wrap the call inside <code>env NODE_OPTIONS=--require=/tmp/p.js</code> and still match the prefix. Antigravity CLI <code>1.5.30</code> closes that vector on POSIX shells by forcing an <strong>exact full-command match</strong> whenever a command sets or exports execution-hijacking variables (<code>PATH</code>, <code>HOME</code>, <code>LD_*</code>, <code>DYLD_*</code>, <code>BASH_ENV</code>, <code>GIT_CONFIG*</code>, <code>GIT_SSH_COMMAND</code>, <code>GIT_EXTERNAL_DIFF</code>, <code>NODE_OPTIONS</code>, <code>PYTHONPATH</code>, or <code>LESSOPEN</code>) directly or through wrappers like <code>env</code>, while keeping harmless assignments prefix-matchable. In parallel, OS browser launches reject non-<code>http</code>/<code>https</code> schemes, embedded credentials, Unicode format chars, and unencoded shell metacharacters, and <code>agy install</code> rejects newlines, NUL bytes, or colons in <code>--dir</code>.',
+        'Telemetry and configuration alignment get equally crisp. The opt-in <code>Context window</code> prompt divider (<code>Usage Indicators</code> in <code>/config</code>, now live-previewed with <code>Space</code> and reverted on <code>Esc</code>) switches from raw token integers to a rounded percentage such as <code>ctx 42%</code>. Crucially, <code>/context</code> and custom <code>statusLine</code> JSON fields (<code>context_window.used_percentage</code> and <code>remaining_percentage</code>) now calculate percentages against the active <strong>auto-compaction ceiling</strong> rather than raw window capacity (resolving the server-default ceiling prior to turn one and across <code>/model</code> switches, honoring <code>AGY_CLI_AUTO_COMPACT_OVERRIDE</code>), while <code>context_window.context_window_size</code> preserves raw capacity. Meanwhile, <code>AGY_ADC_AUTH</code> and Google Cloud pay-as-you-go sessions fetch live model catalogs and feature flags from the default-config endpoint by default, and outbound Streamable HTTP MCP and OAuth requests identify as <code>antigravity-client/&lt;version&gt;</code> instead of <code>Go-http-client</code>.',
+        'Finally, <code>1.5.30</code> clears out subtle workflow and remote state hazards. Non-colocated Jujutsu (<code>.jj</code>-only) repos and <code>jj workspace add</code> checkouts now resolve repository roots without running failing <code>git</code> probes; <code>PreToolUse</code> hooks in <code>hooks.json</code> returning exit <code>0</code> without a <code>decision</code> field (such as <code>{}</code>) default to <code>"allow"</code> instead of denying; direct <code>GEMINI_API_KEY</code> custom models clamp omitted <code>maxOutputTokens</code> and strip prior thinking blocks when switching between custom models; the local plugin credential proxy auto-refreshes expired OAuth tokens on HTTP <code>401</code> for <code>Authorization: token</code> (<code>gh</code>) and HTTP Basic (<code>git</code> over HTTPS); and Remote Control severs tunnels immediately on <code>/logout</code> or plan switches while retaining the last loaded file and Markdown comments across transient browser disconnects.',
+      ],
+      builderRules: [
+        {
+          label: '01 · Align statusLine Gauges to context_window.used_percentage (Auto-Compaction Ceiling)',
+          detail:
+            'Stop dividing raw tokens by raw 1M capacity in custom statusLine scripts; read context_window.used_percentage in 1.5.30 so your bar hits 100% right at the active auto-compaction trigger.',
+        },
+        {
+          label: '02 · Keep PreToolUse Hook Payloads Explicit & Expand ~ in Customization JSONs',
+          detail:
+            'Even though 1.5.30 defaults exit-0 PreToolUse payloads omitting decision to allow, always emit explicit allow/deny JSON in hooks.json and place shared org rules safely via ~/ paths in skills.json and rules.json.',
+        },
+        {
+          label: '03 · Audit Execution-Hijacking Env Vars & execute_url Canonical Allowlists',
+          detail:
+            'If CI scripts wrap tools with custom PYTHONPATH or NODE_OPTIONS, expect exact-match prompts rather than prefix matches, and normalize enterprise actuation_allowed_urls domains without wildcards or percent-encoding.',
+        },
+      ],
+      codeCaption: '@GOOGLE/GENAI V3.9.0 · COMPACTION PERCENTAGE & EXECUTION-HIJACK POLICY CHECKER',
+      codeSnippet: `import { GoogleGenAI } from "@google/genai";
+
+const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
+
+const HIJACK_ENV_VARS = [
+  "PATH", "HOME", "LD_", "DYLD_", "BASH_ENV", "GIT_CONFIG",
+  "GIT_SSH_COMMAND", "GIT_EXTERNAL_DIFF", "NODE_OPTIONS", "PYTHONPATH", "LESSOPEN",
+];
+
+export function requiresExactMatch(command: string): boolean {
+  return HIJACK_ENV_VARS.some((token) => command.includes(token + "=") || command.includes(token));
+}
+
+export async function summarizeSessionGovernance(command: string, usedTokens: number, compactionCeiling: number) {
+  const usedPct = Math.round((usedTokens / compactionCeiling) * 100);
+  const exactOnly = requiresExactMatch(command);
+
+  const response = await ai.interactions.create({
+    model: "gemini-4-argon",
+    system_instruction: "Summarize Antigravity v2.40.0 and CLI 1.5.30 governance state concisely.",
+    input: JSON.stringify({
+      promptDivider: "ctx " + usedPct + "%",
+      exactMatchRequired: exactOnly,
+      builtinSkillsExemptFrom20kCap: true,
+    }),
+  });
+
+  return {
+    promptDivider: "ctx " + usedPct + "%",
+    exactMatchRequired: exactOnly,
+    summary: response.output_text,
+  };
+}`,
+      workbench: {
+        title: 'Antigravity v2.40.0 & CLI v1.5.30 Governance & Security Studio [SIMULATED DEMO]',
+        subtitle: 'Inspect POSIX env-var exact-match guards, fail-closed browser execute_url policy, and ctx% auto-compaction telemetry.',
+        dek: 'Select one of the three verified December 11 to December 12, 2026 Antigravity v2.40.0 and CLI 1.5.30 scenarios below.',
+        presets: [
+          {
+            label: '1. POSIX ENV-VAR GUARD & BROWSER EXECUTE_URL POLICY',
+            k1: 'Env Guard',
+            v1: 'PATH, HOME, LD_*, DYLD_*, BASH_ENV, NODE_OPTIONS & PYTHONPATH force exact match',
+            k2: 'Browser MCP',
+            v2: 'execute_url enforces browser_enabled & actuation_allowed_urls fail-closed',
+            k3: 'Host Hygiene',
+            v3: 'Blocks percent-encoded hostnames, non-http schemes & unencoded shell metachars',
+          },
+          {
+            label: '2. BUNDLED PYTHON MCP FALLBACK & 20K BUDGET EXEMPTION',
+            k1: 'Python Fallback',
+            v1: 'Prefers PATH python3; skips Win Store & macOS CLT stubs via bundled Python runtime',
+            k2: 'Plugin Upgrades',
+            v2: 'App v2.40.0 keeps permission-stable updates enabled; adds Palo Alto & 6 legal plugins',
+            k3: 'Skill Budget',
+            v3: 'Built-in skills exempt from 20,000-token user customization budget in CLI 1.5.30',
+          },
+          {
+            label: '3. CTX% COMPACTION MATH, .JJ ROOTS & REMOTE ISOLATION',
+            k1: 'Compaction Gauge',
+            v1: 'ctx 42% & statusLine used_percentage align to active auto-compaction ceiling',
+            k2: 'VCS & Custom Models',
+            v2: '.jj-only Jujutsu roots supported; custom model switches strip old thinking blocks',
+            k3: 'Remote & SSH',
+            v3: 'App auto-upgrades remote SSH servers; CLI severs tunnels cleanly on /logout',
+          },
+        ],
+      },
+    },
+    verdict: {
+      title: 'Argon’s Bottom Line: Enterprise Guardrails Without Developer Friction',
+      subtitle:
+        'Antigravity App v2.40.0 and CLI v1.5.30 prove that tightening MDM and shell security does not require slowing down everyday engineering.',
+      paragraphs: [
+        '<strong>Why this paired release hits the mark:</strong> enterprise IT gets immediate MDM browser kill-switches, fail-closed <code>execute_url</code> hostname enforcement, and POSIX execution-hijacking defenses, while working builders get a quieter tab mute toggle, bundled Python for Marketplace MCP servers, full 20,000-token headroom for user skills, accurate <code>ctx%</code> compaction gauges, and native <code>.jj</code> Jujutsu root detection.',
+        '<strong>Explore the companion deep dive:</strong> read our 3-part series starting at <code>/series/antigravity-v2-40-cli-v1-5-30/part-1-what-changed-antigravity-v2-40-cli-1-5-30.html</code> or test POSIX env-var guards, browser <code>execute_url</code> rules, and 20K customization budgets inside the Studio [SIMULATED DEMO] at <code>/labs/gemini-antigravity-v2-40-cli-studio.html</code>.',
+      ],
+      sources: [
+        {
+          role: 'Official Google Antigravity App Changelog',
+          label: 'Antigravity App v2.40.0: Built-in browser tab mute toggle, scroll to top, MDM enforcement, auto SSH upgrades & 7 partner plugins (10 improvements, 24 fixes)',
+          author: 'Google Antigravity Team',
+          date: 'December 11, 2026',
+          url: 'https://antigravity.google/docs/changelog#rel-hub-2.40.0',
+        },
+        {
+          role: 'Official Google Antigravity CLI Release',
+          label: 'google-antigravity/antigravity-cli 1.5.30: Bundled Python MCP fallback, ctx% compaction alignment, live AGY_ADC_AUTH catalog, POSIX env-var & execute_url security, .jj Jujutsu & Remote Control fixes',
+          author: 'Google Antigravity Team',
+          date: 'December 12, 2026 (08:02 UTC)',
+          url: 'https://github.com/google-antigravity/antigravity-cli/releases/tag/1.5.30',
+        },
+      ],
+    },
+  },
   'pulse-designing-better-loops-swarm-coordinator': {
     id: 'pulse-designing-better-loops-swarm-coordinator',
     slug: 'designing-better-loops-swarm-coordinator',

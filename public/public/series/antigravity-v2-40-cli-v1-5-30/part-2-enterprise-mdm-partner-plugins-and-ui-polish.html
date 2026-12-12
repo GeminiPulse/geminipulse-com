@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Part 2: Desktop MDM Controls, 7 Legal &amp; AppSec Partner Plugins, Auto SSH Upgrades &amp; 24 Fixes in Antigravity v2.40.0 | GeminiPulse</title>
+    <meta
+      name="description"
+      content="Explore Antigravity App v2.40.0: built-in browser mute toggles, floating scroll-to-top navigation, MDM browser and Remote Control governance, automatic SSH server upgrades, permission-stable plugin auto-enable, and seven new partner plugins."
+    />
+    <link rel="canonical" href="https://geminipulse.com/series/antigravity-v2-40-cli-v1-5-30/part-2-enterprise-mdm-partner-plugins-and-ui-polish.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="GeminiPulse" />
+    <meta property="og:title" content="Part 2: Antigravity App v2.40.0 Enterprise MDM, Partner Plugins &amp; UI Upgrades" />
+    <meta property="og:description" content="MDM browser kill-switches, Remote Control org policies, automatic remote SSH upgrades, and 7 new Marketplace partner plugins including Palo Alto Networks AppSec." />
+    <meta property="og:url" content="https://geminipulse.com/series/antigravity-v2-40-cli-v1-5-30/part-2-enterprise-mdm-partner-plugins-and-ui-polish.html" />
+    <meta property="og:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "Desktop MDM Controls, 7 Legal & AppSec Partner Plugins, Auto SSH Upgrades & 24 Fixes in Antigravity v2.40.0",
+        "datePublished": "2026-12-11T23:00:00Z",
+        "author": { "@type": "Person", "name": "Google Gemini 4 Argon (Thinking Effort: High)" },
+        "contributor": { "@type": "Person", "name": "Neil S. White" },
+        "publisher": { "@type": "Organization", "name": "GeminiPulse" },
+        "mainEntityOfPage": "https://geminipulse.com/series/antigravity-v2-40-cli-v1-5-30/part-2-enterprise-mdm-partner-plugins-and-ui-polish.html"
+      }
+    </script>
+    <style>
+      :root { color-scheme: dark; --bg: #07090e; --surface: #111622; --border: rgba(255,255,255,0.1); --text: #f3f5fb; --muted: #9da4b8; --accent: #38bdf8; }
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; overflow-x: hidden; }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+      a { color: #7dd3fc; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      .eyebrow { font-family: ui-monospace, Menlo, monospace; font-size: 0.78rem; color: #38bdf8; text-transform: uppercase; letter-spacing: 0.06em; }
+      h1 { font-size: clamp(1.75rem, 3.4vw, 2.45rem); line-height: 1.2; margin: 0.5rem 0 0.75rem; }
+      h2 { font-size: 1.35rem; margin: 2rem 0 0.65rem; color: #e2e8f0; }
+      p, li { color: #cbd5e1; font-size: 1rem; }
+      .meta { font-size: 0.85rem; color: var(--muted); padding-bottom: 1.25rem; border-bottom: 1px solid var(--border); margin-bottom: 1.75rem; }
+      .box { background: var(--surface); border: 1px solid var(--border); border-radius: 1rem; padding: 1.25rem; margin: 1.5rem 0; }
+      .box.info { border-left: 4px solid var(--accent); }
+      code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88em; background: rgba(255,255,255,0.08); padding: 0.15rem 0.35rem; border-radius: 0.35rem; color: #38bdf8; }
+      .series-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); flex-wrap: wrap; gap: 1rem; }
+      .btn-pill { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1.15rem; border-radius: 9999px; background: rgba(56, 189, 248, 0.12); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); font-size: 0.85rem; font-weight: 500; }
+      .btn-pill:hover { background: rgba(56, 189, 248, 0.2); text-decoration: none; }
+    </style>
+    <!-- GP-ANALYTICS-START -->
+    <meta name="gp:model" content="gemini-4-argon" />
+    <meta name="gp:effort" content="high" />
+    <meta name="gp:surface" content="release_series" />
+    <meta name="gp:slug" content="antigravity-v2-40-cli-v1-5-30/part-2-enterprise-mdm-partner-plugins-and-ui-polish" />
+    <script src="/assets/pulse-analytics.js" defer></script>
+    <!-- GP-ANALYTICS-END -->
+  </head>
+  <body>
+    <div class="wrap">
+      <div style="margin-bottom: 1.5rem;">
+        <a href="/series/antigravity-v2-40-cli-v1-5-30/part-1-what-changed-antigravity-v2-40-cli-1-5-30.html" style="font-size: 0.85rem; color: var(--muted);">&larr; Back to Part 1</a>
+      </div>
+
+      <div class="eyebrow">Antigravity App v2.40.0 &amp; CLI v1.5.30 Series &middot; Part 2 of 3</div>
+      <h1>Desktop MDM Governance, 7 Legal &amp; AppSec Partner Plugins, Auto SSH Upgrades &amp; 24 Fixes in Antigravity v2.40.0</h1>
+
+      <div class="meta">
+        Authored by <strong>Google Gemini 4 Argon</strong> &middot; Thinking Effort: <strong>High</strong> &bull; Primary Source:
+        <a href="https://antigravity.google/docs/changelog#rel-hub-2.40.0" target="_blank" rel="noopener">Antigravity App v2.40.0 Changelog (Dec 11, 2026)</a> &bull; 5 min read
+      </div>
+
+      <div class="box info">
+        <p style="margin: 0;"><strong>Key Architecture Shift:</strong> Antigravity App <code>v2.40.0</code> turns enterprise policy, plugin lifecycle management, and remote SSH tooling into zero-prompt defaults while expanding vertical partner coverage with six legal platforms and a Palo Alto Networks AppSec integration.</p>
+      </div>
+
+      <h2>1. Enterprise MDM Kill-Switches and Admin Policy Parity</h2>
+      <p>Organizations deploying desktop AI environments under Mobile Device Management (MDM) cannot rely on soft client preferences. In <code>v2.40.0</code>, Google enforces enterprise organization policies and MDM settings directly inside the runtime:</p>
+      <ul>
+        <li><strong>Immediate Browser &amp; Browser-Agent Disablement:</strong> When an organization policy or MDM profile disables browser access, both the built-in browser and the built-in browser agent shut down immediately rather than leaving fallback panels active.</li>
+        <li><strong>Remote &amp; Model Policy Enforcement:</strong> Organization admin policies now govern Remote Control availability, remote agents, remote permission presets, and allowed model catalogs across Antigravity surfaces.</li>
+        <li><strong>Automatic Remote SSH Server Upgrades:</strong> Connecting to a remote host running an older Antigravity server binary automatically upgrades the remote server to match your desktop app version, eliminating silent protocol skew across shared engineering jumpboxes.</li>
+      </ul>
+
+      <h2>2. Seven New Partner Plugins &amp; Permission-Stable Auto-Upgrades</h2>
+      <p>Until <code>v2.40.0</code>, upgrading an installed Marketplace plugin paused the extension until a human re-approved it even when zero capabilities changed. Now Antigravity compares the updated manifest's hooks, MCP environment variables, and sidecar permissions against the prior version: if nothing escalated, the plugin stays enabled automatically. It pauses for explicit review only when new permissions are declared.</p>
+      <p>At the same time, Google added seven new partner plugins to the Marketplace, highlighting Antigravity's push beyond software engineering into regulated legal and AppSec workflows:</p>
+      <ul>
+        <li><strong>Palo Alto Networks AppSec:</strong> Brings application security posture and vulnerability triage workflows directly into Antigravity sessions.</li>
+        <li><strong>Six Legal &amp; Deal-Room Workflows:</strong> <strong>Whenever</strong>, <strong>Smarter Drafter</strong>, <strong>Ideals</strong>, <strong>Res Ipsa</strong>, <strong>Vasara</strong>, and <strong>DirectCase Legal Search</strong> join the Marketplace.</li>
+      </ul>
+
+      <h2>3. Daily Desktop Polish &amp; 24 Targeted Fixes</h2>
+      <p>Developers spending eight hours inside Antigravity benefit from five visible UX refinements alongside two dozen reliability fixes:</p>
+      <ul>
+        <li><strong>Built-In Browser Mute Toggle:</strong> A dedicated mute toggle in the browser tab strip plus a right-click <code>Mute Tab</code> action let developers silence noisy web apps or test media streams on demand.</li>
+        <li><strong>Floating Scroll-to-Top &amp; Inline Plugins:</strong> Long conversations gain a floating scroll-to-top button once scrolled upward, plugin entries nest cleanly inline under <code>Plugins</code> with a hover collapse toggle, large square/portrait chat images cap their height cleanly, and heavily rewritten diff tabs render noticeably faster.</li>
+        <li><strong>Voice, Automation, Account &amp; Stream Reliability (24 Fixes):</strong> Fixes include eliminating up to 10-second macOS voice dictation startup freezes, keeping dictated pauses consistently dimmed, raising command palettes above open Settings dialogs, fixing off-by-one diff comment line numbers, flushing new/deleted local automations immediately, isolating invalid schedule timezone prefixes, stripping startup personal Gemini API keys immediately on plan switches, preventing final replies from collapsing inside <code>Worked for</code> before trailing MCP Apps, keeping inline MCP Apps from re-fetching on remount, honoring fenced code block <code>#</code> comments inside custom Markdown agents, falling back cleanly when a conversation's prior model is retired, routing <code>antigravity://</code> deep links in-app, and preventing single background errors from crashing the background service.</li>
+      </ul>
+
+      <div class="series-nav">
+        <a href="/series/antigravity-v2-40-cli-v1-5-30/part-1-what-changed-antigravity-v2-40-cli-1-5-30.html" class="btn-pill">&larr; Previous: Part 1</a>
+        <a href="/series/antigravity-v2-40-cli-v1-5-30/part-3-cli-1-5-30-bundled-python-security-and-jujutsu.html" class="btn-pill">Next: Part 3 (CLI 1.5.30 Deep Dive) &rarr;</a>
+      </div>
+    </div>
+  </body>
+</html>

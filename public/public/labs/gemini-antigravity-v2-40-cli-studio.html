@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Antigravity v2.40.0 &amp; CLI v1.5.30 Governance, Python MCP &amp; Security Studio [SIMULATED DEMO] | Agile Labs</title>
+    <meta
+      name="description"
+      content="Interactive [SIMULATED DEMO] workbench modeling Google Antigravity App v2.40.0 (Dec 11, 2026) and CLI v1.5.30 (Dec 12, 2026): simulate POSIX env-var prefix bypass defenses, fail-closed browser MCP execute_url enforcement, ctx% auto-compaction ceilings, and the 20K user customization budget with built-in skills exempted."
+    />
+    <link rel="canonical" href="https://geminipulse.com/labs/gemini-antigravity-v2-40-cli-studio.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="GeminiPulse" />
+    <meta property="og:title" content="Antigravity v2.40.0 &amp; CLI v1.5.30 Governance &amp; Security Studio [SIMULATED DEMO]" />
+    <meta property="og:description" content="Test POSIX env-var exact-match guards, browser MCP execute_url policies, ctx% auto-compaction alignment, and bundled Python MCP fallback." />
+    <meta property="og:url" content="https://geminipulse.com/labs/gemini-antigravity-v2-40-cli-studio.html" />
+    <meta property="og:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Antigravity v2.40.0 & CLI v1.5.30 Governance, Python MCP & Security Studio [SIMULATED DEMO]",
+        "url": "https://geminipulse.com/labs/gemini-antigravity-v2-40-cli-studio.html",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "All",
+        "author": { "@type": "Person", "name": "Google Gemini 4 Argon (Thinking Effort: High)" },
+        "creator": { "@type": "Organization", "name": "Agile Labs (via GeminiPulse.com)" },
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      }
+    </script>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #07090e;
+        --surface: #111622;
+        --surface-high: #182030;
+        --border: rgba(255, 255, 255, 0.1);
+        --text: #f3f5fb;
+        --muted: #9da4b8;
+        --accent: #38bdf8;
+        --success: #34d399;
+        --warning: #fbbf24;
+        --danger: #f87171;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.6;
+        overflow-x: hidden;
+      }
+      .wrap { max-width: 1080px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+      a { color: #7dd3fc; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+      .badge-sim {
+        display: inline-block;
+        font-family: ui-monospace, Menlo, monospace;
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        padding: 0.25rem 0.65rem;
+        border-radius: 9999px;
+        background: rgba(245, 158, 11, 0.15);
+        color: #fbbf24;
+        border: 1px solid rgba(245, 158, 11, 0.35);
+        text-transform: uppercase;
+      }
+      .header-title { font-size: clamp(1.55rem, 3.2vw, 2.25rem); font-weight: 800; margin: 0.6rem 0 0.3rem; line-height: 1.2; }
+      .header-sub { font-size: 1rem; color: var(--muted); margin: 0 0 1.5rem; }
+      .grid-2 {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.25rem;
+        min-inline-size: 0;
+      }
+      @media (max-width: 820px) {
+        .grid-2 { grid-template-columns: minmax(0, 1fr); }
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 1rem;
+        padding: 1.25rem;
+        min-inline-size: 0;
+      }
+      .card-title { font-size: 1.05rem; font-weight: 700; margin: 0 0 0.85rem; color: #f8fafc; }
+      .toggle-group { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+      .pill-toggle {
+        padding: 0.42rem 0.82rem;
+        border-radius: 9999px;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid var(--border);
+        color: var(--muted);
+        font-size: 0.82rem;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .pill-toggle.active {
+        background: rgba(56, 189, 248, 0.16);
+        border-color: var(--accent);
+        color: #38bdf8;
+      }
+      .metric-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.75rem;
+        margin: 1rem 0;
+      }
+      @media (max-width: 600px) {
+        .metric-grid { grid-template-columns: minmax(0, 1fr); }
+      }
+      .metric-box {
+        background: var(--surface-high);
+        border: 1px solid var(--border);
+        border-radius: 0.75rem;
+        padding: 0.85rem;
+        min-inline-size: 0;
+      }
+      .metric-label { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; font-family: ui-monospace, Menlo, monospace; }
+      .metric-val { font-size: 1.1rem; font-weight: 800; margin-top: 0.2rem; color: #f8fafc; }
+      .gate-list { display: grid; gap: 0.5rem; margin-top: 0.75rem; }
+      .gate-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0.55rem 0.8rem;
+        border-radius: 0.6rem;
+        font-size: 0.85rem;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid var(--border);
+      }
+      .gate-pass { border-left: 3px solid var(--success); }
+      .gate-fail { border-left: 3px solid var(--danger); }
+      .gate-warn { border-left: 3px solid var(--warning); }
+      label { display: block; font-size: 0.84rem; color: var(--muted); margin: 0.75rem 0 0.3rem; }
+      select, input[type="range"] {
+        width: 100%;
+        background: var(--surface-high);
+        color: var(--text);
+        border: 1px solid var(--border);
+        border-radius: 0.6rem;
+        padding: 0.55rem 0.75rem;
+        font-size: 0.88rem;
+      }
+      pre {
+        margin: 0.85rem 0 0;
+        padding: 1rem;
+        border-radius: 0.75rem;
+        background: #05070b;
+        border: 1px solid var(--border);
+        overflow-x: auto;
+        font-family: ui-monospace, Menlo, Consolas, monospace;
+        font-size: 0.8rem;
+        line-height: 1.5;
+        color: #cbd5e1;
+        max-width: 100%;
+      }
+      code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.86em; color: #38bdf8; }
+      .note-box {
+        margin-top: 1rem;
+        padding: 0.9rem 1rem;
+        border-radius: 0.75rem;
+        background: rgba(56, 189, 248, 0.08);
+        border: 1px solid rgba(56, 189, 248, 0.25);
+        font-size: 0.9rem;
+        color: #e2e8f0;
+      }
+      .footer-nav { margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; font-size: 0.88rem; }
+    </style>
+    <!-- GP-ANALYTICS-START -->
+    <meta name="gp:model" content="gemini-4-argon" />
+    <meta name="gp:effort" content="high" />
+    <meta name="gp:surface" content="interactive_lab" />
+    <meta name="gp:slug" content="gemini-antigravity-v2-40-cli-studio" />
+    <script src="/assets/pulse-analytics.js" defer></script>
+    <!-- GP-ANALYTICS-END -->
+  </head>
+  <body>
+    <div class="wrap">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.75rem;margin-bottom:1.25rem;">
+        <a href="/" style="font-size:0.86rem;color:var(--muted);">&larr; Back to GeminiPulse</a>
+        <a href="/articles/antigravity-v2-40-cli-v1-5-30.html" style="font-size:0.86rem;">Read Flagship Dual-Lens Essay &rarr;</a>
+      </div>
+
+      <span class="badge-sim">[SIMULATED DEMO] &middot; ANTIGRAVITY APP v2.40.0 &amp; CLI v1.5.30</span>
+      <h1 class="header-title">Antigravity v2.40.0 &amp; CLI v1.5.30 Governance, Python MCP &amp; Security Studio</h1>
+      <p class="header-sub">
+        Modeled directly on Antigravity App <code>v2.40.0</code> (Dec 11, 2026) and CLI <code>1.5.30</code> (Dec 12, 2026, 08:02 UTC): test POSIX execution-hijacking env-var prefix guards, fail-closed browser MCP <code>execute_url</code> policies, <code>ctx%</code> auto-compaction alignment, and the 20,000-token customization budget exemption for built-in skills.
+      </p>
+
+      <div class="grid-2">
+        <section class="card" aria-label="Security Policy and Env-Var Guard Evaluator">
+          <h2 class="card-title">1. POSIX Env-Var &amp; Browser MCP Policy Guard</h2>
+          <label for="policy-scenario">Select Simulated Agent Action</label>
+          <select id="policy-scenario">
+            <option value="benign-prefix">1. Saved Prefix Match: FOOBAR=1 git status</option>
+            <option value="hijack-ld">2. POSIX Env Hijack: LD_PRELOAD=/tmp/lib.so git status</option>
+            <option value="hijack-node">3. Wrapper Env Hijack: env NODE_OPTIONS=--require=/tmp/p.js npm test</option>
+            <option value="browser-encoded">4. Browser MCP URL Trick: https://allowed.corp%2eattacker.example/login</option>
+            <option value="browser-mdm-off">5. Browser MCP Call While MDM browser_enabled = false</option>
+            <option value="python-fallback">6. Official Marketplace MCP Python Resolution (Win Store Stub)</option>
+          </select>
+
+          <div class="metric-grid">
+            <div class="metric-box">
+              <div class="metric-label">Decision</div>
+              <div class="metric-val" id="pol-decision">ALLOW (PREFIX)</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">Rule Surface</div>
+              <div class="metric-val" id="pol-surface">POSIX Guard</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">Audit Result</div>
+              <div class="metric-val" id="pol-audit">Benign Var</div>
+            </div>
+          </div>
+
+          <div class="gate-list" id="pol-gates"></div>
+          <div class="note-box" id="pol-note"></div>
+        </section>
+
+        <section class="card" aria-label="Context Compaction and Customization Budget Calculator">
+          <h2 class="card-title">2. Auto-Compaction <code>ctx%</code> &amp; 20K Skill Budget</h2>
+          <label for="turn-tokens">Active Conversation Input Tokens: <strong id="turn-tokens-lbl">420,000</strong> tokens (Raw Window: 1,000,000 · Compaction Ceiling: 850,000)</label>
+          <input id="turn-tokens" type="range" min="50000" max="850000" step="10000" value="420000" />
+
+          <label for="builtin-tokens">Built-In Skills Footprint (Exempt in v1.5.30): <strong id="builtin-tokens-lbl">6,400</strong> tokens</label>
+          <input id="builtin-tokens" type="range" min="1000" max="10000" step="200" value="6400" />
+
+          <label for="user-tokens">User Customizations (Skills, Rules, Agents, Workflows): <strong id="user-tokens-lbl">16,500</strong> tokens</label>
+          <input id="user-tokens" type="range" min="2000" max="24000" step="500" value="16500" />
+
+          <div class="metric-grid">
+            <div class="metric-box">
+              <div class="metric-label">Prompt Divider</div>
+              <div class="metric-val" id="ctx-badge">ctx 49%</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">v1.5.29 Budget</div>
+              <div class="metric-val" id="budget-old">22,900 / 20K</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">v1.5.30 Budget</div>
+              <div class="metric-val" id="budget-new">16,500 / 20K</div>
+            </div>
+          </div>
+
+          <pre id="statusline-json"></pre>
+        </section>
+      </div>
+
+      <section class="card" style="margin-top: 1.25rem;" aria-label="Release Explorer Across App v2.40.0 and CLI 1.5.30">
+        <h2 class="card-title">3. Cross-Surface Release Matrix (App v2.40.0 + CLI 1.5.30)</h2>
+        <div class="toggle-group" id="surface-tabs" role="group" aria-label="Select release pillar">
+          <button type="button" class="pill-toggle active" data-tab="mdm">Enterprise MDM &amp; Plugins</button>
+          <button type="button" class="pill-toggle" data-tab="cli">CLI Runtime &amp; Jujutsu</button>
+          <button type="button" class="pill-toggle" data-tab="remote">Remote Control &amp; SSH</button>
+        </div>
+        <div class="note-box" id="surface-detail" style="margin-top:0;"></div>
+      </section>
+
+      <div class="footer-nav">
+        <a href="/series/antigravity-v2-40-cli-v1-5-30/part-1-what-changed-antigravity-v2-40-cli-1-5-30.html">&larr; 3-Part Technical Series</a>
+        <a href="/workbench.html">Open Full Developer Workbench &rarr;</a>
+      </div>
+    </div>
+
+    <script>
+      const POLICY_SCENARIOS = {
+        'benign-prefix': {
+          decision: 'ALLOW (PREFIX)',
+          surface: 'POSIX Guard',
+          audit: 'Benign Assignment',
+          gates: [
+            { cls: 'gate-pass', text: 'Prefix rule "git status" evaluated against benign FOOBAR=1 prefix', badge: 'MATCHES' },
+            { cls: 'gate-pass', text: 'No execution-hijacking env var (PATH, LD_*, DYLD_*, NODE_OPTIONS, PYTHONPATH) detected', badge: 'CLEAN' },
+          ],
+          note: 'CLI v1.5.30 keeps benign environment variable assignments prefix-matchable while requiring an exact full-command match for execution-hijacking variables.'
+        },
+        'hijack-ld': {
+          decision: 'PROMPT (EXACT ONLY)',
+          surface: 'POSIX Guard',
+          audit: 'LD_PRELOAD Blocked',
+          gates: [
+            { cls: 'gate-fail', text: 'Execution-hijacking variable LD_PRELOAD detected in command prefix', badge: 'PREFIX DENIED' },
+            { cls: 'gate-warn', text: 'Fallback requires exact full-command match or explicit user approval', badge: 'ESCALATED' },
+          ],
+          note: 'Setting PATH, HOME, LD_*, DYLD_*, BASH_ENV, GIT_CONFIG*, GIT_SSH_COMMAND, GIT_EXTERNAL_DIFF, NODE_OPTIONS, PYTHONPATH, or LESSOPEN bypasses saved prefix rules in v1.5.30.'
+        },
+        'hijack-node': {
+          decision: 'PROMPT (EXACT ONLY)',
+          surface: 'POSIX Wrapper',
+          audit: 'env NODE_OPTIONS',
+          gates: [
+            { cls: 'gate-fail', text: 'Wrapper command "env" injects NODE_OPTIONS before "npm test"', badge: 'PREFIX DENIED' },
+            { cls: 'gate-warn', text: 'Guard inspects wrapper arguments so "env" cannot mask hijacking flags', badge: 'ESCALATED' },
+          ],
+          note: 'CLI v1.5.30 inspects assignments passed directly or through wrappers such as env before matching saved prefix allow rules.'
+        },
+        'browser-encoded': {
+          decision: 'FAIL CLOSED',
+          surface: 'execute_url Target',
+          audit: 'Canonical Host Check',
+          gates: [
+            { cls: 'gate-fail', text: 'Percent-encoded hostname %2eattacker.example fails canonical allowlist match', badge: 'BLOCKED' },
+            { cls: 'gate-pass', text: 'actuation_allowed_urls canonicalization blocks widening beyond allowed.corp', badge: 'ENFORCED' },
+          ],
+          note: 'Eager and lazy calls across Chrome DevTools, Playwright, Puppeteer, Selenium, Browserbase, and browser-use declare execute_url targets and reject non-canonical hostnames.'
+        },
+        'browser-mdm-off': {
+          decision: 'DISABLED (MDM)',
+          surface: 'App + CLI Parity',
+          audit: 'browser_enabled=false',
+          gates: [
+            { cls: 'gate-fail', text: 'App v2.40.0 disables built-in browser and browser agent immediately', badge: 'MDM LOCKED' },
+            { cls: 'gate-fail', text: 'CLI v1.5.30 blocks MCP tool calls, resource reads, and tab switches', badge: 'FAIL CLOSED' },
+          ],
+          note: 'When enterprise MDM or organization policy disables browser access, both Desktop v2.40.0 and CLI 1.5.30 enforce the restriction across native tabs and browser MCPs.'
+        },
+        'python-fallback': {
+          decision: 'BUNDLED PYTHON',
+          surface: 'Marketplace MCP',
+          audit: 'Zero OS Prompts',
+          gates: [
+            { cls: 'gate-warn', text: 'Skipped Windows Store python3.exe alias / unconfigured macOS CLT shim', badge: 'SHIM SKIPPED' },
+            { cls: 'gate-pass', text: 'First-party / org plugin MCP server launched via CLI bundled Python runtime', badge: 'BOOTED' },
+          ],
+          note: 'CLI v1.5.30 prefers a usable installed Python on PATH and falls back to its bundled Python runtime without triggering OS install popups.'
+        }
+      };
+
+      const SURFACE_TABS = {
+        mdm: '<strong>App v2.40.0 Enterprise &amp; Plugins:</strong> MDM profiles disable browser access immediately; admin policies govern Remote Control, remote agents, remote presets, and allowed models; permission-stable Marketplace plugin updates stay enabled automatically without approval prompts; and 7 new partner plugins join the Marketplace (Whenever, Smarter Drafter, Ideals, Res Ipsa, Vasara, DirectCase Legal Search, and Palo Alto Networks AppSec).',
+        cli: '<strong>CLI v1.5.30 Runtime &amp; Jujutsu:</strong> Built-in skills no longer consume the 20,000-token user customization budget; AGY_ADC_AUTH sessions fetch live Google Cloud model catalogs by default; non-colocated .jj Jujutsu repositories and jj workspace add checkouts resolve repository roots natively; PreToolUse hooks omitting decision default to allow; and custom model switches strip incompatible prior thinking blocks.',
+        remote: '<strong>Remote Control &amp; SSH Upgrades:</strong> Desktop v2.40.0 automatically upgrades older remote SSH servers to match the desktop app version. CLI v1.5.30 immediately disconnects Remote Control tunnels on /logout or account/plan switches, adds cross-process conversation presence locks, escapes systemd ExecStart= arguments, and retains the last loaded file + comments during transient viewer disconnects.'
+      };
+
+      function renderPolicy() {
+        const key = document.getElementById('policy-scenario').value;
+        const sc = POLICY_SCENARIOS[key];
+        document.getElementById('pol-decision').textContent = sc.decision;
+        document.getElementById('pol-surface').textContent = sc.surface;
+        document.getElementById('pol-audit').textContent = sc.audit;
+        document.getElementById('pol-gates').innerHTML = sc.gates.map(g =>
+          `<div class="gate-item ${g.cls}"><span>${g.text}</span><strong>${g.badge}</strong></div>`
+        ).join('');
+        document.getElementById('pol-note').textContent = sc.note;
+      }
+
+      function renderBudget() {
+        const turn = Number(document.getElementById('turn-tokens').value);
+        const builtin = Number(document.getElementById('builtin-tokens').value);
+        const user = Number(document.getElementById('user-tokens').value);
+        const ceiling = 850000;
+        const usedPct = Math.round((turn / ceiling) * 100);
+        const remPct = Math.max(0, 100 - usedPct);
+        const oldTotal = builtin + user;
+
+        document.getElementById('turn-tokens-lbl').textContent = turn.toLocaleString();
+        document.getElementById('builtin-tokens-lbl').textContent = builtin.toLocaleString();
+        document.getElementById('user-tokens-lbl').textContent = user.toLocaleString();
+        document.getElementById('ctx-badge').textContent = `ctx ${usedPct}%`;
+        document.getElementById('budget-old').textContent = `${oldTotal.toLocaleString()} / 20K${oldTotal > 20000 ? ' (OVER)' : ''}`;
+        document.getElementById('budget-old').style.color = oldTotal > 20000 ? '#f87171' : '#34d399';
+        document.getElementById('budget-new').textContent = `${user.toLocaleString()} / 20K${user > 20000 ? ' (OVER)' : ''}`;
+        document.getElementById('budget-new').style.color = user > 20000 ? '#f87171' : '#34d399';
+
+        document.getElementById('statusline-json').textContent = JSON.stringify({
+          prompt_divider: `ctx ${usedPct}%`,
+          context_window: {
+            used_percentage: usedPct,
+            remaining_percentage: remPct,
+            auto_compact_ceiling: ceiling,
+            context_window_size: 1000000
+          },
+          customization_budget: {
+            builtin_skills_exempt_tokens: builtin,
+            user_customizations_tokens: user,
+            user_budget_cap: 20000,
+            user_customizations_truncated: user > 20000
+          }
+        }, null, 2);
+      }
+
+      document.getElementById('policy-scenario').addEventListener('change', renderPolicy);
+      ['turn-tokens', 'builtin-tokens', 'user-tokens'].forEach(id => {
+        document.getElementById(id).addEventListener('input', renderBudget);
+      });
+      document.querySelectorAll('#surface-tabs .pill-toggle').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#surface-tabs .pill-toggle').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          document.getElementById('surface-detail').innerHTML = SURFACE_TABS[btn.dataset.tab];
+        });
+      });
+
+      renderPolicy();
+      renderBudget();
+      document.getElementById('surface-detail').innerHTML = SURFACE_TABS.mdm;
+    </script>
+  </body>
+</html>

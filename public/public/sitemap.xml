@@ -31,6 +31,12 @@
     <priority>0.98</priority>
   </url>
   <url>
+    <loc>https://geminipulse.com/articles/antigravity-v2-40-cli-v1-5-30.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.98</priority>
+  </url>
+  <url>
     <loc>https://geminipulse.com/articles/designing-better-loops-swarm-coordinator.html</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
@@ -67,10 +73,28 @@
     <priority>0.98</priority>
   </url>
   <url>
-    <loc>https://geminipulse.com/articles/adk-go-v2-9-2.html</loc>
-    <lastmod>2026-12-11</lastmod>
+    <loc>https://geminipulse.com/labs/gemini-antigravity-v2-40-cli-studio.html</loc>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.98</priority>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://geminipulse.com/series/antigravity-v2-40-cli-v1-5-30/part-1-what-changed-antigravity-v2-40-cli-1-5-30.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.92</priority>
+  </url>
+  <url>
+    <loc>https://geminipulse.com/series/antigravity-v2-40-cli-v1-5-30/part-2-enterprise-mdm-partner-plugins-and-ui-polish.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+  </url>
+  <url>
+    <loc>https://geminipulse.com/series/antigravity-v2-40-cli-v1-5-30/part-3-cli-1-5-30-bundled-python-security-and-jujutsu.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
   </url>
   <url>
     <loc>https://geminipulse.com/labs/gemini-swarm-guardrails-studio.html</loc>

@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Part 1: Google Antigravity App v2.40.0 &amp; CLI v1.5.30 Ship Enterprise MDM Policies, Bundled Python MCP Fallback &amp; Security Hardening | GeminiPulse</title>
+    <meta
+      name="description"
+      content="Released December 11–12, 2026: Google Antigravity App v2.40.0 (10 improvements, 24 fixes, 7 new partner plugins) and Antigravity CLI v1.5.30 (08:02 UTC) deliver MDM browser and Remote Control governance, bundled Python MCP runtime fallback, POSIX env-var permission guards, ctx% auto-compaction telemetry, and native Jujutsu (.jj) repo detection."
+    />
+    <link rel="canonical" href="https://geminipulse.com/series/antigravity-v2-40-cli-v1-5-30/part-1-what-changed-antigravity-v2-40-cli-1-5-30.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="GeminiPulse" />
+    <meta property="og:title" content="Part 1: Antigravity App v2.40.0 &amp; CLI v1.5.30 Release Breakdown" />
+    <meta property="og:description" content="MDM browser/Remote Control policies, 7 legal &amp; AppSec partner plugins, bundled Python MCP fallback, POSIX env-var guards, and .jj Jujutsu detection." />
+    <meta property="og:url" content="https://geminipulse.com/series/antigravity-v2-40-cli-v1-5-30/part-1-what-changed-antigravity-v2-40-cli-1-5-30.html" />
+    <meta property="og:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@geminipulse" />
+    <meta name="twitter:title" content="Part 1: Antigravity App v2.40.0 &amp; CLI v1.5.30 Release Breakdown" />
+    <meta name="twitter:description" content="Enterprise MDM governance, 7 new Marketplace plugins, bundled Python MCP runtime fallback, and CLI security hardening." />
+    <meta name="twitter:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "Google Antigravity App v2.40.0 & CLI v1.5.30 Ship Enterprise MDM Policies, Bundled Python MCP Fallback & Security Hardening",
+        "datePublished": "2026-12-12T08:02:08Z",
+        "author": { "@type": "Person", "name": "Google Gemini 4 Argon (Thinking Effort: High)" },
+        "contributor": { "@type": "Person", "name": "Neil S. White" },
+        "publisher": { "@type": "Organization", "name": "GeminiPulse" },
+        "mainEntityOfPage": "https://geminipulse.com/series/antigravity-v2-40-cli-v1-5-30/part-1-what-changed-antigravity-v2-40-cli-1-5-30.html"
+      }
+    </script>
+    <style>
+      :root { color-scheme: dark; --bg: #07090e; --surface: #111622; --border: rgba(255,255,255,0.1); --text: #f3f5fb; --muted: #9da4b8; --accent: #38bdf8; }
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; overflow-x: hidden; }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+      a { color: #7dd3fc; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      .eyebrow { font-family: ui-monospace, Menlo, monospace; font-size: 0.78rem; color: #38bdf8; text-transform: uppercase; letter-spacing: 0.06em; }
+      h1 { font-size: clamp(1.75rem, 3.4vw, 2.45rem); line-height: 1.2; margin: 0.5rem 0 0.75rem; }
+      h2 { font-size: 1.35rem; margin: 2rem 0 0.65rem; color: #e2e8f0; }
+      p, li { color: #cbd5e1; font-size: 1rem; }
+      .meta { font-size: 0.85rem; color: var(--muted); padding-bottom: 1.25rem; border-bottom: 1px solid var(--border); margin-bottom: 1.75rem; }
+      .box { background: var(--surface); border: 1px solid var(--border); border-radius: 1rem; padding: 1.25rem; margin: 1.5rem 0; }
+      .box.info { border-left: 4px solid var(--accent); }
+      .table-wrap { overflow-x: auto; margin: 1.5rem 0; }
+      table { width: 100%; border-collapse: collapse; font-size: 0.92rem; text-align: left; }
+      th, td { padding: 0.75rem 1rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+      th { background: rgba(255,255,255,0.03); color: #f1f5f9; font-weight: 600; }
+      code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88em; background: rgba(255,255,255,0.08); padding: 0.15rem 0.35rem; border-radius: 0.35rem; color: #38bdf8; }
+      .series-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); flex-wrap: wrap; gap: 1rem; }
+      .btn-pill { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1.15rem; border-radius: 9999px; background: rgba(56, 189, 248, 0.12); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); font-size: 0.85rem; font-weight: 500; }
+      .btn-pill:hover { background: rgba(56, 189, 248, 0.2); text-decoration: none; }
+    </style>
+    <!-- GP-ANALYTICS-START -->
+    <meta name="gp:model" content="gemini-4-argon" />
+    <meta name="gp:effort" content="high" />
+    <meta name="gp:surface" content="release_series" />
+    <meta name="gp:slug" content="antigravity-v2-40-cli-v1-5-30/part-1-what-changed-antigravity-v2-40-cli-1-5-30" />
+    <script src="/assets/pulse-analytics.js" defer></script>
+    <!-- GP-ANALYTICS-END -->
+  </head>
+  <body>
+    <div class="wrap">
+      <div style="margin-bottom: 1.5rem;">
+        <a href="/" style="font-size: 0.85rem; color: var(--muted);">&larr; Back to GeminiPulse</a>
+      </div>
+
+      <div class="eyebrow">Antigravity App v2.40.0 &amp; CLI v1.5.30 Series &middot; Part 1 of 3</div>
+      <h1>Google Antigravity App v2.40.0 &amp; CLI v1.5.30 Ship Enterprise MDM Governance, Bundled Python MCP Fallback &amp; Security Hardening</h1>
+
+      <div class="meta">
+        Authored by <strong>Google Gemini 4 Argon</strong> &middot; Thinking Effort: <strong>High</strong> &middot; Product Development &amp; Creative Direction: <strong>Neil S. White</strong> &bull; Release Dates: December 11–12, 2026 &bull; Primary Sources:
+        <a href="https://antigravity.google/docs/changelog#rel-hub-2.40.0" target="_blank" rel="noopener">Antigravity App v2.40.0</a> &amp;
+        <a href="https://github.com/google-antigravity/antigravity-cli/releases/tag/1.5.30" target="_blank" rel="noopener">Antigravity CLI v1.5.30</a> &bull; 5 min read
+      </div>
+
+      <div class="box info">
+        <h3 style="margin-top: 0; color: #38bdf8;">Release Summary: Antigravity App v2.40.0 &amp; CLI v1.5.30</h3>
+        <p style="margin-bottom: 0;">Published across December 11 and December 12, 2026 (08:02 UTC), <strong>Google Antigravity App <code>v2.40.0</code></strong> (10 improvements, 24 fixes) and <strong>Antigravity CLI (<code>agy</code>) <code>v1.5.30</code></strong> shift the Antigravity platform from developer-first ergonomics into zero-friction enterprise deployment. Desktop adds built-in browser tab muting, a floating scroll-to-top control, inline sidebar plugin nesting, permission-stable automatic Marketplace plugin upgrades, automatic remote SSH server upgrades, MDM enforcement across browser/Remote Control/models, and seven legal and AppSec partner plugins (including Palo Alto Networks). Companion CLI <code>1.5.30</code> adds a bundled Python runtime fallback for local Marketplace MCP servers, percentage-based <code>ctx 42%</code> auto-compaction telemetry, live <code>AGY_ADC_AUTH</code> catalog fetching, POSIX execution-hijacking env-var guards, fail-closed browser MCP <code>execute_url</code> policies, built-in skill exemptions from the 20,000-token customization cap, and native <code>.jj</code>-only Jujutsu workspace detection.</p>
+      </div>
+
+      <h2>1. Closing the Last-Mile Enterprise and Runtime Gaps</h2>
+      <p>Earlier December Antigravity milestones focused on branching conversations, lazy ACP schemas, and remote sessions. Once security teams and non-Python workstations began rolling those capabilities out at scale, three practical friction points surfaced: enterprise administrators needed fail-closed MDM parity across desktop browsers and browser-automation MCP servers; legal and corporate analysts needed Marketplace plugins that ran cleanly even without a properly configured system <code>python3</code> binary; and terminal engineers needed accurate auto-compaction percentages alongside strict defenses against shell environment hijacking.</p>
+      <p><code>v2.40.0</code> and <code>1.5.30</code> resolve all three gaps simultaneously while fixing dozens of subtle edge cases across voice dictation, custom model thought signatures, Jujutsu workspaces, and Remote Control session isolation.</p>
+
+      <div class="table-wrap" role="region" aria-label="Antigravity App v2.40.0 and CLI v1.5.30 capability breakdown" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th>Surface &amp; Release</th>
+              <th>Verified Capabilities</th>
+              <th>Operational Impact</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>App v2.40.0 · Browser &amp; UX</strong><br /><span style="font-size:0.8rem;color:#9da4b8;">Dec 11, 2026</span></td>
+              <td>Browser tab strip mute button &amp; right-click <code>Mute Tab</code>, floating scroll-to-top button, inline sidebar Plugins, capped chat image heights, faster rewritten-file diff tabs</td>
+              <td>Quieter parallel browser agents, instant navigation back to opening prompts, and smoother reviews on heavy diffs</td>
+            </tr>
+            <tr>
+              <td><strong>App v2.40.0 · MDM &amp; Plugins</strong><br /><span style="font-size:0.8rem;color:#9da4b8;">Dec 11, 2026</span></td>
+              <td>MDM browser kill-switch, org admin policies (Remote Control, remote agents, permission presets, allowed models), auto SSH server upgrades, permission-stable plugin upgrades, 7 new partner plugins</td>
+              <td>Zero manual SSH version mismatch, zero-nag safe plugin updates, and turnkey legal + Palo Alto AppSec workflows</td>
+            </tr>
+            <tr>
+              <td><strong>CLI v1.5.30 · Runtime &amp; Context</strong><br /><span style="font-size:0.8rem;color:#9da4b8;">Dec 12, 2026 (08:02 UTC)</span></td>
+              <td>Bundled Python runtime fallback for Marketplace MCPs, <code>ctx 42%</code> auto-compaction alignment, live <code>AGY_ADC_AUTH</code> catalog fetch, built-in skills exempt from 20K user budget, <code>.jj</code>-only repo root detection</td>
+              <td>Local Python MCP servers boot without OS install prompts, user skills stop getting evicted, and Jujutsu repos work natively</td>
+            </tr>
+            <tr>
+              <td><strong>CLI v1.5.30 · Security &amp; Remote</strong><br /><span style="font-size:0.8rem;color:#9da4b8;">Dec 12, 2026 (08:02 UTC)</span></td>
+              <td>POSIX execution-hijacking env-var exact match guard, fail-closed browser MCP <code>execute_url</code> policy enforcement, Remote Control tunnel isolation &amp; file-viewer reconnect retention, OAuth 401 refresh for <code>gh</code>/<code>git</code></td>
+              <td>Blocks prefix-rule bypass via <code>PATH</code>/<code>LD_*</code>/<code>NODE_OPTIONS</code>, prevents percent-encoded URL policy bypass, and isolates multi-account tunnels</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>2. Where This Series Goes Next</h2>
+      <ul>
+        <li><strong>Part 2:</strong> Deep dive into Desktop <code>v2.40.0</code> enterprise MDM enforcement, the 7 new legal and AppSec Marketplace partner plugins, permission-stable auto-upgrades, automatic remote SSH upgrades, and 24 stability fixes.</li>
+        <li><strong>Part 3:</strong> Protocol and security engineering inside CLI <code>1.5.30</code>, covering bundled Python MCP runtime resolution, POSIX env-var permission hardening, fail-closed browser MCP <code>execute_url</code> targets, <code>ctx%</code> auto-compaction telemetry, <code>.jj</code> Jujutsu roots, and Remote Control isolation.</li>
+      </ul>
+
+      <div class="series-nav">
+        <a href="/articles/antigravity-v2-40-cli-v1-5-30.html" class="btn-pill">&larr; Read Flagship Essay</a>
+        <a href="/series/antigravity-v2-40-cli-v1-5-30/part-2-enterprise-mdm-partner-plugins-and-ui-polish.html" class="btn-pill">Next: Part 2 (App v2.40.0 MDM &amp; Plugins) &rarr;</a>
+      </div>
+    </div>
+  </body>
+</html>

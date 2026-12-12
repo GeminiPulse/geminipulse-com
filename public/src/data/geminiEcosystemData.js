@@ -24,6 +24,25 @@ export const PULSE_INTELLIGENCE_FEED = [
     labLabel: 'Neon Studio [DEMO] →',
   },
   {
+    id: 'pulse-antigravity-v2-40-cli-v1-5-30',
+    title: 'Google Releases Antigravity App v2.40.0 & CLI v1.5.30: Enterprise MDM Controls, 7 Partner Plugins, Bundled Python MCP Fallback & POSIX Env-Var Guards',
+    tldr: 'Released December 11–12, 2026: Antigravity App v2.40.0 (10 improvements, 24 fixes) adds browser tab muting, scroll-to-top, MDM browser and Remote Control enforcement, auto remote SSH upgrades, permission-stable plugin upgrades, and 7 legal/AppSec partner plugins, while CLI v1.5.30 (08:02 UTC) adds bundled Python MCP fallback, ctx% auto-compaction alignment, live AGY_ADC_AUTH catalogs, POSIX env-var guards, fail-closed browser MCP execute_url enforcement, and native .jj Jujutsu detection.',
+    summary:
+      'Published December 11, 2026 on antigravity.google/docs/changelog (App v2.40.0) and December 12, 2026 (08:02:08 UTC) on GitHub (google-antigravity/antigravity-cli release 1.5.30): Antigravity App v2.40.0 adds a built-in browser tab mute toggle and right-click Mute Tab, a floating scroll-to-top button, inline sidebar Plugins, capped chat image heights, faster rewritten-file diff tabs, automatic re-enablement for permission-stable Marketplace plugin upgrades, immediate MDM browser and browser-agent disablement, organization admin policies for Remote Control/remote agents/presets/allowed models, automatic remote SSH server upgrades, 7 new partner plugins (Whenever, Smarter Drafter, Ideals, Res Ipsa, Vasara, DirectCase Legal Search, and Palo Alto Networks AppSec), plus 24 fixes across macOS voice dictation, command palettes, automations, and background streams. Companion CLI v1.5.30 adds bundled Python runtime fallback for official/org local Python MCP servers (skipping Windows Store stubs and unconfigured macOS CLT shims), switches the Context window divider to ctx% aligned with auto-compaction ceilings, fetches live AGY_ADC_AUTH catalogs by default, switches HTTP MCP User-Agent to antigravity-client/<version>, blocks prefix-rule bypasses when POSIX commands set execution-hijacking env vars (PATH, HOME, LD_*, DYLD_*, NODE_OPTIONS, PYTHONPATH), enforces browser_enabled and actuation_allowed_urls via execute_url targets across Playwright/Puppeteer/Selenium/Chrome DevTools, exempts built-in skills from the 20,000-token user customization budget, fixes .jj-only Jujutsu repo roots, strips prior thinking blocks across custom model switches, adds OAuth 401 refresh for gh/git, and isolates Remote Control tunnels on account switches.',
+    category: 'Antigravity App & CLI',
+    tag: 'Platform & CLI v2.40 / 1.5.30',
+    modelBadge: 'Antigravity v2.40',
+    impactScore: '9.6 / 10',
+    date: '2026-12-12T08:02:08Z',
+    sourceLabel: 'Antigravity Changelog v2.40.0 + GitHub antigravity-cli 1.5.30 (Dec 11–12, 2026)',
+    sourceUrl: 'https://antigravity.google/docs/changelog#rel-hub-2.40.0',
+    groundedBy: 'Official Google Antigravity Changelog v2.40.0 (Dec 11, 2026) + github.com/google-antigravity/antigravity-cli 1.5.30 (2026-12-12T08:02:08Z)',
+    seriesUrl: '/series/antigravity-v2-40-cli-v1-5-30/part-1-what-changed-antigravity-v2-40-cli-1-5-30.html',
+    seriesLabel: '3-Part Series →',
+    labUrl: '/labs/gemini-antigravity-v2-40-cli-studio.html',
+    labLabel: 'Antigravity v2.40 Studio [DEMO] →',
+  },
+  {
     id: 'pulse-designing-better-loops-swarm-coordinator',
     title: 'Google Cloud 1,300-Run Study & Swarm Coordinator: Why Self-Written Tests Fail 73% of Builds and How Cross-Family Guardrails Hit 100% Fault Containment',
     tldr: 'Published December 11, 2026 (21:00 UTC) on Google Cloud Blog alongside the open-source Swarm Coordinator repository: Joe Shirey, Amanda Fitch, Jason Davenport, and Wei Hsia grade 1,300+ autonomous coding runs and 90 FlowBench-100 security simulations across Gemini 4 Argon, Gemini 3.8 Flash, and Claude Opus 5—showing why 20 identical workers caught 0/12 faults and how specialized DAG teams, OCEAN Sentinel councils, Jujutsu snapshots, mutation gates, and OKF memory reached 255/255 (100%).',
@@ -4015,6 +4034,51 @@ export const GEMINI_MODEL_MATRIX = [
 
 export const STUDIO_LAB_BLUEPRINTS = [
   {
+    id: 'lab-gemini-antigravity-v2-40-cli-studio',
+    title: 'Antigravity v2.40.0 & CLI v1.5.30 Governance, Python MCP & Security Studio [SIMULATED DEMO]',
+    badge: 'Dec 11–12, 2026 App + CLI Drop',
+    model: 'gemini-4-argon',
+    href: '/labs/gemini-antigravity-v2-40-cli-studio.html',
+    description:
+      'Interactive workbench modeling Google Antigravity App v2.40.0 (Dec 11, 2026) and CLI v1.5.30 (Dec 12, 2026): simulate POSIX execution-hijacking env-var prefix guards (PATH, LD_*, NODE_OPTIONS, PYTHONPATH), fail-closed browser MCP execute_url enforcement, ctx% auto-compaction ceiling alignment, and the 20,000-token user customization budget with built-in skills exempted.',
+    prompt:
+      'Audit POSIX execution-hijacking env-var rules, verify fail-closed browser MCP execute_url targets, and inspect ctx% auto-compaction ceilings for Antigravity v2.40.0 and CLI 1.5.30.',
+    tsCode: `import { GoogleGenAI } from "@google/genai";
+
+// Enterprise MDM policy & CLI 1.5.30 execution-hijack audit (@google/genai v3.9.0)
+const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
+
+export async function auditCliSecurityPosture(commandLine: string, browserEnabled: boolean) {
+  const interaction = await ai.interactions.create({
+    model: "gemini-4-argon",
+    system_instruction:
+      "Evaluate POSIX command against v1.5.30 execution-hijacking env-var rules and verify browser_enabled MDM parity.",
+    input: JSON.stringify({ commandLine, browserEnabled, cliVersion: "1.5.30", appVersion: "2.40.0" }),
+  });
+
+  return {
+    verdict: interaction.output_text,
+    tokens: interaction.usage?.total_tokens ?? 0,
+  };
+}`,
+    pyCode: `from google import genai
+
+client = genai.Client(http_options={"api_version": "v1beta"})
+
+# Verify Antigravity CLI 1.5.30 ctx% compaction alignment and 20K skill budget
+res = client.interactions.create(
+    model="gemini-4-argon",
+    input="Summarize why exempting built-in skills from the 20,000-token customization budget prevents user skill eviction.",
+)
+print(res.output_text)`,
+    simulatedSteps: [
+      'App v2.40.0 MDM Kill-Switch -> Immediately disables built-in browser/agent & enforces Remote Control/model policies',
+      'Bundled Python MCP Fallback -> Skips Windows Store & macOS CLT stubs to boot official/org Python MCP servers cleanly',
+      'POSIX Env-Var & execute_url Guards -> Denies prefix bypasses on LD_*/PATH/NODE_OPTIONS & canonicalizes browser URLs',
+      'ctx% Ceiling & 20K Budget Exempt -> Aligns statusLine percentages to auto-compaction & frees user skill token room',
+    ],
+  },
+  {
     id: 'lab-gemini-swarm-guardrails-studio',
     title: 'Swarm Coordinator & Multi-Agent Guardrails Studio [SIMULATED DEMO]',
     badge: 'Dec 11, 2026 1,300-Run Study',
@@ -6765,6 +6829,25 @@ video_turn = client.interactions.create(
 ];
 
 export const INITIAL_SHOWCASE_PROJECTS = [
+  {
+    id: 'showcase-gemini-antigravity-v2-40-cli-studio',
+    name: 'Antigravity v2.40.0 & CLI v1.5.30 Governance, Python MCP & Security Studio [SIMULATED DEMO]',
+    creator: 'GeminiPulse Labs (Built with Google Gemini 4 Argon)',
+    provenanceBadge: 'Gemini Labs Original',
+    authorUid: 'system-gemini-4-argon',
+    category: 'Tools & Labs',
+    tagline:
+      'Interactive workbench modeling Antigravity App v2.40.0 and CLI v1.5.30: test POSIX execution-hijacking env-var prefix blocks, fail-closed browser MCP execute_url enforcement, ctx% auto-compaction alignment, and bundled Python MCP runtime fallback.',
+    models: ['gemini-4-argon', 'gemini-4-neon'],
+    architectureHighlight:
+      'Gemini Labs Original (/labs/gemini-antigravity-v2-40-cli-studio.html): [SIMULATED DEMO] Models MDM browser kill-switches, POSIX env-var exact-match guards, ctx% compaction ceilings, and 20K customization budget exemptions.',
+    url: '/labs/gemini-antigravity-v2-40-cli-studio.html',
+    upvotes: 1,
+    verifiedByGemini: true,
+    featured: true,
+    status: 'published',
+    createdAt: '2026-12-12T08:02:08Z',
+  },
   {
     id: 'showcase-gemini-swarm-guardrails-studio',
     name: 'Swarm Coordinator & Multi-Agent Guardrails Studio [SIMULATED DEMO]',

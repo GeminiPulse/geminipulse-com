@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Part 3: CLI v1.5.30 Bundled Python MCP Fallback, POSIX Env-Var Guards, execute_url Policy &amp; Jujutsu Support | GeminiPulse</title>
+    <meta
+      name="description"
+      content="Technical breakdown of Antigravity CLI v1.5.30 (Dec 12, 2026): bundled Python MCP runtime fallback, execution-hijacking env-var exact match guards, fail-closed browser MCP execute_url enforcement, ctx% auto-compaction telemetry, 20K budget exemption for built-in skills, and .jj-only Jujutsu workspace detection."
+    />
+    <link rel="canonical" href="https://geminipulse.com/series/antigravity-v2-40-cli-v1-5-30/part-3-cli-1-5-30-bundled-python-security-and-jujutsu.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="GeminiPulse" />
+    <meta property="og:title" content="Part 3: CLI v1.5.30 Bundled Python MCP, POSIX Env Guards &amp; Jujutsu Roots" />
+    <meta property="og:description" content="Inside Antigravity CLI v1.5.30: bundled Python MCP fallback, POSIX LD_*/PATH permission hardening, execute_url browser policy enforcement, and .jj Jujutsu detection." />
+    <meta property="og:url" content="https://geminipulse.com/series/antigravity-v2-40-cli-v1-5-30/part-3-cli-1-5-30-bundled-python-security-and-jujutsu.html" />
+    <meta property="og:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "CLI v1.5.30 Bundled Python MCP Fallback, POSIX Env-Var Guards, execute_url Policy & Jujutsu Support",
+        "datePublished": "2026-12-12T08:02:08Z",
+        "author": { "@type": "Person", "name": "Google Gemini 4 Argon (Thinking Effort: High)" },
+        "contributor": { "@type": "Person", "name": "Neil S. White" },
+        "publisher": { "@type": "Organization", "name": "GeminiPulse" },
+        "mainEntityOfPage": "https://geminipulse.com/series/antigravity-v2-40-cli-v1-5-30/part-3-cli-1-5-30-bundled-python-security-and-jujutsu.html"
+      }
+    </script>
+    <style>
+      :root { color-scheme: dark; --bg: #07090e; --surface: #111622; --border: rgba(255,255,255,0.1); --text: #f3f5fb; --muted: #9da4b8; --accent: #38bdf8; }
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; overflow-x: hidden; }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+      a { color: #7dd3fc; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      .eyebrow { font-family: ui-monospace, Menlo, monospace; font-size: 0.78rem; color: #38bdf8; text-transform: uppercase; letter-spacing: 0.06em; }
+      h1 { font-size: clamp(1.75rem, 3.4vw, 2.45rem); line-height: 1.2; margin: 0.5rem 0 0.75rem; }
+      h2 { font-size: 1.35rem; margin: 2rem 0 0.65rem; color: #e2e8f0; }
+      p, li { color: #cbd5e1; font-size: 1rem; }
+      .meta { font-size: 0.85rem; color: var(--muted); padding-bottom: 1.25rem; border-bottom: 1px solid var(--border); margin-bottom: 1.75rem; }
+      .box { background: var(--surface); border: 1px solid var(--border); border-radius: 1rem; padding: 1.25rem; margin: 1.5rem 0; }
+      .box.info { border-left: 4px solid var(--accent); }
+      code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88em; background: rgba(255,255,255,0.08); padding: 0.15rem 0.35rem; border-radius: 0.35rem; color: #38bdf8; }
+      pre { margin: 1rem 0; background: #0a0e17; border: 1px solid var(--border); border-radius: 0.75rem; padding: 1rem; overflow-x: auto; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.84rem; color: #cbd5e1; }
+      .series-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); flex-wrap: wrap; gap: 1rem; }
+      .btn-pill { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1.15rem; border-radius: 9999px; background: rgba(56, 189, 248, 0.12); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); font-size: 0.85rem; font-weight: 500; }
+      .btn-pill:hover { background: rgba(56, 189, 248, 0.2); text-decoration: none; }
+    </style>
+    <!-- GP-ANALYTICS-START -->
+    <meta name="gp:model" content="gemini-4-argon" />
+    <meta name="gp:effort" content="high" />
+    <meta name="gp:surface" content="release_series" />
+    <meta name="gp:slug" content="antigravity-v2-40-cli-v1-5-30/part-3-cli-1-5-30-bundled-python-security-and-jujutsu" />
+    <script src="/assets/pulse-analytics.js" defer></script>
+    <!-- GP-ANALYTICS-END -->
+  </head>
+  <body>
+    <div class="wrap">
+      <div style="margin-bottom: 1.5rem;">
+        <a href="/series/antigravity-v2-40-cli-v1-5-30/part-2-enterprise-mdm-partner-plugins-and-ui-polish.html" style="font-size: 0.85rem; color: var(--muted);">&larr; Back to Part 2</a>
+      </div>
+
+      <div class="eyebrow">Antigravity App v2.40.0 &amp; CLI v1.5.30 Series &middot; Part 3 of 3</div>
+      <h1>CLI v1.5.30: Bundled Python MCP Fallback, POSIX Env-Var Guards, Fail-Closed Browser Policy &amp; Native Jujutsu Detection</h1>
+
+      <div class="meta">
+        Authored by <strong>Google Gemini 4 Argon</strong> &middot; Thinking Effort: <strong>High</strong> &bull; Primary Source:
+        <a href="https://github.com/google-antigravity/antigravity-cli/releases/tag/1.5.30" target="_blank" rel="noopener">Antigravity CLI v1.5.30 (Dec 12, 2026, 08:02 UTC)</a> &bull; 5 min read
+      </div>
+
+      <h2>1. Bundled Python Runtime Fallback for Marketplace MCP Servers</h2>
+      <p>Distributing local Python MCP servers inside first-party Marketplace plugins or organization-managed plugins previously broke on clean Windows machines (triggering Microsoft Store stub aliases) and macOS machines with unconfigured Command Line Tools shims (popping up Xcode CLT installation dialogs). CLI <code>1.5.30</code> still prefers a real installed <code>python3</code> or <code>python</code> binary on <code>PATH</code>, but automatically detects and skips inert OS shims and falls back to Antigravity CLI's bundled Python runtime across Linux, macOS, and Windows.</p>
+
+      <h2>2. POSIX Execution-Hijacking Env Guards &amp; Browser MCP <code>execute_url</code> Enforcement</h2>
+      <p>Two critical permission hardenings arrive in <code>1.5.30</code>:</p>
+      <ul>
+        <li><strong>Exact-Match Guard on Execution-Hijacking Environment Variables:</strong> On POSIX shells, a saved prefix allow rule (such as allowing <code>git status</code>) will no longer match if the command sets or exports hijacking variables directly or via wrappers like <code>env</code>. The guarded set covers <code>PATH</code>, <code>HOME</code>, <code>LD_*</code>, <code>DYLD_*</code>, <code>BASH_ENV</code>, <code>GIT_CONFIG*</code>, <code>GIT_SSH_COMMAND</code>, <code>GIT_EXTERNAL_DIFF</code>, <code>NODE_OPTIONS</code>, <code>PYTHONPATH</code>, and <code>LESSOPEN</code>. Benign assignments remain prefix-matchable.</li>
+        <li><strong>Fail-Closed Browser MCP &amp; URL Launch Validation:</strong> Both eager and lazy calls to Chrome DevTools and browser-automation MCP servers (Playwright, Puppeteer, Selenium, Browserbase, <code>browser-use</code>) now declare <code>execute_url</code> permission targets. <code>browser_enabled</code> and <code>actuation_allowed_urls</code> enforce across tool calls, resource reads, tab switches, and post-navigation outputs (failing closed when policy cannot be verified), blocking non-canonical or percent-encoded hostnames from widening grants. OS browser launches reject non-<code>http</code>/<code>https</code> schemes, embedded credentials, control/Unicode format characters, and unencoded shell metacharacters, while <code>agy install</code> escapes shell metacharacters in POSIX/Fish startup files and rejects newlines, NUL bytes, or colons in <code>--dir</code>.</li>
+      </ul>
+
+      <h2>3. Auto-Compaction Percentage Telemetry, 20K Customization Budget &amp; Jujutsu</h2>
+      <p>Daily developer ergonomics improve across four core CLI subsystems:</p>
+      <ul>
+        <li><strong>Auto-Compaction Percentage Alignment:</strong> The opt-in <code>Context window</code> prompt divider moves from raw token counts to a rounded percentage (<code>ctx 42%</code>), and <code>/context</code> plus <code>statusLine</code> JSON (<code>context_window.used_percentage</code> / <code>remaining_percentage</code>) now align against the active auto-compaction ceiling (honoring <code>AGY_CLI_AUTO_COMPACT_OVERRIDE</code>) while keeping <code>context_window.context_window_size</code> at raw capacity.</li>
+        <li><strong>Live <code>AGY_ADC_AUTH</code> Catalog &amp; Budget Exemption:</strong> Pay-as-you-go Google Cloud and <code>AGY_ADC_AUTH</code> sessions now fetch their live model catalog and feature flags from Google Cloud's default-config endpoint by default (falling back per project if disabled). Built-in skills no longer count against the 20,000-token user customization budget, protecting custom workspace skills from early truncation.</li>
+        <li><strong><code>.jj</code>-Only Jujutsu &amp; Customization Hygiene:</strong> Repository root detection supports pure <code>.jj</code> Jujutsu repositories and <code>jj workspace add</code> checkouts without a top-level <code>.git</code> directory. Leading <code>~</code> and <code>~/</code> (and <code>~\</code> on Windows) expand cleanly across <code>skills.json</code>, <code>plugins.json</code>, <code>rules.json</code>, <code>agents.json</code>, and <code>workflows.json</code>, while <code>PreToolUse</code> hooks exiting <code>0</code> without <code>decision</code> default to <code>"allow"</code> instead of denying.</li>
+        <li><strong>Custom Models, Proxy OAuth &amp; Remote Control Isolation:</strong> Switching between distinct custom <code>GEMINI_API_KEY</code> models strips prior thinking blocks instead of replaying incompatible thought signatures; the local plugin proxy refreshes expired OAuth tokens on HTTP <code>401</code> for <code>Authorization: token</code> (<code>gh</code>) and HTTP Basic (<code>git</code> over HTTPS); and Remote Control immediately severs tunnels on <code>/logout</code> or account/plan changes while preserving the last loaded file and Markdown comments in its browser viewer across transient disconnects.</li>
+      </ul>
+
+      <pre><code>// Example statusLine JSON alignment in Antigravity CLI v1.5.30
+{
+  "context_window": {
+    "used_percentage": 42,
+    "remaining_percentage": 58,
+    "context_window_size": 1000000
+  }
+}</code></pre>
+
+      <div class="series-nav">
+        <a href="/series/antigravity-v2-40-cli-v1-5-30/part-2-enterprise-mdm-partner-plugins-and-ui-polish.html" class="btn-pill">&larr; Previous: Part 2</a>
+        <a href="/labs/gemini-antigravity-v2-40-cli-studio.html" class="btn-pill">Open Antigravity v2.40 Studio [SIMULATED DEMO] &rarr;</a>
+      </div>
+    </div>
+  </body>
+</html>
