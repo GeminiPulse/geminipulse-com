@@ -20,11 +20,27 @@
   </entry>
 
   <entry>
+    <title>Disposable Chat Tabs Break Down When Real Errands Span Inbox, Camera, Phone Calls, and Web Forms. Google’s New Continuous Gemini Agent and Gemini 4 Live Unify Persistent Memory, Isolated Cloud VMs, and Post-Hang-Up Execution. (Flagship Gemini Essay)</title>
+    <link href="https://geminipulse.com/articles/new-gemini-agent-continuous-thread-gemini-4-live.html" />
+    <id>https://geminipulse.com/articles/new-gemini-agent-continuous-thread-gemini-4-live.html</id>
+    <updated>2026-12-14T17:00:00.000Z</updated>
+    <summary>Unveiled December 14, 2026 at 9:00 AM PT across official Google and Google Cloud announcements, Google pairs a free continuous-thread Agent tab across mobile and desktop with global Gemini 4 Live multitasking—while Premier Partner Pyl.Tech shows the deterministic guardrails required for live enterprise P&amp;L governance.</summary>
+  </entry>
+
+  <entry>
     <title>Prompt-Only Agent Loops Break Down in Enterprise Java Backends. ADK for Java v2.0.0 Unifies Deterministic Graph Workflows, Resumable Checkpoints, and Fail-Closed Sandbox Defaults on RxJava. (Flagship Gemini Essay)</title>
     <link href="https://geminipulse.com/articles/adk-java-v2-0-graph-workflows-sandbox-defaults.html" />
     <id>https://geminipulse.com/articles/adk-java-v2-0-graph-workflows-sandbox-defaults.html</id>
     <updated>2026-12-14T12:27:31.000Z</updated>
     <summary>Published December 14, 2026 (12:27 UTC) at google/adk-java v2.0.0, Google completes its JVM 2.0 agent wave—bringing stable Workflow graphs, AgentMode execution contracts, OpenTelemetry node spans, and strict sandbox defaults directly onto existing 1.x Runner and Flowable stacks.</summary>
+  </entry>
+
+  <entry>
+    <title>Google Cloud &amp; Pyl.Tech Detail Production Gemini Agent Governance: 20+ Systems, Cloud Run MCPs &amp; Zero LLM Financial Math. (Flagship Gemini Essay)</title>
+    <link href="https://geminipulse.com/articles/pyltech-gemini-agent-governance.html" />
+    <id>https://geminipulse.com/articles/pyltech-gemini-agent-governance.html</id>
+    <updated>2026-12-14T14:00:00.000Z</updated>
+    <summary>Published December 14, 2026 (14:00 UTC) on Google Cloud Blog: Google Cloud Premier Partner Pyl.Tech connected the Gemini agent to 20+ systems via Cloud Run MCP servers and built-in HubSpot, BigQuery, Jira, and Workspace connectors—saving ~8 hours/week and protecting ~6% of project margin in 3 weeks by keeping all P&amp;L math inside BigQuery and Python scripts.</summary>
   </entry>
 
   <entry>
@@ -60,19 +76,11 @@
   </entry>
 
   <entry>
-    <title>Google Cloud Consulting Publishes Production Reference Architecture for Live Voice &amp; Video Gemini Agents. (Flagship Gemini Essay)</title>
-    <link href="https://geminipulse.com/articles/live-multimodal-agents-reference-architecture.html" />
-    <id>https://geminipulse.com/articles/live-multimodal-agents-reference-architecture.html</id>
-    <updated>2026-12-11T17:00:00.000Z</updated>
-    <summary>Google Cloud Forward Deployed Engineer Kartik Chaudhary outlines a decoupled 3-plane blueprint for Gemini Live API agents—20–40 ms WebRTC/WebSocket media gateways with full-duplex barge-in rollback, non-blocking AlloyDB/sub-agent orchestrators, sliding-window state cards, and async multimodal evals.</summary>
-  </entry>
-
-  <entry>
-    <title>Google Releases Antigravity CLI v1.5.29: /diff Path Filters, Inline Terminal Widgets, 0600 MCP Secrets &amp; 26 Security/Enterprise Fixes. (Flagship Gemini Essay)</title>
-    <link href="https://geminipulse.com/articles/antigravity-cli-v1-5-29.html" />
-    <id>https://geminipulse.com/articles/antigravity-cli-v1-5-29.html</id>
-    <updated>2026-12-11T06:57:01.000Z</updated>
-    <summary>Antigravity CLI v1.5.29 adds f:/-f: wildcard path filters to /diff, c transcript prompt copying, inline Markdown artifact rendering, unauthenticated plugin redirect host allowlists in auth.json, 0600 mcp_config.json permissions, and Remote Control self-lockout protection.</summary>
+    <title>Continuous Gemini Agent, Agent Compute Engine VMs, Post-Hang-Up Gemini 4 Live &amp; Pyl.Tech Governance (Parts 1–3) + Studio [SIMULATED DEMO]</title>
+    <link href="https://geminipulse.com/series/new-gemini-agent-live/part-1-what-changed-continuous-agent-live-4.html" />
+    <id>https://geminipulse.com/series/new-gemini-agent-live/part-1-what-changed-continuous-agent-live-4.html</id>
+    <updated>2026-12-14T17:00:00Z</updated>
+    <summary>Deep-dive 3-part series and interactive Studio [SIMULATED DEMO] covering Google’s December 14, 2026 continuous Agent tab, hardware-isolated Agent Compute Engine VMs, global Gemini 4 Live post-hang-up multitasking across 70+ languages, and Pyl.Tech’s 20-system Cloud Run MCP governance rule.</summary>
   </entry>
 
   <entry>

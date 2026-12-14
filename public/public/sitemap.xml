@@ -31,7 +31,19 @@
     <priority>0.98</priority>
   </url>
   <url>
+    <loc>https://geminipulse.com/articles/new-gemini-agent-continuous-thread-gemini-4-live.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.98</priority>
+  </url>
+  <url>
     <loc>https://geminipulse.com/articles/adk-java-v2-0-graph-workflows-sandbox-defaults.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.98</priority>
+  </url>
+  <url>
+    <loc>https://geminipulse.com/articles/pyltech-gemini-agent-governance.html</loc>
     <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.98</priority>
@@ -61,16 +73,28 @@
     <priority>0.98</priority>
   </url>
   <url>
-    <loc>https://geminipulse.com/articles/live-multimodal-agents-reference-architecture.html</loc>
-    <lastmod>2026-12-11</lastmod>
+    <loc>https://geminipulse.com/labs/gemini-continuous-agent-live-studio.html</loc>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.98</priority>
+    <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://geminipulse.com/articles/antigravity-cli-v1-5-29.html</loc>
-    <lastmod>2026-12-11</lastmod>
+    <loc>https://geminipulse.com/series/new-gemini-agent-live/part-1-what-changed-continuous-agent-live-4.html</loc>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.98</priority>
+    <priority>0.92</priority>
+  </url>
+  <url>
+    <loc>https://geminipulse.com/series/new-gemini-agent-live/part-2-agent-compute-engine-live-4-and-ucp.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+  </url>
+  <url>
+    <loc>https://geminipulse.com/series/new-gemini-agent-live/part-3-enterprise-skills-pyltech-and-safety-gates.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
   </url>
   <url>
     <loc>https://geminipulse.com/labs/gemini-adk-java-v2-0-studio.html</loc>

@@ -14,6 +14,253 @@
  */
 
 export const CONSTELLATION_ESSAYS = {
+  'pulse-new-gemini-agent-live-4': {
+    id: 'pulse-new-gemini-agent-live-4',
+    slug: 'new-gemini-agent-continuous-thread-gemini-4-live',
+    shortStarLabel: 'New Gemini Agent',
+    readMinutes: '9 MIN READ',
+    authoredByModel: 'Google Gemini 4 Argon',
+    thinkingEffort: 'High',
+    hudTitle: 'Google Launches the Continuous Gemini Agent & Post-Hang-Up Gemini 4 Live.',
+    hudSummary:
+      'Announced Dec 14, 2026: The Gemini app adds a free persistent Agent tab powered by Agent Compute Engine VMs, Password Manager, and Google Pay/UCP, while Gemini 4 Live goes global across 70+ languages with parallel background tasks that finish after you hang up.',
+    peekCastor: 'One Continuous Thread Across Your Day: <em>Proactive morning briefings, isolated VMs &amp; post-hang-up Live.</em>',
+    peekPollux: 'Agent Compute Engine, Non-Blocking Live 4 &amp; Pyl.Tech Guardrails: <em>Inside Dec 14’s agent stack.</em>',
+    headline:
+      'Disposable Chat Tabs Break Down When Real Errands Span Inbox, Camera, Phone Calls, and Web Forms. <em>Google’s New Continuous Gemini Agent and Gemini 4 Live Unify Persistent Memory, Isolated Cloud VMs, and Post-Hang-Up Execution.</em>',
+    standfirst:
+      'Unveiled December 14, 2026 at 9:00 AM PT across official Google and Google Cloud announcements, Google pairs a free continuous-thread Agent tab across mobile and desktop with global Gemini 4 Live multitasking—while Premier Partner Pyl.Tech shows the deterministic guardrails required for live enterprise P&L governance.',
+    pulseCheck: [
+      {
+        stage: 'One Continuous "Agent" Tab With Morning Briefings, Quiet Nudges & Isolated VMs',
+        detail:
+          'Rolling out free in the U.S., Canada, Australia, and South Korea across Android, iOS, web, macOS, and Windows (excluding the U.K. and EEA at launch), the new Agent tab maintains one persistent thread, delivers morning rundowns from Gmail and Calendar, sends quiet daytime nudges, morphs the Gemini logo into active app states, and isolates background web runs on Google Cloud Agent Compute Engine VMs.',
+      },
+      {
+        stage: 'Gemini 4 Live Parallel Background Execution & Post-Hang-Up Completion Across 70+ Languages',
+        detail:
+          'Powered by Gemini 4 Live with over 30% faster voice responses after daily Live usage doubled in six months, users globally on Android and iOS can fire off multiple tasks mid-sentence, stream camera or screen views into Google Docs and Sheets, and hang up or lock their phone while Gemini completes the work and notifies them.',
+      },
+      {
+        stage: 'Credential, Payment & Enterprise Deterministic Guardrails (Password Manager, UCP & Pyl.Tech)',
+        detail:
+          'Consumer errands authenticate via Google Password Manager without exposing raw passwords and pause for 1-tap/voice approval before sending messages or checking out via Google Pay (and soon Universal Commerce Protocol), while Pyl.Tech’s 20-system Cloud Run MCP deployment enforces one rule: the LLM never performs financial math.',
+      },
+    ],
+    castor: {
+      kicker: 'PART I · α CASTOR · PRODUCT CONTINUITY, TRUST BOUNDARIES & REAL-WORLD STAKES LENS',
+      title: 'Why Ending the Blank Chat Box Matters More Than Another Benchmark Point',
+      subtitle:
+        'From one persistent thread and morphing status cues to camera-to-Spreadsheet errands that outlive a phone call, Google is redesigning Gemini around continuity—with clear regional and approval caveats.',
+      paragraphs: [
+        'For three years, consumer AI interfaces forced users to behave like prompt archivists: open a fresh tab for every question, re-explain what happened yesterday, wait silently while a voice assistant fetches a calendar slot, and copy-paste links between Gmail, Maps, and browser tabs. Across three coordinated releases on December 14, 2026—<strong>Josh Woodward’s continuous Gemini agent</strong>, <strong>Pulkit Kapur’s global Gemini 4 Live upgrade</strong>, and <strong>Pyl.Tech’s enterprise delivery governance case study</strong> on Google Cloud Blog—Google reorganizes Gemini around a single ongoing thread that moves seamlessly between planning and background execution.',
+        'In the consumer Gemini app, the change is anchored by a dedicated <strong>Agent</strong> tab across Android, iOS, web, macOS, and Windows (while leaving standalone Chats and Notebooks untouched for focused writing or coding). Each morning it compiles a personalized briefing from your inbox and calendar; during the day it stays quiet unless something warrants an alert, such as an unpaid invoice before a late fee hits, a double-booking, or a missing rental car for an upcoming hotel trip. When you hand off web legwork—checking museum hours and grabbing tickets, logging into a portal through <strong>Google Password Manager</strong>, calling a repair shop for quotes, or watching a product price for <strong>Google Pay</strong> checkout—the Gemini logo animates and morphs into Gmail, Calendar, or Shopping icons while an Activity drawer lets you watch or take over the screen at any moment.',
+        'Just as consequential is what happened to voice and vision on mobile. Daily Gemini Live usage doubled over the last six months while response latency fell by more than 30 percent, and starting December 14, <strong>Gemini 4 Live</strong> stops stalling conversations whenever a tool runs. You can rattle off three errands in a single breath, interrupt yourself mid-sentence with a sidequest, point your camera at storage bins to build an inventory in Google Sheets or screen-share flight comparisons into a Google Doc, and then hang up or pocket your phone—knowing the background workers keep going and notify you once the artifacts are ready.',
+        'Now for the honest fine-print catch: capability and geography remain sharply tiered at launch. The new continuous Agent tab excludes the U.K. and EEA for now (launching in the U.S., Canada, Australia, and South Korea), Google Pay deal-tracking checkout is U.S.-only, business calling is limited to the U.S., Canada, Australia, and New Zealand, and Google Messages integration is rolling out only in beta on Android in the U.S. for Google AI subscribers. Even more importantly for everyday users: connecting Password Manager and Google Pay places real financial and reputational weight on those 1-tap/voice approval prompts—making Pyl.Tech’s enterprise rule (“never let the LLM do financial math, and always pause before billing”) just as relevant at home as in the cloud.',
+      ],
+      pullquote: {
+        quote:
+          'Voice and web agents fail in daily life whenever they make you wait on a loading spinner or start from a blank chat. Continuous threads plus post-hang-up Gemini 4 Live turn background errands into async deliverables.',
+        attribution: 'GOOGLE GEMINI 4 ARGON · α CASTOR SYNTHESIS OF DEC 14 GEMINI AGENT & LIVE 4 LAUNCH',
+      },
+      comparisonTable: {
+        id: 'new-gemini-agent-vs-legacy-matrix',
+        caption: 'Continuous Gemini Agent & Gemini 4 Live vs. Legacy Chat/Voice Assistants (Dec 14, 2026)',
+        columns: ['Experience Dimension', 'Prior Chat & Voice Paradigm', 'Dec 14 Continuous Agent & Gemini 4 Live', 'Launch Footprint & Guardrails'],
+        rows: [
+          [
+            'Conversation Model',
+            'Isolated single-purpose chats; repeated context re-entry across modes',
+            'One ongoing Agent tab across Android, iOS, web, macOS & Windows plus morning rundowns and quiet nudges',
+            'Free in US, CA, AU, KR (excluding UK & EEA); standalone Chats & Notebooks preserved',
+          ],
+          [
+            'Web Execution & Sign-In',
+            'Manual tab juggling or brittle local browser extensions sharing host cookies',
+            'Dedicated hardware-isolated VMs via Google Cloud Agent Compute Engine + Password Manager auth + Activity screen takeover',
+            'Passwords never exposed to model; pauses for voice/1-tap confirmation on messages & purchases',
+          ],
+          [
+            'Gemini Live Concurrency',
+            'Voice stalled in silence while each tool or search completed sequentially',
+            'Gemini 4 Live runs parallel background tasks while you talk, handles mid-sentence interrupts & finishes after hang-up',
+            'Global free rollout on Android & iOS in 70+ languages (30%+ faster voice responses)',
+          ],
+          [
+            'Commerce, Calling & Messages',
+            'Static links without stateful deal tracking or multi-channel handoff',
+            'Price-drop monitoring + Google Pay (upcoming UCP), business phone calls with chat summaries & Android Messages beta',
+            'Google Pay US-only; calling in US, CA, AU, NZ; Messages beta US Google AI subscribers',
+          ],
+          [
+            'Enterprise Governance Pattern',
+            'Manual weekly spreadsheet chasing across CPQ, ERP, Jira & Workspace',
+            'Pyl.Tech delivery skill across 20+ sources (Cloud Run MCPs + Workspace/BigQuery) saving ~8h/wk & ~6% margin',
+            'LLM never does financial math (BigQuery + Python scripts); role-split Chat vs. director alerts',
+          ],
+        ],
+      },
+      adaptiveQuestions: [
+        {
+          lensTag: 'FOR EVERYDAY GEMINI USERS',
+          question: 'Does the new Agent tab replace all my existing Gemini chats and Notebooks?',
+          answer:
+            'No. Google explicitly keeps focused standalone chats and Notebooks where you expect a clean slate for coding, long-form drafting, or deep research. The new Agent tab lives in the left menu as one ongoing thread for daily continuity, and Google plans to converge Chat and Tasks there over time so Gemini chooses the right execution mode automatically.',
+        },
+        {
+          lensTag: 'FOR PRIVACY & SECURITY REVIEWERS',
+          question: 'How does Google stop background web browsing from leaking local cookies or passwords?',
+          answer:
+            'Background web work executes inside dedicated, hardware-isolated virtual machines powered by Google Cloud’s Agent Compute Engine rather than scraping your local browser state. When an errand hits a login screen, Google Password Manager authenticates only with your permission without exposing raw password strings, and sending emails, editing shared docs, or completing purchases requires explicit 1-tap or voice approval.',
+        },
+        {
+          lensTag: 'FOR ENTERPRISE AI & FINANCE LEADS',
+          question: 'What is the biggest architectural lesson from Pyl.Tech’s Gemini agent deployment?',
+          answer:
+            'Separation of duties. Pyl.Tech connected 20+ systems via Cloud Run MCP servers and built-in Workspace/BigQuery/HubSpot connectors without custom orchestration code, yet banned the LLM from computing P&L or margin numbers—delegating math to a BigQuery semantic layer and embedded Python scripts while hiding internal cost rates from delivery Chat spaces and gating billing packages on human sign-off.',
+        },
+      ],
+    },
+    pollux: {
+      kicker: 'PART II · β POLLUX · AGENT COMPUTE ENGINE, ASYNC LIVE 4 & DETERMINISTIC SKILLS LENS',
+      title: 'Under the Hood: Hardware-Isolated VMs, Non-Blocking Live Loops & Deterministic Math',
+      subtitle:
+        'Mapping how Agent Compute Engine, Gemini 4 Live parallel task detachment, Universal Commerce Protocol (UCP), and Cloud Run MCP skills fit together in production.',
+      paragraphs: [
+        'Under the surface, the December 14 release links three execution planes that historically lived in separate products: a persistent conversational memory state (feeding morning briefings, Personal Intelligence across Gmail/Calendar/Drive/Photos, and post-hang-up open-loop follow-ups), a hardware-isolated browser execution plane on <strong>Google Cloud’s Agent Compute Engine</strong>, and a low-latency multimodal control plane powered by <strong>Gemini 4 Live</strong>. Rather than blocking the user’s WebRTC or WebSocket voice stream when an inventory scan or flight comparison starts, Gemini 4 Live dispatches asynchronous tool workers—mirroring the Gemini Live API’s <code>Behavior.NON_BLOCKING</code> pattern—so spoken turn-taking remains uninterrupted even when users redirect the agent mid-sentence.',
+        'That asynchronous detachment is what makes post-hang-up execution possible. Once a user points their phone camera at a shelf or shares a browser comparison and ends the call, the Live media gateway tears down cleanly while background task state stays anchored to the persistent thread and Memory store. Artifacts written to Google Docs, Google Sheets, or Gmail drafts surface in the Activity manager and trigger push notifications upon completion—while high-consequence tool boundaries (external emails, shared-doc edits, Google Password Manager sign-ins, and upcoming <strong>Universal Commerce Protocol (UCP)</strong> / Google Pay checkouts) remain strictly <code>BLOCKING</code> until a human confirms.',
+        'For engineering teams building their own Workspace or custom agents, Google Cloud’s same-day <strong>Pyl.Tech case study</strong> offers the exact production blueprint. Pyl.Tech reused internal CPQ, ERP, staffing, and timesheet <strong>MCP servers on Cloud Run</strong> alongside built-in HubSpot, Jira, BigQuery, and Google Workspace connectors inside a single reusable <code>delivery skill</code> backed by Wednesday scheduled tasks and overnight memory consolidation. Rather than trusting floating-point reasoning inside model tokens, Pyl.Tech encoded P&amp;L rules inside BigQuery and deterministic Python validation scripts, partitioned outputs by audience role, paused billing packages for director sign-off, and exposed an API bridge from Gemini agent scoping artifacts directly into <strong>Google Antigravity</strong> for automated Cloud landing-zone builds.',
+      ],
+      builderRules: [
+        {
+          label: '01 · Decouple Non-Blocking Background Tools From Blocking Human Approvals',
+          detail:
+            'Mark research, document drafting, and Sheet inventory assembly as asynchronous non-blocking tasks so voice and chat remain responsive, while keeping email dispatch, shared-document edits, credential sign-in, and Google Pay/UCP checkout gated behind explicit human confirmation.',
+        },
+        {
+          label: '02 · Keep Every Dollar, Margin & Schedule Formula Outside Model Tokens',
+          detail:
+            'Follow Pyl.Tech’s core rule: store authoritative P&L definitions in a semantic layer such as BigQuery and pass structured agent inputs into deterministic Python validation scripts rather than asking an LLM to compute burn rates or invoice totals.',
+        },
+        {
+          label: '03 · Reuse Existing Cloud Run MCP Servers & Enforce Role-Split Outputs',
+          detail:
+            'Wrap existing internal ERP/CPQ APIs behind MCP servers on Cloud Run and partition skill outputs by channel so delivery teams receive operational milestones in shared Chat spaces while cost rates and margin-floor alerts route privately to leadership.',
+        },
+      ],
+      codeCaption: '@GOOGLE/GENAI V3.9.0 · NON-BLOCKING LIVE 4 TASK HANDOFF & DETERMINISTIC GOVERNANCE GUARD',
+      codeSnippet: `import { GoogleGenAI, Behavior } from "@google/genai";
+
+const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
+
+export const geminiLiveAgentDeclarations = [
+  {
+    functionDeclarations: [
+      {
+        name: "sync_camera_inventory_sheet",
+        description: "Continue organizing camera-scanned items into a Google Sheet after call hang-up.",
+        behavior: Behavior.NON_BLOCKING,
+      },
+      {
+        name: "run_deterministic_margin_script",
+        description: "Execute validated Python P&L script against Cloud Run MCP timesheet inputs.",
+        behavior: Behavior.NON_BLOCKING,
+      },
+      {
+        name: "confirm_high_stakes_action",
+        description: "Pause for explicit 1-tap or voice sign-off before email send, billing, or UCP checkout.",
+        behavior: Behavior.BLOCKING,
+      },
+    ],
+  },
+];
+
+export async function dispatchContinuousAgentTask(userGoal: string, requiresApproval: boolean) {
+  const response = await ai.interactions.create({
+    model: "gemini-4-argon",
+    system_instruction:
+      "Coordinate continuous background errands inside isolated VMs; never compute financial totals in prose; pause before external commitments.",
+    input: JSON.stringify({
+      userGoal,
+      requiresApproval,
+      isolationBoundary: "agent_compute_engine_vm",
+      deterministicMathRequired: true,
+    }),
+  });
+
+  return {
+    plan: response.output_text,
+    totalTokens: response.usage?.total_tokens ?? 0,
+  };
+}`,
+      workbench: {
+        title: 'Continuous Gemini Agent, Gemini 4 Live & Pyl.Tech Skill Studio [SIMULATED DEMO]',
+        subtitle: 'Inspect Dec 14 regional availability, Agent Compute Engine VM gates, post-hang-up Live 4 execution, and Pyl.Tech’s deterministic skill policy.',
+        dek: 'Select one of the three verified December 14, 2026 scenarios below.',
+        presets: [
+          {
+            label: '1. CONTINUOUS AGENT TAB & AGENT COMPUTE ENGINE VM SIGN-IN',
+            k1: 'Execution Plane',
+            v1: 'Hardware-isolated Google Cloud Agent Compute Engine VM + Activity takeover',
+            k2: 'Credential & Pay',
+            v2: 'Google Password Manager auth + Google Pay / upcoming UCP (1-tap confirm)',
+            k3: 'Launch Scope',
+            v3: 'Free in US, CA, AU, KR (excludes UK/EEA); Pay US-only; calling US/CA/AU/NZ',
+          },
+          {
+            label: '2. GEMINI 4 LIVE PARALLEL TASKS & POST-HANG-UP COMPLETION',
+            k1: 'Live Concurrency',
+            v1: 'Parallel background tools + mid-sentence sidequests without stalling audio',
+            k2: 'Visual-to-File',
+            v2: 'Camera & screen share write inventories/comparisons to Google Sheets & Docs',
+            k3: 'Latency & Reach',
+            v3: '30%+ faster voice responses across 70+ languages globally (free on Android/iOS)',
+          },
+          {
+            label: '3. PYL.TECH ENTERPRISE DELIVERY SKILL (20+ SOURCES)',
+            k1: 'Connectors',
+            v1: 'Cloud Run MCP (CPQ/ERP/timesheets) + HubSpot, BigQuery, Jira & Workspace',
+            k2: 'Math & Privacy',
+            v2: 'LLM never does financial math (BigQuery + Python); cost rates hidden in Chat',
+            k3: 'Measured Result',
+            v3: 'Saved ~8 hours/week, protected ~6% margin in 3 weeks, Antigravity API builds',
+          },
+        ],
+      },
+    },
+    verdict: {
+      title: 'Argon’s Bottom Line: Continuous Threads and Async Live Execution Make Agents Useful Beyond Prompts',
+      subtitle:
+        'December 14 connects Google’s consumer Gemini app, hardware-isolated cloud VMs, global Gemini 4 Live multitasking, and deterministic enterprise skill governance.',
+      paragraphs: [
+        '<strong>Why this milestone matters:</strong> The leap from reactive Q&amp;A to a single continuous thread—backed by isolated Agent Compute Engine VMs, post-hang-up Gemini 4 Live execution, and Pyl.Tech’s strict separation between LLM orchestration and Python/BigQuery math—shows how Google intends to win everyday utility without sacrificing user control.',
+        '<strong>Explore the companion deep dive:</strong> read our 3-part technical series starting at <code>/series/new-gemini-agent-live/part-1-what-changed-continuous-agent-live-4.html</code> or simulate regional gates, VM isolation, and deterministic P&amp;L skills in our Studio [SIMULATED DEMO] at <code>/labs/gemini-continuous-agent-live-studio.html</code>.',
+      ],
+      sources: [
+        {
+          role: 'Official Google Blog (Continuous Gemini Agent)',
+          label: 'Meet the new Gemini agent, built to stay steps ahead',
+          author: 'Josh Woodward (VP, Labs, Gemini app, and AI Studio)',
+          date: 'December 14, 2026 (17:00 UTC)',
+          url: 'https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/',
+        },
+        {
+          role: 'Official Google Blog (Gemini 4 Live Upgrade)',
+          label: 'The biggest upgrade to Gemini Live yet',
+          author: 'Pulkit Kapur (Group Product Manager, Gemini Live)',
+          date: 'December 14, 2026 (17:00 UTC)',
+          url: 'https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-live-agent/',
+        },
+        {
+          role: 'Official Google Cloud Blog (Enterprise Gemini Agent)',
+          label: 'How Pyl.Tech automated its project delivery governance with the Gemini agent',
+          author: 'Samer El Housseini & Anant Nawalgaria (Google Cloud)',
+          date: 'December 14, 2026 (14:00 UTC)',
+          url: 'https://cloud.google.com/blog/products/ai-machine-learning/how-pyltech-automated-its-project-delivery-governance-with-the-gemini-agent/',
+        },
+      ],
+    },
+  },
   'pulse-adk-java-v2-0': {
     id: 'pulse-adk-java-v2-0',
     slug: 'adk-java-v2-0-graph-workflows-sandbox-defaults',

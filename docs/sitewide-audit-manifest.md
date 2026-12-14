@@ -1,7 +1,7 @@
 # GeminiPulse.com — Sitewide Automated Audit Manifest (`docs/sitewide-audit-manifest.md`)
 
-- **Generated:** `2026-12-11T13:53:54.572Z`
-- **Routes & States Crawled:** **442** (Desktop `1440x900` + Mobile `390x844`, Headless Chrome CDP)
+- **Generated:** `2026-12-14T17:51:48.503Z`
+- **Routes & States Crawled:** **467** (Desktop `1440x900` + Mobile `390x844`, Headless Chrome CDP)
 - **P0 Runtime Crashes / Blank Screens / Broken Inquiry Modal:** **0**
 - **P1 Broken Internal Links / Images / Sitemap / Feed URLs:** **0**
 - **P1 Routes Missing GA4 + Provenance Telemetry (`G-1BWMQWZJQ5`):** **0**
@@ -17,12 +17,12 @@
 | **Root 3D Constellation** | 2 |
 | **Developer Workbench SPA** | 2 |
 | **Tri-Model Arena (/arena/*)** | 11 |
-| **Flagship Essays (/articles/*)** | 130 |
+| **Flagship Essays (/articles/*)** | 139 |
 | **Static & Brand Pages** | 5 |
 | **Public Changelog** | 1 |
-| **Interactive Developer Labs (/labs/*)** | 63 |
+| **Interactive Developer Labs (/labs/*)** | 67 |
 | **Prototype Archive (/prototypes/*)** | 23 |
-| **Deep-Dive Series (/series/*)** | 205 |
+| **Deep-Dive Series (/series/*)** | 217 |
 
 ## 2. P0 Runtime Crashes, Blank Renders & Critical Flow Checks
 

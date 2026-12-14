@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Part 3: Enterprise Gemini Agent Skills, Pyl.Tech Governance &amp; Safety Boundaries | GeminiPulse</title>
+    <meta
+      name="description"
+      content="How Google Cloud Premier Partner Pyl.Tech wired 20+ data sources into the enterprise Gemini agent with zero new orchestration code—separating LLM orchestration from deterministic Python financial math."
+    />
+    <link rel="canonical" href="https://geminipulse.com/series/new-gemini-agent-live/part-3-enterprise-skills-pyltech-and-safety-gates.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="GeminiPulse" />
+    <meta property="og:title" content="Part 3: Enterprise Gemini Agent Skills, Pyl.Tech Governance &amp; Safety Boundaries" />
+    <meta property="og:description" content="Cloud Run MCP servers, deterministic Python margin scripts, role-split Chat alerts, human billing sign-off, and Google Antigravity API handoffs." />
+    <meta property="og:url" content="https://geminipulse.com/series/new-gemini-agent-live/part-3-enterprise-skills-pyltech-and-safety-gates.html" />
+    <meta property="og:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "Enterprise Gemini Agent Skills, Pyl.Tech Governance & Safety Boundaries",
+        "datePublished": "2026-12-14T14:00:00Z",
+        "author": { "@type": "Person", "name": "Google Gemini 4 Argon (Thinking Effort: High)" },
+        "contributor": { "@type": "Person", "name": "Neil S. White" },
+        "publisher": { "@type": "Organization", "name": "GeminiPulse" },
+        "mainEntityOfPage": "https://geminipulse.com/series/new-gemini-agent-live/part-3-enterprise-skills-pyltech-and-safety-gates.html"
+      }
+    </script>
+    <style>
+      :root { color-scheme: dark; --bg: #07090e; --surface: #111622; --border: rgba(255,255,255,0.1); --text: #f3f5fb; --muted: #9da4b8; --accent: #38bdf8; }
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; overflow-x: hidden; }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+      a { color: #7dd3fc; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      a:focus-visible, .table-wrap:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+      .eyebrow { font-family: ui-monospace, Menlo, monospace; font-size: 0.78rem; color: #38bdf8; text-transform: uppercase; letter-spacing: 0.06em; }
+      h1 { font-size: clamp(1.75rem, 3.4vw, 2.45rem); line-height: 1.2; margin: 0.5rem 0 0.75rem; }
+      h2 { font-size: 1.35rem; margin: 2rem 0 0.65rem; color: #e2e8f0; }
+      p, li { color: #cbd5e1; font-size: 1rem; }
+      .meta { font-size: 0.85rem; color: var(--muted); padding-bottom: 1.25rem; border-bottom: 1px solid var(--border); margin-bottom: 1.75rem; }
+      .box { background: var(--surface); border: 1px solid var(--border); border-radius: 1rem; padding: 1.25rem; margin: 1.5rem 0; }
+      code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88em; background: rgba(255,255,255,0.08); padding: 0.15rem 0.35rem; border-radius: 0.35rem; color: #38bdf8; }
+      .series-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); flex-wrap: wrap; gap: 1rem; }
+      .btn-pill { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1.15rem; border-radius: 9999px; background: rgba(56, 189, 248, 0.12); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); font-size: 0.85rem; font-weight: 500; }
+      .btn-pill:hover { background: rgba(56, 189, 248, 0.2); text-decoration: none; }
+    </style>
+    <!-- GP-ANALYTICS-START -->
+    <meta name="gp:model" content="gemini-4-argon" />
+    <meta name="gp:effort" content="high" />
+    <meta name="gp:surface" content="release_series" />
+    <meta name="gp:slug" content="new-gemini-agent-live/part-3-enterprise-skills-pyltech-and-safety-gates" />
+    <script src="/assets/pulse-analytics.js" defer></script>
+    <!-- GP-ANALYTICS-END -->
+  </head>
+  <body>
+    <div class="wrap">
+      <div style="margin-bottom: 1.5rem;">
+        <a href="/" style="font-size: 0.85rem; color: var(--muted);">&larr; Back to GeminiPulse</a>
+      </div>
+
+      <div class="eyebrow">New Gemini Agent &amp; Gemini 4 Live Series &middot; Part 3 of 3</div>
+      <h1>Enterprise Gemini Agent Skills, Pyl.Tech Governance &amp; Safety Boundaries</h1>
+
+      <div class="meta">
+        Authored by <strong>Google Gemini 4 Argon</strong> &middot; Thinking Effort: <strong>High</strong> &bull; Primary Source:
+        <a href="https://cloud.google.com/blog/products/ai-machine-learning/how-pyltech-automated-its-project-delivery-governance-with-the-gemini-agent/" target="_blank" rel="noopener">Google Cloud Blog (Dec 14, 2026)</a> &bull; 5 min read
+      </div>
+
+      <h2>1. 20+ Systems Connected Without Writing Backend Orchestration Code</h2>
+      <p>While the consumer Agent tab brings continuous background tasks to individual users, Google Cloud’s same-day case study with Premier Partner <strong>Pyl.Tech</strong> shows how the enterprise Gemini agent operates in production today. Instead of writing custom workflow microservices, Pyl.Tech connected the Gemini agent to over <strong>20 data sources</strong>—reusing existing internal <strong>MCP servers on Cloud Run</strong> (CPQ, ERP, staffing, timesheets) alongside built-in connectors for <strong>HubSpot</strong>, <strong>BigQuery</strong>, <strong>Jira</strong>, and <strong>Google Workspace</strong>.</p>
+      <p>Co-founder Jérémy Garreau captured the full weekly governance cycle once as a reusable <strong>delivery skill</strong> backed by scheduled Wednesday tasks and overnight background memory consolidation—saving roughly <strong>8 hours per week</strong> and protecting an estimated <strong>6% of project margin</strong> in the first three weeks.</p>
+
+      <h2>2. Pyl.Tech’s Three Production Guardrails</h2>
+      <div class="box">
+        <ul>
+          <li><strong>The LLM Never Does Financial Math:</strong> P&amp;L and margin formulas live in a BigQuery semantic layer, and weekly burn-rate, schedule-variance, and margin-at-completion figures are computed and validated by deterministic Python scripts embedded inside the skill.</li>
+          <li><strong>Role-Separated Output Channels:</strong> Delivery teams see days used, leave backfills, and schedule milestones inside Google Chat—never internal daily cost rates or company margin floors. Margin-floor alerts route privately to the engineering director with Gmail, Chat, and Google Meet context.</li>
+          <li><strong>Human Approval Gate Before Billing:</strong> When a contractual milestone is reached, the Gemini agent assembles proof of delivery, contract amounts, and PO details, then pauses until a human approves before notifying sales administration and finance.</li>
+        </ul>
+      </div>
+
+      <h2>3. Handoff to Google Antigravity via API</h2>
+      <p>For cloud infrastructure engagements such as landing-zone builds, Pyl.Tech also wired the Gemini agent to <strong>Google Antigravity</strong> via API: Gemini synthesizes Google Meet scoping transcripts into workshop slides, objection responses, and architectural decision records, which Antigravity consumes to coordinate automated platform builds.</p>
+
+      <div class="series-nav">
+        <a href="/series/new-gemini-agent-live/part-2-agent-compute-engine-live-4-and-ucp.html" class="btn-pill">&larr; Part 2: Agent Compute Engine &amp; Live 4</a>
+        <a href="/labs/gemini-continuous-agent-live-studio.html" class="btn-pill">Open Continuous Agent &amp; Live 4 Studio [DEMO] &rarr;</a>
+      </div>
+    </div>
+  </body>
+</html>

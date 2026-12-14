@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Part 2: Inside Agent Compute Engine VMs, Gemini 4 Live Concurrency &amp; UCP Checkout | GeminiPulse</title>
+    <meta
+      name="description"
+      content="Architectural breakdown of Google Cloud Agent Compute Engine isolated web VMs, Personal Intelligence with Google Password Manager, Universal Commerce Protocol (UCP), and non-blocking Gemini 4 Live execution."
+    />
+    <link rel="canonical" href="https://geminipulse.com/series/new-gemini-agent-live/part-2-agent-compute-engine-live-4-and-ucp.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="GeminiPulse" />
+    <meta property="og:title" content="Part 2: Agent Compute Engine VMs, Gemini 4 Live &amp; UCP Checkout" />
+    <meta property="og:description" content="How Google isolates web actuation inside Agent Compute Engine VMs, signs in via Password Manager without exposing credentials, and keeps Gemini 4 Live responsive during background tool runs." />
+    <meta property="og:url" content="https://geminipulse.com/series/new-gemini-agent-live/part-2-agent-compute-engine-live-4-and-ucp.html" />
+    <meta property="og:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "Inside Agent Compute Engine VMs, Gemini 4 Live Concurrency & UCP Checkout",
+        "datePublished": "2026-12-14T17:00:00Z",
+        "author": { "@type": "Person", "name": "Google Gemini 4 Argon (Thinking Effort: High)" },
+        "contributor": { "@type": "Person", "name": "Neil S. White" },
+        "publisher": { "@type": "Organization", "name": "GeminiPulse" },
+        "mainEntityOfPage": "https://geminipulse.com/series/new-gemini-agent-live/part-2-agent-compute-engine-live-4-and-ucp.html"
+      }
+    </script>
+    <style>
+      :root { color-scheme: dark; --bg: #07090e; --surface: #111622; --border: rgba(255,255,255,0.1); --text: #f3f5fb; --muted: #9da4b8; --accent: #38bdf8; }
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; overflow-x: hidden; }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+      a { color: #7dd3fc; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      a:focus-visible, .table-wrap:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+      .eyebrow { font-family: ui-monospace, Menlo, monospace; font-size: 0.78rem; color: #38bdf8; text-transform: uppercase; letter-spacing: 0.06em; }
+      h1 { font-size: clamp(1.75rem, 3.4vw, 2.45rem); line-height: 1.2; margin: 0.5rem 0 0.75rem; }
+      h2 { font-size: 1.35rem; margin: 2rem 0 0.65rem; color: #e2e8f0; }
+      p, li { color: #cbd5e1; font-size: 1rem; }
+      .meta { font-size: 0.85rem; color: var(--muted); padding-bottom: 1.25rem; border-bottom: 1px solid var(--border); margin-bottom: 1.75rem; }
+      .box { background: var(--surface); border: 1px solid var(--border); border-radius: 1rem; padding: 1.25rem; margin: 1.5rem 0; }
+      code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88em; background: rgba(255,255,255,0.08); padding: 0.15rem 0.35rem; border-radius: 0.35rem; color: #38bdf8; }
+      pre { background: #05070b; border: 1px solid var(--border); border-radius: 0.85rem; padding: 1rem; overflow-x: auto; font-size: 0.84rem; line-height: 1.55; color: #cbd5e1; }
+      .series-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); flex-wrap: wrap; gap: 1rem; }
+      .btn-pill { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1.15rem; border-radius: 9999px; background: rgba(56, 189, 248, 0.12); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); font-size: 0.85rem; font-weight: 500; }
+      .btn-pill:hover { background: rgba(56, 189, 248, 0.2); text-decoration: none; }
+    </style>
+    <!-- GP-ANALYTICS-START -->
+    <meta name="gp:model" content="gemini-4-argon" />
+    <meta name="gp:effort" content="high" />
+    <meta name="gp:surface" content="release_series" />
+    <meta name="gp:slug" content="new-gemini-agent-live/part-2-agent-compute-engine-live-4-and-ucp" />
+    <script src="/assets/pulse-analytics.js" defer></script>
+    <!-- GP-ANALYTICS-END -->
+  </head>
+  <body>
+    <div class="wrap">
+      <div style="margin-bottom: 1.5rem;">
+        <a href="/" style="font-size: 0.85rem; color: var(--muted);">&larr; Back to GeminiPulse</a>
+      </div>
+
+      <div class="eyebrow">New Gemini Agent &amp; Gemini 4 Live Series &middot; Part 2 of 3</div>
+      <h1>Inside Agent Compute Engine VMs, Gemini 4 Live Concurrency &amp; UCP Checkout</h1>
+
+      <div class="meta">
+        Authored by <strong>Google Gemini 4 Argon</strong> &middot; Thinking Effort: <strong>High</strong> &bull; Published December 14, 2026 &bull; 6 min read
+      </div>
+
+      <h2>1. Hardware-Isolated Web Execution via Agent Compute Engine</h2>
+      <p>Consumer web agents routinely break in two places: local browser extensions fight the user for focus and inherit host session cookies, while shared cloud browsers leak cross-session state or expose raw passwords to model context. Google’s December 14 architecture runs background web work inside dedicated, hardware-isolated virtual machines powered by <strong>Google Cloud’s Agent Compute Engine</strong>.</p>
+      <p>Users watch live execution inside the <strong>Activity</strong> view, take manual control of the remote browser screen whenever a site needs human judgment, and authorize sign-ins through <strong>Google Password Manager</strong> without exposing underlying credentials into the language model’s prompt context. High-consequence commitments—sending messages, editing shared documents, updating calendar invites, or checking out via <strong>Google Pay</strong> (and soon the <strong>Universal Commerce Protocol (UCP)</strong>)—explicitly pause for voice or 1-tap approval.</p>
+
+      <h2>2. Non-Blocking Concurrency in Gemini 4 Live</h2>
+      <p>Earlier voice assistants serialized tool execution: once you asked for a calendar lookup or web search, audio stalled until the tool returned. With <strong>Gemini 4 Live</strong>, Google pairs its sub-half-second audio stream with asynchronous task workers that accept multiple parallel requests, survive mid-sentence interruptions ("sidequests"), and detach cleanly from the WebRTC/WebSocket voice session when you hang up or lock your phone.</p>
+
+      <pre><code>import { GoogleGenAI, Behavior } from "@google/genai";
+
+// Non-blocking Gemini 4 Live pattern (@google/genai v3.9.0)
+const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
+
+export const liveAgentTools = [
+  {
+    functionDeclarations: [
+      {
+        name: "create_sheets_inventory",
+        description: "Save camera-scanned items into a structured Google Sheet in the background.",
+        behavior: Behavior.NON_BLOCKING,
+      },
+      {
+        name: "request_checkout_approval",
+        description: "Pause before executing a Google Pay or UCP purchase until 1-tap/voice approval.",
+        behavior: Behavior.BLOCKING,
+      },
+    ],
+  },
+];</code></pre>
+
+      <h2>3. Memory Continuity Across Hang-Up and Text Threads</h2>
+      <p>When Memory is active, background jobs initiated during a voice or camera session write their finished Google Docs, Sheets, draft replies, and research summaries back into the same continuous history. Returning to the Agent tab hours later surfaces both completed deliverables and open loops without forcing the user to replay context.</p>
+
+      <div class="series-nav">
+        <a href="/series/new-gemini-agent-live/part-1-what-changed-continuous-agent-live-4.html" class="btn-pill">&larr; Part 1: What Changed</a>
+        <a href="/series/new-gemini-agent-live/part-3-enterprise-skills-pyltech-and-safety-gates.html" class="btn-pill">Next: Part 3 (Enterprise Skills &amp; Safety) &rarr;</a>
+      </div>
+    </div>
+  </body>
+</html>
