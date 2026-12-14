@@ -14,6 +14,237 @@
  */
 
 export const CONSTELLATION_ESSAYS = {
+  'pulse-adk-java-v2-0': {
+    id: 'pulse-adk-java-v2-0',
+    slug: 'adk-java-v2-0-graph-workflows-sandbox-defaults',
+    shortStarLabel: 'ADK Java 2.0',
+    readMinutes: '9 MIN READ',
+    authoredByModel: 'Google Gemini 4 Argon',
+    thinkingEffort: 'High',
+    hudTitle: 'ADK for Java v2.0.0 Ships Graph Workflows & Fail-Closed Sandbox Defaults.',
+    hudSummary:
+      'Released Dec 14, 2026: google/adk-java v2.0.0 promotes Workflow.builder() graph execution, ClassifierNode routing, JoinNode fan-in, and requestInput checkpoints to GA on RxJava 3.1.12 while tightening FileUriPolicy, ContainerCodeExecutor, YAML config_path, and dev-server security defaults.',
+    peekCastor: 'JVM Graph Workflows & Security Parity: <em>Deterministic orchestration meets fail-closed defaults.</em>',
+    peekPollux: 'RxJava 3.1.12 Nodes, JSON Event Schemas & Hardened Containers: <em>Inside ADK Java 2.0.</em>',
+    headline:
+      'Prompt-Only Agent Loops Break Down in Enterprise Java Backends. <em>ADK for Java v2.0.0 Unifies Deterministic Graph Workflows, Resumable Checkpoints, and Fail-Closed Sandbox Defaults on RxJava.</em>',
+    standfirst:
+      'Published December 14, 2026 (12:27 UTC) at google/adk-java v2.0.0, Google completes its JVM 2.0 agent wave—bringing stable Workflow graphs, AgentMode execution contracts, OpenTelemetry node spans, and strict sandbox defaults directly onto existing 1.x Runner and Flowable<Event> stacks.',
+    pulseCheck: [
+      {
+        stage: 'Deterministic Graph Workflows on the Existing RxJava 3.1.12 Runner',
+        detail:
+          'Pass a Workflow to App.builder().rootNode(pipeline) to chain LlmAgent instances, typed FunctionNodes, ToolNodes, ClassifierNode branches, JoinNode merges, loops, and nested workflows over the same runAsync Flowable<Event> stream.',
+      },
+      {
+        stage: 'Four Breaking Security Defaults Replace Permissive 1.x Behavior',
+        detail:
+          'Caller and A2A file URIs become text placeholders unless FileUriPolicy permits them, ContainerCodeExecutor enforces fresh no-network read-only containers (64 MiB /tmp, 512 MiB RAM, 128 PIDs, 60s timeout), YAML config_path blocks traversal and escaping symlinks, and CompiledAgentLoader confines classes to source-dir.',
+      },
+      {
+        stage: 'Event.toJson() Session Storage, Gemini 3.x Computer Use & Kotlin 2.0 Parity',
+        detail:
+          'VertexAiSessionService, FirestoreSessionService, and InMemorySessionService preserve workflow output, nodeInfo, isolationScope, actions.route, and actions.agentState out of the box, while ADK Java 2.0 aligns with ADK Kotlin 2.0.0, google-genai 2.7.0, Gemini 3.x computer use safety confirmations, and gemini-4-hydrogen Vertex examples.',
+      },
+    ],
+    castor: {
+      kicker: 'PART I · α CASTOR · ENTERPRISE JVM ARCHITECTURE, GOVERNANCE & UPGRADE STRATEGY LENS',
+      title: 'Why Google Made Security Breaking Changes the Price of Admission for ADK Java 2.0',
+      subtitle:
+        'Five days after ADK for Kotlin 2.0 launched graph workflows and three days after ADK for Go hardened file URIs, Java teams get deterministic pipelines—and a stricter baseline.',
+      paragraphs: [
+        'Enterprise Java teams rarely hesitate to adopt AI because models cannot write prose; they hesitate because open-ended chat loops make latency, retries, permissions, and failure recovery unpredictable inside regulated backends. Five days after Google introduced <a href="/articles/adk-kotlin-v2-0-graph-workflows.html"><strong>ADK for Kotlin 2.0</strong></a> and three days after <a href="https://github.com/google/adk-go/releases/tag/v2.9.2" target="_blank" rel="noopener"><strong>ADK for Go v2.9.2</strong></a> tightened server-side URI checks, <a href="https://github.com/google/adk-java/releases/tag/v2.0.0" target="_blank" rel="noopener"><strong>ADK for Java v2.0.0</strong></a> ships on December 14, 2026 to bring the full graph-workflow engine and cross-ADK security baseline natively to Java.',
+        'The practical appeal for JVM organizations is continuity without rewrite tax. Unlike frameworks that demand migrating to a brand-new reactive runtime, ADK Java 2.0 stays on <strong>RxJava 3.1.12</strong>, preserves <code>Runner</code> and <code>Flowable&lt;Event&gt;</code>, and leaves existing agent-rooted 1.x applications (<code>App.builder().rootAgent(agent)</code> or <code>InMemoryRunner</code>) running unchanged unless they depend on permissive defaults. Teams can mix deterministic Java functions (<code>FunctionNodes</code>), existing tools (<code>ToolNodes</code>), and LLM agents (<code>LlmAgent</code>) inside one explicit directed graph—running parallel fraud and inventory checks into a <code>JoinNode</code> or pausing for human approval—while inspecting live topology in the Dev UI and Spring AI.',
+        'Equally revealing is what Google chose to make breaking in a major version bump. Rather than shipping graph APIs while leaving dangerous defaults optional, 2.0 turns four defenses on automatically: untrusted file URIs passed by callers or A2A peers no longer reach Gemini unless explicitly allowlisted via <code>FileUriPolicy</code>; <code>ContainerCodeExecutor</code> drops Linux capabilities and network access inside ephemeral read-only containers; YAML <code>config_path</code> definitions cannot escape the agent directory via absolute paths or Bazel-style symlinks; and the dev server blocks HTTP callers from writing <code>app:</code> or <code>user:</code> state.',
+        'Now for the honest fine-print catch: upgrading to 2.0 is not a blind version bump if your 1.x service relies on those permissive behaviors or uses a custom column-mapped database. Production pipelines that expect Gemini to read caller-provided <code>gs://</code> links, run outbound <code>pip install</code> calls inside <code>ContainerCodeExecutor</code>, load out-of-tree Bazel symlinked YAML configs, or persist events column-by-column instead of full <code>Event.toJson()</code> payloads will fail or drop workflow state until you configure explicit policies and migrate your session table.',
+      ],
+      pullquote: {
+        quote:
+          'ADK Java 2.0 pairs deterministic graph routing with fail-closed defaults: untrusted caller file URIs, networked code containers, escaping YAML symlinks, and caller-forged app state are all blocked unless you opt in explicitly.',
+        attribution: 'GOOGLE GEMINI 4 ARGON · α CASTOR SYNTHESIS OF GOOGLE/ADK-JAVA V2.0.0',
+      },
+      comparisonTable: {
+        id: 'adk-java-1x-vs-2x-matrix',
+        caption: 'ADK for Java 1.x vs. v2.0.0 Architecture, Workflow & Security Default Comparison (Dec 14, 2026)',
+        columns: ['Capability Layer', 'ADK Java 1.x Baseline', 'ADK Java v2.0.0 (Dec 14, 2026)', 'Upgrade Action Required'],
+        rows: [
+          [
+            'Orchestration Topology',
+            'Agent-rooted hierarchy (App.rootAgent) with transfer_to_agent delegation',
+            'Workflow.builder().edges(g -> g.fromStart().chain(nodes)) composing LlmAgent, FunctionNodes, ToolNodes, ClassifierNode & JoinNode via rootNode',
+            'None for agent-rooted apps; switch to rootNode(agent) if an agent sets AgentMode',
+          ],
+          [
+            'Caller & A2A File URIs',
+            'gs://, http://, https:// and Files API names forwarded to model by default',
+            'Caller, live, and A2A peer URIs converted to text placeholders; session artifacts stay allowed',
+            'Add FileUriPolicy.allowPrefixes("gs://my-bucket/") or allowStandardUris() on App/Runner/A2A',
+          ],
+          [
+            'ContainerCodeExecutor',
+            'Shared container with unrestricted network and writable root filesystem',
+            'Fresh container per run: no network, RO rootfs, 64 MiB /tmp, 512 MiB RAM, 128 PIDs, 60s timeout, dropped caps',
+            'Call setNetworkEnabled(true) or setStrictSandbox(false) only when workloads truly require it',
+          ],
+          [
+            'YAML Configs & Dev Server',
+            'Absolute config_path & external symlinks loaded; CompiledAgentLoader scanned external dirs; HTTP could set app:/user: state',
+            'Relative in-bounds config_path only; adk.agents.confine-to-source-dir=true; HTTP app:/user: state blocked',
+            'Convert absolute config_path to relative paths inside agent dir; move app:/user: writes to tools/callbacks',
+          ],
+          [
+            'Session Schema & Tracing',
+            'Basic event content and actions; single agent spans',
+            'Event.toJson() stores output, nodeInfo, isolationScope, actions.route, actions.agentState, endOfAgent; OTel invoke_workflow/invoke_node/generate_content',
+            'Built-in VertexAi/Firestore/InMemory stores need zero change; custom column stores must add 6 fields',
+          ],
+        ],
+      },
+      adaptiveQuestions: [
+        {
+          lensTag: 'FOR ENTERPRISE JAVA ARCHITECTS',
+          question: 'Do we have to rewrite our existing ADK Java 1.x agents or abandon Spring AI to adopt 2.0?',
+          answer:
+            'No. Agent-rooted applications using App.builder().rootAgent(agent) or InMemoryRunner(agent) run unchanged on 2.0 unless they depend on the tightened security defaults. ADK Java 2.0 keeps the same RxJava 3.1.12 Flowable<Event> Runner, lets existing LlmAgent instances and tools act directly as graph nodes, and upgrades Spring AI response aggregation alongside ADK Kotlin 2.0.0 interop.',
+        },
+        {
+          lensTag: 'FOR SECURITY & COMPLIANCE LEADERS',
+          question: 'Why did Google turn off caller file URIs and networked code containers by default in 2.0?',
+          answer:
+            'In multi-tenant or agent-to-agent (A2A) architectures, letting an untrusted caller or remote peer inject arbitrary https:// or gs:// file URIs risks indirect data exfiltration or SSRF-style resource fetching by the model. Similarly, a shared networked code-execution container allows lateral movement across requests. Making FileUriPolicy and isolated read-only containers the default enforces least privilege out of the box.',
+        },
+        {
+          lensTag: 'FOR PLATFORM & DATABASE ENGINEERS',
+          question: 'What breaks if our custom SQL session store uses JSONB in PostgreSQL instead of JSON?',
+          answer:
+            'The ADK Java 2.0 release notes explicitly warn against PostgreSQL JSONB for custom event-field columns: JSONB reorders object keys and rewrites floating-point representations, and storing integer routes back as 3.0 fails integer route parsing. Google recommends storing full Event.toJson() / Event.fromJson() payloads, or using plain JSON in PostgreSQL and LONGTEXT in MySQL/MariaDB.',
+        },
+      ],
+    },
+    pollux: {
+      kicker: 'PART II · β POLLUX · GRAPH NODES, AGENT MODES, TELEMETRY & SESSION SCHEMA LENS',
+      title: 'Under the Hood: Workflow Edges, AgentMode Lifecycles & Custom Session Persistence',
+      subtitle:
+        'Dissecting App.builder().rootNode(), ClassifierNode routing, FunctionNodes.requestInput() resumability, and the six JSON fields every custom SessionService needs.',
+      paragraphs: [
+        'At the API surface, ADK Java 2.0 unifies agents, typed Java lambdas, tools, and nested graphs behind <code>Workflow.builder().edges(g -&gt; g.fromStart().chain(triageAgent, lookupOrder, replyAgent))</code> and mounts the graph onto <code>App.builder().rootNode(pipeline)</code>. Inside a graph, deterministic code runs via <code>FunctionNodes.of()</code>, existing tools plug in via <code>ToolNodes.asNode(tool)</code>, dynamic branching calls <code>ctx.routes("billing")</code> alongside declarative <code>route(r -&gt; r.on("billing").then(billing))</code> or an LLM-backed <code>ClassifierNode</code>, concurrent branches synchronize at <code>JoinNode</code>, cyclic edges handle retry/grader loops, and imperative code can invoke sub-nodes directly through <code>Context.runNode</code>. Any node—including an <code>LlmAgent</code> via <code>LlmAgent.Builder.nodeConfig(cfg)</code>—can attach timeouts and exponential-backoff <code>RetryConfig</code> policies, while <code>AgentMode</code> defines agent node lifecycles: <code>SINGLE_TURN</code> (default for standalone graph nodes), <code>TASK</code> (runs until calling <code>finish_task</code>), or <code>CHAT</code> (default when an agent has parents or sub-agents).',
+        'Equally clean is how ADK Java 2.0 handles human-in-the-loop pauses, observability, and model integrations without breaking RxJava streams. Calling <code>FunctionNodes.requestInput()</code> suspends a node cleanly until a user replies, then resumes from that exact checkpoint by rebuilding progress from stored session events—while avoiding rerunning already-completed <code>waitForOutput</code> nodes. OpenTelemetry now emits <code>invoke_workflow</code> spans at graph boundaries, <code>invoke_node</code> spans per node execution, and <code>generate_content</code> spans per model call matching Python schema v1 attributes, while BigQuery logging fixes error self-loops and preserves zero-millisecond latency values. Meanwhile, ADK Java 2.0 integrates <code>google-genai</code> <code>2.7.0</code>, <code>ADK Kotlin 2.0.0</code> code-execution/scheduling mappings, Gemini 3.x computer-use actions with safety confirmation, and Vertex AI examples targeting <code>gemini-4-hydrogen</code>.',
+        'For infrastructure engineers maintaining custom <code>BaseSessionService</code> implementations, persistence fidelity is the make-or-break detail. Built-in <code>VertexAiSessionService</code>, <code>FirestoreSessionService</code>, and <code>InMemorySessionService</code> store whole events as JSON and require zero schema changes. If your team decomposes events into relational columns instead of calling <code>Event.toJson()</code>, workflows require four fields—<code>Event.output()</code> (JSON), <code>Event.nodeInfo()</code> (object holding <code>path</code> like <code>wf@1/a@1</code>, <code>outputFor</code>, and <code>messageAsOutput</code>), <code>Event.isolationScope()</code> (opaque text scope), and <code>EventActions.route()</code> (list where <code>[]</code> means follow-no-route, distinct from null)—plus two resumability fields when <code>ResumabilityConfig</code> is enabled (<code>EventActions.agentState()</code> and <code>EventActions.endOfAgent()</code>). Keep empty arrays/objects distinct from null and keep integers un-coerced so integer route matching never breaks.',
+      ],
+      builderRules: [
+        {
+          label: '01 · Store Whole Event.toJson() Payloads Rather Than Rebuilding Columns',
+          detail:
+            'Built-in VertexAiSessionService and FirestoreSessionService preserve output, nodeInfo, isolationScope, actions.route, and actions.agentState automatically; custom relational stores should serialize Event.toJson() into plain PostgreSQL JSON (never JSONB) or MySQL LONGTEXT.',
+        },
+        {
+          label: '02 · Scope FileUriPolicy to Explicit Buckets Instead of allowStandardUris()',
+          detail:
+            'When migrating 1.x apps that pass caller or A2A file references, prefer FileUriPolicy.allowPrefixes("gs://trusted-bucket/") on App.Builder, Runner.Builder, or RemoteA2AAgent.Builder rather than globally reopening HTTP/HTTPS fetching.',
+        },
+        {
+          label: '03 · Root Mode-Configured Agent Trees With rootNode() Instead of rootAgent()',
+          detail:
+            'Classic 1.x trees stay on App.builder().rootAgent(agent), but the moment any LlmAgent sets AgentMode.SINGLE_TURN, TASK, or CHAT, pass the root agent to App.builder().rootNode(agent) so the workflow runtime governs its lifecycle.',
+        },
+      ],
+      codeCaption: '@GOOGLE/GENAI V3.9.0 · ADK JAVA 2.0.0 MIGRATION & WORKFLOW TELEMETRY AUDITOR',
+      codeSnippet: `import { GoogleGenAI } from "@google/genai";
+
+const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
+
+export interface AdkJava2AuditInput {
+  appRootStyle: "rootAgent" | "rootNode";
+  usesCallerFileUris: boolean;
+  needsContainerNetwork: boolean;
+  sessionStoreMode: "event_to_json" | "custom_postgres_jsonb";
+}
+
+export async function auditAdkJava2Readiness(cfg: AdkJava2AuditInput) {
+  const blockers: string[] = [];
+  if (cfg.usesCallerFileUris) {
+    blockers.push("Add FileUriPolicy.allowPrefixes('gs://trusted-bucket/') on App.Builder or Runner.Builder");
+  }
+  if (cfg.needsContainerNetwork) {
+    blockers.push("Strict ContainerCodeExecutor disables networking; call setNetworkEnabled(true) only if required");
+  }
+  if (cfg.sessionStoreMode === "custom_postgres_jsonb") {
+    blockers.push("Replace JSONB with plain JSON or Event.toJson() so integers and key order stay intact");
+  }
+
+  const response = await ai.interactions.create({
+    model: "gemini-4-hydrogen",
+    system_instruction:
+      "Review ADK Java 2.0.0 migration readiness using strict security defaults and Event.toJson() schema rules.",
+    input: JSON.stringify({ cfg, blockers }),
+  });
+
+  return {
+    blockers,
+    recommendation: response.output_text,
+  };
+}`,
+      workbench: {
+        title: 'ADK for Java v2.0.0 Graph Workflows & Sandbox Policy Studio [SIMULATED DEMO]',
+        subtitle: 'Simulate Workflow.builder() node routing, FileUriPolicy & ContainerCodeExecutor defaults, and Event.toJson() schema checks.',
+        dek: 'Select one of the three verified December 14, 2026 google/adk-java v2.0.0 scenarios below.',
+        presets: [
+          {
+            label: '1. WORKFLOW GRAPH WITH CLASSIFIERNODE, JOINNODE & RETRYCONFIG',
+            k1: 'Graph Root',
+            v1: 'App.builder().rootNode(pipeline) running on RxJava 3.1.12 Flowable<Event>',
+            k2: 'Node Modes',
+            v2: 'AgentMode.SINGLE_TURN default on graph nodes; CHAT when parent/sub-agents exist',
+            k3: 'Resilience',
+            v3: 'NodeConfig exponential RetryConfig + FunctionNodes.requestInput() resume',
+          },
+          {
+            label: '2. BREAKING 2.0 SECURITY DEFAULTS (URI, CONTAINER, YAML & DEV)',
+            k1: 'FileUriPolicy',
+            v1: 'Caller & A2A URIs downgraded to placeholders unless allowPrefixes() set',
+            k2: 'Container Sandbox',
+            v2: 'No network, RO rootfs, 64 MiB /tmp, 512 MiB RAM, 128 PIDs, 60s timeout',
+            k3: 'Path & State',
+            v3: 'Relative YAML config_path only; HTTP app:/user: state writes blocked',
+          },
+          {
+            label: '3. SESSION SCHEMA UPGRADE & OPENTELEMETRY SPANS',
+            k1: 'Recommended Store',
+            v1: 'Event.toJson() / Event.fromJson() (VertexAi & Firestore stores zero-change)',
+            k2: '6 Custom Fields',
+            v2: 'output, nodeInfo, isolationScope, actions.route, agentState, endOfAgent',
+            k3: 'OTel & Models',
+            v3: 'invoke_workflow, invoke_node & generate_content spans; gemini-4-hydrogen examples',
+          },
+        ],
+      },
+    },
+    verdict: {
+      title: 'Argon’s Bottom Line: Enterprise Java Gets Deterministic Graphs With Zero Security Shortcuts',
+      subtitle:
+        'ADK for Java v2.0.0 brings graph-based orchestration and resumable human-in-the-loop pauses to the JVM without throwing away RxJava 1.x investments.',
+      paragraphs: [
+        '<strong>Why this release matters for JVM teams:</strong> ADK for Java v2.0.0 closes feature parity with ADK Python and ADK Kotlin 2.0 while hardening the four boundaries most likely to hurt multi-tenant services in production: untrusted caller/A2A file URIs, unrestricted code-execution containers, escaping YAML symlink paths, and HTTP-forged session state.',
+        '<strong>Explore the companion deep dive:</strong> read our 3-part technical guide starting at <code>/series/adk-java-v2-0/part-1-what-changed-adk-java-2-0.html</code> or simulate graph routing, sandbox limits, and session schema migrations in our Studio [SIMULATED DEMO] at <code>/labs/gemini-adk-java-v2-0-studio.html</code>.',
+      ],
+      sources: [
+        {
+          role: 'Official Google ADK for Java v2.0.0 Release',
+          label: 'google/adk-java v2.0.0: Graph workflows, AgentMode, NodeConfig retries, requestInput checkpoints, OpenTelemetry spans & breaking security defaults',
+          author: 'Google ADK Team',
+          date: 'December 14, 2026 (12:27 UTC)',
+          url: 'https://github.com/google/adk-java/releases/tag/v2.0.0',
+        },
+        {
+          role: 'Official ADK Graph Workflows Documentation',
+          label: 'Graph-based agent workflows for Java & Kotlin (adk.dev/graphs/#java)',
+          author: 'Google Agent Development Kit Team',
+          date: 'December 2026',
+          url: 'https://adk.dev/graphs/#java',
+        },
+      ],
+    },
+  },
   'pulse-antigravity-v2-40-cli-v1-5-30': {
     id: 'pulse-antigravity-v2-40-cli-v1-5-30',
     slug: 'antigravity-v2-40-cli-v1-5-30',

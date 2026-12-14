@@ -31,6 +31,18 @@
     <priority>0.98</priority>
   </url>
   <url>
+    <loc>https://geminipulse.com/articles/adk-java-v2-0-graph-workflows-sandbox-defaults.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.98</priority>
+  </url>
+  <url>
+    <loc>https://geminipulse.com/articles/agentic-data-cloud-freshness-formula-e.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.98</priority>
+  </url>
+  <url>
     <loc>https://geminipulse.com/articles/antigravity-v2-40-cli-v1-5-30.html</loc>
     <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
@@ -61,16 +73,28 @@
     <priority>0.98</priority>
   </url>
   <url>
-    <loc>https://geminipulse.com/articles/thales-bigquery-graph-gemini-attack-stories.html</loc>
-    <lastmod>2026-12-11</lastmod>
+    <loc>https://geminipulse.com/labs/gemini-adk-java-v2-0-studio.html</loc>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.98</priority>
+    <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://geminipulse.com/articles/litert-v2-4-2.html</loc>
-    <lastmod>2026-12-11</lastmod>
+    <loc>https://geminipulse.com/series/adk-java-v2-0/part-1-what-changed-adk-java-2-0.html</loc>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.98</priority>
+    <priority>0.92</priority>
+  </url>
+  <url>
+    <loc>https://geminipulse.com/series/adk-java-v2-0/part-2-graph-workflows-modes-and-session-schemas.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+  </url>
+  <url>
+    <loc>https://geminipulse.com/series/adk-java-v2-0/part-3-security-defaults-sandboxing-and-migration.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
   </url>
   <url>
     <loc>https://geminipulse.com/labs/gemini-antigravity-v2-40-cli-studio.html</loc>

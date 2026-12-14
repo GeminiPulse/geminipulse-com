@@ -20,6 +20,22 @@
   </entry>
 
   <entry>
+    <title>Prompt-Only Agent Loops Break Down in Enterprise Java Backends. ADK for Java v2.0.0 Unifies Deterministic Graph Workflows, Resumable Checkpoints, and Fail-Closed Sandbox Defaults on RxJava. (Flagship Gemini Essay)</title>
+    <link href="https://geminipulse.com/articles/adk-java-v2-0-graph-workflows-sandbox-defaults.html" />
+    <id>https://geminipulse.com/articles/adk-java-v2-0-graph-workflows-sandbox-defaults.html</id>
+    <updated>2026-12-14T12:27:31.000Z</updated>
+    <summary>Published December 14, 2026 (12:27 UTC) at google/adk-java v2.0.0, Google completes its JVM 2.0 agent wave—bringing stable Workflow graphs, AgentMode execution contracts, OpenTelemetry node spans, and strict sandbox defaults directly onto existing 1.x Runner and Flowable stacks.</summary>
+  </entry>
+
+  <entry>
+    <title>Google Cloud Details 4-Layer Freshness-Governed Data Stack for Gemini Agents With Formula E: Eliminating &quot;Fast Wrong Answers&quot;. (Flagship Gemini Essay)</title>
+    <link href="https://geminipulse.com/articles/agentic-data-cloud-freshness-formula-e.html" />
+    <id>https://geminipulse.com/articles/agentic-data-cloud-freshness-formula-e.html</id>
+    <updated>2026-12-14T13:00:00.000Z</updated>
+    <summary>Published December 14, 2026 (13:00 UTC) on Google Cloud Blog: John Abel and Formula E CTO Dan Cherowbrier detail how pairing Knowledge Catalog (via MCP), AlloyDB for PostgreSQL (with ScaNN vector search), BigQuery zero-ETL federated queries, and Gemini 4 Neon / edge Gemma eliminates 30-second TTL semantic cache staleness across 700 TB of race history and live GEN4 track telemetry.</summary>
+  </entry>
+
+  <entry>
     <title>Agent Adoption Breaks When IT Cannot Enforce Browser Policy, Clean Laptops Lack Python, or Prefix Rules Leak Shell Vars. Antigravity v2.40.0 &amp; CLI v1.5.30 Close the Enterprise Governance, Runtime &amp; Security Gaps. (Flagship Gemini Essay)</title>
     <link href="https://geminipulse.com/articles/antigravity-v2-40-cli-v1-5-30.html" />
     <id>https://geminipulse.com/articles/antigravity-v2-40-cli-v1-5-30.html</id>
@@ -60,19 +76,11 @@
   </entry>
 
   <entry>
-    <title>Thales &amp; Google Cloud Pair BigQuery Graph (GA) With Gemini to Cluster Billions of Audit Logs Into 14-Day Attack Stories. (Flagship Gemini Essay)</title>
-    <link href="https://geminipulse.com/articles/thales-bigquery-graph-gemini-attack-stories.html" />
-    <id>https://geminipulse.com/articles/thales-bigquery-graph-gemini-attack-stories.html</id>
-    <updated>2026-12-11T17:00:00.000Z</updated>
-    <summary>Thales CipherTrust DSPM runs zero-ETL GQL+SQL GRAPH_TABLE traversals, PageRank, and strongly connected-component clustering inside BigQuery Graph (GA) and uses Gemini to classify and narrate multi-account attack chains across billions of logs.</summary>
-  </entry>
-
-  <entry>
-    <title>Google AI Edge Releases LiteRT v2.4.2: Google Play Services Compatibility Fix &amp; Automatic Consumer ProGuard/R8 Keep Rules. (Flagship Gemini Essay)</title>
-    <link href="https://geminipulse.com/articles/litert-v2-4-2.html" />
-    <id>https://geminipulse.com/articles/litert-v2-4-2.html</id>
-    <updated>2026-12-11T19:39:00.000Z</updated>
-    <summary>google-ai-edge/LiteRT v2.4.2 resolves Google Play services runtime compatibility regressions from v2.4.0/v2.4.1, bundles consumer ProGuard/R8 keep rules and @UsedByNative annotations in litert-api, and marks internal-only APIs as @internal.</summary>
+    <title>ADK for Java v2.0.0: Stable Graph Workflows, AgentMode Lifecycles &amp; Fail-Closed Sandbox Defaults (Parts 1–3) + Studio [SIMULATED DEMO]</title>
+    <link href="https://geminipulse.com/series/adk-java-v2-0/part-1-what-changed-adk-java-2-0.html" />
+    <id>https://geminipulse.com/series/adk-java-v2-0/part-1-what-changed-adk-java-2-0.html</id>
+    <updated>2026-12-14T12:27:31Z</updated>
+    <summary>Deep-dive 3-part series and interactive Studio [SIMULATED DEMO] covering google/adk-java v2.0.0: Workflow.builder() graph edges on RxJava 3.1.12, ClassifierNode, JoinNode, AgentMode (SINGLE_TURN, TASK, CHAT), Event.toJson() session schema rules, and four fail-closed security defaults.</summary>
   </entry>
 
   <entry>

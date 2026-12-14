@@ -24,6 +24,40 @@ export const PULSE_INTELLIGENCE_FEED = [
     labLabel: 'Neon Studio [DEMO] →',
   },
   {
+    id: 'pulse-adk-java-v2-0',
+    title: 'Google Releases ADK for Java v2.0.0: Stable Graph Workflows, Resumable Node Checkpoints & Fail-Closed Sandbox Defaults',
+    tldr: 'Released December 14, 2026 (12:27 UTC): google/adk-java v2.0.0 promotes deterministic graph workflows (Workflow.builder, FunctionNodes, ToolNodes, ClassifierNode, JoinNode, AgentMode, NodeConfig retries, and requestInput checkpoints) to GA on RxJava 3.1.12 while tightening four breaking security defaults across FileUriPolicy, hardened ContainerCodeExecutor sandboxes, YAML config_path traversal checks, and confined dev-server loaders.',
+    summary:
+      'Published December 14, 2026 (12:27:31 UTC) on GitHub (google/adk-java/releases/tag/v2.0.0): brings deterministic graph workflows to Java on the same RxJava 3.1.12 Runner and Flowable<Event> stack as 1.x. Apps pass a Workflow or mode-configured LlmAgent to App.builder().rootNode(pipeline) to compose LlmAgent instances, typed FunctionNodes.of(), ToolNodes.asNode(tool), ClassifierNode routing, JoinNode parallel fan-in, loops, and Context.runNode sub-graphs, with AgentMode (SINGLE_TURN, TASK, CHAT), NodeConfig timeouts and exponential-backoff RetryConfig, FunctionNodes.requestInput() human-in-the-loop pause/resume, Dev UI graph visualization, OpenTelemetry invoke_workflow/invoke_node/generate_content spans, Gemini 3.x computer use actions and safety confirmation, ADK Kotlin 2.0.0 interop, google-genai 2.7.0, and gemini-4-hydrogen Vertex AI examples. Breaking 2.0 defaults replace caller and A2A file URIs with text placeholders unless FileUriPolicy allows prefixes, enforce strict fresh containers on ContainerCodeExecutor (no network, read-only rootfs, 64 MiB /tmp, 512 MiB RAM, 128 PIDs, 60s timeout, dropped Linux capabilities), reject absolute or escaping YAML config_path symlinks, confine CompiledAgentLoader to source-dir by default, and block HTTP callers from mutating app: or user: state.',
+    category: 'Gemini Developer CLIs & SDKs',
+    tag: 'ADK Java v2.0.0 GA',
+    modelBadge: 'ADK Java 2.0',
+    impactScore: '9.8 / 10',
+    date: '2026-12-14T12:27:31Z',
+    sourceLabel: 'GitHub Official Release: google/adk-java v2.0.0 (Dec 14, 2026)',
+    sourceUrl: 'https://github.com/google/adk-java/releases/tag/v2.0.0',
+    groundedBy: 'Official GitHub Release: google/adk-java v2.0.0 (2026-12-14T12:27:31Z)',
+    seriesUrl: '/series/adk-java-v2-0/part-1-what-changed-adk-java-2-0.html',
+    seriesLabel: '3-Part Series →',
+    labUrl: '/labs/gemini-adk-java-v2-0-studio.html',
+    labLabel: 'ADK Java 2.0 Studio [DEMO] →',
+  },
+  {
+    id: 'pulse-agentic-data-cloud-freshness-formula-e',
+    title: 'Google Cloud Details 4-Layer Freshness-Governed Data Stack for Gemini Agents With Formula E: Eliminating "Fast Wrong Answers"',
+    tldr: 'Published December 14, 2026 (13:00 UTC) on Google Cloud Blog: John Abel and Formula E CTO Dan Cherowbrier detail how pairing Knowledge Catalog (via MCP), AlloyDB for PostgreSQL (with ScaNN vector search), BigQuery zero-ETL federated queries, and Gemini 4 Neon / edge Gemma eliminates 30-second TTL semantic cache staleness across 700 TB of race history and live GEN4 track telemetry.',
+    summary:
+      'Published December 14, 2026 (13:00:00 UTC) on Google Cloud Blog by John Abel (Managing Director, Specialized Software, Office of the CTO): explains why fixed 30-second TTL semantic caches feed autonomous multi-step agents "fast wrong answers" while fresh LLM SQL on every turn stalls workflows at 6 to 15 seconds. Showcasing Formula E’s 2027 preparation combining over 700 TB of digitized archival race telemetry with live GEN4 track telemetry (and edge Gemma coaching on Pixel during the Goodwood Challenge), Google Cloud outlines a four-layer agentic data stack: Gemini 4 Neon orchestrating historical-plus-live delta queries, Knowledge Catalog serving active business glossaries, golden queries, quality scores, and lineage over MCP, AlloyDB for PostgreSQL unifying sub-second operational state with ScaNN vector search (zero separate vector DB sync lag), and BigQuery pushing federated filters directly into AlloyDB with zero ETL while verifying table metadata changes before triggering fresh SQL synthesis.',
+    category: 'Google Cloud & Enterprise',
+    tag: 'Agentic Data Architecture',
+    modelBadge: 'Agentic Data Cloud',
+    impactScore: '9.0 / 10',
+    date: '2026-12-14T13:00:00Z',
+    sourceLabel: 'Google Cloud Blog: Why "fast wrong answers" break autonomous AI (Dec 14, 2026)',
+    sourceUrl: 'https://cloud.google.com/blog/products/media-entertainment/why-fast-wrong-answers-break-autonomous-ai-and-the-right-approach-to-fix-it/',
+    groundedBy: 'Official Google Cloud Blog (2026-12-14T13:00:00Z) — John Abel & Formula E CTO Dan Cherowbrier',
+  },
+  {
     id: 'pulse-antigravity-v2-40-cli-v1-5-30',
     title: 'Google Releases Antigravity App v2.40.0 & CLI v1.5.30: Enterprise MDM Controls, 7 Partner Plugins, Bundled Python MCP Fallback & POSIX Env-Var Guards',
     tldr: 'Released December 11–12, 2026: Antigravity App v2.40.0 (10 improvements, 24 fixes) adds browser tab muting, scroll-to-top, MDM browser and Remote Control enforcement, auto remote SSH upgrades, permission-stable plugin upgrades, and 7 legal/AppSec partner plugins, while CLI v1.5.30 (08:02 UTC) adds bundled Python MCP fallback, ctx% auto-compaction alignment, live AGY_ADC_AUTH catalogs, POSIX env-var guards, fail-closed browser MCP execute_url enforcement, and native .jj Jujutsu detection.',
@@ -2139,6 +2173,40 @@ export const PULSE_INTELLIGENCE_FEED = [
     labLabel: 'Neon Studio [DEMO] →',
   },
   {
+    id: 'pulse-adk-java-v2-0',
+    title: 'Google Releases ADK for Java v2.0.0: Stable Graph Workflows, Resumable Node Checkpoints & Fail-Closed Sandbox Defaults',
+    tldr: 'Released December 14, 2026 (12:27 UTC): google/adk-java v2.0.0 promotes deterministic graph workflows (Workflow.builder, FunctionNodes, ToolNodes, ClassifierNode, JoinNode, AgentMode, NodeConfig retries, and requestInput checkpoints) to GA on RxJava 3.1.12 while tightening four breaking security defaults across FileUriPolicy, hardened ContainerCodeExecutor sandboxes, YAML config_path traversal checks, and confined dev-server loaders.',
+    summary:
+      'Published December 14, 2026 (12:27:31 UTC) on GitHub (google/adk-java/releases/tag/v2.0.0): brings deterministic graph workflows to Java on the same RxJava 3.1.12 Runner and Flowable<Event> stack as 1.x. Apps pass a Workflow or mode-configured LlmAgent to App.builder().rootNode(pipeline) to compose LlmAgent instances, typed FunctionNodes.of(), ToolNodes.asNode(tool), ClassifierNode routing, JoinNode parallel fan-in, loops, and Context.runNode sub-graphs, with AgentMode (SINGLE_TURN, TASK, CHAT), NodeConfig timeouts and exponential-backoff RetryConfig, FunctionNodes.requestInput() human-in-the-loop pause/resume, Dev UI graph visualization, OpenTelemetry invoke_workflow/invoke_node/generate_content spans, Gemini 3.x computer use actions and safety confirmation, ADK Kotlin 2.0.0 interop, google-genai 2.7.0, and gemini-4-hydrogen Vertex AI examples. Breaking 2.0 defaults replace caller and A2A file URIs with text placeholders unless FileUriPolicy allows prefixes, enforce strict fresh containers on ContainerCodeExecutor (no network, read-only rootfs, 64 MiB /tmp, 512 MiB RAM, 128 PIDs, 60s timeout, dropped Linux capabilities), reject absolute or escaping YAML config_path symlinks, confine CompiledAgentLoader to source-dir by default, and block HTTP callers from mutating app: or user: state.',
+    category: 'Gemini Developer CLIs & SDKs',
+    tag: 'ADK Java v2.0.0 GA',
+    modelBadge: 'ADK Java 2.0',
+    impactScore: '9.8 / 10',
+    date: '2026-12-14T12:27:31Z',
+    sourceLabel: 'GitHub Official Release: google/adk-java v2.0.0 (Dec 14, 2026)',
+    sourceUrl: 'https://github.com/google/adk-java/releases/tag/v2.0.0',
+    groundedBy: 'Official GitHub Release: google/adk-java v2.0.0 (2026-12-14T12:27:31Z)',
+    seriesUrl: '/series/adk-java-v2-0/part-1-what-changed-adk-java-2-0.html',
+    seriesLabel: '3-Part Series →',
+    labUrl: '/labs/gemini-adk-java-v2-0-studio.html',
+    labLabel: 'ADK Java 2.0 Studio [DEMO] →',
+  },
+  {
+    id: 'pulse-agentic-data-cloud-freshness-formula-e',
+    title: 'Google Cloud Details 4-Layer Freshness-Governed Data Stack for Gemini Agents With Formula E: Eliminating "Fast Wrong Answers"',
+    tldr: 'Published December 14, 2026 (13:00 UTC) on Google Cloud Blog: John Abel and Formula E CTO Dan Cherowbrier detail how pairing Knowledge Catalog (via MCP), AlloyDB for PostgreSQL (with ScaNN vector search), BigQuery zero-ETL federated queries, and Gemini 4 Neon / edge Gemma eliminates 30-second TTL semantic cache staleness across 700 TB of race history and live GEN4 track telemetry.',
+    summary:
+      'Published December 14, 2026 (13:00:00 UTC) on Google Cloud Blog by John Abel (Managing Director, Specialized Software, Office of the CTO): explains why fixed 30-second TTL semantic caches feed autonomous multi-step agents "fast wrong answers" while fresh LLM SQL on every turn stalls workflows at 6 to 15 seconds. Showcasing Formula E’s 2027 preparation combining over 700 TB of digitized archival race telemetry with live GEN4 track telemetry (and edge Gemma coaching on Pixel during the Goodwood Challenge), Google Cloud outlines a four-layer agentic data stack: Gemini 4 Neon orchestrating historical-plus-live delta queries, Knowledge Catalog serving active business glossaries, golden queries, quality scores, and lineage over MCP, AlloyDB for PostgreSQL unifying sub-second operational state with ScaNN vector search (zero separate vector DB sync lag), and BigQuery pushing federated filters directly into AlloyDB with zero ETL while verifying table metadata changes before triggering fresh SQL synthesis.',
+    category: 'Google Cloud & Enterprise',
+    tag: 'Agentic Data Architecture',
+    modelBadge: 'Agentic Data Cloud',
+    impactScore: '9.0 / 10',
+    date: '2026-12-14T13:00:00Z',
+    sourceLabel: 'Google Cloud Blog: Why "fast wrong answers" break autonomous AI (Dec 14, 2026)',
+    sourceUrl: 'https://cloud.google.com/blog/products/media-entertainment/why-fast-wrong-answers-break-autonomous-ai-and-the-right-approach-to-fix-it/',
+    groundedBy: 'Official Google Cloud Blog (2026-12-14T13:00:00Z) — John Abel & Formula E CTO Dan Cherowbrier',
+  },
+  {
     id: 'pulse-gemini-4-caching-pricing-changes',
     title: 'Gemini 4 Prompt Caching Overhaul (Effective Jan 12, 2027): 5-Minute Minimum TTL at 95% Read Discount, 1.25x Cache Writes & cache_control Opt-Out',
     tldr: 'Announced December 11, 2026 on the Gemini API Changelog: starting January 12, 2027, all Gemini 4 models shift to a guaranteed default minimum 5-minute TTL for the 95% cached read discount (0.05x) funded by 1.25x paid cache writes—while Batch API jobs stay exempt and unique single-turn workloads can opt out immediately via cache_control: { mode: "off" }.',
@@ -2472,6 +2540,40 @@ export const PULSE_INTELLIGENCE_FEED = [
     seriesLabel: 'SDK v3.6.1 Blueprint →',
     labUrl: '/labs/gemini-4-neon-studio.html',
     labLabel: 'Neon Studio [DEMO] →',
+  },
+  {
+    id: 'pulse-adk-java-v2-0',
+    title: 'Google Releases ADK for Java v2.0.0: Stable Graph Workflows, Resumable Node Checkpoints & Fail-Closed Sandbox Defaults',
+    tldr: 'Released December 14, 2026 (12:27 UTC): google/adk-java v2.0.0 promotes deterministic graph workflows (Workflow.builder, FunctionNodes, ToolNodes, ClassifierNode, JoinNode, AgentMode, NodeConfig retries, and requestInput checkpoints) to GA on RxJava 3.1.12 while tightening four breaking security defaults across FileUriPolicy, hardened ContainerCodeExecutor sandboxes, YAML config_path traversal checks, and confined dev-server loaders.',
+    summary:
+      'Published December 14, 2026 (12:27:31 UTC) on GitHub (google/adk-java/releases/tag/v2.0.0): brings deterministic graph workflows to Java on the same RxJava 3.1.12 Runner and Flowable<Event> stack as 1.x. Apps pass a Workflow or mode-configured LlmAgent to App.builder().rootNode(pipeline) to compose LlmAgent instances, typed FunctionNodes.of(), ToolNodes.asNode(tool), ClassifierNode routing, JoinNode parallel fan-in, loops, and Context.runNode sub-graphs, with AgentMode (SINGLE_TURN, TASK, CHAT), NodeConfig timeouts and exponential-backoff RetryConfig, FunctionNodes.requestInput() human-in-the-loop pause/resume, Dev UI graph visualization, OpenTelemetry invoke_workflow/invoke_node/generate_content spans, Gemini 3.x computer use actions and safety confirmation, ADK Kotlin 2.0.0 interop, google-genai 2.7.0, and gemini-4-hydrogen Vertex AI examples. Breaking 2.0 defaults replace caller and A2A file URIs with text placeholders unless FileUriPolicy allows prefixes, enforce strict fresh containers on ContainerCodeExecutor (no network, read-only rootfs, 64 MiB /tmp, 512 MiB RAM, 128 PIDs, 60s timeout, dropped Linux capabilities), reject absolute or escaping YAML config_path symlinks, confine CompiledAgentLoader to source-dir by default, and block HTTP callers from mutating app: or user: state.',
+    category: 'Gemini Developer CLIs & SDKs',
+    tag: 'ADK Java v2.0.0 GA',
+    modelBadge: 'ADK Java 2.0',
+    impactScore: '9.8 / 10',
+    date: '2026-12-14T12:27:31Z',
+    sourceLabel: 'GitHub Official Release: google/adk-java v2.0.0 (Dec 14, 2026)',
+    sourceUrl: 'https://github.com/google/adk-java/releases/tag/v2.0.0',
+    groundedBy: 'Official GitHub Release: google/adk-java v2.0.0 (2026-12-14T12:27:31Z)',
+    seriesUrl: '/series/adk-java-v2-0/part-1-what-changed-adk-java-2-0.html',
+    seriesLabel: '3-Part Series →',
+    labUrl: '/labs/gemini-adk-java-v2-0-studio.html',
+    labLabel: 'ADK Java 2.0 Studio [DEMO] →',
+  },
+  {
+    id: 'pulse-agentic-data-cloud-freshness-formula-e',
+    title: 'Google Cloud Details 4-Layer Freshness-Governed Data Stack for Gemini Agents With Formula E: Eliminating "Fast Wrong Answers"',
+    tldr: 'Published December 14, 2026 (13:00 UTC) on Google Cloud Blog: John Abel and Formula E CTO Dan Cherowbrier detail how pairing Knowledge Catalog (via MCP), AlloyDB for PostgreSQL (with ScaNN vector search), BigQuery zero-ETL federated queries, and Gemini 4 Neon / edge Gemma eliminates 30-second TTL semantic cache staleness across 700 TB of race history and live GEN4 track telemetry.',
+    summary:
+      'Published December 14, 2026 (13:00:00 UTC) on Google Cloud Blog by John Abel (Managing Director, Specialized Software, Office of the CTO): explains why fixed 30-second TTL semantic caches feed autonomous multi-step agents "fast wrong answers" while fresh LLM SQL on every turn stalls workflows at 6 to 15 seconds. Showcasing Formula E’s 2027 preparation combining over 700 TB of digitized archival race telemetry with live GEN4 track telemetry (and edge Gemma coaching on Pixel during the Goodwood Challenge), Google Cloud outlines a four-layer agentic data stack: Gemini 4 Neon orchestrating historical-plus-live delta queries, Knowledge Catalog serving active business glossaries, golden queries, quality scores, and lineage over MCP, AlloyDB for PostgreSQL unifying sub-second operational state with ScaNN vector search (zero separate vector DB sync lag), and BigQuery pushing federated filters directly into AlloyDB with zero ETL while verifying table metadata changes before triggering fresh SQL synthesis.',
+    category: 'Google Cloud & Enterprise',
+    tag: 'Agentic Data Architecture',
+    modelBadge: 'Agentic Data Cloud',
+    impactScore: '9.0 / 10',
+    date: '2026-12-14T13:00:00Z',
+    sourceLabel: 'Google Cloud Blog: Why "fast wrong answers" break autonomous AI (Dec 14, 2026)',
+    sourceUrl: 'https://cloud.google.com/blog/products/media-entertainment/why-fast-wrong-answers-break-autonomous-ai-and-the-right-approach-to-fix-it/',
+    groundedBy: 'Official Google Cloud Blog (2026-12-14T13:00:00Z) — John Abel & Formula E CTO Dan Cherowbrier',
   },
   {
     id: 'pulse-gemini-4-caching-pricing-changes',
@@ -4033,6 +4135,55 @@ export const GEMINI_MODEL_MATRIX = [
 ];
 
 export const STUDIO_LAB_BLUEPRINTS = [
+  {
+    id: 'lab-gemini-adk-java-v2-0-studio',
+    title: 'ADK for Java v2.0.0 Graph Workflows & Sandbox Policy Studio [SIMULATED DEMO]',
+    badge: 'Dec 14, 2026 v2.0.0 GA',
+    model: 'gemini-4-hydrogen',
+    href: '/labs/gemini-adk-java-v2-0-studio.html',
+    description:
+      'Interactive workbench modeling google/adk-java v2.0.0 (Dec 14, 2026): simulate Workflow.builder() graph topologies (ClassifierNode, JoinNode, RetryConfig, FunctionNodes.requestInput), test FileUriPolicy and hardened ContainerCodeExecutor defaults, and compare Event.toJson() schema requirements.',
+    prompt:
+      'Route a multi-stage Java agent graph with ClassifierNode, NodeConfig retries, and FileUriPolicy.allowPrefixes("gs://my-bucket/") while keeping ContainerCodeExecutor strict sandboxing intact.',
+    tsCode: `import { GoogleGenAI } from "@google/genai";
+
+// Audit ADK for Java v2.0.0 graph migration & security posture (@google/genai v3.9.0)
+const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
+
+export async function auditAdkJavaUpgrade(usesCallerUris: boolean, needsContainerNet: boolean) {
+  const interaction = await ai.interactions.create({
+    model: "gemini-4-hydrogen",
+    system_instruction:
+      "Summarize required ADK Java 1.x to 2.0.0 migration flags without weakening default sandbox isolation.",
+    input: JSON.stringify({
+      usesCallerUris,
+      needsContainerNet,
+      recommendedSessionStorage: "Event.toJson() / Event.fromJson()",
+    }),
+  });
+
+  return {
+    guidance: interaction.output_text,
+    tokens: interaction.usage?.total_tokens ?? 0,
+  };
+}`,
+    pyCode: `from google import genai
+
+client = genai.Client(http_options={"api_version": "v1beta"})
+
+# Inspect ADK Java 2.0.0 workflow isolation and Event JSON persistence rules
+res = client.interactions.create(
+    model="gemini-4-hydrogen",
+    input="Explain why storing Event.toJson() preserves output, nodeInfo, isolationScope, and actions.route cleanly across ADK Java 2.0.0 resumable workflows.",
+)
+print(res.output_text)`,
+    simulatedSteps: [
+      'App.builder().rootNode(pipeline) -> Executes Workflow graph on the same RxJava 3.1.12 Runner & Flowable<Event>',
+      'ClassifierNode + JoinNode -> Routes typed branches deterministically & merges parallel node outputs',
+      'FileUriPolicy & Strict Container -> Replaces untrusted caller URIs & locks sandbox to RO rootfs, 512 MiB, no net',
+      'Event.toJson() Session Persistence -> Round-trips output, nodeInfo, isolationScope, route, and agentState checkpoints',
+    ],
+  },
   {
     id: 'lab-gemini-antigravity-v2-40-cli-studio',
     title: 'Antigravity v2.40.0 & CLI v1.5.30 Governance, Python MCP & Security Studio [SIMULATED DEMO]',
@@ -6829,6 +6980,25 @@ video_turn = client.interactions.create(
 ];
 
 export const INITIAL_SHOWCASE_PROJECTS = [
+  {
+    id: 'showcase-gemini-adk-java-v2-0-studio',
+    name: 'ADK for Java v2.0.0 Graph Workflows & Sandbox Policy Studio [SIMULATED DEMO]',
+    creator: 'GeminiPulse Labs (Built with Google Gemini 4 Argon)',
+    provenanceBadge: 'Gemini Labs Original',
+    authorUid: 'system-gemini-4-argon',
+    category: 'Tools & Labs',
+    tagline:
+      'Interactive workbench modeling google/adk-java v2.0.0 (Dec 14, 2026): simulate Workflow.builder() graph execution, AgentMode transitions, FileUriPolicy & ContainerCodeExecutor sandbox defaults, and Event.toJson() session schema compatibility.',
+    models: ['gemini-4-hydrogen', 'gemini-4-argon'],
+    architectureHighlight:
+      'Gemini Labs Original (/labs/gemini-adk-java-v2-0-studio.html): [SIMULATED DEMO] Models Workflow.builder() graph nodes, RetryConfig backoff, FileUriPolicy allowlists, hardened ContainerCodeExecutor limits, and Event.toJson() persistence.',
+    url: '/labs/gemini-adk-java-v2-0-studio.html',
+    upvotes: 1,
+    verifiedByGemini: true,
+    featured: true,
+    status: 'published',
+    createdAt: '2026-12-14T12:27:31Z',
+  },
   {
     id: 'showcase-gemini-antigravity-v2-40-cli-studio',
     name: 'Antigravity v2.40.0 & CLI v1.5.30 Governance, Python MCP & Security Studio [SIMULATED DEMO]',

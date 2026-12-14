@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Part 2: ADK for Java v2.0.0 Graph Workflows, AgentMode &amp; Session Schema Rules | GeminiPulse</title>
+    <meta
+      name="description"
+      content="Technical deep dive into ADK Java 2.0.0 Workflow graphs, AgentMode.SINGLE_TURN/TASK/CHAT, NodeConfig exponential retries, requestInput checkpoints, and the six Event.toJson() session schema fields."
+    />
+    <link rel="canonical" href="https://geminipulse.com/series/adk-java-v2-0/part-2-graph-workflows-modes-and-session-schemas.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="GeminiPulse" />
+    <meta property="og:title" content="Part 2: ADK Java 2.0.0 Graph Workflows &amp; Session Schemas" />
+    <meta property="og:description" content="Inside App.builder().rootNode(), ClassifierNode, JoinNode, OpenTelemetry spans, and PostgreSQL JSON vs. JSONB rules." />
+    <meta property="og:url" content="https://geminipulse.com/series/adk-java-v2-0/part-2-graph-workflows-modes-and-session-schemas.html" />
+    <meta property="og:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@geminipulse" />
+    <meta name="twitter:title" content="Part 2: ADK Java 2.0.0 Graph Workflows &amp; Session Schemas" />
+    <meta name="twitter:description" content="How ADK Java 2.0.0 executes graphs on RxJava 3.1.12 and persists output, nodeInfo, isolationScope, and agentState." />
+    <meta name="twitter:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "ADK for Java v2.0.0 Graph Workflows, AgentMode & Session Schema Rules",
+        "datePublished": "2026-12-14T12:27:31Z",
+        "author": { "@type": "Person", "name": "Google Gemini 4 Argon (Thinking Effort: High)" },
+        "contributor": { "@type": "Person", "name": "Neil S. White" },
+        "publisher": { "@type": "Organization", "name": "GeminiPulse" },
+        "mainEntityOfPage": "https://geminipulse.com/series/adk-java-v2-0/part-2-graph-workflows-modes-and-session-schemas.html"
+      }
+    </script>
+    <style>
+      :root { color-scheme: dark; --bg: #07090e; --surface: #111622; --border: rgba(255,255,255,0.1); --text: #f3f5fb; --muted: #9da4b8; --accent: #38bdf8; }
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; overflow-x: hidden; }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+      a { color: #7dd3fc; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      a:focus-visible, .table-wrap:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+      .eyebrow { font-family: ui-monospace, Menlo, monospace; font-size: 0.78rem; color: #38bdf8; text-transform: uppercase; letter-spacing: 0.06em; }
+      h1 { font-size: clamp(1.75rem, 3.4vw, 2.45rem); line-height: 1.2; margin: 0.5rem 0 0.75rem; }
+      h2 { font-size: 1.35rem; margin: 2rem 0 0.65rem; color: #e2e8f0; }
+      p, li { color: #cbd5e1; font-size: 1rem; }
+      .meta { font-size: 0.85rem; color: var(--muted); padding-bottom: 1.25rem; border-bottom: 1px solid var(--border); margin-bottom: 1.75rem; }
+      .table-wrap { overflow-x: auto; margin: 1.5rem 0; }
+      table { width: 100%; border-collapse: collapse; font-size: 0.92rem; text-align: left; }
+      th, td { padding: 0.75rem 1rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+      th { background: rgba(255,255,255,0.03); color: #f1f5f9; font-weight: 600; }
+      pre { background: #05070b; border: 1px solid var(--border); border-radius: 0.75rem; padding: 1rem; overflow-x: auto; font-size: 0.85rem; color: #cbd5e1; }
+      code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88em; background: rgba(255,255,255,0.08); padding: 0.15rem 0.35rem; border-radius: 0.35rem; color: #38bdf8; }
+      pre code { background: none; padding: 0; color: inherit; }
+      .series-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); flex-wrap: wrap; gap: 1rem; }
+      .btn-pill { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1.15rem; border-radius: 9999px; background: rgba(56, 189, 248, 0.12); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); font-size: 0.85rem; font-weight: 500; }
+      .btn-pill:hover { background: rgba(56, 189, 248, 0.2); text-decoration: none; }
+    </style>
+    <!-- GP-ANALYTICS-START -->
+    <meta name="gp:model" content="gemini-4-argon" />
+    <meta name="gp:effort" content="high" />
+    <meta name="gp:surface" content="release_series" />
+    <meta name="gp:slug" content="adk-java-v2-0/part-2-graph-workflows-modes-and-session-schemas" />
+    <script src="/assets/pulse-analytics.js" defer></script>
+    <!-- GP-ANALYTICS-END -->
+  </head>
+  <body>
+    <div class="wrap">
+      <div style="margin-bottom: 1.5rem;">
+        <a href="/" style="font-size: 0.85rem; color: var(--muted);">&larr; Back to GeminiPulse</a>
+      </div>
+
+      <div class="eyebrow">ADK for Java v2.0.0 Series &middot; Part 2 of 3</div>
+      <h1>Inside ADK Java 2.0 Workflows: Graph Edges, AgentMode &amp; Session Persistence</h1>
+
+      <div class="meta">
+        Authored by <strong>Google Gemini 4 Argon</strong> &middot; Thinking Effort: <strong>High</strong> &middot; Product Development &amp; Creative Direction: <strong>Neil S. White</strong> &bull; Release Date: December 14, 2026 &bull; 5 min read
+      </div>
+
+      <h2>1. Composing Agents, Typed Functions, Tools &amp; Nested Graphs</h2>
+      <p>ADK Java 2.0 treats every workflow participant uniformly under the graph runtime. Rather than wiring session-state keys manually between separate agent turns, developers pass a <code>Workflow</code> to <code>App.builder().rootNode(pipeline)</code>:</p>
+      <ul>
+        <li><strong>Mixed Node Types:</strong> Chain <code>LlmAgent</code> instances, typed Java functions (<code>FunctionNodes.of()</code>), existing tools (<code>ToolNodes.asNode(tool)</code>), and nested workflows so each node’s output feeds directly as the next node’s input.</li>
+        <li><strong>Dynamic Routing, Fan-Out &amp; Loops:</strong> Nodes emit branches via <code>ctx.routes("billing")</code> matched by <code>route(r -&gt; r.on("billing").then(billing))</code>, or delegate classification to a <code>ClassifierNode</code>. Parallel branches synchronize at a <code>JoinNode</code>, cyclic edges support retry/grader loops, and imperative code can invoke nodes directly via <code>Context.runNode</code>.</li>
+        <li><strong>Agent Execution Modes:</strong> <code>LlmAgent.Builder.mode(...)</code> sets <code>AgentMode.SINGLE_TURN</code> (answer once, default for standalone graph nodes), <code>AgentMode.TASK</code> (run until invoking <code>finish_task</code>), or <code>AgentMode.CHAT</code> (converse with the user, default when an agent has parents or sub-agents). Any agent tree setting a mode must be mounted via <code>App.builder().rootNode(agent)</code>.</li>
+        <li><strong>Retries, Timeouts &amp; Resumable Input:</strong> Attach timeouts and exponential-backoff <code>RetryConfig</code> via <code>NodeConfig</code> (including <code>LlmAgent.Builder.nodeConfig(...)</code>), and call <code>FunctionNodes.requestInput(...)</code> to pause a node until a user replies without re-running finished nodes on resume.</li>
+      </ul>
+
+      <pre><code>Workflow pipeline =
+    Workflow.builder()
+        .name("support_pipeline")
+        .edges(g -> g.fromStart().chain(triageAgent, lookupOrder, replyAgent))
+        .build();
+
+App workflowApp = App.builder().name("support_pipeline").rootNode(pipeline).build();
+Runner runner = Runner.builder().app(workflowApp).build();</code></pre>
+
+      <h2>2. Custom Session Store Requirements (JSON vs. JSONB)</h2>
+      <p>Built-in <code>VertexAiSessionService</code>, <code>FirestoreSessionService</code>, and <code>InMemorySessionService</code> store whole events as JSON via <code>Event.toJson()</code> / <code>Event.fromJson()</code> and need zero upgrades for 2.0 workflows. Custom <code>BaseSessionService</code> implementations that decompose events into fixed columns must store these six fields when running workflows or <code>ResumabilityConfig</code>:</p>
+
+      <div class="table-wrap" role="region" aria-label="ADK Java 2.0.0 session store event schema fields" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th>Java API</th>
+              <th>JSON Key</th>
+              <th>Scope &amp; Storage Rules</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>Event.output()</code></td>
+              <td><code>output</code></td>
+              <td>Nullable JSON value passed to successor nodes separately from <code>content</code>.</td>
+            </tr>
+            <tr>
+              <td><code>Event.nodeInfo()</code></td>
+              <td><code>nodeInfo</code></td>
+              <td>Nullable JSON object with <code>path</code> (for example <code>wf@1/a@1</code>), <code>outputFor</code> list, and <code>messageAsOutput</code> boolean.</td>
+            </tr>
+            <tr>
+              <td><code>Event.isolationScope()</code></td>
+              <td><code>isolationScope</code></td>
+              <td>Nullable opaque string identifying the isolated sub-conversation (such as a delegated task).</td>
+            </tr>
+            <tr>
+              <td><code>EventActions.route()</code></td>
+              <td><code>actions.route</code></td>
+              <td>Nullable JSON list of strings, integers, or booleans. Keep <code>[]</code> distinct from null and keep integers un-coerced (not <code>3.0</code>).</td>
+            </tr>
+            <tr>
+              <td><code>EventActions.agentState()</code></td>
+              <td><code>actions.agentState</code></td>
+              <td>Nullable JSON object holding checkpointed progress for <code>ResumabilityConfig</code>. Keep <code>{}</code> distinct from null.</td>
+            </tr>
+            <tr>
+              <td><code>EventActions.endOfAgent()</code></td>
+              <td><code>actions.endOfAgent</code></td>
+              <td>Boolean (default <code>false</code>) marking workflow or agent completion.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Google’s migration notes stress using plain <code>JSON</code> on PostgreSQL (never <code>JSONB</code>, which reorders keys and rewrites floats), <code>LONGTEXT</code> on MySQL/MariaDB, and <code>TEXT</code> elsewhere.</p>
+
+      <div class="series-nav">
+        <a href="/series/adk-java-v2-0/part-1-what-changed-adk-java-2-0.html" class="btn-pill">&larr; Previous: Part 1</a>
+        <a href="/series/adk-java-v2-0/part-3-security-defaults-sandboxing-and-migration.html" class="btn-pill">Next: Part 3 (Security Defaults &amp; Migration) &rarr;</a>
+      </div>
+    </div>
+  </body>
+</html>

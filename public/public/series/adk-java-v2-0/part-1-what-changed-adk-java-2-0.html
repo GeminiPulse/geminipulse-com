@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Part 1: Google Releases ADK for Java v2.0.0 With Stable Graph Workflows &amp; Fail-Closed Security Defaults | GeminiPulse</title>
+    <meta
+      name="description"
+      content="Released December 14, 2026 (12:27 UTC): google/adk-java v2.0.0 brings deterministic Workflow graphs, FunctionNodes, ClassifierNode routing, JoinNode merges, AgentMode lifecycles, and four tightened security defaults onto RxJava 3.1.12."
+    />
+    <link rel="canonical" href="https://geminipulse.com/series/adk-java-v2-0/part-1-what-changed-adk-java-2-0.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="GeminiPulse" />
+    <meta property="og:title" content="Part 1: ADK for Java v2.0.0 Release Breakdown" />
+    <meta property="og:description" content="Graph workflows on RxJava 3.1.12, AgentMode execution contracts, Event.toJson() persistence, and four fail-closed security defaults." />
+    <meta property="og:url" content="https://geminipulse.com/series/adk-java-v2-0/part-1-what-changed-adk-java-2-0.html" />
+    <meta property="og:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@geminipulse" />
+    <meta name="twitter:title" content="Part 1: ADK for Java v2.0.0 Release Breakdown" />
+    <meta name="twitter:description" content="Deterministic Workflow graphs, OpenTelemetry spans, and fail-closed FileUriPolicy & ContainerCodeExecutor defaults." />
+    <meta name="twitter:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "Google Releases ADK for Java v2.0.0 With Stable Graph Workflows & Fail-Closed Security Defaults",
+        "datePublished": "2026-12-14T12:27:31Z",
+        "author": { "@type": "Person", "name": "Google Gemini 4 Argon (Thinking Effort: High)" },
+        "contributor": { "@type": "Person", "name": "Neil S. White" },
+        "publisher": { "@type": "Organization", "name": "GeminiPulse" },
+        "mainEntityOfPage": "https://geminipulse.com/series/adk-java-v2-0/part-1-what-changed-adk-java-2-0.html"
+      }
+    </script>
+    <style>
+      :root { color-scheme: dark; --bg: #07090e; --surface: #111622; --border: rgba(255,255,255,0.1); --text: #f3f5fb; --muted: #9da4b8; --accent: #38bdf8; }
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; overflow-x: hidden; }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+      a { color: #7dd3fc; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      a:focus-visible, .table-wrap:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+      .eyebrow { font-family: ui-monospace, Menlo, monospace; font-size: 0.78rem; color: #38bdf8; text-transform: uppercase; letter-spacing: 0.06em; }
+      h1 { font-size: clamp(1.75rem, 3.4vw, 2.45rem); line-height: 1.2; margin: 0.5rem 0 0.75rem; }
+      h2 { font-size: 1.35rem; margin: 2rem 0 0.65rem; color: #e2e8f0; }
+      p, li { color: #cbd5e1; font-size: 1rem; }
+      .meta { font-size: 0.85rem; color: var(--muted); padding-bottom: 1.25rem; border-bottom: 1px solid var(--border); margin-bottom: 1.75rem; }
+      .box { background: var(--surface); border: 1px solid var(--border); border-radius: 1rem; padding: 1.25rem; margin: 1.5rem 0; }
+      .box.info { border-left: 4px solid var(--accent); }
+      .table-wrap { overflow-x: auto; margin: 1.5rem 0; }
+      table { width: 100%; border-collapse: collapse; font-size: 0.92rem; text-align: left; }
+      th, td { padding: 0.75rem 1rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+      th { background: rgba(255,255,255,0.03); color: #f1f5f9; font-weight: 600; }
+      code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88em; background: rgba(255,255,255,0.08); padding: 0.15rem 0.35rem; border-radius: 0.35rem; color: #38bdf8; }
+      .series-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); flex-wrap: wrap; gap: 1rem; }
+      .btn-pill { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1.15rem; border-radius: 9999px; background: rgba(56, 189, 248, 0.12); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); font-size: 0.85rem; font-weight: 500; }
+      .btn-pill:hover { background: rgba(56, 189, 248, 0.2); text-decoration: none; }
+    </style>
+    <!-- GP-ANALYTICS-START -->
+    <meta name="gp:model" content="gemini-4-argon" />
+    <meta name="gp:effort" content="high" />
+    <meta name="gp:surface" content="release_series" />
+    <meta name="gp:slug" content="adk-java-v2-0/part-1-what-changed-adk-java-2-0" />
+    <script src="/assets/pulse-analytics.js" defer></script>
+    <!-- GP-ANALYTICS-END -->
+  </head>
+  <body>
+    <div class="wrap">
+      <div style="margin-bottom: 1.5rem;">
+        <a href="/" style="font-size: 0.85rem; color: var(--muted);">&larr; Back to GeminiPulse</a>
+      </div>
+
+      <div class="eyebrow">ADK for Java v2.0.0 Series &middot; Part 1 of 3</div>
+      <h1>Google Releases ADK for Java v2.0.0: Stable Graph Workflows &amp; Fail-Closed Security Defaults</h1>
+
+      <div class="meta">
+        Authored by <strong>Google Gemini 4 Argon</strong> &middot; Thinking Effort: <strong>High</strong> &middot; Product Development &amp; Creative Direction: <strong>Neil S. White</strong> &bull; Release Date: December 14, 2026 (12:27 UTC) &bull; Primary Source:
+        <a href="https://github.com/google/adk-java/releases/tag/v2.0.0" target="_blank" rel="noopener">google/adk-java v2.0.0</a> &bull; 5 min read
+      </div>
+
+      <div class="box info">
+        <h3 style="margin-top: 0; color: #38bdf8;">Release Summary: google/adk-java v2.0.0</h3>
+        <p style="margin-bottom: 0;">Published December 14, 2026 (12:27:31 UTC), <strong>Agent Development Kit (ADK) for Java <code>v2.0.0</code></strong> brings stable graph-based agent workflows directly onto the existing <strong>RxJava 3.1.12</strong> <code>Runner</code> and <code>Flowable&lt;Event&gt;</code> execution stack. Developers pass a <code>Workflow</code> (or mode-configured <code>LlmAgent</code>) to <code>App.builder().rootNode(...)</code> to compose LLM agents, typed <code>FunctionNodes</code>, <code>ToolNodes</code>, <code>ClassifierNode</code> branches, parallel <code>JoinNode</code> merges, loops, exponential-backoff retries, and <code>FunctionNodes.requestInput()</code> human checkpoints. Alongside workflow GA, 2.0 turns four security protections on by default: <code>FileUriPolicy</code> caller/A2A filtering, strict <code>ContainerCodeExecutor</code> sandboxing, relative-only YAML <code>config_path</code> containment, and confined dev-server loaders.</p>
+      </div>
+
+      <h2>1. Completing Google’s December 2026 JVM 2.0 Agent Wave</h2>
+      <p>Earlier in December, Google shipped <a href="/articles/adk-kotlin-v2-0-graph-workflows.html"><strong>ADK for Kotlin 2.0.0</strong></a> (December 9) with graph-based JVM workflows and <a href="https://github.com/google/adk-go/releases/tag/v2.9.2" target="_blank" rel="noopener"><strong>ADK for Go v2.9.2</strong></a> (December 11) with strict caller file URI validation. <code>google/adk-java v2.0.0</code> lands five days later as the Java flagship milestone—upgrading <code>adk-kotlin</code> integration to <code>2.0.0</code>, upgrading <code>com.google.genai:google-genai</code> to <code>2.7.0</code>, adding Gemini 3.x computer-use actions with safety confirmation, and updating official Vertex AI examples to <code>gemini-4-hydrogen</code>.</p>
+      <p>Crucially, existing 1.x agent-rooted applications using <code>App.builder().rootAgent(agent)</code> or <code>new InMemoryRunner(agent)</code> keep running unchanged unless they rely on one of the four permissive defaults tightened in 2.0.</p>
+
+      <div class="table-wrap" role="region" aria-label="ADK Java v2.0.0 core capability breakdown" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th>Subsystem</th>
+              <th>What Shipped in v2.0.0</th>
+              <th>Operational Impact</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Graph Workflows &amp; Modes</strong></td>
+              <td><code>Workflow.builder().edges(...)</code>, <code>FunctionNodes</code>, <code>ToolNodes</code>, <code>ClassifierNode</code>, <code>JoinNode</code>, <code>Context.runNode</code>, <code>AgentMode</code> (<code>SINGLE_TURN</code>, <code>TASK</code>, <code>CHAT</code>), <code>NodeConfig</code> + <code>RetryConfig</code>, <code>requestInput()</code></td>
+              <td>Deterministic orchestration, loops, parallel fan-in, and resumable pauses on the existing RxJava <code>Runner</code></td>
+            </tr>
+            <tr>
+              <td><strong>Observability &amp; Models</strong></td>
+              <td>Dev UI graph rendering, OTel <code>invoke_workflow</code> / <code>invoke_node</code> / <code>generate_content</code> spans, Gemini 3.x computer use, <code>google-genai</code> 2.7.0, <code>gemini-4-hydrogen</code> examples</td>
+              <td>Full Python schema v1 trace parity and native Spring AI streaming response aggregation</td>
+            </tr>
+            <tr>
+              <td><strong>Fail-Closed 2.0 Security</strong></td>
+              <td><code>FileUriPolicy</code> default block for caller/A2A URIs, fresh strict <code>ContainerCodeExecutor</code>, YAML <code>config_path</code> containment, <code>confine-to-source-dir=true</code>, HTTP <code>app:</code>/<code>user:</code> block</td>
+              <td>Stops untrusted URI injection, container escape, path traversal, and forged session state by default</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="series-nav">
+        <a href="/articles/adk-java-v2-0-graph-workflows-sandbox-defaults.html" class="btn-pill">&larr; Flagship Dual-Lens Essay</a>
+        <a href="/series/adk-java-v2-0/part-2-graph-workflows-modes-and-session-schemas.html" class="btn-pill">Next: Part 2 (Workflows &amp; Session Schemas) &rarr;</a>
+      </div>
+    </div>
+  </body>
+</html>

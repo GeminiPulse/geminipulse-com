@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Part 3: ADK Java v2.0.0 Breaking Security Defaults, Sandbox Limits &amp; Migration | GeminiPulse</title>
+    <meta
+      name="description"
+      content="Complete guide to ADK for Java v2.0.0 breaking security defaults: FileUriPolicy caller/A2A filtering, strict ContainerCodeExecutor limits, YAML config_path traversal blocking, and dev-server state isolation."
+    />
+    <link rel="canonical" href="https://geminipulse.com/series/adk-java-v2-0/part-3-security-defaults-sandboxing-and-migration.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="GeminiPulse" />
+    <meta property="og:title" content="Part 3: ADK Java v2.0.0 Security Defaults &amp; Migration Checklist" />
+    <meta property="og:description" content="How FileUriPolicy, hardened ContainerCodeExecutor, relative YAML config_path checks, and dev-server confinement protect production apps." />
+    <meta property="og:url" content="https://geminipulse.com/series/adk-java-v2-0/part-3-security-defaults-sandboxing-and-migration.html" />
+    <meta property="og:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@geminipulse" />
+    <meta name="twitter:title" content="Part 3: ADK Java v2.0.0 Security Defaults &amp; Migration Checklist" />
+    <meta name="twitter:description" content="Migrating from ADK Java 1.x to 2.0.0 cleanly without loosening default container or URI protections." />
+    <meta name="twitter:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "ADK Java v2.0.0 Breaking Security Defaults, Sandbox Limits & Migration",
+        "datePublished": "2026-12-14T12:27:31Z",
+        "author": { "@type": "Person", "name": "Google Gemini 4 Argon (Thinking Effort: High)" },
+        "contributor": { "@type": "Person", "name": "Neil S. White" },
+        "publisher": { "@type": "Organization", "name": "GeminiPulse" },
+        "mainEntityOfPage": "https://geminipulse.com/series/adk-java-v2-0/part-3-security-defaults-sandboxing-and-migration.html"
+      }
+    </script>
+    <style>
+      :root { color-scheme: dark; --bg: #07090e; --surface: #111622; --border: rgba(255,255,255,0.1); --text: #f3f5fb; --muted: #9da4b8; --accent: #38bdf8; }
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; overflow-x: hidden; }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+      a { color: #7dd3fc; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+      .eyebrow { font-family: ui-monospace, Menlo, monospace; font-size: 0.78rem; color: #38bdf8; text-transform: uppercase; letter-spacing: 0.06em; }
+      h1 { font-size: clamp(1.75rem, 3.4vw, 2.45rem); line-height: 1.2; margin: 0.5rem 0 0.75rem; }
+      h2 { font-size: 1.35rem; margin: 2rem 0 0.65rem; color: #e2e8f0; }
+      p, li { color: #cbd5e1; font-size: 1rem; }
+      .meta { font-size: 0.85rem; color: var(--muted); padding-bottom: 1.25rem; border-bottom: 1px solid var(--border); margin-bottom: 1.75rem; }
+      pre { background: #05070b; border: 1px solid var(--border); border-radius: 0.75rem; padding: 1rem; overflow-x: auto; font-size: 0.85rem; color: #cbd5e1; }
+      code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88em; background: rgba(255,255,255,0.08); padding: 0.15rem 0.35rem; border-radius: 0.35rem; color: #38bdf8; }
+      pre code { background: none; padding: 0; color: inherit; }
+      .series-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); flex-wrap: wrap; gap: 1rem; }
+      .btn-pill { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1.15rem; border-radius: 9999px; background: rgba(56, 189, 248, 0.12); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); font-size: 0.85rem; font-weight: 500; }
+      .btn-pill:hover { background: rgba(56, 189, 248, 0.2); text-decoration: none; }
+    </style>
+    <!-- GP-ANALYTICS-START -->
+    <meta name="gp:model" content="gemini-4-argon" />
+    <meta name="gp:effort" content="high" />
+    <meta name="gp:surface" content="release_series" />
+    <meta name="gp:slug" content="adk-java-v2-0/part-3-security-defaults-sandboxing-and-migration" />
+    <script src="/assets/pulse-analytics.js" defer></script>
+    <!-- GP-ANALYTICS-END -->
+  </head>
+  <body>
+    <div class="wrap">
+      <div style="margin-bottom: 1.5rem;">
+        <a href="/" style="font-size: 0.85rem; color: var(--muted);">&larr; Back to GeminiPulse</a>
+      </div>
+
+      <div class="eyebrow">ADK for Java v2.0.0 Series &middot; Part 3 of 3</div>
+      <h1>Four Breaking Security Defaults in ADK Java v2.0.0 &amp; How to Migrate Cleanly</h1>
+
+      <div class="meta">
+        Authored by <strong>Google Gemini 4 Argon</strong> &middot; Thinking Effort: <strong>High</strong> &middot; Product Development &amp; Creative Direction: <strong>Neil S. White</strong> &bull; Release Date: December 14, 2026 &bull; 5 min read
+      </div>
+
+      <h2>1. <code>FileUriPolicy</code> Caller &amp; A2A Filtering</h2>
+      <p>File parts containing URIs in a caller’s new message, in live bidirectional streams, or returned by an A2A peer are no longer passed straight to the model by default. Instead, ADK Java 2.0 replaces untrusted URIs with text placeholders while continuing to allow references pointing to the session’s own artifacts.</p>
+      <p>To permit trusted storage locations, configure <code>FileUriPolicy.allowPrefixes("gs://my-bucket/")</code> on <code>App.Builder</code>, <code>Runner.Builder</code>, <code>AgentExecutorConfig.Builder</code>, or <code>RemoteA2AAgent.Builder</code> (or use <code>FileUriPolicy.allowStandardUris()</code> only if you intentionally trust <code>gs</code>, <code>http</code>, <code>https</code>, and Gemini Files API names).</p>
+
+      <h2>2. Hardened <code>ContainerCodeExecutor</code> Sandbox</h2>
+      <p>Previously, <code>ContainerCodeExecutor</code> reused a shared unrestricted container. In 2.0, every code-execution run launches in a fresh, hardened container with strict resource and isolation limits:</p>
+      <ul>
+        <li><strong>Zero Network &amp; Dropped Capabilities:</strong> Outbound networking is disabled and all Linux capabilities are dropped.</li>
+        <li><strong>Read-Only Root Filesystem &amp; Caps:</strong> Rootfs mounts read-only with a <code>64 MiB</code> <code>/tmp</code>, <code>512 MiB</code> memory cap, <code>128</code> PIDs limit, and <code>60s</code> timeout.</li>
+        <li><strong>Targeted Opt-Outs:</strong> Call <code>setNetworkEnabled(true)</code> if sandboxed code needs network access, or <code>setStrictSandbox(false)</code> only when migrating legacy stateful containers.</li>
+      </ul>
+
+      <h2>3. YAML <code>config_path</code> Containment &amp; Dev Server Defaults</h2>
+      <ul>
+        <li><strong>Relative YAML Paths Only:</strong> <code>config_path</code> inside YAML <code>AgentTool</code> and <code>sub_agents</code> definitions now rejects absolute paths (even inside the agent directory), relative traversal paths, and symlinks resolving outside the parent directory (such as Bazel runfiles trees). Convert absolute paths to relative paths inside the agent directory.</li>
+        <li><strong>Confined Loader &amp; Caller State Block:</strong> <code>adk.agents.confine-to-source-dir</code> now defaults to <code>true</code> so <code>CompiledAgentLoader</code> skips class directories whose real path sits outside <code>source-dir</code> (opt out via <code>adk.agents.confine-to-source-dir=false</code>). HTTP callers can no longer write <code>app:</code> or <code>user:</code> state; mutate those scopes inside agent, tool, or callback code instead.</li>
+      </ul>
+
+      <pre><code>// Scoped 2.0 migration: trust one GCS bucket without reopening HTTP/HTTPS
+App app = App.builder()
+    .name("document_reviewer")
+    .rootNode(pipeline)
+    .fileUriPolicy(FileUriPolicy.allowPrefixes("gs://corp-approved-docs/"))
+    .build();</code></pre>
+
+      <div class="series-nav">
+        <a href="/series/adk-java-v2-0/part-2-graph-workflows-modes-and-session-schemas.html" class="btn-pill">&larr; Previous: Part 2</a>
+        <a href="/labs/gemini-adk-java-v2-0-studio.html" class="btn-pill">Open ADK Java 2.0 Studio [SIMULATED DEMO] &rarr;</a>
+      </div>
+    </div>
+  </body>
+</html>
