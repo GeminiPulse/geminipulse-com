@@ -36,6 +36,22 @@
   </entry>
 
   <entry>
+    <title>Google Cloud, MIT Project NANDA &amp; Cisco Outshift Connect the Agentic Web With Open ARD &amp; AI Catalog Standards. (Flagship Gemini Essay)</title>
+    <link href="https://geminipulse.com/articles/ard-ai-catalog-agentic-web.html" />
+    <id>https://geminipulse.com/articles/ard-ai-catalog-agentic-web.html</id>
+    <updated>2026-12-14T00:00:00.000Z</updated>
+    <summary>Google Cloud AI (Junjie Bu &amp; Alan Blount), MIT Media Lab (Project NANDA), and Cisco Outshift (AGNTCY) detail open cross-domain discovery pairing AI Catalog (/.well-known/ai-catalog.json) with Agentic Resource Discovery (/.well-known/ard.json)—adopted across SAP Agent Gateway GA, AWS Agent Registry, GitHub Agent Finder, Snowflake Cortex, Hugging Face, GoDaddy ANS, Chrome Lighthouse, and Google Antigravity.</summary>
+  </entry>
+
+  <entry>
+    <title>Google Cloud Ships Composable StepBasedLLMMetric &amp; AutoRater Customization Skill to Calibrate Domain Agent Evals. (Flagship Gemini Essay)</title>
+    <link href="https://geminipulse.com/articles/agent-eval-domain-metrics.html" />
+    <id>https://geminipulse.com/articles/agent-eval-domain-metrics.html</id>
+    <updated>2026-12-14T00:00:00.000Z</updated>
+    <summary>Google Cloud AI (Dima Melnyk &amp; Naveksha Sood) introduces multi-agent StepBasedLLMMetric pipelines (filtering traces with Python AgentDataPreprocessor, chaining 1- or 2-step Gemini 4 Hydrogen / partner judges, and majority-voting weights) plus the open-source agent-platform-autorater-customization skill—cutting 24-session verdict flips from 7 to 1 and lifting travel-concierge scenario passes from 21% (8/38) to 72% (28/39).</summary>
+  </entry>
+
+  <entry>
     <title>Google Cloud &amp; Pyl.Tech Detail Production Gemini Agent Governance: 20+ Systems, Cloud Run MCPs &amp; Zero LLM Financial Math. (Flagship Gemini Essay)</title>
     <link href="https://geminipulse.com/articles/pyltech-gemini-agent-governance.html" />
     <id>https://geminipulse.com/articles/pyltech-gemini-agent-governance.html</id>
@@ -52,27 +68,11 @@
   </entry>
 
   <entry>
-    <title>Agent Adoption Breaks When IT Cannot Enforce Browser Policy, Clean Laptops Lack Python, or Prefix Rules Leak Shell Vars. Antigravity v2.40.0 &amp; CLI v1.5.30 Close the Enterprise Governance, Runtime &amp; Security Gaps. (Flagship Gemini Essay)</title>
-    <link href="https://geminipulse.com/articles/antigravity-v2-40-cli-v1-5-30.html" />
-    <id>https://geminipulse.com/articles/antigravity-v2-40-cli-v1-5-30.html</id>
-    <updated>2026-12-12T08:02:08.000Z</updated>
-    <summary>Shipped across December 11 and December 12, 2026 (08:02 UTC), Google pairs Antigravity Desktop v2.40.0 (10 improvements, 24 fixes, 7 new legal and AppSec partner plugins) with CLI v1.5.30 (bundled Python MCP fallback, POSIX env-var exact-match guards, ctx% compaction telemetry, and .jj Jujutsu workspace support).</summary>
-  </entry>
-
-  <entry>
-    <title>AI Coders Pass Their Own Tests While Failing Secret Grading 73% of the Time. Google Cloud’s 1,300-Run Swarm Coordinator Study Exposes Silent Agent Shortcuts—And the Four Controls That Reach 100% Fault Containment. (Flagship Gemini Essay)</title>
-    <link href="https://geminipulse.com/articles/designing-better-loops-swarm-coordinator.html" />
-    <id>https://geminipulse.com/articles/designing-better-loops-swarm-coordinator.html</id>
-    <updated>2026-12-11T21:00:00.000Z</updated>
-    <summary>Published December 11, 2026 on Google Cloud Blog alongside the open-source GoogleCloudLabs/swarm-coordinator technical report, Google engineers benchmarked Gemini 4 Argon, Gemini 3.8 Flash, and Claude Opus 5 across 1,300+ autonomous builds and 18,000 council decisions.</summary>
-  </entry>
-
-  <entry>
-    <title>Opportunistic Prompt Caching Made Agent Bills Unpredictable. Google Overhauls Gemini 4 Caching With a Guaranteed 5-Minute Minimum TTL, 1.25x Cache Writes, and Per-Turn Opt-Out Control. (Flagship Gemini Essay)</title>
-    <link href="https://geminipulse.com/articles/gemini-4-caching-pricing-changes.html" />
-    <id>https://geminipulse.com/articles/gemini-4-caching-pricing-changes.html</id>
-    <updated>2026-12-11T08:00:00.000Z</updated>
-    <summary>Published December 11, 2026 on the Gemini API Changelog ahead of a January 12, 2027 rollout, Google replaces best-effort retention on all Gemini 4 models with a five-minute floor for 95% read discounts while giving one-shot workloads an immediate cache_control opt-out.</summary>
+    <title>Google Workspace Studio Adds Per-Step &quot;My Approval Required&quot; Gates, Custom Gmail Label Triggers &amp; 50 Encrypted Webhook Headers. (Flagship Gemini Essay)</title>
+    <link href="https://geminipulse.com/articles/workspace-studio-approvals-webhooks.html" />
+    <id>https://geminipulse.com/articles/workspace-studio-approvals-webhooks.html</id>
+    <updated>2026-12-14T20:09:18.000Z</updated>
+    <summary>Google Workspace Studio flows now support per-step manual approval toggles (with flow-canvas badges, Approvals page infinite scroll, and Google Chat alerts), custom user-created Gmail label triggers in &quot;When I get an email&quot;, and up to 50 encrypted-at-rest static HTTP headers in &quot;Send a webhook&quot; across Rapid and Scheduled Release domains.</summary>
   </entry>
 
   <entry>

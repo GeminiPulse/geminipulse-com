@@ -43,6 +43,18 @@
     <priority>0.98</priority>
   </url>
   <url>
+    <loc>https://geminipulse.com/articles/ard-ai-catalog-agentic-web.html</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.98</priority>
+  </url>
+  <url>
+    <loc>https://geminipulse.com/articles/agent-eval-domain-metrics.html</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.98</priority>
+  </url>
+  <url>
     <loc>https://geminipulse.com/articles/pyltech-gemini-agent-governance.html</loc>
     <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
@@ -55,20 +67,8 @@
     <priority>0.98</priority>
   </url>
   <url>
-    <loc>https://geminipulse.com/articles/antigravity-v2-40-cli-v1-5-30.html</loc>
-    <lastmod>2026-12-12</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.98</priority>
-  </url>
-  <url>
-    <loc>https://geminipulse.com/articles/designing-better-loops-swarm-coordinator.html</loc>
-    <lastmod>2026-12-11</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.98</priority>
-  </url>
-  <url>
-    <loc>https://geminipulse.com/articles/gemini-4-caching-pricing-changes.html</loc>
-    <lastmod>2026-12-11</lastmod>
+    <loc>https://geminipulse.com/articles/workspace-studio-approvals-webhooks.html</loc>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.98</priority>
   </url>
