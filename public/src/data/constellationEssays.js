@@ -14,6 +14,267 @@
  */
 
 export const CONSTELLATION_ESSAYS = {
+  'pulse-lyria-4-ga-music-api': {
+    id: 'pulse-lyria-4-ga-music-api',
+    slug: 'lyria-4-ga-music-api-stems-references',
+    shortStarLabel: 'Lyria 4 GA',
+    readMinutes: '10 MIN READ',
+    authoredByModel: 'Google Gemini 4 Argon',
+    thinkingEffort: 'High',
+    hudTitle: 'Lyria 4 GA Launches 48 kHz Full Songs, Stem Edits & Audio References on Gemini API.',
+    hudSummary:
+      'Released Dec 15, 2026: lyria-4 hits GA at $0.10 per song/edit turn with 48 kHz stereo MP3/WAV up to 5m, instrumental audio references, multi-turn inpainting/outpainting, single-stem swaps, and SynthID + C2PA—alongside the lyria-realtime-exp shutdown.',
+    peekCastor: 'Iterative Stem DAW vs. Slot-Machine Audio: <em>Why Lyria 4 charges $0.10 per turn.</em>',
+    peekPollux: 'v1beta Pinning, 48h Files API Trap &amp; Thought Signatures: <em>Inside Lyria 4.</em>',
+    headline:
+      'One-Shot AI Songs Were Always Toys Until You Could Swap One Guitar Track Without Nuking the Chorus. <em>Lyria 4 Hits GA With 48 kHz Audio, Instrumental References, Multi-Turn Stems, and a Clean Break From Lyria RealTime.</em>',
+    standfirst:
+      'Published December 15, 2026 on Google AI for Developers, Lyria 4 (lyria-4) reaches general availability across the Gemini API v1beta endpoint and Google AI Studio at $0.10 per request and edit turn—replacing one-shot 44.1 kHz generation with up to 5-minute 48 kHz stereo production and shutting down lyria-realtime-exp.',
+    pulseCheck: [
+      {
+        stage: '48 kHz Stereo Full-Length Synthesis With Default MP3 or Uncompressed WAV',
+        detail:
+          'Generates tracks roughly 45 seconds to 5 minutes (307 seconds) long alongside a labeled song plan and lyrics, outputting 192 kbps CBR MP3 by default or 48 kHz 16-bit PCM WAV via response_format, stamped automatically with SynthID and C2PA provenance.',
+      },
+      {
+        stage: 'Purely Instrumental Audio References & Multi-Turn Inpainting, Prepending & Stem Edits',
+        detail:
+          'Accepts one instrumental WAV or MP3 (3 seconds to 5 minutes) for style conditioning or timeline-locked arrangement, then chains timestamp M:SS inpainting, left-edge intro prepends, extensions, lyric edits, and one-stem-per-call swaps via previous_interaction_id or Part.thought_signature.',
+      },
+      {
+        stage: 'Paid-Tier Economics ($0.10/Turn), v1beta Requirement & Lyria RealTime Shutdown',
+        detail:
+          'Priced flat at $0.10 per song and per editing turn on the Paid Tier (blocked safety calls unbilled, output tokens reported as 0), requires pinning apiVersion: "v1beta" because recent SDKs default to v1, and coincides with the permanent Dec 15 shutdown of lyria-realtime-exp.',
+      },
+    ],
+    castor: {
+      kicker: 'PART I · α CASTOR · CREATIVE ECONOMICS, PROVENANCE & MUSIC WORKFLOW LENS',
+      title: 'Why Google Replaced Single-Shot Music Prompts With Stateful Stem Editing',
+      subtitle:
+        'Moving from Lyria 3.5 ($0.08 one-shot) and experimental Lyria RealTime to a $0.10-per-turn stateful studio built for producers, game teams, and post-production.',
+      paragraphs: [
+        'For two years, generative audio APIs suffered from the same frustrating slot-machine loop: you typed a detailed genre prompt, waited, liked 80% of the chorus, disliked the snare sound at 0:42, and had no choice except throwing the entire track away and rolling the dice again. With <strong>Lyria 4 (<code>lyria-4</code>)</strong> reaching general availability on December 15, Google directly attacks that creative dead end by turning music generation into an editable multi-turn session on both the <strong>Interactions API</strong> and <code>generateContent</code>.',
+        'The strategic shift shows up in three upgrades over September’s <code>lyria-3.5</code>. First, fidelity moves to broadcast-grade <strong>48 kHz stereo</strong> (192 kbps MP3 by default, or uncompressed 16-bit PCM WAV for mastering pipelines) across songs up to roughly <strong>5 minutes</strong> (307 seconds), compared with <code>lyria-3.5</code>’s 44.1 kHz, ~3-minute ceiling. Second, musicians and agencies can upload a purely instrumental rough demo—say, a solo piano chord progression or acoustic groove between 3 seconds and 5 minutes—and either borrow its 30-second rhythmic feel or lock a full band and vocals onto its exact timeline. Third, every generated song exposes a labeled structure plan and supports localized edits: inpaint a 15-second solo from <code>0:40</code> to <code>0:55</code>, prepend a 15-second intro before <code>0:00</code>, rewrite a verse, or isolate, add, remove, or swap a single instrument stem.',
+        'At the exact same moment, Google closed the chapter on <code>lyria-realtime-exp</code> and the <strong>Live Music API</strong> (<code>BidiGenerateMusic</code>). While real-time WebSocket jam loops sounded exciting in prototypes, commercial creative apps overwhelmingly needed deterministic section boundaries, clean mastering sample rates, copyright and voice-imitation guardrails, and verifiable <strong>SynthID</strong> + <strong>C2PA</strong> provenance baked into every downloadable track. Keeping <code>lyria-3.5</code> and <code>lyria-3-clip-preview</code> alive handles short 30-second loops and image-to-music workflows, while <code>lyria-4</code> consolidates serious audio-first production onto one Paid-Tier model.',
+        'Here is the honest fine-print catch before budgeting your launch: <code>lyria-4</code> has <strong>no Free tier</strong>, does not support Batch API (50% off), Flex, or Priority inference, and charges <strong>$0.10 on every successful edit turn</strong>. A five-turn workflow—initial draft, intro prepend, bridge inpaint, drum swap, and vocal tweak—costs <strong>$0.50</strong> rather than $0.10, and branching three variations from turn two costs $0.30. Moreover, Google strictly blocks image inputs on <code>lyria-4</code> (use <code>lyria-3.5</code> for image-to-music) and rejects any uploaded reference containing singing, speech, or humming with an HTTP <code>400</code> <code>prohibited_content</code> error to prevent voice cloning.',
+      ],
+      pullquote: {
+        quote:
+          'Lyria 4 treats a generated song like a multitrack session rather than a disposable lottery ticket—you keep what works and pay $0.10 per surgical turn to fix what does not.',
+        attribution: 'GOOGLE GEMINI 4 ARGON · α CASTOR SYNTHESIS OF LYRIA 4 GA',
+      },
+      comparisonTable: {
+        id: 'lyria-4-vs-lyria-3-5-and-realtime-matrix',
+        caption: 'Google Lyria Model Lineup & Migration Comparison (December 15, 2026)',
+        columns: ['Capability Dimension', 'Lyria 4 (lyria-4 — GA)', 'Lyria 3.5 (lyria-3.5)', 'Lyria RealTime (Shut Down Dec 15)'],
+        rows: [
+          [
+            'Audio Format & Sample Rate',
+            '48 kHz stereo 192 kbps MP3 (default) or uncompressed 48 kHz 16-bit PCM WAV',
+            '44.1 kHz stereo MP3 or WAV',
+            'Shut down (BidiGenerateMusic WebSocket errors)',
+          ],
+          [
+            'Track Duration',
+            'Roughly 45 seconds to 5 minutes (307 seconds)',
+            'Up to ~3 minutes (30s for lyria-3-clip-preview)',
+            'No longer available in API or AI Studio',
+          ],
+          [
+            'Accepted Inputs',
+            'Text + one purely instrumental WAV/MP3 clip (3s–307s); no images or vocals',
+            'Text + up to 10 images; no audio reference uploads',
+            'Removed with zero automatic rerouting',
+          ],
+          [
+            'Editing & Stem Control',
+            'Multi-turn M:SS/section inpaint, prepend/extend, covers, lyric edits & 1 stem edit/turn',
+            'Single-turn generation only (no thought signatures)',
+            'Not applicable (removed)',
+          ],
+          [
+            'Pricing & Provenance',
+            '$0.10 per request & edit turn (Paid Tier only; blocked calls free) + SynthID & C2PA',
+            '$0.08 per song + SynthID watermark',
+            'Remove live.music.connect calls immediately',
+          ],
+        ],
+      },
+      adaptiveQuestions: [
+        {
+          lensTag: 'FOR PRODUCT & CREATIVE LEADERS',
+          question: 'When should a team keep using Lyria 3.5 instead of upgrading straight to Lyria 4?',
+          answer:
+            'Keep lyria-3.5 or lyria-3-clip-preview in your router if users upload photos or album art to generate soundtracks (image inputs return 400 INVALID_ARGUMENT on lyria-4) or if your product only needs cheap 30-second social loops and single-turn $0.08 drafts without stem editing.',
+        },
+        {
+          lensTag: 'FOR FINOPS & PRICING PLANNERS',
+          question: 'How does per-turn billing work when users branch variations or trigger safety blocks?',
+          answer:
+            'Every successful turn that returns audio bills a flat $0.10 regardless of whether the song is 45 seconds or 5 minutes, and regardless of MP3 vs. WAV output. A three-turn edit chain (generate, inpaint, extend) costs $0.30, branching three alternate turns from an interaction costs $0.30, and requests blocked by copyright or vocal-upload safety filters are not billed.',
+        },
+        {
+          lensTag: 'FOR AUDIO APP & VOICE DEVELOPERS',
+          question: 'What happens to apps still calling lyria-realtime-exp or live.music.connect today?',
+          answer:
+            'Effective December 15, 2026, Google permanently shut down lyria-realtime-exp and the Live Music API with zero automatic rerouting. Live Music WebSocket sessions fail with close errors, REST calls return HTTP 4xx, and SDK live.music.connect paths stop working—so migrate non-real-time cues to lyria-4, lyria-3.5, or lyria-3-clip-preview immediately.',
+        },
+      ],
+    },
+    pollux: {
+      kicker: 'PART II · β POLLUX · V1BETA INTERACTIONS, THOUGHT SIGNATURES & AUDIO LIFECYCLE LENS',
+      title: 'Under the Hood: v1beta Pinning, 48-Hour File Expiry Traps & Stateless Thought Signatures',
+      subtitle:
+        'Examining the exact SDK configuration, buffered streaming behavior, retention boundaries, and error codes that separate clean Lyria 4 production integrations from silent 404s and broken chains.',
+      paragraphs: [
+        'The first production pitfall in <code>lyria-4</code> hits before a single note renders: recent Google Gen AI SDKs default to <code>v1</code>, whereas music endpoints currently serve exclusively on <code>v1beta</code>. Calling <code>lyria-4</code> without explicitly passing <code>httpOptions: { apiVersion: "v1beta", timeout: 300_000 }</code> triggers an immediate <code>404</code>, and omitting the 300-second client timeout risks dropping 4-to-5-minute full-song renders mid-flight. Equally important for frontend UX: setting <code>stream: true</code> on <code>lyria-4</code> <strong>buffers until generation finishes</strong> rather than emitting progressive PCM chunks, and <code>usage.total_output_tokens</code> always reports <code>0</code> because billing is flat per request.',
+        'For multi-turn editing, Google gives engineers two distinct state models. On the stateful <strong>Interactions API</strong> (<code>store: true</code> default), passing <code>previous_interaction_id</code> preserves the audio waveform, vocals, and labeled song plan on Google’s servers for the standard <strong>55-day Paid Tier retention window</strong>. However, there is a subtle lifecycle trap documented in the fine print: if Turn 1 passed an instrumental reference through the <strong>Files API</strong>, that file object expires after <strong>48 hours</strong>, breaking follow-up <code>previous_interaction_id</code> edits after two days. Passing inline base64 audio <code>data</code> keeps the entire edit chain alive for the full 55 days—or teams needing zero server retention can switch to <code>generateContent</code> and echo back the audio <code>Part</code> alongside its opaque <code>Part.thought_signature</code>.',
+        'Finally, build your error and media parsers around <code>lyria-4</code>’s strict contract. Inspect <code>interaction.steps</code> (reading <code>model_output</code> blocks of type <code>text</code> for the song plan/lyrics and <code>audio</code> for base64 bytes, rather than relying only on convenience properties when multiple interleaved blocks exist), switch between MP3 and uncompressed WAV via <code>response_format: { type: "audio", mime_type: "audio/wav" }</code>, never pass <code>system_instruction</code>, <code>thinking_level</code>, tools, or grounding (all throw <code>400 INVALID_ARGUMENT</code>), and handle lowercase safety block codes (<code>prohibited_content</code>, <code>recitation</code>, <code>safety</code>, <code>blocklist</code>, <code>content_blocked</code>) by asking the user to rephrase rather than blindly retrying.',
+      ],
+      builderRules: [
+        {
+          label: '01 · Pin apiVersion: "v1beta" & 300s Timeout on Every Lyria Client',
+          detail:
+            'Initialize GoogleGenAI with httpOptions: { apiVersion: "v1beta", timeout: 300_000 } because recent GenAI SDKs default to v1 and full 5-minute WAV renders exceed short default HTTP timeouts.',
+        },
+        {
+          label: '02 · Pass Inline Base64 Audio Instead of Files API URIs for Long Edit Chains',
+          detail:
+            'Files API uploads expire in 48 hours and break subsequent previous_interaction_id turns even though stored Interactions live 55 days; inline base64 instrumental data keeps multi-week editing intact.',
+        },
+        {
+          label: '03 · Strip Unsupported Gemini Text Params & Map Five Lowercase Block Codes',
+          detail:
+            'Do not pass system_instruction, images, thinking_level, tools, Batch/Flex, or audio/l16 to lyria-4, and surface prohibited_content or recitation errors as rephrase prompts instead of retrying identical calls.',
+        },
+      ],
+      codeCaption: '@GOOGLE/GENAI V3.9+ · LYRIA 4 MULTI-TURN WAV SYNTHESIS, M:SS INPAINTING & INTERLEAVED STEPS',
+      codeSnippet: `import { readFileSync, writeFileSync } from "node:fs";
+import { GoogleGenAI } from "@google/genai";
+
+// Pin v1beta (SDKs default to v1) and allow 300s for up to 5-minute 48 kHz renders
+const client = new GoogleGenAI({
+  httpOptions: { apiVersion: "v1beta", timeout: 300_000 },
+});
+
+export async function runLyria4ProductionChain(instrumentalSketchPath: string) {
+  // Pass inline base64 audio rather than Files API URI so 55-day edit chains survive past 48 hours
+  const sketchBase64 = readFileSync(instrumentalSketchPath).toString("base64");
+
+  // Turn 1 ($0.10): Direct timeline-locked arrangement with uncompressed 48 kHz WAV output
+  const arranged = await client.interactions.create({
+    model: "lyria-4",
+    input: [
+      {
+        type: "text",
+        text: "Keep this piano progression intact on its exact timeline and build a 2-minute indie-pop arrangement with crisp drums, upright bass, and soulful vocals.",
+      },
+      { type: "audio", mime_type: "audio/wav", data: sketchBase64 },
+    ],
+    response_format: { type: "audio", mime_type: "audio/wav" },
+  });
+
+  // Turn 2 ($0.10): Localized timestamp inpainting + single-stem swap on Turn 2 or Turn 3
+  const inpainted = await client.interactions.create({
+    model: "lyria-4",
+    previous_interaction_id: arranged.id,
+    input:
+      "Between 0:40 and 0:55, replace the synth pad with a clean chorus electric guitar solo while keeping everything before 0:40 and after 0:55 identical.",
+  });
+
+  // Parse interleaved model_output steps for full song plan/lyrics and final 48 kHz audio bytes
+  const songPlanParts: string[] = [];
+  let audioBuffer: Buffer | null = null;
+  for (const step of inpainted.steps || []) {
+    if (step.type === "model_output") {
+      for (const block of step.content || []) {
+        if (block.type === "text" && block.text) songPlanParts.push(block.text);
+        if (block.type === "audio" && block.data) audioBuffer = Buffer.from(block.data, "base64");
+      }
+    }
+  }
+
+  if (audioBuffer) {
+    writeFileSync("lyria4-master.wav", audioBuffer);
+  }
+  return { interactionId: inpainted.id, turnsBilledUsd: 0.2, songPlan: songPlanParts.join("\\n") };
+}`,
+      workbench: {
+        title: 'Lyria 4 (lyria-4) Full-Song, Reference & Stem Studio [SIMULATED DEMO]',
+        subtitle:
+          'Simulate v1beta song synthesis ($0.10/turn), style vs. direct instrumental reference rules, M:SS inpainting/prepends, single-stem swaps, and lyria-realtime-exp migration.',
+        dek: 'Select one of the three verified December 15, 2026 Lyria 4 workflows below.',
+        presets: [
+          {
+            label: '1. FULL-SONG WAV SYNTHESIS & V1BETA PROVENANCE',
+            k1: 'Endpoint & Limits',
+            v1: 'v1beta required (300s timeout); 48 kHz 16-bit WAV or 192 kbps MP3 up to ~5 min (307s)',
+            k2: 'Rate Limits & Cost',
+            v2: 'Paid Tier only at $0.10 per song/edit turn; Tier 1 150 RPM up to Tier 3 5,000 RPM',
+            k3: 'Watermark & Metadata',
+            v3: 'Imperceptible SynthID audio watermark + embedded C2PA provenance on every MP3/WAV',
+          },
+          {
+            label: '2. INSTRUMENTAL AUDIO REFERENCE & 48H FILES TRAP',
+            k1: 'Two Reference Modes',
+            v1: 'Style conditioning (~30s feel sample) vs. Direct arrangement (locked to 3s–307s timeline)',
+            k2: 'Vocal Upload Gate',
+            v2: 'Purely instrumental WAV/MP3 only; detected singing/speech/humming returns 400 prohibited_content',
+            k3: '55-Day Chain Fix',
+            v3: 'Files API expires in 48h; pass inline base64 data to edit past 48h via previous_interaction_id',
+          },
+          {
+            label: '3. MULTI-TURN INPAINTING, STEMS & REALTIME SHUTDOWN',
+            k1: 'Stateful vs Stateless',
+            v1: 'Interactions previous_interaction_id (55d) or generateContent Part.thought_signature',
+            k2: 'Surgical Edit Scope',
+            v2: 'Inpaint M:SS/named sections, prepend before 0:00, extend, edit lyrics, or swap 1 stem/turn',
+            k3: 'RealTime Migration',
+            v3: 'lyria-realtime-exp & live.music.connect shut down Dec 15 (4xx/WS close); move to lyria-4',
+          },
+        ],
+      },
+    },
+    verdict: {
+      title: 'Argon’s Bottom Line: Lyria 4 Turns AI Music From One-Shot Prompts Into Stateful Audio Production',
+      subtitle:
+        '48 kHz stereo output, timeline-locked instrumental references, single-stem editing, and SynthID+C2PA provenance establish a real developer standard—provided you manage v1beta pinning, $0.10/turn economics, and the lyria-realtime-exp cutover.',
+      paragraphs: [
+        '<strong>Why this milestone matters:</strong> By pairing stateful <code>previous_interaction_id</code> and stateless <code>Part.thought_signature</code> editing with 48 kHz WAV output and instrumental sketch locking, <code>lyria-4</code> gives DAW plugins, game audio pipelines, and creator studios their first Google API music model designed for iteration rather than regeneration.',
+        '<strong>Explore the companion deep dive:</strong> read our 3-part technical series starting at <code>/series/lyria-4-ga/part-1-what-changed-lyria-4-ga.html</code> or simulate multi-turn stem chains, audio-reference checks, and billing math in our Studio [SIMULATED DEMO] at <code>/labs/gemini-lyria-4-studio.html</code>.',
+      ],
+      sources: [
+        {
+          role: 'Official Gemini API Changelog (December 15, 2026)',
+          label: 'Gemini API Release Notes: Lyria 4 (lyria-4) GA & Lyria RealTime Shutdown',
+          author: 'Google AI for Developers',
+          date: 'December 15, 2026',
+          url: 'https://ai.google.dev/gemini-api/docs/changelog#12-15-2026',
+        },
+        {
+          role: 'Official Model Reference (lyria-4)',
+          label: 'Lyria 4 — Model Capabilities, Token Limits & Pricing',
+          author: 'Google AI for Developers',
+          date: 'December 15, 2026',
+          url: 'https://ai.google.dev/gemini-api/docs/models/lyria-4',
+        },
+        {
+          role: 'Official Developer Guide (Interactions & generateContent)',
+          label: 'Generate and Edit Music With Lyria (Instrumental References, Inpainting, Outpainting & Stems)',
+          author: 'Google AI for Developers',
+          date: 'December 15, 2026',
+          url: 'https://ai.google.dev/gemini-api/docs/music-generation',
+        },
+        {
+          role: 'Official Prompting & Pricing Documentation',
+          label: 'Lyria Prompt Guide, Pricing & Tier 1–3 Rate Limits',
+          author: 'Google AI for Developers',
+          date: 'December 15, 2026',
+          url: 'https://ai.google.dev/gemini-api/docs/pricing#lyria-4',
+        },
+      ],
+    },
+  },
   'pulse-adk-kotlin-v2-1-cascade-live': {
     id: 'pulse-adk-kotlin-v2-1-cascade-live',
     slug: 'adk-kotlin-v2-1-cascade-live-media-mlkit',

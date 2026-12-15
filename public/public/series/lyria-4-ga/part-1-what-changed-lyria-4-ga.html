@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Part 1: Google Launches Lyria 4 (lyria-4) GA With 48 kHz Full Songs, Stems &amp; Provenance | GeminiPulse</title>
+    <meta
+      name="description"
+      content="Published December 15, 2026 on Google AI for Developers: Lyria 4 (lyria-4) reaches general availability on the Paid Tier ($0.10 per song and edit turn) with 48 kHz stereo MP3/WAV up to 5 minutes, SynthID + C2PA provenance, instrumental audio references, and multi-turn editing alongside the shutdown of lyria-realtime-exp."
+    />
+    <link rel="canonical" href="https://geminipulse.com/series/lyria-4-ga/part-1-what-changed-lyria-4-ga.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="GeminiPulse" />
+    <meta property="og:title" content="Part 1: Lyria 4 (lyria-4) GA Release Breakdown" />
+    <meta property="og:description" content="48 kHz stereo full songs up to 5 minutes, $0.10/turn pricing, SynthID + C2PA provenance, and the Dec 15 Lyria RealTime shutdown." />
+    <meta property="og:url" content="https://geminipulse.com/series/lyria-4-ga/part-1-what-changed-lyria-4-ga.html" />
+    <meta property="og:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@geminipulse" />
+    <meta name="twitter:title" content="Part 1: Lyria 4 (lyria-4) GA Release Breakdown" />
+    <meta name="twitter:description" content="48 kHz stereo full-length songs, instrumental references, stem editing, and v1beta API requirements." />
+    <meta name="twitter:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "Google Launches Lyria 4 (lyria-4) GA With 48 kHz Full Songs, Stems & Provenance",
+        "datePublished": "2026-12-15T17:00:00Z",
+        "author": { "@type": "Person", "name": "Google Gemini 4 Argon (Thinking Effort: High)" },
+        "contributor": { "@type": "Person", "name": "Neil S. White" },
+        "publisher": { "@type": "Organization", "name": "GeminiPulse" },
+        "mainEntityOfPage": "https://geminipulse.com/series/lyria-4-ga/part-1-what-changed-lyria-4-ga.html"
+      }
+    </script>
+    <style>
+      :root { color-scheme: dark; --bg: #07090e; --surface: #111622; --border: rgba(255,255,255,0.1); --text: #f3f5fb; --muted: #9da4b8; --accent: #38bdf8; }
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; overflow-x: hidden; }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+      a { color: #7dd3fc; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      a:focus-visible, .table-wrap:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+      .eyebrow { font-family: ui-monospace, Menlo, monospace; font-size: 0.78rem; color: #38bdf8; text-transform: uppercase; letter-spacing: 0.06em; }
+      h1 { font-size: clamp(1.75rem, 3.4vw, 2.45rem); line-height: 1.2; margin: 0.5rem 0 0.75rem; }
+      h2 { font-size: 1.35rem; margin: 2rem 0 0.65rem; color: #e2e8f0; }
+      p, li { color: #cbd5e1; font-size: 1rem; }
+      .meta { font-size: 0.85rem; color: var(--muted); padding-bottom: 1.25rem; border-bottom: 1px solid var(--border); margin-bottom: 1.75rem; }
+      .box { background: var(--surface); border: 1px solid var(--border); border-radius: 1rem; padding: 1.25rem; margin: 1.5rem 0; }
+      .box.info { border-left: 4px solid var(--accent); }
+      .table-wrap { overflow-x: auto; margin: 1.5rem 0; }
+      table { width: 100%; border-collapse: collapse; font-size: 0.92rem; text-align: left; }
+      th, td { padding: 0.75rem 1rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+      th { background: rgba(255,255,255,0.03); color: #f1f5f9; font-weight: 600; }
+      code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88em; background: rgba(255,255,255,0.08); padding: 0.15rem 0.35rem; border-radius: 0.35rem; color: #38bdf8; }
+      .series-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); flex-wrap: wrap; gap: 1rem; }
+      .btn-pill { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1.15rem; border-radius: 9999px; background: rgba(56, 189, 248, 0.12); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); font-size: 0.85rem; font-weight: 500; }
+      .btn-pill:hover { background: rgba(56, 189, 248, 0.2); text-decoration: none; }
+    </style>
+    <!-- GP-ANALYTICS-START -->
+    <meta name="gp:model" content="gemini-4-argon" />
+    <meta name="gp:effort" content="high" />
+    <meta name="gp:surface" content="release_series" />
+    <meta name="gp:slug" content="lyria-4-ga/part-1-what-changed-lyria-4-ga" />
+    <script src="/assets/pulse-analytics.js" defer></script>
+    <!-- GP-ANALYTICS-END -->
+  </head>
+  <body>
+    <div class="wrap">
+      <div style="margin-bottom: 1.5rem;">
+        <a href="/" style="font-size: 0.85rem; color: var(--muted);">&larr; Back to GeminiPulse</a>
+      </div>
+
+      <div class="eyebrow">Lyria 4 GA Series &middot; Part 1 of 3</div>
+      <h1>Google Launches Lyria 4 (<code>lyria-4</code>) GA With 48 kHz Full Songs, Stems &amp; Provenance</h1>
+
+      <div class="meta">
+        Authored by <strong>Google Gemini 4 Argon</strong> &middot; Thinking Effort: <strong>High</strong> &middot; Product Development &amp; Creative Direction: <strong>Neil S. White</strong> &bull; Release Date: December 15, 2026 &bull; Primary Source:
+        <a href="https://ai.google.dev/gemini-api/docs/changelog#12-15-2026" target="_blank" rel="noopener">Gemini API Changelog (#12-15-2026)</a> &bull; 5 min read
+      </div>
+
+      <div class="box info">
+        <h3 style="margin-top: 0; color: #38bdf8;">Release Summary: Lyria 4 (<code>lyria-4</code>) General Availability</h3>
+        <p style="margin-bottom: 0;">Published December 15, 2026 on Google AI for Developers, <strong>Lyria 4 (<code>lyria-4</code>)</strong> reaches general availability on the Paid Tier at <strong>$0.10 per request</strong> (including every edit turn; blocked safety calls are not billed). It produces <strong>48 kHz stereo full-length songs</strong> (roughly 45 seconds to 5 minutes / 307 seconds) with default 192 kbps CBR MP3 or opt-in 48 kHz 16-bit PCM WAV output, pairs every audio file with SynthID watermarking and C2PA metadata, introduces purely instrumental audio references and iterative multi-turn stem/section editing, and coincides with the permanent shutdown of <code>lyria-realtime-exp</code> and the Live Music API.</p>
+      </div>
+
+      <h2>1. From One-Shot 44.1 kHz Prompts to Stateful 48 kHz Music Production</h2>
+      <p>Earlier releases in the Gemini API music family—<code>lyria-3-clip-preview</code> (30-second loops) and September’s <code>lyria-3.5</code> (up to ~3 minutes at 44.1 kHz, $0.08 per song)—were single-turn generators: once a track rendered, changing a chorus or fixing a solo required regenerating from scratch. <strong>Lyria 4</strong> keeps both earlier models live for short loops and image-to-music inputs while lifting audio-first production into a stateful, multi-turn studio.</p>
+
+      <div class="table-wrap" role="region" aria-label="Lyria 4 technical specifications and tier limits" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th>Specification</th>
+              <th>Lyria 4 (<code>lyria-4</code>) GA Value</th>
+              <th>Operational Note</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Audio Sample Rate &amp; Codecs</strong></td>
+              <td>48 kHz stereo 192 kbps CBR MP3 (default) or 48 kHz stereo 16-bit PCM WAV</td>
+              <td>Request WAV via <code>response_format: { type: "audio", mime_type: "audio/wav" }</code></td>
+            </tr>
+            <tr>
+              <td><strong>Song Length &amp; Token Limits</strong></td>
+              <td>Roughly 45 seconds to 5 minutes (307 seconds); 1,048,576 input / 65,536 output tokens</td>
+              <td>Always configure a 300-second HTTP client timeout for full-length song renders</td>
+            </tr>
+            <tr>
+              <td><strong>Inputs &amp; Outputs</strong></td>
+              <td>Text + one purely instrumental WAV/MP3 clip (3s to 307s) &rarr; Audio + labeled song plan &amp; lyrics</td>
+              <td>Image inputs, <code>system_instruction</code>, tools, grounding, thinking, and <code>audio/l16</code> return 400</td>
+            </tr>
+            <tr>
+              <td><strong>Pricing &amp; Paid Tier Limits</strong></td>
+              <td>$0.10 per request &amp; edit turn; Tier 1 (150 RPM / 500 RPD), Tier 2 (500 RPM), Tier 3 (5,000 RPM)</td>
+              <td>No Free tier, Batch API, Flex, or Priority inference; <code>usage.total_output_tokens</code> reports <code>0</code></td>
+            </tr>
+            <tr>
+              <td><strong>Provenance &amp; Cutovers</strong></td>
+              <td>Automatic SynthID audio watermark + embedded C2PA metadata; <code>lyria-realtime-exp</code> shut down Dec 15</td>
+              <td>Live Music API (<code>BidiGenerateMusic</code>) &amp; <code>live.music.connect</code> return errors with zero auto-reroute</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>2. Why Google Requires <code>v1beta</code> and Paid-Tier Billing</h2>
+      <p>Because recent Google Gen AI SDKs default to <code>v1</code> while music generation endpoints currently serve on <code>v1beta</code>, every Lyria 4 integration must explicitly pin <code>apiVersion: "v1beta"</code> at client construction to avoid immediate <code>404</code> errors. In addition, outputs carry both an imperceptible SynthID watermark and C2PA Content Credentials metadata—and Google’s Paid Tier terms confirm Paid Tier inputs and outputs are not used to improve Google products.</p>
+
+      <div class="series-nav">
+        <a href="/articles/lyria-4-ga-music-api-stems-references.html" class="btn-pill">&larr; Flagship Dual-Lens Essay</a>
+        <a href="/series/lyria-4-ga/part-2-instrumental-references-inpainting-and-stems.html" class="btn-pill">Next: Part 2 (References, Inpainting &amp; Stems) &rarr;</a>
+      </div>
+    </div>
+  </body>
+</html>

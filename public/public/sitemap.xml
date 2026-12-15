@@ -31,7 +31,19 @@
     <priority>0.98</priority>
   </url>
   <url>
+    <loc>https://geminipulse.com/articles/lyria-4-ga-music-api-stems-references.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.98</priority>
+  </url>
+  <url>
     <loc>https://geminipulse.com/articles/adk-kotlin-v2-1-cascade-live-media-mlkit.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.98</priority>
+  </url>
+  <url>
+    <loc>https://geminipulse.com/articles/gemini-4-accelerating-science-mit-study.html</loc>
     <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.98</priority>
@@ -49,26 +61,14 @@
     <priority>0.98</priority>
   </url>
   <url>
-    <loc>https://geminipulse.com/articles/gemini-4-argon-auto-route-carbon-dec-15.html</loc>
+    <loc>https://geminipulse.com/articles/adk-go-v2-10-0.html</loc>
     <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.98</priority>
   </url>
   <url>
-    <loc>https://geminipulse.com/articles/new-gemini-agent-continuous-thread-gemini-4-live.html</loc>
-    <lastmod>2026-12-14</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.98</priority>
-  </url>
-  <url>
-    <loc>https://geminipulse.com/articles/adk-java-v2-0-graph-workflows-sandbox-defaults.html</loc>
-    <lastmod>2026-12-14</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.98</priority>
-  </url>
-  <url>
-    <loc>https://geminipulse.com/articles/ard-ai-catalog-agentic-web.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <loc>https://geminipulse.com/articles/gemini-4-argon-auto-route-carbon-dec-15.html</loc>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.98</priority>
   </url>

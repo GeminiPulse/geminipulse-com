@@ -24,6 +24,100 @@ export const PULSE_INTELLIGENCE_FEED = [
     labLabel: 'Neon Studio [DEMO] →',
   },
   {
+    id: 'pulse-lyria-4-ga-music-api',
+    title: 'Google Launches Lyria 4 (lyria-4) GA on Gemini API & AI Studio With 48 kHz Full Songs, Instrumental References & Stem Editing Alongside Lyria RealTime Shutdown',
+    tldr: 'Published December 15, 2026 on Google AI for Developers Changelog: Lyria 4 (lyria-4) is GA on the Paid Tier ($0.10 per request and per edit turn) generating 48 kHz stereo songs (~45s to 5m, MP3 or WAV) with SynthID + C2PA provenance, instrumental audio references, multi-turn inpainting/outpainting/stem edits via previous_interaction_id or Part.thought_signature, and the scheduled shutdown of lyria-realtime-exp.',
+    summary:
+      'Published December 15, 2026 on ai.google.dev/gemini-api/docs/changelog#12-15-2026 and ai.google.dev/gemini-api/docs/models/lyria-4: Lyria 4 (lyria-4) reaches general availability on the Gemini API v1beta endpoint and Google AI Studio Paid Tier ($0.10 per song and per editing turn; blocked requests unbilled; Tier 1 150 RPM/500 RPD up to Tier 3 5,000 RPM). Generates 48 kHz stereo full-length songs (~45 seconds to 5 minutes / 307 seconds) with a labeled song plan and lyrics (192 kbps CBR MP3 default or opt-in uncompressed 48 kHz 16-bit PCM WAV via response_format), embeds SynthID audio watermarking plus C2PA provenance metadata automatically, and supports two instrumental audio reference modes (3s minimum to ~5m upload: ~30s style conditioning or timeline-locked direct arrangement, rejecting vocals/speech/humming with HTTP 400 prohibited_content). Enables iterative multi-turn editing via previous_interaction_id on the Interactions API (55-day retention; inline audio data required beyond 48h Files API expiry) or stateless Part.thought_signature on generateContent for timestamp M:SS and named-section inpainting, right-edge extending, left-edge intro prepending before 0:00, lyric revisions/translations, covers, and single-stem edits (isolate, add, remove, or swap one stem per call). Simultaneously, lyria-realtime-exp and the WebSocket Live Music API (BidiGenerateMusic / live.music.connect) shut down on December 15, 2026 with HTTP 4xx / WebSocket close errors and zero automatic rerouting.',
+    category: 'Gemini Multimodal Media & API',
+    tag: 'Lyria 4 GA',
+    modelBadge: 'Lyria 4 GA',
+    impactScore: '9.9 / 10',
+    date: '2026-12-15T17:00:00Z',
+    sourceLabel: 'Google AI for Developers: Gemini API Changelog & Lyria 4 Model Docs (Dec 15, 2026)',
+    sourceUrl: 'https://ai.google.dev/gemini-api/docs/models/lyria-4',
+    groundedBy: 'Official Google AI for Developers Changelog (#12-15-2026) & Music Generation Guide',
+    seriesUrl: '/series/lyria-4-ga/part-1-what-changed-lyria-4-ga.html',
+    seriesLabel: '3-Part Series →',
+    labUrl: '/labs/gemini-lyria-4-studio.html',
+    labLabel: 'Lyria 4 Studio [DEMO] →',
+  },
+  {
+    id: 'pulse-gemini-4-accelerating-science-mit-study',
+    title: 'Google DeepMind & MIT FutureTech Detail How Gemini 4 in Antigravity Accelerates Science Across Lean 4 Quantum Proofs, 800+ Enzymes, CASP17 & 9 Top Simulators',
+    tldr: 'Published December 15, 2026 across two Official Google Blog posts (DeepMind Science team + Google/MIT FutureTech): documents a Lean 4 verified proof of passive 3D quantum memory, CASP17 AlphaFold 3 TM-score gains from 0.66 to 0.84, 800+ wet-lab tested enzymes (up to 1.37x bacterial Rubisco), 63 merged PRs speeding up 8 of 10 top scientific simulators by up to 54% average (96% max), and an empirical study of 1M+ Gemini science queries + 185,000 Antigravity workflows.',
+    summary:
+      'Published December 15, 2026 on blog.google (Google DeepMind Science team and Mihai Codreanu & Juan Mateos-Garcia with MIT FutureTech): pairs verifiable scientific benchmarks using Gemini 4 models in Google Antigravity (now serving 10,000+ researchers across 100+ countries and 1,800+ institutions from ~50,000 applications) with the joint empirical report AI in Science: Early Insights. Highlights include: (1) Quantum physics—Prof. Patrick Hayden and Gemini in Antigravity formally verified in Lean 4 an explicit family of 3D local passive quantum memory models resisting both thermal noise and small imperfections; (2) CASP17 protein structure—an autonomous Gemini agent swarm mined unannotated sequences and co-evolving gene pairs, raising AlphaFold 3 average TM-score across 15 hard targets from 0.66 to 0.84 (doubling >=0.90 structures from 5 to 10) and assembling a clash-free 17-subunit H2423 ring; (3) Wet-lab enzyme engineering—800+ tested designs across esterase (1.6x faster, working enzymes >90 mutations from natural relatives, fastest known de novo serine esterase), DEHP plastic breakdown (92% active, 2.6x soluble yield, 6x lower assay noise), and bacterial R. rubrum Rubisco (~1/3 of ~300 designs faster up to 1.37x); (4) Simulation software—63 upstream PRs merged across 8 of the 10 most-cited packages (CP2K, xTB/tblite -44%, APBS/PDB2PQR, AutoDock Vina, LAMMPS, GROMACS, SWAT+, CESM, plus WRF in review and 2x RASPA3) cutting average runtimes up to 54% (96% max); and (5) Empirical usage across 1M+ Gemini science interactions, 185,000 Antigravity scientific workflows (~12% invoking specialized tools like AlphaFold 2/3 or AlphaGenome), 22,000+ tools, and 1,600+ scientists: ~8 hours/week saved for 4 in 5 AI users across 94% of subfields and 54% of tasks, while 50% spend over a quarter of saved time verifying outputs.',
+    category: 'Google DeepMind Science & Research',
+    tag: 'Gemini 4 Science + MIT',
+    modelBadge: 'Gemini 4 Science',
+    impactScore: '9.8 / 10',
+    date: '2026-12-15T17:30:00Z',
+    sourceLabel: 'Official Google Blog: DeepMind Science & MIT FutureTech Empirical Report (Dec 15, 2026)',
+    sourceUrl: 'https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-4-accelerating-science/',
+    groundedBy: 'Official Google Blog (2026-12-15T17:30:00Z & 15:00:00Z) — DeepMind Science Team & MIT FutureTech',
+  },
+  {
+    id: 'pulse-adk-go-v2-10-0',
+    title: 'Google Releases ADK for Go v2.10.0: Firestore Sessions, Context Filter Plugin, v1alpha Live Default & Vertex projects/ Routing',
+    tldr: 'Released December 15, 2026 (16:51 UTC): google/adk-go v2.10.0 adds a Firestore session service, context filter plugin, adkgo --secret deployment, MCP elicitation handlers, BigQuery KMS/write mode, and 10 breaking upgrades including v1alpha live WebSockets, automatic projects/ Vertex AI routing, SaveLiveBlob audio flush ordering, and FileURIPolicy enforcement.',
+    summary:
+      'Published December 15, 2026 (16:51:44 UTC) on GitHub (github.com/google/adk-go/releases/tag/v2.10.0): delivers major runtime, storage, telemetry, and security upgrades for Go agent developers. New features include session/firestore (plus backward compatibility for adk-python 2.13 and earlier event_data maps), plugins/context filter plugin, adkgo --secret for Agent Engine deploys, mcptoolset elicitation Config handlers, tool/bigquerytoolset write mode and KMS key support, agentregistry ADK traffic labels, artifact path layout helpers, remoteagent DisallowEscalate, and expanded OpenTelemetry inference metrics, cache write accounting, and provider resolution. Ten breaking changes align Live API WebSockets to v1alpha on the Gemini Developer API by default (while unary GenerateContent stays on v1beta), auto-select BackendVertexAI when a projects/ model name is passed, forward GenerateContentConfig sampling fields and SafetySettings into LiveConnectConfig, update SaveLiveBlob to flush audio before TurnComplete with validated MIME extensions, enforce FileURIPolicy on REST, Agent Engine, and A2A parts alongside authenticated A2A caller user IDs, and convert LiveRunConfig.EnableAffectiveDialog to *bool.',
+    category: 'Gemini Developer CLIs & SDKs',
+    tag: 'ADK Go v2.10.0',
+    modelBadge: 'ADK Go 2.10',
+    impactScore: '9.3 / 10',
+    date: '2026-12-15T16:51:44Z',
+    sourceLabel: 'GitHub Official Release: google/adk-go v2.10.0 (Dec 15, 2026)',
+    sourceUrl: 'https://github.com/google/adk-go/releases/tag/v2.10.0',
+    groundedBy: 'Official GitHub Release: google/adk-go v2.10.0 (2026-12-15T16:51:44Z)',
+  },
+  {
+    id: 'pulse-firebase-ai-logic-6-layers',
+    title: 'Firebase AI Logic Details 6 Server-Side Security Layers for Client Gemini Apps Ahead of Jan 21, 2027 Permanent App Check Enforcement',
+    tldr: 'Published December 15, 2026 on Firebase Blog: maps six overlapping server-side defenses for iOS, Android, Web, Flutter, and Unity apps calling Gemini—Google-managed Service Agent keys, App Check + Remote Config replay protection, mandatory auth (401), per-user quotas & spend caps, locked prompt templates, and Cloud Triggers—while highlighting the January 21, 2027 permanent App Check enforcement date.',
+    summary:
+      'Published December 15, 2026 on firebase.blog/posts/2026/12/secure-gemini-api-client-apps: details six server-side security layers between mobile/web clients and the Gemini API via Firebase AI Logic without maintaining a custom backend proxy. Covers: (1) Credential isolation using the Firebase AI Logic Service Agent while stripping generativelanguage.googleapis.com from client Firebase API key restrictions; (2) Firebase App Check (Play Integrity, App Attest/DeviceCheck, reCAPTCHA Enterprise) plus useLimitedUseAppCheckTokens gated behind Remote Config for replay defense; (3) Project-wide authenticated-users mode rejecting anonymous calls with HTTP 401; (4) Lowered per-user RPM quotas (below the 100 RPM default), monthly spend cap budgets, and AI Monitoring traces; (5) Locked server prompt templates with input schemas and template-only mode; and (6) 2nd Gen Cloud Functions beforeGenerateContent / afterGenerateContent triggers (firebase-functions v6.3.0+). Warns developers that any temporarily paused App Check enforcement automatically becomes permanent on January 21, 2027.',
+    category: 'Firebase & Client AI Security',
+    tag: 'Firebase AI Security',
+    modelBadge: 'Firebase AI Logic',
+    impactScore: '9.1 / 10',
+    date: '2026-12-15T12:00:00Z',
+    sourceLabel: 'Official Firebase Blog: Ship AI Features in Your Apps Securely (Dec 15, 2026)',
+    sourceUrl: 'https://firebase.blog/posts/2026/12/secure-gemini-api-client-apps',
+    groundedBy: 'Official Firebase Blog (2026-12-15)',
+  },
+  {
+    id: 'pulse-cloud-geospatial-adk-agents-cli-valkey',
+    title: 'Google Cloud Ships ADK BigQuery Geospatial Skills, Multi-Framework Agents CLI & Valkey-Gemini Semantic Caching (34x Speedup)',
+    tldr: 'Published December 15, 2026 (17:00 UTC) across three Google Cloud Blog engineering posts: details Maps Geospatial Analytics Playground using ADK SkillToolset + domain-isolated Agent Search RAG, google-agents-cli deploying LangGraph and Claude Agent SDK with custom Hook gates on empty_py, and Gemini Embeddings + Memorystore for Valkey semantic caching cutting latency up to 34x.',
+    summary:
+      'Published December 15, 2026 (17:00:00 UTC) on Google Cloud Blog across three production architectures: (1) Sarthak Ganguly details the Geospatial Analytics Playground on ADK, pairing standalone SKILL.md skill folders via SkillToolset (Places Insights H3 grids, Roads Management Insights congestion grounding, and Street View Insights paired with Gemini vision inspection over Cloud Storage) with domain-isolated Agent Search RAG (ExtractiveContentSpec) so schemas never collide; (2) Pier Paolo Ippolito and Elia Secchi walk through google-agents-cli (agents-cli) deploying framework-neutral LangGraph and Claude Agent SDK templates built on empty_py with pre-tool/post-tool Hook policy gates and OpenTelemetry traces onto Gemini Enterprise Agent Engine; and (3) Chris Mague benchmarks Gemini embedding models paired with Memorystore for Valkey and LangChain look-aside semantic caching across 1,000 variably phrased queries, achieving up to a 34x speedup over full LLM calls.',
+    category: 'Google Cloud & Enterprise',
+    tag: 'ADK Skills + Agents CLI',
+    modelBadge: 'Cloud Agents & Valkey',
+    impactScore: '9.0 / 10',
+    date: '2026-12-15T17:00:00Z',
+    sourceLabel: 'Google Cloud Blog: ADK Geospatial Skills, Agents CLI & Valkey Semantic Caching (Dec 15, 2026)',
+    sourceUrl: 'https://cloud.google.com/blog/products/data-analytics/build-geospatial-ai-agents-with-adk-skills-on-google-cloud/',
+    groundedBy: 'Official Google Cloud Blog (2026-12-15T17:00:00Z)',
+  },
+  {
+    id: 'pulse-ai-economy-atlas-2-0',
+    title: 'Google Publishes AI & Economy ATLAS 2.0 Across 60 Million Gemini Interactions & 151 Countries',
+    tldr: 'Published December 15, 2026 (14:00 UTC) on Official Google Blog: ATLAS 2.0 (4x larger than July’s initial report) analyzes 60 million de-identified interactions across Gemini app, AI Mode in Search, and Gemini API across 151 countries—showing ~100 countries past 16% early-majority adoption, 2x faster uptake by ages 18–34, and AI usage spanning occupations representing 90%+ of global employment.',
+    summary:
+      'Published December 15, 2026 (14:00:00 UTC) on blog.google by Zanna Iscenko and Anu Madgavkar: Google’s AI & Economy ATLAS 2.0 expands to 60 million de-identified interactions across the Gemini app, AI Mode in Search, and the Gemini API covering 151 countries and 1,500+ sub-national regions. Finds nearly 100 countries past the 16% early-majority threshold (OECD median 43%), young adults (18–34) adopting at 2x the rate of ages 45–64 (up to 3x in lower-adoption countries), internet connectivity explaining most reach gaps (top-vs-bottom fifth adoption narrows from 26x to 7x among active internet users, and weekly depth differs by only 1.3x, with non-OECD mobile users relying 1.2x more on camera uploads and 1.3x more on multimodal prompts), and workers in occupations covering 90%+ of global employment using AI—where just 12% of over 2,000 tasks drive ~75% of work-related usage and skilled manual/physical trades generate almost 10%.',
+    category: 'Ecosystem Telemetry & Research',
+    tag: 'ATLAS 2.0 (60M)',
+    modelBadge: 'ATLAS 2.0',
+    impactScore: '8.9 / 10',
+    date: '2026-12-15T14:00:00Z',
+    sourceLabel: 'Official Google Blog: AI & Economy ATLAS 2.0 — 60M Interactions (Dec 15, 2026)',
+    sourceUrl: 'https://blog.google/innovation-and-ai/technology/ai/ai-economy-atlas-december-2026/',
+    groundedBy: 'Official Google Blog (2026-12-15T14:00:00Z) — Zanna Iscenko & Anu Madgavkar',
+  },
+  {
     id: 'pulse-adk-kotlin-v2-1-cascade-live',
     title: 'Google Releases ADK for Kotlin v2.1.0: CascadeLive STT/TTS Voice Loops, FunctionResponse.parts Media, ThinkingConfig & ML Kit GenAI 1.0.0',
     tldr: 'Released December 15, 2026 (09:19 UTC): google/adk-kotlin v2.1.0 ships CascadeLive (modular SpeechToText and TextToSpeech stages with GeminiStt, GeminiTts, Java Publisher bases, barge-in guards, and live workflow handoffs), FunctionResponse.parts media payloads across Gemini/Claude/OpenAI, ThinkingConfig builder, ML Kit GenAI 1.0.0 on-device tool calling, google-genai-kotlin 2.5.0, and 26 live/security fixes.',
@@ -4204,6 +4298,18 @@ export const GEMINI_MODEL_MATRIX = [
     accentColor: 'from-amber-400 to-pink-500',
   },
   {
+    id: 'lyria-4',
+    name: 'Lyria 4 (GA)',
+    apiString: 'lyria-4',
+    tier: 'Full-Song Music & Stem Studio (GA)',
+    group: 'Live & Multimodal Media',
+    contextWindow: '1,048,576 Input / 65,536 Output Tokens',
+    modalities: 'Text + Purely Instrumental WAV/MP3 → 48 kHz Stereo MP3/WAV (45s–5m) + Song Plan/Lyrics',
+    bestFor: 'Multi-turn song editing, M:SS inpainting, left/right outpainting, single-stem swaps, and timeline-locked instrumental arrangements ($0.10/request, v1beta required).',
+    highlightMetric: '48 kHz Stereo • 5m Songs • $0.10/Turn • SynthID+C2PA',
+    accentColor: 'from-fuchsia-500 to-cyan-400',
+  },
+  {
     id: 'gemini-transcribe-1',
     name: 'Gemini Transcribe 1 & Live 1',
     apiString: 'gemini-transcribe-1',
@@ -4278,6 +4384,74 @@ export const GEMINI_MODEL_MATRIX = [
 ];
 
 export const STUDIO_LAB_BLUEPRINTS = [
+  {
+    id: 'lab-gemini-lyria-4-studio',
+    title: 'Lyria 4 (lyria-4) Full-Song, Instrumental Reference & Stem Studio [SIMULATED DEMO]',
+    badge: 'Dec 15, 2026 GA',
+    model: 'lyria-4',
+    href: '/labs/gemini-lyria-4-studio.html',
+    description:
+      'Interactive workbench modeling Lyria 4 (lyria-4) GA on the Gemini API v1beta endpoint (Dec 15, 2026): simulate 48 kHz MP3/WAV song generation ($0.10/turn), style-conditioning vs. timeline-locked instrumental references, prohibited_content vocal upload checks, M:SS inpainting/outpainting, single-stem edits, previous_interaction_id vs. Part.thought_signature state, and lyria-realtime-exp migration.',
+    prompt:
+      'Create a 90-second song on lyria-4 using v1beta, inpaint 0:40-0:55 with an electric guitar solo, prepend a 15-second intro, and isolate/swap one stem per call.',
+    tsCode: `import { writeFileSync } from "node:fs";
+import { GoogleGenAI } from "@google/genai";
+
+// Lyria 4 requires apiVersion: "v1beta" (recent SDKs default to v1) and a generous timeout
+const client = new GoogleGenAI({
+  httpOptions: { apiVersion: "v1beta", timeout: 300_000 },
+});
+
+export async function composeAndRefineTrack() {
+  // Turn 1: Generate a 48 kHz stereo song + labeled song plan & lyrics ($0.10)
+  const turn1 = await client.interactions.create({
+    model: "lyria-4",
+    input:
+      "Create a 90-second nostalgic synthwave pop track at 112 BPM in A minor with analog arpeggios, punchy 80s drums, and female vocals about neon streets after rain.",
+    response_format: { type: "audio", mime_type: "audio/wav" },
+  });
+
+  // Turn 2: Localized M:SS inpainting using server-retained state ($0.10)
+  const turn2 = await client.interactions.create({
+    model: "lyria-4",
+    previous_interaction_id: turn1.id,
+    input:
+      "Between 0:40 and 0:55, replace the synth lead with a soaring electric guitar solo while keeping everything before 0:40 and after 0:55 identical.",
+  });
+
+  if (turn2.output_audio?.data) {
+    writeFileSync("refined-song.wav", Buffer.from(turn2.output_audio.data, "base64"));
+  }
+  return { interactionId: turn2.id, songPlan: turn2.output_text };
+}`,
+    pyCode: `import base64
+from google import genai
+from google.genai import types
+
+# Pin v1beta and 300s timeout for full-length 48 kHz stereo song synthesis
+client = genai.Client(
+    http_options=types.HttpOptions(api_version="v1beta", timeout=300_000)
+)
+
+turn1 = client.interactions.create(
+    model="lyria-4",
+    input="A 90-second upbeat indie-pop track with warm acoustic guitars and crisp drums.",
+)
+turn2 = client.interactions.create(
+    model="lyria-4",
+    previous_interaction_id=turn1.id,
+    input="Swap the acoustic rhythm guitar stem for a clean chorus-drenched electric guitar while keeping drums and vocals identical.",
+)
+if turn2.output_audio and turn2.output_audio.data:
+    with open("refined.mp3", "wb") as f:
+        f.write(base64.b64decode(turn2.output_audio.data))`,
+    simulatedSteps: [
+      'v1beta Client Init -> Pins apiVersion: "v1beta" (avoiding v1 404) with 300,000ms timeout',
+      'Audio Output & Provenance -> Renders 48 kHz stereo MP3 or WAV with SynthID + C2PA metadata',
+      'Instrumental Reference Gate -> Enforces purely instrumental audio (3s-307s); blocks vocals as prohibited_content',
+      'Iterative Multi-Turn Chain -> Branches edits via previous_interaction_id (55d) or Part.thought_signature ($0.10/turn)',
+    ],
+  },
   {
     id: 'lab-gemini-adk-kotlin-v2-1-studio',
     title: 'ADK for Kotlin v2.1.0 CascadeLive & Media Tool Studio [SIMULATED DEMO]',
@@ -7240,6 +7414,25 @@ video_turn = client.interactions.create(
 ];
 
 export const INITIAL_SHOWCASE_PROJECTS = [
+  {
+    id: 'showcase-gemini-lyria-4-studio',
+    name: 'Lyria 4 (lyria-4) Full-Song, Instrumental Reference & Stem Studio [SIMULATED DEMO]',
+    creator: 'GeminiPulse Labs (Built with Google Gemini 4 Argon)',
+    provenanceBadge: 'Gemini Labs Original',
+    authorUid: 'system-gemini-4-argon',
+    category: 'Tools & Labs',
+    tagline:
+      'Interactive workbench modeling Lyria 4 (lyria-4) GA (Dec 15, 2026): simulate 48 kHz MP3/WAV song generation, style vs. timeline-locked instrumental references, M:SS inpainting/outpainting, single-stem edits, and lyria-realtime-exp shutdown migration.',
+    models: ['lyria-4', 'lyria-3.5'],
+    architectureHighlight:
+      'Gemini Labs Original (/labs/gemini-lyria-4-studio.html): [SIMULATED DEMO] Models v1beta client pinning, $0.10/turn edit math, 48h Files API vs. 55-day retention checks, and single-stem swap chains.',
+    url: '/labs/gemini-lyria-4-studio.html',
+    upvotes: 1,
+    verifiedByGemini: true,
+    featured: true,
+    status: 'published',
+    createdAt: '2026-12-15T17:00:00Z',
+  },
   {
     id: 'showcase-gemini-adk-kotlin-v2-1-studio',
     name: 'ADK for Kotlin v2.1.0 CascadeLive & Media Tool Studio [SIMULATED DEMO]',

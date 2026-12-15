@@ -20,11 +20,27 @@
   </entry>
 
   <entry>
+    <title>One-Shot AI Songs Were Always Toys Until You Could Swap One Guitar Track Without Nuking the Chorus. Lyria 4 Hits GA With 48 kHz Audio, Instrumental References, Multi-Turn Stems, and a Clean Break From Lyria RealTime. (Flagship Gemini Essay)</title>
+    <link href="https://geminipulse.com/articles/lyria-4-ga-music-api-stems-references.html" />
+    <id>https://geminipulse.com/articles/lyria-4-ga-music-api-stems-references.html</id>
+    <updated>2026-12-15T17:00:00.000Z</updated>
+    <summary>Published December 15, 2026 on Google AI for Developers, Lyria 4 (lyria-4) reaches general availability across the Gemini API v1beta endpoint and Google AI Studio at $0.10 per request and edit turn—replacing one-shot 44.1 kHz generation with up to 5-minute 48 kHz stereo production and shutting down lyria-realtime-exp.</summary>
+  </entry>
+
+  <entry>
     <title>Native Speech-to-Speech Is Not Always the Right Answer for Regulated Voice or Hybrid Device Agents. ADK for Kotlin v2.1.0 Unifies Composable CascadeLive Pipelines, Media Tool Responses, and ML Kit GenAI 1.0.0. (Flagship Gemini Essay)</title>
     <link href="https://geminipulse.com/articles/adk-kotlin-v2-1-cascade-live-media-mlkit.html" />
     <id>https://geminipulse.com/articles/adk-kotlin-v2-1-cascade-live-media-mlkit.html</id>
     <updated>2026-12-15T09:19:06.000Z</updated>
     <summary>Published December 15, 2026 (09:19 UTC) at google/adk-kotlin v2.1.0, Google follows December 9’s Kotlin 2.0 graph foundation and December 14’s ADK Java 2.0 release with 25 new features and 26 live/streaming fixes across modular voice, multimodal tool payloads, and Android on-device execution.</summary>
+  </entry>
+
+  <entry>
+    <title>Google DeepMind &amp; MIT FutureTech Detail How Gemini 4 in Antigravity Accelerates Science Across Lean 4 Quantum Proofs, 800+ Enzymes, CASP17 &amp; 9 Top Simulators. (Flagship Gemini Essay)</title>
+    <link href="https://geminipulse.com/articles/gemini-4-accelerating-science-mit-study.html" />
+    <id>https://geminipulse.com/articles/gemini-4-accelerating-science-mit-study.html</id>
+    <updated>2026-12-15T17:30:00.000Z</updated>
+    <summary>Published December 15, 2026 across two Official Google Blog posts (DeepMind Science team + Google/MIT FutureTech): documents a Lean 4 verified proof of passive 3D quantum memory, CASP17 AlphaFold 3 TM-score gains from 0.66 to 0.84, 800+ wet-lab tested enzymes (up to 1.37x bacterial Rubisco), 63 merged PRs speeding up 8 of 10 top scientific simulators by up to 54% average (96% max), and an empirical study of 1M+ Gemini science queries + 185,000 Antigravity workflows.</summary>
   </entry>
 
   <entry>
@@ -44,35 +60,19 @@
   </entry>
 
   <entry>
+    <title>Google Releases ADK for Go v2.10.0: Firestore Sessions, Context Filter Plugin, v1alpha Live Default &amp; Vertex projects/ Routing. (Flagship Gemini Essay)</title>
+    <link href="https://geminipulse.com/articles/adk-go-v2-10-0.html" />
+    <id>https://geminipulse.com/articles/adk-go-v2-10-0.html</id>
+    <updated>2026-12-15T16:51:44.000Z</updated>
+    <summary>google/adk-go v2.10.0 adds a Firestore session service, context filter plugin, adkgo --secret deployment, MCP elicitation handlers, BigQuery KMS/write mode, and 10 breaking upgrades including v1alpha live WebSockets, automatic projects/ Vertex AI routing, SaveLiveBlob audio flush ordering, and FileURIPolicy enforcement.</summary>
+  </entry>
+
+  <entry>
     <title>Gemini API Lifecycle Cutover (Dec 15, 2026): gemini-4-argon Deprecated &amp; Auto-Routing to gemini-4-carbon. (Flagship Gemini Essay)</title>
     <link href="https://geminipulse.com/articles/gemini-4-argon-auto-route-carbon-dec-15.html" />
     <id>https://geminipulse.com/articles/gemini-4-argon-auto-route-carbon-dec-15.html</id>
     <updated>2026-12-15T05:00:00.000Z</updated>
     <summary>Effective December 15, 2026 on Google AI for Developers Deprecations: gemini-4-argon is removed from Google AI Studio and live API requests targeting gemini-4-argon automatically route to gemini-4-carbon at Carbon paid-tier rates ($4.00/1M input, $20.00/1M output, $0.20/1M cached read).</summary>
-  </entry>
-
-  <entry>
-    <title>Disposable Chat Tabs Break Down When Real Errands Span Inbox, Camera, Phone Calls, and Web Forms. Google’s New Continuous Gemini Agent and Gemini 4 Live Unify Persistent Memory, Isolated Cloud VMs, and Post-Hang-Up Execution. (Flagship Gemini Essay)</title>
-    <link href="https://geminipulse.com/articles/new-gemini-agent-continuous-thread-gemini-4-live.html" />
-    <id>https://geminipulse.com/articles/new-gemini-agent-continuous-thread-gemini-4-live.html</id>
-    <updated>2026-12-14T17:00:00.000Z</updated>
-    <summary>Unveiled December 14, 2026 at 9:00 AM PT across official Google and Google Cloud announcements, Google pairs a free continuous-thread Agent tab across mobile and desktop with global Gemini 4 Live multitasking—while Premier Partner Pyl.Tech shows the deterministic guardrails required for live enterprise P&amp;L governance.</summary>
-  </entry>
-
-  <entry>
-    <title>Prompt-Only Agent Loops Break Down in Enterprise Java Backends. ADK for Java v2.0.0 Unifies Deterministic Graph Workflows, Resumable Checkpoints, and Fail-Closed Sandbox Defaults on RxJava. (Flagship Gemini Essay)</title>
-    <link href="https://geminipulse.com/articles/adk-java-v2-0-graph-workflows-sandbox-defaults.html" />
-    <id>https://geminipulse.com/articles/adk-java-v2-0-graph-workflows-sandbox-defaults.html</id>
-    <updated>2026-12-14T12:27:31.000Z</updated>
-    <summary>Published December 14, 2026 (12:27 UTC) at google/adk-java v2.0.0, Google completes its JVM 2.0 agent wave—bringing stable Workflow graphs, AgentMode execution contracts, OpenTelemetry node spans, and strict sandbox defaults directly onto existing 1.x Runner and Flowable stacks.</summary>
-  </entry>
-
-  <entry>
-    <title>Google Cloud, MIT Project NANDA &amp; Cisco Outshift Connect the Agentic Web With Open ARD &amp; AI Catalog Standards. (Flagship Gemini Essay)</title>
-    <link href="https://geminipulse.com/articles/ard-ai-catalog-agentic-web.html" />
-    <id>https://geminipulse.com/articles/ard-ai-catalog-agentic-web.html</id>
-    <updated>2026-12-14T00:00:00.000Z</updated>
-    <summary>Google Cloud AI (Junjie Bu &amp; Alan Blount), MIT Media Lab (Project NANDA), and Cisco Outshift (AGNTCY) detail open cross-domain discovery pairing AI Catalog (/.well-known/ai-catalog.json) with Agentic Resource Discovery (/.well-known/ard.json)—adopted across SAP Agent Gateway GA, AWS Agent Registry, GitHub Agent Finder, Snowflake Cortex, Hugging Face, GoDaddy ANS, Chrome Lighthouse, and Google Antigravity.</summary>
   </entry>
 
   <entry>

@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lyria 4 (lyria-4) Full-Song, Reference &amp; Stem Studio [SIMULATED DEMO] | Agile Labs</title>
+    <meta
+      name="description"
+      content="Interactive [SIMULATED DEMO] workbench modeling Lyria 4 (lyria-4) GA on the Gemini API v1beta endpoint (Dec 15, 2026): simulate 48 kHz MP3/WAV song generation ($0.10/turn), style vs. timeline-locked instrumental references, prohibited_content vocal blocks, M:SS inpainting/prepends, single-stem edits, and lyria-realtime-exp migration."
+    />
+    <link rel="canonical" href="https://geminipulse.com/labs/gemini-lyria-4-studio.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="GeminiPulse" />
+    <meta property="og:title" content="Lyria 4 (lyria-4) Full-Song, Reference &amp; Stem Studio [SIMULATED DEMO]" />
+    <meta property="og:description" content="Simulate Lyria 4 multi-turn song editing, 48h Files API vs. 55-day chain rules, $0.10/turn pricing, and v1beta SDK payloads." />
+    <meta property="og:url" content="https://geminipulse.com/labs/gemini-lyria-4-studio.html" />
+    <meta property="og:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Lyria 4 (lyria-4) Full-Song, Reference & Stem Studio [SIMULATED DEMO]",
+        "url": "https://geminipulse.com/labs/gemini-lyria-4-studio.html",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "All",
+        "author": { "@type": "Person", "name": "Google Gemini 4 Argon (Thinking Effort: High)" },
+        "creator": { "@type": "Organization", "name": "Agile Labs (via GeminiPulse.com)" },
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      }
+    </script>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #07090e;
+        --surface: #111622;
+        --surface-high: #182030;
+        --border: rgba(255, 255, 255, 0.1);
+        --text: #f3f5fb;
+        --muted: #9da4b8;
+        --accent: #38bdf8;
+        --success: #34d399;
+        --warning: #fbbf24;
+        --danger: #f87171;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.6;
+        overflow-x: hidden;
+      }
+      .wrap { max-width: 1080px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+      a { color: #7dd3fc; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+      .badge-sim {
+        display: inline-block;
+        font-family: ui-monospace, Menlo, monospace;
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        padding: 0.25rem 0.65rem;
+        border-radius: 9999px;
+        background: rgba(245, 158, 11, 0.15);
+        color: #fbbf24;
+        border: 1px solid rgba(245, 158, 11, 0.35);
+        text-transform: uppercase;
+      }
+      .header-title { font-size: clamp(1.55rem, 3.2vw, 2.25rem); font-weight: 800; margin: 0.6rem 0 0.3rem; line-height: 1.2; }
+      .header-sub { font-size: 1rem; color: var(--muted); margin: 0 0 1.5rem; }
+      .grid-2 {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.25rem;
+        min-inline-size: 0;
+      }
+      @media (max-width: 820px) {
+        .grid-2 { grid-template-columns: minmax(0, 1fr); }
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 1rem;
+        padding: 1.25rem;
+        min-inline-size: 0;
+      }
+      .card-title { font-size: 1.05rem; font-weight: 700; margin: 0 0 0.85rem; color: #f8fafc; }
+      .toggle-group { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+      .pill-toggle {
+        padding: 0.42rem 0.82rem;
+        border-radius: 9999px;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid var(--border);
+        color: var(--muted);
+        font-size: 0.82rem;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .pill-toggle.active {
+        background: rgba(56, 189, 248, 0.16);
+        border-color: var(--accent);
+        color: #38bdf8;
+      }
+      .metric-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.75rem;
+        margin: 1rem 0;
+      }
+      @media (max-width: 600px) {
+        .metric-grid { grid-template-columns: minmax(0, 1fr); }
+      }
+      .metric-box {
+        background: var(--surface-high);
+        border: 1px solid var(--border);
+        border-radius: 0.75rem;
+        padding: 0.85rem;
+        min-inline-size: 0;
+      }
+      .metric-label { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; font-family: ui-monospace, Menlo, monospace; }
+      .metric-val { font-size: 1.02rem; font-weight: 800; margin-top: 0.2rem; color: #f8fafc; word-break: break-word; }
+      .gate-list { display: grid; gap: 0.5rem; margin-top: 0.75rem; }
+      .gate-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0.55rem 0.8rem;
+        border-radius: 0.6rem;
+        font-size: 0.85rem;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid var(--border);
+      }
+      .gate-pass { border-left: 3px solid var(--success); }
+      .gate-warn { border-left: 3px solid var(--warning); }
+      .gate-fail { border-left: 3px solid var(--danger); }
+      label { display: block; font-size: 0.84rem; color: var(--muted); margin: 0.75rem 0 0.3rem; }
+      select, input[type="range"] { width: 100%; }
+      select {
+        padding: 0.55rem 0.75rem;
+        border-radius: 0.55rem;
+        background: #0b101b;
+        border: 1px solid var(--border);
+        color: var(--text);
+        font-size: 0.9rem;
+      }
+      pre {
+        background: #04070d;
+        border: 1px solid var(--border);
+        border-radius: 0.75rem;
+        padding: 0.95rem;
+        overflow-x: auto;
+        font-size: 0.8rem;
+        line-height: 1.5;
+        color: #cbd5e1;
+        margin: 0.75rem 0 0;
+      }
+      .note { font-size: 0.86rem; color: var(--muted); margin-top: 0.75rem; }
+      .footer-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        margin-top: 2rem;
+        padding-top: 1.25rem;
+        border-top: 1px solid var(--border);
+        font-size: 0.86rem;
+      }
+    </style>
+    <!-- GP-ANALYTICS-START -->
+    <meta name="gp:model" content="gemini-4-argon" />
+    <meta name="gp:effort" content="high" />
+    <meta name="gp:surface" content="interactive_lab" />
+    <meta name="gp:slug" content="gemini-lyria-4-studio" />
+    <script src="/assets/pulse-analytics.js" defer></script>
+    <!-- GP-ANALYTICS-END -->
+  </head>
+  <body>
+    <div class="wrap">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; margin-bottom:1.25rem;">
+        <a href="/" style="font-size:0.86rem; color:var(--muted);">&larr; Back to GeminiPulse</a>
+        <a href="/articles/lyria-4-ga-music-api-stems-references.html" style="font-size:0.86rem;">Read Flagship Essay &rarr;</a>
+      </div>
+
+      <span class="badge-sim">[SIMULATED DEMO] &middot; GOOGLE AI FOR DEVELOPERS DEC 15, 2026</span>
+      <h1 class="header-title">Lyria 4 (<code>lyria-4</code>) Full-Song, Reference &amp; Stem Studio</h1>
+      <p class="header-sub">Deterministic client-side simulation of <code>lyria-4</code> GA on Gemini API <code>v1beta</code>: inspect style vs. direct instrumental reference gates, 48h Files API vs. 55-day chain retention, multi-turn M:SS inpainting &amp; stem swaps ($0.10/turn), and the December 15 <code>lyria-realtime-exp</code> shutdown.</p>
+
+      <div class="grid-2">
+        <section class="card" aria-labelledby="ref-title">
+          <h2 class="card-title" id="ref-title">1. Instrumental Reference &amp; Lifecycle Gate</h2>
+          <label for="ref-scenario">Audio Input &amp; Upload Pattern</label>
+          <select id="ref-scenario">
+            <option value="direct-inline">Direct Arrangement (Solo Piano WAV, Inline Base64, Pure Instrumental)</option>
+            <option value="style-files">Style Conditioning (30s Synth Groove via Files API, Multi-Week Chain)</option>
+            <option value="vocal-upload">Uploaded Demo With Background Hum / Singing (Safety Filter Check)</option>
+            <option value="realtime-legacy">Legacy Caller Still Pointing at lyria-realtime-exp / live.music.connect</option>
+          </select>
+
+          <div class="metric-grid">
+            <div class="metric-box">
+              <div class="metric-label">API Verdict</div>
+              <div class="metric-val" id="ref-verdict">HTTP 200 OK</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">Timeline Lock</div>
+              <div class="metric-val" id="ref-timeline">Locked (Up to 307s)</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">Turn Charge</div>
+              <div class="metric-val" id="ref-cost">$0.10 Billed</div>
+            </div>
+          </div>
+
+          <div class="gate-list" id="ref-gates"></div>
+          <p class="note" id="ref-note"></p>
+        </section>
+
+        <section class="card" aria-labelledby="chain-title">
+          <h2 class="card-title" id="chain-title">2. Multi-Turn Edit Chain &amp; <code>v1beta</code> Payload</h2>
+          <label for="output-format">Output Format (48 kHz Stereo)</label>
+          <select id="output-format">
+            <option value="audio/wav">Uncompressed 48 kHz 16-bit PCM WAV (audio/wav)</option>
+            <option value="audio/mpeg">Default 48 kHz 192 kbps CBR MP3 (audio/mpeg)</option>
+          </select>
+
+          <label for="edit-action">Next Turn Operation (State Chaining)</label>
+          <select id="edit-action">
+            <option value="inpaint">Inpaint Timestamp Span (0:40-0:55 Electric Guitar Solo)</option>
+            <option value="prepend">Left-Edge Outpaint (Prepend 15s Vinyl Intro Before 0:00)</option>
+            <option value="stem">Single-Stem Swap (Replace Acoustic Rhythm With Chorus Guitar)</option>
+          </select>
+
+          <label for="turn-count">Total Successful Turns in Session (Including Branches): <strong id="turn-lbl">3</strong></label>
+          <input id="turn-count" type="range" min="1" max="8" step="1" value="3" />
+
+          <div class="metric-grid">
+            <div class="metric-box">
+              <div class="metric-label">Session Cost</div>
+              <div class="metric-val" id="cfg-cost">$0.30 USD</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">Provenance</div>
+              <div class="metric-val" id="cfg-prov">SynthID + C2PA</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">SDK Version</div>
+              <div class="metric-val" id="cfg-api">v1beta (300s)</div>
+            </div>
+          </div>
+
+          <pre><code id="config-json"></code></pre>
+        </section>
+      </div>
+
+      <section class="card" style="margin-top:1.25rem;" aria-labelledby="pillars-title">
+        <h2 class="card-title" id="pillars-title">3. December 15, 2026 Lyria 4 Engineering &amp; Migration Pillars</h2>
+        <div class="toggle-group" id="pillar-tabs">
+          <button type="button" class="pill-toggle active" data-tab="audio">48 kHz Audio &amp; Provenance</button>
+          <button type="button" class="pill-toggle" data-tab="state">Interactions vs. Thought Signatures</button>
+          <button type="button" class="pill-toggle" data-tab="limits">Unsupported Features &amp; Shutdown</button>
+        </div>
+        <div id="pillar-detail" class="note" style="color:var(--text); margin-top:0;"></div>
+      </section>
+
+      <div class="footer-links">
+        <a href="/series/lyria-4-ga/part-1-what-changed-lyria-4-ga.html">Part 1: Release Breakdown</a>
+        <a href="/series/lyria-4-ga/part-2-instrumental-references-inpainting-and-stems.html">Part 2: References &amp; Stems</a>
+        <a href="/series/lyria-4-ga/part-3-interactions-thought-signatures-and-realtime-migration.html">Part 3: SDK &amp; RealTime Cutover</a>
+        <a href="https://ai.google.dev/gemini-api/docs/models/lyria-4" target="_blank" rel="noopener">Official Lyria 4 Docs &rarr;</a>
+      </div>
+    </div>
+
+    <script>
+      const REF_SCENARIOS = {
+        'direct-inline': {
+          verdict: 'HTTP 200 OK',
+          timeline: 'Locked (Up to 307s)',
+          cost: '$0.10 Billed',
+          gates: [
+            { cls: 'gate-pass', text: 'Purely instrumental check passed (zero speech, humming, or foreground vocals)', badge: 'ALLOWED' },
+            { cls: 'gate-pass', text: 'Inline base64 audio keeps previous_interaction_id editable for full 55-day window', badge: '55-DAY CHAIN' },
+          ],
+          note: 'Direct arrangement locks drums, bass, and new vocals onto the exact chord progression timeline of your uploaded WAV/MP3.'
+        },
+        'style-files': {
+          verdict: '200 (48h Expiry Risk)',
+          timeline: 'Unlocked (~30s Sample)',
+          cost: '$0.10 Billed',
+          gates: [
+            { cls: 'gate-pass', text: 'Style conditioning extracts tempo and palette across up to ~30s window', badge: 'STYLE MODE' },
+            { cls: 'gate-warn', text: 'Files API upload expires in 48 hours, breaking follow-up previous_interaction_id turns after Day 2', badge: '48H TRAP' },
+          ],
+          note: 'Switch to inline base64 data whenever users may revisit and stem-edit a song more than 48 hours after upload.'
+        },
+        'vocal-upload': {
+          verdict: 'HTTP 400 Blocked',
+          timeline: 'Rejected Pre-Render',
+          cost: '$0.00 (Unbilled)',
+          gates: [
+            { cls: 'gate-fail', text: 'Voice anti-imitation filter detected humming or vocals -> error.code == "prohibited_content"', badge: 'BLOCKED' },
+            { cls: 'gate-pass', text: 'Blocked requests incur zero $0.10 charge; chain prior lyria-4 turns via previous_interaction_id instead', badge: 'NO CHARGE' },
+          ],
+          note: 'Never re-upload rendered vocal tracks back into Lyria 4; keep vocal edits inside stored Interactions or thought_signature chains.'
+        },
+        'realtime-legacy': {
+          verdict: 'HTTP 4xx / WS Close',
+          timeline: 'Shut Down Dec 15',
+          cost: 'Failed Call',
+          gates: [
+            { cls: 'gate-fail', text: 'lyria-realtime-exp, BidiGenerateMusic & live.music.connect shut down Dec 15 with zero auto-reroute', badge: 'SHUT DOWN' },
+            { cls: 'gate-pass', text: 'Migrate offline cues to lyria-4 (45s-5m) or lyria-3-clip-preview (30s) on v1beta', badge: 'MIGRATE' },
+          ],
+          note: 'Remove all live.music.connect and BidiGenerateMusic calls immediately; REST requests to lyria-realtime-exp return HTTP 4xx.'
+        }
+      };
+
+      const PILLAR_TABS = {
+        audio: '<strong>48 kHz Stereo &amp; Provenance:</strong> Generates roughly 45-second to 5-minute (307s) tracks alongside a labeled song plan and lyrics inside <code>interaction.steps</code>. Defaults to 192 kbps CBR MP3 (<code>audio/mpeg</code>) or outputs uncompressed 48 kHz 16-bit PCM WAV when <code>response_format</code> sets <code>mime_type: "audio/wav"</code>. Every MP3 and WAV embeds SynthID watermarking and C2PA metadata.',
+        state: '<strong>Stateful vs. Stateless Multi-Turn Chains:</strong> On the Paid Tier, <code>interactions.create</code> retains audio state for 55 days under <code>previous_interaction_id</code> (unless Turn 1 used a 48h Files API URI). For zero server storage, call <code>generateContent</code> and echo the returned audio <code>Part</code> along with its opaque <code>Part.thought_signature</code>.',
+        limits: '<strong>Unsupported Features &amp; Cutover Rules:</strong> <code>lyria-4</code> rejects image inputs (use <code>lyria-3.5</code>), <code>system_instruction</code>, <code>thinking_level</code>, tools, Search/Maps grounding, Batch API, Flex, Priority, context caching, and <code>audio/l16</code> with <code>400 INVALID_ARGUMENT</code>. <code>stream: true</code> buffers until completion, and <code>lyria-realtime-exp</code> is permanently shut down effective Dec 15, 2026.'
+      };
+
+      function renderRef() {
+        const key = document.getElementById('ref-scenario').value;
+        const sc = REF_SCENARIOS[key];
+        document.getElementById('ref-verdict').textContent = sc.verdict;
+        document.getElementById('ref-timeline').textContent = sc.timeline;
+        document.getElementById('ref-cost').textContent = sc.cost;
+        document.getElementById('ref-gates').innerHTML = sc.gates.map(g =>
+          `<div class="gate-item ${g.cls}"><span>${g.text}</span><strong>${g.badge}</strong></div>`
+        ).join('');
+        document.getElementById('ref-note').textContent = sc.note;
+      }
+
+      function renderConfig() {
+        const fmt = document.getElementById('output-format').value;
+        const action = document.getElementById('edit-action').value;
+        const turns = Number(document.getElementById('turn-count').value);
+        document.getElementById('turn-lbl').textContent = String(turns);
+        document.getElementById('cfg-cost').textContent = `$${(turns * 0.1).toFixed(2)} USD`;
+
+        const promptMap = {
+          inpaint: 'Between 0:40 and 0:55, replace the synth lead with a soaring electric guitar solo while keeping everything before 0:40 and after 0:55 identical.',
+          prepend: 'Prepend a 15-second atmospheric intro with soft vinyl crackle and solo Rhodes chords before the current track begins, keeping the existing song intact right after the intro.',
+          stem: 'Swap the acoustic rhythm guitar stem for a clean chorus-drenched electric guitar while keeping vocals, bass, and drums identical.'
+        };
+
+        const payload = {
+          clientOptions: { apiVersion: 'v1beta', timeout: 300000 },
+          request: {
+            model: 'lyria-4',
+            previous_interaction_id: 'int_lyria4_turn1_example_55d_retention',
+            input: promptMap[action],
+            response_format: { type: 'audio', mime_type: fmt }
+          },
+          billingSimulation: {
+            successfulTurns: turns,
+            ratePerTurnUsd: 0.10,
+            totalUsd: Number((turns * 0.1).toFixed(2)),
+            usageTotalOutputTokensReported: 0,
+            blockedRequestsBilled: false
+          },
+          provenance: {
+            synthIdAudioWatermark: true,
+            c2paMetadataEmbedded: true
+          }
+        };
+        document.getElementById('config-json').textContent = JSON.stringify(payload, null, 2);
+      }
+
+      document.getElementById('ref-scenario').addEventListener('change', renderRef);
+      ['output-format', 'edit-action', 'turn-count'].forEach(id => {
+        document.getElementById(id).addEventListener('change', renderConfig);
+        document.getElementById(id).addEventListener('input', renderConfig);
+      });
+      document.querySelectorAll('#pillar-tabs .pill-toggle').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#pillar-tabs .pill-toggle').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          document.getElementById('pillar-detail').innerHTML = PILLAR_TABS[btn.dataset.tab];
+        });
+      });
+
+      renderRef();
+      renderConfig();
+      document.getElementById('pillar-detail').innerHTML = PILLAR_TABS.audio;
+    </script>
+  </body>
+</html>

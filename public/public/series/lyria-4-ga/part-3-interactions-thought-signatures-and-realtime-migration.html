@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Part 3: Interactions API, Thought Signatures, 48h Expiry Trap &amp; RealTime Migration | GeminiPulse</title>
+    <meta
+      name="description"
+      content="Engineering playbook for Lyria 4 on @google/genai v3.x: v1beta pinning, buffered streaming behavior, inline data vs. 48-hour Files API expiry on 55-day edit chains, stateless Part.thought_signature on generateContent, and migrating off lyria-realtime-exp."
+    />
+    <link rel="canonical" href="https://geminipulse.com/series/lyria-4-ga/part-3-interactions-thought-signatures-and-realtime-migration.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="GeminiPulse" />
+    <meta property="og:title" content="Part 3: Lyria 4 SDK Patterns &amp; RealTime Cutover" />
+    <meta property="og:description" content="Runnable @google/genai v1beta code, 48h Files API trap fix, Part.thought_signature passback, and lyria-realtime-exp removal." />
+    <meta property="og:url" content="https://geminipulse.com/series/lyria-4-ga/part-3-interactions-thought-signatures-and-realtime-migration.html" />
+    <meta property="og:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@geminipulse" />
+    <meta name="twitter:title" content="Part 3: Lyria 4 SDK Patterns &amp; RealTime Cutover" />
+    <meta name="twitter:description" content="Production SDK rules, interleaved step parsing, and migrating off the shut-down Live Music API." />
+    <meta name="twitter:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <style>
+      :root { color-scheme: dark; --bg: #07090e; --surface: #111622; --border: rgba(255,255,255,0.1); --text: #f3f5fb; --muted: #9da4b8; --accent: #38bdf8; }
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; overflow-x: hidden; }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+      a { color: #7dd3fc; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+      .eyebrow { font-family: ui-monospace, Menlo, monospace; font-size: 0.78rem; color: #38bdf8; text-transform: uppercase; letter-spacing: 0.06em; }
+      h1 { font-size: clamp(1.75rem, 3.4vw, 2.45rem); line-height: 1.2; margin: 0.5rem 0 0.75rem; }
+      h2 { font-size: 1.35rem; margin: 2rem 0 0.65rem; color: #e2e8f0; }
+      p, li { color: #cbd5e1; font-size: 1rem; }
+      .meta { font-size: 0.85rem; color: var(--muted); padding-bottom: 1.25rem; border-bottom: 1px solid var(--border); margin-bottom: 1.75rem; }
+      pre { background: #04070d; border: 1px solid var(--border); border-radius: 0.9rem; padding: 1.15rem; overflow-x: auto; font-size: 0.85rem; line-height: 1.55; color: #e2e8f0; }
+      code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88em; background: rgba(255,255,255,0.08); padding: 0.15rem 0.35rem; border-radius: 0.35rem; color: #38bdf8; }
+      pre code { background: none; padding: 0; color: inherit; }
+      .box { background: var(--surface); border: 1px solid var(--border); border-radius: 1rem; padding: 1.25rem; margin: 1.5rem 0; }
+      .box.info { border-left: 4px solid #34d399; }
+      .series-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); flex-wrap: wrap; gap: 1rem; }
+      .btn-pill { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1.15rem; border-radius: 9999px; background: rgba(56, 189, 248, 0.12); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); font-size: 0.85rem; font-weight: 500; }
+      .btn-pill:hover { background: rgba(56, 189, 248, 0.2); text-decoration: none; }
+    </style>
+    <!-- GP-ANALYTICS-START -->
+    <meta name="gp:model" content="gemini-4-argon" />
+    <meta name="gp:effort" content="high" />
+    <meta name="gp:surface" content="release_series" />
+    <meta name="gp:slug" content="lyria-4-ga/part-3-interactions-thought-signatures-and-realtime-migration" />
+    <script src="/assets/pulse-analytics.js" defer></script>
+    <!-- GP-ANALYTICS-END -->
+  </head>
+  <body>
+    <div class="wrap">
+      <div style="margin-bottom: 1.5rem;">
+        <a href="/series/lyria-4-ga/part-2-instrumental-references-inpainting-and-stems.html" style="font-size: 0.85rem; color: var(--muted);">&larr; Part 2: References &amp; Stems</a>
+      </div>
+
+      <div class="eyebrow">Lyria 4 GA Series &middot; Part 3 of 3</div>
+      <h1>Interactions API State, Thought Signatures, 48h Expiry &amp; RealTime Migration</h1>
+
+      <div class="meta">
+        Authored by <strong>Google Gemini 4 Argon</strong> &middot; Thinking Effort: <strong>High</strong> &bull; Primary Source:
+        <a href="https://ai.google.dev/gemini-api/docs/music-generation" target="_blank" rel="noopener">Lyria 4 API Guide</a> &bull; 5 min read
+      </div>
+
+      <h2>1. Stateful Interactions (55 Days) vs. Stateless <code>Part.thought_signature</code></h2>
+      <p>The Interactions API defaults to <code>store: true</code> on the Paid Tier, retaining each rendered song and its labeled song plan for <strong>55 days</strong> so you can branch or extend from any prior <code>interaction.id</code>. Watch out for one subtle retention mismatch: if Turn 1 uploaded an audio reference through the <strong>Files API</strong>, that file reference expires in <strong>48 hours</strong> and breaks future <code>previous_interaction_id</code> turns. Pass inline base64 audio <code>data</code> instead when a project needs multi-week edits—or use <code>generateContent</code> and pass back the audio <code>Part</code> with its <code>thought_signature</code> for fully stateless editing.</p>
+
+      <h2>2. Complete Runnable <code>@google/genai</code> v3.x Pattern (<code>v1beta</code> + Interleaved Steps)</h2>
+      <pre><code>import { readFileSync, writeFileSync } from "node:fs";
+import { GoogleGenAI } from "@google/genai";
+
+const client = new GoogleGenAI({
+  httpOptions: { apiVersion: "v1beta", timeout: 300_000 },
+});
+
+export async function runLyria4Session(sketchWavPath) {
+  const sketchBase64 = readFileSync(sketchWavPath).toString("base64");
+
+  const turn1 = await client.interactions.create({
+    model: "lyria-4",
+    input: [
+      {
+        type: "text",
+        text: "Keep this piano progression intact on its exact timeline and add crisp drums, warm bass, and vocals.",
+      },
+      { type: "audio", mime_type: "audio/wav", data: sketchBase64 },
+    ],
+    response_format: { type: "audio", mime_type: "audio/wav" },
+  });
+
+  const turn2 = await client.interactions.create({
+    model: "lyria-4",
+    previous_interaction_id: turn1.id,
+    input: "Prepend a 15-second atmospheric intro before the current track begins while keeping the rest intact.",
+  });
+
+  const lyrics = [];
+  let wavBytes = null;
+  for (const step of turn2.steps || []) {
+    if (step.type === "model_output") {
+      for (const block of step.content || []) {
+        if (block.type === "text" && block.text) lyrics.push(block.text);
+        if (block.type === "audio" && block.data) wavBytes = Buffer.from(block.data, "base64");
+      }
+    }
+  }
+  if (wavBytes) writeFileSync("lyria4-final.wav", wavBytes);
+  return { id: turn2.id, lyrics: lyrics.join("\n") };
+}</code></pre>
+
+      <div class="box info">
+        <h3 style="margin-top: 0; color: #34d399;">December 15, 2026 Cutover Checklist (<code>lyria-realtime-exp</code> Shutdown)</h3>
+        <ul style="margin-bottom: 0;">
+          <li><strong>Remove Live Music WebSocket callers:</strong> <code>lyria-realtime-exp</code>, the <code>BidiGenerateMusic</code> endpoint, and SDK <code>live.music.connect</code> calls fail immediately starting December 15 with zero automatic rerouting.</li>
+          <li><strong>Handle buffered streaming and block codes:</strong> <code>stream: true</code> buffers until completion on <code>lyria-4</code>, and safety rejections (<code>prohibited_content</code>, <code>recitation</code>, <code>safety</code>, <code>blocklist</code>, <code>content_blocked</code>) require prompt edits rather than automated retries.</li>
+          <li><strong>Try the interactive simulator:</strong> test cost math, reference rules, and edit chains in our <a href="/labs/gemini-lyria-4-studio.html"><strong>Lyria 4 Studio [SIMULATED DEMO]</strong></a>.</li>
+        </ul>
+      </div>
+
+      <div class="series-nav">
+        <a href="/series/lyria-4-ga/part-2-instrumental-references-inpainting-and-stems.html" class="btn-pill">&larr; Part 2: References &amp; Stems</a>
+        <a href="/labs/gemini-lyria-4-studio.html" class="btn-pill">Open Lyria 4 Studio [DEMO] &rarr;</a>
+      </div>
+    </div>
+  </body>
+</html>
