@@ -24,6 +24,70 @@ export const PULSE_INTELLIGENCE_FEED = [
     labLabel: 'Neon Studio [DEMO] →',
   },
   {
+    id: 'pulse-gemini-decision-2',
+    title: 'Google DeepMind Launches Gemini Decision 2 (gemini-decision-2): #1 Decision Index (79), 120–170 ms Latency & Full [0, 1] Calibration',
+    tldr: 'Published December 15, 2026 across Official Google Blog, DeepMind & Gemini API Changelog: gemini-decision-2 ties for #1 on the Artificial Analysis Decision Index (79, +13 points) at 120–170 ms latency and unchanged $0.10/1M input pricing ($0 output), introduces full [0, 1] noul calibration and spread-aware score confidence, and passes 30 billion+ production decisions.',
+    summary:
+      'Published December 15, 2026 (21:00 UTC) across blog.google, deepmind.google, and ai.google.dev/gemini-api/docs/changelog#12-15-2026: Google DeepMind releases Gemini Decision 2 (gemini-decision-2) in Google AI Studio (Free tier 200 RPM / 50K TPM / 10K RPD; Paid Tier $0.10 per 1M input tokens, $0 output tokens, up to Tier 3 90,000 RPM / 60M TPM; Batch API, Context Caching, Flex, and Priority not supported) and in public preview in Gemini for business. Ties for #1 on the Artificial Analysis Decision Index at 79 (+13 points over Gemini Decision 1) while cutting end-to-end API latency to 120–170 ms across up to 262,144 shared multimodal input tokens (text, image, audio, video, and PDF) and up to 1,000 independent noul, choice (2–255 UTF-8 sorted options), and score (2–255 ordered rubric levels) questions per forward pass. Extends noul probabilities across full [0, 1] (removing Decision 1’s [0.01, 0.99] clamp) and upgrades score confidence to a spread-aware clustering metric rather than max(probabilities), requiring threshold recalibration on migration. Built on 30 billion+ cumulative Decisions API evaluations across YouTube recommendations, Google Shopping offer selection, 100-PDF contract scans under 1 second, direct audio call routing without STT, and 2,330 video checks in 9.7 seconds.',
+    category: 'Gemini Frontier Models & Routing',
+    tag: 'Gemini Decision 2 GA',
+    modelBadge: 'Gemini Decision 2',
+    impactScore: '9.9 / 10',
+    date: '2026-12-15T21:00:00Z',
+    sourceLabel: 'Official Google & DeepMind Blog + Gemini API Changelog (Dec 15, 2026)',
+    sourceUrl: 'https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/',
+    groundedBy: 'Official Google Blog, DeepMind Blog & ai.google.dev/gemini-api/docs/models/gemini-decision-2 (2026-12-15T21:00:00Z)',
+    seriesUrl: '/series/gemini-decision-2/part-1-what-changed-gemini-decision-2.html',
+    seriesLabel: '3-Part Series →',
+    labUrl: '/labs/gemini-decision-2-studio.html',
+    labLabel: 'Decision 2 Studio [DEMO] →',
+  },
+  {
+    id: 'pulse-genai-sdks-v3-10-mediaprocessing-auto',
+    title: 'Google Releases Official GenAI SDKs (JS & Python v3.10.0, Go v1.83.0, Java v2.10.0) With MediaProcessing.AUTO, lyria-4 Enum & URL Path Validation',
+    tldr: 'Released December 15, 2026 (20:16–21:53 UTC): @google/genai v3.10.0, google-genai v3.10.0, google.golang.org/genai v1.83.0, and com.google.genai v2.10.0 ship MediaProcessing.AUTO video mode selection, lyria-4 in Interactions model enums, input-only cache_control cleanup, and URL path parameter validation across Files and FileSearchStores.',
+    summary:
+      'Published December 15, 2026 (20:16–21:53 UTC) across Google’s four official SDK repositories on GitHub (googleapis/js-genai v3.10.0, googleapis/python-genai v3.10.0, googleapis/go-genai v1.83.0, and googleapis/java-genai v2.10.0): adds MediaProcessing.AUTO so the server dynamically selects STATIC or AGENTIC processing per video based on duration; updates the Interactions API Model enum with lyria-4 and syncs Speakeasy OpenAPI generator v2.973.0; removes input-only cache_control from Interaction response models while exporting RequestCacheControl directly in TypeScript and Python; and enforces strict URL path parameter validation (blocking traversal and control sequences across Files, URL template formatting, and FileSearchStores.downloadMedia). Go v1.83.0 also preserves ToolCall/ToolResponse parts in Chat history, reports HTTP status codes when Live API WebSocket handshakes fail, and adds experimental runtime warning hooks for agents/credentials/environments/triggers (marked @BetaApi in Java v2.10.0), while Python and Java refresh Decisions API noul and spread-aware score confidence docstrings.',
+    category: 'Gemini Developer CLIs & SDKs',
+    tag: 'SDK Milestone',
+    modelBadge: 'GenAI SDK v3.10.0',
+    impactScore: '9.4 / 10',
+    date: '2026-12-15T21:53:03Z',
+    sourceLabel: 'GitHub Official Releases: googleapis/js-genai & python-genai v3.10.0, go-genai v1.83.0, java-genai v2.10.0',
+    sourceUrl: 'https://github.com/googleapis/js-genai/releases/tag/v3.10.0',
+    groundedBy: 'Official GitHub Releases (2026-12-15T20:16:26Z to 21:53:03Z)',
+  },
+  {
+    id: 'pulse-google-ai-studio-10-apps-firestore-analytics',
+    title: 'Google AI Studio Expands Free Cloud Run App Publishing to 10 Apps and Launches Built-In Firestore Viewer & Live Analytics',
+    tldr: 'Published December 15, 2026 on Google Developers Blog: eligible Google Cloud Starter Tier accounts can now deploy up to 10 live apps to Cloud Run at no cost (up from 2), inspect and inline-edit Cloud Firestore collections directly inside the AI Studio Build workspace, and track live traffic, errors, referrers, devices, and locations in a new Published App Analytics tab.',
+    summary:
+      'Published December 15, 2026 on developers.googleblog.com/publish-more-apps-google-ai-studio/ by Google AI Studio PM Mike Taylor-Cai: ships three production builder upgrades inside Google AI Studio. First, Starter Tier accounts without a billing account can now publish and keep up to 10 live apps running simultaneously on Cloud Run (expanded from 2). Second, any Cloud Firestore-backed app gains an integrated Database view inside the Build workspace—opening documents in view-only mode by default for safe inspection while supporting subcollection traversal and inline typed editing across timestamps, geopoints, booleans, maps, and arrays. Third, every shared or published app now populates real-time Published App Analytics across 24-hour, 7-day, 14-day, and 30-day windows covering total visits, peak periods, error-rate timelines, top referrers, desktop/mobile/tablet splits, and country breakdowns.',
+    category: 'Google AI Studio & Builder Tools',
+    tag: 'AI Studio 10 Apps',
+    modelBadge: 'Google AI Studio',
+    impactScore: '9.2 / 10',
+    date: '2026-12-15T19:00:00Z',
+    sourceLabel: 'Google Developers Blog: Google AI Studio Publish, Firestore & Analytics (Dec 15, 2026)',
+    sourceUrl: 'https://developers.googleblog.com/publish-more-apps-google-ai-studio/',
+    groundedBy: 'Official Google Developers Blog (2026-12-15)',
+  },
+  {
+    id: 'pulse-google-flow-creative-agent-lyria-4',
+    title: 'Google Labs Launches Redesigned Multi-Shot Google Flow Creative Agent Preview & Flow Music Lyria 4 Co-Production',
+    tldr: 'Published December 15, 2026 (18:00 UTC) across three Official Google Blog posts: Google AI Ultra subscribers on desktop web get early access to a redesigned Google Flow creative agent that plans, generates, scores, and edits 60-second multi-shot videos with exact brand logos, Lyria soundtracks, and Standard/Deep Thinking modes, alongside Lyria 4 co-production inside Google Flow Music and Mathame’s Milan studio session.',
+    summary:
+      'Published December 15, 2026 (18:00 UTC) across blog.google (Anika Ahluwalia for Google Labs, the DeepMind Lyria team, and Myriam Hamed Torres & Seth Forsgren for Flow Music): launches early access at flow.google.com for Google AI Ultra desktop web subscribers to a redesigned creative agent supporting Standard and Deep Thinking modes to lay out multi-shot storyboards, ground concepts with Web search and Google Maps, preserve exact uploaded brand marks in kinetic motion graphics, mix narration with continuous Lyria soundtracks, swap individual shots or title-card text without starting over, and export 16:9, 9:16, and 1:1 cuts up to 60 seconds. Companion DeepMind and Flow Music posts expand Lyria 4 co-production into Flow Music and YouTube Dream Track with structured timestamped song plans, reference audio uploads, stem replacement, and melody-preserving multilingual lyric translation backed by SynthID watermarking.',
+    category: 'Gemini Multimodal Media & API',
+    tag: 'Google Flow + Lyria 4',
+    modelBadge: 'Google Flow Agent',
+    impactScore: '9.0 / 10',
+    date: '2026-12-15T18:00:00Z',
+    sourceLabel: 'Official Google Blog: Google Flow Creative Agent & Lyria 4 Co-Production (Dec 15, 2026)',
+    sourceUrl: 'https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview/',
+    groundedBy: 'Official Google Blog & DeepMind Blog (2026-12-15T18:00:00Z)',
+  },
+  {
     id: 'pulse-lyria-4-ga-music-api',
     title: 'Google Launches Lyria 4 (lyria-4) GA on Gemini API & AI Studio With 48 kHz Full Songs, Instrumental References & Stem Editing Alongside Lyria RealTime Shutdown',
     tldr: 'Published December 15, 2026 on Google AI for Developers Changelog: Lyria 4 (lyria-4) is GA on the Paid Tier ($0.10 per request and per edit turn) generating 48 kHz stereo songs (~45s to 5m, MP3 or WAV) with SynthID + C2PA provenance, instrumental audio references, multi-turn inpainting/outpainting/stem edits via previous_interaction_id or Part.thought_signature, and the scheduled shutdown of lyria-realtime-exp.',
@@ -2410,6 +2474,70 @@ export const PULSE_INTELLIGENCE_FEED = [
     labLabel: 'Neon Studio [DEMO] →',
   },
   {
+    id: 'pulse-gemini-decision-2',
+    title: 'Google DeepMind Launches Gemini Decision 2 (gemini-decision-2): #1 Decision Index (79), 120–170 ms Latency & Full [0, 1] Calibration',
+    tldr: 'Published December 15, 2026 across Official Google Blog, DeepMind & Gemini API Changelog: gemini-decision-2 ties for #1 on the Artificial Analysis Decision Index (79, +13 points) at 120–170 ms latency and unchanged $0.10/1M input pricing ($0 output), introduces full [0, 1] noul calibration and spread-aware score confidence, and passes 30 billion+ production decisions.',
+    summary:
+      'Published December 15, 2026 (21:00 UTC) across blog.google, deepmind.google, and ai.google.dev/gemini-api/docs/changelog#12-15-2026: Google DeepMind releases Gemini Decision 2 (gemini-decision-2) in Google AI Studio (Free tier 200 RPM / 50K TPM / 10K RPD; Paid Tier $0.10 per 1M input tokens, $0 output tokens, up to Tier 3 90,000 RPM / 60M TPM; Batch API, Context Caching, Flex, and Priority not supported) and in public preview in Gemini for business. Ties for #1 on the Artificial Analysis Decision Index at 79 (+13 points over Gemini Decision 1) while cutting end-to-end API latency to 120–170 ms across up to 262,144 shared multimodal input tokens (text, image, audio, video, and PDF) and up to 1,000 independent noul, choice (2–255 UTF-8 sorted options), and score (2–255 ordered rubric levels) questions per forward pass. Extends noul probabilities across full [0, 1] (removing Decision 1’s [0.01, 0.99] clamp) and upgrades score confidence to a spread-aware clustering metric rather than max(probabilities), requiring threshold recalibration on migration. Built on 30 billion+ cumulative Decisions API evaluations across YouTube recommendations, Google Shopping offer selection, 100-PDF contract scans under 1 second, direct audio call routing without STT, and 2,330 video checks in 9.7 seconds.',
+    category: 'Gemini Frontier Models & Routing',
+    tag: 'Gemini Decision 2 GA',
+    modelBadge: 'Gemini Decision 2',
+    impactScore: '9.9 / 10',
+    date: '2026-12-15T21:00:00Z',
+    sourceLabel: 'Official Google & DeepMind Blog + Gemini API Changelog (Dec 15, 2026)',
+    sourceUrl: 'https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/',
+    groundedBy: 'Official Google Blog, DeepMind Blog & ai.google.dev/gemini-api/docs/models/gemini-decision-2 (2026-12-15T21:00:00Z)',
+    seriesUrl: '/series/gemini-decision-2/part-1-what-changed-gemini-decision-2.html',
+    seriesLabel: '3-Part Series →',
+    labUrl: '/labs/gemini-decision-2-studio.html',
+    labLabel: 'Decision 2 Studio [DEMO] →',
+  },
+  {
+    id: 'pulse-genai-sdks-v3-10-mediaprocessing-auto',
+    title: 'Google Releases Official GenAI SDKs (JS & Python v3.10.0, Go v1.83.0, Java v2.10.0) With MediaProcessing.AUTO, lyria-4 Enum & URL Path Validation',
+    tldr: 'Released December 15, 2026 (20:16–21:53 UTC): @google/genai v3.10.0, google-genai v3.10.0, google.golang.org/genai v1.83.0, and com.google.genai v2.10.0 ship MediaProcessing.AUTO video mode selection, lyria-4 in Interactions model enums, input-only cache_control cleanup, and URL path parameter validation across Files and FileSearchStores.',
+    summary:
+      'Published December 15, 2026 (20:16–21:53 UTC) across Google’s four official SDK repositories on GitHub (googleapis/js-genai v3.10.0, googleapis/python-genai v3.10.0, googleapis/go-genai v1.83.0, and googleapis/java-genai v2.10.0): adds MediaProcessing.AUTO so the server dynamically selects STATIC or AGENTIC processing per video based on duration; updates the Interactions API Model enum with lyria-4 and syncs Speakeasy OpenAPI generator v2.973.0; removes input-only cache_control from Interaction response models while exporting RequestCacheControl directly in TypeScript and Python; and enforces strict URL path parameter validation (blocking traversal and control sequences across Files, URL template formatting, and FileSearchStores.downloadMedia). Go v1.83.0 also preserves ToolCall/ToolResponse parts in Chat history, reports HTTP status codes when Live API WebSocket handshakes fail, and adds experimental runtime warning hooks for agents/credentials/environments/triggers (marked @BetaApi in Java v2.10.0), while Python and Java refresh Decisions API noul and spread-aware score confidence docstrings.',
+    category: 'Gemini Developer CLIs & SDKs',
+    tag: 'SDK Milestone',
+    modelBadge: 'GenAI SDK v3.10.0',
+    impactScore: '9.4 / 10',
+    date: '2026-12-15T21:53:03Z',
+    sourceLabel: 'GitHub Official Releases: googleapis/js-genai & python-genai v3.10.0, go-genai v1.83.0, java-genai v2.10.0',
+    sourceUrl: 'https://github.com/googleapis/js-genai/releases/tag/v3.10.0',
+    groundedBy: 'Official GitHub Releases (2026-12-15T20:16:26Z to 21:53:03Z)',
+  },
+  {
+    id: 'pulse-google-ai-studio-10-apps-firestore-analytics',
+    title: 'Google AI Studio Expands Free Cloud Run App Publishing to 10 Apps and Launches Built-In Firestore Viewer & Live Analytics',
+    tldr: 'Published December 15, 2026 on Google Developers Blog: eligible Google Cloud Starter Tier accounts can now deploy up to 10 live apps to Cloud Run at no cost (up from 2), inspect and inline-edit Cloud Firestore collections directly inside the AI Studio Build workspace, and track live traffic, errors, referrers, devices, and locations in a new Published App Analytics tab.',
+    summary:
+      'Published December 15, 2026 on developers.googleblog.com/publish-more-apps-google-ai-studio/ by Google AI Studio PM Mike Taylor-Cai: ships three production builder upgrades inside Google AI Studio. First, Starter Tier accounts without a billing account can now publish and keep up to 10 live apps running simultaneously on Cloud Run (expanded from 2). Second, any Cloud Firestore-backed app gains an integrated Database view inside the Build workspace—opening documents in view-only mode by default for safe inspection while supporting subcollection traversal and inline typed editing across timestamps, geopoints, booleans, maps, and arrays. Third, every shared or published app now populates real-time Published App Analytics across 24-hour, 7-day, 14-day, and 30-day windows covering total visits, peak periods, error-rate timelines, top referrers, desktop/mobile/tablet splits, and country breakdowns.',
+    category: 'Google AI Studio & Builder Tools',
+    tag: 'AI Studio 10 Apps',
+    modelBadge: 'Google AI Studio',
+    impactScore: '9.2 / 10',
+    date: '2026-12-15T19:00:00Z',
+    sourceLabel: 'Google Developers Blog: Google AI Studio Publish, Firestore & Analytics (Dec 15, 2026)',
+    sourceUrl: 'https://developers.googleblog.com/publish-more-apps-google-ai-studio/',
+    groundedBy: 'Official Google Developers Blog (2026-12-15)',
+  },
+  {
+    id: 'pulse-google-flow-creative-agent-lyria-4',
+    title: 'Google Labs Launches Redesigned Multi-Shot Google Flow Creative Agent Preview & Flow Music Lyria 4 Co-Production',
+    tldr: 'Published December 15, 2026 (18:00 UTC) across three Official Google Blog posts: Google AI Ultra subscribers on desktop web get early access to a redesigned Google Flow creative agent that plans, generates, scores, and edits 60-second multi-shot videos with exact brand logos, Lyria soundtracks, and Standard/Deep Thinking modes, alongside Lyria 4 co-production inside Google Flow Music and Mathame’s Milan studio session.',
+    summary:
+      'Published December 15, 2026 (18:00 UTC) across blog.google (Anika Ahluwalia for Google Labs, the DeepMind Lyria team, and Myriam Hamed Torres & Seth Forsgren for Flow Music): launches early access at flow.google.com for Google AI Ultra desktop web subscribers to a redesigned creative agent supporting Standard and Deep Thinking modes to lay out multi-shot storyboards, ground concepts with Web search and Google Maps, preserve exact uploaded brand marks in kinetic motion graphics, mix narration with continuous Lyria soundtracks, swap individual shots or title-card text without starting over, and export 16:9, 9:16, and 1:1 cuts up to 60 seconds. Companion DeepMind and Flow Music posts expand Lyria 4 co-production into Flow Music and YouTube Dream Track with structured timestamped song plans, reference audio uploads, stem replacement, and melody-preserving multilingual lyric translation backed by SynthID watermarking.',
+    category: 'Gemini Multimodal Media & API',
+    tag: 'Google Flow + Lyria 4',
+    modelBadge: 'Google Flow Agent',
+    impactScore: '9.0 / 10',
+    date: '2026-12-15T18:00:00Z',
+    sourceLabel: 'Official Google Blog: Google Flow Creative Agent & Lyria 4 Co-Production (Dec 15, 2026)',
+    sourceUrl: 'https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview/',
+    groundedBy: 'Official Google Blog & DeepMind Blog (2026-12-15T18:00:00Z)',
+  },
+  {
     id: 'pulse-adk-java-v2-0',
     title: 'Google Releases ADK for Java v2.0.0: Stable Graph Workflows, Resumable Node Checkpoints & Fail-Closed Sandbox Defaults',
     tldr: 'Released December 14, 2026 (12:27 UTC): google/adk-java v2.0.0 promotes deterministic graph workflows (Workflow.builder, FunctionNodes, ToolNodes, ClassifierNode, JoinNode, AgentMode, NodeConfig retries, and requestInput checkpoints) to GA on RxJava 3.1.12 while tightening four breaking security defaults across FileUriPolicy, hardened ContainerCodeExecutor sandboxes, YAML config_path traversal checks, and confined dev-server loaders.',
@@ -2777,6 +2905,70 @@ export const PULSE_INTELLIGENCE_FEED = [
     seriesLabel: 'SDK v3.6.1 Blueprint →',
     labUrl: '/labs/gemini-4-neon-studio.html',
     labLabel: 'Neon Studio [DEMO] →',
+  },
+  {
+    id: 'pulse-gemini-decision-2',
+    title: 'Google DeepMind Launches Gemini Decision 2 (gemini-decision-2): #1 Decision Index (79), 120–170 ms Latency & Full [0, 1] Calibration',
+    tldr: 'Published December 15, 2026 across Official Google Blog, DeepMind & Gemini API Changelog: gemini-decision-2 ties for #1 on the Artificial Analysis Decision Index (79, +13 points) at 120–170 ms latency and unchanged $0.10/1M input pricing ($0 output), introduces full [0, 1] noul calibration and spread-aware score confidence, and passes 30 billion+ production decisions.',
+    summary:
+      'Published December 15, 2026 (21:00 UTC) across blog.google, deepmind.google, and ai.google.dev/gemini-api/docs/changelog#12-15-2026: Google DeepMind releases Gemini Decision 2 (gemini-decision-2) in Google AI Studio (Free tier 200 RPM / 50K TPM / 10K RPD; Paid Tier $0.10 per 1M input tokens, $0 output tokens, up to Tier 3 90,000 RPM / 60M TPM; Batch API, Context Caching, Flex, and Priority not supported) and in public preview in Gemini for business. Ties for #1 on the Artificial Analysis Decision Index at 79 (+13 points over Gemini Decision 1) while cutting end-to-end API latency to 120–170 ms across up to 262,144 shared multimodal input tokens (text, image, audio, video, and PDF) and up to 1,000 independent noul, choice (2–255 UTF-8 sorted options), and score (2–255 ordered rubric levels) questions per forward pass. Extends noul probabilities across full [0, 1] (removing Decision 1’s [0.01, 0.99] clamp) and upgrades score confidence to a spread-aware clustering metric rather than max(probabilities), requiring threshold recalibration on migration. Built on 30 billion+ cumulative Decisions API evaluations across YouTube recommendations, Google Shopping offer selection, 100-PDF contract scans under 1 second, direct audio call routing without STT, and 2,330 video checks in 9.7 seconds.',
+    category: 'Gemini Frontier Models & Routing',
+    tag: 'Gemini Decision 2 GA',
+    modelBadge: 'Gemini Decision 2',
+    impactScore: '9.9 / 10',
+    date: '2026-12-15T21:00:00Z',
+    sourceLabel: 'Official Google & DeepMind Blog + Gemini API Changelog (Dec 15, 2026)',
+    sourceUrl: 'https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/',
+    groundedBy: 'Official Google Blog, DeepMind Blog & ai.google.dev/gemini-api/docs/models/gemini-decision-2 (2026-12-15T21:00:00Z)',
+    seriesUrl: '/series/gemini-decision-2/part-1-what-changed-gemini-decision-2.html',
+    seriesLabel: '3-Part Series →',
+    labUrl: '/labs/gemini-decision-2-studio.html',
+    labLabel: 'Decision 2 Studio [DEMO] →',
+  },
+  {
+    id: 'pulse-genai-sdks-v3-10-mediaprocessing-auto',
+    title: 'Google Releases Official GenAI SDKs (JS & Python v3.10.0, Go v1.83.0, Java v2.10.0) With MediaProcessing.AUTO, lyria-4 Enum & URL Path Validation',
+    tldr: 'Released December 15, 2026 (20:16–21:53 UTC): @google/genai v3.10.0, google-genai v3.10.0, google.golang.org/genai v1.83.0, and com.google.genai v2.10.0 ship MediaProcessing.AUTO video mode selection, lyria-4 in Interactions model enums, input-only cache_control cleanup, and URL path parameter validation across Files and FileSearchStores.',
+    summary:
+      'Published December 15, 2026 (20:16–21:53 UTC) across Google’s four official SDK repositories on GitHub (googleapis/js-genai v3.10.0, googleapis/python-genai v3.10.0, googleapis/go-genai v1.83.0, and googleapis/java-genai v2.10.0): adds MediaProcessing.AUTO so the server dynamically selects STATIC or AGENTIC processing per video based on duration; updates the Interactions API Model enum with lyria-4 and syncs Speakeasy OpenAPI generator v2.973.0; removes input-only cache_control from Interaction response models while exporting RequestCacheControl directly in TypeScript and Python; and enforces strict URL path parameter validation (blocking traversal and control sequences across Files, URL template formatting, and FileSearchStores.downloadMedia). Go v1.83.0 also preserves ToolCall/ToolResponse parts in Chat history, reports HTTP status codes when Live API WebSocket handshakes fail, and adds experimental runtime warning hooks for agents/credentials/environments/triggers (marked @BetaApi in Java v2.10.0), while Python and Java refresh Decisions API noul and spread-aware score confidence docstrings.',
+    category: 'Gemini Developer CLIs & SDKs',
+    tag: 'SDK Milestone',
+    modelBadge: 'GenAI SDK v3.10.0',
+    impactScore: '9.4 / 10',
+    date: '2026-12-15T21:53:03Z',
+    sourceLabel: 'GitHub Official Releases: googleapis/js-genai & python-genai v3.10.0, go-genai v1.83.0, java-genai v2.10.0',
+    sourceUrl: 'https://github.com/googleapis/js-genai/releases/tag/v3.10.0',
+    groundedBy: 'Official GitHub Releases (2026-12-15T20:16:26Z to 21:53:03Z)',
+  },
+  {
+    id: 'pulse-google-ai-studio-10-apps-firestore-analytics',
+    title: 'Google AI Studio Expands Free Cloud Run App Publishing to 10 Apps and Launches Built-In Firestore Viewer & Live Analytics',
+    tldr: 'Published December 15, 2026 on Google Developers Blog: eligible Google Cloud Starter Tier accounts can now deploy up to 10 live apps to Cloud Run at no cost (up from 2), inspect and inline-edit Cloud Firestore collections directly inside the AI Studio Build workspace, and track live traffic, errors, referrers, devices, and locations in a new Published App Analytics tab.',
+    summary:
+      'Published December 15, 2026 on developers.googleblog.com/publish-more-apps-google-ai-studio/ by Google AI Studio PM Mike Taylor-Cai: ships three production builder upgrades inside Google AI Studio. First, Starter Tier accounts without a billing account can now publish and keep up to 10 live apps running simultaneously on Cloud Run (expanded from 2). Second, any Cloud Firestore-backed app gains an integrated Database view inside the Build workspace—opening documents in view-only mode by default for safe inspection while supporting subcollection traversal and inline typed editing across timestamps, geopoints, booleans, maps, and arrays. Third, every shared or published app now populates real-time Published App Analytics across 24-hour, 7-day, 14-day, and 30-day windows covering total visits, peak periods, error-rate timelines, top referrers, desktop/mobile/tablet splits, and country breakdowns.',
+    category: 'Google AI Studio & Builder Tools',
+    tag: 'AI Studio 10 Apps',
+    modelBadge: 'Google AI Studio',
+    impactScore: '9.2 / 10',
+    date: '2026-12-15T19:00:00Z',
+    sourceLabel: 'Google Developers Blog: Google AI Studio Publish, Firestore & Analytics (Dec 15, 2026)',
+    sourceUrl: 'https://developers.googleblog.com/publish-more-apps-google-ai-studio/',
+    groundedBy: 'Official Google Developers Blog (2026-12-15)',
+  },
+  {
+    id: 'pulse-google-flow-creative-agent-lyria-4',
+    title: 'Google Labs Launches Redesigned Multi-Shot Google Flow Creative Agent Preview & Flow Music Lyria 4 Co-Production',
+    tldr: 'Published December 15, 2026 (18:00 UTC) across three Official Google Blog posts: Google AI Ultra subscribers on desktop web get early access to a redesigned Google Flow creative agent that plans, generates, scores, and edits 60-second multi-shot videos with exact brand logos, Lyria soundtracks, and Standard/Deep Thinking modes, alongside Lyria 4 co-production inside Google Flow Music and Mathame’s Milan studio session.',
+    summary:
+      'Published December 15, 2026 (18:00 UTC) across blog.google (Anika Ahluwalia for Google Labs, the DeepMind Lyria team, and Myriam Hamed Torres & Seth Forsgren for Flow Music): launches early access at flow.google.com for Google AI Ultra desktop web subscribers to a redesigned creative agent supporting Standard and Deep Thinking modes to lay out multi-shot storyboards, ground concepts with Web search and Google Maps, preserve exact uploaded brand marks in kinetic motion graphics, mix narration with continuous Lyria soundtracks, swap individual shots or title-card text without starting over, and export 16:9, 9:16, and 1:1 cuts up to 60 seconds. Companion DeepMind and Flow Music posts expand Lyria 4 co-production into Flow Music and YouTube Dream Track with structured timestamped song plans, reference audio uploads, stem replacement, and melody-preserving multilingual lyric translation backed by SynthID watermarking.',
+    category: 'Gemini Multimodal Media & API',
+    tag: 'Google Flow + Lyria 4',
+    modelBadge: 'Google Flow Agent',
+    impactScore: '9.0 / 10',
+    date: '2026-12-15T18:00:00Z',
+    sourceLabel: 'Official Google Blog: Google Flow Creative Agent & Lyria 4 Co-Production (Dec 15, 2026)',
+    sourceUrl: 'https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview/',
+    groundedBy: 'Official Google Blog & DeepMind Blog (2026-12-15T18:00:00Z)',
   },
   {
     id: 'pulse-adk-java-v2-0',
@@ -4250,6 +4442,18 @@ export const GEMINI_MODEL_MATRIX = [
     accentColor: 'from-cyan-400 to-blue-500',
   },
   {
+    id: 'gemini-decision-2',
+    name: 'Gemini Decision 2',
+    apiString: 'gemini-decision-2',
+    tier: 'Calibrated Multimodal Decision Engine',
+    group: 'Frontier & Flash',
+    contextWindow: '262,144 Input / 0 Output Tokens',
+    modalities: 'Text, Image, Video, Audio & PDF → Calibrated noul, choice & score Probabilities',
+    bestFor: 'Sub-170ms agent routing, tool selection, 256K contract/PDF compliance checks, direct audio scoring without STT, and spread-aware rubric grading (up to 1,000 questions per pass).',
+    highlightMetric: 'AA Decision Index 79 (#1) • 120–170 ms • $0.10/1M Input ($0 Out)',
+    accentColor: 'from-amber-400 to-cyan-500',
+  },
+  {
     id: 'gemini-4-live',
     name: 'Gemini 4 Live & Live Translate',
     apiString: 'gemini-4-live',
@@ -4384,6 +4588,97 @@ export const GEMINI_MODEL_MATRIX = [
 ];
 
 export const STUDIO_LAB_BLUEPRINTS = [
+  {
+    id: 'lab-gemini-decision-2-studio',
+    title: 'Gemini Decision 2 (gemini-decision-2) Calibration & Routing Studio [SIMULATED DEMO]',
+    badge: 'Dec 15, 2026 GA',
+    model: 'gemini-decision-2',
+    href: '/labs/gemini-decision-2-studio.html',
+    description:
+      'Interactive workbench modeling Gemini Decision 2 (gemini-decision-2) on v1beta (Dec 15, 2026): compare Decision 1 vs. Decision 2 spread-aware score confidence, inspect full [0, 1] noul bounds, check UTF-8 alphabetical choice sorting traps, and calculate 1-to-1,000 shared-input question costs at $0.10/1M input tokens ($0 output).',
+    prompt:
+      'Evaluate warranty scope (noul), queue routing (choice), and severity rubric (score) in one single-prefill call over shared multimodal input on gemini-decision-2.',
+    tsCode: `import { GoogleGenAI } from "@google/genai";
+
+// Decisions API serves on v1beta; shared input bills once at $0.10/1M tokens with 0 output tokens
+const ai = new GoogleGenAI({ apiVersion: "v1beta" });
+
+export async function routeSupportWithDecision2(ticketJson: string, clipUri: string) {
+  const result = await ai.decisions.create({
+    model: "gemini-decision-2",
+    input: [
+      { type: "text", text: ticketJson },
+      { type: "video", uri: clipUri, mime_type: "video/mp4", resolution: "low" },
+    ],
+    questions: {
+      in_scope: {
+        type: "noul",
+        instructions: "Is the customer reporting a hardware defect?",
+      },
+      queue: {
+        type: "choice",
+        instructions: "Which team should handle this submission?",
+        criteria: {
+          billing: "Invoices, duplicate charges, or refunds.",
+          replacements: "Cracked housing, audio cutout, or missing parts.",
+          other: "Anything outside billing or replacements.",
+        },
+      },
+      severity: {
+        type: "score",
+        instructions: "Rate customer impact from cosmetic to unusable.",
+        criteria: [
+          "Cosmetic flaw only; operates normally.",
+          "Partial degradation; temporary workaround exists.",
+          "Total failure with no workaround.",
+        ],
+      },
+    },
+  });
+
+  const scope = result.answers?.in_scope;
+  const queue = result.answers?.queue;
+  const sev = result.answers?.severity;
+  if (scope?.type !== "noul" || queue?.type !== "choice" || sev?.type !== "score") {
+    return { route: "human_review" };
+  }
+  const autoRoute = (scope.noul ?? 0) >= 0.92 && (queue.confidence ?? 0) >= 0.78 && (sev.confidence ?? 0) >= 0.7;
+  return {
+    route: autoRoute ? queue.choice : "human_review",
+    noul: scope.noul,
+    expectedSeverity: sev.score,
+    spreadAwareConfidence: sev.confidence,
+  };
+}`,
+    pyCode: `from google import genai
+
+client = genai.Client(http_options={"api_version": "v1beta"})
+result = client.decisions.create(
+    model="gemini-decision-2",
+    input="The blue mug I ordered on Monday arrived cracked on Wednesday.",
+    questions={
+        "is_damaged": {"type": "noul", "instructions": "Did the item arrive damaged?"},
+        "queue": {
+            "type": "choice",
+            "instructions": "Which support queue should handle this message?",
+            "criteria": {
+                "billing": "Payment, invoice, or refund questions.",
+                "replacements": "Damaged, missing, or wrong items.",
+                "other": "General product questions and account updates.",
+            },
+        },
+    },
+)
+damaged = result.answers["is_damaged"]
+queue = result.answers["queue"]
+print(f"P(damaged)={damaged.noul:.3f} queue={queue.choice} conf={queue.confidence:.2f}")`,
+    simulatedSteps: [
+      'Single Prefill Forward Pass -> Evaluates text, PDF, audio, image, and video up to 262,144 tokens with 0 output tokens',
+      'Full [0, 1] noul Calibration -> Surfaces extreme tail probabilities (0.004 / 0.997) without Decision 1 clamping',
+      'Spread-Aware score Confidence -> Separates adjacent 2/3 splits from polarized 0/5 rubric outliers',
+      'UTF-8 Choice Key Ordering -> Sorts options alphabetically; pairs choice with noul scope gate or explicit "other"',
+    ],
+  },
   {
     id: 'lab-gemini-lyria-4-studio',
     title: 'Lyria 4 (lyria-4) Full-Song, Instrumental Reference & Stem Studio [SIMULATED DEMO]',
@@ -7415,6 +7710,25 @@ video_turn = client.interactions.create(
 
 export const INITIAL_SHOWCASE_PROJECTS = [
   {
+    id: 'showcase-gemini-decision-2-studio',
+    name: 'Gemini Decision 2 (gemini-decision-2) Calibration & Routing Studio [SIMULATED DEMO]',
+    creator: 'GeminiPulse Labs (Built with Google Gemini 4 Argon)',
+    provenanceBadge: 'Gemini Labs Original',
+    authorUid: 'system-gemini-4-argon',
+    category: 'Tools & Labs',
+    tagline:
+      'Interactive workbench modeling Gemini Decision 2 (Dec 15, 2026): compare Decision 1 vs. Decision 2 spread-aware score confidence, inspect full [0, 1] noul bounds, check UTF-8 choice key sorting, and calculate 1,000-question single-prefill costs.',
+    models: ['gemini-decision-2', 'gemini-decision-1'],
+    architectureHighlight:
+      'Gemini Labs Original (/labs/gemini-decision-2-studio.html): [SIMULATED DEMO] Models spread-aware rubric confidence, full [0, 1] noul calibration, and $0.10/1M input economics ($0 output).',
+    url: '/labs/gemini-decision-2-studio.html',
+    upvotes: 1,
+    verifiedByGemini: true,
+    featured: true,
+    status: 'published',
+    createdAt: '2026-12-15T21:00:00Z',
+  },
+  {
     id: 'showcase-gemini-lyria-4-studio',
     name: 'Lyria 4 (lyria-4) Full-Song, Instrumental Reference & Stem Studio [SIMULATED DEMO]',
     creator: 'GeminiPulse Labs (Built with Google Gemini 4 Argon)',
@@ -10238,11 +10552,96 @@ export const GET_STARTED_WITH_GEMINI_TRACKS = [
 
 export const GEMINI_VIDEO_SHOWCASE = [
   {
+    id: 'vid-google-developers-gemini-decision-2-snap',
+    videoId: 'UEAH--23bSs',
+    featuredOfTheDay: true,
+    category: 'Gemini Decision 2 · Multimodal Snap Decisions',
+    badge: 'FEATURED VIDEO OF THE DAY • OFFICIAL GOOGLE FOR DEVELOPERS',
+    title: '⚡Multimodal snap decisions with Gemini Decision 2',
+    creatorName: 'Google for Developers',
+    creatorHandle: '@GoogleDevelopers',
+    creatorUrl: 'https://www.youtube.com/@GoogleDevelopers',
+    watchUrl: 'https://www.youtube.com/watch?v=UEAH--23bSs',
+    thumbnailUrl: 'https://i.ytimg.com/vi/UEAH--23bSs/hqdefault.jpg',
+    geminiSummary:
+      'Published December 15, 2026 (22:00 UTC, 124s / 2m 04s, 168+ views) by Google for Developers (@GoogleDevelopers): walkthrough of the newly launched Gemini Decision 2 (gemini-decision-2) on the Decisions API—evaluating text, images, audio, video, and PDFs to score up to 1,000 calibrated decisions in a single prefill request with zero output tokens.',
+    whyFeatured:
+      'Verified HTTP 200 oEmbed Dec 15 official @GoogleDevelopers launch demo (2m 04s) for today’s Gemini Decision 2 release.',
+  },
+  {
+    id: 'vid-google-deepmind-mathame-lyria-4',
+    videoId: '7xRooahzm-8',
+    featuredOfTheDay: false,
+    category: 'Lyria 4 · DeepMind Studio Co-Production',
+    badge: 'OFFICIAL GOOGLE DEEPMIND • DEC 15, 2026',
+    title: 'Making a track with Mathame and Lyria 4',
+    creatorName: 'Google DeepMind',
+    creatorHandle: '@GoogleDeepMind',
+    creatorUrl: 'https://www.youtube.com/@GoogleDeepMind',
+    watchUrl: 'https://www.youtube.com/watch?v=7xRooahzm-8',
+    thumbnailUrl: 'https://i.ytimg.com/vi/7xRooahzm-8/hqdefault.jpg',
+    geminiSummary:
+      'Published December 15, 2026 (17:57 UTC, 240s / 4m 00s, 4.2K+ views) by Google DeepMind (@GoogleDeepMind): electronic duo Mathame (Matteo and Amedeo), session musicians, and DeepMind engineers in Milan co-produce a full track inside Lyria 4 starting from hummed phone fragments, live instruments, and iterative stem swaps.',
+    whyFeatured:
+      'Verified HTTP 200 oEmbed Dec 15 official @GoogleDeepMind studio documentary (4m 00s) demonstrating Lyria 4 co-production.',
+  },
+  {
+    id: 'vid-google-cloud-tech-gemini-skills-memory-live',
+    videoId: '8NE6HdDcyVU',
+    featuredOfTheDay: false,
+    category: 'Gemini for Business · Skills & Memory',
+    badge: 'OFFICIAL GOOGLE CLOUD TECH • DEC 15, 2026',
+    title: 'Teach Gemini how you work: Skills, memory & workflow demos',
+    creatorName: 'Google Cloud Tech',
+    creatorHandle: '@googlecloudtech',
+    creatorUrl: 'https://www.youtube.com/@googlecloudtech',
+    watchUrl: 'https://www.youtube.com/watch?v=8NE6HdDcyVU',
+    thumbnailUrl: 'https://i.ytimg.com/vi/8NE6HdDcyVU/hqdefault.jpg',
+    geminiSummary:
+      'Published December 15, 2026 (21:38 UTC, 5,680s / 1h 34m, 2.3K+ views) by Google Cloud Tech (@googlecloudtech): Advent of Agents episode featuring seven live demos from Dale Markowitz, Holt Skinner, Pedro Melendez, Debanshu Das, Smitha Kolan, and Annie Wang teaching Gemini for business reusable Skills, persistent memory, and multi-step workflows.',
+    whyFeatured:
+      'Verified HTTP 200 oEmbed Dec 15 official @googlecloudtech seven-demo deep dive on Gemini Skills, memory, and workflow automation.',
+  },
+  {
+    id: 'vid-google-cloud-tech-self-updating-work-tracker',
+    videoId: 'vaZ-0tAXNP8',
+    featuredOfTheDay: false,
+    category: 'Gemini Canvas · No-Code Daily Command Center',
+    badge: 'OFFICIAL GOOGLE CLOUD TECH • DEC 15, 2026',
+    title: 'How to make a self-updating work tracker in Gemini (no code)',
+    creatorName: 'Google Cloud Tech',
+    creatorHandle: '@googlecloudtech',
+    creatorUrl: 'https://www.youtube.com/@googlecloudtech',
+    watchUrl: 'https://www.youtube.com/watch?v=vaZ-0tAXNP8',
+    thumbnailUrl: 'https://i.ytimg.com/vi/vaZ-0tAXNP8/hqdefault.jpg',
+    geminiSummary:
+      'Published December 15, 2026 (17:00 UTC, 1,403s / 23m 23s, 2.2K+ views) by Google Cloud Tech (@googlecloudtech): full Build It walkthrough showing how to turn a Gemini Canvas HTML artifact into a scheduled, self-updating 6 AM daily Command Center pulling context from Gmail, Chat, Calendar, and Docs with zero code.',
+    whyFeatured:
+      'Verified HTTP 200 oEmbed Dec 15 official @googlecloudtech Build It tutorial (23m 23s) on no-code Gemini Canvas daily automation.',
+  },
+  {
+    id: 'vid-google-developers-ai-studio-publish-10-apps',
+    videoId: 'kK-ClQ5qCME',
+    featuredOfTheDay: false,
+    category: 'Google AI Studio · Cloud Run & Firestore',
+    badge: 'OFFICIAL GOOGLE FOR DEVELOPERS • DEC 15, 2026',
+    title: 'Google AI Studio: publish more, see your data, track usage',
+    creatorName: 'Google for Developers',
+    creatorHandle: '@GoogleDevelopers',
+    creatorUrl: 'https://www.youtube.com/@GoogleDevelopers',
+    watchUrl: 'https://www.youtube.com/watch?v=kK-ClQ5qCME',
+    thumbnailUrl: 'https://i.ytimg.com/vi/kK-ClQ5qCME/hqdefault.jpg',
+    geminiSummary:
+      'Published December 15, 2026 (37s) by Google for Developers (@GoogleDevelopers): overview of today’s three Google AI Studio production upgrades—10 free Cloud Run app deployments on Starter Tier, built-in Cloud Firestore Database Viewer with inline typed editing, and automatic Published App Analytics.',
+    whyFeatured:
+      'Verified HTTP 200 oEmbed official @GoogleDevelopers launch brief (37s) accompanying today’s Google AI Studio developer blog announcement.',
+  },
+  {
     id: 'vid-google-developers-gemini-4-everyday-sounds-music',
     videoId: '-TdPrW_yVek',
-    featuredOfTheDay: true,
+    featuredOfTheDay: false,
     category: 'Gemini 4 · Google Antigravity Multimodal Builder',
-    badge: 'FEATURED VIDEO OF THE DAY • OFFICIAL GOOGLE FOR DEVELOPERS',
+    badge: 'OFFICIAL GOOGLE FOR DEVELOPERS • DEC 14, 2026',
     title: '🎹 Turning everyday sounds into music with Gemini 4',
     creatorName: 'Google for Developers',
     creatorHandle: '@GoogleDevelopers',

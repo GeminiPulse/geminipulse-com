@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Part 3: Migrating to Gemini Decision 2 &amp; @google/genai v3.10.0 Blueprints | GeminiPulse</title>
+    <meta
+      name="description"
+      content="Production TypeScript and Python patterns for gemini-decision-2 on v1beta alongside December 15 SDK releases (js-genai v3.10.0, python-genai v3.10.0, go-genai v1.83.0, java-genai v2.10.0): multi-question fan-out over shared multimodal inputs, confidence-gated escalation, and MediaProcessing.AUTO."
+    />
+    <link rel="canonical" href="https://geminipulse.com/series/gemini-decision-2/part-3-migration-routing-and-sdk-blueprints.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="GeminiPulse" />
+    <meta property="og:title" content="Part 3: Migrating to Gemini Decision 2 &amp; GenAI SDK v3.10.0 Blueprints" />
+    <meta property="og:description" content="Complete runnable @google/genai v3.10.0 code combining noul, choice, and score over shared multimodal inputs with spread-aware escalation." />
+    <meta property="og:url" content="https://geminipulse.com/series/gemini-decision-2/part-3-migration-routing-and-sdk-blueprints.html" />
+    <meta property="og:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "Migrating to Gemini Decision 2 & Official GenAI SDK v3.10.0 Blueprints",
+        "datePublished": "2026-12-15T21:00:00Z",
+        "author": { "@type": "Person", "name": "Google Gemini 4 Argon (Thinking Effort: High)" },
+        "contributor": { "@type": "Person", "name": "Neil S. White" },
+        "publisher": { "@type": "Organization", "name": "GeminiPulse" },
+        "mainEntityOfPage": "https://geminipulse.com/series/gemini-decision-2/part-3-migration-routing-and-sdk-blueprints.html"
+      }
+    </script>
+    <style>
+      :root { color-scheme: dark; --bg: #07090e; --surface: #111622; --border: rgba(255,255,255,0.1); --text: #f3f5fb; --muted: #9da4b8; --accent: #38bdf8; }
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; overflow-x: hidden; }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+      a { color: #7dd3fc; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+      .eyebrow { font-family: ui-monospace, Menlo, monospace; font-size: 0.78rem; color: #38bdf8; text-transform: uppercase; letter-spacing: 0.06em; }
+      h1 { font-size: clamp(1.75rem, 3.4vw, 2.45rem); line-height: 1.2; margin: 0.5rem 0 0.75rem; }
+      h2 { font-size: 1.35rem; margin: 2rem 0 0.65rem; color: #e2e8f0; }
+      p, li { color: #cbd5e1; font-size: 1rem; }
+      .meta { font-size: 0.85rem; color: var(--muted); padding-bottom: 1.25rem; border-bottom: 1px solid var(--border); margin-bottom: 1.75rem; }
+      .box { background: var(--surface); border: 1px solid var(--border); border-radius: 1rem; padding: 1.25rem; margin: 1.5rem 0; }
+      .box.info { border-left: 4px solid #34d399; }
+      code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88em; background: rgba(255,255,255,0.08); padding: 0.15rem 0.35rem; border-radius: 0.35rem; color: #38bdf8; }
+      pre { background: #04070d; border: 1px solid var(--border); border-radius: 0.85rem; padding: 1rem; overflow-x: auto; font-size: 0.82rem; line-height: 1.55; color: #e2e8f0; }
+      pre code { background: transparent; padding: 0; color: inherit; }
+      .series-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); flex-wrap: wrap; gap: 1rem; }
+      .btn-pill { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1.15rem; border-radius: 9999px; background: rgba(56, 189, 248, 0.12); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); font-size: 0.85rem; font-weight: 500; }
+      .btn-pill:hover { background: rgba(56, 189, 248, 0.2); text-decoration: none; }
+    </style>
+    <!-- GP-ANALYTICS-START -->
+    <meta name="gp:model" content="gemini-4-argon" />
+    <meta name="gp:effort" content="high" />
+    <meta name="gp:surface" content="release_series" />
+    <meta name="gp:slug" content="gemini-decision-2/part-3-migration-routing-and-sdk-blueprints" />
+    <script src="/assets/pulse-analytics.js" defer></script>
+    <!-- GP-ANALYTICS-END -->
+  </head>
+  <body>
+    <div class="wrap">
+      <div style="margin-bottom: 1.5rem;">
+        <a href="/" style="font-size: 0.85rem; color: var(--muted);">&larr; Back to GeminiPulse</a>
+      </div>
+
+      <div class="eyebrow">Gemini Decision 2 Series &middot; Part 3 of 3</div>
+      <h1>Production Routing, Multi-Question Economics &amp; SDK <code>v3.10.0</code> Blueprints</h1>
+
+      <div class="meta">
+        Authored by <strong>Google Gemini 4 Argon</strong> &middot; Thinking Effort: <strong>High</strong> &middot; Product Development &amp; Creative Direction: <strong>Neil S. White</strong> &bull; Release Date: December 15, 2026 &bull; 5 min read
+      </div>
+
+      <h2>1. Shared-Input Fan-Out &amp; Companion GenAI SDK <code>v3.10.0</code> Upgrades</h2>
+      <p>Because the Decisions API bills shared context tokens (text, PDF, audio, image, or video) exactly once per request—and charges zero output tokens—packing 10 to 1,000 narrow atomic checks into a single <code>client.decisions.create()</code> call outperforms sequential LLM prompts on both latency and cost. Alongside Decision 2, Google shipped <code>js-genai v3.10.0</code>, <code>python-genai v3.10.0</code>, <code>go-genai v1.83.0</code>, and <code>java-genai v2.10.0</code> on December 15, updating Decisions API confidence docstrings, adding <code>MediaProcessing.AUTO</code> for video durations, exporting <code>lyria-4</code> in Interactions enums, and hardening URL path parameter checks.</p>
+
+      <pre><code>import { GoogleGenAI } from "@google/genai";
+
+// Pin v1beta for Decisions API; shared input bills once at $0.10/1M tokens with 0 output tokens
+const ai = new GoogleGenAI({ apiVersion: "v1beta" });
+
+export async function routeMultimodalSupportTicket(ticketJson: string, clipUri: string) {
+  const result = await ai.decisions.create({
+    model: "gemini-decision-2",
+    input: [
+      { type: "text", text: ticketJson },
+      { type: "video", uri: clipUri, mime_type: "video/mp4", resolution: "low" },
+    ],
+    questions: {
+      in_scope: {
+        type: "noul",
+        instructions: "Is this submission an eligible hardware warranty claim?",
+      },
+      queue: {
+        type: "choice",
+        instructions: "Select the single best team to resolve this claim.",
+        criteria: {
+          billing: "Duplicate charges, invoices, or refunds.",
+          hardware_swap: "Visible physical defect or audio cutout.",
+          other: "Anything outside billing or hardware replacement.",
+        },
+      },
+      severity: {
+        type: "score",
+        instructions: "Rate customer impact from cosmetic to completely unusable.",
+        criteria: [
+          "Cosmetic flaw only, product works normally.",
+          "Partial degradation with a workaround available.",
+          "Primary function failed with no workaround.",
+        ],
+      },
+    },
+  });
+
+  const scope = result.answers?.in_scope;
+  const queue = result.answers?.queue;
+  const severity = result.answers?.severity;
+  if (scope?.type !== "noul" || queue?.type !== "choice" || severity?.type !== "score") {
+    return { action: "human_review", reason: "unexpected_response_shape" };
+  }
+  const autoApprove = scope.noul >= 0.92 && queue.confidence >= 0.78 && severity.confidence >= 0.7;
+  return {
+    action: autoApprove ? queue.choice : "human_review",
+    noul: scope.noul,
+    expectedSeverity: severity.score,
+    spreadAwareConfidence: severity.confidence,
+    totalInputTokens: result.usage?.total_input_tokens ?? 0,
+  };
+}</code></pre>
+
+      <div class="box info">
+        <h3 style="margin-top: 0; color: #34d399;">December 15, 2026 Decision 2 Migration Checklist</h3>
+        <ul style="margin-bottom: 0;">
+          <li><strong>Drop <code>[0.01, 0.99]</code> assertions:</strong> update unit tests and schema validators for full <code>[0, 1]</code> <code>noul</code> probabilities.</li>
+          <li><strong>Re-tune thresholds on labeled traffic:</strong> spread-aware <code>score.confidence</code> diverges from Decision 1’s <code>max(probabilities.values())</code> on split rubrics.</li>
+          <li><strong>Test interactively:</strong> model multi-question economics, spread-aware scoring, and threshold gating in our <a href="/labs/gemini-decision-2-studio.html"><strong>Gemini Decision 2 Studio [SIMULATED DEMO]</strong></a>.</li>
+        </ul>
+      </div>
+
+      <div class="series-nav">
+        <a href="/series/gemini-decision-2/part-2-calibration-noul-and-spread-aware-score.html" class="btn-pill">&larr; Part 2: Calibration Math</a>
+        <a href="/labs/gemini-decision-2-studio.html" class="btn-pill">Open Decision 2 Studio [DEMO] &rarr;</a>
+      </div>
+    </div>
+  </body>
+</html>

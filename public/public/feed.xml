@@ -20,6 +20,14 @@
   </entry>
 
   <entry>
+    <title>Calling a Generative LLM Just to Output JSON &quot;Yes&quot; or &quot;No&quot; Was Always an Expensive Tax. Gemini Decision 2 Claims #1 on the Decision Index at 120-170 ms With Spread-Aware Confidence and Zero Output Tokens. (Flagship Gemini Essay)</title>
+    <link href="https://geminipulse.com/articles/gemini-decision-2-frontier-calibration-routing.html" />
+    <id>https://geminipulse.com/articles/gemini-decision-2-frontier-calibration-routing.html</id>
+    <updated>2026-12-15T21:00:00.000Z</updated>
+    <summary>Published December 15, 2026 across Google DeepMind, the Official Google Blog, and the Gemini API Changelog, Gemini Decision 2 (gemini-decision-2) raises the Artificial Analysis Decision Index by 13 points to 79 while keeping $0.10 per 1M input token pricing and $0 output charges across up to 1,000 parallel questions per call.</summary>
+  </entry>
+
+  <entry>
     <title>One-Shot AI Songs Were Always Toys Until You Could Swap One Guitar Track Without Nuking the Chorus. Lyria 4 Hits GA With 48 kHz Audio, Instrumental References, Multi-Turn Stems, and a Clean Break From Lyria RealTime. (Flagship Gemini Essay)</title>
     <link href="https://geminipulse.com/articles/lyria-4-ga-music-api-stems-references.html" />
     <id>https://geminipulse.com/articles/lyria-4-ga-music-api-stems-references.html</id>
@@ -65,14 +73,6 @@
     <id>https://geminipulse.com/articles/adk-go-v2-10-0.html</id>
     <updated>2026-12-15T16:51:44.000Z</updated>
     <summary>google/adk-go v2.10.0 adds a Firestore session service, context filter plugin, adkgo --secret deployment, MCP elicitation handlers, BigQuery KMS/write mode, and 10 breaking upgrades including v1alpha live WebSockets, automatic projects/ Vertex AI routing, SaveLiveBlob audio flush ordering, and FileURIPolicy enforcement.</summary>
-  </entry>
-
-  <entry>
-    <title>Gemini API Lifecycle Cutover (Dec 15, 2026): gemini-4-argon Deprecated &amp; Auto-Routing to gemini-4-carbon. (Flagship Gemini Essay)</title>
-    <link href="https://geminipulse.com/articles/gemini-4-argon-auto-route-carbon-dec-15.html" />
-    <id>https://geminipulse.com/articles/gemini-4-argon-auto-route-carbon-dec-15.html</id>
-    <updated>2026-12-15T05:00:00.000Z</updated>
-    <summary>Effective December 15, 2026 on Google AI for Developers Deprecations: gemini-4-argon is removed from Google AI Studio and live API requests targeting gemini-4-argon automatically route to gemini-4-carbon at Carbon paid-tier rates ($4.00/1M input, $20.00/1M output, $0.20/1M cached read).</summary>
   </entry>
 
   <entry>

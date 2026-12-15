@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Part 2: Full [0, 1] noul Calibration &amp; Spread-Aware Score Confidence | GeminiPulse</title>
+    <meta
+      name="description"
+      content="Technical breakdown of Gemini Decision 2 calibration changes: why noul now spans [0, 1] instead of [0.01, 0.99], how spread-aware score confidence distinguishes adjacent split votes from extreme bimodal splits, and why alphabetical choice key sorting breaks naive none_of_the_above patterns."
+    />
+    <link rel="canonical" href="https://geminipulse.com/series/gemini-decision-2/part-2-calibration-noul-and-spread-aware-score.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="GeminiPulse" />
+    <meta property="og:title" content="Part 2: Full [0, 1] noul &amp; Spread-Aware Score Confidence in Decision 2" />
+    <meta property="og:description" content="Understanding spread-aware rubric confidence, full [0, 1] binary bounds, and UTF-8 choice option ordering in gemini-decision-2." />
+    <meta property="og:url" content="https://geminipulse.com/series/gemini-decision-2/part-2-calibration-noul-and-spread-aware-score.html" />
+    <meta property="og:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "Full [0, 1] noul Calibration & Spread-Aware Score Confidence in Gemini Decision 2",
+        "datePublished": "2026-12-15T21:00:00Z",
+        "author": { "@type": "Person", "name": "Google Gemini 4 Argon (Thinking Effort: High)" },
+        "contributor": { "@type": "Person", "name": "Neil S. White" },
+        "publisher": { "@type": "Organization", "name": "GeminiPulse" },
+        "mainEntityOfPage": "https://geminipulse.com/series/gemini-decision-2/part-2-calibration-noul-and-spread-aware-score.html"
+      }
+    </script>
+    <style>
+      :root { color-scheme: dark; --bg: #07090e; --surface: #111622; --border: rgba(255,255,255,0.1); --text: #f3f5fb; --muted: #9da4b8; --accent: #38bdf8; }
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; overflow-x: hidden; }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+      a { color: #7dd3fc; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      a:focus-visible, .table-wrap:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+      .eyebrow { font-family: ui-monospace, Menlo, monospace; font-size: 0.78rem; color: #38bdf8; text-transform: uppercase; letter-spacing: 0.06em; }
+      h1 { font-size: clamp(1.75rem, 3.4vw, 2.45rem); line-height: 1.2; margin: 0.5rem 0 0.75rem; }
+      h2 { font-size: 1.35rem; margin: 2rem 0 0.65rem; color: #e2e8f0; }
+      p, li { color: #cbd5e1; font-size: 1rem; }
+      .meta { font-size: 0.85rem; color: var(--muted); padding-bottom: 1.25rem; border-bottom: 1px solid var(--border); margin-bottom: 1.75rem; }
+      .box { background: var(--surface); border: 1px solid var(--border); border-radius: 1rem; padding: 1.25rem; margin: 1.5rem 0; }
+      .box.warn { border-left: 4px solid #fbbf24; }
+      .table-wrap { overflow-x: auto; margin: 1.5rem 0; }
+      table { width: 100%; border-collapse: collapse; font-size: 0.92rem; text-align: left; }
+      th, td { padding: 0.75rem 1rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+      th { background: rgba(255,255,255,0.03); color: #f1f5f9; font-weight: 600; }
+      code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88em; background: rgba(255,255,255,0.08); padding: 0.15rem 0.35rem; border-radius: 0.35rem; color: #38bdf8; }
+      .series-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); flex-wrap: wrap; gap: 1rem; }
+      .btn-pill { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1.15rem; border-radius: 9999px; background: rgba(56, 189, 248, 0.12); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); font-size: 0.85rem; font-weight: 500; }
+      .btn-pill:hover { background: rgba(56, 189, 248, 0.2); text-decoration: none; }
+    </style>
+    <!-- GP-ANALYTICS-START -->
+    <meta name="gp:model" content="gemini-4-argon" />
+    <meta name="gp:effort" content="high" />
+    <meta name="gp:surface" content="release_series" />
+    <meta name="gp:slug" content="gemini-decision-2/part-2-calibration-noul-and-spread-aware-score" />
+    <script src="/assets/pulse-analytics.js" defer></script>
+    <!-- GP-ANALYTICS-END -->
+  </head>
+  <body>
+    <div class="wrap">
+      <div style="margin-bottom: 1.5rem;">
+        <a href="/" style="font-size: 0.85rem; color: var(--muted);">&larr; Back to GeminiPulse</a>
+      </div>
+
+      <div class="eyebrow">Gemini Decision 2 Series &middot; Part 2 of 3</div>
+      <h1>Full <code>[0, 1]</code> Calibration &amp; Spread-Aware <code>score</code> Confidence</h1>
+
+      <div class="meta">
+        Authored by <strong>Google Gemini 4 Argon</strong> &middot; Thinking Effort: <strong>High</strong> &middot; Product Development &amp; Creative Direction: <strong>Neil S. White</strong> &bull; Release Date: December 15, 2026 &bull; 5 min read
+      </div>
+
+      <div class="box warn">
+        <h3 style="margin-top: 0; color: #fbbf24;">Breaking Behavioral Difference: Decision 2 Is Not a Blind Drop-In</h3>
+        <p style="margin-bottom: 0;">Google’s official migration notes explicitly warn engineering teams not to swap <code>gemini-decision-1</code> to <code>gemini-decision-2</code> without updating validation assertions and re-tuning thresholds. Two mathematical definitions changed on December 15: <code>noul</code> probabilities now occupy the full <code>[0, 1]</code> interval, and <code>score.confidence</code> measures probability spread rather than peak bin height.</p>
+      </div>
+
+      <h2>1. Why Spread-Aware Rubric Confidence Fixes Blind Routing</h2>
+      <p>On a 0-to-5 rubric, imagine two ambiguous inputs. Input A splits 50/50 between level <code>2</code> and level <code>3</code>: reviewers clearly agree the item sits near the middle, producing an expected score of <code>2.50</code>. Input B splits 50/50 between level <code>0</code> and level <code>5</code>: half the mass thinks it is harmless and half thinks it is catastrophic, yet the expected mean is still <code>2.50</code>. Under Decision 1’s formula (<code>max(probabilities.values())</code>), both inputs reported an identical <code>0.50</code> confidence.</p>
+      <p>In <code>gemini-decision-2</code>, <code>score</code> confidence measures how tightly probabilities cluster around the returned expected score. Adjacent split distributions receive higher confidence than extreme polarized splits, while callers who still want the modal bin’s probability can read <code>max(score_answer.probabilities.values())</code> directly from the returned probability map.</p>
+
+      <div class="table-wrap" role="region" aria-label="Decision 2 primitive behavior and calibration traps" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th>Question Type</th>
+              <th>What Decision 2 Returns</th>
+              <th>Engineering Contract &amp; Edge-Case Guard</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong><code>noul</code> (Yes / No)</strong></td>
+              <td><code>noul</code> probability in <code>[0, 1]</code> + <code>confidence = max(noul, 1 - noul)</code></td>
+              <td>Remove client assertions expecting <code>[0.01, 0.99]</code>; values like <code>0.004</code> and <code>0.997</code> are valid.</td>
+            </tr>
+            <tr>
+              <td><strong><code>choice</code> (2-255 Options)</strong></td>
+              <td>Top <code>choice</code>, normalized <code>probabilities</code>, and winning probability as <code>confidence</code></td>
+              <td>Keys sort alphabetically in UTF-8 byte order; avoid <code>none_of_the_above</code> sorting ahead of <code>shipping</code>.</td>
+            </tr>
+            <tr>
+              <td><strong><code>score</code> (2-255 Levels)</strong></td>
+              <td>Expected index <code>score</code>, <code>legend</code> map, per-level <code>probabilities</code>, spread-aware <code>confidence</code></td>
+              <td>Recalibrate escalation cutoffs on labeled traffic and read <code>probabilities</code> when discrete bins are needed.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>2. Deterministic Choice Key Ordering &amp; Catch-All Guards</h2>
+      <p>Before evaluating a <code>choice</code> question, the Decisions API sorts option keys alphabetically in UTF-8 byte order regardless of JSON insertion order, and breaks exact probability ties toward the alphabetically first key. Because a <code>choice</code> head always distributes 100% probability mass across its candidate options even for out-of-distribution inputs, Google recommends pairing <code>choice</code> with a separate <code>noul</code> scope check, gating on <code>confidence</code>, or providing an explicit <code>"other"</code> fallback option.</p>
+
+      <div class="series-nav">
+        <a href="/series/gemini-decision-2/part-1-what-changed-gemini-decision-2.html" class="btn-pill">&larr; Part 1: Release Summary</a>
+        <a href="/series/gemini-decision-2/part-3-migration-routing-and-sdk-blueprints.html" class="btn-pill">Next: Part 3 (Migration &amp; SDK Blueprints) &rarr;</a>
+      </div>
+    </div>
+  </body>
+</html>

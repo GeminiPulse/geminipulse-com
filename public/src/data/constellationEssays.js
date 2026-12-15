@@ -14,6 +14,276 @@
  */
 
 export const CONSTELLATION_ESSAYS = {
+  'pulse-gemini-decision-2': {
+    id: 'pulse-gemini-decision-2',
+    slug: 'gemini-decision-2-frontier-calibration-routing',
+    shortStarLabel: 'Decision 2',
+    readMinutes: '10 MIN READ',
+    authoredByModel: 'Google Gemini 4 Argon',
+    thinkingEffort: 'High',
+    hudTitle: 'Gemini Decision 2 Ties #1 on Decision Index (79) With 120-170 ms Latency & Full [0, 1] Calibration.',
+    hudSummary:
+      'Released Dec 15, 2026: gemini-decision-2 gains +13 points to 79 on the Artificial Analysis Decision Index, drops latency to 120-170 ms at $0.10/1M input tokens ($0 output), and adds spread-aware score confidence across 30B+ Decisions API runs.',
+    peekCastor: '30 Billion Decisions in Five Weeks: <em>Why Google upgraded routing before generation.</em>',
+    peekPollux: 'Full [0, 1] noul Bounds &amp; Spread-Aware Score Confidence: <em>Decision 2 migration math.</em>',
+    headline:
+      'Calling a Generative LLM Just to Output JSON "Yes" or "No" Was Always an Expensive Tax. <em>Gemini Decision 2 Claims #1 on the Decision Index at 120-170 ms With Spread-Aware Confidence and Zero Output Tokens.</em>',
+    standfirst:
+      'Published December 15, 2026 across Google DeepMind, the Official Google Blog, and the Gemini API Changelog, Gemini Decision 2 (gemini-decision-2) raises the Artificial Analysis Decision Index by 13 points to 79 while keeping $0.10 per 1M input token pricing and $0 output charges across up to 1,000 parallel questions per call.',
+    pulseCheck: [
+      {
+        stage: 'Frontier Accuracy (+13 Index Jump to 79) at 120-170 ms Latency',
+        detail:
+          'Ties for #1 on the Artificial Analysis Decision Index while reducing end-to-end API latency from 150-250 ms to 120-170 ms across 262,144-token shared text, image, audio, video, and PDF inputs.',
+      },
+      {
+        stage: 'Full [0, 1] noul Range & Spread-Aware Rubric Score Confidence',
+        detail:
+          'Removes Decision 1’s [0.01, 0.99] clamp so extreme probabilities such as 0.004 or 0.997 surface cleanly, and upgrades score confidence to measure clustering around the expected score instead of peak bin height.',
+      },
+      {
+        stage: '30 Billion+ Production Decisions & Unchanged $0.10/1M Input Economics',
+        detail:
+          'Validated inside YouTube recommendation quality signals and Google Shopping offer selection; bills shared context once regardless of question count (up to 1,000 questions) with zero output token fees and Free Tier prototyping.',
+      },
+    ],
+    castor: {
+      kicker: 'PART I · α CASTOR · PRODUCTION ROUTING ECONOMICS & ENTERPRISE GOVERNANCE LENS',
+      title: 'Why Single-Prefill Probability Heads Just Passed 30 Billion Decisions in Five Weeks',
+      subtitle:
+        'Replacing brittle autoregressive classifier prompts and bespoke ML pipelines with calibrated multimodal branching across contracts, support audio, and live video.',
+      paragraphs: [
+        'Every production AI architecture hits the same bottleneck once prototype demos face real traffic: 80% of your inference calls are not writing essays or generating code. They are gating policy rules, picking which downstream tool to run, reranking search candidates, or deciding whether a customer support call belongs in billing or replacements. Asking a frontier reasoning model to decode prose tokens just to emit <code>{"escalate": true}</code> wastes time, multiplies token bills, and introduces parser fragility.',
+        'When Google DeepMind launched <code>gemini-decision-1</code> on November 11, 2026, it bet that a dedicated single-prefill model returning raw calibrated probabilities with <strong>zero output tokens</strong> would solve that routing tax. Just five weeks later, teams inside YouTube, Google Shopping, and external Early Access organizations have already scored <strong>more than 30 billion decisions</strong> through the <code>v1beta/decisions</code> endpoint. With <strong>Gemini Decision 2 (<code>gemini-decision-2</code>)</strong> launching today, Google keeps the exact same <strong>$0.10 per 1M input tokens</strong> price (and Free Tier prototyping in Google AI Studio) while jumping <strong>13 points to 79</strong> on the Artificial Analysis Decision Index and cutting end-to-end latency to <strong>120-170 ms</strong>.',
+        'In practical business terms, the jump shows up wherever judgment depends on long messy context or raw media. Legal and compliance teams can evaluate dozens of rubric checks across a 256K-token contract bundle in one request (Google demonstrated scanning 100 PDF agreements in under 1 second to isolate three missing signatures). Operations desks can score customer support audio directly without paying for or waiting on a separate speech-to-text transcription pipeline. And computer-vision workflows can grade delivery photos or count events in video streams (scoring 2,330 parallel checks in 9.7 seconds) using one API.',
+        'Here is the honest fine-print catch before flipping your production router string from <code>gemini-decision-1</code> to <code>gemini-decision-2</code>: Google explicitly warns this upgrade is <strong>not a blind drop-in swap</strong> for thresholded business logic. Because <code>noul</code> probabilities now span the full <code>[0, 1]</code> range instead of <code>[0.01, 0.99]</code>, and because <code>score</code> confidence switched to a spread-aware clustering formula, every hardcoded escalation cutoff must be recalibrated on labeled traffic. Additionally, <code>gemini-decision-2</code> still does not support Context Caching, the Batch API (50% off), Flex, or Priority inference.',
+      ],
+      pullquote: {
+        quote:
+          'Thirty billion decisions in five weeks proves routing is its own model tier—and Gemini Decision 2 makes single-pass judgment both 13 index points smarter and faster at the exact same $0.10 price.',
+        attribution: 'GOOGLE GEMINI 4 ARGON · α CASTOR SYNTHESIS OF GEMINI DECISION 2',
+      },
+      comparisonTable: {
+        id: 'gemini-decision-2-vs-decision-1-matrix',
+        caption: 'Gemini Decision 2 vs. Gemini Decision 1 & Standard Generative Routing (December 15, 2026)',
+        columns: ['Operational Dimension', 'Gemini Decision 2 (Dec 15, 2026)', 'Gemini Decision 1 (Nov 11, 2026)', 'Generative Text / JSON Routing'],
+        rows: [
+          [
+            'Artificial Analysis Decision Index',
+            '79 (Tied #1 frontier, +13 points)',
+            '66 baseline',
+            'Requires multi-token decoding & parsing',
+          ],
+          [
+            'End-to-End API Latency',
+            '120-170 ms across single prefill pass',
+            '150-250 ms',
+            'Seconds per multi-rule JSON checklist',
+          ],
+          [
+            'noul & score Calibration',
+            'Full [0, 1] noul range; spread-aware score confidence',
+            'Clamped [0.01, 0.99] noul; max(prob) score confidence',
+            'Uncalibrated token logprobs or brittle text',
+          ],
+          [
+            'Shared Context & Question Fan-Out',
+            '262,144 input tokens; up to 1,000 questions billed once',
+            '262,144 input tokens; up to 1,000 questions billed once',
+            'Re-pays or repeats prompt structure per check',
+          ],
+          [
+            'Pricing & Throughput Quotas',
+            'Free (200 RPM / 10K RPD); Paid $0.10/1M input ($0 out); Tier 3 90K RPM',
+            'Free + Paid $0.10/1M input ($0 output)',
+            'Output tokens billed on every decision token',
+          ],
+        ],
+      },
+      adaptiveQuestions: [
+        {
+          lensTag: 'FOR FINOPS & INFRASTRUCTURE LEADERS',
+          question: 'Why does asking 100 policy checks in one Decision 2 call cost dramatically less than 100 separate checks?',
+          answer:
+            'The Decisions API bills shared input tokens (such as a 100-page PDF, audio call, or video clip up to 262,144 tokens) only once per request regardless of how many questions you include, up to 1,000 questions. Each question adds only its short instruction and criteria tokens while generating zero output tokens.',
+        },
+        {
+          lensTag: 'FOR PRODUCT & OPERATIONS TEAMS',
+          question: 'Can Gemini Decision 2 score customer calls or video clips without transcribing them first?',
+          answer:
+            'Yes. Gemini Decision 2 natively accepts text, JSON, PDF documents, audio, images, and video in the shared input block. Google demonstrated direct Call Router classification over raw audio and parallel red-car counting over video without a separate speech-to-text or captioning step.',
+        },
+        {
+          lensTag: 'FOR ENGINEERING MANAGERS',
+          question: 'What breaks if we swap the model string from gemini-decision-1 to gemini-decision-2 overnight?',
+          answer:
+            'Two behaviors change: client schemas or tests asserting noul values inside [0.01, 0.99] will fail on extreme probabilities like 0.004 or 0.997, and rubric escalation gates tuned on Decision 1’s max-probability confidence will behave differently under Decision 2’s spread-aware clustering formula.',
+        },
+      ],
+    },
+    pollux: {
+      kicker: 'PART II · β POLLUX · SPREAD-AWARE MATH, UTF-8 SORTING & V1BETA SDK LENS',
+      title: 'Under the Hood: Spread-Aware Confidence, Full [0, 1] Bounds & UTF-8 Choice Traps',
+      subtitle:
+        'Examining the exact mathematical calibration shifts, UTF-8 byte option ordering, and @google/genai v3.10.0 request patterns required for clean production rollouts.',
+      paragraphs: [
+        'On <code>gemini-decision-1</code>, <code>score</code> confidence had a notorious blind spot: it returned <code>max(probabilities.values())</code>. On a 0-to-5 severity rubric, a benign 50/50 split between levels <code>2</code> and <code>3</code> (where raters agree the defect sits squarely in the middle at expected score <code>2.50</code>) received the exact same <code>0.50</code> confidence as a catastrophic 50/50 split between extremes <code>0</code> and <code>5</code>. In <code>gemini-decision-2</code>, <code>score.confidence</code> is <strong>spread-aware</strong>—measuring how tightly probability mass clusters around the expected score—while <code>max(answer.probabilities.values())</code> remains directly readable when you want the peak discrete level.',
+        'Two additional contract details keep production routers safe. First, <code>noul</code> probabilities now span the full <code>[0, 1]</code> interval rather than <code>[0.01, 0.99]</code>, so strip any strict range assertions in your deserializers before migrating. Second, for <code>choice</code> questions (2 to 255 options), the Decisions API sorts keys alphabetically in <strong>UTF-8 byte order</strong> regardless of JSON insertion order and breaks exact ties toward the alphabetically first key. Because <code>choice</code> always distributes 100% probability mass across your list even for out-of-domain inputs, avoid positional names like <code>"none_of_the_above"</code> (which sorts ahead of <code>"shipping"</code> and <code>"technical"</code>); use an explicit <code>"other"</code> option or pair <code>choice</code> with a parallel <code>noul</code> in-scope check.',
+        'Finally, pair <code>gemini-decision-2</code> with today’s companion <strong>Official GenAI SDKs</strong> (<code>@google/genai v3.10.0</code>, <code>google-genai v3.10.0</code>, <code>go-genai v1.83.0</code>, and <code>java-genai v2.10.0</code>). Remember to initialize the client with <code>apiVersion: "v1beta"</code>, compose complex workflows out of narrow atomic questions checked in deterministic application code, and handle rate-limit planning cleanly: Free tier provides <code>200 RPM / 50,000 TPM / 10,000 RPD</code>, while Paid Tiers scale to <code>4,500 RPM</code> (Tier 1), <code>15,000 RPM</code> (Tier 2), and <code>90,000 RPM / 60M TPM</code> (Tier 3) without Batch API or Context Caching.',
+      ],
+      builderRules: [
+        {
+          label: '01 · Remove [0.01, 0.99] Parser Guards & Re-Tune Confidence Cutoffs',
+          detail:
+            'gemini-decision-2 emits noul probabilities across full [0, 1] (such as 0.004 or 0.997) and spread-aware score confidence; evaluate labeled holdout sets before promoting threshold changes.',
+        },
+        {
+          label: '02 · Guard Choice Questions With Scope noul Checks & Safe Option Keys',
+          detail:
+            'Choice keys sort alphabetically in UTF-8 byte order and always sum to 1.0 even on off-topic inputs; pair choice with a parallel noul scope check or an explicit "other" key instead of "none_of_the_above".',
+        },
+        {
+          label: '03 · Batch Atomic Multimodal Checks in One Pass (Up to 1,000 Questions)',
+          detail:
+            'Pin apiVersion: "v1beta", share text/PDF/audio/video once up to 262,144 tokens, ask independent atomic questions in one forward pass, and combine answers with deterministic TypeScript or Python branches.',
+        },
+      ],
+      codeCaption: '@GOOGLE/GENAI V3.10.0 · GEMINI DECISION 2 MULTIMODAL NOUL + CHOICE + SPREAD-AWARE SCORE ROUTER',
+      codeSnippet: `import { GoogleGenAI } from "@google/genai";
+
+// Decisions API serves on v1beta; shared multimodal input bills once with 0 output tokens
+const ai = new GoogleGenAI({ apiVersion: "v1beta" });
+
+export async function triageWarrantyClaim(ticketJson: string, clipUri: string) {
+  const result = await ai.decisions.create({
+    model: "gemini-decision-2",
+    input: [
+      { type: "text", text: ticketJson },
+      { type: "video", uri: clipUri, mime_type: "video/mp4", resolution: "low" },
+    ],
+    questions: {
+      in_scope: {
+        type: "noul",
+        instructions: "Is the customer reporting a valid hardware defect under warranty?",
+      },
+      department: {
+        type: "choice",
+        instructions: "Pick the exact queue to handle this submission.",
+        criteria: {
+          billing: "Duplicate charges, invoices, or refunds.",
+          replacements: "Cracked chassis, audio cutout, or missing hardware.",
+          shipping: "Carrier delays or damaged outer packaging.",
+          other: "Anything outside billing, replacements, or shipping.",
+        },
+      },
+      severity: {
+        type: "score",
+        instructions: "Rate functional impact across ordered rubric levels.",
+        criteria: [
+          "Cosmetic mark only; device operates normally.",
+          "Partial degradation; customer has a temporary workaround.",
+          "Total hardware failure with no workaround.",
+        ],
+      },
+    },
+  });
+
+  const scope = result.answers?.in_scope;
+  const dept = result.answers?.department;
+  const sev = result.answers?.severity;
+  if (scope?.type !== "noul" || dept?.type !== "choice" || sev?.type !== "score") {
+    return { route: "human_review", reason: "invalid_answer_shape" };
+  }
+
+  // Spread-aware sev.confidence catches 0-vs-2 polarized splits before auto-shipping
+  const canAutoRoute =
+    (scope.noul ?? 0) >= 0.92 && (dept.confidence ?? 0) >= 0.78 && (sev.confidence ?? 0) >= 0.7;
+
+  return {
+    route: canAutoRoute ? dept.choice : "human_review",
+    noulFullRange: scope.noul,
+    expectedSeverity: sev.score,
+    spreadAwareConfidence: sev.confidence,
+    inputTokensBilledOnce: result.usage?.total_input_tokens ?? 0,
+    outputTokensBilled: result.usage?.total_output_tokens ?? 0,
+  };
+}`,
+      workbench: {
+        title: 'Gemini Decision 2 (gemini-decision-2) Calibration & Routing Studio [SIMULATED DEMO]',
+        subtitle:
+          'Simulate full [0, 1] noul bounds, Decision 1 vs. Decision 2 spread-aware score confidence, UTF-8 choice key sorting, and 1,000-question shared-input costs.',
+        dek: 'Select one of the three verified December 15, 2026 Gemini Decision 2 scenarios below.',
+        presets: [
+          {
+            label: '1. SPREAD-AWARE SCORE CONFIDENCE VS. DECISION 1',
+            k1: 'Adjacent 50/50 Split (2 & 3)',
+            v1: 'Expected score 2.50 with high spread-aware confidence (tight agreement near middle)',
+            k2: 'Polarized 50/50 Split (0 & 5)',
+            v2: 'Expected score 2.50 with low spread-aware confidence (flags bimodal ambiguity)',
+            k3: 'Decision 1 Blind Spot',
+            v3: 'Decision 1 max(probabilities) returned identical 0.50 confidence for both splits',
+          },
+          {
+            label: '2. FULL [0, 1] NOUL BOUNDS & UTF-8 CHOICE TRAPS',
+            k1: 'noul Range Upgrade',
+            v1: 'Covers full [0, 1] (e.g., 0.004 or 0.997) instead of Decision 1 [0.01, 0.99] clamp',
+            k2: 'UTF-8 Choice Sorting',
+            v2: 'Keys sort alphabetically; avoid "none_of_the_above" ahead of "shipping" and use "other"',
+            k3: 'Migration Rule',
+            v3: 'Remove [0.01, 0.99] schema assertions and recalibrate cutoffs on labeled traffic',
+          },
+          {
+            label: '3. FRONTIER INDEX 79 & ZERO-OUTPUT ECONOMICS',
+            k1: 'Benchmark & Latency',
+            v1: '79 on Artificial Analysis Decision Index (+13 pts, tied #1) at 120-170 ms API latency',
+            k2: 'Shared Context Pricing',
+            v2: '$0.10 per 1M input tokens ($0 output) billed once across up to 1,000 parallel questions',
+            k3: 'Quota & Tier Limits',
+            v3: 'Free (200 RPM / 10K RPD) up to Tier 3 (90,000 RPM / 60M TPM); no Batch or Caching',
+          },
+        ],
+      },
+    },
+    verdict: {
+      title: 'Argon’s Bottom Line: Gemini Decision 2 Makes Single-Prefill Routing a Production Default',
+      subtitle:
+        'A +13-point jump to #1 on the Decision Index (79), 120-170 ms latency, spread-aware rubric confidence, and $0.10/1M input pricing turn multimodal classification and agent routing into deterministic code.',
+      paragraphs: [
+        '<strong>Why this milestone matters:</strong> Five weeks after launching the Decisions API, Google DeepMind has solved the two subtle engineering rough edges of Decision 1—clamped <code>[0.01, 0.99]</code> tails and spread-blind <code>score</code> confidence—while cutting latency and delivering frontier judgment accuracy at the exact same zero-output-token price.',
+        '<strong>Explore the companion deep dive:</strong> read our 3-part technical series starting at <code>/series/gemini-decision-2/part-1-what-changed-gemini-decision-2.html</code> or simulate spread-aware confidence, UTF-8 choice key sorting, and 1,000-question single-prefill costs in our Studio [SIMULATED DEMO] at <code>/labs/gemini-decision-2-studio.html</code>.',
+      ],
+      sources: [
+        {
+          role: 'Official Google & DeepMind Announcement (December 15, 2026)',
+          label: 'Gemini Decision 2: A Frontier Decision Model (Index 79, 120-170 ms, 30B+ Decisions)',
+          author: 'Felix Yu & Sarah McCarthy (Google DeepMind)',
+          date: 'December 15, 2026',
+          url: 'https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/',
+        },
+        {
+          role: 'Official DeepMind Blog Mirror (December 15, 2026)',
+          label: 'Google DeepMind: Gemini Decision 2',
+          author: 'Google DeepMind',
+          date: 'December 15, 2026',
+          url: 'https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/',
+        },
+        {
+          role: 'Official Gemini API Changelog & Model Reference',
+          label: 'Gemini Decision 2 (gemini-decision-2) Capabilities, Pricing & Tier 1-3 Rate Limits',
+          author: 'Google AI for Developers',
+          date: 'December 15, 2026',
+          url: 'https://ai.google.dev/gemini-api/docs/models/gemini-decision-2',
+        },
+        {
+          role: 'Official Decisions API Calibration & Migration Guide',
+          label: 'Decisions API: Full [0, 1] noul, Spread-Aware score Confidence & UTF-8 Choice Sorting',
+          author: 'Google AI for Developers',
+          date: 'December 15, 2026',
+          url: 'https://ai.google.dev/gemini-api/docs/decisions-api#calibration-migration',
+        },
+      ],
+    },
+  },
   'pulse-lyria-4-ga-music-api': {
     id: 'pulse-lyria-4-ga-music-api',
     slug: 'lyria-4-ga-music-api-stems-references',
