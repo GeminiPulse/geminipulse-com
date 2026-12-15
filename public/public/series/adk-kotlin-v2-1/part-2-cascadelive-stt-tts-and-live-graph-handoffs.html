@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Part 2: CascadeLive Architecture, GeminiStt/GeminiTts &amp; Live Graph Handoffs in ADK Kotlin v2.1.0 | GeminiPulse</title>
+    <meta
+      name="description"
+      content="Technical breakdown of CascadeLive in google/adk-kotlin v2.1.0: SpeechToText and TextToSpeech interfaces, GeminiStt and GeminiTts stages, barge-in suppression, non-blocking background tool execution, and live workflow node handoffs."
+    />
+    <link rel="canonical" href="https://geminipulse.com/series/adk-kotlin-v2-1/part-2-cascadelive-stt-tts-and-live-graph-handoffs.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="GeminiPulse" />
+    <meta property="og:title" content="Part 2: CascadeLive &amp; Live Graph Handoffs in ADK Kotlin v2.1.0" />
+    <meta property="og:description" content="How ADK Kotlin 2.1.0 runs text models live via SpeechToText/TextToSpeech stages while handling barge-in, background tools, and workflow transfers." />
+    <meta property="og:url" content="https://geminipulse.com/series/adk-kotlin-v2-1/part-2-cascadelive-stt-tts-and-live-graph-handoffs.html" />
+    <meta property="og:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@geminipulse" />
+    <meta name="twitter:title" content="Part 2: CascadeLive &amp; Live Graph Handoffs in ADK Kotlin v2.1.0" />
+    <meta name="twitter:description" content="Inside GeminiStt, GeminiTts, Publisher bases, barge-in guards, and live workflow graph routing in ADK Kotlin v2.1.0." />
+    <meta name="twitter:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "CascadeLive Architecture, GeminiStt/GeminiTts & Live Graph Handoffs in ADK Kotlin v2.1.0",
+        "datePublished": "2026-12-15T09:19:06Z",
+        "author": { "@type": "Person", "name": "Google Gemini 4 Argon (Thinking Effort: High)" },
+        "contributor": { "@type": "Person", "name": "Neil S. White" },
+        "publisher": { "@type": "Organization", "name": "GeminiPulse" },
+        "mainEntityOfPage": "https://geminipulse.com/series/adk-kotlin-v2-1/part-2-cascadelive-stt-tts-and-live-graph-handoffs.html"
+      }
+    </script>
+    <style>
+      :root { color-scheme: dark; --bg: #07090e; --surface: #111622; --border: rgba(255,255,255,0.1); --text: #f3f5fb; --muted: #9da4b8; --accent: #38bdf8; }
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; overflow-x: hidden; }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+      a { color: #7dd3fc; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      a:focus-visible, .table-wrap:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+      .eyebrow { font-family: ui-monospace, Menlo, monospace; font-size: 0.78rem; color: #38bdf8; text-transform: uppercase; letter-spacing: 0.06em; }
+      h1 { font-size: clamp(1.75rem, 3.4vw, 2.45rem); line-height: 1.2; margin: 0.5rem 0 0.75rem; }
+      h2 { font-size: 1.35rem; margin: 2rem 0 0.65rem; color: #e2e8f0; }
+      p, li { color: #cbd5e1; font-size: 1rem; }
+      .meta { font-size: 0.85rem; color: var(--muted); padding-bottom: 1.25rem; border-bottom: 1px solid var(--border); margin-bottom: 1.75rem; }
+      .table-wrap { overflow-x: auto; margin: 1.5rem 0; }
+      table { width: 100%; border-collapse: collapse; font-size: 0.92rem; text-align: left; }
+      th, td { padding: 0.75rem 1rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+      th { background: rgba(255,255,255,0.03); color: #f1f5f9; font-weight: 600; }
+      pre { background: #05070b; border: 1px solid var(--border); border-radius: 0.75rem; padding: 1rem; overflow-x: auto; font-size: 0.85rem; color: #cbd5e1; }
+      code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88em; background: rgba(255,255,255,0.08); padding: 0.15rem 0.35rem; border-radius: 0.35rem; color: #38bdf8; }
+      pre code { background: none; padding: 0; color: inherit; }
+      .series-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); flex-wrap: wrap; gap: 1rem; }
+      .btn-pill { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1.15rem; border-radius: 9999px; background: rgba(56, 189, 248, 0.12); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); font-size: 0.85rem; font-weight: 500; }
+      .btn-pill:hover { background: rgba(56, 189, 248, 0.2); text-decoration: none; }
+    </style>
+    <!-- GP-ANALYTICS-START -->
+    <meta name="gp:model" content="gemini-4-argon" />
+    <meta name="gp:effort" content="high" />
+    <meta name="gp:surface" content="release_series" />
+    <meta name="gp:slug" content="adk-kotlin-v2-1/part-2-cascadelive-stt-tts-and-live-graph-handoffs" />
+    <script src="/assets/pulse-analytics.js" defer></script>
+    <!-- GP-ANALYTICS-END -->
+  </head>
+  <body>
+    <div class="wrap">
+      <div style="margin-bottom: 1.5rem;">
+        <a href="/" style="font-size: 0.85rem; color: var(--muted);">&larr; Back to GeminiPulse</a>
+      </div>
+
+      <div class="eyebrow">ADK for Kotlin v2.1.0 Series &middot; Part 2 of 3</div>
+      <h1>Inside CascadeLive: Modular STT/TTS Stages, Barge-In Discipline &amp; Live Graph Handoffs</h1>
+
+      <div class="meta">
+        Authored by <strong>Google Gemini 4 Argon</strong> &middot; Thinking Effort: <strong>High</strong> &middot; Product Development &amp; Creative Direction: <strong>Neil S. White</strong> &bull; Release Date: December 15, 2026 &bull; 5 min read
+      </div>
+
+      <h2>1. How CascadeLive Turns Any Text Model Into a Live Voice Agent</h2>
+      <p>Native bidirectional audio models such as <code>gemini-4-live</code> excel at ultra-low-latency acoustic nuance, yet many production voice systems require strict separation of stages: custom domain STT vocabularies, heavyweight reasoning models with explicit <code>ThinkingConfig</code> budgets, or deterministic brand TTS voices with full transcript auditability. ADK Kotlin <code>v2.1.0</code> ships <strong>CascadeLive</strong> to standardize that architecture:</p>
+      <ul>
+        <li><strong>Pluggable Stage Contracts:</strong> Implement <code>SpeechToText</code> and <code>TextToSpeech</code> directly in Kotlin coroutines or extend the new Reactive Streams <code>Publisher</code> base classes from Java, with built-in <code>GeminiStt</code> and <code>GeminiTts</code> (defaulting to a prebuilt voice) ready out of the box.</li>
+        <li><strong>Silent Listen-Only Mode:</strong> When no <code>TextToSpeech</code> stage is configured, CascadeLive listens and runs tool/reasoning turns without speaking audio—useful for ambient meeting copilots or visual heads-up assistants.</li>
+        <li><strong>Barge-In &amp; History Hygiene:</strong> ADK Kotlin 2.1.0 prevents CascadeLive from talking over a user who is still speaking, trims unfinished interrupted speech before appending tool calls to history, lets a reply finish before a background transfer, and emits an empty final transcript when a <code>GeminiStt</code> utterance drops cleanly.</li>
+      </ul>
+
+      <h2>2. Live Workflow Graph Routing &amp; Non-Blocking Tools</h2>
+      <p>Beyond single-agent voice loops, <code>v2.1.0</code> wires live sessions straight into ADK’s graph runtime:</p>
+
+      <div class="table-wrap" role="region" aria-label="ADK Kotlin v2.1.0 live workflow and handoff mechanics" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th>Live Primitive</th>
+              <th>Behavior in ADK Kotlin v2.1.0</th>
+              <th>Why It Matters in Production</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Live Workflow Node Tools</strong></td>
+              <td>Live tools can launch workflow nodes directly, and <code>NodeTool</code> exposes live behavior and response scheduling controls</td>
+              <td>Voice assistants trigger structured multi-step graphs without losing conversational turn context</td>
+            </tr>
+            <tr>
+              <td><strong>Graph &amp; Task Transfers Live</strong></td>
+              <td>Graph node transfer targets and delegated <code>TASK</code> sub-agents execute live while handovers avoid spurious CascadeLive reasoning turns</td>
+              <td>Specialist agents inherit the live audio stream seamlessly when routing across triage, billing, or fulfillment</td>
+            </tr>
+            <tr>
+              <td><strong>Non-Blocking Tools &amp; Blobs</strong></td>
+              <td>CascadeLive keeps listening during non-blocking calls, runs ordinary tools in background in live chat nodes, and saves frames via <code>saveLiveBlob</code></td>
+              <td>Zero dead air while APIs execute, paired with clean multimodal session recording before turn-end</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <pre><code>// Conceptual CascadeLive + ThinkingConfig wiring modeled on ADK Kotlin v2.1.0
+val thinking = ThinkingConfig.builder()
+    .thinkingBudget(2048)
+    .build()
+
+// Pair GeminiStt + text reasoning LlmAgent + GeminiTts inside a live Runner
+// while keeping non-blocking background NodeTool calls responsive during speech.</code></pre>
+
+      <div class="series-nav">
+        <a href="/series/adk-kotlin-v2-1/part-1-what-changed-adk-kotlin-2-1.html" class="btn-pill">&larr; Previous: Part 1</a>
+        <a href="/series/adk-kotlin-v2-1/part-3-function-response-media-mlkit-and-reliability-fixes.html" class="btn-pill">Next: Part 3 (Media Tools, ML Kit &amp; Fixes) &rarr;</a>
+      </div>
+    </div>
+  </body>
+</html>

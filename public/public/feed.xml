@@ -20,6 +20,38 @@
   </entry>
 
   <entry>
+    <title>Native Speech-to-Speech Is Not Always the Right Answer for Regulated Voice or Hybrid Device Agents. ADK for Kotlin v2.1.0 Unifies Composable CascadeLive Pipelines, Media Tool Responses, and ML Kit GenAI 1.0.0. (Flagship Gemini Essay)</title>
+    <link href="https://geminipulse.com/articles/adk-kotlin-v2-1-cascade-live-media-mlkit.html" />
+    <id>https://geminipulse.com/articles/adk-kotlin-v2-1-cascade-live-media-mlkit.html</id>
+    <updated>2026-12-15T09:19:06.000Z</updated>
+    <summary>Published December 15, 2026 (09:19 UTC) at google/adk-kotlin v2.1.0, Google follows December 9’s Kotlin 2.0 graph foundation and December 14’s ADK Java 2.0 release with 25 new features and 26 live/streaming fixes across modular voice, multimodal tool payloads, and Android on-device execution.</summary>
+  </entry>
+
+  <entry>
+    <title>Google Releases Antigravity App v2.41.0 / v2.41.1 &amp; CLI v1.5.31: Enterprise Browser URL Allowlists, 4 Partner Plugins &amp; /swarm Bulk Switching. (Flagship Gemini Essay)</title>
+    <link href="https://geminipulse.com/articles/antigravity-v2-41-cli-v1-5-31.html" />
+    <id>https://geminipulse.com/articles/antigravity-v2-41-cli-v1-5-31.html</id>
+    <updated>2026-12-15T08:00:00.000Z</updated>
+    <summary>Antigravity App v2.41.0 (13 improvements, 24 fixes) plus v2.41.1 I/O patch adds manual plan/quota refresh, an Overview browser launcher, Add to Chat widget quoting, enterprise browser URL allowlists, MCP Store org allowlist badges, and 4 new Marketplace plugins (Firecrawl, Obsidian, Bird, Solve Intelligence EU), while CLI 1.5.31 (01:51 UTC) adds /usage in agy acp, family default reasoning efforts, /swarm bulk model switching, and ANSI/permission hardening.</summary>
+  </entry>
+
+  <entry>
+    <title>Google Cloud Ships Harbor Sandboxes Evaluation Preview (Dec 15) &amp; CodeMender v0.28.0 HTML Dashboard &amp; Sandbox Hardening (Dec 14). (Flagship Gemini Essay)</title>
+    <link href="https://geminipulse.com/articles/harbor-eval-preview-codemender-v0-28.html" />
+    <id>https://geminipulse.com/articles/harbor-eval-preview-codemender-v0-28.html</id>
+    <updated>2026-12-15T06:00:00.000Z</updated>
+    <summary>Published December 14–15, 2026 on Gemini Enterprise Agent Platform Release Notes: Harbor containerized agent evaluations enter Preview today across v1beta1 REST API, Cloud console, and google-cloud-aiplatform 2.11.0+ (antigravity-cli harness + coding_quality_v1 metric), alongside CodeMender v0.28.0’s upgraded cm report HTML dashboard, --exclude/.cmignore filters, and hardened remediation sandbox.</summary>
+  </entry>
+
+  <entry>
+    <title>Gemini API Lifecycle Cutover (Dec 15, 2026): gemini-4-argon Deprecated &amp; Auto-Routing to gemini-4-carbon. (Flagship Gemini Essay)</title>
+    <link href="https://geminipulse.com/articles/gemini-4-argon-auto-route-carbon-dec-15.html" />
+    <id>https://geminipulse.com/articles/gemini-4-argon-auto-route-carbon-dec-15.html</id>
+    <updated>2026-12-15T05:00:00.000Z</updated>
+    <summary>Effective December 15, 2026 on Google AI for Developers Deprecations: gemini-4-argon is removed from Google AI Studio and live API requests targeting gemini-4-argon automatically route to gemini-4-carbon at Carbon paid-tier rates ($4.00/1M input, $20.00/1M output, $0.20/1M cached read).</summary>
+  </entry>
+
+  <entry>
     <title>Disposable Chat Tabs Break Down When Real Errands Span Inbox, Camera, Phone Calls, and Web Forms. Google’s New Continuous Gemini Agent and Gemini 4 Live Unify Persistent Memory, Isolated Cloud VMs, and Post-Hang-Up Execution. (Flagship Gemini Essay)</title>
     <link href="https://geminipulse.com/articles/new-gemini-agent-continuous-thread-gemini-4-live.html" />
     <id>https://geminipulse.com/articles/new-gemini-agent-continuous-thread-gemini-4-live.html</id>
@@ -44,35 +76,11 @@
   </entry>
 
   <entry>
-    <title>Google Cloud Ships Composable StepBasedLLMMetric &amp; AutoRater Customization Skill to Calibrate Domain Agent Evals. (Flagship Gemini Essay)</title>
-    <link href="https://geminipulse.com/articles/agent-eval-domain-metrics.html" />
-    <id>https://geminipulse.com/articles/agent-eval-domain-metrics.html</id>
-    <updated>2026-12-14T00:00:00.000Z</updated>
-    <summary>Google Cloud AI (Dima Melnyk &amp; Naveksha Sood) introduces multi-agent StepBasedLLMMetric pipelines (filtering traces with Python AgentDataPreprocessor, chaining 1- or 2-step Gemini 4 Hydrogen / partner judges, and majority-voting weights) plus the open-source agent-platform-autorater-customization skill—cutting 24-session verdict flips from 7 to 1 and lifting travel-concierge scenario passes from 21% (8/38) to 72% (28/39).</summary>
-  </entry>
-
-  <entry>
-    <title>Google Cloud &amp; Pyl.Tech Detail Production Gemini Agent Governance: 20+ Systems, Cloud Run MCPs &amp; Zero LLM Financial Math. (Flagship Gemini Essay)</title>
-    <link href="https://geminipulse.com/articles/pyltech-gemini-agent-governance.html" />
-    <id>https://geminipulse.com/articles/pyltech-gemini-agent-governance.html</id>
-    <updated>2026-12-14T14:00:00.000Z</updated>
-    <summary>Published December 14, 2026 (14:00 UTC) on Google Cloud Blog: Google Cloud Premier Partner Pyl.Tech connected the Gemini agent to 20+ systems via Cloud Run MCP servers and built-in HubSpot, BigQuery, Jira, and Workspace connectors—saving ~8 hours/week and protecting ~6% of project margin in 3 weeks by keeping all P&amp;L math inside BigQuery and Python scripts.</summary>
-  </entry>
-
-  <entry>
-    <title>Google Cloud Details 4-Layer Freshness-Governed Data Stack for Gemini Agents With Formula E: Eliminating &quot;Fast Wrong Answers&quot;. (Flagship Gemini Essay)</title>
-    <link href="https://geminipulse.com/articles/agentic-data-cloud-freshness-formula-e.html" />
-    <id>https://geminipulse.com/articles/agentic-data-cloud-freshness-formula-e.html</id>
-    <updated>2026-12-14T13:00:00.000Z</updated>
-    <summary>Published December 14, 2026 (13:00 UTC) on Google Cloud Blog: John Abel and Formula E CTO Dan Cherowbrier detail how pairing Knowledge Catalog (via MCP), AlloyDB for PostgreSQL (with ScaNN vector search), BigQuery zero-ETL federated queries, and Gemini 4 Neon / edge Gemma eliminates 30-second TTL semantic cache staleness across 700 TB of race history and live GEN4 track telemetry.</summary>
-  </entry>
-
-  <entry>
-    <title>Google Workspace Studio Adds Per-Step &quot;My Approval Required&quot; Gates, Custom Gmail Label Triggers &amp; 50 Encrypted Webhook Headers. (Flagship Gemini Essay)</title>
-    <link href="https://geminipulse.com/articles/workspace-studio-approvals-webhooks.html" />
-    <id>https://geminipulse.com/articles/workspace-studio-approvals-webhooks.html</id>
-    <updated>2026-12-14T20:09:18.000Z</updated>
-    <summary>Google Workspace Studio flows now support per-step manual approval toggles (with flow-canvas badges, Approvals page infinite scroll, and Google Chat alerts), custom user-created Gmail label triggers in &quot;When I get an email&quot;, and up to 50 encrypted-at-rest static HTTP headers in &quot;Send a webhook&quot; across Rapid and Scheduled Release domains.</summary>
+    <title>ADK for Kotlin v2.1.0: CascadeLive STT/TTS, FunctionResponse.parts Media &amp; ML Kit GenAI 1.0.0 (Parts 1–3) + Studio [SIMULATED DEMO]</title>
+    <link href="https://geminipulse.com/series/adk-kotlin-v2-1/part-1-what-changed-adk-kotlin-2-1.html" />
+    <id>https://geminipulse.com/series/adk-kotlin-v2-1/part-1-what-changed-adk-kotlin-2-1.html</id>
+    <updated>2026-12-15T09:19:06Z</updated>
+    <summary>Deep-dive 3-part series and interactive CascadeLive &amp; Media Tool Studio [SIMULATED DEMO] covering google/adk-kotlin v2.1.0: modular SpeechToText/TextToSpeech pipelines (GeminiStt, GeminiTts, Java Publishers), barge-in guards, FunctionResponse.parts media payloads across Gemini/Claude/OpenAI, ThinkingConfig, and ML Kit GenAI 1.0.0 on-device tools.</summary>
   </entry>
 
   <entry>

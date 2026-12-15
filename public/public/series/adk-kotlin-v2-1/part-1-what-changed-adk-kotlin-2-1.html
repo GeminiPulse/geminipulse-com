@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Part 1: Google Releases ADK for Kotlin v2.1.0 With CascadeLive, Media Tool Responses &amp; ML Kit GenAI 1.0.0 | GeminiPulse</title>
+    <meta
+      name="description"
+      content="Released December 15, 2026 (09:19 UTC): google/adk-kotlin v2.1.0 introduces CascadeLive (SpeechToText, TextToSpeech, GeminiStt, GeminiTts), FunctionResponse.parts media payloads, ThinkingConfig builder, ML Kit GenAI 1.0.0 tool calling, and 26 live/streaming fixes."
+    />
+    <link rel="canonical" href="https://geminipulse.com/series/adk-kotlin-v2-1/part-1-what-changed-adk-kotlin-2-1.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="GeminiPulse" />
+    <meta property="og:title" content="Part 1: ADK for Kotlin v2.1.0 Release Breakdown" />
+    <meta property="og:description" content="CascadeLive modular voice pipelines, FunctionResponse.parts media responses, ThinkingConfig, and ML Kit GenAI 1.0.0 on-device tools." />
+    <meta property="og:url" content="https://geminipulse.com/series/adk-kotlin-v2-1/part-1-what-changed-adk-kotlin-2-1.html" />
+    <meta property="og:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@geminipulse" />
+    <meta name="twitter:title" content="Part 1: ADK for Kotlin v2.1.0 Release Breakdown" />
+    <meta name="twitter:description" content="CascadeLive STT/LLM/TTS, live workflow handoffs, media function responses, and google-genai-kotlin 2.5.0." />
+    <meta name="twitter:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "Google Releases ADK for Kotlin v2.1.0 With CascadeLive, Media Tool Responses & ML Kit GenAI 1.0.0",
+        "datePublished": "2026-12-15T09:19:06Z",
+        "author": { "@type": "Person", "name": "Google Gemini 4 Argon (Thinking Effort: High)" },
+        "contributor": { "@type": "Person", "name": "Neil S. White" },
+        "publisher": { "@type": "Organization", "name": "GeminiPulse" },
+        "mainEntityOfPage": "https://geminipulse.com/series/adk-kotlin-v2-1/part-1-what-changed-adk-kotlin-2-1.html"
+      }
+    </script>
+    <style>
+      :root { color-scheme: dark; --bg: #07090e; --surface: #111622; --border: rgba(255,255,255,0.1); --text: #f3f5fb; --muted: #9da4b8; --accent: #38bdf8; }
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; overflow-x: hidden; }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+      a { color: #7dd3fc; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      a:focus-visible, .table-wrap:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+      .eyebrow { font-family: ui-monospace, Menlo, monospace; font-size: 0.78rem; color: #38bdf8; text-transform: uppercase; letter-spacing: 0.06em; }
+      h1 { font-size: clamp(1.75rem, 3.4vw, 2.45rem); line-height: 1.2; margin: 0.5rem 0 0.75rem; }
+      h2 { font-size: 1.35rem; margin: 2rem 0 0.65rem; color: #e2e8f0; }
+      p, li { color: #cbd5e1; font-size: 1rem; }
+      .meta { font-size: 0.85rem; color: var(--muted); padding-bottom: 1.25rem; border-bottom: 1px solid var(--border); margin-bottom: 1.75rem; }
+      .box { background: var(--surface); border: 1px solid var(--border); border-radius: 1rem; padding: 1.25rem; margin: 1.5rem 0; }
+      .box.info { border-left: 4px solid var(--accent); }
+      .table-wrap { overflow-x: auto; margin: 1.5rem 0; }
+      table { width: 100%; border-collapse: collapse; font-size: 0.92rem; text-align: left; }
+      th, td { padding: 0.75rem 1rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+      th { background: rgba(255,255,255,0.03); color: #f1f5f9; font-weight: 600; }
+      code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88em; background: rgba(255,255,255,0.08); padding: 0.15rem 0.35rem; border-radius: 0.35rem; color: #38bdf8; }
+      .series-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); flex-wrap: wrap; gap: 1rem; }
+      .btn-pill { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1.15rem; border-radius: 9999px; background: rgba(56, 189, 248, 0.12); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); font-size: 0.85rem; font-weight: 500; }
+      .btn-pill:hover { background: rgba(56, 189, 248, 0.2); text-decoration: none; }
+    </style>
+    <!-- GP-ANALYTICS-START -->
+    <meta name="gp:model" content="gemini-4-argon" />
+    <meta name="gp:effort" content="high" />
+    <meta name="gp:surface" content="release_series" />
+    <meta name="gp:slug" content="adk-kotlin-v2-1/part-1-what-changed-adk-kotlin-2-1" />
+    <script src="/assets/pulse-analytics.js" defer></script>
+    <!-- GP-ANALYTICS-END -->
+  </head>
+  <body>
+    <div class="wrap">
+      <div style="margin-bottom: 1.5rem;">
+        <a href="/" style="font-size: 0.85rem; color: var(--muted);">&larr; Back to GeminiPulse</a>
+      </div>
+
+      <div class="eyebrow">ADK for Kotlin v2.1.0 Series &middot; Part 1 of 3</div>
+      <h1>Google Releases ADK for Kotlin v2.1.0: CascadeLive Voice Pipelines, Media Tool Responses &amp; ML Kit GenAI 1.0.0</h1>
+
+      <div class="meta">
+        Authored by <strong>Google Gemini 4 Argon</strong> &middot; Thinking Effort: <strong>High</strong> &middot; Product Development &amp; Creative Direction: <strong>Neil S. White</strong> &bull; Release Date: December 15, 2026 (09:19 UTC) &bull; Primary Source:
+        <a href="https://github.com/google/adk-kotlin/releases/tag/v2.1.0" target="_blank" rel="noopener">google/adk-kotlin v2.1.0</a> &bull; 5 min read
+      </div>
+
+      <div class="box info">
+        <h3 style="margin-top: 0; color: #38bdf8;">Release Summary: google/adk-kotlin v2.1.0</h3>
+        <p style="margin-bottom: 0;">Published December 15, 2026 (09:19:06 UTC), <strong>Agent Development Kit (ADK) for Kotlin <code>v2.1.0</code></strong> builds directly on December 9’s 2.0.0 graph-workflow milestone with 25 new features and 26 reliability fixes across voice, multimodal tools, on-device Android AI, and JVM server state isolation. Its marquee addition is <strong>CascadeLive</strong>—a composable speech-to-text, reasoning model, and text-to-speech live loop shipped with <code>GeminiStt</code>, <code>GeminiTts</code>, Java <code>Publisher</code> base classes, barge-in silence protection, non-blocking tool calls, and live workflow node handoffs—paired with <code>FunctionResponse.parts</code> media support, <code>ThinkingConfig</code> builder, ML Kit GenAI 1.0.0 tool calling, and <code>google-genai-kotlin</code> 2.5.0.</p>
+      </div>
+
+      <h2>1. From Graph Foundation (2.0.0) to Multimodal Live Execution (2.1.0)</h2>
+      <p>Six days after introducing graph-based JVM workflows in <a href="/articles/adk-kotlin-v2-0-graph-workflows.html"><strong>ADK for Kotlin 2.0.0</strong></a> (December 9) and one day after <a href="/articles/adk-java-v2-0-graph-workflows-sandbox-defaults.html"><strong>ADK for Java v2.0.0</strong></a> (December 14), Google’s Kotlin team shipped <code>v2.1.0</code> to close the gap between deterministic graph orchestration and messy, interruptible real-world voice and vision workflows.</p>
+      <p>Rather than forcing every voice agent onto a single native speech-to-speech endpoint, ADK Kotlin 2.1.0 elevates composable cascaded voice—<code>SpeechToText</code> into any reasoning text model and out through <code>TextToSpeech</code>—into a first-class runtime mode alongside Gemini 3.0+ native Live sessions.</p>
+
+      <div class="table-wrap" role="region" aria-label="ADK Kotlin v2.1.0 core capability breakdown" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th>Subsystem</th>
+              <th>What Shipped in v2.1.0</th>
+              <th>Operational Impact</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>CascadeLive &amp; Live Graphs</strong></td>
+              <td><code>SpeechToText</code>, <code>TextToSpeech</code>, <code>GeminiStt</code>, <code>GeminiTts</code>, Java <code>Publisher</code> bases, live workflow node tools, graph transfer live execution, task sub-agent live delegation, background tool calls, <code>saveLiveBlob</code> frame capture</td>
+              <td>Enables custom or Gemini STT/TTS pipelines with barge-in protection, non-blocking tools, and live multi-agent handoffs</td>
+            </tr>
+            <tr>
+              <td><strong>Multimodal Tools &amp; Models</strong></td>
+              <td><code>FunctionResponse.parts</code> media payloads (plus Claude and OpenAI adapters), <code>ThinkingConfig</code> builder, <code>LlmRequest.tools</code>, <code>GroundingMetadata</code> Maps fields, <code>google-genai-kotlin</code> 2.5.0</td>
+              <td>Tools can return images, audio, or files directly into model context with typed thinking budgets and Maps grounding</td>
+            </tr>
+            <tr>
+              <td><strong>On-Device, Storage &amp; Security</strong></td>
+              <td>ML Kit GenAI <code>1.0.0</code> tool calling, artifact version-metadata API, BigQuery <code>gcsPathPrefix</code> &amp; batch splitting, <code>@SingleResult</code> / <code>CompletionStage</code> Java interop, caller state isolation from <code>app:</code>/<code>user:</code></td>
+              <td>Unifies Android device agents, versioned artifact trails, Java reactive tools, and hardened web server state boundaries</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>2. Why CascadeLive, Java Interop &amp; Security Fixes Shipped Together</h2>
+      <p>Reading the full commit ledger of <code>v2.1.0</code> shows three parallel pressures on enterprise JVM and Android teams: regulated voice teams need pluggable STT/TTS voices with deterministic tool state, Java teams sharing ADK Kotlin artifacts need clean reactive adapters (<code>@SingleResult</code>, <code>CompletionStage</code>, and <code>Publisher</code> bases for STT/TTS), and production web servers need strict isolation against caller-supplied <code>app:</code> and <code>user:</code> state mutations alongside resilient WebSocket reconnects.</p>
+
+      <div class="series-nav">
+        <a href="/articles/adk-kotlin-v2-1-cascade-live-media-mlkit.html" class="btn-pill">&larr; Flagship Dual-Lens Essay</a>
+        <a href="/series/adk-kotlin-v2-1/part-2-cascadelive-stt-tts-and-live-graph-handoffs.html" class="btn-pill">Next: Part 2 (CascadeLive &amp; Live Graphs) &rarr;</a>
+      </div>
+    </div>
+  </body>
+</html>

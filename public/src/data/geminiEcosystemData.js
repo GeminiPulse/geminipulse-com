@@ -24,6 +24,70 @@ export const PULSE_INTELLIGENCE_FEED = [
     labLabel: 'Neon Studio [DEMO] →',
   },
   {
+    id: 'pulse-adk-kotlin-v2-1-cascade-live',
+    title: 'Google Releases ADK for Kotlin v2.1.0: CascadeLive STT/TTS Voice Loops, FunctionResponse.parts Media, ThinkingConfig & ML Kit GenAI 1.0.0',
+    tldr: 'Released December 15, 2026 (09:19 UTC): google/adk-kotlin v2.1.0 ships CascadeLive (modular SpeechToText and TextToSpeech stages with GeminiStt, GeminiTts, Java Publisher bases, barge-in guards, and live workflow handoffs), FunctionResponse.parts media payloads across Gemini/Claude/OpenAI, ThinkingConfig builder, ML Kit GenAI 1.0.0 on-device tool calling, google-genai-kotlin 2.5.0, and 26 live/security fixes.',
+    summary:
+      'Published December 15, 2026 (09:19:06 UTC) on GitHub (google/adk-kotlin/releases/tag/v2.1.0): expands December 9’s ADK for Kotlin 2.0 graph foundation with 25 features and 26 bug fixes. Introduces CascadeLive—running text models live via pluggable SpeechToText and TextToSpeech interfaces, built-in GeminiStt and GeminiTts, Java Reactive Streams Publisher bases, silent listen-only mode when no TTS stage is attached, barge-in speech suppression, non-blocking tool execution while listening, live workflow node tools, live graph transfers, task sub-agent live delegation, and saveLiveBlob frame capture. Adds FunctionResponse.parts for media in function responses (mapped across Gemini via google-genai-kotlin 2.5.0, Claude, and OpenAI), a ThinkingConfig builder, ML Kit GenAI 1.0.0 on-device tool calling, artifact version metadata, GroundingMetadata Google Maps fields, BigQuery gcsPathPrefix and large-batch splitting, @SingleResult and CompletionStage @Tool Java interop, plus critical fixes isolating caller state from app: and user: scopes, deferring /run_sse headers until the first event, stripping Vertex AI system-instruction part metadata, and reconnecting dropped live sockets without close frames.',
+    category: 'Gemini Developer CLIs & SDKs',
+    tag: 'ADK Kotlin v2.1.0',
+    modelBadge: 'ADK Kotlin 2.1',
+    impactScore: '9.8 / 10',
+    date: '2026-12-15T09:19:06Z',
+    sourceLabel: 'GitHub Official Release: google/adk-kotlin v2.1.0 (Dec 15, 2026)',
+    sourceUrl: 'https://github.com/google/adk-kotlin/releases/tag/v2.1.0',
+    groundedBy: 'Official GitHub Release: google/adk-kotlin v2.1.0 (2026-12-15T09:19:06Z)',
+    seriesUrl: '/series/adk-kotlin-v2-1/part-1-what-changed-adk-kotlin-2-1.html',
+    seriesLabel: '3-Part Series →',
+    labUrl: '/labs/gemini-adk-kotlin-v2-1-studio.html',
+    labLabel: 'ADK Kotlin 2.1 Studio [DEMO] →',
+  },
+  {
+    id: 'pulse-antigravity-v2-41-cli-v1-5-31',
+    title: 'Google Releases Antigravity App v2.41.0 / v2.41.1 & CLI v1.5.31: Enterprise Browser URL Allowlists, 4 Partner Plugins & /swarm Bulk Switching',
+    tldr: 'Released December 15, 2026: Antigravity App v2.41.0 (13 improvements, 24 fixes) plus v2.41.1 I/O patch adds manual plan/quota refresh, an Overview browser launcher, Add to Chat widget quoting, enterprise browser URL allowlists, MCP Store org allowlist badges, and 4 new Marketplace plugins (Firecrawl, Obsidian, Bird, Solve Intelligence EU), while CLI 1.5.31 (01:51 UTC) adds /usage in agy acp, family default reasoning efforts, /swarm bulk model switching, and ANSI/permission hardening.',
+    summary:
+      'Published December 15, 2026 on antigravity.google/docs/changelog (App v2.41.0 and v2.41.1) and GitHub (google-antigravity/antigravity-cli release 1.5.31 at 01:51:04 UTC): Antigravity App v2.41.0 adds manual plan and quota refresh across Select plan, Account settings, model selector, and quota cards; a built-in browser launcher in the Overview panel; Add to Chat quoting from inline widgets; a Reveal button for local binary/Office files; a Google Drive plugin fallback when upload limits are hit; organization-enforced browser URL allowlists across navigation, scripts, downloads, and browser MCP servers; MCP Store org allowlist badges; blocked external Markdown images and inline widgets in enterprise sessions; faster Review pane loading and lower idle Swarm CPU; WebAssembly MCP Apps CSP fixes; and 4 new partner plugins (Firecrawl, Obsidian, Bird, and Solve Intelligence EU), followed by v2.41.1 incremental background log appends and skipped redundant SQLite step writes. Companion CLI v1.5.31 adds /usage to agy acp, honors each model family’s server-configured default reasoning effort in /model, --model, and agy acp, supports target=all or numbered group prefixes in swarm model updates (reviving stopped workers directly), enforces per-model media limits with descriptive placeholders on unsupported Claude image formats and strips rejected Vertex AI metadata, tightens persistent wildcard command/file grants and narrowed read_file write scopes, sanitizes ANSI/Unicode control sequences in headless output, fixes plugin proxy env injection when no rule matches, preserves custom HTTP headers with 0600 mcp_config.json in agy plugin import, and runs workspaceless remote-control commands in scratch/.',
+    category: 'Antigravity App & CLI',
+    tag: 'Platform & CLI v2.41 / 1.5.31',
+    modelBadge: 'Antigravity v2.41',
+    impactScore: '9.7 / 10',
+    date: '2026-12-15T08:00:00Z',
+    sourceLabel: 'Antigravity Changelog v2.41.1 + GitHub antigravity-cli 1.5.31 (Dec 15, 2026)',
+    sourceUrl: 'https://antigravity.google/docs/changelog#rel-hub-2.41.1',
+    groundedBy: 'Official Google Antigravity Changelog v2.41.0/v2.41.1 (Dec 15, 2026) + github.com/google-antigravity/antigravity-cli 1.5.31 (2026-12-15T01:51:04Z)',
+  },
+  {
+    id: 'pulse-harbor-eval-preview-codemender-v0-28',
+    title: 'Google Cloud Ships Harbor Sandboxes Evaluation Preview (Dec 15) & CodeMender v0.28.0 HTML Dashboard & Sandbox Hardening (Dec 14)',
+    tldr: 'Published December 14–15, 2026 on Gemini Enterprise Agent Platform Release Notes: Harbor containerized agent evaluations enter Preview today across v1beta1 REST API, Cloud console, and google-cloud-aiplatform 2.11.0+ (antigravity-cli harness + coding_quality_v1 metric), alongside CodeMender v0.28.0’s upgraded cm report HTML dashboard, --exclude/.cmignore filters, and hardened remediation sandbox.',
+    summary:
+      'Published in the official Gemini Enterprise Agent Platform Release Notes (docs.cloud.google.com/gemini-enterprise-agent-platform/docs/release-notes): on December 15, 2026, environment-based agent evaluation in Harbor sandboxes enters Preview to test multi-step shell, file, skill, and coding agents inside isolated customer-project containers—grading both deterministic verifier outcomes and execution trajectories with optional coding_quality_v1 scoring via the v1beta1 REST API, Google Cloud console, and google-cloud-aiplatform 2.11.0+ (agentplatform module) using the antigravity-cli harness, regional endpoints, and a managed run-as service account (CMEK and VPC Service Controls not yet supported in Preview). Companion December 14 release CodeMender v0.28.0 upgrades cm report with filtering, grouping, run views, --first-seen-since, --project attribution, and a refreshed HTML dashboard; adds --exclude, --ignore-file, and --use-cmignore flags to cm report import; hardens execution sandbox and workspace path protections; respects RetryInfo server backoff; and validates scan.extensions.include entries.',
+    category: 'Agentic Engineering & Security',
+    tag: 'Harbor Preview + CodeMender',
+    modelBadge: 'Harbor + CodeMender',
+    impactScore: '9.4 / 10',
+    date: '2026-12-15T06:00:00Z',
+    sourceLabel: 'Gemini Enterprise Agent Platform Release Notes: Harbor Preview & CodeMender v0.28.0 (Dec 14–15, 2026)',
+    sourceUrl: 'https://docs.cloud.google.com/gemini-enterprise-agent-platform/docs/release-notes',
+    groundedBy: 'Official Google Cloud Gemini Enterprise Agent Platform Release Notes (Dec 14–15, 2026)',
+  },
+  {
+    id: 'pulse-gemini-4-argon-auto-route-carbon-dec-15',
+    title: 'Gemini API Lifecycle Cutover (Dec 15, 2026): gemini-4-argon Deprecated & Auto-Routing to gemini-4-carbon',
+    tldr: 'Effective December 15, 2026 on Google AI for Developers Deprecations: gemini-4-argon is removed from Google AI Studio and live API requests targeting gemini-4-argon automatically route to gemini-4-carbon at Carbon paid-tier rates ($4.00/1M input, $20.00/1M output, $0.20/1M cached read).',
+    summary:
+      'Recorded on ai.google.dev/gemini-api/docs/deprecations#gemini-4-models: effective December 15, 2026, Google’s October 13 frontier release gemini-4-argon reaches its scheduled deprecation milestone—removing gemini-4-argon from the Google AI Studio model picker and automatically routing existing gemini-4-argon API requests to gemini-4-carbon at Gemini 4 Carbon pricing ($4.00 per 1M input tokens, $20.00 per 1M output tokens including thinking tokens, and $0.20 per 1M cached reads). Google advises engineering teams to explicitly update model strings to gemini-4-carbon for frontier depth or gemini-4-neon for faster, lower-cost execution.',
+    category: 'Gemini API Pricing & Lifecycle',
+    tag: 'Model Cutover Dec 15',
+    modelBadge: 'Argon → Carbon Cutover',
+    impactScore: '9.3 / 10',
+    date: '2026-12-15T05:00:00Z',
+    sourceLabel: 'Google AI for Developers: Gemini API Deprecations — Gemini 4 Models (Dec 15, 2026)',
+    sourceUrl: 'https://ai.google.dev/gemini-api/docs/deprecations#gemini-4-models',
+    groundedBy: 'Official Google AI for Developers Deprecations Schedule (Effective Dec 15, 2026)',
+  },
+  {
     id: 'pulse-new-gemini-agent-live-4',
     title: 'Google Introduces the Continuous Gemini Agent on Agent Compute Engine & Parallel, Post-Hang-Up Gemini 4 Live Across 70+ Languages',
     tldr: 'Published December 14, 2026 (17:00 UTC) across two Official Google Blog posts (Josh Woodward & Pulkit Kapur): launches the free continuous "Agent" tab across Android, iOS, web, macOS, and Windows (U.S., Canada, Australia, South Korea) backed by Agent Compute Engine VMs, Password Manager sign-in, Google Pay/UCP checkout, and business calling—alongside a global Gemini 4 Live upgrade across 70+ languages executing parallel camera/screen-to-Docs/Sheets tasks that keep running after you hang up.',
@@ -4045,14 +4109,14 @@ export const PULSE_INTELLIGENCE_FEED = [
 export const GEMINI_MODEL_MATRIX = [
   {
     id: 'gemini-4-argon',
-    name: 'Gemini 4 Argon',
+    name: 'Gemini 4 Argon (Deprecated Dec 15 → Carbon)',
     apiString: 'gemini-4-argon',
-    tier: 'Frontier Flagship',
+    tier: 'Deprecated Frontier (Auto-Routes to Carbon)',
     group: 'Frontier & Flash',
     contextWindow: '1,000,000 tokens',
     modalities: 'Text, Code, Images, Audio, Video, PDFs → Text & Code',
-    bestFor: 'Complex multi-file coding, system architecture, scientific reasoning, and autonomous agent orchestration.',
-    highlightMetric: 'Highest Reasoning & Coding Depth',
+    bestFor: 'Legacy Oct 13 frontier workloads; effective Dec 15, 2026 removed from AI Studio and auto-routed to gemini-4-carbon ($4/$20) or migrate to gemini-4-neon.',
+    highlightMetric: 'Dec 15 Auto-Route → gemini-4-carbon',
     accentColor: 'from-blue-500 to-purple-500',
   },
   {
@@ -4214,6 +4278,73 @@ export const GEMINI_MODEL_MATRIX = [
 ];
 
 export const STUDIO_LAB_BLUEPRINTS = [
+  {
+    id: 'lab-gemini-adk-kotlin-v2-1-studio',
+    title: 'ADK for Kotlin v2.1.0 CascadeLive & Media Tool Studio [SIMULATED DEMO]',
+    badge: 'Dec 15, 2026 v2.1.0',
+    model: 'gemini-4-hydrogen',
+    href: '/labs/gemini-adk-kotlin-v2-1-studio.html',
+    description:
+      'Interactive workbench modeling google/adk-kotlin v2.1.0 (Dec 15, 2026): simulate CascadeLive STT/LLM/TTS voice loops (GeminiStt, GeminiTts, Java Publisher stages, barge-in guards, live graph handoffs), FunctionResponse.parts media routing across Gemini, Claude, and OpenAI, ThinkingConfig budgets, and ML Kit GenAI 1.0.0 device tools.',
+    prompt:
+      'Run a CascadeLive turn with non-blocking NodeTool execution, barge-in history cleanup, FunctionResponse.parts image payload, and caller state isolation.',
+    tsCode: `import { GoogleGenAI, Behavior } from "@google/genai";
+
+// Companion @google/genai v3.9.0 pattern mirroring ADK Kotlin v2.1.0 CascadeLive & media tools
+const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
+
+export const cascadeLiveMediaTools = [
+  {
+    functionDeclarations: [
+      {
+        name: "capture_inspection_frame",
+        description: "Capture a camera frame via saveLiveBlob and return image/png inside FunctionResponse.parts.",
+        behavior: Behavior.NON_BLOCKING,
+      },
+      {
+        name: "invoke_workflow_node",
+        description: "Hand off a live voice request into a deterministic graph workflow node without blocking speech.",
+        behavior: Behavior.NON_BLOCKING,
+      },
+    ],
+  },
+];
+
+export async function runCascadeReasoningTurn(transcript: string, thinkingBudget: number) {
+  const interaction = await ai.interactions.create({
+    model: "gemini-4-hydrogen",
+    system_instruction:
+      "Respond concisely for TextToSpeech synthesis; keep caller-supplied state out of app: and user: scopes.",
+    input: JSON.stringify({
+      transcript,
+      thinkingBudget,
+      cascadeStages: ["GeminiStt", "gemini-4-hydrogen", "GeminiTts"],
+      functionResponseMediaSupported: true,
+    }),
+  });
+
+  return {
+    spokenReply: interaction.output_text,
+    totalTokens: interaction.usage?.total_tokens ?? 0,
+  };
+}`,
+    pyCode: `from google import genai
+
+client = genai.Client(http_options={"api_version": "v1beta"})
+
+# Mirror ADK Kotlin v2.1.0 CascadeLive reasoning + ThinkingConfig budget
+res = client.interactions.create(
+    model="gemini-4-hydrogen",
+    input="Simulate a CascadeLive barge-in guard where GeminiStt detects user speech mid-TTS and keeps unfinished audio out of reasoning history.",
+)
+print(res.output_text)`,
+    simulatedSteps: [
+      'CascadeLive STT Stage -> GeminiStt (or Java Publisher) streams transcript and drops empty fallback cleanly',
+      'Barge-In & Live Graph Guard -> Suppresses overlapping TTS, trims unplayed speech, and transfers live sub-agents',
+      'FunctionResponse.parts Media -> Returns inline image/audio parts across Gemini (genai 2.5.0), Claude, and OpenAI',
+      'ML Kit 1.0.0 & Server Isolation -> Runs Android device tools locally and blocks caller writes to app:/user: state',
+    ],
+  },
   {
     id: 'lab-gemini-continuous-agent-live-studio',
     title: 'Continuous Gemini Agent, Gemini 4 Live & Pyl.Tech Skill Studio [SIMULATED DEMO]',
@@ -7109,6 +7240,25 @@ video_turn = client.interactions.create(
 ];
 
 export const INITIAL_SHOWCASE_PROJECTS = [
+  {
+    id: 'showcase-gemini-adk-kotlin-v2-1-studio',
+    name: 'ADK for Kotlin v2.1.0 CascadeLive & Media Tool Studio [SIMULATED DEMO]',
+    creator: 'GeminiPulse Labs (Built with Google Gemini 4 Argon)',
+    provenanceBadge: 'Gemini Labs Original',
+    authorUid: 'system-gemini-4-argon',
+    category: 'Tools & Labs',
+    tagline:
+      'Interactive workbench modeling google/adk-kotlin v2.1.0 (Dec 15, 2026): simulate CascadeLive STT/LLM/TTS turns and barge-in guards, FunctionResponse.parts media payloads across Gemini, Claude, and OpenAI, ThinkingConfig budgets, and ML Kit GenAI 1.0.0 device tool calling.',
+    models: ['gemini-4-hydrogen', 'gemini-transcribe-1', 'gemini-3.8-flash-tts'],
+    architectureHighlight:
+      'Gemini Labs Original (/labs/gemini-adk-kotlin-v2-1-studio.html): [SIMULATED DEMO] Models CascadeLive barge-in suppression, non-blocking live workflow tools, FunctionResponse.parts media routing, and caller state isolation.',
+    url: '/labs/gemini-adk-kotlin-v2-1-studio.html',
+    upvotes: 1,
+    verifiedByGemini: true,
+    featured: true,
+    status: 'published',
+    createdAt: '2026-12-15T09:19:06Z',
+  },
   {
     id: 'showcase-gemini-continuous-agent-live-studio',
     name: 'Continuous Gemini Agent, Gemini 4 Live & Pyl.Tech Skill Studio [SIMULATED DEMO]',

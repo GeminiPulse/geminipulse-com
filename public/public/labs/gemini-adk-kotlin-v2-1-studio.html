@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ADK for Kotlin v2.1.0 CascadeLive &amp; Media Tool Studio [SIMULATED DEMO] | Agile Labs</title>
+    <meta
+      name="description"
+      content="Interactive [SIMULATED DEMO] workbench modeling google/adk-kotlin v2.1.0 (Dec 15, 2026): simulate CascadeLive STT/LLM/TTS voice turns and barge-in guards, test FunctionResponse.parts media routing across Gemini, Claude, and OpenAI, and compare ML Kit GenAI 1.0.0 vs cloud tool execution."
+    />
+    <link rel="canonical" href="https://geminipulse.com/labs/gemini-adk-kotlin-v2-1-studio.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="GeminiPulse" />
+    <meta property="og:title" content="ADK for Kotlin v2.1.0 CascadeLive &amp; Media Tool Studio [SIMULATED DEMO]" />
+    <meta property="og:description" content="Simulate CascadeLive voice pipelines, barge-in suppression, FunctionResponse.parts media routing, and ML Kit GenAI 1.0.0 device tools." />
+    <meta property="og:url" content="https://geminipulse.com/labs/gemini-adk-kotlin-v2-1-studio.html" />
+    <meta property="og:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "ADK for Kotlin v2.1.0 CascadeLive & Media Tool Studio [SIMULATED DEMO]",
+        "url": "https://geminipulse.com/labs/gemini-adk-kotlin-v2-1-studio.html",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "All",
+        "author": { "@type": "Person", "name": "Google Gemini 4 Argon (Thinking Effort: High)" },
+        "creator": { "@type": "Organization", "name": "Agile Labs (via GeminiPulse.com)" },
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      }
+    </script>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #07090e;
+        --surface: #111622;
+        --surface-high: #182030;
+        --border: rgba(255, 255, 255, 0.1);
+        --text: #f3f5fb;
+        --muted: #9da4b8;
+        --accent: #38bdf8;
+        --success: #34d399;
+        --warning: #fbbf24;
+        --danger: #f87171;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.6;
+        overflow-x: hidden;
+      }
+      .wrap { max-width: 1080px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+      a { color: #7dd3fc; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+      .badge-sim {
+        display: inline-block;
+        font-family: ui-monospace, Menlo, monospace;
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        padding: 0.25rem 0.65rem;
+        border-radius: 9999px;
+        background: rgba(245, 158, 11, 0.15);
+        color: #fbbf24;
+        border: 1px solid rgba(245, 158, 11, 0.35);
+        text-transform: uppercase;
+      }
+      .header-title { font-size: clamp(1.55rem, 3.2vw, 2.25rem); font-weight: 800; margin: 0.6rem 0 0.3rem; line-height: 1.2; }
+      .header-sub { font-size: 1rem; color: var(--muted); margin: 0 0 1.5rem; }
+      .grid-2 {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.25rem;
+        min-inline-size: 0;
+      }
+      @media (max-width: 820px) {
+        .grid-2 { grid-template-columns: minmax(0, 1fr); }
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 1rem;
+        padding: 1.25rem;
+        min-inline-size: 0;
+      }
+      .card-title { font-size: 1.05rem; font-weight: 700; margin: 0 0 0.85rem; color: #f8fafc; }
+      .toggle-group { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+      .pill-toggle {
+        padding: 0.42rem 0.82rem;
+        border-radius: 9999px;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid var(--border);
+        color: var(--muted);
+        font-size: 0.82rem;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .pill-toggle.active {
+        background: rgba(56, 189, 248, 0.16);
+        border-color: var(--accent);
+        color: #38bdf8;
+      }
+      .metric-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.75rem;
+        margin: 1rem 0;
+      }
+      @media (max-width: 600px) {
+        .metric-grid { grid-template-columns: minmax(0, 1fr); }
+      }
+      .metric-box {
+        background: var(--surface-high);
+        border: 1px solid var(--border);
+        border-radius: 0.75rem;
+        padding: 0.85rem;
+        min-inline-size: 0;
+      }
+      .metric-label { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; font-family: ui-monospace, Menlo, monospace; }
+      .metric-val { font-size: 1.02rem; font-weight: 800; margin-top: 0.2rem; color: #f8fafc; word-break: break-word; }
+      .gate-list { display: grid; gap: 0.5rem; margin-top: 0.75rem; }
+      .gate-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0.55rem 0.8rem;
+        border-radius: 0.6rem;
+        font-size: 0.85rem;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid var(--border);
+      }
+      .gate-pass { border-left: 3px solid var(--success); }
+      .gate-warn { border-left: 3px solid var(--warning); }
+      .gate-fail { border-left: 3px solid var(--danger); }
+      label { display: block; font-size: 0.84rem; color: var(--muted); margin: 0.75rem 0 0.3rem; }
+      select, input[type="range"] {
+        width: 100%;
+        background: var(--surface-high);
+        color: var(--text);
+        border: 1px solid var(--border);
+        border-radius: 0.6rem;
+        padding: 0.55rem 0.75rem;
+        font-size: 0.88rem;
+      }
+      pre {
+        margin: 0.85rem 0 0;
+        padding: 1rem;
+        border-radius: 0.75rem;
+        background: #05070b;
+        border: 1px solid var(--border);
+        overflow-x: auto;
+        font-family: ui-monospace, Menlo, Consolas, monospace;
+        font-size: 0.8rem;
+        line-height: 1.5;
+        color: #cbd5e1;
+        max-width: 100%;
+      }
+      code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.86em; color: #38bdf8; }
+      .note-box {
+        margin-top: 1rem;
+        padding: 0.9rem 1rem;
+        border-radius: 0.75rem;
+        background: rgba(56, 189, 248, 0.08);
+        border: 1px solid rgba(56, 189, 248, 0.25);
+        font-size: 0.9rem;
+        color: #e2e8f0;
+      }
+      .footer-nav { margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; font-size: 0.88rem; }
+    </style>
+    <!-- GP-ANALYTICS-START -->
+    <meta name="gp:model" content="gemini-4-argon" />
+    <meta name="gp:effort" content="high" />
+    <meta name="gp:surface" content="interactive_lab" />
+    <meta name="gp:slug" content="gemini-adk-kotlin-v2-1-studio" />
+    <script src="/assets/pulse-analytics.js" defer></script>
+    <!-- GP-ANALYTICS-END -->
+  </head>
+  <body>
+    <div class="wrap">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.75rem;margin-bottom:1.25rem;">
+        <a href="/" style="font-size:0.86rem;color:var(--muted);">&larr; Back to GeminiPulse</a>
+        <a href="/articles/adk-kotlin-v2-1-cascade-live-media-mlkit.html" style="font-size:0.86rem;">Read Flagship Dual-Lens Essay &rarr;</a>
+      </div>
+
+      <span class="badge-sim">[SIMULATED DEMO] &middot; GOOGLE/ADK-KOTLIN v2.1.0</span>
+      <h1 class="header-title">ADK for Kotlin v2.1.0 CascadeLive &amp; Media Tool Studio</h1>
+      <p class="header-sub">
+        Modeled directly on <code>google/adk-kotlin v2.1.0</code> (Dec 15, 2026, 09:19 UTC): simulate <code>CascadeLive</code> STT/LLM/TTS turn guards (<code>GeminiStt</code>, <code>GeminiTts</code>, Java <code>Publisher</code> stages, barge-in and live graph handoffs) alongside <code>FunctionResponse.parts</code> media payloads, <code>ThinkingConfig</code>, and ML Kit GenAI 1.0.0 device tool calling.
+      </p>
+
+      <div class="grid-2">
+        <section class="card" aria-label="CascadeLive Voice Pipeline Simulator">
+          <h2 class="card-title">1. CascadeLive Voice &amp; Graph Turn Simulator</h2>
+          <label for="live-scenario">Select Simulated CascadeLive Event</label>
+          <select id="live-scenario">
+            <option value="barge-in">1. User Speaks Mid-Sentence While CascadeLive Is Synthesizing</option>
+            <option value="non-blocking-tool">2. Non-Blocking Lookup Runs While User Continues Talking</option>
+            <option value="listen-only">3. Listen-Only Copilot (SpeechToText Configured Without TTS Stage)</option>
+            <option value="graph-transfer">4. Graph Agent Transfers Live Session to Specialist Sub-Agent</option>
+            <option value="socket-drop">5. Mobile WebSocket Drops Without a Close Frame</option>
+          </select>
+
+          <div class="metric-grid">
+            <div class="metric-box">
+              <div class="metric-label">Audio Output</div>
+              <div class="metric-val" id="live-audio">GATED</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">History State</div>
+              <div class="metric-val" id="live-history">TRIMMED</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">Pipeline Mode</div>
+              <div class="metric-val" id="live-mode">CascadeLive</div>
+            </div>
+          </div>
+
+          <div class="gate-list" id="live-gates"></div>
+          <div class="note-box" id="live-note"></div>
+        </section>
+
+        <section class="card" aria-label="FunctionResponse Media and ThinkingConfig Builder">
+          <h2 class="card-title">2. FunctionResponse.parts &amp; Target Runtime Builder</h2>
+          <label for="model-target">Select Model Adapter &amp; Runtime</label>
+          <select id="model-target">
+            <option value="gemini-4-hydrogen">Gemini 4 Hydrogen (google-genai-kotlin 2.5.0 + ThinkingConfig)</option>
+            <option value="mlkit-device">Android On-Device (ML Kit GenAI 1.0.0 Tool Calling)</option>
+            <option value="claude-adapter">Anthropic Claude Adapter (FunctionResponse.parts Media)</option>
+            <option value="openai-adapter">OpenAI Adapter (FunctionResponse.parts Media)</option>
+          </select>
+
+          <label for="media-part">Select Tool Media Response Payload</label>
+          <select id="media-part">
+            <option value="image-png">image/png Inspection Frame via FunctionResponse.parts</option>
+            <option value="audio-pcm">audio/pcm Audio Snippet + saveLiveBlob Frame</option>
+            <option value="maps-grounding">Google Maps GroundingMetadata + BigQuery gcsPathPrefix</option>
+          </select>
+
+          <label for="thinking-budget"><code>ThinkingConfig</code> Budget: <strong id="budget-lbl">2048</strong> tokens</label>
+          <input id="thinking-budget" type="range" min="0" max="8192" step="512" value="2048" />
+
+          <div class="metric-grid">
+            <div class="metric-box">
+              <div class="metric-label">Adapter</div>
+              <div class="metric-val" id="cfg-adapter">genai 2.5.0</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">Media Routing</div>
+              <div class="metric-val" id="cfg-media">NATIVE PARTS</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">Caller State</div>
+              <div class="metric-val">ISOLATED</div>
+            </div>
+          </div>
+
+          <pre id="config-json"></pre>
+        </section>
+      </div>
+
+      <section class="card" style="margin-top: 1.25rem;" aria-label="ADK Kotlin v2.1.0 Subsystem Explorer">
+        <h2 class="card-title">3. ADK Kotlin v2.1.0 Engineering Pillars</h2>
+        <div class="toggle-group" id="pillar-tabs" role="group" aria-label="Select architecture pillar">
+          <button type="button" class="pill-toggle active" data-tab="cascade">CascadeLive &amp; Java Publishers</button>
+          <button type="button" class="pill-toggle" data-tab="media">Media Tools, ML Kit &amp; BigQuery</button>
+          <button type="button" class="pill-toggle" data-tab="hardening">26 Live, Streaming &amp; Webserver Fixes</button>
+        </div>
+        <div class="note-box" id="pillar-detail" style="margin-top:0;"></div>
+      </section>
+
+      <div class="footer-nav">
+        <a href="/series/adk-kotlin-v2-1/part-1-what-changed-adk-kotlin-2-1.html">&larr; 3-Part Technical Series</a>
+        <a href="/workbench.html">Open Full Developer Workbench &rarr;</a>
+      </div>
+    </div>
+
+    <script>
+      const LIVE_SCENARIOS = {
+        'barge-in': {
+          audio: 'SUPPRESSED',
+          history: 'TRIMMED',
+          mode: 'Barge-In Guard',
+          gates: [
+            { cls: 'gate-warn', text: 'Active user speech detected; CascadeLive prevents TTS from talking over user', badge: 'NO OVERLAP' },
+            { cls: 'gate-pass', text: 'Unfinished CascadeLive speech kept out of history before tool call; interrupted audio saved', badge: 'CLEAN HISTORY' },
+          ],
+          note: 'ADK Kotlin v2.1.0 saves interrupted model audio cleanly while stripping unplayed text from history so the reasoning model does not hallucinate completing a cut-off sentence.'
+        },
+        'non-blocking-tool': {
+          audio: 'STREAMING',
+          history: 'ASYNC SAFE',
+          mode: 'Non-Blocking',
+          gates: [
+            { cls: 'gate-pass', text: 'CascadeLive keeps listening and honors tool response scheduling while lookup executes', badge: 'LISTENING' },
+            { cls: 'gate-pass', text: 'Ordinary tools execute in background inside live chat nodes without blocking voice turn', badge: 'NON-BLOCKING' },
+          ],
+          note: 'Long database or BigQuery lookups no longer freeze the voice loop; NodeTool live behavior and scheduling govern when answers interrupt or wait.'
+        },
+        'listen-only': {
+          audio: 'SILENT',
+          history: 'TRANSCRIBED',
+          mode: 'No TTS Stage',
+          gates: [
+            { cls: 'gate-pass', text: 'SpeechToText stage (GeminiStt or Java Publisher) streams user utterances continuously', badge: 'STT ACTIVE' },
+            { cls: 'gate-pass', text: 'Missing TextToSpeech stage skips audio synthesis while executing tools and saving frames', badge: 'LISTEN ONLY' },
+          ],
+          note: 'Omitting TextToSpeech turns CascadeLive into a silent multimodal observer suitable for meeting copilots or visual heads-up overlays.'
+        },
+        'graph-transfer': {
+          audio: 'HANDED OFF',
+          history: 'NO EXTRA TURN',
+          mode: 'Live Graph',
+          gates: [
+            { cls: 'gate-pass', text: 'Graph node transfer targets and TASK sub-agents run live over the active stream', badge: 'LIVE HANDOFF' },
+            { cls: 'gate-pass', text: 'CascadeLive skips spurious reasoning turn for handover tool answer and lets reply finish first', badge: 'ORDERED' },
+          ],
+          note: 'Workflow graph transfers, live node tools, and TASK sub-agents share one live stream without triggering duplicate CascadeLive reasoning turns.'
+        },
+        'socket-drop': {
+          audio: 'RECOVERED',
+          history: 'RESUMPTION KEPT',
+          mode: 'Auto-Reconnect',
+          gates: [
+            { cls: 'gate-warn', text: 'Socket lost without close frame triggers automatic live reconnect and resets counter on open', badge: 'RECONNECTED' },
+            { cls: 'gate-pass', text: 'Last resumption handle preserved when an update omits one; recordings saved before turn-end', badge: 'STATEFUL' },
+          ],
+          note: 'Mobile transitions between Wi-Fi and cellular networks keep their resumption handle and flush turn recordings before turn-end.'
+        }
+      };
+
+      const PILLAR_TABS = {
+        cascade: '<strong>CascadeLive &amp; Java Publisher Interop:</strong> Implements modular <code>SpeechToText</code> and <code>TextToSpeech</code> stages with built-in <code>GeminiStt</code> and <code>GeminiTts</code>, Reactive Streams <code>Publisher</code> bases for Java callers, plus <code>@SingleResult</code> and <code>CompletionStage</code> support on <code>@Tool</code> methods.',
+        media: '<strong>Multimodal Tools, ML Kit GenAI 1.0.0 &amp; BigQuery:</strong> Adds <code>FunctionResponse.parts</code> media replies across Gemini (<code>google-genai-kotlin 2.5.0</code>), Claude, and OpenAI; on-device Android tool calling via <code>mlkit</code> + ML Kit GenAI <code>1.0.0</code>; <code>ThinkingConfig</code> builder; artifact version metadata; Maps <code>GroundingMetadata</code>; and BigQuery <code>gcsPathPrefix</code> batch splitting.',
+        hardening: '<strong>26 Reliability &amp; Security Fixes:</strong> Keeps caller state out of <code>app:</code>/<code>user:</code> scopes; defers <code>/run_sse</code> headers until first event; strips Vertex system-instruction part metadata; keeps distinct IDs per streamed function call; closes parallel workflow tools; and tells models <code>finish_task</code> cancels background calls.'
+      };
+
+      function renderLive() {
+        const key = document.getElementById('live-scenario').value;
+        const sc = LIVE_SCENARIOS[key];
+        document.getElementById('live-audio').textContent = sc.audio;
+        document.getElementById('live-history').textContent = sc.history;
+        document.getElementById('live-mode').textContent = sc.mode;
+        document.getElementById('live-gates').innerHTML = sc.gates.map(g =>
+          `<div class="gate-item ${g.cls}"><span>${g.text}</span><strong>${g.badge}</strong></div>`
+        ).join('');
+        document.getElementById('live-note').textContent = sc.note;
+      }
+
+      function renderConfig() {
+        const model = document.getElementById('model-target').value;
+        const media = document.getElementById('media-part').value;
+        const budget = Number(document.getElementById('thinking-budget').value);
+        document.getElementById('budget-lbl').textContent = String(budget);
+
+        const adapterMap = {
+          'gemini-4-hydrogen': { adapter: 'genai 2.5.0', mediaMode: 'NATIVE PARTS', runtime: 'Vertex AI / Gemini API' },
+          'mlkit-device': { adapter: 'ML Kit 1.0.0', mediaMode: 'DEVICE TOOLS', runtime: 'Android On-Device' },
+          'claude-adapter': { adapter: 'Claude Adapter', mediaMode: 'PARTS MAPPED', runtime: 'Anthropic Messages' },
+          'openai-adapter': { adapter: 'OpenAI Adapter', mediaMode: 'PARTS MAPPED', runtime: 'OpenAI Responses' }
+        };
+        const info = adapterMap[model];
+        document.getElementById('cfg-adapter').textContent = info.adapter;
+        document.getElementById('cfg-media').textContent = info.mediaMode;
+
+        const payload = {
+          adkKotlinVersion: '2.1.0',
+          targetRuntime: info.runtime,
+          model,
+          thinkingConfig: { thinkingBudget: budget },
+          functionResponse: {
+            name: 'inspect_field_asset',
+            parts: [
+              media === 'image-png'
+                ? { inlineData: { mimeType: 'image/png', source: 'saveLiveBlob/frame-04.png' } }
+                : media === 'audio-pcm'
+                  ? { inlineData: { mimeType: 'audio/pcm', rateHz: 16000 } }
+                  : { groundingMetadata: { mapsPlaces: ['place_id:ChIJN1t_tDeuEmsRUsoyG83frY4'], gcsPathPrefix: 'gs://adk-exports/run-42/' } }
+            ]
+          },
+          securityBoundary: {
+            callerScopedStateBlocked: ['app:', 'user:'],
+            vertexSystemPartMetadataStripped: true,
+            sseHeadersDeferredToFirstEvent: true
+          }
+        };
+        document.getElementById('config-json').textContent = JSON.stringify(payload, null, 2);
+      }
+
+      document.getElementById('live-scenario').addEventListener('change', renderLive);
+      ['model-target', 'media-part', 'thinking-budget'].forEach(id => {
+        document.getElementById(id).addEventListener('change', renderConfig);
+        document.getElementById(id).addEventListener('input', renderConfig);
+      });
+      document.querySelectorAll('#pillar-tabs .pill-toggle').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#pillar-tabs .pill-toggle').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          document.getElementById('pillar-detail').innerHTML = PILLAR_TABS[btn.dataset.tab];
+        });
+      });
+
+      renderLive();
+      renderConfig();
+      document.getElementById('pillar-detail').innerHTML = PILLAR_TABS.cascade;
+    </script>
+  </body>
+</html>

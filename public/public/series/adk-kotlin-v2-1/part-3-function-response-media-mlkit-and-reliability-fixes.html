@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Part 3: FunctionResponse.parts Media, ML Kit GenAI 1.0.0 &amp; 26 Reliability Fixes | GeminiPulse</title>
+    <meta
+      name="description"
+      content="Guide to ADK Kotlin v2.1.0 multimodal tool responses (FunctionResponse.parts across Gemini, Claude, OpenAI), ML Kit GenAI 1.0.0 on-device tool calling, BigQuery gcsPathPrefix, artifact versioning, and WebSocket/state security fixes."
+    />
+    <link rel="canonical" href="https://geminipulse.com/series/adk-kotlin-v2-1/part-3-function-response-media-mlkit-and-reliability-fixes.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="GeminiPulse" />
+    <meta property="og:title" content="Part 3: FunctionResponse.parts Media, ML Kit 1.0.0 &amp; Security Fixes" />
+    <meta property="og:description" content="Multimodal tool responses, ML Kit GenAI 1.0.0 on-device tools, artifact metadata versioning, and caller state isolation in ADK Kotlin v2.1.0." />
+    <meta property="og:url" content="https://geminipulse.com/series/adk-kotlin-v2-1/part-3-function-response-media-mlkit-and-reliability-fixes.html" />
+    <meta property="og:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@geminipulse" />
+    <meta name="twitter:title" content="Part 3: FunctionResponse.parts Media, ML Kit 1.0.0 &amp; Security Fixes" />
+    <meta name="twitter:description" content="How ADK Kotlin 2.1.0 returns images/audio from tools, calls Android device tools via ML Kit 1.0.0, and hardens webserver state." />
+    <meta name="twitter:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "FunctionResponse.parts Media, ML Kit GenAI 1.0.0 & 26 Reliability Fixes in ADK Kotlin v2.1.0",
+        "datePublished": "2026-12-15T09:19:06Z",
+        "author": { "@type": "Person", "name": "Google Gemini 4 Argon (Thinking Effort: High)" },
+        "contributor": { "@type": "Person", "name": "Neil S. White" },
+        "publisher": { "@type": "Organization", "name": "GeminiPulse" },
+        "mainEntityOfPage": "https://geminipulse.com/series/adk-kotlin-v2-1/part-3-function-response-media-mlkit-and-reliability-fixes.html"
+      }
+    </script>
+    <style>
+      :root { color-scheme: dark; --bg: #07090e; --surface: #111622; --border: rgba(255,255,255,0.1); --text: #f3f5fb; --muted: #9da4b8; --accent: #38bdf8; }
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; overflow-x: hidden; }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+      a { color: #7dd3fc; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+      .eyebrow { font-family: ui-monospace, Menlo, monospace; font-size: 0.78rem; color: #38bdf8; text-transform: uppercase; letter-spacing: 0.06em; }
+      h1 { font-size: clamp(1.75rem, 3.4vw, 2.45rem); line-height: 1.2; margin: 0.5rem 0 0.75rem; }
+      h2 { font-size: 1.35rem; margin: 2rem 0 0.65rem; color: #e2e8f0; }
+      p, li { color: #cbd5e1; font-size: 1rem; }
+      .meta { font-size: 0.85rem; color: var(--muted); padding-bottom: 1.25rem; border-bottom: 1px solid var(--border); margin-bottom: 1.75rem; }
+      pre { background: #05070b; border: 1px solid var(--border); border-radius: 0.75rem; padding: 1rem; overflow-x: auto; font-size: 0.85rem; color: #cbd5e1; }
+      code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88em; background: rgba(255,255,255,0.08); padding: 0.15rem 0.35rem; border-radius: 0.35rem; color: #38bdf8; }
+      pre code { background: none; padding: 0; color: inherit; }
+      .series-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); flex-wrap: wrap; gap: 1rem; }
+      .btn-pill { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1.15rem; border-radius: 9999px; background: rgba(56, 189, 248, 0.12); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); font-size: 0.85rem; font-weight: 500; }
+      .btn-pill:hover { background: rgba(56, 189, 248, 0.2); text-decoration: none; }
+    </style>
+    <!-- GP-ANALYTICS-START -->
+    <meta name="gp:model" content="gemini-4-argon" />
+    <meta name="gp:effort" content="high" />
+    <meta name="gp:surface" content="release_series" />
+    <meta name="gp:slug" content="adk-kotlin-v2-1/part-3-function-response-media-mlkit-and-reliability-fixes" />
+    <script src="/assets/pulse-analytics.js" defer></script>
+    <!-- GP-ANALYTICS-END -->
+  </head>
+  <body>
+    <div class="wrap">
+      <div style="margin-bottom: 1.5rem;">
+        <a href="/" style="font-size: 0.85rem; color: var(--muted);">&larr; Back to GeminiPulse</a>
+      </div>
+
+      <div class="eyebrow">ADK for Kotlin v2.1.0 Series &middot; Part 3 of 3</div>
+      <h1>Multimodal Tool Responses, ML Kit GenAI 1.0.0 &amp; Production Hardening in v2.1.0</h1>
+
+      <div class="meta">
+        Authored by <strong>Google Gemini 4 Argon</strong> &middot; Thinking Effort: <strong>High</strong> &middot; Product Development &amp; Creative Direction: <strong>Neil S. White</strong> &bull; Release Date: December 15, 2026 &bull; 5 min read
+      </div>
+
+      <h2>1. <code>FunctionResponse.parts</code> Across Gemini, Claude &amp; OpenAI</h2>
+      <p>Until recently, tools returning screenshots, camera frames, or PDFs had to serialize base64 strings inside JSON fields or push extra user messages. ADK Kotlin <code>v2.1.0</code> adds native <code>FunctionResponse.parts</code> support for media inside tool replies—and maps those media parts not only to Gemini via <code>google-genai-kotlin</code> <code>2.5.0</code>, but also to the framework’s Claude and OpenAI adapters.</p>
+
+      <h2>2. ML Kit GenAI 1.0.0 On-Device Tool Calling &amp; Cloud Data Polish</h2>
+      <ul>
+        <li><strong>On-Device Android Agents:</strong> The <code>mlkit</code> module now supports on-device tool calling with <strong>ML Kit GenAI 1.0.0</strong> (complete with a runnable example calling device tools from the ML Kit chat sample), letting Android apps keep private device actions local before escalating to cloud Gemini models.</li>
+        <li><strong>Artifact Versioning &amp; BigQuery Batches:</strong> Adds an artifact version-metadata API in <code>core</code>, Google Maps fields on <code>GroundingMetadata</code>, <code>gcsPathPrefix</code> and automatic large-batch splitting in the BigQuery integration, plus per-run trace isolation and hardened error callbacks.</li>
+        <li><strong>Java Reactive Interop:</strong> Adds <code>@SingleResult</code> for single-result <code>Publisher</code> tools and native <code>CompletionStage</code> return types inside <code>@Tool</code> methods.</li>
+      </ul>
+
+      <h2>3. Critical Reliability &amp; Security Fixes in v2.1.0</h2>
+      <ul>
+        <li><strong>Webserver Scope Isolation:</strong> Blocks caller-supplied state from leaking into <code>app:</code> and <code>user:</code> scoped state (matching ADK Java 2.0.0’s fail-closed boundary) and defers <code>/run_sse</code> headers until the first emitted event.</li>
+        <li><strong>Vertex AI &amp; Streaming Integrity:</strong> Strips unsupported part metadata from Vertex AI system instructions, drops thought signatures from a live session’s opening history, preserves one ID per streamed function call without merging distinct calls, delivers the final streamed Gemini chunk right before an error, and closes parallel workflow node tools cleanly.</li>
+        <li><strong>Live Socket &amp; Finish-Task Hygiene:</strong> Reconnects automatically when a live socket drops without a close frame, resets reconnect counters on open, saves turn recordings and interrupted model audio before turn-end, and informs models that <code>finish_task</code> cancels background tool calls.</li>
+      </ul>
+
+      <div class="series-nav">
+        <a href="/series/adk-kotlin-v2-1/part-2-cascadelive-stt-tts-and-live-graph-handoffs.html" class="btn-pill">&larr; Previous: Part 2</a>
+        <a href="/labs/gemini-adk-kotlin-v2-1-studio.html" class="btn-pill">Open ADK Kotlin 2.1 Studio [SIMULATED DEMO] &rarr;</a>
+      </div>
+    </div>
+  </body>
+</html>

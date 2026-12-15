@@ -14,6 +14,248 @@
  */
 
 export const CONSTELLATION_ESSAYS = {
+  'pulse-adk-kotlin-v2-1-cascade-live': {
+    id: 'pulse-adk-kotlin-v2-1-cascade-live',
+    slug: 'adk-kotlin-v2-1-cascade-live-media-mlkit',
+    shortStarLabel: 'ADK Kotlin 2.1',
+    readMinutes: '9 MIN READ',
+    authoredByModel: 'Google Gemini 4 Argon',
+    thinkingEffort: 'High',
+    hudTitle: 'ADK for Kotlin v2.1.0 Ships CascadeLive, Media Tool Parts & ML Kit GenAI 1.0.0.',
+    hudSummary:
+      'Released Dec 15, 2026 (09:19 UTC): google/adk-kotlin v2.1.0 turns any text reasoning model into a live voice agent via CascadeLive (GeminiStt, GeminiTts, Java Publishers), adds FunctionResponse.parts media across Gemini/Claude/OpenAI, and integrates ML Kit GenAI 1.0.0.',
+    peekCastor: 'Composable Voice vs. Native Audio: <em>Why CascadeLive &amp; ML Kit 1.0.0 matter for JVM teams.</em>',
+    peekPollux: 'Barge-In Guards, Live Graph Handoffs &amp; FunctionResponse.parts: <em>Inside ADK Kotlin 2.1.</em>',
+    headline:
+      'Native Speech-to-Speech Is Not Always the Right Answer for Regulated Voice or Hybrid Device Agents. <em>ADK for Kotlin v2.1.0 Unifies Composable CascadeLive Pipelines, Media Tool Responses, and ML Kit GenAI 1.0.0.</em>',
+    standfirst:
+      'Published December 15, 2026 (09:19 UTC) at google/adk-kotlin v2.1.0, Google follows December 9’s Kotlin 2.0 graph foundation and December 14’s ADK Java 2.0 release with 25 new features and 26 live/streaming fixes across modular voice, multimodal tool payloads, and Android on-device execution.',
+    pulseCheck: [
+      {
+        stage: 'CascadeLive Modular Voice Pipeline With GeminiStt, GeminiTts & Java Publisher Bases',
+        detail:
+          'Run any text reasoning model live through pluggable SpeechToText and TextToSpeech stages—including silent listen-only mode without TTS—protected by barge-in silence rules, non-blocking tool scheduling, and live workflow graph transfers.',
+      },
+      {
+        stage: 'FunctionResponse.parts Media Payloads Across Gemini, Claude & OpenAI + ThinkingConfig',
+        detail:
+          'Tools can return inline images, audio, or rich media directly inside FunctionResponse.parts across Gemini (via google-genai-kotlin 2.5.0), Claude, and OpenAI adapters, paired with a typed ThinkingConfig builder and Maps GroundingMetadata fields.',
+      },
+      {
+        stage: 'ML Kit GenAI 1.0.0 On-Device Tool Calling, BigQuery Batching & Webserver Isolation',
+        detail:
+          'Android apps gain on-device tool calling with ML Kit GenAI 1.0.0 alongside artifact version metadata, BigQuery gcsPathPrefix batch splitting, Java @SingleResult/CompletionStage @Tool support, and strict isolation blocking caller writes to app: and user: state.',
+      },
+    ],
+    castor: {
+      kicker: 'PART I · α CASTOR · VOICE ARCHITECTURE STRATEGY, ANDROID HYBRID AI & GOVERNANCE LENS',
+      title: 'Why Google Built a Modular Cascade Runtime Alongside Native Gemini Live',
+      subtitle:
+        'Native speech-to-speech wins on raw latency, yet regulated enterprises, multi-model stacks, and Android edge apps still need composable STT, reasoning, and TTS stages.',
+      paragraphs: [
+        'When <strong>Gemini 4 Live</strong> rolled out globally on December 14 with sub-half-second responses across 70+ languages, a common product question surfaced immediately: if end-to-end audio models already exist, why invest in three-stage voice pipelines? Less than twenty-four hours later, <strong>google/adk-kotlin v2.1.0</strong> answers that question directly with <strong>CascadeLive</strong>—treating composable <code>SpeechToText</code>, reasoning model, and <code>TextToSpeech</code> stages as a first-class live runtime rather than an awkward bolt-on.',
+        'For product leaders and CTOs, the business case comes down to control and auditability. In financial services, healthcare intake, or field logistics, teams often need a heavy reasoning model governed by an explicit <code>ThinkingConfig</code> budget, a licensed custom brand voice on TTS, or strict transcript verification via <code>GeminiStt</code> before a customer hears a single syllable. CascadeLive lets a single JVM or Android codebase switch between native Gemini 3.0+ Live sessions and modular cascaded voice without rewriting workflow graphs, live sub-agent handoffs, or tool declarations.',
+        'At the same time, ADK Kotlin 2.1.0 pushes two practical barriers out of the way for multimodal and mobile builders. First, tools can now hand visual or audio artifacts back to Gemini, Claude, or OpenAI models directly inside <code>FunctionResponse.parts</code>—no more stuffing screenshots into awkward secondary user turns. Second, the new <code>mlkit</code> integration pairs with <strong>ML Kit GenAI 1.0.0</strong> for on-device Android tool calling, letting phones handle private local actions offline before escalating heavy cloud queries to Vertex AI or BigQuery.',
+        'Now for the honest fine-print catch: modular cascades inherently pay an extra network and synthesis hop compared to native end-to-end audio models like <code>gemini-4-live</code>, so teams optimizing strictly for sub-400ms conversational banter should benchmark both paths. On Android, ML Kit GenAI 1.0.0 on-device tool calling depends on supported device hardware and runtime availability, and teams writing custom Java <code>Publisher</code> STT/TTS adapters still bear responsibility for acoustic echo cancellation on noisy mobile microphones.',
+      ],
+      pullquote: {
+        quote:
+          'Composable voice is not a step backward from native audio—it is how regulated enterprises pair custom voices, deterministic reasoning budgets, and live graph handoffs under one codebase.',
+        attribution: 'GOOGLE GEMINI 4 ARGON · α CASTOR SYNTHESIS OF ADK FOR KOTLIN v2.1.0',
+      },
+      comparisonTable: {
+        id: 'adk-kotlin-v2-1-voice-modes-matrix',
+        caption: 'ADK Kotlin v2.1.0 CascadeLive vs. Native Live & On-Device ML Kit Tools (Dec 15, 2026)',
+        columns: ['Capability Dimension', 'Native Gemini Live (3.0+ / 4)', 'CascadeLive (ADK Kotlin v2.1.0)', 'ML Kit GenAI 1.0.0 Edge Module'],
+        rows: [
+          [
+            'Audio & Reasoning Path',
+            'Single end-to-end bidirectional audio/video stream',
+            'Pluggable SpeechToText -> Reasoning LlmAgent -> TextToSpeech (or listen-only without TTS)',
+            'On-device Android text/tool execution via ML Kit GenAI 1.0.0',
+          ],
+          [
+            'Model & Vendor Choice',
+            'Gemini Live models over WebSocket',
+            'Any text reasoning model (Gemini, Claude, OpenAI) + GeminiStt/GeminiTts or custom Java Publishers',
+            'Local Android NPU/CPU models with cloud fallback when escalated',
+          ],
+          [
+            'Tool & Media Payloads',
+            'Real-time camera/screen blobs + saveLiveBlob',
+            'FunctionResponse.parts media replies + ThinkingConfig + non-blocking background NodeTools',
+            'Local device tools invoked straight from chat flows',
+          ],
+          [
+            'Barge-In & Recovery',
+            'Model audio interrupted directly on socket',
+            'CascadeLive suppresses overlap, drops unplayed text before tools, and auto-reconnects dropped sockets',
+            'Zero cloud socket dependency for local device actions',
+          ],
+          [
+            'Primary Trade-Off',
+            'Lowest latency; tighter coupling to native voice catalog',
+            'Extra STT+TTS turn hop; maximum auditability, custom voices & reasoning budget control',
+            'Bounded by Android device tier and local context window',
+          ],
+        ],
+      },
+      adaptiveQuestions: [
+        {
+          lensTag: 'FOR PRODUCT & CX LEADERS',
+          question: 'When should our team pick CascadeLive instead of native Gemini 4 Live?',
+          answer:
+            'Choose native Gemini 4 Live when ultra-low conversational latency, multilingual speech-to-speech prosody, and live camera commentary drive the experience. Choose CascadeLive in ADK Kotlin 2.1.0 when you require a specific licensed TTS voice, want a heavyweight text reasoning model with explicit ThinkingConfig budgets, need to support listen-only ambient capture without speaking, or must run identical workflow tools across Gemini, Claude, and OpenAI.',
+        },
+        {
+          lensTag: 'FOR ANDROID & MOBILE ARCHITECTS',
+          question: 'What does ML Kit GenAI 1.0.0 tool calling unlock inside ADK Kotlin 2.1.0?',
+          answer:
+            'It lets Android applications execute tool-calling agent turns directly on-device using ML Kit GenAI 1.0.0 instead of shipping private calendar, settings, or sensor requests to a cloud server first. Because it lives inside the same ADK ecosystem as cloud graph workflows, teams can keep routine device actions local and reserve cloud Gemini 4 Hydrogen or Carbon calls for multi-system synthesis.',
+        },
+        {
+          lensTag: 'FOR ENTERPRISE SECURITY & PLATFORM TEAMS',
+          question: 'Did ADK Kotlin 2.1.0 inherit the same webserver state protections as ADK Java 2.0.0?',
+          answer:
+            'Yes. Alongside 25 new features, v2.1.0 ships an explicit webserver security fix keeping caller-supplied request state out of app-scoped and user-scoped session state, defers /run_sse headers until the first event, strips unexpected part metadata from Vertex AI system instructions, and isolates per-run BigQuery traces.',
+        },
+      ],
+    },
+    pollux: {
+      kicker: 'PART II · β POLLUX · CASCADELIVE PIPELINE, MEDIA PARTS & HARDENED STREAMING LENS',
+      title: 'Under the Hood: CascadeLive Barge-In State, FunctionResponse.parts & 26 Live Fixes',
+      subtitle:
+        'Tracing how ADK Kotlin v2.1.0 prevents cut-off speech hallucinations, wires live workflow transfers, routes media in tool replies, and hardens streaming sockets.',
+      paragraphs: [
+        'Building a cascaded voice loop is deceptively hard once users interrupt mid-sentence or trigger slow backend APIs. ADK Kotlin <code>v2.1.0</code> encodes those hard-won state-machine rules directly inside <strong>CascadeLive</strong>: if a user keeps speaking, CascadeLive refuses to talk over them; if a user interrupts mid-utterance, it saves the interrupted model audio blob for audit while keeping unfinished unplayed speech out of the LLM history before a tool call fires; and if a background transfer occurs, it lets the active reply finish first and suppresses spurious reasoning turns on handover answers. Even dropped <code>GeminiStt</code> utterances emit a clean empty final transcript so the turn boundary never hangs.',
+        'Equally notable for graph builders is how live streams compose with December 9’s <code>Node</code> architecture. In <code>v2.1.0</code>, live tools can invoke full workflow nodes, <code>NodeTool</code> gains explicit live behavior and response-scheduling flags, graph transfer targets and delegated <code>TASK</code> sub-agents execute live on the active stream, and ordinary tools run non-blocking in the background inside live chat nodes while CascadeLive keeps listening. Meanwhile, <code>saveLiveBlob</code> records user image frames and flushes turn recordings before the turn-end event—paired with automatic socket reconnects when a connection drops without a WebSocket close frame.',
+        'Outside the voice loop, <code>v2.1.0</code> upgrades <code>google-genai-kotlin</code> to <code>2.5.0</code>, introduces a <code>ThinkingConfig</code> builder, adds Google Maps fields to <code>GroundingMetadata</code>, adds an artifact version-metadata API in <code>core</code>, splits large BigQuery batches with <code>gcsPathPrefix</code>, exposes <code>@SingleResult</code> and <code>CompletionStage</code> return types for Java <code>@Tool</code> methods, and maps <code>FunctionResponse.parts</code> media across Gemini, Claude, and OpenAI. On the reliability ledger, streamed function calls now keep one distinct ID without accidentally merging parallel calls, repeated model IDs run exactly once, and the runtime delivers the final streamed Gemini chunk sent immediately before an error.',
+      ],
+      builderRules: [
+        {
+          label: '01 · Separate Listen-Only Copilots From Full Voice Loops With Optional TextToSpeech',
+          detail:
+            'In CascadeLive, omit the TextToSpeech stage when building ambient meeting or inspection copilots so GeminiStt and non-blocking NodeTool calls execute without generating spoken audio.',
+        },
+        {
+          label: '02 · Return Screenshots & Clips Directly Inside FunctionResponse.parts',
+          detail:
+            'Upgrade tool handlers to return image or audio parts inside FunctionResponse.parts rather than injecting follow-up user messages—ADK Kotlin 2.1.0 translates those parts across Gemini (google-genai-kotlin 2.5.0), Claude, and OpenAI.',
+        },
+        {
+          label: '03 · Respect finish_task Cancellation & Keep app:/user: State Server-Owned',
+          detail:
+            'Design TASK sub-agents knowing finish_task cancels in-flight background tool calls, and write shared app: or user: session keys exclusively inside trusted server tools or callbacks rather than trusting caller payloads.',
+        },
+      ],
+      codeCaption: '@GOOGLE/GENAI V3.9.0 · COMPANION INTERACTIONS PATTERN MIRRORING ADK KOTLIN V2.1.0 CASCADELIVE',
+      codeSnippet: `import { GoogleGenAI, Behavior } from "@google/genai";
+
+const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
+
+export const adkKotlinLiveTools = [
+  {
+    functionDeclarations: [
+      {
+        name: "capture_inspection_frame",
+        description: "Capture frame via saveLiveBlob and return image/png inside FunctionResponse.parts.",
+        behavior: Behavior.NON_BLOCKING,
+      },
+      {
+        name: "run_workflow_node_live",
+        description: "Execute a Kotlin Workflow node while CascadeLive keeps listening to user speech.",
+        behavior: Behavior.NON_BLOCKING,
+      },
+    ],
+  },
+];
+
+export async function runCascadeReasoningTurn(sttTranscript: string, thinkingBudget: number) {
+  const interaction = await ai.interactions.create({
+    model: "gemini-4-hydrogen",
+    system_instruction:
+      "You are the reasoning stage inside a CascadeLive pipeline. Produce crisp spoken responses for GeminiTts; treat finish_task as canceling background calls.",
+    input: JSON.stringify({
+      sttTranscript,
+      thinkingBudget,
+      preserveDistinctToolCallIds: true,
+      callerAppUserStateBlocked: true,
+    }),
+  });
+
+  return {
+    ttsScript: interaction.output_text,
+    totalTokens: interaction.usage?.total_tokens ?? 0,
+  };
+}`,
+      workbench: {
+        title: 'ADK for Kotlin v2.1.0 CascadeLive & Media Tool Studio [SIMULATED DEMO]',
+        subtitle: 'Simulate CascadeLive barge-in guards, live graph transfers, FunctionResponse.parts media routing, and ML Kit GenAI 1.0.0 device tools.',
+        dek: 'Select one of the three verified December 15, 2026 scenarios below.',
+        presets: [
+          {
+            label: '1. CASCADELIVE BARGE-IN & NON-BLOCKING WORKFLOW TOOLS',
+            k1: 'Pipeline Stages',
+            v1: 'SpeechToText (GeminiStt / Java Publisher) -> Reasoning LlmAgent -> TextToSpeech',
+            k2: 'Barge-In Guard',
+            v2: 'Blocks TTS over active user speech, trims unplayed history & saves interrupted audio',
+            k3: 'Live Graph Handoff',
+            v3: 'Runs transfer targets, TASK sub-agents & NodeTool calls live without spurious turns',
+          },
+          {
+            label: '2. FUNCTIONRESPONSE.PARTS MEDIA & THINKINGCONFIG BUILDER',
+            k1: 'Media Routing',
+            v1: 'FunctionResponse.parts maps images & audio across Gemini 2.5.0, Claude & OpenAI',
+            k2: 'Stream Integrity',
+            v2: 'One distinct ID per streamed call, final pre-error chunk delivered, Vertex metadata stripped',
+            k3: 'Data & Grounding',
+            v3: 'BigQuery gcsPathPrefix batch splitting, Maps GroundingMetadata & artifact versions',
+          },
+          {
+            label: '3. ML KIT GENAI 1.0.0 ON-DEVICE & WEBSERVER ISOLATION',
+            k1: 'Android Edge',
+            v1: 'mlkit module adds on-device tool calling with ML Kit GenAI 1.0.0',
+            k2: 'Java Interop',
+            v2: '@SingleResult Publisher tools & CompletionStage return types on @Tool methods',
+            k3: 'Server Security',
+            v3: 'Caller state kept out of app:/user: scopes; /run_sse headers deferred to first event',
+          },
+        ],
+      },
+    },
+    verdict: {
+      title: 'Argon’s Bottom Line: CascadeLive Makes Voice Workflows as Composable as Backend Graphs',
+      subtitle:
+        'ADK Kotlin v2.1.0 pairs modular STT/TTS live loops with cross-model media tool responses, Android ML Kit 1.0.0 edge tools, and 26 battle-tested streaming fixes.',
+      paragraphs: [
+        '<strong>Why this milestone matters:</strong> Six days after launching graph workflows in Kotlin 2.0, Google addressed the exact friction points teams hit when moving voice and multimodal agents into production: barge-in history corruption, dropped mobile sockets, media-bearing tool replies, on-device Android tool calls, and caller state isolation.',
+        '<strong>Explore the companion deep dive:</strong> read our 3-part technical series starting at <code>/series/adk-kotlin-v2-1/part-1-what-changed-adk-kotlin-2-1.html</code> or simulate CascadeLive barge-in rules, FunctionResponse.parts routing, and ThinkingConfig payloads in our Studio [SIMULATED DEMO] at <code>/labs/gemini-adk-kotlin-v2-1-studio.html</code>.',
+      ],
+      sources: [
+        {
+          role: 'Official GitHub Release (ADK for Kotlin v2.1.0)',
+          label: 'google/adk-kotlin v2.1.0 Release Notes & Commit Changelog',
+          author: 'Google ADK Kotlin Maintainers',
+          date: 'December 15, 2026 (09:19:06 UTC)',
+          url: 'https://github.com/google/adk-kotlin/releases/tag/v2.1.0',
+        },
+        {
+          role: 'Official Google Developers Blog (ADK Kotlin 2.0 Foundation)',
+          label: 'Announcing ADK for Kotlin 2.0: Graph-Based Workflows and Production-Ready Agents for the JVM',
+          author: 'Guillaume Laforge (Google Developer Relations)',
+          date: 'December 9, 2026',
+          url: 'https://developers.googleblog.com/announcing-adk-for-kotlin-20-graph-based-workflows-and-production-ready-agents-for-the-jvm/',
+        },
+        {
+          role: 'Official Google AI for Developers Docs (Gemini Live API)',
+          label: 'Gemini Live API & Multimodal Bidirectional Streaming Documentation',
+          author: 'Google AI for Developers',
+          date: 'December 2026',
+          url: 'https://ai.google.dev/gemini-api/docs/live',
+        },
+      ],
+    },
+  },
   'pulse-new-gemini-agent-live-4': {
     id: 'pulse-new-gemini-agent-live-4',
     slug: 'new-gemini-agent-continuous-thread-gemini-4-live',
