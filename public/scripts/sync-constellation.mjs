@@ -682,6 +682,7 @@ const SANCTUARY_DIVIDER_HTML = `<div class="celestial-chapter-divider" aria-hidd
  */
 function renderSanctuaryEssayInnerHtml(e, options = { standalone: false }) {
   const isStandalone = Boolean(options.standalone);
+  const headingTag = isStandalone ? 'h1' : 'h2';
 
   const pulseRowsHtml = (e.pulseCheck || [])
     .map(
@@ -816,7 +817,7 @@ function renderSanctuaryEssayInnerHtml(e, options = { standalone: false }) {
               <span>✦ STAR ${e.starIdx} / 08 · <span class="greek">${e.greek}</span> ${e.starNameUpper} · ${e.lyDisplay} LIGHT-YEARS</span>
               <span>ORIGINAL GEMINI ESSAY · ${e.dateUpper} · ${e.readMinutes}</span>
             </div>
-            <h1 class="essay-h1" id="essay-main-title" tabindex="-1" itemprop="headline">${e.headlineHtml}</h1>
+            <${headingTag} class="essay-h1" id="essay-main-title" tabindex="-1" itemprop="headline">${e.headlineHtml}</${headingTag}>
             <p class="essay-standfirst">${e.standfirstHtml}</p>
             <div class="essay-byline-bar">
               <span>WRITTEN FIRST-PERSON BY <strong>${e.authoredByModelUpperHtml}</strong> (EFFORT: <strong>${e.thinkingEffortUpperHtml}</strong>) · PRODUCT DEVELOPMENT &amp; CREATIVE DIRECTION: <strong>NEIL S. WHITE</strong></span>
@@ -2756,14 +2757,23 @@ ${cardsHtml}
 /**
  * Idempotently syncs `/articles/<slug>.html` and `/articles/index.html` into `sitemap.xml` and `feed.xml`.
  */
-function syncSitemapAndAtomFeed(stars) {
+function syncSitemapAndAtomFeed(stars, latestDispatchIsoDate = stars[0].dates.isoDate) {
   if (existsSync(sitemapPath)) {
     let sm = readFileSync(sitemapPath, 'utf8');
+    // Keep homepage & Look J prototype <lastmod> synced to the latest constellation dispatch date
+    sm = sm.replace(
+      /(<loc>https:\/\/geminipulse\.com\/<\/loc>\s*<lastmod>)[^<]+(<\/lastmod>)/,
+      `$1${latestDispatchIsoDate}$2`
+    );
+    sm = sm.replace(
+      /(<loc>https:\/\/geminipulse\.com\/prototypes\/look-j-3d-celestial-navigator\.html<\/loc>\s*<lastmod>)[^<]+(<\/lastmod>)/,
+      `$1${latestDispatchIsoDate}$2`
+    );
     // Remove any previously auto-injected /articles/ or /changelog.html entries so we stay 100% idempotent
     sm = sm.replace(/\s*<url>\s*<loc>https:\/\/geminipulse\.com\/(?:articles\/[^<]+|changelog\.html)<\/loc>[\s\S]*?<\/url>/g, '');
     const articleUrlsXml = [
-      `  <url>\n    <loc>https://geminipulse.com/articles/index.html</loc>\n    <lastmod>${stars[0].dates.isoDate}</lastmod>\n    <changefreq>daily</changefreq>\n    <priority>0.99</priority>\n  </url>`,
-      `  <url>\n    <loc>https://geminipulse.com/changelog.html</loc>\n    <lastmod>${stars[0].dates.isoDate}</lastmod>\n    <changefreq>daily</changefreq>\n    <priority>0.88</priority>\n  </url>`,
+      `  <url>\n    <loc>https://geminipulse.com/articles/index.html</loc>\n    <lastmod>${latestDispatchIsoDate}</lastmod>\n    <changefreq>daily</changefreq>\n    <priority>0.99</priority>\n  </url>`,
+      `  <url>\n    <loc>https://geminipulse.com/changelog.html</loc>\n    <lastmod>${latestDispatchIsoDate}</lastmod>\n    <changefreq>daily</changefreq>\n    <priority>0.88</priority>\n  </url>`,
       ...stars.map(
         (s) =>
           `  <url>\n    <loc>https://geminipulse.com${s.essay.permalinkUrl}</loc>\n    <lastmod>${s.dates.isoDate}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.98</priority>\n  </url>`
@@ -2817,8 +2827,14 @@ export async function syncConstellation() {
   const stars = buildStarObjects(chosenStories, STUDIO_LAB_BLUEPRINTS, CONSTELLATION_ESSAYS);
   const standaloneResources = buildStandaloneSearchResources(stars, PULSE_INTELLIGENCE_FEED, STUDIO_LAB_BLUEPRINTS);
 
+  const latestStar = stars.reduce(
+    (best, s) => (s.dates.isoDate > best.dates.isoDate ? s : best),
+    stars[0]
+  );
+  const latestDispatchIsoDate = latestStar.dates.isoDate;
+
   writeStandaloneArticlePages(stars);
-  syncSitemapAndAtomFeed(stars);
+  syncSitemapAndAtomFeed(stars, latestDispatchIsoDate);
 
   const s0 = stars[0]; // Star 01: α Castor (initial active star)
   const totalLabCount = standaloneResources.length;
@@ -2969,7 +2985,8 @@ ${cpnStepsHtml}
   );
 
   const articleLeadHtml = `        <meta itemprop="author" id="article-author-meta" content="${s0.essay.authorWithEffortAttr}" />
-        <meta itemprop="datePublished" id="article-date-published" content="${s0.hud.isoDate}" />`;
+        <meta itemprop="datePublished" id="article-date-published" content="${latestDispatchIsoDate}" />
+        <meta itemprop="dateModified" id="article-date-modified" content="${latestDispatchIsoDate}" />`;
   html = replaceBetweenMarkers(
     html,
     '<!-- BEGIN_AUTO_ARTICLE_META -->',
@@ -3050,18 +3067,41 @@ ${promptChips.map((c) => `        <button type="button" class="cs-prompt-chip" d
     '@context': 'https://schema.org',
     '@graph': [
       {
+        '@type': 'WebSite',
+        '@id': 'https://geminipulse.com/#website',
+        url: 'https://geminipulse.com/',
+        name: 'GeminiPulse',
+      },
+      {
+        '@type': 'CollectionPage',
+        '@id': 'https://geminipulse.com/#webpage',
+        url: 'https://geminipulse.com/',
+        name: 'GeminiPulse: Google Gemini 4 Benchmarks, Essays & SDK Labs',
+        description:
+          'Explore search-grounded Google Gemini 4 benchmarks, dual-lens essays, SDK code blueprints, and interactive labs written and built by Gemini inside Antigravity.',
+        isPartOf: { '@id': 'https://geminipulse.com/#website' },
+        datePublished: latestDispatchIsoDate,
+        dateModified: latestDispatchIsoDate,
+        mainEntity: { '@id': 'https://geminipulse.com/#featured-dispatch' },
+      },
+      {
         '@type': 'TechArticle',
-        headline: s0.essay.plainHeadline,
-        description: s0.essay.plainStandfirst,
-        datePublished: s0.hud.isoDate,
-        url: `https://geminipulse.com${s0.essay.permalinkUrl}`,
-        author: { '@type': 'Person', name: s0.essay.authorWithEffortPlain },
+        '@id': 'https://geminipulse.com/#featured-dispatch',
+        headline: latestStar.essay.plainHeadline,
+        description: latestStar.essay.plainStandfirst,
+        datePublished: latestDispatchIsoDate,
+        dateModified: latestDispatchIsoDate,
+        url: `https://geminipulse.com${latestStar.essay.permalinkUrl}`,
+        isPartOf: { '@id': 'https://geminipulse.com/#webpage' },
+        author: { '@type': 'Person', name: latestStar.essay.authorWithEffortPlain },
         contributor: { '@type': 'Person', name: 'Neil S. White' },
-        citation: s0.essay.primarySourceUrls,
+        citation: latestStar.essay.primarySourceUrls,
       },
       {
         '@type': 'FAQPage',
-        mainEntity: s0.essay.faqPlain.map((q) => ({
+        '@id': 'https://geminipulse.com/#faq',
+        isPartOf: { '@id': 'https://geminipulse.com/#webpage' },
+        mainEntity: latestStar.essay.faqPlain.map((q) => ({
           '@type': 'Question',
           name: q.question,
           acceptedAnswer: { '@type': 'Answer', text: q.answer },
