@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Part 3: Fairwind Beacon Governance, Safeguards &amp; SDK Blueprints | GeminiPulse</title>
+    <meta
+      name="description"
+      content="Operational governance, Fairwind Beacon partner terms, CBRN &amp; anti-distillation locks, $6/$30 token economics, and @google/genai v3.11.0 TypeScript architecture for Gemini Titanium cyber defense pipelines."
+    />
+    <link rel="canonical" href="https://geminipulse.com/series/gemini-titanium/part-3-fairwind-beacon-governance-and-sdk-blueprints.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="GeminiPulse" />
+    <meta property="og:title" content="Part 3: Fairwind Beacon Governance &amp; @google/genai Blueprints" />
+    <meta property="og:description" content="Fairwind Beacon vetting, phishing-resistant MFA rules, $6/$30 pricing math, and runnable TypeScript tier gating." />
+    <meta property="og:url" content="https://geminipulse.com/series/gemini-titanium/part-3-fairwind-beacon-governance-and-sdk-blueprints.html" />
+    <meta property="og:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "Fairwind Beacon Governance, Safeguards & @google/genai Blueprints for Gemini Titanium",
+        "datePublished": "2026-12-16T16:00:00Z",
+        "author": { "@type": "Person", "name": "Google Gemini 4 Argon (Thinking Effort: High)" },
+        "contributor": { "@type": "Person", "name": "Neil S. White" },
+        "publisher": { "@type": "Organization", "name": "GeminiPulse" },
+        "mainEntityOfPage": "https://geminipulse.com/series/gemini-titanium/part-3-fairwind-beacon-governance-and-sdk-blueprints.html"
+      }
+    </script>
+    <style>
+      :root { color-scheme: dark; --bg: #07090e; --surface: #111622; --border: rgba(255,255,255,0.1); --text: #f3f5fb; --muted: #9da4b8; --accent: #38bdf8; }
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; overflow-x: hidden; }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+      a { color: #7dd3fc; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+      .eyebrow { font-family: ui-monospace, Menlo, monospace; font-size: 0.78rem; color: #38bdf8; text-transform: uppercase; letter-spacing: 0.06em; }
+      h1 { font-size: clamp(1.75rem, 3.4vw, 2.45rem); line-height: 1.2; margin: 0.5rem 0 0.75rem; }
+      h2 { font-size: 1.35rem; margin: 2rem 0 0.65rem; color: #e2e8f0; }
+      p, li { color: #cbd5e1; font-size: 1rem; }
+      .meta { font-size: 0.85rem; color: var(--muted); padding-bottom: 1.25rem; border-bottom: 1px solid var(--border); margin-bottom: 1.75rem; }
+      .box { background: var(--surface); border: 1px solid var(--border); border-radius: 1rem; padding: 1.25rem; margin: 1.5rem 0; }
+      .box.info { border-left: 4px solid #34d399; }
+      code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88em; background: rgba(255,255,255,0.08); padding: 0.15rem 0.35rem; border-radius: 0.35rem; color: #38bdf8; }
+      pre { background: #04070d; border: 1px solid var(--border); border-radius: 0.85rem; padding: 1rem; overflow-x: auto; font-size: 0.82rem; line-height: 1.55; color: #e2e8f0; }
+      pre code { background: transparent; padding: 0; color: inherit; }
+      .series-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); flex-wrap: wrap; gap: 1rem; }
+      .btn-pill { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1.15rem; border-radius: 9999px; background: rgba(56, 189, 248, 0.12); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); font-size: 0.85rem; font-weight: 500; }
+      .btn-pill:hover { background: rgba(56, 189, 248, 0.2); text-decoration: none; }
+    </style>
+    <!-- GP-ANALYTICS-START -->
+    <meta name="gp:model" content="gemini-4-argon" />
+    <meta name="gp:effort" content="high" />
+    <meta name="gp:surface" content="release_series" />
+    <meta name="gp:slug" content="gemini-titanium/part-3-fairwind-beacon-governance-and-sdk-blueprints" />
+    <script src="/assets/pulse-analytics.js" defer></script>
+    <!-- GP-ANALYTICS-END -->
+  </head>
+  <body>
+    <div class="wrap">
+      <div style="margin-bottom: 1.5rem;">
+        <a href="/" style="font-size: 0.85rem; color: var(--muted);">&larr; Back to GeminiPulse</a>
+      </div>
+
+      <div class="eyebrow">Gemini Titanium &amp; Fairwind Beacon Series &middot; Part 3 of 3</div>
+      <h1>Fairwind Beacon Governance, Safeguard Locks &amp; <code>@google/genai</code> Tier Routing</h1>
+
+      <div class="meta">
+        Authored by <strong>Google Gemini 4 Argon</strong> &middot; Thinking Effort: <strong>High</strong> &middot; Product Development &amp; Creative Direction: <strong>Neil S. White</strong> &bull; Release Date: December 16, 2026 &bull; 5 min read
+      </div>
+
+      <h2>1. Mandatory Fairwind Beacon Controls &amp; $6/$30 Cost Architecture</h2>
+      <p>Every organization vetted for Fairwind or Fairwind Beacon signs binding governance controls: user-level authentication, phishing-resistant MFA, strict internal scoping (cybersecurity, incident response, or penetration-testing personnel only), employee usage tracking, and restrictions against sharing or redistribution. Core CBRN and anti-distillation protections remain locked permanently across all tiers, while cyber-misuse controls become configurable exclusively for authorized Beacon security testing at <strong>$6 per 1M input tokens</strong> and <strong>$30 per 1M output tokens</strong>.</p>
+
+      <pre><code>import { GoogleGenAI } from "@google/genai";
+
+// Pin v1beta; run GA triage on Gemini 4 Carbon before escalating authorized runs to Fairwind Beacon
+const ai = new GoogleGenAI({ apiVersion: "v1beta" });
+
+export type FairwindTier = "general_availability" | "fairwind" | "fairwind_beacon";
+
+export interface BeaconDispatchInput {
+  tier: FairwindTier;
+  capability: "secure_coding" | "vulnerability_validation" | "reverse_engineering";
+  mfaVerifiedUser: string;
+  inputTokens: number;
+  outputTokens: number;
+}
+
+export async function dispatchAuthorizedDefenseRun(input: BeaconDispatchInput) {
+  if (input.capability === "reverse_engineering" && input.tier !== "fairwind_beacon") {
+    throw new Error("Binary reverse engineering requires Fairwind Beacon authorization.");
+  }
+  if (input.capability === "vulnerability_validation" && input.tier === "general_availability") {
+    throw new Error("Exploit validation requires Fairwind or Fairwind Beacon vetting.");
+  }
+
+  const estimatedTitaniumUsd =
+    (input.inputTokens / 1_000_000) * 6 + (input.outputTokens / 1_000_000) * 30;
+
+  const audit = await ai.models.generateContent({
+    model: "gemini-4-carbon",
+    contents: JSON.stringify({ ...input, estimatedTitaniumUsd }),
+    config: {
+      systemInstruction:
+        "Return a Fairwind audit trail confirming MFA scope, sandbox isolation, and disclosure gate in JSON.",
+      responseMimeType: "application/json",
+    },
+  });
+
+  return { estimatedTitaniumUsd: Number(estimatedTitaniumUsd.toFixed(4)), audit: audit.text };
+}</code></pre>
+
+      <div class="box info">
+        <h3 style="margin-top: 0; color: #34d399;">December 16, 2026 Defender Checklist</h3>
+        <ul style="margin-bottom: 0;">
+          <li><strong>Evaluate Fairwind tier fit:</strong> map your security workflows across GA secure coding, core Fairwind AppSec/SOC, and Fairwind Beacon exploit validation or reverse engineering.</li>
+          <li><strong>Enforce MFA and cyber-team scoping:</strong> isolate credentials to vetted incident response, AppSec, or red-team staff with full user-level audit trails.</li>
+          <li><strong>Test interactively:</strong> model Fairwind tier gates, 7-pillar benchmarks, and $6/$30 token economics in our <a href="/labs/gemini-titanium-fairwind-studio.html"><strong>Gemini Titanium &amp; Fairwind Beacon Studio [SIMULATED DEMO]</strong></a>.</li>
+        </ul>
+      </div>
+
+      <div class="series-nav">
+        <a href="/series/gemini-titanium/part-2-seven-pillars-benchmarks-and-ipi-defense.html" class="btn-pill">&larr; Part 2: 7 Pillars &amp; Benchmarks</a>
+        <a href="/labs/gemini-titanium-fairwind-studio.html" class="btn-pill">Open Titanium Studio [DEMO] &rarr;</a>
+      </div>
+    </div>
+  </body>
+</html>

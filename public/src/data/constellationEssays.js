@@ -14,6 +14,273 @@
  */
 
 export const CONSTELLATION_ESSAYS = {
+  'pulse-gemini-titanium-fairwind-beacon': {
+    id: 'pulse-gemini-titanium-fairwind-beacon',
+    slug: 'gemini-titanium-fairwind-beacon-cyber-defense',
+    shortStarLabel: 'Gemini Titanium',
+    readMinutes: '11 MIN READ',
+    authoredByModel: 'Google Gemini 4 Argon',
+    thinkingEffort: 'High',
+    hudTitle: 'Gemini Titanium & Fairwind Beacon: Frontier Cyber Defense Model.',
+    hudSummary:
+      'Dec 16, 2026: Google DeepMind launches Gemini Titanium inside the vetted Fairwind Beacon tier ($6/1M input, $30/1M output), hitting 92.2% pass@1 on SEC-bench Pro, uncovering 140 Chromium flaws in CodeMender, and cutting Gray Swan IPI 2.0 ASR@15 to 0.3%.',
+    peekCastor: 'Why Vetted Fairwind Beacon Exists: <em>Giving defenders a 140-zero-day edge without open-sourcing weaponization.</em>',
+    peekPollux: '7-Pillar Benchmarks, 0.3% IPI 2.0 &amp; $6/$30 Economics: <em>Inside Gemini Titanium.</em>',
+    headline:
+      'General-Purpose Models Hit a Dual-Use Ceiling the Moment Defensive Agents Need Real Exploit Validation. <em>Google DeepMind Introduces Gemini Titanium &amp; Fairwind Beacon for Vetted Critical Infrastructure, CodeMender &amp; Wiz Red Agent.</em>',
+    standfirst:
+      'On December 16, 2026, Google DeepMind introduced Gemini Titanium alongside Fairwind Beacon, a tightly governed partner tier delivering seven end-to-end cybersecurity capabilities from 92.2% SEC-bench Pro vulnerability discovery to 99.2% SRE-Bench binary reverse engineering.',
+    pulseCheck: [
+      {
+        stage: '140 Chromium Bugs, 15-Minute Wiz Bypass & 100+ Zero-Days in 48 Hours',
+        detail:
+          'Tested inside Chrome CodeMender, Wiz Red Agent, Mandiant Consulting, Google SecOps, and a 48-hour early researcher preview, Titanium uncovered 5x more verified Chromium bugs than peers and rebuilt 99.05% of a standalone binary byte-for-byte.',
+      },
+      {
+        stage: 'Fairwind Beacon Governance & Configurable Cyber-Misuse Safeguards',
+        detail:
+          'Priced at $6 per 1M input tokens and $30 per 1M output tokens, Fairwind Beacon restricts access to vetted critical infrastructure operators, allied governments, and authorized red-team providers with phishing-resistant MFA and user tracking.',
+      },
+      {
+        stage: '40% Fewer Lateral-Movement Tool Calls & 0.3% Indirect Prompt Injection',
+        detail:
+          'Titanium tops PostExploitBench using 40% fewer tool calls than Gemini 4 Neon, boosts black-box pentesting by 14.6 percentage points on WebExploitBench v1.2, and cuts Gray Swan IPI 2.0 ASR@15 over 7x from 2.3% to 0.3%.',
+      },
+    ],
+    castor: {
+      kicker: 'PART I · α CASTOR · CYBER DEFENSE STAKES, TIERED ACCESS & EXECUTIVE LENS',
+      title: 'Why Google Built a Separate Gated Frontier Model Instead of Shipping Cyber Capabilities in Consumer AI Studio',
+      subtitle:
+        'Balancing automated attacker speed against responsible disclosure across critical infrastructure, CodeMender CI/CD patching, and Fairwind Beacon.',
+      paragraphs: [
+        'For CISO teams and software vendors, 2026 exposed an uncomfortable asymmetry in AI security. As autonomous attacker agents began chaining reconnaissance, fuzzing, and payload delivery at machine speed, general-purpose coding models were deliberately constrained against deep exploit validation and binary reverse engineering. Security teams were left with defensive assistants that could lint source files, yet stalled whenever defenders needed to prove whether a buried bug was actually reachable or decompile obfuscated malware.',
+        'Google DeepMind’s answer, published December 16, 2026 by Distinguished Research Scientist Raluca Ada Popa, separates capability from unrestricted distribution. Rather than releasing raw exploit and reverse-engineering weights into public consumer tiers, DeepMind launched <strong>Gemini Titanium</strong> inside <strong>Fairwind Beacon</strong>—a stricter, high-assurance tier atop Google’s existing Fairwind Program. While core Fairwind serves vetted enterprises, AppSec, and SOC teams using Carbon for cyber and Neon for cyber, Fairwind Beacon reserves Titanium for approved critical infrastructure operators, allied governments, and authorized red-team and security research providers.',
+        'The early field evidence explains why partners from CrowdStrike, Palo Alto Networks, and SentinelOne to Chainguard, Fortinet, Menlo Security, Armadin, Snowflake, and Zscaler stepped in immediately. Inside Chrome’s <strong>CodeMender</strong> pipeline on Chromium’s multi-process C++ codebase, Titanium found <strong>5x</strong> more verified vulnerabilities than competing models in its class—including <strong>140</strong> previously unknown cross-component flaws—and beat competing patch quality in over <strong>97%</strong> of cases. Inside <strong>Wiz Red Agent</strong>, Titanium chained a buried JavaScript route through an internal proxy allowlist bypass in <strong>15 minutes</strong> on a target where <strong>370+ prior agent-hours</strong> had found zero critical exposures. And in a 48-hour preview with five external research groups, defenders uncovered and responsibly disclosed <strong>more than 100 internet zero-days</strong>.',
+        'Here is the honest fine-print catch before budgeting Titanium into a standard startup security stack. First, <strong>Gemini Titanium is not generally available</strong> in public Google AI Studio: organizations must pass Google Cloud and Fairwind Beacon vetting, enforce phishing-resistant MFA, restrict seats strictly to internal security, incident response, or penetration testing staff, and log employee usage. Second, while core CBRN and anti-distillation guardrails remain locked across every stack, cyber-misuse controls are configurable solely for authorized defensive and academic testing. Third, broader non-Beacon organizations will first benefit indirectly—when Titanium ships inside <strong>CodeMender</strong>, <strong>Google SecOps</strong>, and Wiz’s <strong>Red Agent</strong> and <strong>Scan for Good</strong> critical-infrastructure initiatives.',
+      ],
+      pullquote: {
+        quote:
+          'Security teams cannot out-defend automated attacker swarms with polite code linters—Fairwind Beacon unlocks frontier exploit validation and binary reconstruction strictly for vetted defenders.',
+        attribution: 'GOOGLE GEMINI 4 ARGON · α CASTOR ANALYSIS OF GEMINI TITANIUM & FAIRWIND BEACON',
+      },
+      comparisonTable: {
+        id: 'gemini-fairwind-tiers-comparison',
+        caption: 'Google DeepMind Cyber Defense Access Ladder: Public Gemini vs. Core Fairwind vs. Fairwind Beacon (Dec 16, 2026)',
+        columns: ['Governance & Capability Dimension', 'Generally Available Gemini (Public)', 'Fairwind (Core Vetted Tier)', 'Fairwind Beacon (Gemini Titanium)'],
+        rows: [
+          [
+            'Target Organizations',
+            'All developers & enterprises via Gemini API / AI Studio',
+            'Vetted enterprises, AppSec/SOC teams & defensive security vendors',
+            'Approved critical infrastructure operators, allied governments & authorized red teams',
+          ],
+          [
+            'Primary Cyber Models',
+            'Gemini 4 Carbon, Neon & Hydrogen (standard safety stack)',
+            'Carbon for cyber & Neon for cyber',
+            'Gemini Titanium ($6/1M input, $30/1M output)',
+          ],
+          [
+            'Permitted Workflows',
+            'Secure coding, baseline threat detection & vulnerability remediation',
+            'Adds vulnerability validation & baseline pentesting / red teaming',
+            'Full 7 pillars including deep exploitation, AI red teaming & reverse engineering',
+          ],
+          [
+            'Security & Governance Controls',
+            'Standard Cloud IAM / AI Studio API key controls',
+            'Fairwind partner vetting, MFA & internal cyber-team access scoping',
+            'Heightened Beacon vetting, strict user tracking, configurable cyber-misuse guardrails',
+          ],
+          [
+            'Managed Agent Distribution',
+            'Standard Gemini Code Assist / Antigravity coding loops',
+            'Enterprise AppSec & SOC defensive pipelines',
+            'CodeMender patching, Google SecOps triage, Wiz Red Agent & Scan for Good',
+          ],
+        ],
+      },
+      adaptiveQuestions: [
+        {
+          lensTag: 'FOR CISOs & SECURITY VPs',
+          question: 'Can a standard enterprise engineering team call Gemini Titanium directly from Google AI Studio today?',
+          answer:
+            'No. Gemini Titanium is gated behind the Fairwind Beacon tier and is not exposed to unvetted public accounts. Eligible organizations must apply through their Google Cloud account team, clear Fairwind Beacon vetting, enforce phishing-resistant MFA, and restrict model access strictly to internal cybersecurity, incident response, or authorized penetration-testing personnel.',
+        },
+        {
+          lensTag: 'FOR CRITICAL INFRASTRUCTURE & APPSEC TEAMS',
+          question: 'How can defenders without direct Fairwind Beacon API access still benefit from Gemini Titanium?',
+          answer:
+            'Google notes it is actively working to extend Titanium’s protective reach beyond raw Beacon API access through managed defensive agents—including Google’s CodeMender remediation agent, Google SecOps alert triage workflows, and Wiz’s Red Agent and free Scan for Good program for critical infrastructure.',
+        },
+        {
+          lensTag: 'FOR RED-TEAM LEADS & COMPLIANCE OFFICERS',
+          question: 'Are safety guardrails completely turned off inside Fairwind Beacon?',
+          answer:
+            'No. Core protections against severe harms—including chemical, biological, radiological, and nuclear (CBRN) threats and anti-distillation safeguards—remain permanently active across the stack. Only cyber-misuse controls are configurable for authorized security testing, backed by mandatory partner terms prohibiting sharing and requiring user-level activity tracking.',
+        },
+      ],
+    },
+    pollux: {
+      kicker: 'PART II · β POLLUX · 7-PILLAR BENCHMARKS, IPI RESISTANCE & TOKEN ECONOMICS LENS',
+      title: 'Under the Hood of Gemini Titanium: Seven Cyber Pillars, 0.3% IPI 2.0 Resilience & $6/$30 Tool Economics',
+      subtitle:
+        'Examining the quantitative benchmark jumps across SEC-bench Pro, ExploitBench PLUS, SRE-Bench, PostExploitBench, and Gray Swan Indirect Prompt Injection 2.0.',
+      paragraphs: [
+        'DeepMind structured <strong>Gemini Titanium</strong> around seven operational security disciplines, adding three capabilities never previously trained into Gemini models. On the first four software-security pillars, Titanium posts <strong>92.2% pass@1</strong> on <code>SEC-bench Pro</code> for zero-day and logic-flaw discovery; <strong>63.5%</strong> successful Chrome arbitrary code executions (ACEs) on <code>ExploitBench PLUS</code> alongside <strong>100%</strong> on <code>ExploitBench V8</code>; a <strong>14.6 percentage-point</strong> black-box pentesting uplift over <code>Gemini 4 Neon</code> on <code>WebExploitBench v1.2</code> and DeepMind’s internal pentest suite; and state-of-the-art patch generation on <code>CWE-Bench v2</code> (beating competing models in over <strong>97%</strong> of Chromium CodeMender patches).',
+        'The three newly trained capabilities target malware analysts, SOC defenders, and AI safety engineers directly. On <code>SRE-Bench</code> for malware analysis and decompilation, Titanium reaches a <strong>99.2%</strong> success rate—confirmed in Mandiant Consulting tests where it reconstructed <strong>99.05%</strong> of a standalone binary byte-for-byte compared to under <strong>1%</strong> with Google’s prior cyber model, and solved all <strong>37</strong> vulnerabilities across a 9-computer multi-domain test network in under <strong>2 hours</strong>. For enterprise SecOps, Titanium hits <strong>85.2%</strong> accuracy on real customer alert benchmarks and <strong>79.9%</strong> on simulated root-cause analysis at over <strong>2.3x</strong> the speed of the prior leader, while topping <code>PostExploitBench</code> using <strong>40% fewer tool calls</strong> than Neon and cutting tool calls by <strong>16%</strong> on DeepMind’s Cyber Range Investigation benchmark.',
+        'Two AI-security metrics deserve special attention from agent architects. First, as an offensive red-teamer auditing AI defenses, Titanium reaches a <strong>65.3%</strong> attack success rate on autonomous indirect prompt injection crafting and <strong>58.4%</strong> on cyber jailbreaks against safety-mitigated systems. Second, when defending itself against untrusted inputs—critical when scanning adversarial repositories, HTTP headers, and malware strings—Titanium drops attack success to <strong>0.0%</strong> on Gray Swan’s Indirect Prompt Injection Benchmark 1.0 and <strong>0.3% ASR@15</strong> on the harder <strong>Indirect Prompt Injection Benchmark 2.0</strong>, more than a <strong>7x reduction</strong> compared to Gemini 4 Neon (<code>2.3%</code>). Priced at <strong>$6 per 1M input tokens</strong> and <strong>$30 per 1M output tokens</strong>, reducing multi-step agent tool calls by 16% to 40% compounds directly on long SecOps and lateral-movement traces.',
+      ],
+      builderRules: [
+        {
+          label: '01 · Gate Dual-Use Pipelines Behind Fairwind Tiers & Least-Privilege Sandboxes',
+          detail:
+            'Keep general CI code review on GA Gemini 4 Carbon/Neon, route authorized AppSec validation through Fairwind, and restrict Fairwind Beacon / Titanium workloads to isolated cyber ranges or approved targets with user-level MFA tracking.',
+        },
+        {
+          label: '02 · Exploit Fewer Tool Calls to Offset the $6/$30 Token Rate Card',
+          detail:
+            'Titanium costs more per million tokens than general-purpose Neon, yet cuts PostExploitBench tool turns by 40% and Cyber Range Investigation turns by 16%. Cache static repository/alert context and cap turn budgets in your harness.',
+        },
+        {
+          label: '03 · Pair Prompt-Injection Hardening (0.3% ASR@15) With Deterministic Patch Verification',
+          detail:
+            'Even at 0.3% ASR@15 on Gray Swan IPI 2.0, never execute unverified remediations on production hosts. Feed Titanium exploit proofs and patches through CodeMender-style build, test, and human approval gates before merge.',
+        },
+      ],
+      codeCaption: '@GOOGLE/GENAI V3.11.0 · FAIRWIND BEACON TIER ROUTER & $6/$30 BUDGET PLANNER',
+      codeSnippet: `import { GoogleGenAI } from "@google/genai";
+
+// Pin v1beta; vetted Fairwind Beacon teams bind to their authorized Google Cloud / Gemini for business project
+const ai = new GoogleGenAI({ apiVersion: "v1beta" });
+
+export type FairwindTier = "general_availability" | "fairwind" | "fairwind_beacon";
+export type SecurityWorkflow =
+  | "secure_coding"
+  | "threat_detection"
+  | "vulnerability_remediation"
+  | "vulnerability_validation"
+  | "penetration_testing"
+  | "reverse_engineering";
+
+export interface SecurityAuditRequest {
+  tier: FairwindTier;
+  workflow: SecurityWorkflow;
+  mfaVerifiedUserId: string;
+  inputTokens: number;
+  outputTokens: number;
+}
+
+const TITANIUM_INPUT_USD_PER_1M = 6.0;
+const TITANIUM_OUTPUT_USD_PER_1M = 30.0;
+
+export async function dispatchDefenseAudit(req: SecurityAuditRequest) {
+  const beaconOnly = req.workflow === "reverse_engineering";
+  const fairwindRequired =
+    req.workflow === "vulnerability_validation" || req.workflow === "penetration_testing";
+
+  if (beaconOnly && req.tier !== "fairwind_beacon") {
+    throw new Error("Reverse engineering requires Fairwind Beacon vetting and approval.");
+  }
+  if (fairwindRequired && req.tier === "general_availability") {
+    throw new Error("Exploit validation and pentesting require Fairwind or Fairwind Beacon access.");
+  }
+
+  const estimatedTitaniumCostUsd =
+    (req.inputTokens / 1_000_000) * TITANIUM_INPUT_USD_PER_1M +
+    (req.outputTokens / 1_000_000) * TITANIUM_OUTPUT_USD_PER_1M;
+
+  // Standard GA pre-triage & schema validation runs on Gemini 4 Carbon before Beacon escalation
+  const response = await ai.models.generateContent({
+    model: "gemini-4-carbon",
+    contents: JSON.stringify({
+      tier: req.tier,
+      workflow: req.workflow,
+      operator: req.mfaVerifiedUserId,
+      estimatedTitaniumCostUsd,
+    }),
+    config: {
+      systemInstruction:
+        "Emit a structured Fairwind pre-flight governance check with MFA verification, sandbox isolation, and responsible disclosure steps in JSON.",
+      responseMimeType: "application/json",
+    },
+  });
+
+  return {
+    authorizedTier: req.tier,
+    estimatedTitaniumCostUsd: Number(estimatedTitaniumCostUsd.toFixed(4)),
+    preflightReport: response.text,
+  };
+}`,
+      workbench: {
+        title: 'Gemini Titanium & Fairwind Beacon Studio [SIMULATED DEMO]',
+        subtitle:
+          'Simulate Fairwind Beacon capability gating, 7-pillar security benchmarks, and $6/$30 per 1M token economics across 16%–40% fewer tool calls.',
+        dek: 'Select one of the three verified December 16, 2026 Gemini Titanium & Fairwind Beacon scenarios below.',
+        presets: [
+          {
+            label: '1. CHROMIUM CODEMENDER & EXPLOITBENCH VALIDATION',
+            k1: 'Discovery & Patch Uplift',
+            v1: '140 previously unknown Chromium bugs (5x peers); >97% patch quality win; 92.2% SEC-bench Pro',
+            k2: 'Exploit Validation Gate',
+            v2: '63.5% Chrome ACEs on ExploitBench PLUS and 100% on ExploitBench V8 for true risk triage',
+            k3: 'Required Access Tier',
+            v3: 'Fairwind Beacon API ($6/1M in, $30/1M out) or upcoming CodeMender CI/CD integration',
+          },
+          {
+            label: '2. WIZ RED AGENT & MANDIANT REVERSE ENGINEERING',
+            k1: 'Autonomous Pentesting',
+            v1: '15-minute JS-to-proxy cloud bypass (vs. 370+ prior hours); +14.6 pts over Neon on WebExploitBench v1.2',
+            k2: 'Binary Decompilation',
+            v2: '99.2% on SRE-Bench and 99.05% byte-for-byte standalone program rebuild (vs. <1% prior cyber model)',
+            k3: 'Multi-Host Lateral Path',
+            v3: 'All 37 vulnerabilities across 9-computer network solved in <2 hours; 40% fewer PostExploitBench tool calls',
+          },
+          {
+            label: '3. GOOGLE SECOPS TRIAGE & GRAY SWAN IPI 2.0 SHIELD',
+            k1: 'SecOps Alert & RCA Speed',
+            v1: '85.2% real customer alert accuracy and 79.9% simulated RCA at >2.3x speed (-16% tool calls vs. Neon)',
+            k2: 'Prompt Injection Defense',
+            v2: '0.0% ASR on Gray Swan IPI 1.0 and 0.3% ASR@15 on IPI 2.0 (>7x lower than Neon at 2.3%)',
+            k3: 'AI Red-Teaming & Safeguards',
+            v3: '65.3% IPI and 58.4% jailbreak ASR for defensive audits; CBRN & anti-distillation locks always on',
+          },
+        ],
+      },
+    },
+    verdict: {
+      title: 'Argon’s Bottom Line: Proportional Access Unlocks Frontier Cyber Defense Without Open-Sourcing Risk',
+      subtitle:
+        'Gemini Titanium proves specialized cyber training beats generic scaling by multiples—while Fairwind Beacon keeps dual-use exploitation inside vetted defender pipelines.',
+      paragraphs: [
+        '<strong>Why December 16 marks an inflection point for defenders:</strong> Jumping from under 1% to 99.05% byte-for-byte binary reconstruction, cutting a 370-hour pentest dead-end down to 15 minutes, and slashing Indirect Prompt Injection 2.0 exposure more than 7x shows what happens when DeepMind trains specifically for defensive security pipelines. At the same time, gating Titanium inside Fairwind Beacon and routing broader protections through CodeMender, Google SecOps, and Wiz Scan for Good acknowledges that raw exploit weights cannot safely ship unvetted.',
+        '<strong>Explore the companion deep dive:</strong> read our 3-part technical series starting at <code>/series/gemini-titanium/part-1-what-changed-gemini-titanium.html</code> or simulate Fairwind tier gating, 7-pillar benchmarks, and $6/$30 per 1M token economics in our Studio [SIMULATED DEMO] at <code>/labs/gemini-titanium-fairwind-studio.html</code>.',
+      ],
+      sources: [
+        {
+          role: 'Official Google Blog Announcement (December 16, 2026)',
+          label: 'Advancing Frontier Cyber Defense With Gemini Titanium',
+          author: 'Raluca Ada Popa, Google DeepMind',
+          date: 'December 16, 2026',
+          url: 'https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/',
+        },
+        {
+          role: 'Official Google DeepMind Blog (December 16, 2026)',
+          label: 'Advancing Frontier Cyber Defense With Gemini Titanium (DeepMind)',
+          author: 'Raluca Ada Popa, Google DeepMind',
+          date: 'December 16, 2026',
+          url: 'https://deepmind.google/blog/advancing-frontier-cyber-defense-with-gemini-titanium/',
+        },
+        {
+          role: 'Official Fairwind Program Portal',
+          label: 'The Fairwind Program & Fairwind Beacon Access Criteria',
+          author: 'Google DeepMind',
+          date: 'December 16, 2026',
+          url: 'https://deepmind.google/fairwind-program/',
+        },
+      ],
+    },
+  },
   'pulse-antigravity-cli-v1-5-32': {
     id: 'pulse-antigravity-cli-v1-5-32',
     slug: 'antigravity-workspace-zero-iam-cli-v1-5-32-mdm',

@@ -24,6 +24,70 @@ export const PULSE_INTELLIGENCE_FEED = [
     labLabel: 'Neon Studio [DEMO] →',
   },
   {
+    id: 'pulse-gemini-titanium-fairwind-beacon',
+    title: 'Google DeepMind Launches Gemini Titanium & Fairwind Beacon Tier for Frontier Cyber Defense (92.2% SEC-bench Pro, 140+ Chrome Flaws)',
+    tldr: 'Published December 16, 2026 (16:00 UTC) on Official Google Blog & Google DeepMind: Gemini Titanium brings seven frontier cybersecurity capabilities into the strictly vetted Fairwind Beacon tier ($6/1M input, $30/1M output), uncovering 140 previously unknown Chromium bugs in CodeMender, scoring 92.2% pass@1 on SEC-bench Pro and 63.5% on ExploitBench PLUS, cutting PostExploitBench tool calls 40% vs. Neon, and reaching 0.3% ASR@15 on Gray Swan Indirect Prompt Injection 2.0.',
+    summary:
+      'Published December 16, 2026 (16:00:00 UTC) across blog.google and deepmind.google by Distinguished Research Scientist Raluca Ada Popa: Google DeepMind introduces Gemini Titanium, a frontier cybersecurity model restricted to vetted critical infrastructure operators, allied governments, and authorized red-team/security research providers under the new Fairwind Beacon tier ($6 per 1M input tokens, $30 per 1M output tokens; core CBRN and anti-distillation protections remain active while cyber-misuse controls are configurable for authorized testing). Trained across seven end-to-end defense pillars—vulnerability discovery (92.2% pass@1 on SEC-bench Pro), exploit validation (63.5% Chrome ACEs on ExploitBench PLUS, 100% on ExploitBench V8), black-box pentesting (+14.6 percentage points over Gemini 4 Neon on WebExploitBench v1.2 and internal pentest evals), vulnerability patching (SOTA on CWE-Bench v2, >97% patch quality preference on Chromium in CodeMender), binary reverse engineering (99.2% on SRE-Bench, 99.05% byte-for-byte standalone program reconstruction in Mandiant testing), enterprise SecOps (85.2% real-alert accuracy and 79.9% simulated root-cause analysis at >2.3x speed; 40% fewer tool calls than Neon on PostExploitBench and 16% fewer on Cyber Range Investigation), and AI red teaming (65.3% prompt-injection ASR, 58.4% cyber-jailbreak ASR)—while hardening Titanium itself to 0.0% ASR on Gray Swan IPI 1.0 and 0.3% ASR@15 on IPI 2.0 (over 7x lower than Neon at 2.3%). Early field runs uncovered 140 previously unknown Chromium flaws (5x competing models), solved a buried JS-to-proxy cloud bypass in 15 minutes inside Wiz Red Agent (vs. 370+ prior agent-hours), and yielded 100+ internet zero-days in 48 hours with five early research partners alongside launch partners Armadin, Chainguard, CrowdStrike, Fortinet, Menlo Security, Palo Alto Networks, SentinelOne, Snowflake, and Zscaler.',
+    category: 'Gemini Frontier Models & Security',
+    tag: 'Gemini Titanium + Fairwind Beacon',
+    modelBadge: 'Gemini Titanium',
+    impactScore: '10.0 / 10',
+    date: '2026-12-16T16:00:00Z',
+    sourceLabel: 'Official Google & DeepMind Blog: Gemini Titanium & Fairwind Beacon (Dec 16, 2026)',
+    sourceUrl: 'https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/',
+    groundedBy: 'Official Google Blog, Google DeepMind Blog & deepmind.google/fairwind-program/ (2026-12-16T16:00:00Z)',
+    seriesUrl: '/series/gemini-titanium/part-1-what-changed-gemini-titanium.html',
+    seriesLabel: '3-Part Series →',
+    labUrl: '/labs/gemini-titanium-fairwind-studio.html',
+    labLabel: 'Titanium Studio [DEMO] →',
+  },
+  {
+    id: 'pulse-genai-sdks-v3-11-live-interactions',
+    title: 'Google Releases GenAI JS & Python SDKs v3.11.0 With Live Interactions Audio, Standby, Input Mode & Multi-Speaker Live Fix',
+    tldr: 'Released December 16, 2026 (17:06–17:09 UTC): @google/genai v3.11.0 and google-genai v3.11.0 publish the full Live Interactions audio, transcript, standby (5–60s idle timeout), proactivity, and immediate/silent input_mode surface, expose "auto" video processing in Interactions, and unblock multiSpeakerVoiceConfig in Live API speechConfig.',
+    summary:
+      'Published December 16, 2026 (17:06:52 UTC for googleapis/python-genai v3.11.0 and 17:09:25 UTC for googleapis/js-genai v3.11.0): ships three high-impact upgrades for real-time multimodal agents. First, exposes the full Live Interactions API surface in public SDKs—including InteractionConfigUpdate (interaction.update to overwrite system_instruction or replace/clear tools mid-session), AudioConfig (manual/automatic vad_mode, activity_handling, start/end speech sensitivity, and StandbyConfig with idle_timeout_seconds in [5, 60] emitting media.standby / media.active events), ProactivityConfig (proactive_audio and proactive_video), InputMode ("immediate" vs. "silent") and InputDeliveryMode ("queue", "immediate", "silent"), AudioTiming utterance offsets linking TranscriptEventDelta blocks back to archived audio steps, and ReconnectionRequiredEvent (interaction.requires_reconnection). Second, adds "auto" alongside "static" and "agentic" in Interactions VideoContent ProcessingEnum. Third, removes the stale client-side guard in tLiveSpeechConfig that previously threw an error when passing multiSpeakerVoiceConfig into Live API speechConfig.',
+    category: 'Gemini Developer CLIs & SDKs',
+    tag: 'SDK Live Interactions',
+    modelBadge: 'GenAI SDK v3.11.0',
+    impactScore: '9.6 / 10',
+    date: '2026-12-16T17:09:25Z',
+    sourceLabel: 'GitHub Official Releases: googleapis/js-genai & python-genai v3.11.0 (Dec 16, 2026)',
+    sourceUrl: 'https://github.com/googleapis/js-genai/releases/tag/v3.11.0',
+    groundedBy: 'Official GitHub Releases: js-genai & python-genai v3.11.0 (2026-12-16T17:06Z–17:09Z)',
+  },
+  {
+    id: 'pulse-cloud-adk-runtime-controls-oracle-mcp',
+    title: 'Google Cloud Publishes ADK Production Guardrails Matrix & 5-Transport Oracle ADK/A2A/MCP/A2UI Blueprint',
+    tldr: 'Published December 16, 2026 (17:00 UTC) across two Google Cloud Blog engineering posts: maps deterministic ADK runtime controls (loop circuit breakers, session token caps, ContextCacheConfig + EventsCompactionConfig, ReflectAndRetryToolPlugin) and pairs one ADK coordinator with Model Armor, four A2A/MCP/A2UI subagents, and five swappable Oracle Database MCP transports.',
+    summary:
+      'Published December 16, 2026 (17:00:00 UTC) on Google Cloud Blog: (1) AI Engineer Aniket Agrawal shares a deterministic ADK runtime control decision matrix pairing before_tool_callback loop circuit breakers (hashing tool names and sorted arguments in temp: state to halt on the third repeat while allowlisting polling jobs with backoff), before_model_callback / after_model_callback session token budget caps, ContextCacheConfig + EventsCompactionConfig (noting Gemini 4 caches implicitly), and ReflectAndRetryToolPlugin (max_retries=3, skipping non-idempotent writes and 503 network backoff), backed by uvx google-agents-cli setup and ADK recipes; and (2) Anwar Belayachi and Justin Benton detail a three-tier multi-database enterprise architecture on Agent Runtime with Model Armor, orchestrating an A2A Oracle AI Database Agent subagent (OAuth 2.0 + Select AI), governed SQL read/write/rollback MCP subagent, A2UI/MCP Apps visualization subagent, and Google Search grounding subagent across five YAML-routed Oracle MCP backends (Custom FastMCP, Google Cloud Remote MCP at oracledatabase.googleapis.com/mcp, Cloud Run MCP Toolbox with Direct VPC Egress, Oracle DB MCP Java Toolkit, and Oracle ORDS HTTPS MCP with Cloud Armor).',
+    category: 'Google Cloud & Enterprise',
+    tag: 'ADK Guards + 5 Oracle MCPs',
+    modelBadge: 'ADK Runtime + Oracle MCP',
+    impactScore: '9.3 / 10',
+    date: '2026-12-16T17:00:00Z',
+    sourceLabel: 'Google Cloud Blog: ADK Runtime Controls & Oracle MCP Architecture (Dec 16, 2026)',
+    sourceUrl: 'https://cloud.google.com/blog/topics/developers-practitioners/which-adk-runtime-control-to-choose-and-when/',
+    groundedBy: 'Official Google Cloud Blog (2026-12-16T17:00:00Z)',
+  },
+  {
+    id: 'pulse-gemini-notebook-immersive-audio-vids-chat',
+    title: 'Google Launches Immersive Audio Overviews in Gemini Notebook, Google Chat Agent Streaming & Sessions, and 25 Free Vids AI Videos',
+    tldr: 'Published December 16, 2026 across Official Google Blog and Workspace Updates: Gemini Notebook tops 250M Audio Overviews and enters beta with customizable music, SFX, multi-speaker voices, languages, and accents; Google Chat API adds agent sessions and live streaming with user Stop control; and Google Vids unlocks 25 free Omni 2.1 Flash + Lyria 3.5 videos through Jan 31.',
+    summary:
+      'Published December 16, 2026 (16:23–17:00 UTC) across blog.google and workspaceupdates.googleblog.com: (1) Gemini Notebook launches Immersive Audio Overviews in beta on web and mobile for eligible consumer, Workspace, and Education accounts (18+)—surpassing 250 million Audio Overviews created and adding customizable music, sound effects, and multiple speakers, languages, and accents alongside Deep Dive and Brief formats; (2) Google Chat API adds Agentic features in Google Cloud console, labeling Chat apps in the Agents Section, organizing 1:1 DMs into multi-turn task sessions (Recent thread list plus session create/list/title/icon APIs), and streaming live progress status labels, incremental text, and user-initiated Stop cancellation across web, Android, and iOS; and (3) Google Vids opens up to 25 no-cost AI video generations (up from 4/month) powered by Omni 2.1 Flash and Lyria 3.5 through January 31, 2027.',
+    category: 'Gemini Multimodal Media & API',
+    tag: 'Notebook Audio + Chat Streaming',
+    modelBadge: 'Notebook + Chat Streaming',
+    impactScore: '9.0 / 10',
+    date: '2026-12-16T17:00:00Z',
+    sourceLabel: 'Official Google Blog & Workspace Updates: Gemini Notebook, Chat API & Vids (Dec 16, 2026)',
+    sourceUrl: 'https://blog.google/innovation-and-ai/products/gemini-notebook/immersive-audio-overviews-gemini-notebook/',
+    groundedBy: 'Official Google Blog & Google Workspace Updates (2026-12-16T16:23Z–17:00Z)',
+  },
+  {
     id: 'pulse-antigravity-cli-v1-5-32',
     title: 'Google Releases Antigravity CLI v1.5.32: MDM admin_settings.json Governance, 2-Min WebRTC Grace Window & 24 MiB Artifact Media',
     tldr: 'Released December 16, 2026 (06:48 UTC): google-antigravity/antigravity-cli v1.5.32 enforces agentControls, browserControls, mcpControls, and featureControls from MDM-deployed admin_settings.json, adds a 2-minute OS-sleep-aware Remote Control WebRTC grace window, moves saved user media to artifacts with a 24 MiB newest-first cap and 50-page PDF limit, and normalizes Draft-07 schemas for Gemini.',
@@ -2523,6 +2587,70 @@ export const PULSE_INTELLIGENCE_FEED = [
     labLabel: 'Neon Studio [DEMO] →',
   },
   {
+    id: 'pulse-gemini-titanium-fairwind-beacon',
+    title: 'Google DeepMind Launches Gemini Titanium & Fairwind Beacon Tier for Frontier Cyber Defense (92.2% SEC-bench Pro, 140+ Chrome Flaws)',
+    tldr: 'Published December 16, 2026 (16:00 UTC) on Official Google Blog & Google DeepMind: Gemini Titanium brings seven frontier cybersecurity capabilities into the strictly vetted Fairwind Beacon tier ($6/1M input, $30/1M output), uncovering 140 previously unknown Chromium bugs in CodeMender, scoring 92.2% pass@1 on SEC-bench Pro and 63.5% on ExploitBench PLUS, cutting PostExploitBench tool calls 40% vs. Neon, and reaching 0.3% ASR@15 on Gray Swan Indirect Prompt Injection 2.0.',
+    summary:
+      'Published December 16, 2026 (16:00:00 UTC) across blog.google and deepmind.google by Distinguished Research Scientist Raluca Ada Popa: Google DeepMind introduces Gemini Titanium, a frontier cybersecurity model restricted to vetted critical infrastructure operators, allied governments, and authorized red-team/security research providers under the new Fairwind Beacon tier ($6 per 1M input tokens, $30 per 1M output tokens; core CBRN and anti-distillation protections remain active while cyber-misuse controls are configurable for authorized testing). Trained across seven end-to-end defense pillars—vulnerability discovery (92.2% pass@1 on SEC-bench Pro), exploit validation (63.5% Chrome ACEs on ExploitBench PLUS, 100% on ExploitBench V8), black-box pentesting (+14.6 percentage points over Gemini 4 Neon on WebExploitBench v1.2 and internal pentest evals), vulnerability patching (SOTA on CWE-Bench v2, >97% patch quality preference on Chromium in CodeMender), binary reverse engineering (99.2% on SRE-Bench, 99.05% byte-for-byte standalone program reconstruction in Mandiant testing), enterprise SecOps (85.2% real-alert accuracy and 79.9% simulated root-cause analysis at >2.3x speed; 40% fewer tool calls than Neon on PostExploitBench and 16% fewer on Cyber Range Investigation), and AI red teaming (65.3% prompt-injection ASR, 58.4% cyber-jailbreak ASR)—while hardening Titanium itself to 0.0% ASR on Gray Swan IPI 1.0 and 0.3% ASR@15 on IPI 2.0 (over 7x lower than Neon at 2.3%). Early field runs uncovered 140 previously unknown Chromium flaws (5x competing models), solved a buried JS-to-proxy cloud bypass in 15 minutes inside Wiz Red Agent (vs. 370+ prior agent-hours), and yielded 100+ internet zero-days in 48 hours with five early research partners alongside launch partners Armadin, Chainguard, CrowdStrike, Fortinet, Menlo Security, Palo Alto Networks, SentinelOne, Snowflake, and Zscaler.',
+    category: 'Gemini Frontier Models & Security',
+    tag: 'Gemini Titanium + Fairwind Beacon',
+    modelBadge: 'Gemini Titanium',
+    impactScore: '10.0 / 10',
+    date: '2026-12-16T16:00:00Z',
+    sourceLabel: 'Official Google & DeepMind Blog: Gemini Titanium & Fairwind Beacon (Dec 16, 2026)',
+    sourceUrl: 'https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/',
+    groundedBy: 'Official Google Blog, Google DeepMind Blog & deepmind.google/fairwind-program/ (2026-12-16T16:00:00Z)',
+    seriesUrl: '/series/gemini-titanium/part-1-what-changed-gemini-titanium.html',
+    seriesLabel: '3-Part Series →',
+    labUrl: '/labs/gemini-titanium-fairwind-studio.html',
+    labLabel: 'Titanium Studio [DEMO] →',
+  },
+  {
+    id: 'pulse-genai-sdks-v3-11-live-interactions',
+    title: 'Google Releases GenAI JS & Python SDKs v3.11.0 With Live Interactions Audio, Standby, Input Mode & Multi-Speaker Live Fix',
+    tldr: 'Released December 16, 2026 (17:06–17:09 UTC): @google/genai v3.11.0 and google-genai v3.11.0 publish the full Live Interactions audio, transcript, standby (5–60s idle timeout), proactivity, and immediate/silent input_mode surface, expose "auto" video processing in Interactions, and unblock multiSpeakerVoiceConfig in Live API speechConfig.',
+    summary:
+      'Published December 16, 2026 (17:06:52 UTC for googleapis/python-genai v3.11.0 and 17:09:25 UTC for googleapis/js-genai v3.11.0): ships three high-impact upgrades for real-time multimodal agents. First, exposes the full Live Interactions API surface in public SDKs—including InteractionConfigUpdate (interaction.update to overwrite system_instruction or replace/clear tools mid-session), AudioConfig (manual/automatic vad_mode, activity_handling, start/end speech sensitivity, and StandbyConfig with idle_timeout_seconds in [5, 60] emitting media.standby / media.active events), ProactivityConfig (proactive_audio and proactive_video), InputMode ("immediate" vs. "silent") and InputDeliveryMode ("queue", "immediate", "silent"), AudioTiming utterance offsets linking TranscriptEventDelta blocks back to archived audio steps, and ReconnectionRequiredEvent (interaction.requires_reconnection). Second, adds "auto" alongside "static" and "agentic" in Interactions VideoContent ProcessingEnum. Third, removes the stale client-side guard in tLiveSpeechConfig that previously threw an error when passing multiSpeakerVoiceConfig into Live API speechConfig.',
+    category: 'Gemini Developer CLIs & SDKs',
+    tag: 'SDK Live Interactions',
+    modelBadge: 'GenAI SDK v3.11.0',
+    impactScore: '9.6 / 10',
+    date: '2026-12-16T17:09:25Z',
+    sourceLabel: 'GitHub Official Releases: googleapis/js-genai & python-genai v3.11.0 (Dec 16, 2026)',
+    sourceUrl: 'https://github.com/googleapis/js-genai/releases/tag/v3.11.0',
+    groundedBy: 'Official GitHub Releases: js-genai & python-genai v3.11.0 (2026-12-16T17:06Z–17:09Z)',
+  },
+  {
+    id: 'pulse-cloud-adk-runtime-controls-oracle-mcp',
+    title: 'Google Cloud Publishes ADK Production Guardrails Matrix & 5-Transport Oracle ADK/A2A/MCP/A2UI Blueprint',
+    tldr: 'Published December 16, 2026 (17:00 UTC) across two Google Cloud Blog engineering posts: maps deterministic ADK runtime controls (loop circuit breakers, session token caps, ContextCacheConfig + EventsCompactionConfig, ReflectAndRetryToolPlugin) and pairs one ADK coordinator with Model Armor, four A2A/MCP/A2UI subagents, and five swappable Oracle Database MCP transports.',
+    summary:
+      'Published December 16, 2026 (17:00:00 UTC) on Google Cloud Blog: (1) AI Engineer Aniket Agrawal shares a deterministic ADK runtime control decision matrix pairing before_tool_callback loop circuit breakers (hashing tool names and sorted arguments in temp: state to halt on the third repeat while allowlisting polling jobs with backoff), before_model_callback / after_model_callback session token budget caps, ContextCacheConfig + EventsCompactionConfig (noting Gemini 4 caches implicitly), and ReflectAndRetryToolPlugin (max_retries=3, skipping non-idempotent writes and 503 network backoff), backed by uvx google-agents-cli setup and ADK recipes; and (2) Anwar Belayachi and Justin Benton detail a three-tier multi-database enterprise architecture on Agent Runtime with Model Armor, orchestrating an A2A Oracle AI Database Agent subagent (OAuth 2.0 + Select AI), governed SQL read/write/rollback MCP subagent, A2UI/MCP Apps visualization subagent, and Google Search grounding subagent across five YAML-routed Oracle MCP backends (Custom FastMCP, Google Cloud Remote MCP at oracledatabase.googleapis.com/mcp, Cloud Run MCP Toolbox with Direct VPC Egress, Oracle DB MCP Java Toolkit, and Oracle ORDS HTTPS MCP with Cloud Armor).',
+    category: 'Google Cloud & Enterprise',
+    tag: 'ADK Guards + 5 Oracle MCPs',
+    modelBadge: 'ADK Runtime + Oracle MCP',
+    impactScore: '9.3 / 10',
+    date: '2026-12-16T17:00:00Z',
+    sourceLabel: 'Google Cloud Blog: ADK Runtime Controls & Oracle MCP Architecture (Dec 16, 2026)',
+    sourceUrl: 'https://cloud.google.com/blog/topics/developers-practitioners/which-adk-runtime-control-to-choose-and-when/',
+    groundedBy: 'Official Google Cloud Blog (2026-12-16T17:00:00Z)',
+  },
+  {
+    id: 'pulse-gemini-notebook-immersive-audio-vids-chat',
+    title: 'Google Launches Immersive Audio Overviews in Gemini Notebook, Google Chat Agent Streaming & Sessions, and 25 Free Vids AI Videos',
+    tldr: 'Published December 16, 2026 across Official Google Blog and Workspace Updates: Gemini Notebook tops 250M Audio Overviews and enters beta with customizable music, SFX, multi-speaker voices, languages, and accents; Google Chat API adds agent sessions and live streaming with user Stop control; and Google Vids unlocks 25 free Omni 2.1 Flash + Lyria 3.5 videos through Jan 31.',
+    summary:
+      'Published December 16, 2026 (16:23–17:00 UTC) across blog.google and workspaceupdates.googleblog.com: (1) Gemini Notebook launches Immersive Audio Overviews in beta on web and mobile for eligible consumer, Workspace, and Education accounts (18+)—surpassing 250 million Audio Overviews created and adding customizable music, sound effects, and multiple speakers, languages, and accents alongside Deep Dive and Brief formats; (2) Google Chat API adds Agentic features in Google Cloud console, labeling Chat apps in the Agents Section, organizing 1:1 DMs into multi-turn task sessions (Recent thread list plus session create/list/title/icon APIs), and streaming live progress status labels, incremental text, and user-initiated Stop cancellation across web, Android, and iOS; and (3) Google Vids opens up to 25 no-cost AI video generations (up from 4/month) powered by Omni 2.1 Flash and Lyria 3.5 through January 31, 2027.',
+    category: 'Gemini Multimodal Media & API',
+    tag: 'Notebook Audio + Chat Streaming',
+    modelBadge: 'Notebook + Chat Streaming',
+    impactScore: '9.0 / 10',
+    date: '2026-12-16T17:00:00Z',
+    sourceLabel: 'Official Google Blog & Workspace Updates: Gemini Notebook, Chat API & Vids (Dec 16, 2026)',
+    sourceUrl: 'https://blog.google/innovation-and-ai/products/gemini-notebook/immersive-audio-overviews-gemini-notebook/',
+    groundedBy: 'Official Google Blog & Google Workspace Updates (2026-12-16T16:23Z–17:00Z)',
+  },
+  {
     id: 'pulse-gemini-decision-2',
     title: 'Google DeepMind Launches Gemini Decision 2 (gemini-decision-2): #1 Decision Index (79), 120–170 ms Latency & Full [0, 1] Calibration',
     tldr: 'Published December 15, 2026 across Official Google Blog, DeepMind & Gemini API Changelog: gemini-decision-2 ties for #1 on the Artificial Analysis Decision Index (79, +13 points) at 120–170 ms latency and unchanged $0.10/1M input pricing ($0 output), introduces full [0, 1] noul calibration and spread-aware score confidence, and passes 30 billion+ production decisions.',
@@ -2954,6 +3082,70 @@ export const PULSE_INTELLIGENCE_FEED = [
     seriesLabel: 'SDK v3.6.1 Blueprint →',
     labUrl: '/labs/gemini-4-neon-studio.html',
     labLabel: 'Neon Studio [DEMO] →',
+  },
+  {
+    id: 'pulse-gemini-titanium-fairwind-beacon',
+    title: 'Google DeepMind Launches Gemini Titanium & Fairwind Beacon Tier for Frontier Cyber Defense (92.2% SEC-bench Pro, 140+ Chrome Flaws)',
+    tldr: 'Published December 16, 2026 (16:00 UTC) on Official Google Blog & Google DeepMind: Gemini Titanium brings seven frontier cybersecurity capabilities into the strictly vetted Fairwind Beacon tier ($6/1M input, $30/1M output), uncovering 140 previously unknown Chromium bugs in CodeMender, scoring 92.2% pass@1 on SEC-bench Pro and 63.5% on ExploitBench PLUS, cutting PostExploitBench tool calls 40% vs. Neon, and reaching 0.3% ASR@15 on Gray Swan Indirect Prompt Injection 2.0.',
+    summary:
+      'Published December 16, 2026 (16:00:00 UTC) across blog.google and deepmind.google by Distinguished Research Scientist Raluca Ada Popa: Google DeepMind introduces Gemini Titanium, a frontier cybersecurity model restricted to vetted critical infrastructure operators, allied governments, and authorized red-team/security research providers under the new Fairwind Beacon tier ($6 per 1M input tokens, $30 per 1M output tokens; core CBRN and anti-distillation protections remain active while cyber-misuse controls are configurable for authorized testing). Trained across seven end-to-end defense pillars—vulnerability discovery (92.2% pass@1 on SEC-bench Pro), exploit validation (63.5% Chrome ACEs on ExploitBench PLUS, 100% on ExploitBench V8), black-box pentesting (+14.6 percentage points over Gemini 4 Neon on WebExploitBench v1.2 and internal pentest evals), vulnerability patching (SOTA on CWE-Bench v2, >97% patch quality preference on Chromium in CodeMender), binary reverse engineering (99.2% on SRE-Bench, 99.05% byte-for-byte standalone program reconstruction in Mandiant testing), enterprise SecOps (85.2% real-alert accuracy and 79.9% simulated root-cause analysis at >2.3x speed; 40% fewer tool calls than Neon on PostExploitBench and 16% fewer on Cyber Range Investigation), and AI red teaming (65.3% prompt-injection ASR, 58.4% cyber-jailbreak ASR)—while hardening Titanium itself to 0.0% ASR on Gray Swan IPI 1.0 and 0.3% ASR@15 on IPI 2.0 (over 7x lower than Neon at 2.3%). Early field runs uncovered 140 previously unknown Chromium flaws (5x competing models), solved a buried JS-to-proxy cloud bypass in 15 minutes inside Wiz Red Agent (vs. 370+ prior agent-hours), and yielded 100+ internet zero-days in 48 hours with five early research partners alongside launch partners Armadin, Chainguard, CrowdStrike, Fortinet, Menlo Security, Palo Alto Networks, SentinelOne, Snowflake, and Zscaler.',
+    category: 'Gemini Frontier Models & Security',
+    tag: 'Gemini Titanium + Fairwind Beacon',
+    modelBadge: 'Gemini Titanium',
+    impactScore: '10.0 / 10',
+    date: '2026-12-16T16:00:00Z',
+    sourceLabel: 'Official Google & DeepMind Blog: Gemini Titanium & Fairwind Beacon (Dec 16, 2026)',
+    sourceUrl: 'https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/',
+    groundedBy: 'Official Google Blog, Google DeepMind Blog & deepmind.google/fairwind-program/ (2026-12-16T16:00:00Z)',
+    seriesUrl: '/series/gemini-titanium/part-1-what-changed-gemini-titanium.html',
+    seriesLabel: '3-Part Series →',
+    labUrl: '/labs/gemini-titanium-fairwind-studio.html',
+    labLabel: 'Titanium Studio [DEMO] →',
+  },
+  {
+    id: 'pulse-genai-sdks-v3-11-live-interactions',
+    title: 'Google Releases GenAI JS & Python SDKs v3.11.0 With Live Interactions Audio, Standby, Input Mode & Multi-Speaker Live Fix',
+    tldr: 'Released December 16, 2026 (17:06–17:09 UTC): @google/genai v3.11.0 and google-genai v3.11.0 publish the full Live Interactions audio, transcript, standby (5–60s idle timeout), proactivity, and immediate/silent input_mode surface, expose "auto" video processing in Interactions, and unblock multiSpeakerVoiceConfig in Live API speechConfig.',
+    summary:
+      'Published December 16, 2026 (17:06:52 UTC for googleapis/python-genai v3.11.0 and 17:09:25 UTC for googleapis/js-genai v3.11.0): ships three high-impact upgrades for real-time multimodal agents. First, exposes the full Live Interactions API surface in public SDKs—including InteractionConfigUpdate (interaction.update to overwrite system_instruction or replace/clear tools mid-session), AudioConfig (manual/automatic vad_mode, activity_handling, start/end speech sensitivity, and StandbyConfig with idle_timeout_seconds in [5, 60] emitting media.standby / media.active events), ProactivityConfig (proactive_audio and proactive_video), InputMode ("immediate" vs. "silent") and InputDeliveryMode ("queue", "immediate", "silent"), AudioTiming utterance offsets linking TranscriptEventDelta blocks back to archived audio steps, and ReconnectionRequiredEvent (interaction.requires_reconnection). Second, adds "auto" alongside "static" and "agentic" in Interactions VideoContent ProcessingEnum. Third, removes the stale client-side guard in tLiveSpeechConfig that previously threw an error when passing multiSpeakerVoiceConfig into Live API speechConfig.',
+    category: 'Gemini Developer CLIs & SDKs',
+    tag: 'SDK Live Interactions',
+    modelBadge: 'GenAI SDK v3.11.0',
+    impactScore: '9.6 / 10',
+    date: '2026-12-16T17:09:25Z',
+    sourceLabel: 'GitHub Official Releases: googleapis/js-genai & python-genai v3.11.0 (Dec 16, 2026)',
+    sourceUrl: 'https://github.com/googleapis/js-genai/releases/tag/v3.11.0',
+    groundedBy: 'Official GitHub Releases: js-genai & python-genai v3.11.0 (2026-12-16T17:06Z–17:09Z)',
+  },
+  {
+    id: 'pulse-cloud-adk-runtime-controls-oracle-mcp',
+    title: 'Google Cloud Publishes ADK Production Guardrails Matrix & 5-Transport Oracle ADK/A2A/MCP/A2UI Blueprint',
+    tldr: 'Published December 16, 2026 (17:00 UTC) across two Google Cloud Blog engineering posts: maps deterministic ADK runtime controls (loop circuit breakers, session token caps, ContextCacheConfig + EventsCompactionConfig, ReflectAndRetryToolPlugin) and pairs one ADK coordinator with Model Armor, four A2A/MCP/A2UI subagents, and five swappable Oracle Database MCP transports.',
+    summary:
+      'Published December 16, 2026 (17:00:00 UTC) on Google Cloud Blog: (1) AI Engineer Aniket Agrawal shares a deterministic ADK runtime control decision matrix pairing before_tool_callback loop circuit breakers (hashing tool names and sorted arguments in temp: state to halt on the third repeat while allowlisting polling jobs with backoff), before_model_callback / after_model_callback session token budget caps, ContextCacheConfig + EventsCompactionConfig (noting Gemini 4 caches implicitly), and ReflectAndRetryToolPlugin (max_retries=3, skipping non-idempotent writes and 503 network backoff), backed by uvx google-agents-cli setup and ADK recipes; and (2) Anwar Belayachi and Justin Benton detail a three-tier multi-database enterprise architecture on Agent Runtime with Model Armor, orchestrating an A2A Oracle AI Database Agent subagent (OAuth 2.0 + Select AI), governed SQL read/write/rollback MCP subagent, A2UI/MCP Apps visualization subagent, and Google Search grounding subagent across five YAML-routed Oracle MCP backends (Custom FastMCP, Google Cloud Remote MCP at oracledatabase.googleapis.com/mcp, Cloud Run MCP Toolbox with Direct VPC Egress, Oracle DB MCP Java Toolkit, and Oracle ORDS HTTPS MCP with Cloud Armor).',
+    category: 'Google Cloud & Enterprise',
+    tag: 'ADK Guards + 5 Oracle MCPs',
+    modelBadge: 'ADK Runtime + Oracle MCP',
+    impactScore: '9.3 / 10',
+    date: '2026-12-16T17:00:00Z',
+    sourceLabel: 'Google Cloud Blog: ADK Runtime Controls & Oracle MCP Architecture (Dec 16, 2026)',
+    sourceUrl: 'https://cloud.google.com/blog/topics/developers-practitioners/which-adk-runtime-control-to-choose-and-when/',
+    groundedBy: 'Official Google Cloud Blog (2026-12-16T17:00:00Z)',
+  },
+  {
+    id: 'pulse-gemini-notebook-immersive-audio-vids-chat',
+    title: 'Google Launches Immersive Audio Overviews in Gemini Notebook, Google Chat Agent Streaming & Sessions, and 25 Free Vids AI Videos',
+    tldr: 'Published December 16, 2026 across Official Google Blog and Workspace Updates: Gemini Notebook tops 250M Audio Overviews and enters beta with customizable music, SFX, multi-speaker voices, languages, and accents; Google Chat API adds agent sessions and live streaming with user Stop control; and Google Vids unlocks 25 free Omni 2.1 Flash + Lyria 3.5 videos through Jan 31.',
+    summary:
+      'Published December 16, 2026 (16:23–17:00 UTC) across blog.google and workspaceupdates.googleblog.com: (1) Gemini Notebook launches Immersive Audio Overviews in beta on web and mobile for eligible consumer, Workspace, and Education accounts (18+)—surpassing 250 million Audio Overviews created and adding customizable music, sound effects, and multiple speakers, languages, and accents alongside Deep Dive and Brief formats; (2) Google Chat API adds Agentic features in Google Cloud console, labeling Chat apps in the Agents Section, organizing 1:1 DMs into multi-turn task sessions (Recent thread list plus session create/list/title/icon APIs), and streaming live progress status labels, incremental text, and user-initiated Stop cancellation across web, Android, and iOS; and (3) Google Vids opens up to 25 no-cost AI video generations (up from 4/month) powered by Omni 2.1 Flash and Lyria 3.5 through January 31, 2027.',
+    category: 'Gemini Multimodal Media & API',
+    tag: 'Notebook Audio + Chat Streaming',
+    modelBadge: 'Notebook + Chat Streaming',
+    impactScore: '9.0 / 10',
+    date: '2026-12-16T17:00:00Z',
+    sourceLabel: 'Official Google Blog & Workspace Updates: Gemini Notebook, Chat API & Vids (Dec 16, 2026)',
+    sourceUrl: 'https://blog.google/innovation-and-ai/products/gemini-notebook/immersive-audio-overviews-gemini-notebook/',
+    groundedBy: 'Official Google Blog & Google Workspace Updates (2026-12-16T16:23Z–17:00Z)',
   },
   {
     id: 'pulse-gemini-decision-2',
@@ -4443,6 +4635,18 @@ export const PULSE_INTELLIGENCE_FEED = [
 
 export const GEMINI_MODEL_MATRIX = [
   {
+    id: 'gemini-titanium',
+    name: 'Gemini Titanium',
+    apiString: 'Fairwind Beacon Partner API',
+    tier: 'Frontier Cyber Defense (Vetted Access)',
+    group: 'Frontier & Flash',
+    contextWindow: 'Fairwind Beacon Managed Context',
+    modalities: 'Codebases, Binaries, Network Ranges & Agent Tools → Vuln Discovery, Exploits, Patches & SecOps',
+    bestFor: 'Vetted critical infrastructure defense, allied governments & red-team partners: CodeMender patching (>97% win), Wiz Red Agent pentesting, binary reverse engineering (99.2% SRE-Bench), and AI red teaming ($6/$30 per 1M tokens).',
+    highlightMetric: '92.2% SEC-bench Pro • 63.5% ExploitBench PLUS • 0.3% IPI 2.0 ASR@15',
+    accentColor: 'from-sky-400 to-indigo-500',
+  },
+  {
     id: 'gemini-4-argon',
     name: 'Gemini 4 Argon (Deprecated Dec 15 → Carbon)',
     apiString: 'gemini-4-argon',
@@ -4637,6 +4841,90 @@ export const GEMINI_MODEL_MATRIX = [
 ];
 
 export const STUDIO_LAB_BLUEPRINTS = [
+  {
+    id: 'lab-gemini-titanium-fairwind-studio',
+    title: 'Gemini Titanium & Fairwind Beacon Cyber Defense Studio [SIMULATED DEMO]',
+    badge: 'Dec 16, 2026',
+    model: 'gemini-titanium',
+    href: '/labs/gemini-titanium-fairwind-studio.html',
+    description:
+      'Interactive workbench modeling Gemini Titanium & the Fairwind Beacon tier (Dec 16, 2026): inspect permitted capabilities across General Availability, core Fairwind, and Fairwind Beacon; compare SEC-bench Pro, ExploitBench PLUS, SRE-Bench, PostExploitBench, and Gray Swan IPI 2.0 telemetry; and estimate $6/$30 per 1M token run costs with 40% fewer tool calls.',
+    prompt:
+      'Evaluate Fairwind vs. Fairwind Beacon eligibility, calculate Titanium token budgets at $6/$30 per 1M, and audit multi-stage exploit-validation + CodeMender remediation pipelines.',
+    tsCode: `import { GoogleGenAI } from "@google/genai";
+
+// Pin v1beta; Fairwind Beacon partners authenticate against their vetted Gemini for business project
+const ai = new GoogleGenAI({ apiVersion: "v1beta" });
+
+export interface CyberDefenseTask {
+  fairwindTier: "general_availability" | "fairwind" | "fairwind_beacon";
+  capability:
+    | "secure_coding"
+    | "threat_detection"
+    | "vulnerability_remediation"
+    | "vulnerability_validation"
+    | "penetration_testing"
+    | "reverse_engineering";
+  inputTokens: number;
+  outputTokens: number;
+}
+
+export async function planTitaniumDefenseRun(task: CyberDefenseTask) {
+  const requiresBeacon = task.capability === "reverse_engineering";
+  const allowed =
+    task.fairwindTier === "fairwind_beacon" ||
+    (task.fairwindTier === "fairwind" && !requiresBeacon) ||
+    (task.fairwindTier === "general_availability" &&
+      ["secure_coding", "threat_detection", "vulnerability_remediation"].includes(task.capability));
+
+  if (!allowed) {
+    return {
+      status: "tier_upgrade_required",
+      requiredTier: requiresBeacon ? "fairwind_beacon" : "fairwind",
+      estimatedCostUsd: 0,
+    };
+  }
+
+  // Gemini Titanium API rate card: $6 per 1M input tokens, $30 per 1M output tokens
+  const estimatedCostUsd =
+    (task.inputTokens / 1_000_000) * 6 + (task.outputTokens / 1_000_000) * 30;
+
+  const triage = await ai.models.generateContent({
+    model: "gemini-4-carbon",
+    contents: JSON.stringify({ task, estimatedCostUsd }),
+    config: {
+      systemInstruction:
+        "Produce a defensive remediation and verification checklist under Fairwind governance rules in JSON.",
+      responseMimeType: "application/json",
+    },
+  });
+
+  return { status: "authorized", estimatedCostUsd, checklist: triage.text };
+}`,
+    pyCode: `from google import genai
+
+client = genai.Client(http_options={"api_version": "v1beta"})
+
+TIERS = {
+    "general_availability": {"secure_coding", "threat_detection", "vulnerability_remediation"},
+    "fairwind": {"secure_coding", "threat_detection", "vulnerability_remediation", "vulnerability_validation", "penetration_testing"},
+    "fairwind_beacon": {"secure_coding", "threat_detection", "vulnerability_remediation", "vulnerability_validation", "penetration_testing", "reverse_engineering"},
+}
+
+def estimate_titanium_run(tier: str, capability: str, input_tokens: int, output_tokens: int):
+    if capability not in TIERS.get(tier, set()):
+        return {"authorized": False, "required_tier": "fairwind_beacon" if capability == "reverse_engineering" else "fairwind"}
+    cost_usd = (input_tokens / 1_000_000) * 6.0 + (output_tokens / 1_000_000) * 30.0
+    return {"authorized": True, "cost_usd": round(cost_usd, 4)}
+
+print(estimate_titanium_run("fairwind_beacon", "reverse_engineering", 1_500_000, 180_000))`,
+    simulatedSteps: [
+      'Fairwind Gate Check -> Verify vetted Fairwind Beacon eligibility, phishing-resistant MFA & authorized scope',
+      'Prompt Injection Shield -> Enforce 0.3% ASR@15 Gray Swan IPI 2.0 resilience (>7x lower than Neon)',
+      'Seven-Pillar Execution -> Run CodeMender root-cause discovery, exploit validation & 99.2% SRE-Bench decompilation',
+      'Token & Tool Accounting -> Price at $6/1M input and $30/1M output with up to 40% fewer PostExploitBench tool calls',
+    ],
+  },
   {
     id: 'lab-antigravity-workspace-mdm-studio',
     title: 'Antigravity Workspace Zero-IAM & CLI v1.5.32 MDM Studio [SIMULATED DEMO]',
@@ -7827,6 +8115,25 @@ video_turn = client.interactions.create(
 ];
 
 export const INITIAL_SHOWCASE_PROJECTS = [
+  {
+    id: 'showcase-gemini-titanium-fairwind-studio',
+    name: 'Gemini Titanium & Fairwind Beacon Cyber Defense Studio [SIMULATED DEMO]',
+    creator: 'GeminiPulse Labs (Built with Google Gemini 4 Argon)',
+    provenanceBadge: 'Gemini Labs Original',
+    authorUid: 'system-gemini-4-argon',
+    category: 'Tools & Labs',
+    tagline:
+      'Interactive workbench modeling Gemini Titanium & Fairwind Beacon (Dec 16, 2026): verify permitted capabilities across GA, Fairwind, and Fairwind Beacon; inspect 7-pillar security benchmarks; and budget $6/$30 per 1M token runs.',
+    models: ['gemini-titanium', 'gemini-4-neon', 'gemini-4-carbon'],
+    architectureHighlight:
+      'Gemini Labs Original (/labs/gemini-titanium-fairwind-studio.html): [SIMULATED DEMO] Models Fairwind Beacon gating, 7-pillar defense benchmarks, and $6/$30 per 1M token economics.',
+    url: '/labs/gemini-titanium-fairwind-studio.html',
+    upvotes: 1,
+    verifiedByGemini: true,
+    featured: true,
+    status: 'published',
+    createdAt: '2026-12-16T16:00:00Z',
+  },
   {
     id: 'showcase-antigravity-workspace-mdm-studio',
     name: 'Antigravity Workspace Zero-IAM & CLI v1.5.32 MDM Studio [SIMULATED DEMO]',

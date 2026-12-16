@@ -31,7 +31,31 @@
     <priority>0.98</priority>
   </url>
   <url>
+    <loc>https://geminipulse.com/articles/gemini-titanium-fairwind-beacon-cyber-defense.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.98</priority>
+  </url>
+  <url>
     <loc>https://geminipulse.com/articles/antigravity-workspace-zero-iam-cli-v1-5-32-mdm.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.98</priority>
+  </url>
+  <url>
+    <loc>https://geminipulse.com/articles/genai-sdks-v3-11-live-interactions.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.98</priority>
+  </url>
+  <url>
+    <loc>https://geminipulse.com/articles/cloud-adk-runtime-controls-oracle-mcp.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.98</priority>
+  </url>
+  <url>
+    <loc>https://geminipulse.com/articles/gemini-notebook-immersive-audio-vids-chat.html</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.98</priority>
@@ -49,28 +73,28 @@
     <priority>0.98</priority>
   </url>
   <url>
-    <loc>https://geminipulse.com/articles/adk-kotlin-v2-1-cascade-live-media-mlkit.html</loc>
-    <lastmod>2026-12-15</lastmod>
+    <loc>https://geminipulse.com/labs/gemini-titanium-fairwind-studio.html</loc>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.98</priority>
+    <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://geminipulse.com/articles/gemini-4-accelerating-science-mit-study.html</loc>
-    <lastmod>2026-12-15</lastmod>
+    <loc>https://geminipulse.com/series/gemini-titanium/part-1-what-changed-gemini-titanium.html</loc>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.98</priority>
+    <priority>0.92</priority>
   </url>
   <url>
-    <loc>https://geminipulse.com/articles/antigravity-v2-41-cli-v1-5-31.html</loc>
-    <lastmod>2026-12-15</lastmod>
+    <loc>https://geminipulse.com/series/gemini-titanium/part-2-seven-pillars-benchmarks-and-ipi-defense.html</loc>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.98</priority>
+    <priority>0.90</priority>
   </url>
   <url>
-    <loc>https://geminipulse.com/articles/workspace-antigravity-ai-discovery-hub.html</loc>
-    <lastmod>2026-12-15</lastmod>
+    <loc>https://geminipulse.com/series/gemini-titanium/part-3-fairwind-beacon-governance-and-sdk-blueprints.html</loc>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.98</priority>
+    <priority>0.90</priority>
   </url>
   <url>
     <loc>https://geminipulse.com/labs/gemini-adk-kotlin-v2-1-studio.html</loc>

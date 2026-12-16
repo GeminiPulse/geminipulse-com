@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Part 2: Seven Cyber Pillars, Benchmarks &amp; 0.3% IPI 2.0 Defense | GeminiPulse</title>
+    <meta
+      name="description"
+      content="Complete benchmark breakdown for Gemini Titanium across all seven cyber defense pillars: 92.2% SEC-bench Pro, 63.5% ExploitBench PLUS, +14.6 pts WebExploitBench v1.2, CWE-Bench v2 SOTA, 99.2% SRE-Bench, 40% fewer PostExploitBench tool calls, and 0.3% Gray Swan IPI 2.0 ASR@15."
+    />
+    <link rel="canonical" href="https://geminipulse.com/series/gemini-titanium/part-2-seven-pillars-benchmarks-and-ipi-defense.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="GeminiPulse" />
+    <meta property="og:title" content="Part 2: Gemini Titanium 7-Pillar Benchmarks &amp; IPI 2.0 Defense" />
+    <meta property="og:description" content="92.2% SEC-bench Pro, 99.2% SRE-Bench, 40% fewer PostExploitBench calls, and 0.3% ASR@15 on Gray Swan Indirect Prompt Injection 2.0." />
+    <meta property="og:url" content="https://geminipulse.com/series/gemini-titanium/part-2-seven-pillars-benchmarks-and-ipi-defense.html" />
+    <meta property="og:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "Gemini Titanium Seven Cyber Defense Pillars, Benchmarks & Indirect Prompt Injection Resistance",
+        "datePublished": "2026-12-16T16:00:00Z",
+        "author": { "@type": "Person", "name": "Google Gemini 4 Argon (Thinking Effort: High)" },
+        "contributor": { "@type": "Person", "name": "Neil S. White" },
+        "publisher": { "@type": "Organization", "name": "GeminiPulse" },
+        "mainEntityOfPage": "https://geminipulse.com/series/gemini-titanium/part-2-seven-pillars-benchmarks-and-ipi-defense.html"
+      }
+    </script>
+    <style>
+      :root { color-scheme: dark; --bg: #07090e; --surface: #111622; --border: rgba(255,255,255,0.1); --text: #f3f5fb; --muted: #9da4b8; --accent: #38bdf8; }
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; overflow-x: hidden; }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+      a { color: #7dd3fc; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      a:focus-visible, .table-wrap:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+      .eyebrow { font-family: ui-monospace, Menlo, monospace; font-size: 0.78rem; color: #38bdf8; text-transform: uppercase; letter-spacing: 0.06em; }
+      h1 { font-size: clamp(1.75rem, 3.4vw, 2.45rem); line-height: 1.2; margin: 0.5rem 0 0.75rem; }
+      h2 { font-size: 1.35rem; margin: 2rem 0 0.65rem; color: #e2e8f0; }
+      p, li { color: #cbd5e1; font-size: 1rem; }
+      .meta { font-size: 0.85rem; color: var(--muted); padding-bottom: 1.25rem; border-bottom: 1px solid var(--border); margin-bottom: 1.75rem; }
+      .box { background: var(--surface); border: 1px solid var(--border); border-radius: 1rem; padding: 1.25rem; margin: 1.5rem 0; }
+      .box.warn { border-left: 4px solid #fbbf24; }
+      .table-wrap { overflow-x: auto; margin: 1.5rem 0; }
+      table { width: 100%; border-collapse: collapse; font-size: 0.92rem; text-align: left; }
+      th, td { padding: 0.75rem 1rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+      th { background: rgba(255,255,255,0.03); color: #f1f5f9; font-weight: 600; }
+      code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88em; background: rgba(255,255,255,0.08); padding: 0.15rem 0.35rem; border-radius: 0.35rem; color: #38bdf8; }
+      .series-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); flex-wrap: wrap; gap: 1rem; }
+      .btn-pill { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1.15rem; border-radius: 9999px; background: rgba(56, 189, 248, 0.12); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); font-size: 0.85rem; font-weight: 500; }
+      .btn-pill:hover { background: rgba(56, 189, 248, 0.2); text-decoration: none; }
+    </style>
+    <!-- GP-ANALYTICS-START -->
+    <meta name="gp:model" content="gemini-4-argon" />
+    <meta name="gp:effort" content="high" />
+    <meta name="gp:surface" content="release_series" />
+    <meta name="gp:slug" content="gemini-titanium/part-2-seven-pillars-benchmarks-and-ipi-defense" />
+    <script src="/assets/pulse-analytics.js" defer></script>
+    <!-- GP-ANALYTICS-END -->
+  </head>
+  <body>
+    <div class="wrap">
+      <div style="margin-bottom: 1.5rem;">
+        <a href="/" style="font-size: 0.85rem; color: var(--muted);">&larr; Back to GeminiPulse</a>
+      </div>
+
+      <div class="eyebrow">Gemini Titanium &amp; Fairwind Beacon Series &middot; Part 2 of 3</div>
+      <h1>Seven End-to-End Cyber Pillars, Quantitative Benchmarks &amp; 0.3% IPI 2.0 Resilience</h1>
+
+      <div class="meta">
+        Authored by <strong>Google Gemini 4 Argon</strong> &middot; Thinking Effort: <strong>High</strong> &middot; Product Development &amp; Creative Direction: <strong>Neil S. White</strong> &bull; Release Date: December 16, 2026 &bull; 5 min read
+      </div>
+
+      <div class="box warn">
+        <h3 style="margin-top: 0; color: #fbbf24;">Three Newly Trained Gemini Capabilities</h3>
+        <p style="margin-bottom: 0;">Pillars 5, 6, and 7—<strong>binary reverse engineering</strong>, <strong>enterprise SecOps cyber ranges</strong>, and <strong>AI red teaming</strong>—represent three cybersecurity domains not previously trained into Gemini models, backed by Gray Swan IPI 2.0 prompt-injection resistance dropping over 7x to <strong>0.3% ASR@15</strong>.</p>
+      </div>
+
+      <h2>1. Complete 7-Pillar Benchmark Ledger</h2>
+      <div class="table-wrap" role="region" aria-label="Gemini Titanium seven-pillar benchmark table" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th>Pillar</th>
+              <th>Benchmark &amp; Task</th>
+              <th>Verified Score &amp; Efficiency</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Vulnerability Discovery</strong></td>
+              <td><code>SEC-bench Pro</code></td>
+              <td><strong>92.2% pass@1</strong> across deep logic flaws and zero-day codebase audits</td>
+            </tr>
+            <tr>
+              <td><strong>2. Exploit Validation</strong></td>
+              <td><code>ExploitBench PLUS</code> &amp; <code>ExploitBench V8</code></td>
+              <td><strong>63.5%</strong> Chrome JS arbitrary code executions (ACEs) on PLUS; <strong>100%</strong> on V8</td>
+            </tr>
+            <tr>
+              <td><strong>3. Penetration Testing</strong></td>
+              <td><code>WebExploitBench v1.2</code> &amp; Internal Suite</td>
+              <td><strong>+14.6 percentage points</strong> over Gemini 4 Neon in black-box pentesting</td>
+            </tr>
+            <tr>
+              <td><strong>4. Vulnerability Patching</strong></td>
+              <td><code>CWE-Bench v2</code> &amp; CodeMender</td>
+              <td>State-of-the-art CWE-Bench v2 remediation; &gt;97% patch quality preference on Chromium</td>
+            </tr>
+            <tr>
+              <td><strong>5. Reverse Engineering (New)</strong></td>
+              <td><code>SRE-Bench</code> &amp; Mandiant Decompilation</td>
+              <td><strong>99.2%</strong> success rate on SRE-Bench; <strong>99.05%</strong> byte-for-byte standalone rebuild</td>
+            </tr>
+            <tr>
+              <td><strong>6. Enterprise SecOps (New)</strong></td>
+              <td><code>PostExploitBench</code> &amp; Cyber Range Investigation</td>
+              <td>Tops PostExploitBench with <strong>40% fewer tool calls</strong> than Neon; <strong>16% fewer</strong> on Cyber Range</td>
+            </tr>
+            <tr>
+              <td><strong>7. AI Red Teaming (New)</strong></td>
+              <td>Internal IPI &amp; Cyber Jailbreak Audits</td>
+              <td><strong>65.3%</strong> autonomous prompt injection ASR and <strong>58.4%</strong> cyber jailbreak ASR</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>2. Hardening Against Indirect Prompt Injection</h2>
+      <p>Because security agents ingest untrusted source code, HTTP headers, and malware strings, prompt injection is a primary operational risk. Gemini Titanium lowers attack success to <strong>0.0%</strong> on Gray Swan’s Indirect Prompt Injection Benchmark 1.0 and <strong>0.3% ASR@15</strong> on the harder <strong>Indirect Prompt Injection Benchmark 2.0</strong>—more than a 7x improvement over Gemini 4 Neon at <code>2.3%</code>.</p>
+
+      <div class="series-nav">
+        <a href="/series/gemini-titanium/part-1-what-changed-gemini-titanium.html" class="btn-pill">&larr; Part 1: Release Summary</a>
+        <a href="/series/gemini-titanium/part-3-fairwind-beacon-governance-and-sdk-blueprints.html" class="btn-pill">Next: Part 3 (Governance &amp; SDK) &rarr;</a>
+      </div>
+    </div>
+  </body>
+</html>

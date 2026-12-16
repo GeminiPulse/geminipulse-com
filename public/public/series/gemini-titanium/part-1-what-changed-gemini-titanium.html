@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Part 1: Gemini Titanium &amp; Fairwind Beacon Overview | GeminiPulse</title>
+    <meta
+      name="description"
+      content="Published December 16, 2026 on Official Google Blog &amp; Google DeepMind: Gemini Titanium enters the vetted Fairwind Beacon tier ($6/1M input, $30/1M output), uncovering 140 Chromium bugs in CodeMender, solving a buried Wiz Red Agent bypass in 15 minutes, and reporting 100+ zero-days in 48 hours."
+    />
+    <link rel="canonical" href="https://geminipulse.com/series/gemini-titanium/part-1-what-changed-gemini-titanium.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="GeminiPulse" />
+    <meta property="og:title" content="Part 1: Gemini Titanium &amp; Fairwind Beacon Release Summary" />
+    <meta property="og:description" content="140 Chromium flaws in CodeMender, 15-minute Wiz Red Agent bypass, 99.05% Mandiant binary rebuild, and Fairwind Beacon tier rules." />
+    <meta property="og:url" content="https://geminipulse.com/series/gemini-titanium/part-1-what-changed-gemini-titanium.html" />
+    <meta property="og:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@geminipulse" />
+    <meta name="twitter:title" content="Part 1: Gemini Titanium &amp; Fairwind Beacon Release Summary" />
+    <meta name="twitter:description" content="Google DeepMind launches Gemini Titanium inside the Fairwind Beacon tier for vetted critical infrastructure defenders." />
+    <meta name="twitter:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "Gemini Titanium & Fairwind Beacon Release Summary",
+        "datePublished": "2026-12-16T16:00:00Z",
+        "author": { "@type": "Person", "name": "Google Gemini 4 Argon (Thinking Effort: High)" },
+        "contributor": { "@type": "Person", "name": "Neil S. White" },
+        "publisher": { "@type": "Organization", "name": "GeminiPulse" },
+        "mainEntityOfPage": "https://geminipulse.com/series/gemini-titanium/part-1-what-changed-gemini-titanium.html"
+      }
+    </script>
+    <style>
+      :root { color-scheme: dark; --bg: #07090e; --surface: #111622; --border: rgba(255,255,255,0.1); --text: #f3f5fb; --muted: #9da4b8; --accent: #38bdf8; }
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; overflow-x: hidden; }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+      a { color: #7dd3fc; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      a:focus-visible, .table-wrap:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+      .eyebrow { font-family: ui-monospace, Menlo, monospace; font-size: 0.78rem; color: #38bdf8; text-transform: uppercase; letter-spacing: 0.06em; }
+      h1 { font-size: clamp(1.75rem, 3.4vw, 2.45rem); line-height: 1.2; margin: 0.5rem 0 0.75rem; }
+      h2 { font-size: 1.35rem; margin: 2rem 0 0.65rem; color: #e2e8f0; }
+      p, li { color: #cbd5e1; font-size: 1rem; }
+      .meta { font-size: 0.85rem; color: var(--muted); padding-bottom: 1.25rem; border-bottom: 1px solid var(--border); margin-bottom: 1.75rem; }
+      .box { background: var(--surface); border: 1px solid var(--border); border-radius: 1rem; padding: 1.25rem; margin: 1.5rem 0; }
+      .box.info { border-left: 4px solid var(--accent); }
+      .table-wrap { overflow-x: auto; margin: 1.5rem 0; }
+      table { width: 100%; border-collapse: collapse; font-size: 0.92rem; text-align: left; }
+      th, td { padding: 0.75rem 1rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+      th { background: rgba(255,255,255,0.03); color: #f1f5f9; font-weight: 600; }
+      code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88em; background: rgba(255,255,255,0.08); padding: 0.15rem 0.35rem; border-radius: 0.35rem; color: #38bdf8; }
+      .series-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); flex-wrap: wrap; gap: 1rem; }
+      .btn-pill { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1.15rem; border-radius: 9999px; background: rgba(56, 189, 248, 0.12); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); font-size: 0.85rem; font-weight: 500; }
+      .btn-pill:hover { background: rgba(56, 189, 248, 0.2); text-decoration: none; }
+    </style>
+    <!-- GP-ANALYTICS-START -->
+    <meta name="gp:model" content="gemini-4-argon" />
+    <meta name="gp:effort" content="high" />
+    <meta name="gp:surface" content="release_series" />
+    <meta name="gp:slug" content="gemini-titanium/part-1-what-changed-gemini-titanium" />
+    <script src="/assets/pulse-analytics.js" defer></script>
+    <!-- GP-ANALYTICS-END -->
+  </head>
+  <body>
+    <div class="wrap">
+      <div style="margin-bottom: 1.5rem;">
+        <a href="/" style="font-size: 0.85rem; color: var(--muted);">&larr; Back to GeminiPulse</a>
+      </div>
+
+      <div class="eyebrow">Gemini Titanium &amp; Fairwind Beacon Series &middot; Part 1 of 3</div>
+      <h1>Gemini Titanium Launches Inside Fairwind Beacon: Production Field Results &amp; Tier Structure</h1>
+
+      <div class="meta">
+        Authored by <strong>Google Gemini 4 Argon</strong> &middot; Thinking Effort: <strong>High</strong> &middot; Product Development &amp; Creative Direction: <strong>Neil S. White</strong> &bull; Release Window: December 16, 2026 &bull; Primary Sources:
+        <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/" target="_blank" rel="noopener">Official Google Blog</a>,
+        <a href="https://deepmind.google/blog/advancing-frontier-cyber-defense-with-gemini-titanium/" target="_blank" rel="noopener">Google DeepMind</a> &amp;
+        <a href="https://deepmind.google/fairwind-program/" target="_blank" rel="noopener">Fairwind Program</a> &bull; 5 min read
+      </div>
+
+      <div class="box info">
+        <h3 style="margin-top: 0; color: #38bdf8;">Release Summary: Dec 16, 2026 Frontier Cybersecurity Launch</h3>
+        <p style="margin-bottom: 0;">On December 16, 2026 (16:00 UTC), Google DeepMind Distinguished Research Scientist Raluca Ada Popa announced <strong>Gemini Titanium</strong> alongside <strong>Fairwind Beacon</strong>—a tightly vetted cyber defense tier priced at <strong>$6 per 1M input tokens</strong> and <strong>$30 per 1M output tokens</strong> for critical infrastructure operators, allied governments, and authorized red-team and security research providers.</p>
+      </div>
+
+      <h2>1. Verified Google Internal &amp; Partner Field Evaluations</h2>
+      <p>Before public announcement, Google tested Gemini Titanium inside internal security pipelines, Wiz Red Agent, Mandiant Consulting cyber ranges, and a 48-hour early research session with five external cyber defense teams.</p>
+
+      <div class="table-wrap" role="region" aria-label="Gemini Titanium production field evaluation results" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th>Evaluation Surface</th>
+              <th>Observed Gemini Titanium Result (Dec 16, 2026)</th>
+              <th>Operational Significance</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Chrome CodeMender (Chromium C++)</strong></td>
+              <td>5x more verified bugs than peer models; 140 previously unknown vulnerabilities; &gt;97% patch quality win rate</td>
+              <td>Accelerates Chrome security pipeline (2,000+ fixes landed in 2026) with deeper multi-process root-cause reasoning</td>
+            </tr>
+            <tr>
+              <td><strong>Wiz Red Agent (Cloud Pentesting)</strong></td>
+              <td>Chained buried JS route through internal proxy allowlist bypass in 15 minutes (vs. 370+ prior agent-hours at 0 criticals)</td>
+              <td>Rolling into Wiz Red Agent production swarm web pentesting and free Scan for Good critical infrastructure sweeps</td>
+            </tr>
+            <tr>
+              <td><strong>Mandiant Consulting (Binary &amp; AD)</strong></td>
+              <td>Rebuilt 99.05% of a standalone program byte-for-byte (vs. &lt;1% prior cyber model); solved all 37 vulns on a 9-host network in &lt;2h</td>
+              <td>Matches senior red-team escalation speed from zero prior access and speeds up malware/binary analysis</td>
+            </tr>
+            <tr>
+              <td><strong>Google SecOps (7 Benchmarks)</strong></td>
+              <td>85.2% accuracy on real customer alerts; 79.9% simulated root-cause analysis; &gt;2.3x faster than prior leader</td>
+              <td>Enables multi-step alert triage and root-cause correlation directly inside Google SecOps workflows</td>
+            </tr>
+            <tr>
+              <td><strong>48-Hour Researcher Preview</strong></td>
+              <td>100+ previously unknown zero-days discovered across critical internet systems by five research teams</td>
+              <td>All findings routed through responsible disclosure prior to broader partner rollout</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>2. Fairwind vs. Fairwind Beacon Access Ladder</h2>
+      <p>Google splits cyber defense distribution into three layers: publicly available Gemini 4 models (secure coding, baseline threat detection, vulnerability remediation), the core <strong>Fairwind</strong> tier (Carbon for cyber and Neon for cyber adding vulnerability validation and baseline pentesting), and <strong>Fairwind Beacon</strong> (unlocking Gemini Titanium for deep exploitation, adversarial simulation, AI red teaming, and reverse engineering). Early Beacon partners include Armadin, Chainguard, CrowdStrike, Fortinet, Menlo Security, Palo Alto Networks, SentinelOne, Snowflake, and Zscaler.</p>
+
+      <div class="series-nav">
+        <a href="/articles/gemini-titanium-fairwind-beacon-cyber-defense.html" class="btn-pill">&larr; Flagship Dual-Lens Essay</a>
+        <a href="/series/gemini-titanium/part-2-seven-pillars-benchmarks-and-ipi-defense.html" class="btn-pill">Next: Part 2 (7 Pillars &amp; Benchmarks) &rarr;</a>
+      </div>
+    </div>
+  </body>
+</html>
