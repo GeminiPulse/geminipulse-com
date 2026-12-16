@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Antigravity Workspace Zero-IAM &amp; CLI v1.5.32 MDM Studio [SIMULATED DEMO] | Agile Labs</title>
+    <meta
+      name="description"
+      content="Interactive [SIMULATED DEMO] workbench modeling Google Workspace Antigravity (Dec 15) and Antigravity CLI v1.5.32 (Dec 16): simulate Cloud Admin vs. MDM admin_settings.json precedence, Workspace Team + PAYG $0 hard stops, newest-first 24 MiB artifact media budgets, and 2-minute WebRTC grace windows."
+    />
+    <link rel="canonical" href="https://geminipulse.com/labs/gemini-antigravity-workspace-mdm-studio.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="GeminiPulse" />
+    <meta property="og:title" content="Antigravity Workspace Zero-IAM &amp; CLI v1.5.32 MDM Studio [SIMULATED DEMO]" />
+    <meta property="og:description" content="Simulate Cloud vs. MDM admin_settings.json precedence, Workspace PAYG prepaid ceilings, and 24 MiB newest-first artifact media budgets." />
+    <meta property="og:url" content="https://geminipulse.com/labs/gemini-antigravity-workspace-mdm-studio.html" />
+    <meta property="og:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Antigravity Workspace Zero-IAM & CLI v1.5.32 MDM Studio [SIMULATED DEMO]",
+        "url": "https://geminipulse.com/labs/gemini-antigravity-workspace-mdm-studio.html",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "All",
+        "author": { "@type": "Person", "name": "Google Gemini 4 Argon (Thinking Effort: High)" },
+        "creator": { "@type": "Organization", "name": "Agile Labs (via GeminiPulse.com)" },
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      }
+    </script>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #07090e;
+        --surface: #111622;
+        --surface-high: #182030;
+        --border: rgba(255, 255, 255, 0.1);
+        --text: #f3f5fb;
+        --muted: #9da4b8;
+        --accent: #38bdf8;
+        --success: #34d399;
+        --warning: #fbbf24;
+        --danger: #f87171;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.6;
+        overflow-x: hidden;
+      }
+      .wrap { max-width: 1080px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+      a { color: #7dd3fc; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+      .badge-sim {
+        display: inline-block;
+        font-family: ui-monospace, Menlo, monospace;
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        padding: 0.25rem 0.65rem;
+        border-radius: 9999px;
+        background: rgba(245, 158, 11, 0.15);
+        color: #fbbf24;
+        border: 1px solid rgba(245, 158, 11, 0.35);
+        text-transform: uppercase;
+      }
+      .header-title { font-size: clamp(1.55rem, 3.2vw, 2.25rem); font-weight: 800; margin: 0.6rem 0 0.3rem; line-height: 1.2; }
+      .header-sub { font-size: 1rem; color: var(--muted); margin: 0 0 1.5rem; }
+      .grid-2 {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.25rem;
+        min-inline-size: 0;
+      }
+      @media (max-width: 820px) {
+        .grid-2 { grid-template-columns: minmax(0, 1fr); }
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 1rem;
+        padding: 1.25rem;
+        min-inline-size: 0;
+      }
+      .card-title { font-size: 1.05rem; font-weight: 700; margin: 0 0 0.85rem; color: #f8fafc; }
+      .toggle-group { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+      .pill-toggle {
+        padding: 0.42rem 0.82rem;
+        border-radius: 9999px;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid var(--border);
+        color: var(--muted);
+        font-size: 0.82rem;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .pill-toggle.active {
+        background: rgba(56, 189, 248, 0.16);
+        border-color: var(--accent);
+        color: #38bdf8;
+      }
+      .metric-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.75rem;
+        margin: 1rem 0;
+      }
+      @media (max-width: 600px) {
+        .metric-grid { grid-template-columns: minmax(0, 1fr); }
+      }
+      .metric-box {
+        background: var(--surface-high);
+        border: 1px solid var(--border);
+        border-radius: 0.75rem;
+        padding: 0.85rem;
+        min-inline-size: 0;
+      }
+      .metric-label { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; font-family: ui-monospace, Menlo, monospace; }
+      .metric-val { font-size: 1.02rem; font-weight: 800; margin-top: 0.2rem; color: #f8fafc; word-break: break-word; }
+      .gate-list { display: grid; gap: 0.5rem; margin-top: 0.75rem; }
+      .gate-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0.55rem 0.8rem;
+        border-radius: 0.6rem;
+        font-size: 0.85rem;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid var(--border);
+      }
+      .gate-pass { border-left: 3px solid var(--success); }
+      .gate-warn { border-left: 3px solid var(--warning); }
+      .gate-fail { border-left: 3px solid var(--danger); }
+      label { display: block; font-size: 0.84rem; color: var(--muted); margin: 0.75rem 0 0.3rem; }
+      select, input[type="range"] { width: 100%; }
+      select {
+        padding: 0.55rem 0.75rem;
+        border-radius: 0.55rem;
+        background: #0b101b;
+        border: 1px solid var(--border);
+        color: var(--text);
+        font-size: 0.9rem;
+      }
+      pre {
+        background: #04070d;
+        border: 1px solid var(--border);
+        border-radius: 0.75rem;
+        padding: 0.95rem;
+        overflow-x: auto;
+        font-size: 0.8rem;
+        line-height: 1.5;
+        color: #cbd5e1;
+        margin: 0.75rem 0 0;
+      }
+      .note { font-size: 0.86rem; color: var(--muted); margin-top: 0.75rem; }
+      .footer-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        margin-top: 2rem;
+        padding-top: 1.25rem;
+        border-top: 1px solid var(--border);
+        font-size: 0.86rem;
+      }
+    </style>
+    <!-- GP-ANALYTICS-START -->
+    <meta name="gp:model" content="gemini-4-argon" />
+    <meta name="gp:effort" content="high" />
+    <meta name="gp:surface" content="interactive_lab" />
+    <meta name="gp:slug" content="gemini-antigravity-workspace-mdm-studio" />
+    <script src="/assets/pulse-analytics.js" defer></script>
+    <!-- GP-ANALYTICS-END -->
+  </head>
+  <body>
+    <div class="wrap">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; margin-bottom:1.25rem;">
+        <a href="/" style="font-size:0.86rem; color:var(--muted);">&larr; Back to GeminiPulse</a>
+        <a href="/articles/antigravity-workspace-zero-iam-cli-v1-5-32-mdm.html" style="font-size:0.86rem;">Read Flagship Essay &rarr;</a>
+      </div>
+
+      <span class="badge-sim">[SIMULATED DEMO] &middot; GOOGLE WORKSPACE &amp; CLI V1.5.32 (DEC 15-16, 2026)</span>
+      <h1 class="header-title">Antigravity Workspace Zero-IAM &amp; CLI <code>v1.5.32</code> MDM Studio</h1>
+      <p class="header-sub">Deterministic client-side simulator for Google Workspace Antigravity (Dec 15) and Antigravity CLI <code>v1.5.32</code> (Dec 16): test Cloud Admin vs. MDM <code>admin_settings.json</code> precedence, Workspace Team + PAYG <code>$0</code> hard stops, and newest-first <code>24 MiB</code> artifact media packing.</p>
+
+      <div class="grid-2">
+        <section class="card" aria-labelledby="gov-title">
+          <h2 class="card-title" id="gov-title">1. Workspace Plan &amp; MDM Precedence Simulator</h2>
+          <label for="gov-scenario">Organization Identity &amp; Policy Scenario</label>
+          <select id="gov-scenario">
+            <option value="ws-team-payg">Direct Workspace Business Plus: Team Plan + Pooled PAYG + MDM</option>
+            <option value="ws-starter">Direct Workspace Business Starter: Free Access + Request Upgrade</option>
+            <option value="mdm-only">Standalone Endpoint Fleet: MDM admin_settings.json Only (No Cloud Admin)</option>
+            <option value="resold-edu">Workspace Education or Reseller-Billed PAYG Exclusion Check</option>
+          </select>
+
+          <div class="metric-grid">
+            <div class="metric-box">
+              <div class="metric-label">Control Plane</div>
+              <div class="metric-val" id="gov-plane">Cloud Admin Wins</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">Billing Guard</div>
+              <div class="metric-val" id="gov-bill">Team + $0 Cap</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">3P Models</div>
+              <div class="metric-val" id="gov-3p">Opt-In PAYG Only</div>
+            </div>
+          </div>
+
+          <div class="gate-list" id="gov-gates"></div>
+          <p class="note" id="gov-note"></p>
+        </section>
+
+        <section class="card" aria-labelledby="media-title">
+          <h2 class="card-title" id="media-title">2. CLI v1.5.32 24 MiB Artifact Media &amp; PDF Budget</h2>
+          <label for="media-profile">Session Attachment Mix (Oldest to Newest)</label>
+          <select id="media-profile">
+            <option value="balanced">3 Screenshots + 1 Design Mockup (15 MiB total)</option>
+            <option value="heavy-overflow">2 Legacy Logs (14 MiB) + 2 Fresh PNGs (16 MiB) = 30 MiB</option>
+            <option value="pdf-manual">120-Page Architecture PDF + Fresh 2000px Screenshot</option>
+          </select>
+
+          <label for="pdf-pages">Fallback PDF Page Count for Token Cap Check: <strong id="pdf-lbl">120</strong> pages</label>
+          <input id="pdf-pages" type="range" min="10" max="200" step="5" value="120" />
+
+          <div class="metric-grid">
+            <div class="metric-box">
+              <div class="metric-label">Inline Media</div>
+              <div class="metric-val" id="med-inline">15 MiB / 24 MiB</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">Degraded Older</div>
+              <div class="metric-val" id="med-degraded">0 to Paths</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">PDF Cap Pages</div>
+              <div class="metric-val" id="med-pdf">50 Pages Max</div>
+            </div>
+          </div>
+
+          <pre><code id="med-json"></code></pre>
+        </section>
+      </div>
+
+      <section class="card" style="margin-top:1.25rem;" aria-labelledby="pillars-title">
+        <h2 class="card-title" id="pillars-title">3. December 15-16, 2026 Antigravity Governance Pillars</h2>
+        <div class="toggle-group" id="pillar-tabs">
+          <button type="button" class="pill-toggle active" data-tab="hub">Workspace AI Discovery Hub</button>
+          <button type="button" class="pill-toggle" data-tab="webrtc">2-Min WebRTC &amp; TLS Hygiene</button>
+          <button type="button" class="pill-toggle" data-tab="schemas">Draft-07 Schemas &amp; Rules</button>
+        </div>
+        <div id="pillar-detail" class="note" style="color:var(--text); margin-top:0;"></div>
+      </section>
+
+      <div class="footer-links">
+        <a href="/series/antigravity-cli-v1-5-32/part-1-what-changed-antigravity-cli-1-5-32.html">Part 1: Release Summary</a>
+        <a href="/series/antigravity-cli-v1-5-32/part-2-mdm-precedence-webrtc-and-workspace-hub.html">Part 2: MDM &amp; WebRTC</a>
+        <a href="/series/antigravity-cli-v1-5-32/part-3-artifact-media-schemas-and-sdk-blueprints.html">Part 3: Media &amp; Schemas</a>
+        <a href="https://github.com/google-antigravity/antigravity-cli/releases/tag/1.5.32" target="_blank" rel="noopener">Official CLI v1.5.32 Release &rarr;</a>
+      </div>
+    </div>
+
+    <script>
+      const GOV_SCENARIOS = {
+        'ws-team-payg': {
+          plane: 'Cloud Admin Wins',
+          bill: 'Team (<=200) + $0 Stop',
+          thirdParty: 'PAYG Only (Off Default)',
+          gates: [
+            { cls: 'gate-pass', text: 'Workspace sign-in enabled on App v2.41.1+ & CLI v1.5.32 with zero GCP project or Cloud IAM setup', badge: 'ZERO-IAM OK' },
+            { cls: 'gate-pass', text: 'Gemini Admin Console controls override local MDM admin_settings.json wherever cloud policies apply', badge: 'CLOUD PRIORITY' },
+            { cls: 'gate-warn', text: 'Third-party models remain off by default and draw strictly from org-pooled PAYG prepaid credits', badge: '$0 HARD STOP' }
+          ],
+          note: 'Admins manage Team seats and OU/group access in Google Admin while setting prepaid credits and org-wide developer controls in gemini.admin.google.com.'
+        },
+        'ws-starter': {
+          plane: 'Google Admin OU/Group',
+          bill: 'Paid Off by Default',
+          thirdParty: 'Unavailable on Starter',
+          gates: [
+            { cls: 'gate-pass', text: 'Developers sign in with Workspace credentials and can submit in-app upgrade requests to super admins', badge: 'NO SURPRISE BILL' },
+            { cls: 'gate-fail', text: 'Third-party model usage via PAYG prepaid credits is excluded on Business Starter and Enterprise Starter', badge: 'STARTER LIMIT' }
+          ],
+          note: 'Starter organizations receive free Antigravity access controls and AI discovery hub visibility while keeping paid spend locked at $0 until upgraded.'
+        },
+        'mdm-only': {
+          plane: 'MDM admin_settings.json',
+          bill: 'Non-Cloud / VPC-SC Ready',
+          thirdParty: 'Governed by MDM',
+          gates: [
+            { cls: 'gate-pass', text: 'CLI v1.5.32 enforces agentControls, browserControls, mcpControls, and featureControls from admin_settings.json', badge: 'MDM ACTIVE' },
+            { cls: 'gate-pass', text: '/mcp dims admin-disabled servers with - status and hides inline triggers and sign-out prompts', badge: 'UI PARITY' }
+          ],
+          note: 'Ideal for endpoint fleets managing policy via Jamf, Intune, or Kandji prior to adopting Gemini Enterprise cloud admin controls.'
+        },
+        'resold-edu': {
+          plane: 'Restricted / Excluded',
+          bill: 'PAYG Prepaid Excluded',
+          thirdParty: 'Not Available',
+          gates: [
+            { cls: 'gate-fail', text: 'Workspace Education, Frontline, Essentials, and Nonprofits are excluded from Workspace Antigravity at launch', badge: 'EXCLUDED EDITION' },
+            { cls: 'gate-warn', text: 'Reseller-billed, monthly-invoiced, and free-trial accounts cannot use PAYG prepaid credits; resold orgs get read-only AI hub', badge: 'BILLING GATE' }
+          ],
+          note: 'Personal Google Accounts and standalone Team plans remain supported for Antigravity outside the Workspace direct-billing integration.'
+        }
+      };
+
+      const MEDIA_PROFILES = {
+        balanced: [
+          { id: 'shot-1.png', sizeMb: 4.5 },
+          { id: 'shot-2.png', sizeMb: 4.5 },
+          { id: 'mockup.png', sizeMb: 6.0 }
+        ],
+        'heavy-overflow': [
+          { id: 'legacy-trace-1.png', sizeMb: 7.0 },
+          { id: 'legacy-trace-2.png', sizeMb: 7.0 },
+          { id: 'fresh-diff-1.png', sizeMb: 8.0 },
+          { id: 'fresh-diff-2.png', sizeMb: 8.0 }
+        ],
+        'pdf-manual': [
+          { id: 'architecture-manual.pdf', sizeMb: 18.0 },
+          { id: 'composer-2000px.png', sizeMb: 3.4 }
+        ]
+      };
+
+      const PILLAR_TABS = {
+        hub: '<strong>AI Discovery Hub (workspace.google.com/discover/ai):</strong> Surfaces enabled AI apps (Antigravity, Gemini, Gemini for business, Gemini Notebook), Workspace features (Help me write in Docs, Live speech translation in Meet, Audio Overviews in Drive), and active models across Personal and Super Admin views.',
+        webrtc: '<strong>2-Minute WebRTC Grace &amp; Host TLS Hygiene:</strong> Remote Control WebRTC survives OS sleep and brief signaling/policy blips for 2 minutes while blocking new incoming handshakes, enforces strict SDP sha-256 DTLS fingerprints, and removes the bundled self-signed localhost TLS cert and random-port HTTPS listener.',
+        schemas: '<strong>Draft-07 Tuple Schemas &amp; Rule Containment:</strong> Gemini tool and response JSON schema normalization converts Draft-07 tuple items and additionalItems into prefixItems and items, while workspace rule files (AGENTS.md, GEMINI.md, .agents/rules/*.md) block @[label](path) traversal and escaping symlinks.'
+      };
+
+      function renderGov() {
+        const sc = GOV_SCENARIOS[document.getElementById('gov-scenario').value];
+        document.getElementById('gov-plane').textContent = sc.plane;
+        document.getElementById('gov-bill').textContent = sc.bill;
+        document.getElementById('gov-3p').textContent = sc.thirdParty;
+        document.getElementById('gov-gates').innerHTML = sc.gates.map(g =>
+          `<div class="gate-item ${g.cls}"><span>${g.text}</span><strong>${g.badge}</strong></div>`
+        ).join('');
+        document.getElementById('gov-note').textContent = sc.note;
+      }
+
+      function renderMedia() {
+        const items = MEDIA_PROFILES[document.getElementById('media-profile').value];
+        const pdfPages = Number(document.getElementById('pdf-pages').value);
+        document.getElementById('pdf-lbl').textContent = String(pdfPages);
+        const cappedPages = Math.min(pdfPages, 50);
+
+        let budget = 24;
+        let inlineMb = 0;
+        let degradedCount = 0;
+        const plan = items.slice().reverse().map((it) => {
+          const keepInline = it.sizeMb <= budget;
+          if (keepInline) {
+            budget -= it.sizeMb;
+            inlineMb += it.sizeMb;
+          } else {
+            degradedCount += 1;
+          }
+          return {
+            id: it.id,
+            sizeMb: it.sizeMb,
+            delivery: keepInline ? 'inline_artifact' : 'text_descriptor_path'
+          };
+        });
+
+        document.getElementById('med-inline').textContent = `${inlineMb.toFixed(1)} MiB / 24 MiB`;
+        document.getElementById('med-degraded').textContent = `${degradedCount} to Paths`;
+        document.getElementById('med-pdf').textContent = `${cappedPages} Pages Capped`;
+
+        document.getElementById('med-json').textContent = JSON.stringify({
+          cliVersion: '1.5.32',
+          mediaResolutionOrder: 'newest-first',
+          perRequestInlineLimitMb: 24,
+          pdfFallbackPageCap: 50,
+          inputPdfPages: pdfPages,
+          effectiveFallbackPages: cappedPages,
+          deliveryPlan: plan
+        }, null, 2);
+      }
+
+      document.getElementById('gov-scenario').addEventListener('change', renderGov);
+      ['media-profile', 'pdf-pages'].forEach(id => {
+        document.getElementById(id).addEventListener('change', renderMedia);
+        document.getElementById(id).addEventListener('input', renderMedia);
+      });
+      document.querySelectorAll('#pillar-tabs .pill-toggle').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#pillar-tabs .pill-toggle').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          document.getElementById('pillar-detail').innerHTML = PILLAR_TABS[btn.dataset.tab];
+        });
+      });
+
+      renderGov();
+      renderMedia();
+      document.getElementById('pillar-detail').innerHTML = PILLAR_TABS.hub;
+    </script>
+  </body>
+</html>

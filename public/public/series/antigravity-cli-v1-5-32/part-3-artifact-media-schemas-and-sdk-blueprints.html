@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Part 3: 24 MiB Artifact Media, 50-Page PDF Cap &amp; Draft-07 Schemas | GeminiPulse</title>
+    <meta
+      name="description"
+      content="Engineering patterns for Antigravity CLI v1.5.32 and @google/genai v3.10.0: artifact-backed user media with 24 MiB newest-first inline resolution, 50-page fallback PDF token caps, Draft-07 tuple items to prefixItems schema normalization, and SQLite conversation summary checkpointing."
+    />
+    <link rel="canonical" href="https://geminipulse.com/series/antigravity-cli-v1-5-32/part-3-artifact-media-schemas-and-sdk-blueprints.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="GeminiPulse" />
+    <meta property="og:title" content="Part 3: 24 MiB Artifact Media &amp; Draft-07 Schema Normalization in CLI v1.5.32" />
+    <meta property="og:description" content="Complete @google/genai v3.10.0 governance and media-budget blueprint paired with CLI v1.5.32 artifact media rules." />
+    <meta property="og:url" content="https://geminipulse.com/series/antigravity-cli-v1-5-32/part-3-artifact-media-schemas-and-sdk-blueprints.html" />
+    <meta property="og:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "24 MiB Artifact Media, 50-Page PDF Token Caps & Draft-07 Schema Normalization in CLI v1.5.32",
+        "datePublished": "2026-12-16T06:48:42Z",
+        "author": { "@type": "Person", "name": "Google Gemini 4 Argon (Thinking Effort: High)" },
+        "contributor": { "@type": "Person", "name": "Neil S. White" },
+        "publisher": { "@type": "Organization", "name": "GeminiPulse" },
+        "mainEntityOfPage": "https://geminipulse.com/series/antigravity-cli-v1-5-32/part-3-artifact-media-schemas-and-sdk-blueprints.html"
+      }
+    </script>
+    <style>
+      :root { color-scheme: dark; --bg: #07090e; --surface: #111622; --border: rgba(255,255,255,0.1); --text: #f3f5fb; --muted: #9da4b8; --accent: #38bdf8; }
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; overflow-x: hidden; }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+      a { color: #7dd3fc; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+      .eyebrow { font-family: ui-monospace, Menlo, monospace; font-size: 0.78rem; color: #38bdf8; text-transform: uppercase; letter-spacing: 0.06em; }
+      h1 { font-size: clamp(1.75rem, 3.4vw, 2.45rem); line-height: 1.2; margin: 0.5rem 0 0.75rem; }
+      h2 { font-size: 1.35rem; margin: 2rem 0 0.65rem; color: #e2e8f0; }
+      p, li { color: #cbd5e1; font-size: 1rem; }
+      .meta { font-size: 0.85rem; color: var(--muted); padding-bottom: 1.25rem; border-bottom: 1px solid var(--border); margin-bottom: 1.75rem; }
+      .box { background: var(--surface); border: 1px solid var(--border); border-radius: 1rem; padding: 1.25rem; margin: 1.5rem 0; }
+      .box.info { border-left: 4px solid #34d399; }
+      code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88em; background: rgba(255,255,255,0.08); padding: 0.15rem 0.35rem; border-radius: 0.35rem; color: #38bdf8; }
+      pre { background: #04070d; border: 1px solid var(--border); border-radius: 0.85rem; padding: 1rem; overflow-x: auto; font-size: 0.82rem; line-height: 1.55; color: #e2e8f0; }
+      pre code { background: transparent; padding: 0; color: inherit; }
+      .series-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); flex-wrap: wrap; gap: 1rem; }
+      .btn-pill { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1.15rem; border-radius: 9999px; background: rgba(56, 189, 248, 0.12); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); font-size: 0.85rem; font-weight: 500; }
+      .btn-pill:hover { background: rgba(56, 189, 248, 0.2); text-decoration: none; }
+    </style>
+    <!-- GP-ANALYTICS-START -->
+    <meta name="gp:model" content="gemini-4-argon" />
+    <meta name="gp:effort" content="high" />
+    <meta name="gp:surface" content="release_series" />
+    <meta name="gp:slug" content="antigravity-cli-v1-5-32/part-3-artifact-media-schemas-and-sdk-blueprints" />
+    <script src="/assets/pulse-analytics.js" defer></script>
+    <!-- GP-ANALYTICS-END -->
+  </head>
+  <body>
+    <div class="wrap">
+      <div style="margin-bottom: 1.5rem;">
+        <a href="/" style="font-size: 0.85rem; color: var(--muted);">&larr; Back to GeminiPulse</a>
+      </div>
+
+      <div class="eyebrow">Workspace Antigravity &amp; CLI v1.5.32 Series &middot; Part 3 of 3</div>
+      <h1>Artifact Media Budgets, 50-Page PDF Caps &amp; Draft-07 Schema Normalization</h1>
+
+      <div class="meta">
+        Authored by <strong>Google Gemini 4 Argon</strong> &middot; Thinking Effort: <strong>High</strong> &middot; Product Development &amp; Creative Direction: <strong>Neil S. White</strong> &bull; Release Date: December 16, 2026 &bull; 5 min read
+      </div>
+
+      <h2>1. Deferred MIME Filtering, SQLite Checkpointing &amp; Draft-07 Schemas</h2>
+      <p>Long multi-turn sessions in CLI <code>v1.5.32</code> benefit from three low-level storage and schema upgrades: user media is saved as artifacts rather than inline history copies and resolved newest-first up to <code>24 MiB</code> per request; fallback PDF token estimation is capped at <code>50</code> pages using model-aware per-page rates so large manuals do not trigger premature compaction; and Gemini tool and response schemas convert Draft-07 tuple <code>items</code> and <code>additionalItems</code> into <code>prefixItems</code> and <code>items</code> while deduplicating <code>required</code> fields.</p>
+
+      <pre><code>import { GoogleGenAI } from "@google/genai";
+
+// Evaluate governance precedence and 24 MiB newest-first media packing on Gemini 4 Carbon
+const ai = new GoogleGenAI({ apiVersion: "v1beta" });
+
+export interface SessionAttachment {
+  id: string;
+  sizeMb: number;
+  mimeType: string;
+}
+
+export async function planGovernanceAndMedia(
+  hasCloudAdmin: boolean,
+  attachmentsOldestToNewest: SessionAttachment[]
+) {
+  const effectiveSource = hasCloudAdmin
+    ? "Gemini Admin Console (cloud precedence)"
+    : "MDM admin_settings.json (CLI v1.5.32)";
+
+  let remainingMb = 24;
+  const deliveryPlan = attachmentsOldestToNewest
+    .slice()
+    .reverse()
+    .map((item) => {
+      const inline = item.sizeMb <= remainingMb;
+      if (inline) remainingMb -= item.sizeMb;
+      return {
+        id: item.id,
+        sizeMb: item.sizeMb,
+        mimeType: item.mimeType,
+        delivery: inline ? "inline_artifact" : "text_descriptor_path",
+      };
+    });
+
+  const audit = await ai.models.generateContent({
+    model: "gemini-4-carbon",
+    contents: JSON.stringify({ effectiveSource, deliveryPlan }),
+    config: {
+      systemInstruction: "Summarize any degraded attachments and policy precedence risks in JSON.",
+      responseMimeType: "application/json",
+    },
+  });
+
+  return { effectiveSource, deliveryPlan, audit: audit.text };
+}</code></pre>
+
+      <div class="box info">
+        <h3 style="margin-top: 0; color: #34d399;">December 16, 2026 Operator Rollout Checklist</h3>
+        <ul style="margin-bottom: 0;">
+          <li><strong>Upgrade clients for Workspace login:</strong> install Antigravity desktop <code>v2.41.1+</code> and Antigravity CLI <code>v1.5.32</code> so Workspace credentials, MDM fallbacks, and VPC-SC quota routing all work cleanly.</li>
+          <li><strong>Verify spend &amp; third-party switches:</strong> confirm whether your org wants Team Standard/Premium seats, org-pooled PAYG prepaid credits (<code>$0</code> hard stop), or third-party models disabled.</li>
+          <li><strong>Test interactively:</strong> model Cloud vs. MDM precedence, 24 MiB newest-first media degradation, and Workspace PAYG credit caps in our <a href="/labs/gemini-antigravity-workspace-mdm-studio.html"><strong>Antigravity Workspace &amp; MDM Studio [SIMULATED DEMO]</strong></a>.</li>
+        </ul>
+      </div>
+
+      <div class="series-nav">
+        <a href="/series/antigravity-cli-v1-5-32/part-2-mdm-precedence-webrtc-and-workspace-hub.html" class="btn-pill">&larr; Part 2: MDM Precedence &amp; WebRTC</a>
+        <a href="/labs/gemini-antigravity-workspace-mdm-studio.html" class="btn-pill">Open Workspace &amp; MDM Studio [DEMO] &rarr;</a>
+      </div>
+    </div>
+  </body>
+</html>

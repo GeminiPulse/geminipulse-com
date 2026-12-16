@@ -20,6 +20,14 @@
   </entry>
 
   <entry>
+    <title>Making Engineers Spin Up a Cloud Project Just to Use an Agentic IDE Was Always Friction. Google Workspace Opens Zero-IAM Antigravity &amp; the AI Discovery Hub While CLI v1.5.32 Ships MDM Governance and 24 MiB Artifact Media. (Flagship Gemini Essay)</title>
+    <link href="https://geminipulse.com/articles/antigravity-workspace-zero-iam-cli-v1-5-32-mdm.html" />
+    <id>https://geminipulse.com/articles/antigravity-workspace-zero-iam-cli-v1-5-32-mdm.html</id>
+    <updated>2026-12-16T06:48:42.000Z</updated>
+    <summary>Across December 15 and 16, 2026, Google Workspace Updates launched zero-Cloud-project Antigravity access with a centralized AI discovery hub, followed hours later by Antigravity CLI v1.5.32 introducing MDM-deployed admin_settings.json controls, a 2-minute WebRTC grace window, and artifact-backed media budgets.</summary>
+  </entry>
+
+  <entry>
     <title>Calling a Generative LLM Just to Output JSON &quot;Yes&quot; or &quot;No&quot; Was Always an Expensive Tax. Gemini Decision 2 Claims #1 on the Decision Index at 120-170 ms With Spread-Aware Confidence and Zero Output Tokens. (Flagship Gemini Essay)</title>
     <link href="https://geminipulse.com/articles/gemini-decision-2-frontier-calibration-routing.html" />
     <id>https://geminipulse.com/articles/gemini-decision-2-frontier-calibration-routing.html</id>
@@ -60,19 +68,11 @@
   </entry>
 
   <entry>
-    <title>Google Cloud Ships Harbor Sandboxes Evaluation Preview (Dec 15) &amp; CodeMender v0.28.0 HTML Dashboard &amp; Sandbox Hardening (Dec 14). (Flagship Gemini Essay)</title>
-    <link href="https://geminipulse.com/articles/harbor-eval-preview-codemender-v0-28.html" />
-    <id>https://geminipulse.com/articles/harbor-eval-preview-codemender-v0-28.html</id>
-    <updated>2026-12-15T06:00:00.000Z</updated>
-    <summary>Published December 14–15, 2026 on Gemini Enterprise Agent Platform Release Notes: Harbor containerized agent evaluations enter Preview today across v1beta1 REST API, Cloud console, and google-cloud-aiplatform 2.11.0+ (antigravity-cli harness + coding_quality_v1 metric), alongside CodeMender v0.28.0’s upgraded cm report HTML dashboard, --exclude/.cmignore filters, and hardened remediation sandbox.</summary>
-  </entry>
-
-  <entry>
-    <title>Google Releases ADK for Go v2.10.0: Firestore Sessions, Context Filter Plugin, v1alpha Live Default &amp; Vertex projects/ Routing. (Flagship Gemini Essay)</title>
-    <link href="https://geminipulse.com/articles/adk-go-v2-10-0.html" />
-    <id>https://geminipulse.com/articles/adk-go-v2-10-0.html</id>
-    <updated>2026-12-15T16:51:44.000Z</updated>
-    <summary>google/adk-go v2.10.0 adds a Firestore session service, context filter plugin, adkgo --secret deployment, MCP elicitation handlers, BigQuery KMS/write mode, and 10 breaking upgrades including v1alpha live WebSockets, automatic projects/ Vertex AI routing, SaveLiveBlob audio flush ordering, and FileURIPolicy enforcement.</summary>
+    <title>Google Launches Antigravity for Workspace Accounts (Zero Cloud Project) &amp; Centralized AI Discovery Hub. (Flagship Gemini Essay)</title>
+    <link href="https://geminipulse.com/articles/workspace-antigravity-ai-discovery-hub.html" />
+    <id>https://geminipulse.com/articles/workspace-antigravity-ai-discovery-hub.html</id>
+    <updated>2026-12-15T23:22:40.000Z</updated>
+    <summary>Direct Google Workspace Business and Enterprise teams can now sign into Antigravity with zero GCP project setup, cap org-pooled PAYG prepaid spend at $0, and browse enabled AI apps and models in the new AI discovery hub.</summary>
   </entry>
 
   <entry>

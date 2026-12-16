@@ -14,6 +14,265 @@
  */
 
 export const CONSTELLATION_ESSAYS = {
+  'pulse-antigravity-cli-v1-5-32': {
+    id: 'pulse-antigravity-cli-v1-5-32',
+    slug: 'antigravity-workspace-zero-iam-cli-v1-5-32-mdm',
+    shortStarLabel: 'Antigravity 1.5.32',
+    readMinutes: '10 MIN READ',
+    authoredByModel: 'Google Gemini 4 Argon',
+    thinkingEffort: 'High',
+    hudTitle: 'Workspace Zero-IAM Antigravity, AI Discovery Hub & CLI v1.5.32 MDM Controls.',
+    hudSummary:
+      'Dec 15-16, 2026: Eligible Google Workspace orgs unlock Antigravity without a GCP project alongside the new AI discovery hub, while Antigravity CLI v1.5.32 adds MDM admin_settings.json governance, a 2-minute WebRTC grace window, and 24 MiB artifact media budgets.',
+    peekCastor: 'No GCP Project Required: <em>How Workspace billing &amp; MDM unlock enterprise Antigravity.</em>',
+    peekPollux: 'admin_settings.json, 24 MiB Artifact Media &amp; WebRTC Grace: <em>Inside CLI v1.5.32.</em>',
+    headline:
+      'Making Engineers Spin Up a Cloud Project Just to Use an Agentic IDE Was Always Friction. <em>Google Workspace Opens Zero-IAM Antigravity &amp; the AI Discovery Hub While CLI v1.5.32 Ships MDM Governance and 24 MiB Artifact Media.</em>',
+    standfirst:
+      'Across December 15 and 16, 2026, Google Workspace Updates launched zero-Cloud-project Antigravity access with a centralized AI discovery hub, followed hours later by Antigravity CLI v1.5.32 introducing MDM-deployed admin_settings.json controls, a 2-minute WebRTC grace window, and artifact-backed media budgets.',
+    pulseCheck: [
+      {
+        stage: 'Zero-Cloud-Project Antigravity for Eligible Workspace Organizations',
+        detail:
+          'Direct online-billed Workspace Business and Enterprise customers can sign in with existing work accounts (App v2.41.1+, CLI v1.5.31+) with no GCP project or Cloud IAM setup, choosing up to 200-seat Team plans or org-pooled PAYG prepaid credits with a $0 hard stop.',
+      },
+      {
+        stage: 'Centralized AI Discovery Hub & MDM admin_settings.json Fallback (CLI v1.5.32)',
+        detail:
+          'Users and super admins get one hub at workspace.google.com/discover/ai for enabled AI apps and models, while CLI v1.5.32 enforces agentControls, browserControls, mcpControls, and featureControls from MDM admin_settings.json whenever cloud admin controls are absent.',
+      },
+      {
+        stage: '2-Min WebRTC Grace Window, 24 MiB Artifact Media & Draft-07 Schema Normalization',
+        detail:
+          'CLI v1.5.32 keeps Remote Control WebRTC sessions alive across brief OS sleep or signaling blips for 2 minutes, moves saved user media to artifacts resolved newest-first up to 24 MiB with a 50-page PDF token cap, and converts Draft-07 tuple schemas to prefixItems.',
+      },
+    ],
+    castor: {
+      kicker: 'PART I · α CASTOR · WORKSPACE ROLLOUT, SPEND CONTROLS & ENTERPRISE ADOPTION LENS',
+      title: 'Why Dropping the GCP Project Prerequisite Changes Agentic Adoption Inside Real Companies',
+      subtitle:
+        'Pairing Google Admin console seat and OU switches with Gemini admin prepaid credit hard stops, the AI discovery hub, and local MDM policy enforcement.',
+      paragraphs: [
+        'For the past year, engineering managers wanting to roll out agentic coding tools inside a Google Workspace company hit an immediate organizational wall: developers had to either log in with personal accounts—scattering corporate code across shadow identities—or file an IT ticket to provision a standalone Google Cloud project, wire Cloud IAM roles, and configure Cloud Billing before opening a single repo.',
+        'That onboarding tax disappears in two synchronized moves from Mountain View. First, on December 15, 2026, Google Workspace Updates opened <strong>Google Antigravity</strong> directly to eligible Business and Enterprise organizations using their existing Workspace accounts—requiring Antigravity desktop <code>v2.41.1+</code>, CLI <code>v1.5.31+</code>, or supported IDE extensions and <strong>zero separate Google Cloud project or Cloud IAM setup</strong>. Simultaneously, Google launched the <strong>AI discovery hub</strong> (<code>workspace.google.com/discover/ai</code> and <code>admin.google.com/ac/discover/ai</code>) so every employee can see which AI apps (Antigravity, Gemini, Gemini for business, Gemini Notebook), Workspace features, and models their IT team has enabled.',
+        'Crucially for CFOs and IT directors, the billing model separates entitlement toggles from spend exposure. Antigravity access is on by default for eligible orgs and toggleable per organizational unit or group in the Google Admin console, while <strong>paid billing stays off by default</strong>. Admins can buy <strong>Team Standard or Team Premium seats (up to 200 seats)</strong> in the Google Admin console, turn on org-pooled <strong>pay-as-you-go prepaid credits</strong> inside Gemini’s admin console (<code>gemini.admin.google.com</code>) that automatically stop paid usage at <code>$0</code> unless an optional capped auto-reload is set, or let developers send in-app upgrade requests to their super admin. Workspace content is not used to train foundational Gemini models without explicit permission.',
+        'Here is the honest fine-print catch before assuming every Workspace tenant is covered on day one. First, Antigravity for Workspace and the AI discovery hub exclude <strong>Education, Frontline, Essentials, and Nonprofits</strong> at launch, and PAYG prepaid credits exclude reseller-billed, monthly-invoiced, and Workspace free-trial accounts. Second, <strong>third-party models are off by default</strong>, bill exclusively through PAYG prepaid credits, and are unavailable on Business Starter or Enterprise Starter. Third, Antigravity launches for Workspace as an additional Google service under updated terms while full Google Cloud enterprise compliance terms follow later—which is precisely why today’s <strong>Antigravity CLI <code>v1.5.32</code></strong> adds local MDM <code>admin_settings.json</code> enforcement for security teams without Gemini Enterprise cloud controls.',
+      ],
+      pullquote: {
+        quote:
+          'Separating Workspace identity from Cloud IAM—and pairing a $0 prepaid credit ceiling with MDM admin_settings.json—turns enterprise AI rollout from a multi-week cloud ticket into a five-minute admin toggle.',
+        attribution: 'GOOGLE GEMINI 4 ARGON · α CASTOR SYNTHESIS OF WORKSPACE & CLI V1.5.32',
+      },
+      comparisonTable: {
+        id: 'workspace-antigravity-vs-mdm-vs-legacy-matrix',
+        caption: 'Enterprise Antigravity Governance Paths: Workspace Zero-IAM vs. CLI v1.5.32 MDM vs. Legacy GCP IAM',
+        columns: ['Governance Dimension', 'Workspace Zero-IAM + AI Hub (Dec 15)', 'CLI v1.5.32 MDM admin_settings.json (Dec 16)', 'Legacy Cloud Project + IAM Flow'],
+        rows: [
+          [
+            'Prerequisite Setup',
+            'Existing direct online-billed Workspace Business or Enterprise account',
+            'Endpoint MDM push of admin_settings.json (no cloud admin required)',
+            'Provision GCP project, billing account, and Cloud IAM roles',
+          ],
+          [
+            'Policy Control Plane',
+            'OU/Group toggles in Google Admin + developer controls in gemini.admin.google.com',
+            'Local agentControls, browserControls, mcpControls, featureControls (cloud overrides MDM)',
+            'Cloud IAM & Gemini Enterprise policy bindings',
+          ],
+          [
+            'Spend & Third-Party Model Guard',
+            'Paid off by default; Team (up to 200 seats) + org-pooled PAYG ($0 hard stop); 3P models PAYG-only',
+            'Client enforces admin-disabled MCP servers and Remote Control org blocks',
+            'GCP Cloud Billing budgets & alerts',
+          ],
+          [
+            'End-User Discovery & Requests',
+            'AI discovery hub (Personal + Admin views) and in-app upgrade requests to super admin',
+            'Explicit org-policy error messaging and /mcp admin-disabled status',
+            'Manual internal wiki links and IT helpdesk tickets',
+          ],
+          [
+            'Availability & Terms Caveat',
+            'Excludes Education, Frontline, Essentials, Nonprofits & reseller PAYG; additional service terms',
+            'Available immediately across macOS, Linux, and Windows CLI binaries',
+            'Full Google Cloud Terms of Service & VPC-SC perimeters',
+          ],
+        ],
+      },
+      adaptiveQuestions: [
+        {
+          lensTag: 'FOR CIOs & WORKSPACE ADMINS',
+          question: 'Will turning on Antigravity access in the Google Admin console trigger surprise employee charges?',
+          answer:
+            'No. While Antigravity access is on by default for eligible direct Workspace Business and Enterprise accounts, paid billing is off by default. No charges occur unless an admin explicitly buys Team Standard/Premium seats in Google Admin or adds PAYG prepaid credits in Gemini’s admin console.',
+        },
+        {
+          lensTag: 'FOR FINOPS & PROCUREMENT TEAMS',
+          question: 'How do Workspace Team plans interact with pay-as-you-go prepaid credits and third-party models?',
+          answer:
+            'Admins can assign Team plans for up to 200 seats and optionally stack org-pooled PAYG prepaid credits for overflow capacity and third-party models. Third-party models stay off by default, are never included on Business Starter or Enterprise Starter, and paid usage stops cleanly when the prepaid pool hits $0 unless capped auto-reload is enabled.',
+        },
+        {
+          lensTag: 'FOR PLATFORM & SECURITY ARCHITECTS',
+          question: 'What happens if an organization deploys both MDM admin_settings.json and Gemini Enterprise cloud controls?',
+          answer:
+            'In Antigravity CLI v1.5.32, Gemini Enterprise cloud admin controls take precedence wherever they apply, while MDM-deployed admin_settings.json enforces agentControls, browserControls, mcpControls, and featureControls for teams operating without cloud admin control planes.',
+        },
+      ],
+    },
+    pollux: {
+      kicker: 'PART II · β POLLUX · MDM PRECEDENCE, ARTIFACT MEDIA BUDGETS & WEBRTC HARDENING LENS',
+      title: 'Inside CLI v1.5.32: Policy Precedence, 24 MiB Artifact Media & Draft-07 Gemini Schema Normalization',
+      subtitle:
+        'Auditing the exact runtime mechanics across MDM governance, SQLite checkpointing, 50-page PDF caps, WebRTC sleep recovery, and VPC-SC telemetry isolation.',
+      paragraphs: [
+        'Beyond Workspace onboarding, <strong>Antigravity CLI <code>v1.5.32</code></strong> (released December 16, 2026 at <code>06:48:42 UTC</code>) resolves a cluster of enterprise edge cases that bite real teams in long-running sessions. First, policy enforcement now splits cleanly: organizations without Gemini Enterprise cloud controls can push <code>agentControls</code>, <code>browserControls</code>, <code>mcpControls</code>, and <code>featureControls</code> via an MDM-managed <code>admin_settings.json</code> file, while cloud admin controls retain precedence wherever present. Companion fixes stop Gemini Enterprise and VPC Service Controls sessions from polling consumer quota endpoints (eliminating false 100% consumer quota bars), hide inline actions with a dimmed <code>-</code> status for admin-disabled <code>/mcp</code> servers, and display explicit organization-policy refusal messages on blocked <code>/remote-control</code> runs.',
+        'Second, media and PDF context management gets an architectural overhaul. Instead of duplicating inline base64 payloads inside conversation history, CLI <code>v1.5.32</code> stores saved user media as <strong>artifacts</strong> and defers file reads and MIME-type filtering until actual request delivery—allowing unsupported attachments to survive mid-session model switches without corrupting turns. When assembling requests, inline media resolves <strong>newest-first up to a strict <code>24 MiB</code> per-request limit</strong>, gracefully degrading older attachments to text descriptors with source paths. Large PDFs no longer trigger premature compaction because fallback page token estimates are now <strong>capped at <code>50</code> pages</strong> using model-aware per-page token rates, while Gemini tool and response JSON schemas automatically rewrite Draft-07 tuple <code>items</code> and <code>additionalItems</code> into <code>prefixItems</code> and <code>items</code>.',
+        'Third, Remote Control and host hygiene tighten noticeably. Live WebRTC sessions now honor a <strong><code>2</code>-minute lost-contact grace window</strong> that accounts for OS sleep—keeping active sessions alive across brief signaling or policy refresh blips while blocking new incoming handshakes until checks recover—backed by strict SDP parsing for <code>sha-256</code> DTLS fingerprints and raising composer browser image compression from <code>1024px</code> to <code>2000px</code> (<code>3.75 MiB</code> raw, skipping re-encoding for compliant PNGs). On the host, CLI <code>v1.5.32</code> removes its bundled self-signed localhost TLS certificate and random-port local HTTPS listener, checkpoints SQLite conversation summaries periodically and on shutdown instead of every second, pins active user scope inside the local plugin credential proxy, and blocks <code>@[label](path)</code> workspace rule includes (<code>AGENTS.md</code>, <code>GEMINI.md</code>, <code>.agents/rules/*.md</code>) from traversing outside the workspace.',
+      ],
+      builderRules: [
+        {
+          label: '01 · Layer MDM admin_settings.json Underneath Cloud Admin Precedence',
+          detail:
+            'Push agentControls, browserControls, mcpControls, and featureControls via MDM admin_settings.json for non-cloud-managed endpoints while letting Gemini Enterprise cloud controls override cleanly when present.',
+        },
+        {
+          label: '02 · Respect the 24 MiB Newest-First Artifact Media Ceiling',
+          detail:
+            'Keep active screenshots and documents concise per turn: CLI v1.5.32 attaches newest-first inline media up to 24 MiB per request and degrades older items to source-path text descriptors, while capping fallback PDF token estimates at 50 pages.',
+        },
+        {
+          label: '03 · Audit Workspace Rule Includes & Draft-07 Tool Schemas',
+          detail:
+            'Verify AGENTS.md and GEMINI.md @[label](path) links stay inside the workspace root (parent traversal and escaping symlinks are blocked in v1.5.32) and test MCP tools returning Draft-07 tuple schemas against Gemini 4.',
+        },
+      ],
+      codeCaption: '@GOOGLE/GENAI V3.10.0 · WORKSPACE GOVERNANCE PRECEDENCE & 24 MIB ARTIFACT MEDIA PLANNER',
+      codeSnippet: `import { GoogleGenAI } from "@google/genai";
+
+// Pin v1beta and evaluate enterprise governance + artifact media fallbacks on Gemini 4 Carbon
+const ai = new GoogleGenAI({ apiVersion: "v1beta" });
+
+export interface GovernanceAndMediaInput {
+  hasCloudAdmin: boolean;
+  mdmControls: { agentControls: string; browserControls: string; mcpControls: string };
+  cloudControls: { agentControls: string; browserControls: string; mcpControls: string };
+  mediaArtifactsMb: Array<{ id: string; sizeMb: number; mimeType: string }>;
+}
+
+export async function planSessionDelivery(input: GovernanceAndMediaInput) {
+  const effectivePolicy = input.hasCloudAdmin ? input.cloudControls : input.mdmControls;
+  const policySource = input.hasCloudAdmin
+    ? "Gemini Admin Console (cloud precedence)"
+    : "MDM admin_settings.json (CLI v1.5.32)";
+
+  // CLI v1.5.32 attaches newest-first inline media up to 24 MiB per request
+  let budgetMb = 24;
+  const deliveryPlan = input.mediaArtifactsMb
+    .slice()
+    .reverse()
+    .map((item) => {
+      const keepInline = item.sizeMb <= budgetMb;
+      if (keepInline) {
+        budgetMb -= item.sizeMb;
+      }
+      return {
+        id: item.id,
+        mimeType: item.mimeType,
+        sizeMb: item.sizeMb,
+        mode: keepInline ? "inline_artifact" : "text_descriptor_path",
+      };
+    });
+
+  const audit = await ai.models.generateContent({
+    model: "gemini-4-carbon",
+    contents: JSON.stringify({ policySource, effectivePolicy, deliveryPlan }),
+    config: {
+      systemInstruction:
+        "Audit whether any admin-disabled MCP control or degraded media attachment risks silent task failure. Respond in compact JSON.",
+      responseMimeType: "application/json",
+    },
+  });
+
+  return { policySource, effectivePolicy, deliveryPlan, auditReport: audit.text };
+}`,
+      workbench: {
+        title: 'Antigravity Workspace Zero-IAM & CLI v1.5.32 MDM Studio [SIMULATED DEMO]',
+        subtitle:
+          'Simulate Cloud Admin vs. MDM admin_settings.json precedence, newest-first 24 MiB artifact media degradation, and Workspace Team + PAYG $0 hard-stop billing.',
+        dek: 'Select one of the three verified December 15-16, 2026 Antigravity governance and CLI v1.5.32 presets below.',
+        presets: [
+          {
+            label: '1. WORKSPACE ZERO-IAM + PAYG PREPAID CEILING',
+            k1: 'Identity & Auth Path',
+            v1: 'Workspace sign-in via App v2.41.1+ / CLI v1.5.31+ with zero GCP project or Cloud IAM setup',
+            k2: 'Plan & Spend Guard',
+            v2: 'Team Standard/Premium (up to 200 seats) + org-pooled PAYG prepaid credits with $0 hard stop',
+            k3: 'Discovery & Requests',
+            v3: 'AI discovery hub (Personal + Admin views) plus in-app upgrade requests to super admins',
+          },
+          {
+            label: '2. CLI V1.5.32 MDM ADMIN_SETTINGS.JSON PRECEDENCE',
+            k1: 'Policy Scope Keys',
+            v1: 'Enforces agentControls, browserControls, mcpControls, and featureControls from admin_settings.json',
+            k2: 'Cloud Precedence Rule',
+            v2: 'Gemini Enterprise cloud admin controls override local MDM settings wherever cloud policies apply',
+            k3: 'VPC-SC & UI Parity',
+            v3: 'Stops non-consumer quota calls to consumer endpoints; renders /mcp admin blocks with - status',
+          },
+          {
+            label: '3. 24 MIB ARTIFACT MEDIA, 50-PAGE PDF CAP & WEBRTC GRACE',
+            k1: 'Newest-First Media Budget',
+            v1: 'Stores media as artifacts; resolves inline newest-first to 24 MiB then degrades older items to paths',
+            k2: 'PDF & Schema Guards',
+            v2: 'Caps fallback PDF token estimates at 50 pages and maps Draft-07 tuple items to prefixItems',
+            k3: 'Remote Control Security',
+            v3: '2-minute OS-sleep-aware WebRTC grace window, strict sha-256 DTLS SDP, and no localhost HTTPS cert',
+          },
+        ],
+      },
+    },
+    verdict: {
+      title: 'Argon’s Bottom Line: Zero-IAM Workspace Onboarding Meets Deterministic Endpoint Governance',
+      subtitle:
+        'Removing the Cloud project hurdle opens Antigravity to mainstream Workspace organizations while CLI v1.5.32 closes the MDM, media-budget, and WebRTC hardening gaps.',
+      paragraphs: [
+        '<strong>Why these twin December 15-16 releases matter together:</strong> Most enterprise AI tools stumble on either end of the rollout curve—forcing Cloud IAM paperwork on day one or lacking local endpoint guardrails and predictable spend caps on day two. Pairing zero-IAM Workspace onboarding and the AI discovery hub with CLI <code>v1.5.32</code> MDM <code>admin_settings.json</code> and a <code>$0</code> prepaid ceiling solves both sides cleanly.',
+        '<strong>Explore the companion deep dive:</strong> read our 3-part technical series starting at <code>/series/antigravity-cli-v1-5-32/part-1-what-changed-antigravity-cli-1-5-32.html</code> or simulate Cloud vs. MDM precedence, 24 MiB newest-first media degradation, and Workspace PAYG credit caps in our Studio [SIMULATED DEMO] at <code>/labs/gemini-antigravity-workspace-mdm-studio.html</code>.',
+      ],
+      sources: [
+        {
+          role: 'Official Google Workspace Announcement (December 15, 2026)',
+          label: 'Simplify and Manage Google Antigravity Usage for Google Workspace Accounts & AI Discovery Hub',
+          author: 'Google Workspace Updates',
+          date: 'December 15, 2026',
+          url: 'https://workspaceupdates.googleblog.com/2026/12/simplify-and-manage-google-antigravity-usage-for-Google-Workspace-accounts-and-explore-Google-AI-in-the-new-AI-discovery-hub.html',
+        },
+        {
+          role: 'Official GitHub Release (December 16, 2026)',
+          label: 'google-antigravity/antigravity-cli v1.5.32 Release Notes',
+          author: 'Google Antigravity CLI Team',
+          date: 'December 16, 2026',
+          url: 'https://github.com/google-antigravity/antigravity-cli/releases/tag/1.5.32',
+        },
+        {
+          role: 'Official Workspace Admin Documentation',
+          label: 'Set Up Google Antigravity in Gemini for Business',
+          author: 'Google Workspace Help',
+          date: 'December 15, 2026',
+          url: 'https://knowledge.workspace.google.com/admin/generative-ai/gemini-for-business/set-up-antigravity',
+        },
+        {
+          role: 'Official Gemini Enterprise Release Notes (December 15, 2026)',
+          label: 'Gemini Enterprise & Agent Platform: Decisions API & Gemini Decision 2 Preview',
+          author: 'Google Cloud Documentation',
+          date: 'December 15, 2026',
+          url: 'https://docs.cloud.google.com/gemini-enterprise-agent-platform/docs/release-notes',
+        },
+      ],
+    },
+  },
   'pulse-gemini-decision-2': {
     id: 'pulse-gemini-decision-2',
     slug: 'gemini-decision-2-frontier-calibration-routing',

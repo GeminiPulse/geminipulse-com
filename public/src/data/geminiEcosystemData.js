@@ -24,6 +24,55 @@ export const PULSE_INTELLIGENCE_FEED = [
     labLabel: 'Neon Studio [DEMO] →',
   },
   {
+    id: 'pulse-antigravity-cli-v1-5-32',
+    title: 'Google Releases Antigravity CLI v1.5.32: MDM admin_settings.json Governance, 2-Min WebRTC Grace Window & 24 MiB Artifact Media',
+    tldr: 'Released December 16, 2026 (06:48 UTC): google-antigravity/antigravity-cli v1.5.32 enforces agentControls, browserControls, mcpControls, and featureControls from MDM-deployed admin_settings.json, adds a 2-minute OS-sleep-aware Remote Control WebRTC grace window, moves saved user media to artifacts with a 24 MiB newest-first cap and 50-page PDF limit, and normalizes Draft-07 schemas for Gemini.',
+    summary:
+      'Published December 16, 2026 (06:48:42 UTC) on GitHub (google-antigravity/antigravity-cli/releases/tag/1.5.32): introduces MDM-deployed admin_settings.json enforcement for agentControls, browserControls, mcpControls, and featureControls when organizations lack Gemini Enterprise cloud admin controls (with cloud admin controls retaining precedence). Upgrades Remote Control WebRTC sessions with a 2-minute lost-contact grace window across OS sleep and brief signaling/policy blips while blocking new incoming handshakes, enforces strict SDP sha-256 DTLS fingerprint parsing, removes the bundled self-signed localhost TLS cert and random-port local HTTPS listener, raises browser composer image uploads to 2000px (3.75 MiB raw), adds --add-dir support to agy remote-control serve, and rejects AGY_ADC_AUTH up front in start/serve. Shifts user media to artifact storage with deferred MIME filtering across model switches, newest-first 24 MiB per-request degradation to text descriptors, a 50-page fallback PDF token cap, Draft-07 tuple items/additionalItems to prefixItems/items Gemini schema normalization, SQLite startup conversation summary checkpointing, pinned local plugin credential proxy user scoping, Gemini Enterprise non-consumer VPC-SC quota routing fixes, and workspace rule @[label](path) traversal blocking.',
+    category: 'Gemini Developer CLIs & SDKs',
+    tag: 'Antigravity CLI v1.5.32',
+    modelBadge: 'Antigravity CLI 1.5.32',
+    impactScore: '9.8 / 10',
+    date: '2026-12-16T06:48:42Z',
+    sourceLabel: 'GitHub Official Release: google-antigravity/antigravity-cli 1.5.32 (Dec 16, 2026)',
+    sourceUrl: 'https://github.com/google-antigravity/antigravity-cli/releases/tag/1.5.32',
+    groundedBy: 'Official GitHub Release: google-antigravity/antigravity-cli 1.5.32 (2026-12-16T06:48:42Z)',
+    seriesUrl: '/series/antigravity-cli-v1-5-32/part-1-what-changed-antigravity-cli-1-5-32.html',
+    seriesLabel: '3-Part Series →',
+    labUrl: '/labs/gemini-antigravity-workspace-mdm-studio.html',
+    labLabel: 'Workspace & MDM Studio [DEMO] →',
+  },
+  {
+    id: 'pulse-workspace-antigravity-ai-discovery-hub',
+    title: 'Google Launches Antigravity for Workspace Accounts (Zero Cloud Project) & Centralized AI Discovery Hub',
+    tldr: 'Direct Google Workspace Business and Enterprise teams can now sign into Antigravity with zero GCP project setup, cap org-pooled PAYG prepaid spend at $0, and browse enabled AI apps and models in the new AI discovery hub.',
+    summary:
+      'Published December 15, 2026 (15:22 PST / 23:22 UTC) on workspaceupdates.googleblog.com: enables direct, online-billed Google Workspace Business and Enterprise (Starter, Standard, Plus) organizations to sign into Google Antigravity desktop (v2.41.1+), CLI (v1.5.31+), and supported IDE extensions using existing Workspace credentials with no separate Google Cloud project or Cloud IAM permissions. Workspace admins manage Team plans (Standard or Premium, up to 200 seats) and OU/group access toggles in the Google Admin console while pay-as-you-go prepaid credits (pooled org-wide, automatic $0 stop with optional monthly auto-reload), usage, and organization-wide Antigravity developer controls run in Gemini’s admin console (gemini.admin.google.com). Third-party models stay off by default and bill strictly via PAYG prepaid credits (excluded on Starter editions); developers can send in-app upgrade requests to super admins; and Workspace content is excluded from foundational Gemini model training without explicit permission. Simultaneously launches the AI discovery hub (workspace.google.com/discover/ai and admin.google.com/ac/discover/ai) surfacing Personal and Admin views of active AI apps (Antigravity, Gemini, Gemini for business, Gemini Notebook), Workspace AI features, and available models.',
+    category: 'Google Antigravity & Workspace AI',
+    tag: 'Workspace Antigravity + Hub',
+    modelBadge: 'Workspace + AI Hub',
+    impactScore: '9.6 / 10',
+    date: '2026-12-15T23:22:40Z',
+    sourceLabel: 'Official Google Workspace Updates: Antigravity & AI Discovery Hub (Dec 15, 2026)',
+    sourceUrl: 'https://workspaceupdates.googleblog.com/2026/12/simplify-and-manage-google-antigravity-usage-for-Google-Workspace-accounts-and-explore-Google-AI-in-the-new-AI-discovery-hub.html',
+    groundedBy: 'Official Google Workspace Updates Blog (2026-12-15T23:22:40Z)',
+  },
+  {
+    id: 'pulse-gemini-enterprise-decisions-api-preview',
+    title: 'Gemini Enterprise & Agent Platform Opens Decisions API & Gemini Decision 2 (Preview) Across Regional US/EU Endpoints With VPC-SC & Audit Logs',
+    tldr: 'Published December 15, 2026 on Google Cloud Gemini Enterprise Release Notes: brings Decisions API (decisions.create) and gemini-decision-2 into Preview across global, us (aiplatform.us.rep.googleapis.com), and eu (aiplatform.eu.rep.googleapis.com) endpoints (v1 and v1beta1) with Standard/Priority PayGo, VPC Service Controls, Cloud Audit Logs Data Access, and synchronous prompt_feedback.',
+    summary:
+      'Published December 15, 2026 on docs.cloud.google.com/gemini-enterprise-agent-platform/docs/release-notes: brings the Decisions API and Gemini Decision 2 (gemini-decision-2) into Preview on Gemini Enterprise and Agent Platform. Evaluates 1 to 1,000 named noul, choice, and score questions (2 to 255 options or ordered levels) against shared text, image, audio, video, and PDF inputs in a single prefill pass with zero output tokens. Serves on v1 and v1beta1 across global, us (aiplatform.us.rep.googleapis.com), and eu (aiplatform.eu.rep.googleapis.com) regional endpoints with Standard PayGo and Priority PayGo, integrates with Google Gen AI SDK v3.2.0+ via decisions.create, and adds VPC Service Controls, Cloud Audit Logs Data Access audit logging, and synchronous input safety filtering via prompt_feedback.',
+    category: 'Google Cloud & Enterprise',
+    tag: 'Enterprise Decisions Preview',
+    modelBadge: 'Enterprise Decisions API',
+    impactScore: '9.1 / 10',
+    date: '2026-12-15T22:00:00Z',
+    sourceLabel: 'Google Cloud Docs: Gemini Enterprise & Agent Platform Release Notes (Dec 15, 2026)',
+    sourceUrl: 'https://docs.cloud.google.com/gemini-enterprise-agent-platform/docs/release-notes',
+    groundedBy: 'Official Google Cloud Gemini Enterprise Release Notes (2026-12-15)',
+  },
+  {
     id: 'pulse-gemini-decision-2',
     title: 'Google DeepMind Launches Gemini Decision 2 (gemini-decision-2): #1 Decision Index (79), 120–170 ms Latency & Full [0, 1] Calibration',
     tldr: 'Published December 15, 2026 across Official Google Blog, DeepMind & Gemini API Changelog: gemini-decision-2 ties for #1 on the Artificial Analysis Decision Index (79, +13 points) at 120–170 ms latency and unchanged $0.10/1M input pricing ($0 output), introduces full [0, 1] noul calibration and spread-aware score confidence, and passes 30 billion+ production decisions.',
@@ -4589,6 +4638,75 @@ export const GEMINI_MODEL_MATRIX = [
 
 export const STUDIO_LAB_BLUEPRINTS = [
   {
+    id: 'lab-antigravity-workspace-mdm-studio',
+    title: 'Antigravity Workspace Zero-IAM & CLI v1.5.32 MDM Studio [SIMULATED DEMO]',
+    badge: 'Dec 16, 2026',
+    model: 'gemini-4-carbon',
+    href: '/labs/gemini-antigravity-workspace-mdm-studio.html',
+    description:
+      'Interactive workbench modeling Google Workspace Antigravity (Dec 15) and Antigravity CLI v1.5.32 (Dec 16): inspect precedence between Gemini Admin Console controls and MDM admin_settings.json, simulate the 24 MiB newest-first media budget and 50-page PDF cap, and trace the 2-minute Remote Control WebRTC grace window.',
+    prompt:
+      'Resolve enterprise governance precedence (Cloud Admin vs. MDM admin_settings.json), 24 MiB artifact media fallback, and Draft-07 Gemini schema normalization.',
+    tsCode: `import { GoogleGenAI } from "@google/genai";
+
+// Pin v1beta and target Gemini 4 Carbon for enterprise governance and schema checks
+const ai = new GoogleGenAI({ apiVersion: "v1beta" });
+
+export interface AdminGovernancePolicy {
+  hasWorkspaceCloudAdmin: boolean;
+  cloudControls: { agentControls: string; browserControls: string; mcpControls: string };
+  mdmAdminSettingsJson: { agentControls: string; browserControls: string; mcpControls: string };
+  mediaSizesMb: number[];
+}
+
+export async function auditGovernanceAndMediaBudget(policy: AdminGovernancePolicy) {
+  const effectiveSource = policy.hasWorkspaceCloudAdmin
+    ? "Gemini Admin Console (cloud precedence)"
+    : "MDM admin_settings.json (CLI v1.5.32 fallback)";
+
+  // CLI v1.5.32 resolves newest-first inline media up to 24 MiB per request
+  let remainingMb = 24;
+  const mediaPlan = policy.mediaSizesMb.slice().reverse().map((sizeMb, idx) => {
+    const inline = sizeMb <= remainingMb;
+    if (inline) remainingMb -= sizeMb;
+    return { orderNewestFirst: idx + 1, sizeMb, delivery: inline ? "inline_artifact" : "text_descriptor_path" };
+  });
+
+  const response = await ai.models.generateContent({
+    model: "gemini-4-carbon",
+    contents: JSON.stringify({ effectiveSource, mediaPlan }),
+    config: {
+      systemInstruction: "Validate governance precedence and artifact fallback safety in JSON.",
+      responseMimeType: "application/json",
+    },
+  });
+
+  return { effectiveSource, mediaPlan, auditSummary: response.text };
+}`,
+    pyCode: `from google import genai
+
+client = genai.Client(http_options={"api_version": "v1beta"})
+
+def plan_cli_v1_5_32_media(sizes_mb: list[float], has_cloud_admin: bool):
+    source = "Gemini Admin Console" if has_cloud_admin else "MDM admin_settings.json"
+    remaining = 24.0
+    plan = []
+    for idx, size in enumerate(reversed(sizes_mb), start=1):
+        mode = "inline_artifact" if size <= remaining else "text_descriptor_path"
+        if mode == "inline_artifact":
+            remaining -= size
+        plan.append({"newest_rank": idx, "size_mb": size, "mode": mode})
+    return {"governance": source, "media_plan": plan}
+
+print(plan_cli_v1_5_32_media([9.5, 11.0, 8.0], has_cloud_admin=False))`,
+    simulatedSteps: [
+      'Workspace Zero-IAM Auth -> Sign in with Antigravity 2.41.1+ or CLI 1.5.31+ using Workspace credentials',
+      'Policy Precedence Check -> Apply Gemini Admin Console controls first; fall back to MDM admin_settings.json',
+      'Artifact Media Budget -> Resolve newest-first up to 24 MiB; degrade older items to source-path descriptors',
+      'Schema & WebRTC Guard -> Normalize Draft-07 tuple items to prefixItems and hold 2-minute WebRTC grace window',
+    ],
+  },
+  {
     id: 'lab-gemini-decision-2-studio',
     title: 'Gemini Decision 2 (gemini-decision-2) Calibration & Routing Studio [SIMULATED DEMO]',
     badge: 'Dec 15, 2026 GA',
@@ -7709,6 +7827,25 @@ video_turn = client.interactions.create(
 ];
 
 export const INITIAL_SHOWCASE_PROJECTS = [
+  {
+    id: 'showcase-antigravity-workspace-mdm-studio',
+    name: 'Antigravity Workspace Zero-IAM & CLI v1.5.32 MDM Studio [SIMULATED DEMO]',
+    creator: 'GeminiPulse Labs (Built with Google Gemini 4 Argon)',
+    provenanceBadge: 'Gemini Labs Original',
+    authorUid: 'system-gemini-4-argon',
+    category: 'Tools & Labs',
+    tagline:
+      'Interactive workbench modeling Google Workspace Antigravity (Dec 15) and Antigravity CLI v1.5.32 (Dec 16): test Cloud vs. MDM admin_settings.json precedence, simulate the 24 MiB newest-first artifact media budget, and inspect the 2-minute WebRTC grace window.',
+    models: ['gemini-4-carbon', 'gemini-4-neon'],
+    architectureHighlight:
+      'Gemini Labs Original (/labs/gemini-antigravity-workspace-mdm-studio.html): [SIMULATED DEMO] Models Workspace Team + PAYG prepaid credits, MDM admin_settings.json controls, and 24 MiB artifact media fallback.',
+    url: '/labs/gemini-antigravity-workspace-mdm-studio.html',
+    upvotes: 1,
+    verifiedByGemini: true,
+    featured: true,
+    status: 'published',
+    createdAt: '2026-12-16T06:48:42Z',
+  },
   {
     id: 'showcase-gemini-decision-2-studio',
     name: 'Gemini Decision 2 (gemini-decision-2) Calibration & Routing Studio [SIMULATED DEMO]',

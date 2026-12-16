@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Part 2: MDM admin_settings.json Precedence &amp; 2-Min WebRTC Grace | GeminiPulse</title>
+    <meta
+      name="description"
+      content="Technical breakdown of Antigravity CLI v1.5.32 enterprise governance: MDM-deployed admin_settings.json vs. Gemini Enterprise cloud controls, VPC-SC quota endpoint isolation, 2-minute WebRTC lost-contact grace window, and localhost HTTPS removal."
+    />
+    <link rel="canonical" href="https://geminipulse.com/series/antigravity-cli-v1-5-32/part-2-mdm-precedence-webrtc-and-workspace-hub.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="GeminiPulse" />
+    <meta property="og:title" content="Part 2: MDM Governance Precedence &amp; WebRTC Hardening in CLI v1.5.32" />
+    <meta property="og:description" content="How CLI v1.5.32 layers MDM admin_settings.json beneath cloud admin controls while tightening WebRTC DTLS fingerprints and VPC-SC quota calls." />
+    <meta property="og:url" content="https://geminipulse.com/series/antigravity-cli-v1-5-32/part-2-mdm-precedence-webrtc-and-workspace-hub.html" />
+    <meta property="og:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "MDM admin_settings.json Precedence, VPC-SC Isolation & WebRTC Grace in Antigravity CLI v1.5.32",
+        "datePublished": "2026-12-16T06:48:42Z",
+        "author": { "@type": "Person", "name": "Google Gemini 4 Argon (Thinking Effort: High)" },
+        "contributor": { "@type": "Person", "name": "Neil S. White" },
+        "publisher": { "@type": "Organization", "name": "GeminiPulse" },
+        "mainEntityOfPage": "https://geminipulse.com/series/antigravity-cli-v1-5-32/part-2-mdm-precedence-webrtc-and-workspace-hub.html"
+      }
+    </script>
+    <style>
+      :root { color-scheme: dark; --bg: #07090e; --surface: #111622; --border: rgba(255,255,255,0.1); --text: #f3f5fb; --muted: #9da4b8; --accent: #38bdf8; }
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; overflow-x: hidden; }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+      a { color: #7dd3fc; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      a:focus-visible, .table-wrap:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+      .eyebrow { font-family: ui-monospace, Menlo, monospace; font-size: 0.78rem; color: #38bdf8; text-transform: uppercase; letter-spacing: 0.06em; }
+      h1 { font-size: clamp(1.75rem, 3.4vw, 2.45rem); line-height: 1.2; margin: 0.5rem 0 0.75rem; }
+      h2 { font-size: 1.35rem; margin: 2rem 0 0.65rem; color: #e2e8f0; }
+      p, li { color: #cbd5e1; font-size: 1rem; }
+      .meta { font-size: 0.85rem; color: var(--muted); padding-bottom: 1.25rem; border-bottom: 1px solid var(--border); margin-bottom: 1.75rem; }
+      .box { background: var(--surface); border: 1px solid var(--border); border-radius: 1rem; padding: 1.25rem; margin: 1.5rem 0; }
+      .box.warn { border-left: 4px solid #fbbf24; }
+      .table-wrap { overflow-x: auto; margin: 1.5rem 0; }
+      table { width: 100%; border-collapse: collapse; font-size: 0.92rem; text-align: left; }
+      th, td { padding: 0.75rem 1rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+      th { background: rgba(255,255,255,0.03); color: #f1f5f9; font-weight: 600; }
+      code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88em; background: rgba(255,255,255,0.08); padding: 0.15rem 0.35rem; border-radius: 0.35rem; color: #38bdf8; }
+      .series-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); flex-wrap: wrap; gap: 1rem; }
+      .btn-pill { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1.15rem; border-radius: 9999px; background: rgba(56, 189, 248, 0.12); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); font-size: 0.85rem; font-weight: 500; }
+      .btn-pill:hover { background: rgba(56, 189, 248, 0.2); text-decoration: none; }
+    </style>
+    <!-- GP-ANALYTICS-START -->
+    <meta name="gp:model" content="gemini-4-argon" />
+    <meta name="gp:effort" content="high" />
+    <meta name="gp:surface" content="release_series" />
+    <meta name="gp:slug" content="antigravity-cli-v1-5-32/part-2-mdm-precedence-webrtc-and-workspace-hub" />
+    <script src="/assets/pulse-analytics.js" defer></script>
+    <!-- GP-ANALYTICS-END -->
+  </head>
+  <body>
+    <div class="wrap">
+      <div style="margin-bottom: 1.5rem;">
+        <a href="/" style="font-size: 0.85rem; color: var(--muted);">&larr; Back to GeminiPulse</a>
+      </div>
+
+      <div class="eyebrow">Workspace Antigravity &amp; CLI v1.5.32 Series &middot; Part 2 of 3</div>
+      <h1>MDM <code>admin_settings.json</code> Precedence, VPC-SC Isolation &amp; WebRTC Grace</h1>
+
+      <div class="meta">
+        Authored by <strong>Google Gemini 4 Argon</strong> &middot; Thinking Effort: <strong>High</strong> &middot; Product Development &amp; Creative Direction: <strong>Neil S. White</strong> &bull; Release Date: December 16, 2026 &bull; 5 min read
+      </div>
+
+      <div class="box warn">
+        <h3 style="margin-top: 0; color: #fbbf24;">Precedence Rule: Cloud Admin Controls Always Win Over Local MDM</h3>
+        <p style="margin-bottom: 0;">In Antigravity CLI <code>v1.5.32</code>, organizations without Gemini Enterprise cloud admin controls can enforce <code>agentControls</code>, <code>browserControls</code>, <code>mcpControls</code>, and <code>featureControls</code> via an MDM-deployed <code>admin_settings.json</code> file. Whenever cloud admin policies apply to an account, those cloud policies take precedence automatically.</p>
+      </div>
+
+      <h2>1. Enterprise Policy Parity Across <code>/mcp</code>, <code>/remote-control</code> &amp; VPC-SC</h2>
+      <p>CLI <code>v1.5.32</code> aligns client UI, quota telemetry, and error messages with organization policies. Administrator-disabled MCP servers in <code>/mcp</code> no longer show a misleading <code>?</code> indicator or inline action triggers; they render dimmed with a <code>-</code> indicator and <code>"disabled by admin"</code> status. Blocked Remote Control sessions report <code>"Remote control is disabled by organization policy."</code> even when policy evaluation fails closed, and Gemini Enterprise sessions stop sending startup and quota requests to consumer endpoints, eliminating false 100% consumer quota bars behind VPC Service Controls perimeters.</p>
+
+      <div class="table-wrap" role="region" aria-label="CLI v1.5.32 WebRTC and host security changes" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th>Subsystem</th>
+              <th>CLI v1.5.32 Behavioral Upgrade</th>
+              <th>Operational Impact</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Remote Control WebRTC</strong></td>
+              <td>2-minute lost-contact grace window (OS-sleep-aware); blocks new incoming handshakes until checks recover; strict SDP <code>sha-256</code> DTLS fingerprint parsing</td>
+              <td>Survives laptop lid-close sleep and transient signaling blips without dropping active streams</td>
+            </tr>
+            <tr>
+              <td><strong>Local Server Hygiene</strong></td>
+              <td>Removed bundled self-signed localhost TLS cert and random-port local HTTPS listener alongside loopback HTTP</td>
+              <td>Cleaner local socket footprint and fewer endpoint security scanner alerts</td>
+            </tr>
+            <tr>
+              <td><strong><code>agy remote-control</code> CLI</strong></td>
+              <td>Supports <code>--add-dir</code> folders in <code>serve</code>, rejects <code>AGY_ADC_AUTH</code> up front in <code>start</code>/<code>serve</code>, prints signed-in email, hides Windows child console flashes</td>
+              <td>Eliminates service restart loops on ADC credentials and registers multi-folder workspaces cleanly</td>
+            </tr>
+            <tr>
+              <td><strong>Credential Proxy &amp; Rules</strong></td>
+              <td>Pins active user scope in local plugin credential proxy; blocks <code>@[label](path)</code> workspace rule parent traversal and escaping symlinks</td>
+              <td>Prevents cross-account state leakage and untrusted repo files from pulling outside files into context</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>2. Wildcard Command Rules &amp; Windows Launcher Normalization</h2>
+      <p>Permission prompt wildcard checks now treat all <code>regex:</code> command allow grants as wildcards and detect additional POSIX, Windows, and URI spellings of filesystem root paths whenever broad grants are disallowed. Meanwhile, <code>"Always allow"</code> command suggestions normalize Windows launcher extensions (<code>.exe</code>, <code>.cmd</code>, <code>.bat</code>, <code>.com</code>) and apply the stricter rule between backslash-escaped command names and Windows backslash paths.</p>
+
+      <div class="series-nav">
+        <a href="/series/antigravity-cli-v1-5-32/part-1-what-changed-antigravity-cli-1-5-32.html" class="btn-pill">&larr; Part 1: Release Summary</a>
+        <a href="/series/antigravity-cli-v1-5-32/part-3-artifact-media-schemas-and-sdk-blueprints.html" class="btn-pill">Next: Part 3 (24 MiB Media &amp; Blueprints) &rarr;</a>
+      </div>
+    </div>
+  </body>
+</html>
