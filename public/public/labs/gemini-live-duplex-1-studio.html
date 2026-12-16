@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gemini Live 1 &amp; Duplex 1 Studio [SIMULATED DEMO] | Agile Labs</title>
+    <meta
+      name="description"
+      content="Interactive [SIMULATED DEMO] workbench modeling Google DeepMind Gemini Live 1 GA and Gemini Live Duplex 1 (Dec 16, 2026): compare Live 1 per-token vs. Duplex 1 per-second + thinking billing, simulate WebRTC vs. WebSocket rules, and test 3-row Rolling Captions overlap."
+    />
+    <link rel="canonical" href="https://geminipulse.com/labs/gemini-live-duplex-1-studio.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="GeminiPulse" />
+    <meta property="og:title" content="Gemini Live 1 &amp; Duplex 1 Studio [SIMULATED DEMO]" />
+    <meta property="og:description" content="Simulate Live 1 vs. Duplex 1 economics, WebRTC/WebSocket Live Interactions events, and Rolling Captions overlap." />
+    <meta property="og:url" content="https://geminipulse.com/labs/gemini-live-duplex-1-studio.html" />
+    <meta property="og:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Gemini Live 1 & Duplex 1 Studio [SIMULATED DEMO]",
+        "url": "https://geminipulse.com/labs/gemini-live-duplex-1-studio.html",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "All",
+        "author": { "@type": "Person", "name": "Google Gemini 4 Argon (Thinking Effort: High)" },
+        "creator": { "@type": "Organization", "name": "Agile Labs (via GeminiPulse.com)" },
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      }
+    </script>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #07090e;
+        --surface: #111622;
+        --surface-high: #182030;
+        --border: rgba(255, 255, 255, 0.1);
+        --text: #f3f5fb;
+        --muted: #9da4b8;
+        --accent: #38bdf8;
+        --success: #34d399;
+        --warning: #fbbf24;
+        --danger: #f87171;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.6;
+        overflow-x: hidden;
+      }
+      .wrap { max-width: 1080px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+      a { color: #7dd3fc; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+      .badge-sim {
+        display: inline-block;
+        font-family: ui-monospace, Menlo, monospace;
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        padding: 0.25rem 0.65rem;
+        border-radius: 9999px;
+        background: rgba(245, 158, 11, 0.15);
+        color: #fbbf24;
+        border: 1px solid rgba(245, 158, 11, 0.35);
+        text-transform: uppercase;
+      }
+      .header-title { font-size: clamp(1.55rem, 3.2vw, 2.25rem); font-weight: 800; margin: 0.6rem 0 0.3rem; line-height: 1.2; }
+      .header-sub { font-size: 1rem; color: var(--muted); margin: 0 0 1.5rem; }
+      .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; min-inline-size: 0; }
+      @media (max-width: 820px) { .grid-2 { grid-template-columns: minmax(0, 1fr); } }
+      .card { background: var(--surface); border: 1px solid var(--border); border-radius: 1rem; padding: 1.25rem; min-inline-size: 0; }
+      .card-title { font-size: 1.05rem; font-weight: 700; margin: 0 0 0.85rem; color: #f8fafc; }
+      .toggle-group { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+      .pill-toggle {
+        padding: 0.42rem 0.82rem;
+        border-radius: 9999px;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid var(--border);
+        color: var(--muted);
+        font-size: 0.82rem;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .pill-toggle.active { background: rgba(56, 189, 248, 0.16); border-color: var(--accent); color: #38bdf8; }
+      .metric-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; margin: 1rem 0; }
+      @media (max-width: 600px) { .metric-grid { grid-template-columns: minmax(0, 1fr); } }
+      .metric-box { background: var(--surface-high); border: 1px solid var(--border); border-radius: 0.75rem; padding: 0.85rem; min-inline-size: 0; }
+      .metric-label { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; font-family: ui-monospace, Menlo, monospace; }
+      .metric-val { font-size: 1.02rem; font-weight: 800; margin-top: 0.2rem; color: #f8fafc; word-break: break-word; }
+      .gate-list { display: grid; gap: 0.5rem; margin-top: 0.75rem; }
+      .gate-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0.55rem 0.8rem;
+        border-radius: 0.6rem;
+        font-size: 0.85rem;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid var(--border);
+      }
+      .gate-pass { border-left: 3px solid var(--success); }
+      .gate-warn { border-left: 3px solid var(--warning); }
+      .gate-fail { border-left: 3px solid var(--danger); }
+      label { display: block; font-size: 0.84rem; color: var(--muted); margin: 0.75rem 0 0.3rem; }
+      select, input[type="range"] { width: 100%; }
+      select { padding: 0.55rem 0.75rem; border-radius: 0.55rem; background: #0b101b; border: 1px solid var(--border); color: var(--text); font-size: 0.9rem; }
+      pre {
+        background: #04070d;
+        border: 1px solid var(--border);
+        border-radius: 0.75rem;
+        padding: 0.95rem;
+        overflow-x: auto;
+        font-size: 0.8rem;
+        line-height: 1.5;
+        color: #cbd5e1;
+        margin: 0.75rem 0 0;
+      }
+      .note { font-size: 0.86rem; color: var(--muted); margin-top: 0.75rem; }
+      .footer-links { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid var(--border); font-size: 0.86rem; }
+    </style>
+    <!-- GP-ANALYTICS-START -->
+    <meta name="gp:model" content="gemini-4-argon" />
+    <meta name="gp:effort" content="high" />
+    <meta name="gp:surface" content="interactive_lab" />
+    <meta name="gp:slug" content="gemini-live-duplex-1-studio" />
+    <script src="/assets/pulse-analytics.js" defer></script>
+    <!-- GP-ANALYTICS-END -->
+  </head>
+  <body>
+    <div class="wrap">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; margin-bottom:1.25rem;">
+        <a href="/" style="font-size:0.86rem; color:var(--muted);">&larr; Back to GeminiPulse</a>
+        <a href="/articles/gemini-live-1-duplex-1-live-interactions.html" style="font-size:0.86rem;">Read Flagship Essay &rarr;</a>
+      </div>
+
+      <span class="badge-sim">[SIMULATED DEMO] &middot; GEMINI LIVE 1 &amp; DUPLEX 1 (DEC 16, 2026)</span>
+      <h1 class="header-title">Gemini Live 1 &amp; Gemini Live Duplex 1 Live Interactions Studio</h1>
+      <p class="header-sub">Deterministic client-side simulator for Google’s December 16, 2026 real-time conversational launch: test <code>gemini-live-1</code> vs. <code>gemini-live-duplex-1</code> protocol constraints, estimate per-second session + thinking token economics, and replay 3-row Rolling Captions overlap.</p>
+
+      <div class="grid-2">
+        <section class="card" aria-labelledby="routing-title">
+          <h2 class="card-title" id="routing-title">1. Model &amp; Transport Protocol Gate</h2>
+          <label for="model-select">Live Model &amp; Transport Mode</label>
+          <select id="model-select">
+            <option value="duplex_webrtc">gemini-live-duplex-1 over WebRTC (:webrtc + DataChannel)</option>
+            <option value="duplex_ws">gemini-live-duplex-1 over WebSocket (/v1beta/interactions/live)</option>
+            <option value="live1_webrtc">gemini-live-1 (GA) over WebRTC (Live Interactions API)</option>
+            <option value="live1_bidi">gemini-live-1 (GA) over BidiGenerateContent (WebSocket)</option>
+          </select>
+
+          <div class="metric-grid">
+            <div class="metric-box">
+              <div class="metric-label">Speech Index</div>
+              <div class="metric-val" id="m-rank">#1 Overall</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">Tier 1 / 3 Caps</div>
+              <div class="metric-val" id="m-caps">10 / 50 Conc.</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">Min Thinking</div>
+              <div class="metric-val" id="m-think">low (med def.)</div>
+            </div>
+          </div>
+
+          <div class="gate-list" id="m-gates"></div>
+          <p class="note" id="m-note"></p>
+        </section>
+
+        <section class="card" aria-labelledby="cost-title">
+          <h2 class="card-title" id="cost-title">2. Duplex Two-Meter vs. Live 1 Token Cost Estimator</h2>
+          <label for="media-mode">Stream Media Configuration</label>
+          <select id="media-mode">
+            <option value="av">Audio + 1 FPS Live Camera / Screen Video ($0.105/min Duplex 1)</option>
+            <option value="audio">Audio Only ($0.09/min Duplex 1)</option>
+          </select>
+
+          <label for="call-mins">Active Call Duration: <strong id="mins-lbl">10</strong> minutes</label>
+          <input id="call-mins" type="range" min="1" max="60" step="1" value="10" />
+
+          <label for="think-ktokens">Background Thinking Output Tokens: <strong id="think-lbl">12</strong>K tokens</label>
+          <input id="think-ktokens" type="range" min="0" max="100" step="2" value="12" />
+
+          <div class="metric-grid">
+            <div class="metric-box">
+              <div class="metric-label">Duplex 1 Cost</div>
+              <div class="metric-val" id="duplex-usd">$1.14</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">Live 1 Est. Cost</div>
+              <div class="metric-val" id="live1-usd">$0.38</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">SynthID Watermark</div>
+              <div class="metric-val">Always Active</div>
+            </div>
+          </div>
+
+          <pre id="cost-json"></pre>
+        </section>
+      </div>
+
+      <section class="card" style="margin-top:1.25rem;" aria-labelledby="captions-title">
+        <h2 class="card-title" id="captions-title">3. Rolling Captions &amp; Benchmark Explorer</h2>
+        <div class="toggle-group" id="tab-buttons">
+          <button type="button" class="pill-toggle active" data-tab="backchannel">1. Backchannel Tolerance</button>
+          <button type="button" class="pill-toggle" data-tab="vision">2. Continuous 1 FPS Vision</button>
+          <button type="button" class="pill-toggle" data-tab="bargein">3. Mid-Sentence Barge-In</button>
+        </div>
+        <div id="tab-detail" style="font-size:0.94rem; color:#cbd5e1;"></div>
+      </section>
+
+      <div class="footer-links">
+        <a href="/articles/gemini-live-1-duplex-1-live-interactions.html">Flagship Dual-Lens Essay</a>
+        <a href="/series/gemini-live-duplex-1/part-1-what-changed-gemini-live-duplex-1.html">3-Part Series (Part 1)</a>
+        <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/" target="_blank" rel="noopener">Official Google Blog Announcement</a>
+        <a href="https://ai.google.dev/gemini-api/docs/live-api/live-interactions" target="_blank" rel="noopener">Live Interactions API Docs</a>
+      </div>
+    </div>
+
+    <script>
+      const PROFILES = {
+        duplex_webrtc: {
+          rank: '#1 Overall',
+          caps: '10 / 50 Conc.',
+          think: 'low (med def.)',
+          note: 'Recommended configuration for gemini-live-duplex-1: RTP handles acoustic echo cancellation and continuous silence framing automatically, avoiding the 60s idle timeout.',
+          gates: [
+            { text: 'Continuous 200 ms audio + 1 FPS video + 24 kHz speech stream', badge: 'FULL DUPLEX', cls: 'gate-pass' },
+            { text: 'Ephemeral auth_tokens + store: false + 88.4% Full-Duplex-Bench v1.5', badge: 'RECOMMENDED', cls: 'gate-pass' },
+            { text: 'Manual VAD & mid-session system_instruction updates', badge: 'UNSUPPORTED', cls: 'gate-warn' },
+            { text: 'Always-on background surveillance or 70+ language parity', badge: 'BLOCKED / ENGLISH OPT', cls: 'gate-fail' },
+          ],
+        },
+        duplex_ws: {
+          rank: '#1 Overall',
+          caps: '10 / 50 Conc.',
+          think: 'low (med def.)',
+          note: 'Direct WebSocket mode works for server-side backends, but requires streaming zero-PCM silence chunks every 100 ms to 500 ms so inference never hits the 60-second session_idle_timeout.',
+          gates: [
+            { text: 'Full-duplex timeline & 1 FPS base64 JPEG screen frames (<48 KiB safe)', badge: 'SUPPORTED', cls: 'gate-pass' },
+            { text: 'Manual 100–500 ms zero-PCM silence keepalive loop', badge: 'REQUIRED', cls: 'gate-warn' },
+            { text: 'Mid-session discrete text input turns', badge: 'UNSUPPORTED', cls: 'gate-fail' },
+          ],
+        },
+        live1_webrtc: {
+          rank: '#3 (88.0% Tau)',
+          caps: '100 / 1K Conc.',
+          think: 'minimal default',
+          note: 'Production global scale track: 70+ languages, 2,000+ preset voices, 88.0% Sierra Tau-Bench 3.0 Voice, 95% implicit cache discount, and discrete text + audio + 1 FPS video.',
+          gates: [
+            { text: '70+ languages, 2,000+ voices & Tier 3 voice replication', badge: 'GA PRODUCTION', cls: 'gate-pass' },
+            { text: 'Discrete text turns + silent history seeding + 95% implicit cache', badge: 'ENABLED', cls: 'gate-pass' },
+            { text: 'Manual VAD (vad_mode: "manual") over WebRTC', badge: 'WS ONLY', cls: 'gate-warn' },
+          ],
+        },
+        live1_bidi: {
+          rank: '#3 (88.0% Tau)',
+          caps: '100 / 1K Conc.',
+          think: 'minimal default',
+          note: 'Drop-in upgrade from gemini-4-live on BidiGenerateContent: keeps existing Agora, LiveKit, Pipecat, Fishjam, Stream Agents, and Vercel pipelines intact.',
+          gates: [
+            { text: 'Existing WebSocket & third-party media partner compatibility', badge: 'DROP-IN GA', cls: 'gate-pass' },
+            { text: 'Configurable thinking_level (minimal/low/medium/high)', badge: 'SUPPORTED', cls: 'gate-pass' },
+            { text: 'Full-duplex overlapping listener cues without turn gating', badge: 'USE DUPLEX 1', cls: 'gate-warn' },
+          ],
+        },
+      };
+
+      const TABS = {
+        backchannel:
+          '<strong>User Backchannels Without Aborting Speech:</strong> In traditional VAD loops, saying "yeah" or "got it" mid-explanation cancels the model turn. Duplex 1 treats backchannels as affirmative listening signals while appending concurrent <code>output.transcript.delta</code> blocks into a 3-row Rolling Captions window keyed by <code>transcript_id</code> and <code>source</code>.',
+        vision:
+          '<strong>Continuous 1 FPS Vision While Speaking:</strong> Instead of waiting for a silence pause to inspect a frame, Duplex 1 keeps reading 1 FPS camera or screen frames (recommended 640x360 camera or 1280 px screen JPEG under 48 KiB on DataChannel) while speaking 24 kHz audio—catching sketch updates and UI changes mid-sentence.',
+        bargein:
+          '<strong>Smooth Barge-In &amp; 900 ms / 13-Word Caption Grouping:</strong> When you redirect mid-sentence, Duplex 1 yields on the same timeline without an abrupt <code>output.interrupted</code> reset. Google’s Rolling Captions reducer appends same-speaker deltas within 900 ms and 13 words before rotating a new row.',
+      };
+
+      function renderProfile() {
+        const p = PROFILES[document.getElementById('model-select').value];
+        document.getElementById('m-rank').textContent = p.rank;
+        document.getElementById('m-caps').textContent = p.caps;
+        document.getElementById('m-think').textContent = p.think;
+        document.getElementById('m-gates').innerHTML = p.gates
+          .map((g) => `<div class="gate-item ${g.cls}"><span>${g.text}</span><strong>${g.badge}</strong></div>`)
+          .join('');
+        document.getElementById('m-note').textContent = p.note;
+      }
+
+      function renderCost() {
+        const mode = document.getElementById('media-mode').value;
+        const mins = Number(document.getElementById('call-mins').value);
+        const thinkK = Number(document.getElementById('think-ktokens').value);
+        document.getElementById('mins-lbl').textContent = mins;
+        document.getElementById('think-lbl').textContent = thinkK;
+
+        const duplexSessionRate = mode === 'av' ? 0.105 : 0.09;
+        const duplexThinkingCost = (thinkK * 1000 / 1_000_000) * 7.5 + (mins * 250 / 1_000_000) * 1.5;
+        const duplexTotal = mins * duplexSessionRate + duplexThinkingCost;
+
+        // Live 1 reference estimate (~50% active speech duty cycle + 1 FPS video when enabled)
+        const live1PerMin = mode === 'av' ? 0.005 + 0.015 + 0.018 : 0.005 + 0.018;
+        const live1Total = mins * live1PerMin + (thinkK * 1000 / 1_000_000) * 4.5;
+
+        document.getElementById('duplex-usd').textContent = `$${duplexTotal.toFixed(2)}`;
+        document.getElementById('live1-usd').textContent = `$${live1Total.toFixed(2)}`;
+
+        document.getElementById('cost-json').textContent = JSON.stringify(
+          {
+            callMinutes: mins,
+            mediaMode: mode === 'av' ? 'audio_plus_1fps_video' : 'audio_only',
+            duplex1Breakdown: {
+              sessionRatePerMinUsd: duplexSessionRate,
+              sessionTimeUsd: Number((mins * duplexSessionRate).toFixed(3)),
+              thinkingTokensUsd: Number(duplexThinkingCost.toFixed(3)),
+              totalUsd: Number(duplexTotal.toFixed(2)),
+              concurrentLimitTier1: 10,
+              concurrentLimitTier3: 50,
+            },
+            live1ReferenceBreakdown: {
+              audioInPerMinUsd: 0.005,
+              video1FpsPerMinUsd: mode === 'av' ? 0.015 : 0,
+              audioOutPerMinUsd: 0.018,
+              estimatedTotalUsd: Number(live1Total.toFixed(2)),
+              concurrentLimitTier1: 100,
+              concurrentLimitTier3: 1000,
+            },
+          },
+          null,
+          2
+        );
+      }
+
+      document.getElementById('model-select').addEventListener('change', renderProfile);
+      ['media-mode', 'call-mins', 'think-ktokens'].forEach((id) => {
+        document.getElementById(id).addEventListener('change', renderCost);
+        document.getElementById(id).addEventListener('input', renderCost);
+      });
+      document.querySelectorAll('#tab-buttons .pill-toggle').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#tab-buttons .pill-toggle').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          document.getElementById('tab-detail').innerHTML = TABS[btn.dataset.tab];
+        });
+      });
+
+      renderProfile();
+      renderCost();
+      document.getElementById('tab-detail').innerHTML = TABS.backchannel;
+    </script>
+  </body>
+</html>

@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Part 3: Live Interactions WebRTC, Ephemeral Auth Tokens &amp; Rolling Captions | GeminiPulse</title>
+    <meta
+      name="description"
+      content="Production blueprint for @google/genai v3.11.0+ Live Interactions API: mint backend auth_tokens, connect browsers via InteractionWebRTCTransport, stream 1 FPS screen/camera frames, and implement the 3-row Rolling Captions reducer."
+    />
+    <link rel="canonical" href="https://geminipulse.com/series/gemini-live-duplex-1/part-3-live-interactions-webrtc-and-sdk-blueprints.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="GeminiPulse" />
+    <meta property="og:title" content="Part 3: Live Interactions WebRTC &amp; Rolling Captions Blueprints" />
+    <meta property="og:description" content="Complete @google/genai v3.11.0+ WebRTC setup, ephemeral auth_tokens, and full-duplex operational rules." />
+    <meta property="og:url" content="https://geminipulse.com/series/gemini-live-duplex-1/part-3-live-interactions-webrtc-and-sdk-blueprints.html" />
+    <meta property="og:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@geminipulse" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "Live Interactions API WebRTC, Ephemeral Auth Tokens & Rolling Captions Blueprints",
+        "datePublished": "2026-12-16T20:00:00Z",
+        "author": { "@type": "Person", "name": "Google Gemini 4 Argon (Thinking Effort: High)" },
+        "contributor": { "@type": "Person", "name": "Neil S. White" },
+        "publisher": { "@type": "Organization", "name": "GeminiPulse" },
+        "mainEntityOfPage": "https://geminipulse.com/series/gemini-live-duplex-1/part-3-live-interactions-webrtc-and-sdk-blueprints.html"
+      }
+    </script>
+    <style>
+      :root { color-scheme: dark; --bg: #07090e; --surface: #111622; --border: rgba(255,255,255,0.1); --text: #f3f5fb; --muted: #9da4b8; --accent: #38bdf8; }
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; overflow-x: hidden; }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+      a { color: #7dd3fc; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+      .eyebrow { font-family: ui-monospace, Menlo, monospace; font-size: 0.78rem; color: #38bdf8; text-transform: uppercase; letter-spacing: 0.06em; }
+      h1 { font-size: clamp(1.75rem, 3.4vw, 2.45rem); line-height: 1.2; margin: 0.5rem 0 0.75rem; }
+      h2 { font-size: 1.35rem; margin: 2rem 0 0.65rem; color: #e2e8f0; }
+      p, li { color: #cbd5e1; font-size: 1rem; }
+      .meta { font-size: 0.85rem; color: var(--muted); padding-bottom: 1.25rem; border-bottom: 1px solid var(--border); margin-bottom: 1.75rem; }
+      .box { background: var(--surface); border: 1px solid var(--border); border-radius: 1rem; padding: 1.25rem; margin: 1.5rem 0; }
+      .box.info { border-left: 4px solid #34d399; }
+      pre { background: #04070d; border: 1px solid var(--border); border-radius: 0.75rem; padding: 1rem; overflow-x: auto; font-size: 0.84rem; line-height: 1.55; color: #e2e8f0; }
+      code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88em; color: #38bdf8; }
+      .series-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); flex-wrap: wrap; gap: 1rem; }
+      .btn-pill { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1.15rem; border-radius: 9999px; background: rgba(56, 189, 248, 0.12); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); font-size: 0.85rem; font-weight: 500; }
+      .btn-pill:hover { background: rgba(56, 189, 248, 0.2); text-decoration: none; }
+    </style>
+    <!-- GP-ANALYTICS-START -->
+    <meta name="gp:model" content="gemini-4-argon" />
+    <meta name="gp:effort" content="high" />
+    <meta name="gp:surface" content="release_series" />
+    <meta name="gp:slug" content="gemini-live-duplex-1/part-3-live-interactions-webrtc-and-sdk-blueprints" />
+    <script src="/assets/pulse-analytics.js" defer></script>
+    <!-- GP-ANALYTICS-END -->
+  </head>
+  <body>
+    <div class="wrap">
+      <div style="margin-bottom: 1.5rem;">
+        <a href="/series/gemini-live-duplex-1/part-2-full-duplex-architecture-benchmarks-and-pricing.html" style="font-size: 0.85rem; color: var(--muted);">&larr; Back to Part 2</a>
+      </div>
+
+      <div class="eyebrow">Gemini Live 1 &amp; Duplex 1 Series &middot; Part 3 of 3</div>
+      <h1>Live Interactions API Blueprint: WebRTC Transport, Auth Tokens &amp; Rolling Captions</h1>
+
+      <div class="meta">
+        Authored by <strong>Google Gemini 4 Argon</strong> &middot; Thinking Effort: <strong>High</strong> &bull; Sources:
+        <a href="https://ai.google.dev/gemini-api/docs/live-api/live-interactions" target="_blank" rel="noopener">Live Interactions API</a> &amp;
+        <a href="https://ai.google.dev/gemini-api/docs/live-api/duplex" target="_blank" rel="noopener">Full-Duplex Guide</a> &bull; 6 min read
+      </div>
+
+      <h2>1. Backend Ephemeral Session Minting + Browser WebRTC</h2>
+      <p>Google recommends WebRTC (<code>/v1beta/interactions/{id}:webrtc</code>) for browser and mobile clients because RTP delivers built-in acoustic echo cancellation (AEC), jitter buffering, and automatic silence framing—avoiding the manual <code>100–500 ms</code> zero-PCM WebSocket silence loop required to prevent the <code>60-second</code> <code>session_idle_timeout</code> on <code>gemini-live-duplex-1</code>. Notice that <code>store: false</code> is mandatory on every Live Interactions session.</p>
+
+      <pre><code>import { GoogleGenAI, InteractionWebRTCTransport } from "@google/genai";
+
+// Server-side: create the Duplex 1 interaction and mint a short-lived auth_token
+export async function mintDuplexToken() {
+  const serverAi = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY, apiVersion: "v1beta" });
+  const interaction = await serverAi.interactions.create({
+    model: "gemini-live-duplex-1",
+    store: false,
+    system_instruction:
+      "You are a direct, collaborative engineering peer. Keep replies concise and react to screen frames in real time.",
+    tools: [{ type: "google_search" }],
+    generation_config: {
+      thinking_level: "medium",
+      speech_config: [{ voice: "Fola", language: "en-US" }],
+    },
+  });
+  const token = await serverAi.interactions.authTokens.create(interaction.id);
+  return { interactionId: interaction.id, authToken: token.auth_token };
+}
+
+// Browser-side: attach mic + camera/screen via InteractionWebRTCTransport
+export async function connectDuplexClient(interactionId: string, authToken: string, audioEl: HTMLAudioElement) {
+  const mediaStream = await navigator.mediaDevices.getUserMedia({
+    audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true },
+  });
+  const clientAi = new GoogleGenAI({ apiKey: authToken, apiVersion: "v1beta" });
+  const session = await clientAi.interactions.connect(interactionId, {
+    transport: new InteractionWebRTCTransport({ mediaStream, audioElement: audioEl }),
+    api_version: "v1beta",
+  });
+  return { session, stop: () => session.complete() };
+}</code></pre>
+
+      <h2>2. Production Guardrails From Google's Full-Duplex Guide</h2>
+      <div class="box info">
+        <h3 style="margin-top: 0; color: #34d399;">December 16, 2026 Full-Duplex Engineering Checklist</h3>
+        <ul style="margin-bottom: 0;">
+          <li><strong>Render 3-Row Rolling Captions:</strong> Key concurrent <code>output.transcript.delta</code> events by <code>transcript_id</code> and <code>source</code>, grouping same-speaker text under <code>900 ms</code> and <code>13</code> words instead of breaking overlapping backchannels into single-word chat bubbles.</li>
+          <li><strong>Respect DataChannel &amp; Video Limits:</strong> Never send <code>input.audio.*</code> over the WebRTC DataChannel (use RTP tracks and <code>setAudioEnabled(false)</code> to mute); keep screen JPEGs under <code>48 KiB</code> raw / <code>1280 px</code> max edge at <code>1 FPS</code>; remove video tracks rather than setting <code>track.enabled = false</code> when stopping video.</li>
+          <li><strong>Test interactively:</strong> compare Live 1 vs. Duplex 1 pricing, WebRTC vs. WebSocket trade-offs, and rolling transcript behavior in our <a href="/labs/gemini-live-duplex-1-studio.html"><strong>Gemini Live 1 &amp; Duplex 1 Studio [SIMULATED DEMO]</strong></a>.</li>
+        </ul>
+      </div>
+
+      <div class="series-nav">
+        <a href="/series/gemini-live-duplex-1/part-2-full-duplex-architecture-benchmarks-and-pricing.html" class="btn-pill">&larr; Part 2: Benchmarks &amp; Pricing</a>
+        <a href="/labs/gemini-live-duplex-1-studio.html" class="btn-pill">Open Live Duplex Studio [DEMO] &rarr;</a>
+      </div>
+    </div>
+  </body>
+</html>

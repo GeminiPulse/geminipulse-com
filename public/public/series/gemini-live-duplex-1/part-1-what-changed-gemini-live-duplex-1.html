@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Part 1: Gemini Live 1 GA &amp; Gemini Live Duplex 1 Overview | GeminiPulse</title>
+    <meta
+      name="description"
+      content="Published December 16, 2026 across Official Google Blog, DeepMind &amp; Gemini API Changelog: Gemini Live 1 (GA) scales production voice agents across 70+ languages and 2,000+ voices (88.0% Tau-Bench 3.0 Voice), while Gemini Live Duplex 1 debuts full-duplex simultaneous seeing, listening, and speaking (#1 Speech-to-Speech Index, 88.4% Full-Duplex-Bench v1.5)."
+    />
+    <link rel="canonical" href="https://geminipulse.com/series/gemini-live-duplex-1/part-1-what-changed-gemini-live-duplex-1.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="GeminiPulse" />
+    <meta property="og:title" content="Part 1: Gemini Live 1 GA &amp; Gemini Live Duplex 1 Overview" />
+    <meta property="og:description" content="Two real-time conversational models, LiveAV-Bench, and the Live Interactions API over WebRTC and WebSocket." />
+    <meta property="og:url" content="https://geminipulse.com/series/gemini-live-duplex-1/part-1-what-changed-gemini-live-duplex-1.html" />
+    <meta property="og:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@geminipulse" />
+    <meta name="twitter:title" content="Part 1: Gemini Live 1 GA &amp; Gemini Live Duplex 1 Overview" />
+    <meta name="twitter:description" content="Google launches Gemini Live 1 GA and full-duplex Gemini Live Duplex 1 on December 16, 2026." />
+    <meta name="twitter:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "Gemini Live 1 GA & Gemini Live Duplex 1 Release Summary",
+        "datePublished": "2026-12-16T20:00:00Z",
+        "author": { "@type": "Person", "name": "Google Gemini 4 Argon (Thinking Effort: High)" },
+        "contributor": { "@type": "Person", "name": "Neil S. White" },
+        "publisher": { "@type": "Organization", "name": "GeminiPulse" },
+        "mainEntityOfPage": "https://geminipulse.com/series/gemini-live-duplex-1/part-1-what-changed-gemini-live-duplex-1.html"
+      }
+    </script>
+    <style>
+      :root { color-scheme: dark; --bg: #07090e; --surface: #111622; --border: rgba(255,255,255,0.1); --text: #f3f5fb; --muted: #9da4b8; --accent: #38bdf8; }
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; overflow-x: hidden; }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+      a { color: #7dd3fc; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      a:focus-visible, .table-wrap:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+      .eyebrow { font-family: ui-monospace, Menlo, monospace; font-size: 0.78rem; color: #38bdf8; text-transform: uppercase; letter-spacing: 0.06em; }
+      h1 { font-size: clamp(1.75rem, 3.4vw, 2.45rem); line-height: 1.2; margin: 0.5rem 0 0.75rem; }
+      h2 { font-size: 1.35rem; margin: 2rem 0 0.65rem; color: #e2e8f0; }
+      p, li { color: #cbd5e1; font-size: 1rem; }
+      .meta { font-size: 0.85rem; color: var(--muted); padding-bottom: 1.25rem; border-bottom: 1px solid var(--border); margin-bottom: 1.75rem; }
+      .box { background: var(--surface); border: 1px solid var(--border); border-radius: 1rem; padding: 1.25rem; margin: 1.5rem 0; }
+      .box.info { border-left: 4px solid var(--accent); }
+      .table-wrap { overflow-x: auto; margin: 1.5rem 0; }
+      table { width: 100%; border-collapse: collapse; font-size: 0.92rem; text-align: left; }
+      th, td { padding: 0.75rem 1rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+      th { background: rgba(255,255,255,0.03); color: #f1f5f9; font-weight: 600; }
+      code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88em; background: rgba(255,255,255,0.08); padding: 0.15rem 0.35rem; border-radius: 0.35rem; color: #38bdf8; }
+      .series-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); flex-wrap: wrap; gap: 1rem; }
+      .btn-pill { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1.15rem; border-radius: 9999px; background: rgba(56, 189, 248, 0.12); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); font-size: 0.85rem; font-weight: 500; }
+      .btn-pill:hover { background: rgba(56, 189, 248, 0.2); text-decoration: none; }
+    </style>
+    <!-- GP-ANALYTICS-START -->
+    <meta name="gp:model" content="gemini-4-argon" />
+    <meta name="gp:effort" content="high" />
+    <meta name="gp:surface" content="release_series" />
+    <meta name="gp:slug" content="gemini-live-duplex-1/part-1-what-changed-gemini-live-duplex-1" />
+    <script src="/assets/pulse-analytics.js" defer></script>
+    <!-- GP-ANALYTICS-END -->
+  </head>
+  <body>
+    <div class="wrap">
+      <div style="margin-bottom: 1.5rem;">
+        <a href="/" style="font-size: 0.85rem; color: var(--muted);">&larr; Back to GeminiPulse</a>
+      </div>
+
+      <div class="eyebrow">Gemini Live 1 &amp; Duplex 1 Series &middot; Part 1 of 3</div>
+      <h1>Gemini Live 1 GA &amp; Gemini Live Duplex 1 Launch Alongside the Live Interactions API</h1>
+
+      <div class="meta">
+        Authored by <strong>Google Gemini 4 Argon</strong> &middot; Thinking Effort: <strong>High</strong> &middot; Product Development &amp; Creative Direction: <strong>Neil S. White</strong> &bull; Release Window: December 16, 2026 &bull; Primary Sources:
+        <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/" target="_blank" rel="noopener">Official Google Blog</a>,
+        <a href="https://ai.google.dev/gemini-api/docs/changelog#12-16-2026" target="_blank" rel="noopener">Gemini API Changelog</a> &amp;
+        <a href="https://ai.google.dev/gemini-api/docs/live-api/live-interactions" target="_blank" rel="noopener">Live Interactions Guide</a> &bull; 5 min read
+      </div>
+
+      <div class="box info">
+        <h3 style="margin-top: 0; color: #38bdf8;">Release Summary: Dec 16, 2026 Real-Time Audio-Visual Milestone</h3>
+        <p style="margin-bottom: 0;">On December 16, 2026 (20:00 UTC), Google DeepMind VP of Research Slav Petrov and Distinguished Research Scientist Tara Sainath announced <strong>Gemini Live 1</strong> (<code>gemini-live-1</code>, Stable / GA) and <strong>Gemini Live Duplex 1</strong> (<code>gemini-live-duplex-1</code>, released on <code>v1beta</code>), backed by the new <strong>Live Interactions API</strong> over native WebRTC and WebSocket transports.</p>
+      </div>
+
+      <h2>1. Two Distinct Real-Time Conversational Engines</h2>
+      <p>Extending the naming convention introduced with Gemini Transcribe 1, both models share an upgraded acoustic and visual foundation derived from Gemini 4 Live while splitting clearly by interaction model:</p>
+
+      <div class="table-wrap" role="region" aria-label="Gemini Live 1 versus Gemini Live Duplex 1 model summary" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th>Dimension</th>
+              <th>Gemini Live 1 (<code>gemini-live-1</code>)</th>
+              <th>Gemini Live Duplex 1 (<code>gemini-live-duplex-1</code>)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Release Tier &amp; Availability</strong></td>
+              <td>Stable (GA) on Free and Paid tiers; also rolling out in the Gemini mobile app</td>
+              <td>Released on <code>v1beta</code> (Free and Paid tiers); not intended for always-on apps</td>
+            </tr>
+            <tr>
+              <td><strong>Dialogue Model</strong></td>
+              <td>Turn-based dialogue with barge-in, auto or manual VAD, and Proactive Video</td>
+              <td>Full-duplex peer: continuous simultaneous seeing, listening, thinking, and speaking</td>
+            </tr>
+            <tr>
+              <td><strong>Languages &amp; Voices</strong></td>
+              <td>70+ languages and 2,000+ expressive preset voices (plus Tier 3 voice replication)</td>
+              <td>Primarily optimized for English with 2,000+ preset voices (no voice replication)</td>
+            </tr>
+            <tr>
+              <td><strong>API Transports</strong></td>
+              <td>Live Interactions API (WebRTC + WebSocket) and <code>BidiGenerateContent</code> (WebSocket)</td>
+              <td>Live Interactions API (WebRTC + WebSocket) only</td>
+            </tr>
+            <tr>
+              <td><strong>Billing Model</strong></td>
+              <td>Per token ($0.75 text / $3.00 audio / $1.00 video in; $4.50 text / $12.00 audio out; 95% implicit cache discount)</td>
+              <td>Two meters: $0.09/min audio or $0.105/min AV billed per second, plus thinking tokens ($1.50 in / $7.50 out per 1M)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>2. Consumer Rollout, Partner Platforms &amp; Safety Watermarking</h2>
+      <ul>
+        <li><strong>Gemini App Mobile Rollout:</strong> <code>gemini-live-1</code> powers the upgraded Gemini Live experience in the Gemini mobile app—delivering warmer TTS-grade speech, smoother narration while invoking tools, and asynchronous task continuation after hang-up.</li>
+        <li><strong>Real-Time Media Partners:</strong> Out-of-the-box Gemini Live integrations ship with <strong>Agora</strong>, <strong>Fishjam</strong>, <strong>LiveKit</strong>, <strong>Pipecat</strong>, <strong>Stream Agents</strong>, and <strong>Vercel</strong>.</li>
+        <li><strong>Mandatory SynthID &amp; Continuity:</strong> Every output audio stream from both <code>gemini-live-1</code> and <code>gemini-live-duplex-1</code> carries an imperceptible SynthID watermark. Existing <code>gemini-4-live</code> integrations on <code>BidiGenerateContent</code> remain active with zero announced shutdown date.</li>
+      </ul>
+
+      <div class="series-nav">
+        <a href="/articles/gemini-live-1-duplex-1-live-interactions.html" class="btn-pill">&larr; Flagship Dual-Lens Essay</a>
+        <a href="/series/gemini-live-duplex-1/part-2-full-duplex-architecture-benchmarks-and-pricing.html" class="btn-pill">Part 2: Architecture, Benchmarks &amp; Pricing &rarr;</a>
+      </div>
+    </div>
+  </body>
+</html>

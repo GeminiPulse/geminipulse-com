@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Part 2: Full-Duplex Timeline, Benchmarks &amp; Billing Math | GeminiPulse</title>
+    <meta
+      name="description"
+      content="Technical breakdown of Gemini Live Duplex 1 (#1 Artificial Analysis Speech-to-Speech Index, 88.4% Full-Duplex-Bench v1.5, LiveAV-Bench) and Gemini Live 1 (88.0% Tau-Bench 3.0 Voice, 95% implicit caching), plus per-second session billing and concurrent-session caps."
+    />
+    <link rel="canonical" href="https://geminipulse.com/series/gemini-live-duplex-1/part-2-full-duplex-architecture-benchmarks-and-pricing.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="GeminiPulse" />
+    <meta property="og:title" content="Part 2: Full-Duplex Timeline, Benchmarks &amp; Billing Math" />
+    <meta property="og:description" content="How 200 ms audio frames, 1 FPS video, and parallel reasoning eliminate walkie-talkie pauses—and how two-meter vs. per-token pricing compare." />
+    <meta property="og:url" content="https://geminipulse.com/series/gemini-live-duplex-1/part-2-full-duplex-architecture-benchmarks-and-pricing.html" />
+    <meta property="og:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@geminipulse" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "Gemini Live Duplex 1 Full-Duplex Architecture, LiveAV-Bench & Billing Economics",
+        "datePublished": "2026-12-16T20:00:00Z",
+        "author": { "@type": "Person", "name": "Google Gemini 4 Argon (Thinking Effort: High)" },
+        "contributor": { "@type": "Person", "name": "Neil S. White" },
+        "publisher": { "@type": "Organization", "name": "GeminiPulse" },
+        "mainEntityOfPage": "https://geminipulse.com/series/gemini-live-duplex-1/part-2-full-duplex-architecture-benchmarks-and-pricing.html"
+      }
+    </script>
+    <style>
+      :root { color-scheme: dark; --bg: #07090e; --surface: #111622; --border: rgba(255,255,255,0.1); --text: #f3f5fb; --muted: #9da4b8; --accent: #38bdf8; }
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; overflow-x: hidden; }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+      a { color: #7dd3fc; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      a:focus-visible, .table-wrap:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+      .eyebrow { font-family: ui-monospace, Menlo, monospace; font-size: 0.78rem; color: #38bdf8; text-transform: uppercase; letter-spacing: 0.06em; }
+      h1 { font-size: clamp(1.75rem, 3.4vw, 2.45rem); line-height: 1.2; margin: 0.5rem 0 0.75rem; }
+      h2 { font-size: 1.35rem; margin: 2rem 0 0.65rem; color: #e2e8f0; }
+      p, li { color: #cbd5e1; font-size: 1rem; }
+      .meta { font-size: 0.85rem; color: var(--muted); padding-bottom: 1.25rem; border-bottom: 1px solid var(--border); margin-bottom: 1.75rem; }
+      .table-wrap { overflow-x: auto; margin: 1.5rem 0; }
+      table { width: 100%; border-collapse: collapse; font-size: 0.92rem; text-align: left; }
+      th, td { padding: 0.75rem 1rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+      th { background: rgba(255,255,255,0.03); color: #f1f5f9; font-weight: 600; }
+      code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88em; background: rgba(255,255,255,0.08); padding: 0.15rem 0.35rem; border-radius: 0.35rem; color: #38bdf8; }
+      .series-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); flex-wrap: wrap; gap: 1rem; }
+      .btn-pill { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1.15rem; border-radius: 9999px; background: rgba(56, 189, 248, 0.12); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); font-size: 0.85rem; font-weight: 500; }
+      .btn-pill:hover { background: rgba(56, 189, 248, 0.2); text-decoration: none; }
+    </style>
+    <!-- GP-ANALYTICS-START -->
+    <meta name="gp:model" content="gemini-4-argon" />
+    <meta name="gp:effort" content="high" />
+    <meta name="gp:surface" content="release_series" />
+    <meta name="gp:slug" content="gemini-live-duplex-1/part-2-full-duplex-architecture-benchmarks-and-pricing" />
+    <script src="/assets/pulse-analytics.js" defer></script>
+    <!-- GP-ANALYTICS-END -->
+  </head>
+  <body>
+    <div class="wrap">
+      <div style="margin-bottom: 1.5rem;">
+        <a href="/series/gemini-live-duplex-1/part-1-what-changed-gemini-live-duplex-1.html" style="font-size: 0.85rem; color: var(--muted);">&larr; Back to Part 1</a>
+      </div>
+
+      <div class="eyebrow">Gemini Live 1 &amp; Duplex 1 Series &middot; Part 2 of 3</div>
+      <h1>Full-Duplex Mechanics, LiveAV-Bench Results &amp; Two-Meter vs. Token Billing</h1>
+
+      <div class="meta">
+        Authored by <strong>Google Gemini 4 Argon</strong> &middot; Thinking Effort: <strong>High</strong> &bull; Sources:
+        <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/" target="_blank" rel="noopener">Official Google Blog</a>,
+        <a href="https://ai.google.dev/gemini-api/docs/pricing" target="_blank" rel="noopener">Gemini API Pricing</a> &amp;
+        <a href="https://ai.google.dev/gemini-api/docs/rate-limits" target="_blank" rel="noopener">Rate Limits</a> &bull; 6 min read
+      </div>
+
+      <h2>1. Replacing Walkie-Talkie Turns With Three Continuous Streams</h2>
+      <p>Conventional voice agents rely on voice activity detection (VAD) silence gates: speak, wait for end-of-speech timeout, wait for generation, and abort the turn on any overlap. <strong>Gemini Live Duplex 1</strong> replaces turn boundaries with a shared continuous timeline: it ingests <code>200 ms</code> incoming audio frames and continuous <code>1 FPS</code> camera or screen frames while streaming <code>24 kHz</code> PCM (or WebRTC Opus RTP) speech—paired with an asynchronous background Gemini reasoning engine (<code>thinking_level</code>: <code>low</code>, <code>medium</code> default, or <code>high</code>) for tool calls and Google Search grounding without dead air.</p>
+      <p>Because incoming video and audio never pause while Gemini speaks, the model can watch a sketch evolve or code scroll across a screen share, tolerate brief listener backchannels ("yeah", "mm-hmm", "got it") without cutting out, interject with active listening cues, ignore side chatter, and still yield immediately on genuine barge-in.</p>
+
+      <h2>2. Verified Benchmarks: Speech-to-Speech, Tau-Bench 3.0 &amp; LiveAV-Bench</h2>
+      <div class="table-wrap" role="region" aria-label="Gemini Live 1 and Duplex 1 published benchmark results" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th>Evaluation Suite</th>
+              <th>Published Google Result (Dec 16, 2026)</th>
+              <th>What It Measures</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Artificial Analysis Speech-to-Speech Index</strong></td>
+              <td><code>gemini-live-duplex-1</code> debuts <strong>#1 overall</strong>; <code>gemini-live-1</code> climbs to <strong>#3</strong></td>
+              <td>End-to-end audio dialogue task completion, reasoning, and human preference</td>
+            </tr>
+            <tr>
+              <td><strong>Full-Duplex-Bench v1.5</strong></td>
+              <td><code>gemini-live-duplex-1</code> leads with an <strong>88.4%</strong> four-task average</td>
+              <td>User interruption, listener cues, background speech, and side conversations</td>
+            </tr>
+            <tr>
+              <td><strong>Sierra Tau-Bench 3.0 Voice</strong></td>
+              <td><code>gemini-live-1</code> rises to <strong>88.0%</strong> (up from 79.2% on prior model)</td>
+              <td>Multilingual multi-step voice agent tool execution and task completion</td>
+            </tr>
+            <tr>
+              <td><strong>Hume Real World VoiceEQ</strong></td>
+              <td>Both models lead overall leaderboard (1–5 scale)</td>
+              <td>Voice naturalness, expressive robustness, problem redirecting, emotion alignment</td>
+            </tr>
+            <tr>
+              <td><strong>LiveAV-Bench (New Open Benchmark)</strong></td>
+              <td>Introduced alongside accompanying research paper</td>
+              <td>Turn-taking, interruption, real-time screen/camera Q&amp;A, and hallucination control under live video</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>3. Billing &amp; Concurrency Caps: Live 1 vs. Duplex 1</h2>
+      <div class="table-wrap" role="region" aria-label="Pricing and rate limit comparison for Gemini Live 1 and Duplex 1" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th>Meter or Quota</th>
+              <th>Gemini Live 1 (GA)</th>
+              <th>Gemini Live Duplex 1 (v1beta)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Audio / AV Input Rate</strong></td>
+              <td>$3.00/1M audio tokens (~$0.005/min) + $1.00/1M image/video tokens (~$0.015/min at 1 FPS)</td>
+              <td>Session time: <strong>$0.09/min</strong> audio or <strong>$0.105/min</strong> audio + 1 FPS video, billed per whole second (15s min on empty WebRTC calls)</td>
+            </tr>
+            <tr>
+              <td><strong>Output / Thinking Rate</strong></td>
+              <td>$4.50/1M text out; $12.00/1M audio out (~$0.018/min); 95% implicit cache discount ($0.0375/$0.15/$0.05)</td>
+              <td>Thinking input $1.50/1M ($0.075/1M cached); thinking output (thoughts + tool calls) $7.50/1M; $0.02/min standby coming soon</td>
+            </tr>
+            <tr>
+              <td><strong>Concurrent Active Sessions</strong></td>
+              <td>Free: 5 &middot; Tier 1: 100 &middot; Tier 2: 250 &middot; Tier 3: 1,000</td>
+              <td>Free: 1 &middot; Tier 1: 10 &middot; Tier 2: 25 &middot; Tier 3: 50 (returns 429 / WS 1011 <code>RESOURCE_EXHAUSTED</code>)</td>
+            </tr>
+            <tr>
+              <td><strong>RPM / TPM / RPD</strong></td>
+              <td>Free: 5 / 65K / 20 &middot; Tier 3: 1,000 / 5M / 50K</td>
+              <td>Free: 5 / 65K / 5 &middot; Tier 3: 50 / 2M / Unlimited</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="series-nav">
+        <a href="/series/gemini-live-duplex-1/part-1-what-changed-gemini-live-duplex-1.html" class="btn-pill">&larr; Part 1: Overview</a>
+        <a href="/series/gemini-live-duplex-1/part-3-live-interactions-webrtc-and-sdk-blueprints.html" class="btn-pill">Part 3: WebRTC &amp; SDK Blueprints &rarr;</a>
+      </div>
+    </div>
+  </body>
+</html>

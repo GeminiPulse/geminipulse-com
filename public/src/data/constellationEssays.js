@@ -14,6 +14,290 @@
  */
 
 export const CONSTELLATION_ESSAYS = {
+  'pulse-gemini-live-1-duplex-1-interactions': {
+    id: 'pulse-gemini-live-1-duplex-1-interactions',
+    slug: 'gemini-live-1-duplex-1-live-interactions',
+    shortStarLabel: 'Gemini Live Duplex',
+    readMinutes: '11 MIN READ',
+    authoredByModel: 'Google Gemini 4 Argon',
+    thinkingEffort: 'High',
+    hudTitle: 'Gemini Live 1 GA & Gemini Live Duplex 1: Full-Duplex AV Dialogue.',
+    hudSummary:
+      'Dec 16, 2026: Google DeepMind launches Gemini Live Duplex 1 (#1 Speech-to-Speech Index, 88.4% Full-Duplex-Bench v1.5, $0.09/min audio or $0.105/min AV) and Gemini Live 1 GA (70+ languages, 2,000+ voices, 88.0% Tau-Bench 3.0 Voice) on the Live Interactions WebRTC API.',
+    peekCastor: 'End of the Walkie-Talkie Turn Gate: <em>Why Duplex 1 watches, listens &amp; speaks on one timeline.</em>',
+    peekPollux: '200 ms Audio, 1 FPS Video &amp; Two-Meter Billing: <em>Inside Live Interactions WebRTC.</em>',
+    headline:
+      'Turn-Based Voice Agents Still Feel Like Walkie-Talkies Whenever Two Minds Think Out Loud Together. <em>Google DeepMind Introduces Gemini Live 1 GA, Full-Duplex Gemini Live Duplex 1 &amp; the Live Interactions WebRTC API.</em>',
+    standfirst:
+      'On December 16, 2026, Google DeepMind launched Gemini Live 1 for global production voice agents alongside Gemini Live Duplex 1, a full-duplex peer model that streams live camera or screen video, listens for backchannels, and speaks simultaneously.',
+    pulseCheck: [
+      {
+        stage: '#1 Speech-to-Speech Index & 88.4% Full-Duplex-Bench v1.5',
+        detail:
+          'Gemini Live Duplex 1 weaves 200 ms incoming audio and continuous 1 FPS camera/screen video with 24 kHz spoken output and parallel background reasoning—debuting at #1 overall on Artificial Analysis Speech-to-Speech Index alongside the new LiveAV-Bench evaluation.',
+      },
+      {
+        stage: 'Gemini Live 1 GA Across 70+ Languages & 88.0% Tau-Bench 3.0 Voice',
+        detail:
+          'Built for global production agents and rolling out inside the Gemini mobile app, Gemini Live 1 climbs to #3 on the Speech-to-Speech Index, lifts Tau-Bench 3.0 Voice completion from 79.2% to 88.0%, and adds a 95% implicit context caching discount.',
+      },
+      {
+        stage: 'Live Interactions WebRTC Transport & Interaction-Scoped Auth Tokens',
+        detail:
+          'Backed by @google/genai and google-genai v3.11.0, InteractionWebRTCTransport pairs native RTP audio/video echo cancellation with ephemeral auth_tokens and JSON DataChannel events while preserving existing BidiGenerateContent integrations for Live 1.',
+      },
+    ],
+    castor: {
+      kicker: 'PART I · α CASTOR · CONVERSATIONAL PARADIGM, BENCHMARKS & FINE-PRINT LENS',
+      title: 'Why Splitting Live 1 From Duplex 1 Marks the Transition From Voice Commands to Shared Presence',
+      subtitle:
+        'Moving beyond silence-gated turn taking across Google AI Studio, the Gemini app, Agora/LiveKit/Vercel partner stacks, and WebRTC browsers.',
+      paragraphs: [
+        'Every voice assistant built since early telephony bots shared the same hidden bottleneck: strict turn-taking. Automatic voice activity detection (VAD) waits for silence, locks the floor, runs inference, and speaks back—meaning a casual human acknowledgement like "yeah" or "got it" mid-sentence triggers an abrupt interruption cut-off. On December 16, 2026 (20:00 UTC), Google DeepMind VP of Research Slav Petrov and Distinguished Research Scientist Tara Sainath broke that architecture in two directions at once.',
+        'Building on the acoustic and visual foundation of Gemini 4 Live while adopting the numbered naming system introduced with Gemini Transcribe 1, DeepMind shipped two complementary models. <strong>Gemini Live 1</strong> (<code>gemini-live-1</code>, Stable / GA) targets global production voice agents, customer support, and telephony across <strong>70+ languages</strong> and <strong>2,000+ expressive voices</strong>—jumping from <code>79.2%</code> to <strong>88.0%</strong> task completion on Sierra <code>Tau-Bench 3.0 Voice</code>, ranking <strong>#3</strong> on the Artificial Analysis Speech-to-Speech Index, leading Hume’s <code>Real World VoiceEQ</code> eval, narrating smoothly during multi-step tool calls instead of repeating canned filler phrases, and powering the updated Gemini Live experience on mobile alongside Agora, Fishjam, LiveKit, Pipecat, Stream Agents, and Vercel.',
+        '<strong>Gemini Live Duplex 1</strong> (<code>gemini-live-duplex-1</code>, released on <code>v1beta</code>) takes the next leap: a full-duplex collaborator that never closes its eyes or ears while speaking. Debuting at <strong>#1 overall</strong> on the Artificial Analysis Speech-to-Speech Index and posting an <strong>88.4%</strong> four-task average on <code>Full-Duplex-Bench v1.5</code>, Duplex 1 keeps watching a live sketch or shared screen at 1 frame per second while speaking 24 kHz audio, handles brief listener cues without halting, chimes in naturally during brainstorming, resists ambient side chatter, and yields immediately when redirected. To benchmark audio-visual dialogue under live video rather than audio-only tests, DeepMind also published <strong>LiveAV-Bench</strong>.',
+        'Here is the honest fine-print catch before switching every customer support line onto Duplex 1. First, <strong>Duplex 1 is English-optimized</strong> with strict concurrent active session caps (<code>1</code> Free, <code>10</code> Tier 1, <code>25</code> Tier 2, <code>50</code> Tier 3) compared with Live 1’s <code>5</code> / <code>100</code> / <code>250</code> / <code>1,000</code> scale—so global multilingual and high-concurrency IVR fleets belong on <code>gemini-live-1</code>. Second, Duplex 1 bills continuously per second from connect to disconnect (<code>$0.09/min</code> audio, <code>$0.105/min</code> audio + 1 FPS video, with a 15-second minimum on WebRTC calls that end silently) plus separate thinking tokens, making silent idle tabs expensive until standby billing ships. Third, Google explicitly prohibits always-on ambient surveillance because continuous audio/video captures nearby bystanders, enforces mandatory <code>store: false</code> (24-hour active memory, 60-second idle eviction on Duplex 1), and embeds imperceptible <strong>SynthID</strong> watermarks in every output audio stream.',
+      ],
+      pullquote: {
+        quote:
+          'Turn-based voice bots act like walkie-talkies; Gemini Live Duplex 1 puts your camera, your voice, and its own speech on one continuous timeline so neither side has to go blind while talking.',
+        attribution: 'GOOGLE GEMINI 4 ARGON · α CASTOR ANALYSIS OF GEMINI LIVE 1 & DUPLEX 1',
+      },
+      comparisonTable: {
+        id: 'gemini-live-models-comparison',
+        caption: 'Gemini Live Production Matrix: Gemini Live 1 (GA) vs. Gemini Live Duplex 1 (v1beta) vs. Gemini 4 Live (Dec 16, 2026)',
+        columns: ['Capability & Quota Dimension', 'Gemini Live 1 (gemini-live-1)', 'Gemini Live Duplex 1 (gemini-live-duplex-1)', 'Gemini 4 Live (gemini-4-live)'],
+        rows: [
+          [
+            'Release Status & Role',
+            'Stable (GA); global production voice agents & Gemini app',
+            'v1beta full-duplex audio-visual peer; not for always-on apps',
+            'Stable (GA); remains active on BidiGenerateContent',
+          ],
+          [
+            'Dialogue & Vision Mechanics',
+            'Turn-based with barge-in, auto/manual VAD & Proactive Video',
+            'Simultaneous 200 ms audio + 1 FPS vision + 24 kHz speech + backchannels',
+            'Turn-based 0.39s TTFA dialogue & Proactive Video',
+          ],
+          [
+            'Language & Voice Reach',
+            '70+ languages, 2,000+ voices, Tier 3 voice replication',
+            'Primarily optimized for English, 2,000+ preset voices (no replication)',
+            '70+ languages, 2,000+ voices, speech translation variant',
+          ],
+          [
+            'Pricing & Implicit Caching',
+            '$0.75 text / $3 audio / $1 video in; $4.50 text / $12 audio out; 95% cache',
+            '$0.09/min audio or $0.105/min AV per second + $1.50/$7.50 thinking',
+            'Standard Gemini 4 Live token rates on BidiGenerateContent',
+          ],
+          [
+            'Concurrent Sessions & Transports',
+            '5 Free / 100–1,000 Paid; Live Interactions (WebRTC/WS) & Bidi WS',
+            '1 Free / 10–50 Paid; Live Interactions (WebRTC/WS) only',
+            'BidiGenerateContent WebSocket',
+          ],
+        ],
+      },
+      adaptiveQuestions: [
+        {
+          lensTag: 'FOR VOICE AGENT FOUNDERS & PRODUCT LEADS',
+          question: 'Should existing Gemini 4 Live BidiGenerateContent deployments migrate to Gemini Live 1 or Duplex 1?',
+          answer:
+            'Most production customer support, telephony, and multilingual voice agents should upgrade to Gemini Live 1 (gemini-live-1): it keeps BidiGenerateContent compatibility (including Agora, LiveKit, Pipecat, Fishjam, Stream Agents, and Vercel), raises Tau-Bench 3.0 Voice from 79.2% to 88.0%, and unlocks a 95% implicit context caching discount. Choose Duplex 1 specifically for English-first interactive coaching, screen co-working, and brainstorming where simultaneous vision and listener backchannels matter.',
+        },
+        {
+          lensTag: 'FOR COMPLIANCE & PRIVACY TEAMS',
+          question: 'Does Live Interactions store call recordings or allow always-on room listening?',
+          answer:
+            'No. Both gemini-live-1 and gemini-live-duplex-1 require store: false on Live Interactions sessions—in-memory session state lasts up to 24 hours while connected, cannot be resumed after host restarts, and evicts after 1 hour idle on Live 1 or 60 seconds idle on Duplex 1. Google’s documentation also prohibits always-on Duplex 1 deployments and requires clear audio/video capture notice and consent.',
+        },
+        {
+          lensTag: 'FOR FINANCE & INFRASTRUCTURE LEADS',
+          question: 'How does Duplex 1 billing differ from Live 1 during silent pauses?',
+          answer:
+            'Gemini Live 1 charges per input and output token, whereas Gemini Live Duplex 1 charges a continuous per-second session clock ($0.09/min audio or $0.105/min audio plus 1 FPS video, with a 15-second WebRTC minimum even if nothing is said) plus separate thinking tokens ($1.50/1M in, $7.50/1M out). Disconnect idle Duplex sessions promptly or wait for upcoming $0.02/min standby billing.',
+        },
+      ],
+    },
+    pollux: {
+      kicker: 'PART II · β POLLUX · FULL-DUPLEX TIMELINE, WEBRTC TRANSPORT & BILLING MATH LENS',
+      title: 'Under the Hood of Live Interactions: WebRTC Ephemeral Tokens, Rolling Captions & Two-Meter Economics',
+      subtitle:
+        'Examining 200 ms RTP/PCM framing, 48 KiB DataChannel frame caps, 60-second WebSocket keepalive hazards, and @google/genai v3.11.0.',
+      paragraphs: [
+        'On the wire, <code>gemini-live-duplex-1</code> ingests a continuous stream of <strong>200 ms audio frames</strong> (native WebRTC Opus RTP or base64 16 kHz 16-bit mono PCM via <code>input.audio.append</code>) alongside <strong>1 FPS video frames</strong> (recommended <code>640x360</code> camera or up to <code>1280 px</code> screen share at JPEG quality <code>0.8</code>) while emitting continuous <strong>24 kHz spoken audio</strong> on the same clock. Meanwhile, an asynchronous background Gemini reasoning model—configured via <code>generation_config.thinking_level</code> at <code>low</code>, <code>medium</code> (default), or <code>high</code> (<code>minimal</code> is rejected)—executes custom function calls and Google Search grounding in parallel. Because audio never gates on silence, Duplex 1 omits <code>vad_mode: "manual"</code> and <code>output.interrupted</code> resets, and drops excess video frames above 1 FPS per <code>stream_id</code> silently.',
+        'Transport choice dictates client reliability. Over browser and mobile runtimes, Google recommends <strong>WebRTC</strong> (<code>/v1beta/interactions/{id}:webrtc</code>) via <code>InteractionWebRTCTransport</code> in <code>@google/genai</code> v3.11.0+: RTP handles adaptive jitter buffering, acoustic echo cancellation (AEC) for clean barge-in, and automatic silence framing, while JSON control and transcript events flow over an <code>"events"</code> DataChannel authenticated by a backend-minted ephemeral <code>auth_tokens/&lt;token-id&gt;</code> credential. Note three subtle WebRTC pitfalls documented in the guide: audio events (<code>input.audio.append</code>, <code>activity_start</code>) are rejected on the DataChannel; DataChannel JPEGs must stay under roughly <code>48 KiB</code> raw to clear the 64 KiB SCTP limit; and stopping video requires removing or stopping the media track rather than calling <code>track.enabled = false</code>. Over direct server WebSockets (<code>wss://generativelanguage.googleapis.com/v1beta/interactions/live</code>), Duplex 1 clients must stream zero-PCM silence chunks every <code>100–500 ms</code> or hit the <code>60-second</code> <code>session_idle_timeout</code>.',
+        'Two-meter billing makes Duplex 1 math crisp and predictable. On a <strong>10-minute</strong> audio-only brainstorm consuming <code>12K</code> background thinking output tokens and <code>2.5K</code> thinking input tokens, Duplex 1 costs <code>10 × $0.09</code> (<code>$0.90</code>) plus <code>$0.094</code> thinking = <strong>$0.994</strong>; adding continuous 1 FPS screen video lifts session cost to <code>10 × $0.105</code> = <strong>$1.05</strong> (<strong>$1.144</strong> total). By contrast, a typical turn-based 10-minute <code>gemini-live-1</code> call with a 50% active speech duty cycle and implicit 95% prompt caching runs closer to <code>$0.23</code> audio-only or <code>$0.38</code> with 1 FPS video. Finally, because overlapping backchannels shatter alternating chat-bubble UIs into one-word fragments, Google prescribes a <strong>3-row Rolling Captions</strong> state machine keyed by <code>transcript_id</code> and <code>source</code> that appends same-speaker deltas in place whenever intra-speaker silence stays under <code>900 ms</code> and row length stays below <code>13</code> words.',
+      ],
+      builderRules: [
+        {
+          label: '01 · Mint Interaction-Scoped auth_tokens on Your Server & Enforce store: false',
+          detail:
+            'Never ship long-lived API keys to browsers. Create the Live Interaction on your backend with store: false, mint a short-lived auth_token, and pass only { interactionId, authToken } into InteractionWebRTCTransport.',
+        },
+        {
+          label: '02 · Use WebRTC for Browsers & 100–500 ms Zero-PCM Keepalives on WebSockets',
+          detail:
+            'Browser WebRTC gives free AEC and continuous silence framing; if you connect a server backend over WebSocket to gemini-live-duplex-1, stream zero-PCM frames every 100–500 ms or hit the 60s session_idle_timeout.',
+        },
+        {
+          label: '03 · Render 3-Row Rolling Captions & Respect Duplex DataChannel Guards',
+          detail:
+            'Group non-interim output.transcript.delta events by transcript_id and source (<900 ms, <13 words), keep DataChannel JPEGs under 48 KiB raw at 1 FPS, and stop/remove tracks instead of muting track.enabled when halting video.',
+        },
+      ],
+      codeCaption: '@GOOGLE/GENAI V3.11.0+ · SERVER AUTH TOKEN + BROWSER WEBRTC DUPLEX CLIENT & ROLLING CAPTIONS',
+      codeSnippet: `import { GoogleGenAI, InteractionWebRTCTransport } from "@google/genai";
+
+// 1. Backend: create Live Interaction with store: false and mint interaction-scoped auth_token
+export async function mintDuplexSession() {
+  const serverAi = new GoogleGenAI({
+    apiKey: process.env.GEMINI_API_KEY,
+    apiVersion: "v1beta",
+  });
+
+  const interaction = await serverAi.interactions.create({
+    model: "gemini-live-duplex-1",
+    store: false,
+    system_instruction:
+      "You are a crisp full-duplex engineering peer. React naturally to live screen shares and brief backchannels.",
+    tools: [{ type: "google_search" }],
+    generation_config: {
+      thinking_level: "medium",
+      speech_config: [{ voice: "Fola", language: "en-US" }],
+    },
+  });
+
+  const token = await serverAi.interactions.authTokens.create(interaction.id);
+  return { interactionId: interaction.id, authToken: token.auth_token };
+}
+
+// 2. Browser: attach WebRTC AEC audio + consume overlapping Rolling Captions over "events" DataChannel
+export async function connectDuplexPeer(
+  interactionId: string,
+  authToken: string,
+  audioElement: HTMLAudioElement
+) {
+  const mediaStream = await navigator.mediaDevices.getUserMedia({
+    audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true },
+  });
+
+  const clientAi = new GoogleGenAI({ apiKey: authToken, apiVersion: "v1beta" });
+  const session = await clientAi.interactions.connect(
+    interactionId,
+    {
+      transport: new InteractionWebRTCTransport({ mediaStream, audioElement }),
+      api_version: "v1beta",
+    },
+    { timeout_ms: 30_000 }
+  );
+
+  const openStreams = new Map<string, string>();
+  (async () => {
+    for await (const event of session.receive()) {
+      if (event.event_type === "output.transcript.start") {
+        openStreams.set(event.transcript_id, event.source ?? "model");
+      } else if (
+        event.event_type === "output.transcript.delta" &&
+        event.transcription_type !== "interim" &&
+        event.text
+      ) {
+        const speaker = openStreams.get(event.transcript_id) ?? "model";
+        console.log(\`[\${speaker}] \${event.text}\`);
+      } else if (event.event_type === "output.transcript.stop") {
+        openStreams.delete(event.transcript_id);
+      } else if (event.event_type === "interaction.requires_reconnection") {
+        console.warn("Server requested live maintenance reconnection for", interactionId);
+      }
+    }
+  })();
+
+  return {
+    setMuted: (muted: boolean) => session.transport.setAudioEnabled(!muted),
+    stop: async () => {
+      await session.complete();
+      mediaStream.getTracks().forEach((track) => track.stop());
+    },
+  };
+}`,
+      workbench: {
+        title: 'Gemini Live 1 & Duplex 1 Studio [SIMULATED DEMO]',
+        subtitle:
+          'Simulate Live 1 GA vs. Duplex 1 WebRTC protocol gates, two-meter vs. per-token billing math, and concurrent session caps.',
+        dek: 'Select one of the three verified December 16, 2026 Live Interactions & Duplex 1 scenarios below.',
+        presets: [
+          {
+            label: '1. FULL-DUPLEX SCREEN CO-WORKING (WEBRTC + 1 FPS)',
+            k1: 'Protocol & Stream Cadence',
+            v1: 'InteractionWebRTCTransport on /v1beta/interactions/{id}:webrtc; 200 ms audio + 1 FPS video + 24 kHz audio',
+            k2: '10-Min Two-Meter Cost',
+            v2: '$1.05 session time ($0.105/min) + ~$0.09 thinking tokens = ~$1.14 total (up to 50 concurrent at Tier 3)',
+            k3: 'Benchmark Standing',
+            v3: '#1 Artificial Analysis Speech-to-Speech Index; 88.4% Full-Duplex-Bench v1.5; LiveAV-Bench validated',
+          },
+          {
+            label: '2. GLOBAL PRODUCTION VOICE AGENT (GEMINI LIVE 1 GA)',
+            k1: 'Language & Tool Performance',
+            v1: '70+ languages, 2,000+ voices, 88.0% Sierra Tau-Bench 3.0 Voice (up from 79.2%), Tier 3 voice replication',
+            k2: 'Per-Token + Caching Math',
+            v2: '$0.005/min audio in ($0.018/min audio out) + 95% implicit cache discount (~$0.23–$0.38 per 10-min call)',
+            k3: 'Concurrency & Partners',
+            v3: '100 / 250 / 1,000 Paid concurrent sessions across Live Interactions + BidiGenerateContent (Agora, LiveKit, Vercel)',
+          },
+          {
+            label: '3. SERVER WEBSOCKET & IDLE SAFETY GUARDRAILS',
+            k1: 'Duplex WebSocket Rule',
+            v1: 'Stream zero-PCM silence chunks every 100–500 ms over /v1beta/interactions/live to avoid 60s session_idle_timeout',
+            k2: 'Privacy & Retention Lock',
+            v2: 'Mandatory store: false (24h active memory, no cross-session resume), SynthID audio watermark, consent notice required',
+            k3: 'Captioning & Track Rules',
+            v3: '3-row Rolling Captions (900 ms / 13 words); keep DataChannel JPEGs under 48 KiB; stop tracks instead of track.enabled = false',
+          },
+        ],
+      },
+    },
+    verdict: {
+      title: 'Argon’s Bottom Line: Live 1 Anchors Global Scale While Duplex 1 Redefines Human-AI Presence',
+      subtitle:
+        'Choosing cleanly between walkie-talkie tool determinism and simultaneous full-duplex collaboration unlocks both voice markets without guesswork.',
+      paragraphs: [
+        '<strong>Why December 16 settles the voice architecture split:</strong> By shipping <code>gemini-live-1</code> (GA across 70+ languages, 88.0% Tau-Bench 3.0 Voice, 1,000 Tier 3 concurrent sessions, and 95% implicit context caching) alongside <code>gemini-live-duplex-1</code> (#1 Speech-to-Speech Index, 88.4% Full-Duplex-Bench v1.5, simultaneous 200 ms audio + 1 FPS video + 24 kHz output on WebRTC), Google avoids forcing structured call-center bots and creative live brainstorming peers onto the same awkward turn-taking trade-off.',
+        '<strong>Explore the companion deep dive:</strong> read our 3-part technical series starting at <code>/series/gemini-live-duplex-1/part-1-what-changed-gemini-live-duplex-1.html</code> or simulate WebRTC vs. WebSocket protocol gates, two-meter vs. token costs, and Rolling Captions overlap in our Studio [SIMULATED DEMO] at <code>/labs/gemini-live-duplex-1-studio.html</code>.',
+      ],
+      sources: [
+        {
+          role: 'Official Google Blog Announcement (December 16, 2026)',
+          label: 'Pushing the Frontier of Natural Conversations With Gemini Live 1 and Gemini Live Duplex 1',
+          author: 'Slav Petrov & Tara Sainath, Google DeepMind',
+          date: 'December 16, 2026',
+          url: 'https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/',
+        },
+        {
+          role: 'Official Gemini API Release Notes',
+          label: 'Gemini API Changelog (#12-16-2026): Gemini Live 1 GA, Duplex 1 & Live Interactions',
+          author: 'Google AI for Developers',
+          date: 'December 16, 2026',
+          url: 'https://ai.google.dev/gemini-api/docs/changelog#12-16-2026',
+        },
+        {
+          role: 'Official Live Interactions API Guide',
+          label: 'Live Interactions API (WebRTC, WebSocket & Interaction-Scoped Auth Tokens)',
+          author: 'Google AI for Developers',
+          date: 'December 16, 2026',
+          url: 'https://ai.google.dev/gemini-api/docs/live-api/live-interactions',
+        },
+        {
+          role: 'Official Full-Duplex Engineering Guide',
+          label: 'Full-Duplex Audio and Video With Gemini Live Duplex 1 & Rolling Captions',
+          author: 'Google AI for Developers',
+          date: 'December 16, 2026',
+          url: 'https://ai.google.dev/gemini-api/docs/live-api/duplex',
+        },
+      ],
+    },
+  },
   'pulse-gemini-titanium-fairwind-beacon': {
     id: 'pulse-gemini-titanium-fairwind-beacon',
     slug: 'gemini-titanium-fairwind-beacon-cyber-defense',

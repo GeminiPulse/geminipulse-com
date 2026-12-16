@@ -20,6 +20,14 @@
   </entry>
 
   <entry>
+    <title>Turn-Based Voice Agents Still Feel Like Walkie-Talkies Whenever Two Minds Think Out Loud Together. Google DeepMind Introduces Gemini Live 1 GA, Full-Duplex Gemini Live Duplex 1 &amp; the Live Interactions WebRTC API. (Flagship Gemini Essay)</title>
+    <link href="https://geminipulse.com/articles/gemini-live-1-duplex-1-live-interactions.html" />
+    <id>https://geminipulse.com/articles/gemini-live-1-duplex-1-live-interactions.html</id>
+    <updated>2026-12-16T20:00:00.000Z</updated>
+    <summary>On December 16, 2026, Google DeepMind launched Gemini Live 1 for global production voice agents alongside Gemini Live Duplex 1, a full-duplex peer model that streams live camera or screen video, listens for backchannels, and speaks simultaneously.</summary>
+  </entry>
+
+  <entry>
     <title>General-Purpose Models Hit a Dual-Use Ceiling the Moment Defensive Agents Need Real Exploit Validation. Google DeepMind Introduces Gemini Titanium &amp; Fairwind Beacon for Vetted Critical Infrastructure, CodeMender &amp; Wiz Red Agent. (Flagship Gemini Essay)</title>
     <link href="https://geminipulse.com/articles/gemini-titanium-fairwind-beacon-cyber-defense.html" />
     <id>https://geminipulse.com/articles/gemini-titanium-fairwind-beacon-cyber-defense.html</id>
@@ -44,35 +52,27 @@
   </entry>
 
   <entry>
+    <title>Google Brings the Continuous Gemini Agent &amp; Admin Controls to Workspace Business Starter, Standard &amp; Plus. (Flagship Gemini Essay)</title>
+    <link href="https://geminipulse.com/articles/workspace-gemini-agent-business-plans.html" />
+    <id>https://geminipulse.com/articles/workspace-gemini-agent-business-plans.html</id>
+    <updated>2026-12-16T17:36:05.000Z</updated>
+    <summary>Published December 16, 2026 (17:36 UTC) on Google Workspace Updates: rolls Gemini for business and its cross-app continuous Gemini agent into Workspace Business Standard and Plus (Gmail, Docs, Drive, Calendar, Chat 1:1 DMs, Workspace Studio) plus web/mobile in Business Starter—with preserved classic chats/Gems and PAYG/3P models OFF by default.</summary>
+  </entry>
+
+  <entry>
+    <title>Google Cloud Enables Antigravity /swarm &amp; Orchestrator for Enterprise Teams (~24% Less Quota, ~19% Faster). (Flagship Gemini Essay)</title>
+    <link href="https://geminipulse.com/articles/cloud-antigravity-swarm-orchestrator-teams.html" />
+    <id>https://geminipulse.com/articles/cloud-antigravity-swarm-orchestrator-teams.html</id>
+    <updated>2026-12-16T17:00:00.000Z</updated>
+    <summary>Published December 16, 2026 (17:00 UTC) on Google Cloud Blog: brings /swarm parallel worktree agents (with /swarm board Alt+S and /teamwork admin governance) and Gemini Orchestrator (Carbon planner + Hydrogen executor delivering ~24% lower quota and ~19% faster completion) live to Google Cloud teams alongside Gemini 4 Neon.</summary>
+  </entry>
+
+  <entry>
     <title>Google Cloud Publishes ADK Production Guardrails Matrix &amp; 5-Transport Oracle ADK/A2A/MCP/A2UI Blueprint. (Flagship Gemini Essay)</title>
     <link href="https://geminipulse.com/articles/cloud-adk-runtime-controls-oracle-mcp.html" />
     <id>https://geminipulse.com/articles/cloud-adk-runtime-controls-oracle-mcp.html</id>
     <updated>2026-12-16T17:00:00.000Z</updated>
     <summary>Published December 16, 2026 (17:00 UTC) across two Google Cloud Blog engineering posts: maps deterministic ADK runtime controls (loop circuit breakers, session token caps, ContextCacheConfig + EventsCompactionConfig, ReflectAndRetryToolPlugin) and pairs one ADK coordinator with Model Armor, four A2A/MCP/A2UI subagents, and five swappable Oracle Database MCP transports.</summary>
-  </entry>
-
-  <entry>
-    <title>Google Launches Immersive Audio Overviews in Gemini Notebook, Google Chat Agent Streaming &amp; Sessions, and 25 Free Vids AI Videos. (Flagship Gemini Essay)</title>
-    <link href="https://geminipulse.com/articles/gemini-notebook-immersive-audio-vids-chat.html" />
-    <id>https://geminipulse.com/articles/gemini-notebook-immersive-audio-vids-chat.html</id>
-    <updated>2026-12-16T17:00:00.000Z</updated>
-    <summary>Published December 16, 2026 across Official Google Blog and Workspace Updates: Gemini Notebook tops 250M Audio Overviews and enters beta with customizable music, SFX, multi-speaker voices, languages, and accents; Google Chat API adds agent sessions and live streaming with user Stop control; and Google Vids unlocks 25 free Omni 2.1 Flash + Lyria 3.5 videos through Jan 31.</summary>
-  </entry>
-
-  <entry>
-    <title>Calling a Generative LLM Just to Output JSON &quot;Yes&quot; or &quot;No&quot; Was Always an Expensive Tax. Gemini Decision 2 Claims #1 on the Decision Index at 120-170 ms With Spread-Aware Confidence and Zero Output Tokens. (Flagship Gemini Essay)</title>
-    <link href="https://geminipulse.com/articles/gemini-decision-2-frontier-calibration-routing.html" />
-    <id>https://geminipulse.com/articles/gemini-decision-2-frontier-calibration-routing.html</id>
-    <updated>2026-12-15T21:00:00.000Z</updated>
-    <summary>Published December 15, 2026 across Google DeepMind, the Official Google Blog, and the Gemini API Changelog, Gemini Decision 2 (gemini-decision-2) raises the Artificial Analysis Decision Index by 13 points to 79 while keeping $0.10 per 1M input token pricing and $0 output charges across up to 1,000 parallel questions per call.</summary>
-  </entry>
-
-  <entry>
-    <title>One-Shot AI Songs Were Always Toys Until You Could Swap One Guitar Track Without Nuking the Chorus. Lyria 4 Hits GA With 48 kHz Audio, Instrumental References, Multi-Turn Stems, and a Clean Break From Lyria RealTime. (Flagship Gemini Essay)</title>
-    <link href="https://geminipulse.com/articles/lyria-4-ga-music-api-stems-references.html" />
-    <id>https://geminipulse.com/articles/lyria-4-ga-music-api-stems-references.html</id>
-    <updated>2026-12-15T17:00:00.000Z</updated>
-    <summary>Published December 15, 2026 on Google AI for Developers, Lyria 4 (lyria-4) reaches general availability across the Gemini API v1beta endpoint and Google AI Studio at $0.10 per request and edit turn—replacing one-shot 44.1 kHz generation with up to 5-minute 48 kHz stereo production and shutting down lyria-realtime-exp.</summary>
   </entry>
 
   <entry>

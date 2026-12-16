@@ -24,6 +24,70 @@ export const PULSE_INTELLIGENCE_FEED = [
     labLabel: 'Neon Studio [DEMO] →',
   },
   {
+    id: 'pulse-gemini-live-1-duplex-1-interactions',
+    title: 'Google DeepMind Launches Gemini Live 1 GA, Full-Duplex Gemini Live Duplex 1 & Live Interactions WebRTC API',
+    tldr: 'Published December 16, 2026 (20:00 UTC) across Official Google Blog & Gemini API Changelog: Gemini Live Duplex 1 debuts at #1 on the Artificial Analysis Speech-to-Speech Index (88.4% Full-Duplex-Bench v1.5) seeing, listening, and speaking simultaneously ($0.09/min audio, $0.105/min AV), while Gemini Live 1 reaches GA across 70+ languages and 2,000+ voices (88.0% Tau-Bench 3.0 Voice) on WebRTC and BidiGenerateContent.',
+    summary:
+      'Published December 16, 2026 (20:00 UTC) by Slav Petrov and Tara Sainath across blog.google and ai.google.dev/gemini-api/docs/changelog#12-16-2026: introduces two real-time audio-visual dialogue models built on an upgraded Gemini 4 Live foundation alongside LiveAV-Bench and the Live Interactions API (WebRTC /v1beta/interactions/{id}:webrtc with interaction-scoped ephemeral auth_tokens and InteractionWebRTCTransport, plus WebSocket /v1beta/interactions/live). Gemini Live Duplex 1 (gemini-live-duplex-1, v1beta Free and Paid tiers, 1/10/25/50 concurrent caps, English-optimized with 2,000+ voices) processes 200 ms audio frames and continuous 1 FPS camera/screen video alongside 24 kHz spoken audio on one timeline—handling listener backchannels, active listening cues, smooth barge-in, and async background reasoning (low/medium/high) to rank #1 overall on Artificial Analysis Speech-to-Speech Index, 88.4% on Full-Duplex-Bench v1.5, and top Hume VoiceEQ ($0.09/min audio or $0.105/min AV billed per second plus $1.50/$7.50 per 1M thinking tokens). Gemini Live 1 (gemini-live-1, GA Free and Paid tiers, 5/100/250/1,000 concurrent caps) reaches #3 on Speech-to-Speech Index, lifts Sierra Tau-Bench 3.0 Voice to 88.0% (from 79.2%), adds 95% implicit context caching ($0.75 text / $3.00 audio / $1.00 video input, $4.50 text / $12.00 audio output), preserves BidiGenerateContent and Agora/Fishjam/LiveKit/Pipecat/Stream Agents/Vercel support, watermarks all audio with SynthID, and rolls out in the Gemini mobile app.',
+    category: 'Gemini Multimodal Media & API',
+    tag: 'Gemini Live 1 + Duplex 1',
+    modelBadge: 'Live 1 & Duplex 1',
+    impactScore: '10.0 / 10',
+    date: '2026-12-16T20:00:00Z',
+    sourceLabel: 'Official Google Blog & Gemini API Changelog: Gemini Live 1 & Duplex 1 (Dec 16, 2026)',
+    sourceUrl: 'https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/',
+    groundedBy: 'Official Google Blog, Gemini API Changelog (#12-16-2026) & Live Interactions Docs (2026-12-16T20:00:00Z)',
+    seriesUrl: '/series/gemini-live-duplex-1/part-1-what-changed-gemini-live-duplex-1.html',
+    seriesLabel: '3-Part Series →',
+    labUrl: '/labs/gemini-live-duplex-1-studio.html',
+    labLabel: 'Live Duplex Studio [DEMO] →',
+  },
+  {
+    id: 'pulse-cloud-one-semantic-model-actions',
+    title: 'Google Cloud Details Extending Open Semantic Models With Grounded Actions, Deterministic Rules & Undo Loops',
+    tldr: 'Published December 16, 2026 (18:30 UTC) on Google Cloud Blog: outlines closing the insight-to-action enterprise loop by pairing open read-only semantic layers (Apache Ossie Incubating) with semantic actions that bind grounded inputs, declared downstream impact, deterministic guardrails, and paired undo paths over APIs and MCP.',
+    summary:
+      'Published December 16, 2026 (18:30:00 UTC) on Google Cloud Blog by Principal Engineer Bei Li and VP of Engineering Karthik Ramakrishnan: addresses why production agents stall between generating analytical insights and mutating live operational systems (ambiguous technical meaning and indeterminate downstream business impact). Proposes extending open semantic models such as Apache Ossie (Incubating) with typed semantic actions linked to existing APIs, databases, workflows, and Model Context Protocol (MCP) tools—enforcing grounded business inputs, declared metric impact, deterministic hard rules (rejecting invalid state transitions and gating high-cost changes on human approval), and explicit reversibility/undo paths—illustrated by Yahoo compressing media buying from weeks to seconds.',
+    category: 'Google Cloud & Enterprise',
+    tag: 'Semantic Model Actions',
+    modelBadge: 'Semantic Actions + MCP',
+    impactScore: '9.1 / 10',
+    date: '2026-12-16T18:30:00Z',
+    sourceLabel: 'Google Cloud Blog: Closing the Loop From AI Insights to Action (Dec 16, 2026)',
+    sourceUrl: 'https://cloud.google.com/blog/products/data-analytics/one-semantic-model-for-insights-and-actions/',
+    groundedBy: 'Official Google Cloud Blog (2026-12-16T18:30:00Z)',
+  },
+  {
+    id: 'pulse-workspace-gemini-agent-business-plans',
+    title: 'Google Brings the Continuous Gemini Agent & Admin Controls to Workspace Business Starter, Standard & Plus',
+    tldr: 'Published December 16, 2026 (17:36 UTC) on Google Workspace Updates: rolls Gemini for business and its cross-app continuous Gemini agent into Workspace Business Standard and Plus (Gmail, Docs, Drive, Calendar, Chat 1:1 DMs, Workspace Studio) plus web/mobile in Business Starter—with preserved classic chats/Gems and PAYG/3P models OFF by default.',
+    summary:
+      'Published December 16, 2026 (17:36:05 UTC / 09:36 PST) on workspaceupdates.googleblog.com: brings Gemini for business directly into eligible Google Workspace Business editions. Business Standard and Business Plus teams get the continuous Gemini agent across web, mobile, Gmail, Docs, Drive, Calendar, Chat 1:1 direct messages, and Workspace Studio with shared cross-app context, Deep Research, reusable skills, scheduled tasks, and admin-approved connectors under one policy set, while Business Starter receives Gemini for business on web and mobile. Opted-in users keep classic Gemini app history and Gems, built-in per-user limits scale by edition (expandable via higher Business editions, Gemini for business Team plans, or prepaid PAYG credits), third-party models and PAYG stay OFF by default until explicitly enabled by an admin, and Workspace data is never human-reviewed or used for foundational model training without permission.',
+    category: 'Google Antigravity & Workspace AI',
+    tag: 'Workspace Business Agent',
+    modelBadge: 'Workspace Business Agent',
+    impactScore: '9.5 / 10',
+    date: '2026-12-16T17:36:05Z',
+    sourceLabel: 'Official Google Workspace Updates: Gemini Agent for Business Plans (Dec 16, 2026)',
+    sourceUrl: 'https://workspaceupdates.googleblog.com/2026/12/bringing-gemini-agent-and-new-admin-controls-to-Google-Workspace-Business-plans.html',
+    groundedBy: 'Official Google Workspace Updates Blog (2026-12-16T17:36:05Z)',
+  },
+  {
+    id: 'pulse-cloud-antigravity-swarm-orchestrator-teams',
+    title: 'Google Cloud Enables Antigravity /swarm & Orchestrator for Enterprise Teams (~24% Less Quota, ~19% Faster)',
+    tldr: 'Published December 16, 2026 (17:00 UTC) on Google Cloud Blog: brings /swarm parallel worktree agents (with /swarm board Alt+S and /teamwork admin governance) and Gemini Orchestrator (Carbon planner + Hydrogen executor delivering ~24% lower quota and ~19% faster completion) live to Google Cloud teams alongside Gemini 4 Neon.',
+    summary:
+      'Published December 16, 2026 (17:00:00 UTC) on Google Cloud Blog by Kevin Flores and Rich Hyndman: documents enterprise availability and benchmarks for /swarm and Gemini Orchestrator inside Google Antigravity on Google Cloud alongside Gemini 4 Neon. Highlights /swarm coordinating isolated Git worktrees, independent diff/test verifiers, and the Swarm UI (Overview, Board, and Graph tabs / Alt+S) with Docusign upgrading shared libraries across dozens of services in hours/days instead of weeks; pairs it with Gemini Orchestrator switching between Gemini 4 Carbon (read-only planner) and Gemini 4 Hydrogen (fast executor) in one thread to achieve near-Carbon success with ~24% less quota and ~19% faster completion on average; and notes Cloud admin /teamwork toggles under Gemini Enterprise Settings > AI developer tools > Features.',
+    category: 'Google Antigravity & Workspace AI',
+    tag: 'Antigravity Swarm + Orchestrator',
+    modelBadge: 'Swarm & Orchestrator',
+    impactScore: '9.4 / 10',
+    date: '2026-12-16T17:00:00Z',
+    sourceLabel: 'Google Cloud Blog: Run Swarm and Orchestrator in Antigravity as a Team (Dec 16, 2026)',
+    sourceUrl: 'https://cloud.google.com/blog/topics/developers-practitioners/run-swarm-and-orchestrator-in-antigravity-as-a-team/',
+    groundedBy: 'Official Google Cloud Blog (2026-12-16T17:00:00Z)',
+  },
+  {
     id: 'pulse-gemini-titanium-fairwind-beacon',
     title: 'Google DeepMind Launches Gemini Titanium & Fairwind Beacon Tier for Frontier Cyber Defense (92.2% SEC-bench Pro, 140+ Chrome Flaws)',
     tldr: 'Published December 16, 2026 (16:00 UTC) on Official Google Blog & Google DeepMind: Gemini Titanium brings seven frontier cybersecurity capabilities into the strictly vetted Fairwind Beacon tier ($6/1M input, $30/1M output), uncovering 140 previously unknown Chromium bugs in CodeMender, scoring 92.2% pass@1 on SEC-bench Pro and 63.5% on ExploitBench PLUS, cutting PostExploitBench tool calls 40% vs. Neon, and reaching 0.3% ASR@15 on Gray Swan Indirect Prompt Injection 2.0.',
@@ -4707,6 +4771,30 @@ export const GEMINI_MODEL_MATRIX = [
     accentColor: 'from-amber-400 to-cyan-500',
   },
   {
+    id: 'gemini-live-duplex-1',
+    name: 'Gemini Live Duplex 1',
+    apiString: 'gemini-live-duplex-1',
+    tier: 'Full-Duplex Audio-Visual Peer (v1beta)',
+    group: 'Live & Multimodal Media',
+    contextWindow: 'Auto Server-Compacted Stream (24h Active)',
+    modalities: 'Simultaneous 200 ms Audio + 1 FPS Camera/Screen ↔ 24 kHz Speech + Async Tools',
+    bestFor: 'Full-duplex brainstorming, live screen critique, hands-free visual coaching & overlapping dialogue (#1 Speech-to-Speech Index, 88.4% Full-Duplex-Bench v1.5, $0.09/min audio or $0.105/min AV).',
+    highlightMetric: '#1 Speech Index • 88.4% Full-Duplex-Bench v1.5 • $0.105/min AV',
+    accentColor: 'from-sky-400 to-emerald-500',
+  },
+  {
+    id: 'gemini-live-1',
+    name: 'Gemini Live 1 (GA)',
+    apiString: 'gemini-live-1',
+    tier: 'Production Real-Time Voice & Vision (GA)',
+    group: 'Live & Multimodal Media',
+    contextWindow: '131,072 Input / 65,536 Output Tokens',
+    modalities: 'Live Audio, 1 FPS Video & Discrete Text ↔ 2,000+ Voices Across 70+ Languages',
+    bestFor: 'Global production voice agents, customer support, telephony, multi-step tool calling, and Live Interactions WebRTC/WebSocket + BidiGenerateContent apps (95% implicit cache discount).',
+    highlightMetric: '88.0% Tau-Bench 3.0 Voice • #3 Speech Index • 70+ Languages',
+    accentColor: 'from-emerald-400 to-blue-500',
+  },
+  {
     id: 'gemini-4-live',
     name: 'Gemini 4 Live & Live Translate',
     apiString: 'gemini-4-live',
@@ -4841,6 +4929,71 @@ export const GEMINI_MODEL_MATRIX = [
 ];
 
 export const STUDIO_LAB_BLUEPRINTS = [
+  {
+    id: 'lab-gemini-live-duplex-1-studio',
+    title: 'Gemini Live 1 & Duplex 1 Live Interactions Studio [SIMULATED DEMO]',
+    badge: 'Dec 16, 2026',
+    model: 'gemini-live-duplex-1',
+    href: '/labs/gemini-live-duplex-1-studio.html',
+    description:
+      'Interactive workbench modeling Google DeepMind Gemini Live 1 GA and Gemini Live Duplex 1 (Dec 16, 2026): inspect WebRTC vs. WebSocket Live Interactions protocol rules, compare $0.09/$0.105 per-minute Duplex billing vs. Live 1 token rates, and explore 3-row Rolling Captions overlap.',
+    prompt:
+      'Mint an interaction-scoped auth_token for gemini-live-duplex-1 with store: false, attach WebRTC audio + 1 FPS screen share, and estimate two-meter session + thinking costs.',
+    tsCode: `import { GoogleGenAI, InteractionWebRTCTransport } from "@google/genai";
+
+// Server-side: create a non-stored Live Interactions session and mint an ephemeral auth_token
+export async function createDuplexSession() {
+  const serverAi = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY, apiVersion: "v1beta" });
+  const interaction = await serverAi.interactions.create({
+    model: "gemini-live-duplex-1",
+    store: false,
+    system_instruction:
+      "You are a crisp full-duplex engineering peer. React naturally to live screen frames and user backchannels.",
+    tools: [{ type: "google_search" }],
+    generation_config: {
+      thinking_level: "medium",
+      speech_config: [{ voice: "Fola", language: "en-US" }],
+    },
+  });
+  const token = await serverAi.interactions.authTokens.create(interaction.id);
+  return { interactionId: interaction.id, authToken: token.auth_token };
+}
+
+export async function connectDuplexBrowser(interactionId: string, authToken: string, audioElement: HTMLAudioElement) {
+  const mediaStream = await navigator.mediaDevices.getUserMedia({
+    audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true },
+  });
+  const clientAi = new GoogleGenAI({ apiKey: authToken, apiVersion: "v1beta" });
+  return clientAi.interactions.connect(interactionId, {
+    transport: new InteractionWebRTCTransport({ mediaStream, audioElement }),
+    api_version: "v1beta",
+  });
+}`,
+    pyCode: `from google import genai
+
+server_client = genai.Client(http_options={"api_version": "v1beta"})
+
+def create_duplex_session():
+    interaction = server_client.interactions.create(
+        model="gemini-live-duplex-1",
+        store=False,
+        system_instruction="You are a crisp full-duplex engineering peer.",
+        tools=[{"type": "google_search"}],
+        generation_config={
+            "thinking_level": "medium",
+            "speech_config": [{"voice": "Fola", "language": "en-US"}],
+        },
+        api_version="v1beta",
+    )
+    token = server_client.interactions.auth_tokens.create(interaction.id, api_version="v1beta")
+    return {"interactionId": interaction.id, "authToken": token.auth_token}`,
+    simulatedSteps: [
+      'Interaction Mint -> Create gemini-live-duplex-1 session with store: false & ephemeral auth_token',
+      'WebRTC Handshake -> Exchange SDP offer via /v1beta/interactions/{id}:webrtc with RTP AEC & DataChannel',
+      'Full-Duplex Timeline -> Stream 200 ms audio + 1 FPS video while generating 24 kHz SynthID speech',
+      'Rolling Captions -> Group concurrent output.transcript.delta events by transcript_id (900 ms / 13 words)',
+    ],
+  },
   {
     id: 'lab-gemini-titanium-fairwind-studio',
     title: 'Gemini Titanium & Fairwind Beacon Cyber Defense Studio [SIMULATED DEMO]',
@@ -8116,6 +8269,25 @@ video_turn = client.interactions.create(
 
 export const INITIAL_SHOWCASE_PROJECTS = [
   {
+    id: 'showcase-gemini-live-duplex-1-studio',
+    name: 'Gemini Live 1 & Duplex 1 Live Interactions Studio [SIMULATED DEMO]',
+    creator: 'GeminiPulse Labs (Built with Google Gemini 4 Argon)',
+    provenanceBadge: 'Gemini Labs Original',
+    authorUid: 'system-gemini-4-argon',
+    category: 'Tools & Labs',
+    tagline:
+      'Interactive workbench modeling Gemini Live 1 GA and full-duplex Gemini Live Duplex 1 (Dec 16, 2026): inspect WebRTC vs. WebSocket Live Interactions gates, compare two-meter vs. token costs, and trace Rolling Captions.',
+    models: ['gemini-live-duplex-1', 'gemini-live-1', 'gemini-4-live'],
+    architectureHighlight:
+      'Gemini Labs Original (/labs/gemini-live-duplex-1-studio.html): [SIMULATED DEMO] Models Live Interactions WebRTC/auth_tokens, $0.09/$0.105 per-minute Duplex billing, and 3-row Rolling Captions.',
+    url: '/labs/gemini-live-duplex-1-studio.html',
+    upvotes: 1,
+    verifiedByGemini: true,
+    featured: true,
+    status: 'published',
+    createdAt: '2026-12-16T20:00:00Z',
+  },
+  {
     id: 'showcase-gemini-titanium-fairwind-studio',
     name: 'Gemini Titanium & Fairwind Beacon Cyber Defense Studio [SIMULATED DEMO]',
     creator: 'GeminiPulse Labs (Built with Google Gemini 4 Argon)',
@@ -10996,11 +11168,113 @@ export const GET_STARTED_WITH_GEMINI_TRACKS = [
 
 export const GEMINI_VIDEO_SHOWCASE = [
   {
+    id: 'vid-google-developers-gemini-live-duplex-1',
+    videoId: 'fUG4HaMqnek',
+    featuredOfTheDay: true,
+    category: 'Gemini Live Duplex 1 · Full-Duplex AV',
+    badge: 'FEATURED VIDEO OF THE DAY • OFFICIAL GOOGLE FOR DEVELOPERS',
+    title: 'Introducing Gemini Live Duplex 1',
+    creatorName: 'Google for Developers',
+    creatorHandle: '@GoogleDevelopers',
+    creatorUrl: 'https://www.youtube.com/@GoogleDevelopers',
+    watchUrl: 'https://www.youtube.com/watch?v=fUG4HaMqnek',
+    thumbnailUrl: 'https://i.ytimg.com/vi/fUG4HaMqnek/hqdefault.jpg',
+    geminiSummary:
+      'Published December 16, 2026 (20:02 UTC, 143s / 2m 23s, 8,643+ views) by Google for Developers (@GoogleDevelopers): official launch demonstration of Gemini Live Duplex 1 (gemini-live-duplex-1) seeing, listening, and talking simultaneously over live camera and screen streams via the Live Interactions API.',
+    whyFeatured:
+      'Verified HTTP 200 oEmbed Dec 16 official @GoogleDevelopers launch demo (2m 23s) for today’s flagship Gemini Live Duplex 1 & Live 1 release.',
+  },
+  {
+    id: 'vid-google-deepmind-quantum-lean-gemini-4',
+    videoId: 'gDcIGyv1BKI',
+    featuredOfTheDay: false,
+    category: 'Gemini 4 Science · Lean 4 Quantum Proof',
+    badge: 'OFFICIAL GOOGLE DEEPMIND • DEC 16, 2026',
+    title: 'Proving passive 3D quantum memory with Gemini 4 and Lean',
+    creatorName: 'Google DeepMind',
+    creatorHandle: '@GoogleDeepMind',
+    creatorUrl: 'https://www.youtube.com/@GoogleDeepMind',
+    watchUrl: 'https://www.youtube.com/watch?v=gDcIGyv1BKI',
+    thumbnailUrl: 'https://i.ytimg.com/vi/gDcIGyv1BKI/hqdefault.jpg',
+    geminiSummary:
+      'Published December 16, 2026 (10:28 UTC, 153s / 2m 33s, 164,714+ views) by Google DeepMind (@GoogleDeepMind): shows Prof. Patrick Hayden and Gemini 4 inside Google Antigravity formally verifying a 3D local passive quantum memory model in Lean 4.',
+    whyFeatured:
+      'Verified HTTP 200 oEmbed Dec 16 official @GoogleDeepMind research film (164.7K+ views) documenting formal Lean 4 quantum verification in Antigravity.',
+  },
+  {
+    id: 'vid-google-deepmind-lyria-4-ep-2-stems',
+    videoId: 'a22ukUDFHgY',
+    featuredOfTheDay: false,
+    category: 'Lyria 4 · Stem Editing & Track Extension',
+    badge: 'OFFICIAL GOOGLE DEEPMIND • DEC 16, 2026',
+    title: 'Edit stems & extend tracks | How to with Lyria 4 (Ep. 2)',
+    creatorName: 'Google DeepMind',
+    creatorHandle: '@GoogleDeepMind',
+    creatorUrl: 'https://www.youtube.com/@GoogleDeepMind',
+    watchUrl: 'https://www.youtube.com/watch?v=a22ukUDFHgY',
+    thumbnailUrl: 'https://i.ytimg.com/vi/a22ukUDFHgY/hqdefault.jpg',
+    geminiSummary:
+      'Published December 16, 2026 (18:15 UTC, 145s / 2m 25s, 2,538+ views) by Google DeepMind (@GoogleDeepMind): episode 2 tutorial demonstrating multi-turn stem isolation, swaps, and track extension workflows using Lyria 4.',
+    whyFeatured:
+      'Verified HTTP 200 oEmbed Dec 16 official @GoogleDeepMind Lyria 4 practitioner guide (2m 25s) on stem editing and outpainting.',
+  },
+  {
+    id: 'vid-google-deepmind-lyria-4-ep-1-audio',
+    videoId: 'kqsnjxIbCTg',
+    featuredOfTheDay: false,
+    category: 'Lyria 4 · Audio Reference & Lyrics',
+    badge: 'OFFICIAL GOOGLE DEEPMIND • DEC 16, 2026',
+    title: 'Build a track with audio & edit lyrics | How to with Lyria 4 (Ep. 1)',
+    creatorName: 'Google DeepMind',
+    creatorHandle: '@GoogleDeepMind',
+    creatorUrl: 'https://www.youtube.com/@GoogleDeepMind',
+    watchUrl: 'https://www.youtube.com/watch?v=kqsnjxIbCTg',
+    thumbnailUrl: 'https://i.ytimg.com/vi/kqsnjxIbCTg/hqdefault.jpg',
+    geminiSummary:
+      'Published December 16, 2026 (12:05 UTC, 182s / 3m 02s, 5,274+ views) by Google DeepMind (@GoogleDeepMind): episode 1 walkthrough covering instrumental audio reference conditioning and timestamped lyric revisions in Lyria 4.',
+    whyFeatured:
+      'Verified HTTP 200 oEmbed Dec 16 official @GoogleDeepMind Lyria 4 walkthrough (3m 02s) on audio references and lyric editing.',
+  },
+  {
+    id: 'vid-google-workspace-docs-vids-explainer',
+    videoId: 'rCGWglOHZSI',
+    featuredOfTheDay: false,
+    category: 'Google Vids · Docs-to-Video AI',
+    badge: 'OFFICIAL GOOGLE WORKSPACE • DEC 16, 2026',
+    title: 'Turn your Google Docs into helpful explainer videos with Google Vids',
+    creatorName: 'Google Workspace',
+    creatorHandle: '@googleworkspace',
+    creatorUrl: 'https://www.youtube.com/@googleworkspace',
+    watchUrl: 'https://www.youtube.com/watch?v=rCGWglOHZSI',
+    thumbnailUrl: 'https://i.ytimg.com/vi/rCGWglOHZSI/hqdefault.jpg',
+    geminiSummary:
+      'Published December 16, 2026 (21:06 UTC, 47s, 207+ views) by Google Workspace (@googleworkspace): fast demo converting a Google Doc directly into a structured explainer video in Google Vids as free AI generation caps rise to 25 videos.',
+    whyFeatured:
+      'Verified HTTP 200 oEmbed Dec 16 official @googleworkspace demo paired with today’s 25-video Google Vids expansion.',
+  },
+  {
+    id: 'vid-google-workspace-nano-banana-3-pics',
+    videoId: 'sN65mWXd6wg',
+    featuredOfTheDay: false,
+    category: 'Nano Banana 3 · Google Pics #Shorts',
+    badge: 'OFFICIAL GOOGLE WORKSPACE • DEC 16, 2026',
+    title: 'With Nano Banana 3 in Google Pics, you can remove any background in one click! 🐱🎁 #Shorts',
+    creatorName: 'Google Workspace',
+    creatorHandle: '@googleworkspace',
+    creatorUrl: 'https://www.youtube.com/@googleworkspace',
+    watchUrl: 'https://www.youtube.com/watch?v=sN65mWXd6wg',
+    thumbnailUrl: 'https://i.ytimg.com/vi/sN65mWXd6wg/hqdefault.jpg',
+    geminiSummary:
+      'Published December 16, 2026 (15:10 UTC, 33s, 283+ views) by Google Workspace (@googleworkspace): one-click subject extraction and background removal powered by Nano Banana 3 inside Google Pics.',
+    whyFeatured:
+      'Verified HTTP 200 oEmbed Dec 16 official @googleworkspace Short showcasing Nano Banana 3 precision masking.',
+  },
+  {
     id: 'vid-google-developers-gemini-decision-2-snap',
     videoId: 'UEAH--23bSs',
-    featuredOfTheDay: true,
+    featuredOfTheDay: false,
     category: 'Gemini Decision 2 · Multimodal Snap Decisions',
-    badge: 'FEATURED VIDEO OF THE DAY • OFFICIAL GOOGLE FOR DEVELOPERS',
+    badge: 'OFFICIAL GOOGLE FOR DEVELOPERS • DEC 15, 2026',
     title: '⚡Multimodal snap decisions with Gemini Decision 2',
     creatorName: 'Google for Developers',
     creatorHandle: '@GoogleDevelopers',
