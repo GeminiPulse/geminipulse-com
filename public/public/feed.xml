@@ -60,19 +60,19 @@
   </entry>
 
   <entry>
+    <title>Google Releases Gemini API CLI v0.8.0: Defaulting to gemini-transcribe-1, lyria-4 &amp; gemini-decision-2, AgentEnvironment SDKs &amp; PullWorker Concurrency. (Flagship Gemini Essay)</title>
+    <link href="https://geminipulse.com/articles/gemini-api-cli-v0-8-0-defaults-sandbox.html" />
+    <id>https://geminipulse.com/articles/gemini-api-cli-v0-8-0-defaults-sandbox.html</id>
+    <updated>2026-12-17T22:42:28.000Z</updated>
+    <summary>google-gemini/gemini-api-cli v0.8.0 upgrades default porcelain CLI models to gemini-transcribe-1, lyria-4, and gemini-decision-2, exposes Agent.environment/AgentEnvironment and &quot;auto&quot; video processing in Go/Speakeasy SDKs (v2.973.1), bounds SandboxFS with MaxReadBytes, runs shell commands off the PullWorker receive loop (maxConcurrentBatches = 16), and flags @google/gemini-cli as deprecated.</summary>
+  </entry>
+
+  <entry>
     <title>Gemini Enterprise Exposes Managed A2A 0.3.0 HTTP+JSON Proxy for ADK Agents &amp; Ships US Security Data Residency GA. (Flagship Gemini Essay)</title>
     <link href="https://geminipulse.com/articles/gemini-enterprise-managed-a2a-proxy-residency.html" />
     <id>https://geminipulse.com/articles/gemini-enterprise-managed-a2a-proxy-residency.html</id>
     <updated>2026-12-17T17:00:00.000Z</updated>
     <summary>Published December 17, 2026 across Google Developers Blog &amp; Gemini Platform Release Notes: registered ADK, Dialogflow, remote A2A, and Workflow Builder chat agents automatically expose governed A2A 0.3.0 endpoints (/v1/message:send, /v1/message:stream, /v1/card) that avoid v1 streamAssist headless confirmation stops, while the Gemini platform Security page reaches GA in the US jurisdictional console.</summary>
-  </entry>
-
-  <entry>
-    <title>Google.org &amp; DeepMind Launch Research Activation Fund Pairing Gemini Co-Scientist &amp; Antigravity With 9 Lab Teams. (Flagship Gemini Essay)</title>
-    <link href="https://geminipulse.com/articles/google-org-research-activation-fund.html" />
-    <id>https://geminipulse.com/articles/google-org-research-activation-fund.html</id>
-    <updated>2026-12-17T17:00:00.000Z</updated>
-    <summary>Published December 17, 2026 (17:00 UTC) on Official Google Blog: launches a philanthropic fund supplying compute, funding, and Gemini scientific agentic harnesses (Co-Scientist and Google Antigravity) to nine global research teams tackling cancer biology, banana fungus resistance, non-cold-chain mRNA, childhood Alexander Disease, and neglected parasitic infections.</summary>
   </entry>
 
   <entry>
