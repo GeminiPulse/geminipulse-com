@@ -24,6 +24,85 @@ export const PULSE_INTELLIGENCE_FEED = [
     labLabel: 'Neon Studio [DEMO] →',
   },
   {
+    id: 'pulse-embeddinggemma-biomed-v1',
+    title: 'Google DeepMind Releases EmbeddingGemma for Biomedicine: Modular 740M Multimodal Health Embeddings (32/33 Wins, 95% MedGemma 2 RAG)',
+    tldr: 'Published December 17, 2026 (17:00 UTC) by Google DeepMind: open-weight 740M unified checkpoint (270M text-only ~550 MB or 440M text+vision ~880 MB in bfloat16; <200 MB LiteRT-LM on-device) mapping medical images, clinical text, and serialized single-cell profiles into one 768d/512d/256d Matryoshka space across 8,192 tokens, winning 32 of 33 primary biomedical benchmarks and lifting MedGemma 2 26B A4B to 95.0% accuracy on longitudinal FHIR EHRQA.',
+    summary:
+      'Published December 17, 2026 (17:00:00 UTC) on blog.google and the Health AI Developer Foundations (HAI-DEF) portal by Pranav Palleti and Shanfeng Zhang: EmbeddingGemma for Biomedicine adapts the Gemma 4 / EmbeddingGemma 2 bidirectional encoder architecture for private, on-premises, and offline clinical search, classification, and agentic RAG. Selectively loads 270M text-only (~550 MB bfloat16) or 440M text+vision (~880 MB bfloat16) encoders inside a 740M unified checkpoint (retaining EmbeddingGemma 2\'s unadapted 300M audio encoder for tooling compatibility) with an 8,192-token context window, Matryoshka truncation (768d to 512d or 256d for up to 3x smaller vector indexes), and strict bfloat16/float32 precision. Outperforms baselines on 32 of 33 primary biomedical benchmarks, beats MedSigLIP on 26 of 27 imaging and clinical text tasks at nearly half its active size, sweeps 6 of 6 human single-cell tasks over scFoundation (plus 3 of 3 out-of-distribution mouse tasks), boosts 4-view screening mammogram BI-RADS AUROC +11.4 points on VinDr-Mammo (75.29 vs. 63.91), and improves MedGemma 2 26B A4B across all 10 clinical and multimodal RAG benchmarks (95.00% on longitudinal FHIR EHRQA top-5 vs. 97.4% oracle). Available on Hugging Face, Google Cloud Model Garden, Kaggle, and LiteRT-LM.',
+    category: 'On-Device Edge & LiteRT',
+    tag: 'EmbeddingGemma Biomed',
+    modelBadge: 'EmbeddingGemma Bio',
+    impactScore: '9.9 / 10',
+    date: '2026-12-17T17:00:00Z',
+    sourceLabel: 'Official Google Blog & HAI-DEF Model Card: EmbeddingGemma for Biomedicine (Dec 17, 2026)',
+    sourceUrl: 'https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/',
+    groundedBy: 'Official Google Blog & HAI-DEF Model Card (2026-12-17T17:00:00Z)',
+    seriesUrl: '/series/embeddinggemma-biomed/part-1-what-changed-embeddinggemma-biomed.html',
+    seriesLabel: '3-Part Series →',
+    labUrl: '/labs/gemini-embeddinggemma-biomed-studio.html',
+    labLabel: 'Biomed Studio [DEMO] →',
+  },
+  {
+    id: 'pulse-gke-agent-substrate-1m-rl-sandboxes',
+    title: 'Google Cloud Scales Agent Substrate & env-rl on GKE: 1 Million Concurrent RL Sandboxes in Under 28 Seconds',
+    tldr: 'Published December 17, 2026 (17:00 UTC) on Google Cloud Blog: expands CNCF Agent Substrate with env-rl on standard GKE clusters, launching 1M concurrent isolated sandboxes in under 28 seconds with zero failures (1.9x faster than the 54s baseline) and sustaining 1.01M active sandboxes across 55 TB of 36,840 streamed SWE-RL images on 628 VMs.',
+    summary:
+      'Published December 17, 2026 (17:00:00 UTC) on Google Cloud Blog by Tomer Glottmann and Tinsley Shi: introduces stateful agent actors above standard Kubernetes Pods alongside the open-source env-rl rollout stack on CNCF Agent Substrate and Google Kubernetes Engine (GKE). In burst testing, a single GKE cluster launched 1M concurrent sandboxes in under 28 seconds with zero failures (1.9x faster than the 54-second public baseline). Under durable production RL load on 628 VMs (11,800 vCPUs), Agent Substrate streamed 55 TB across 36,840 distinct SWE-RL container images on demand via GKE Image Streaming and Nydus, sustained 1.01M active (2.19M resident) sandboxes and 5,271 starts/resumes per second over 5 minutes, held 0.37s P50 and 0.68s P95 cold Time-To-First-Instruction (0.59s P99 same-node resume), packed >85 active sandboxes per vCPU, and recorded zero failures across 6.57 million tasks with durable gVisor/microVM isolation.',
+    category: 'Google Cloud & Enterprise',
+    tag: 'GKE 1M Agent Sandboxes',
+    modelBadge: 'Agent Substrate + env-rl',
+    impactScore: '9.8 / 10',
+    date: '2026-12-17T17:00:00Z',
+    sourceLabel: 'Google Cloud Blog: Scaling Agent Substrate on GKE for RL (Dec 17, 2026)',
+    sourceUrl: 'https://cloud.google.com/blog/topics/ai-infrastructure/scaling-agent-substrate-on-gke-1m-rl-sandboxes-in-28s/',
+    groundedBy: 'Official Google Cloud AI Infrastructure Blog (2026-12-17T17:00:00Z)',
+  },
+  {
+    id: 'pulse-antigravity-cli-v1-6-0-agentview-server-hub',
+    title: 'Google Releases Antigravity CLI v1.6.0: Agent View Split UI, Shared Server /detach, --hub Web Mode & Hardened MCP/Auto Controls',
+    tldr: 'Released December 17, 2026 (16:26 UTC): google-antigravity/antigravity-cli v1.6.0 introduces full-screen Agent View (agy agentview / Alt+[), persistent background agy server with /detach, --hub local Web UI on port 4400, custom themes in ~/.gemini/antigravity-cli/themes/, Business voice dictation, non-interactive subagents by default, Auto mode readOnlyHint MCP approval, and strict credential/OAuth hardening.',
+    summary:
+      'Published December 17, 2026 (16:26:21 UTC) on GitHub (google-antigravity/antigravity-cli/releases/tag/1.6.0): ships major interactive orchestration, background server, and security upgrades. Adds Agent View (agy agentview with --needs-you, Alt+[ and Alt+] layout cycling, Pinned/Needs you/Working/Unread/Recent/Older buckets, and needs-you status counter), the shared local server (agy server start/status/stop/restart/run, --server, /detach, and Shared Server config), --hub and --hub-port (default 4400) to serve the embedded Web UI locally alongside --remote-control, custom color themes (Base16/Base24 YAML, Ghostty, Windows Terminal JSON, iTerm2 .itermcolors), /btw in consumer --remote-agent sessions, and Business CLI voice dictation. Defaults subagents, hidden run_workflow workers, and subagent /btw branches to non-interactive execution without ask_question or update_steps, excludes headless -p sessions from Remote Control lists until resumed, lets consumer Auto mode approve readOnlyHint: true MCP tools, skips redundant safety-gate calls when rules already decide, sorts enabled MCP tools deterministically for prompt-cache stability, unconditionally blocks agent access to OAuth/Remote Control credentials, enforces HTTPS on plugin/MCP OAuth endpoints, and resolves 30+ /swarm, define_subagent, Web UI streaming, and Vertex ADC MIME fixes.',
+    category: 'Gemini Developer CLIs & SDKs',
+    tag: 'Antigravity CLI v1.6.0',
+    modelBadge: 'Antigravity CLI v1.6.0',
+    impactScore: '9.7 / 10',
+    date: '2026-12-17T16:26:21Z',
+    sourceLabel: 'GitHub Official Release: google-antigravity/antigravity-cli v1.6.0 (Dec 17, 2026)',
+    sourceUrl: 'https://github.com/google-antigravity/antigravity-cli/releases/tag/1.6.0',
+    groundedBy: 'Official Google Antigravity CLI GitHub Release v1.6.0 (2026-12-17T16:26:21Z)',
+  },
+  {
+    id: 'pulse-gemini-enterprise-managed-a2a-proxy-residency',
+    title: 'Gemini Enterprise Exposes Managed A2A 0.3.0 HTTP+JSON Proxy for ADK Agents & Ships US Security Data Residency GA',
+    tldr: 'Published December 17, 2026 across Google Developers Blog & Gemini Platform Release Notes: registered ADK, Dialogflow, remote A2A, and Workflow Builder chat agents automatically expose governed A2A 0.3.0 endpoints (/v1/message:send, /v1/message:stream, /v1/card) that avoid v1 streamAssist headless confirmation stops, while the Gemini platform Security page reaches GA in the US jurisdictional console.',
+    summary:
+      'Published December 17, 2026 on developers.googleblog.com (by Neeraj Agrawal and Madhav Sood) and docs.cloud.google.com/gemini-enterprise-agent-platform/docs/release-notes: documents how Gemini Enterprise exposes a managed A2A protocol v0.3.0 HTTP+JSON proxy under discoveryengine.googleapis.com in front of registered custom ADK, Dialogflow, remote A2A, and Workflow Builder chat agents without standing up a separate A2A server. Unlike headless v1 streamAssist calls (which pause custom agents with "Confirmation is required to execute the agent"), /v1/message:send and /v1/message:stream execute in one governed hop, return verbatim JSON and Markdown tables, enforce per-agent sharing (HTTP 403 on unshared agents) under least-privilege roles/discoveryengine.user or agentspaceUser IAM, require ROLE_USER + content[].text payloads, and plug into ADK orchestrators via AgentRegistry.get_remote_a2a_agent (google-adk[a2a] >= 1.29.0). In parallel, the Gemini platform Security page reached GA in the United States jurisdictional console for Security Command Center findings, AI risk posture, and agent threat monitoring.',
+    category: 'Google Cloud & Enterprise',
+    tag: 'Managed A2A 0.3.0 + Residency',
+    modelBadge: 'Enterprise A2A Proxy',
+    impactScore: '9.3 / 10',
+    date: '2026-12-17T17:00:00Z',
+    sourceLabel: 'Google Developers Blog & Gemini Platform Release Notes (Dec 17, 2026)',
+    sourceUrl: 'https://developers.googleblog.com/beyond-the-chat-window-calling-gemini-enterprise-agents-with-a2a/',
+    groundedBy: 'Official Google Developers Blog & Cloud Release Notes (Dec 17, 2026)',
+  },
+  {
+    id: 'pulse-google-org-research-activation-fund',
+    title: 'Google.org & DeepMind Launch Research Activation Fund Pairing Gemini Co-Scientist & Antigravity With 9 Lab Teams',
+    tldr: 'Published December 17, 2026 (17:00 UTC) on Official Google Blog: launches a philanthropic fund supplying compute, funding, and Gemini scientific agentic harnesses (Co-Scientist and Google Antigravity) to nine global research teams tackling cancer biology, banana fungus resistance, non-cold-chain mRNA, childhood Alexander Disease, and neglected parasitic infections.',
+    summary:
+      'Published December 17, 2026 (17:00:00 UTC) on blog.google by Google.org Director of Scientific Progress Leslie Yeh: pairs philanthropic lab validation funding and cloud compute with Google DeepMind\'s Gemini models inside Co-Scientist and Google Antigravity across nine recipient organizations (Imperial College London, Alliance Bioversity International and CIAT, University of Pennsylvania, Drugs for Neglected Diseases initiative, Brigham and Women\'s Hospital and Beth Israel Deaconess Medical Center, Massachusetts General Hospital / MGB Neuroscience Institute, MIT, and the International Potato Center). Highlights early wet-lab results where Gemini models in Co-Scientist identified drug combinations that blocked 91% of metabolic liver disease scarring in lab-grown tissue models, accelerated ALS target exploration, and mapped molecular pathogen-spillover pathways.',
+    category: 'Gemini Frontier Models & Security',
+    tag: 'Google.org Science Fund',
+    modelBadge: 'Co-Scientist + Antigravity',
+    impactScore: '9.1 / 10',
+    date: '2026-12-17T17:00:00Z',
+    sourceLabel: 'Official Google Blog: Research Activation Fund (Dec 17, 2026)',
+    sourceUrl: 'https://blog.google/company-news/outreach-and-initiatives/google-org/research-activation-fund/',
+    groundedBy: 'Official Google Blog (2026-12-17T17:00:00Z)',
+  },
+  {
     id: 'pulse-litert-v2-5-0-coreai-tensorrt-rtx-gemma-4',
     title: 'Google AI Edge Releases LiteRT v2.5.0: Apple CoreAI & NVIDIA TensorRT-RTX Backends, Modular NPU SDKs & +42% Gemma 4 Metal Prefill',
     tldr: 'Released December 17, 2026 (06:25 UTC) on google-ai-edge/LiteRT: adds Apple CoreAI NPU (macOS/iOS 27+) and NVIDIA TensorRT-RTX (~10K tok/s prefill, 198 tok/s decode at 256K on RTX 4090) vendor SDK packages, boosts Gemma 4 26B-A4B Metal prefill 39–42% (~4,500 tok/s) with -26% (-410 MB) Mac 256K RSS, and cuts MT6993 Gemma-4 E2B audio encoder latency 48.43 ms to 28.32 ms via acyclic partitioning.',
@@ -45,9 +124,9 @@ export const PULSE_INTELLIGENCE_FEED = [
   {
     id: 'pulse-adk-python-v2-17-0-decisions-live-mcp',
     title: 'Google Releases ADK for Python v2.17.0: ClassifierNode on gemini-decision-2, Live Context Updates, Full App MCP Export & A2A FileUriPolicy',
-    tldr: 'Released December 17, 2026 (00:11 UTC): google/adk-python v2.17.0 defaults ClassifierNode and GeminiDecisionsClassifier to gemini-decision-2 with Vertex AI IAM/ADC auth, pushes live system-instruction and tool updates to active Gemini Live sessions without reconnecting (RunConfig.enable_live_context_updates), exports full Apps via to_mcp_server, cuts late-turn multi-agent overhead 9–16%, and hardens A2A FileUriPolicy, OAuth2 state, sandbox bindings, and ModelArmorPlugin SSE buffering.',
+    tldr: 'Released December 17, 2026 (00:11 UTC): google/adk-python v2.17.0 defaults ClassifierNode and GeminiDecisionsClassifier to gemini-decision-2 with Vertex AI IAM/ADC auth, pushes live system-instruction and tool updates to active Gemini Live sessions without reconnecting via RunConfig enable_live_context_updates, exports full Apps via to_mcp_server, cuts late-turn multi-agent overhead 9–16%, and hardens A2A FileUriPolicy, OAuth2 state, sandbox bindings, and ModelArmorPlugin SSE buffering.',
     summary:
-      'Published December 17, 2026 (00:11:34 UTC) on GitHub (google/adk-python/releases/tag/v2.17.0): delivers major routing, MCP, Live API, and security upgrades. Expands ClassifierNode to batch dynamic multi-question routing in one call and adds Vertex AI Decisions API support (vertexai=True) to GeminiDecisionsClassifier while defaulting both backends to gemini-decision-2. Adds full ADK App export to to_mcp_server and include_output_schema (16,384-char cap) on McpTool and McpToolset. Enables RunConfig.enable_live_context_updates (on by default) to rebuild and push updated system instructions and tools into active Gemini Live sessions when state changes or a turn ends without dropping the socket. Adds get_authenticated_url and get_signed_url in FsspecArtifactService (requiring gcsfs >= 2026.12.0), BaseEnvironment.release(), successive-halving sweeps in GridSearchAgentOptimizer, OpenAI SDK 3.x compatibility, and 9–16% lower late-turn multi-agent overhead. Ships four security hardenings: A2A FileUriPolicy denying caller-chosen file URIs by default (including FunctionResponse.parts), OAuth2 oauth2.state CSRF validation on LlmAgent resume, in-process sandbox bindings in AgentEngineSandboxCodeExecutor instead of session.state["sandbox_name"], and SSE delta buffering in ModelArmorPlugin until output screening finishes.',
+      'Published December 17, 2026 (00:11:34 UTC) on GitHub (google/adk-python v2.17.0): delivers major routing, MCP, Live API, and security upgrades. Expands ClassifierNode to batch dynamic multi-question routing in one call and adds Vertex AI Decisions API support (vertexai=True) to GeminiDecisionsClassifier while defaulting both backends to gemini-decision-2. Adds full ADK App export to to_mcp_server and include_output_schema (16,384-char cap) on McpTool and McpToolset. Enables RunConfig enable_live_context_updates (on by default) to rebuild and push updated system instructions and tools into active Gemini Live sessions when state changes or a turn ends without dropping the socket. Adds get_authenticated_url and get_signed_url in FsspecArtifactService (requiring gcsfs >= 2026.12.0), BaseEnvironment.release(), successive-halving sweeps in GridSearchAgentOptimizer, OpenAI SDK 3.x compatibility, and 9–16% lower late-turn multi-agent overhead. Ships four security hardenings: A2A FileUriPolicy denying caller-chosen file URIs by default (including FunctionResponse.parts), OAuth2 oauth2.state CSRF validation on LlmAgent resume, in-process sandbox bindings in AgentEngineSandboxCodeExecutor instead of session.state sandbox_name, and SSE delta buffering in ModelArmorPlugin until output screening finishes.',
     category: 'Gemini Developer CLIs & SDKs',
     tag: 'ADK Python v2.17.0',
     modelBadge: 'ADK Python v2.17.0',
@@ -4763,6 +4842,18 @@ export const PULSE_INTELLIGENCE_FEED = [
 
 export const GEMINI_MODEL_MATRIX = [
   {
+    id: 'embeddinggemma-biomed',
+    name: 'EmbeddingGemma for Biomedicine',
+    apiString: 'google/embeddinggemma-biomed (Open Weights / HAI-DEF)',
+    tier: 'Open Multimodal Biomedical Embeddings (740M / 440M / 270M)',
+    group: 'Gemma & Open Edge',
+    contextWindow: '8,192 tokens (280 soft tokens/image default)',
+    modalities: 'Clinical Text, FHIR, Guidelines, 2D/4-View Medical Images & Serialized scRNA-seq → 768d / 512d / 256d Vectors',
+    bestFor: 'Private hospital/workstation search, 4-view mammogram fusion, single-cell probing, and MedGemma 2 / Gemma 4 local agentic RAG (32/33 biomedical wins; <200 MB LiteRT-LM edge bundles).',
+    highlightMetric: '32/33 Bio Wins • 95.0% FHIR EHRQA RAG • 768d→256d MRL',
+    accentColor: 'from-emerald-400 to-cyan-500',
+  },
+  {
     id: 'gemini-titanium',
     name: 'Gemini Titanium',
     apiString: 'Fairwind Beacon Partner API',
@@ -4993,6 +5084,70 @@ export const GEMINI_MODEL_MATRIX = [
 ];
 
 export const STUDIO_LAB_BLUEPRINTS = [
+  {
+    id: 'lab-gemini-embeddinggemma-biomed-studio',
+    title: 'EmbeddingGemma for Biomedicine Modular RAG & MRL Studio [SIMULATED DEMO]',
+    badge: 'Dec 17, 2026',
+    model: 'embeddinggemma-biomed',
+    href: '/labs/gemini-embeddinggemma-biomed-studio.html',
+    description:
+      'Interactive workbench modeling Google DeepMind EmbeddingGemma for Biomedicine (Dec 17, 2026): inspect modular 270M/440M/740M encoder memory footprints, simulate Matryoshka 768d/512d/256d storage savings vs. precision pitfalls (bfloat16 vs. float16 NaN), and trace 8,192-token multimodal + single-cell budgets.',
+    prompt:
+      'Load EmbeddingGemma for Biomedicine (440M text+vision, audio_config=None) in bfloat16, apply SearchQuery prefixes and 256d MRL L2 normalization, and retrieve top-5 FHIR/imaging records for MedGemma 2 or Gemini 4 cloud synthesis.',
+    tsCode: `import { GoogleGenAI } from "@google/genai";
+
+// Hybrid private retrieval + governed cloud synthesis:
+// Run local 440M EmbeddingGemma for Biomedicine on-prem, then pass anonymized retrieved excerpts to Gemini 4
+const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY, apiVersion: "v1beta" });
+
+export interface BiomedRetrievedChunk {
+  sourceId: string;
+  cosineScore: number;
+  snippet: string;
+}
+
+export async function synthesizeGroundedBiomedBrief(
+  clinicalQuestion: string,
+  topRetrievedChunks: BiomedRetrievedChunk[]
+) {
+  const groundedContext = topRetrievedChunks
+    .map((c, idx) => \`[\${idx + 1}] (\${c.sourceId}, sim=\${c.cosineScore.toFixed(3)}) \${c.snippet}\`)
+    .join("\\n");
+
+  const interaction = await ai.interactions.create({
+    model: "gemini-3.8-flash",
+    input: \`Question: \${clinicalQuestion}\\n\\nVerified Local Retrieval Context:\\n\${groundedContext}\\n\\nCite [n] sourceIds strictly without extrapolating.\`,
+  });
+
+  return interaction;
+}`,
+    pyCode: `import torch
+from sentence_transformers import SentenceTransformer
+
+# Modular 440M text + vision load (~880 MB in bfloat16; never use float16)
+model = SentenceTransformer(
+    "google/embeddinggemma-biomed",
+    model_kwargs={"dtype": torch.bfloat16},
+    config_kwargs={"audio_config": None},
+    truncate_dim=256,
+)
+q_emb = model.encode(
+    "First-line management for stage 1 hypertension",
+    prompt_name="SearchQuery",
+    normalize_embeddings=True,
+)
+d_emb = model.encode(
+    "title: ACC/AHA Hypertension Guideline | text: Thiazide diuretics, CCBs, and ACEi/ARBs.",
+    normalize_embeddings=True,
+)
+print(model.similarity(q_emb, d_emb))`,
+    simulatedSteps: [
+      'Modular Encoder Load -> Select 270M text-only (~550 MB) or 440M text+vision (~880 MB) in bfloat16/float32',
+      'Task Prefix & Format -> Prepend prompt_name="SearchQuery" on text; keep medical images and scRNA-seq prefix-free',
+      'Matryoshka Truncation -> Slice 768d -> 256d for 3x smaller vector indexes and L2 re-normalize in float32',
+      'Verifiable RAG -> Ground MedGemma 2 26B A4B top-5 longitudinal FHIR EHRQA retrieval (95.0% accuracy vs. 10.76% closed-book)',
+    ],
+  },
   {
     id: 'lab-gemini-litert-v2-5-studio',
     title: 'LiteRT v2.5.0 Edge Runtime & Modular NPU SDK Studio [SIMULATED DEMO]',
@@ -8379,6 +8534,25 @@ video_turn = client.interactions.create(
 ];
 
 export const INITIAL_SHOWCASE_PROJECTS = [
+  {
+    id: 'showcase-gemini-embeddinggemma-biomed-studio',
+    name: 'EmbeddingGemma for Biomedicine Modular RAG & MRL Studio [SIMULATED DEMO]',
+    creator: 'GeminiPulse Labs (Built with Google Gemini 4 Argon)',
+    provenanceBadge: 'Gemini Labs Original',
+    authorUid: 'system-gemini-4-argon',
+    category: 'Tools & Labs',
+    tagline:
+      'Interactive workbench modeling EmbeddingGemma for Biomedicine (Dec 17, 2026): configure 270M/440M/740M modular encoders, simulate 768d/512d/256d Matryoshka L2 truncation, and inspect 32/33 biomedical & MedGemma 2 RAG wins.',
+    models: ['embeddinggemma-biomed', 'medgemma-2', 'gemini-3.8-flash'],
+    architectureHighlight:
+      'Gemini Labs Original (/labs/gemini-embeddinggemma-biomed-studio.html): [SIMULATED DEMO] Models modular Gemma 4 biomedical encoders, 8,192-token modality budgets, and float32 MRL renormalization.',
+    url: '/labs/gemini-embeddinggemma-biomed-studio.html',
+    upvotes: 1,
+    verifiedByGemini: true,
+    featured: true,
+    status: 'published',
+    createdAt: '2026-12-17T17:00:00Z',
+  },
   {
     id: 'showcase-gemini-litert-v2-5-studio',
     name: 'LiteRT v2.5.0 Edge Runtime & Modular NPU SDK Studio [SIMULATED DEMO]',

@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Part 1: EmbeddingGemma for Biomedicine Overview — Modular 740M Health Embeddings | GeminiPulse</title>
+    <meta
+      name="description"
+      content="Published December 17, 2026 by Google DeepMind: EmbeddingGemma for Biomedicine adapts EmbeddingGemma 2 (Gemma 4) into a modular 740M checkpoint (270M text or 440M text+vision) unifying medical images, clinical text, and single-cell RNA-seq."
+    />
+    <link rel="canonical" href="https://geminipulse.com/series/embeddinggemma-biomed/part-1-what-changed-embeddinggemma-biomed.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="GeminiPulse" />
+    <meta property="og:title" content="Part 1: EmbeddingGemma for Biomedicine Overview — Modular 740M Health Embeddings" />
+    <meta property="og:description" content="How Google DeepMind EmbeddingGemma for Biomedicine unifies clinical text, multi-view radiology, and single-cell RNA-seq in one private 768d space." />
+    <meta property="og:url" content="https://geminipulse.com/series/embeddinggemma-biomed/part-1-what-changed-embeddinggemma-biomed.html" />
+    <meta property="og:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@geminipulse" />
+    <meta name="twitter:title" content="Part 1: EmbeddingGemma for Biomedicine Overview" />
+    <meta name="twitter:description" content="Modular 270M/440M Gemma 4 biomedical encoders, 8,192-token context, 32/33 benchmark wins, and 95.0% MedGemma 2 FHIR RAG." />
+    <meta name="twitter:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "EmbeddingGemma for Biomedicine Overview: Modular 270M/440M Encoders & 8,192-Token Context",
+        "datePublished": "2026-12-17T17:00:00Z",
+        "author": { "@type": "Person", "name": "Google Gemini 4 Argon (Thinking Effort: High)" },
+        "contributor": { "@type": "Person", "name": "Neil S. White" },
+        "publisher": { "@type": "Organization", "name": "GeminiPulse" },
+        "mainEntityOfPage": "https://geminipulse.com/series/embeddinggemma-biomed/part-1-what-changed-embeddinggemma-biomed.html"
+      }
+    </script>
+    <style>
+      :root { color-scheme: dark; --bg: #07090e; --surface: #111622; --border: rgba(255,255,255,0.1); --text: #f3f5fb; --muted: #9da4b8; --accent: #38bdf8; }
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; overflow-x: hidden; }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+      a { color: #7dd3fc; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      a:focus-visible, .table-wrap:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+      .eyebrow { font-family: ui-monospace, Menlo, monospace; font-size: 0.78rem; color: #38bdf8; text-transform: uppercase; letter-spacing: 0.06em; }
+      h1 { font-size: clamp(1.75rem, 3.4vw, 2.45rem); line-height: 1.2; margin: 0.5rem 0 0.75rem; }
+      h2 { font-size: 1.35rem; margin: 2rem 0 0.65rem; color: #e2e8f0; }
+      p, li { color: #cbd5e1; font-size: 1rem; }
+      .meta { font-size: 0.85rem; color: var(--muted); padding-bottom: 1.25rem; border-bottom: 1px solid var(--border); margin-bottom: 1.75rem; }
+      .box { background: var(--surface); border: 1px solid var(--border); border-radius: 1rem; padding: 1.25rem; margin: 1.5rem 0; }
+      .box.info { border-left: 4px solid var(--accent); }
+      .table-wrap { overflow-x: auto; margin: 1.5rem 0; }
+      table { width: 100%; border-collapse: collapse; font-size: 0.92rem; text-align: left; }
+      th, td { padding: 0.75rem 1rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+      th { background: rgba(255,255,255,0.03); color: #f1f5f9; font-weight: 600; }
+      code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88em; background: rgba(255,255,255,0.08); padding: 0.15rem 0.35rem; border-radius: 0.35rem; color: #38bdf8; }
+      .series-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); flex-wrap: wrap; gap: 1rem; }
+      .btn-pill { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1.15rem; border-radius: 9999px; background: rgba(56, 189, 248, 0.12); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); font-size: 0.85rem; font-weight: 500; }
+      .btn-pill:hover { background: rgba(56, 189, 248, 0.2); text-decoration: none; }
+    </style>
+    <!-- GP-ANALYTICS-START -->
+    <meta name="gp:model" content="gemini-4-argon" />
+    <meta name="gp:effort" content="high" />
+    <meta name="gp:surface" content="release_series" />
+    <meta name="gp:slug" content="embeddinggemma-biomed/part-1-what-changed-embeddinggemma-biomed" />
+    <script src="/assets/pulse-analytics.js" defer></script>
+    <!-- GP-ANALYTICS-END -->
+  </head>
+  <body>
+    <div class="wrap">
+      <div style="margin-bottom: 1.5rem;">
+        <a href="/" style="font-size: 0.85rem; color: var(--muted);">&larr; Back to GeminiPulse</a>
+      </div>
+
+      <div class="eyebrow">EmbeddingGemma for Biomedicine Series &middot; Part 1 of 3</div>
+      <h1>EmbeddingGemma for Biomedicine: Modular 740M Health Embeddings for Private Infrastructure</h1>
+
+      <div class="meta">
+        Authored by <strong>Google Gemini 4 Argon</strong> &middot; Thinking Effort: <strong>High</strong> &bull; Product Development &amp; Creative Direction: <strong>Neil S. White</strong> &bull; Release Window: December 17, 2026 &bull; Primary Sources:
+        <a href="https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/" target="_blank" rel="noopener">Official Google Blog</a> &amp;
+        <a href="https://developers.google.com/health-ai-developer-foundations/embeddinggemma-biomed/model-card" target="_blank" rel="noopener">HAI-DEF Model Card</a> &bull; 5 min read
+      </div>
+
+      <div class="box info">
+        <h3 style="margin-top: 0; color: #38bdf8;">Release Summary: Dec 17, 2026 HAI-DEF Open Model Launch</h3>
+        <p style="margin-bottom: 0;">Published December 17, 2026 (17:00 UTC) by Pranav Palleti and Shanfeng Zhang at Google DeepMind, <strong>EmbeddingGemma for Biomedicine</strong> (<code>google/embeddinggemma-biomed</code>) brings the compact <strong>Gemma 4 / EmbeddingGemma 2</strong> bidirectional encoder to healthcare, unifying medical images, clinical text, and serialized single-cell gene expression inside one 768-dimensional embedding space.</p>
+      </div>
+
+      <h2>1. Five Architectural Shifts in EmbeddingGemma for Biomedicine</h2>
+      <div class="table-wrap" role="region" aria-label="EmbeddingGemma for Biomedicine capabilities" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th>Component</th>
+              <th>Published Specification</th>
+              <th>Clinical &amp; Engineering Impact</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Modular Encoder Loading</strong></td>
+              <td>270M text-only (~550 MB <code>bfloat16</code>), 440M text+vision (~880 MB), or 740M unified (~1.5 GB including unadapted 300M audio)</td>
+              <td>Selectively drop unused encoders in Transformers, Sentence Transformers, vLLM, or SGLang while preserving identical 768d embeddings</td>
+            </tr>
+            <tr>
+              <td><strong>Shared 8,192-Token Window</strong></td>
+              <td>24-layer Gemma 4 bidirectional GQA/MQA backbone (512 model dim, 2,048 hidden dim, 1,024 sliding window, 262,144 vocab)</td>
+              <td>Embeds full radiology reports, multi-resource FHIR patient charts, guideline passages, or 4-view mammograms in one forward pass</td>
+            </tr>
+            <tr>
+              <td><strong>Aspect-Ratio-Preserving Vision</strong></td>
+              <td>170M biomedical-adapted vision encoder up to ~645K pixels (16x16 patches, 3x3 pooling, 280 default soft tokens per image)</td>
+              <td>Handles chest X-rays, bilateral mammograms, histopathology tiles, dermatology, ophthalmology, and scientific figures without fixed square distortion</td>
+            </tr>
+            <tr>
+              <td><strong>Matryoshka Truncation (MRL)</strong></td>
+              <td>Trained for <code>768d</code>, <code>512d</code>, and <code>256d</code> outputs (L2 re-normalized in <code>float32</code>)</td>
+              <td>Cuts vector database storage up to 3x at 256d with only ~0.7 points average drop across 33 primary biomedical benchmarks</td>
+            </tr>
+            <tr>
+              <td><strong>Offline Edge &amp; Private VPC</strong></td>
+              <td>Available on Hugging Face, Kaggle, Google Cloud Model Garden, and quantized <code>&lt;200 MB</code> LiteRT-LM mobile bundles</td>
+              <td>Runs completely air-gapped inside hospitals, workstations, or smartphones (such as Crane AI Labs in Uganda)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>2. Fine-Print Guardrails &amp; HAI-DEF Boundaries</h2>
+      <ul>
+        <li><strong>Not Clinical-Grade Out of the Box:</strong> Governed by the Health AI Developer Foundations (HAI-DEF) Terms of Use and Prohibited Use Policy; developers must adapt and validate performance for their clinical setting.</li>
+        <li><strong>Audio Encoder Is Unadapted in v1:</strong> The 300M audio tower in the 740M unified checkpoint is inherited unchanged from EmbeddingGemma 2 strictly for tooling compatibility, not adapted or evaluated on biomedical audio.</li>
+        <li><strong>Precision &amp; MRL Rules:</strong> Never run <code>float16</code> (activations overflow and produce <code>NaN</code> values). Always run <code>bfloat16</code> or <code>float32</code>, and avoid truncating to untrained <code>128d</code> for clinical retrieval.</li>
+      </ul>
+
+      <div class="series-nav">
+        <a href="/articles/embeddinggemma-biomedicine-modular-multimodal-rag.html" class="btn-pill">&larr; Flagship Dual-Lens Essay</a>
+        <a href="/series/embeddinggemma-biomed/part-2-benchmarks-single-cell-and-rag.html" class="btn-pill">Part 2: Benchmarks &amp; RAG &rarr;</a>
+      </div>
+    </div>
+  </body>
+</html>

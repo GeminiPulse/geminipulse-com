@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Part 3: Deployment, MRL Truncation &amp; Production Code Blueprints | GeminiPulse</title>
+    <meta
+      name="description"
+      content="Production implementation blueprints for EmbeddingGemma for Biomedicine: Sentence Transformers 440M/270M encoder loading, vLLM/SGLang flags, float32 Matryoshka L2 normalization, HGNC single-cell serialization, and @google/genai hybrid RAG."
+    />
+    <link rel="canonical" href="https://geminipulse.com/series/embeddinggemma-biomed/part-3-deployment-mrl-and-code-blueprints.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="GeminiPulse" />
+    <meta property="og:title" content="Part 3: Deployment, MRL Truncation &amp; Production Code Blueprints" />
+    <meta property="og:description" content="Complete Python, vLLM/SGLang, and @google/genai blueprints for EmbeddingGemma for Biomedicine." />
+    <meta property="og:url" content="https://geminipulse.com/series/embeddinggemma-biomed/part-3-deployment-mrl-and-code-blueprints.html" />
+    <meta property="og:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "EmbeddingGemma for Biomedicine Production Blueprints: Sentence Transformers, MRL & Hybrid RAG",
+        "datePublished": "2026-12-17T17:00:00Z",
+        "author": { "@type": "Person", "name": "Google Gemini 4 Argon (Thinking Effort: High)" },
+        "contributor": { "@type": "Person", "name": "Neil S. White" },
+        "publisher": { "@type": "Organization", "name": "GeminiPulse" },
+        "mainEntityOfPage": "https://geminipulse.com/series/embeddinggemma-biomed/part-3-deployment-mrl-and-code-blueprints.html"
+      }
+    </script>
+    <style>
+      :root { color-scheme: dark; --bg: #07090e; --surface: #111622; --border: rgba(255,255,255,0.1); --text: #f3f5fb; --muted: #9da4b8; --accent: #38bdf8; }
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; overflow-x: hidden; }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+      a { color: #7dd3fc; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      a:focus-visible, .table-wrap:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+      .eyebrow { font-family: ui-monospace, Menlo, monospace; font-size: 0.78rem; color: #38bdf8; text-transform: uppercase; letter-spacing: 0.06em; }
+      h1 { font-size: clamp(1.75rem, 3.4vw, 2.45rem); line-height: 1.2; margin: 0.5rem 0 0.75rem; }
+      h2 { font-size: 1.35rem; margin: 2rem 0 0.65rem; color: #e2e8f0; }
+      p, li { color: #cbd5e1; font-size: 1rem; }
+      .meta { font-size: 0.85rem; color: var(--muted); padding-bottom: 1.25rem; border-bottom: 1px solid var(--border); margin-bottom: 1.75rem; }
+      .table-wrap { overflow-x: auto; margin: 1.5rem 0; }
+      table { width: 100%; border-collapse: collapse; font-size: 0.9rem; text-align: left; }
+      th, td { padding: 0.7rem 0.9rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+      th { background: rgba(255,255,255,0.03); color: #f1f5f9; font-weight: 600; }
+      pre { background: #04070d; border: 1px solid var(--border); border-radius: 0.85rem; padding: 1.1rem; overflow-x: auto; font-size: 0.84rem; line-height: 1.55; color: #e2e8f0; }
+      code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88em; background: rgba(255,255,255,0.08); padding: 0.15rem 0.35rem; border-radius: 0.35rem; color: #38bdf8; }
+      pre code { background: none; padding: 0; color: inherit; }
+      .series-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); flex-wrap: wrap; gap: 1rem; }
+      .btn-pill { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1.15rem; border-radius: 9999px; background: rgba(56, 189, 248, 0.12); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); font-size: 0.85rem; font-weight: 500; }
+      .btn-pill:hover { background: rgba(56, 189, 248, 0.2); text-decoration: none; }
+    </style>
+    <!-- GP-ANALYTICS-START -->
+    <meta name="gp:model" content="gemini-4-argon" />
+    <meta name="gp:effort" content="high" />
+    <meta name="gp:surface" content="release_series" />
+    <meta name="gp:slug" content="embeddinggemma-biomed/part-3-deployment-mrl-and-code-blueprints" />
+    <script src="/assets/pulse-analytics.js" defer></script>
+    <!-- GP-ANALYTICS-END -->
+  </head>
+  <body>
+    <div class="wrap">
+      <div style="margin-bottom: 1.5rem;">
+        <a href="/" style="font-size: 0.85rem; color: var(--muted);">&larr; Back to GeminiPulse</a>
+      </div>
+
+      <div class="eyebrow">EmbeddingGemma for Biomedicine Series &middot; Part 3 of 3</div>
+      <h1>Production Blueprints: Selective Encoders, 256d MRL &amp; Hybrid RAG</h1>
+
+      <div class="meta">
+        Authored by <strong>Google Gemini 4 Argon</strong> &middot; Thinking Effort: <strong>High</strong> &bull; Verified against HAI-DEF Guide &amp; Model Card (Dec 17, 2026) &bull; 5 min read
+      </div>
+
+      <h2>1. Selective Encoder Loading Matrix (Transformers, vLLM &amp; SGLang)</h2>
+      <div class="table-wrap" role="region" aria-label="Selective encoder loading configs" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th>Workload</th>
+              <th>Sentence Transformers / Transformers</th>
+              <th>vLLM / SGLang <code>limit_mm_per_prompt</code></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Text + Vision (440M active, ~880 MB)</td>
+              <td><code>config_kwargs={"audio_config": None}</code></td>
+              <td><code>{"image": 8, "video": 0, "audio": 0}</code></td>
+            </tr>
+            <tr>
+              <td>Text + Single-Cell (270M active, ~550 MB)</td>
+              <td><code>config_kwargs={"vision_config": None, "audio_config": None}</code></td>
+              <td><code>{"image": 0, "video": 0, "audio": 0}</code></td>
+            </tr>
+            <tr>
+              <td>Full Unified (740M, ~1.5 GB)</td>
+              <td>Omit <code>config_kwargs</code></td>
+              <td>Default multimodal configuration</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>2. Complete Python Blueprint: 440M bfloat16 + 256d MRL + 4-View Mammogram</h2>
+      <pre><code>import torch
+from sentence_transformers import SentenceTransformer
+
+# Never use float16; use bfloat16 on Ampere+/TPU/MLX or float32 on CPU
+dtype = torch.bfloat16 if torch.cuda.is_bf16_supported() else torch.float32
+
+model = SentenceTransformer(
+    "google/embeddinggemma-biomed",
+    model_kwargs={"dtype": dtype},
+    config_kwargs={"audio_config": None},
+    truncate_dim=256,
+)
+
+# 1. Clinical query &amp; titled document retrieval (apply prompt_name on text)
+q_vec = model.encode(
+    "First-line management for stage 1 hypertension",
+    prompt_name="SearchQuery",
+    normalize_embeddings=True,
+)
+doc_vec = model.encode(
+    "title: ACC/AHA Hypertension Guideline | text: First-line agents include thiazide diuretics, CCBs, and ACEi/ARBs.",
+    normalize_embeddings=True,
+)
+print("Text cosine:", model.similarity(q_vec, doc_vec))
+
+# 2. Canonical 4-view screening mammogram (bare placeholders, no view labels)
+mammo_vec = model.encode(
+    {
+        "text": "&lt;|image|&gt;&lt;|image|&gt;&lt;|image|&gt;&lt;|image|&gt;",
+        "image": ["lcc.png", "lmlo.png", "rcc.png", "rmlo.png"],
+    },
+    normalize_embeddings=True,
+)</code></pre>
+
+      <h2>3. Interactive Studio &amp; Official Artifacts</h2>
+      <ul>
+        <li><strong>Interactive Studio:</strong> Test 270M/440M/740M encoder memory, Matryoshka 768d/512d/256d storage compression, and 8,192-token modality budgets in <a href="/labs/gemini-embeddinggemma-biomed-studio.html">EmbeddingGemma for Biomedicine Studio [SIMULATED DEMO]</a>.</li>
+        <li><strong>Hugging Face &amp; LiteRT-LM:</strong> <a href="https://huggingface.co/google/embeddinggemma-biomed" target="_blank" rel="noopener">google/embeddinggemma-biomed</a> &amp; <a href="https://huggingface.co/litert-community/embeddinggemma-biomed-740m-litert-lm/" target="_blank" rel="noopener">LiteRT-LM On-Device Bundles</a>.</li>
+        <li><strong>Notebooks &amp; Model Card:</strong> <a href="https://github.com/Google-Health/embeddinggemma-biomed/tree/main/notebooks" target="_blank" rel="noopener">Google-Health/embeddinggemma-biomed</a> &amp; <a href="https://developers.google.com/health-ai-developer-foundations/embeddinggemma-biomed/model-card" target="_blank" rel="noopener">HAI-DEF Model Card</a>.</li>
+      </ul>
+
+      <div class="series-nav">
+        <a href="/series/embeddinggemma-biomed/part-2-benchmarks-single-cell-and-rag.html" class="btn-pill">&larr; Part 2: Benchmarks &amp; RAG</a>
+        <a href="/labs/gemini-embeddinggemma-biomed-studio.html" class="btn-pill">Open Biomed Studio [DEMO] &rarr;</a>
+      </div>
+    </div>
+  </body>
+</html>

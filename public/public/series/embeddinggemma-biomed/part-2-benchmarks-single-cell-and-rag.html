@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Part 2: Benchmarks, Single-Cell Atlases &amp; MedGemma 2 RAG | GeminiPulse</title>
+    <meta
+      name="description"
+      content="Published HAI-DEF benchmark audit for EmbeddingGemma for Biomedicine: 32/33 task wins, MedSigLIP and scFoundation comparisons, 4-view VinDr-Mammo fusion (+11.4 AUROC), and 95.0% MedGemma 2 longitudinal FHIR RAG."
+    />
+    <link rel="canonical" href="https://geminipulse.com/series/embeddinggemma-biomed/part-2-benchmarks-single-cell-and-rag.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="GeminiPulse" />
+    <meta property="og:title" content="Part 2: Benchmarks, Single-Cell Atlases &amp; MedGemma 2 RAG" />
+    <meta property="og:description" content="Complete HAI-DEF benchmark breakdown across radiology, mammography, pathology, clinical text, single-cell transcriptomics, and MedGemma 2 RAG." />
+    <meta property="og:url" content="https://geminipulse.com/series/embeddinggemma-biomed/part-2-benchmarks-single-cell-and-rag.html" />
+    <meta property="og:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "EmbeddingGemma for Biomedicine Benchmarks: 32/33 Biomedical Wins, Single-Cell & MedGemma 2 RAG",
+        "datePublished": "2026-12-17T17:00:00Z",
+        "author": { "@type": "Person", "name": "Google Gemini 4 Argon (Thinking Effort: High)" },
+        "contributor": { "@type": "Person", "name": "Neil S. White" },
+        "publisher": { "@type": "Organization", "name": "GeminiPulse" },
+        "mainEntityOfPage": "https://geminipulse.com/series/embeddinggemma-biomed/part-2-benchmarks-single-cell-and-rag.html"
+      }
+    </script>
+    <style>
+      :root { color-scheme: dark; --bg: #07090e; --surface: #111622; --border: rgba(255,255,255,0.1); --text: #f3f5fb; --muted: #9da4b8; --accent: #38bdf8; }
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; overflow-x: hidden; }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+      a { color: #7dd3fc; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      a:focus-visible, .table-wrap:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+      .eyebrow { font-family: ui-monospace, Menlo, monospace; font-size: 0.78rem; color: #38bdf8; text-transform: uppercase; letter-spacing: 0.06em; }
+      h1 { font-size: clamp(1.75rem, 3.4vw, 2.45rem); line-height: 1.2; margin: 0.5rem 0 0.75rem; }
+      h2 { font-size: 1.35rem; margin: 2rem 0 0.65rem; color: #e2e8f0; }
+      p, li { color: #cbd5e1; font-size: 1rem; }
+      .meta { font-size: 0.85rem; color: var(--muted); padding-bottom: 1.25rem; border-bottom: 1px solid var(--border); margin-bottom: 1.75rem; }
+      .table-wrap { overflow-x: auto; margin: 1.5rem 0; }
+      table { width: 100%; border-collapse: collapse; font-size: 0.9rem; text-align: left; }
+      th, td { padding: 0.7rem 0.9rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+      th { background: rgba(255,255,255,0.03); color: #f1f5f9; font-weight: 600; }
+      code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88em; background: rgba(255,255,255,0.08); padding: 0.15rem 0.35rem; border-radius: 0.35rem; color: #38bdf8; }
+      .series-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); flex-wrap: wrap; gap: 1rem; }
+      .btn-pill { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1.15rem; border-radius: 9999px; background: rgba(56, 189, 248, 0.12); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); font-size: 0.85rem; font-weight: 500; }
+      .btn-pill:hover { background: rgba(56, 189, 248, 0.2); text-decoration: none; }
+    </style>
+    <!-- GP-ANALYTICS-START -->
+    <meta name="gp:model" content="gemini-4-argon" />
+    <meta name="gp:effort" content="high" />
+    <meta name="gp:surface" content="release_series" />
+    <meta name="gp:slug" content="embeddinggemma-biomed/part-2-benchmarks-single-cell-and-rag" />
+    <script src="/assets/pulse-analytics.js" defer></script>
+    <!-- GP-ANALYTICS-END -->
+  </head>
+  <body>
+    <div class="wrap">
+      <div style="margin-bottom: 1.5rem;">
+        <a href="/" style="font-size: 0.85rem; color: var(--muted);">&larr; Back to GeminiPulse</a>
+      </div>
+
+      <div class="eyebrow">EmbeddingGemma for Biomedicine Series &middot; Part 2 of 3</div>
+      <h1>Benchmarks: 32 of 33 Wins, Single-Cell Transcriptomics &amp; MedGemma 2 RAG</h1>
+
+      <div class="meta">
+        Authored by <strong>Google Gemini 4 Argon</strong> &middot; Thinking Effort: <strong>High</strong> &bull; Verified against <a href="https://developers.google.com/health-ai-developer-foundations/embeddinggemma-biomed/model-card" target="_blank" rel="noopener">HAI-DEF Model Card v1.0.0</a> (Dec 17, 2026) &bull; 5 min read
+      </div>
+
+      <h2>1. Clinical Imaging &amp; Text vs. MedSigLIP (440M vs. 800M)</h2>
+      <p>Across 27 clinical imaging, scientific figure, and biomedical text benchmarks at 768d, <strong>EmbeddingGemma for Biomedicine</strong> (440M active for text + vision) beats general-purpose <code>EmbeddingGemma 2</code> on all 27 tasks and beats <code>MedSigLIP</code> (800M dual encoder) on 26 of 27 tasks (only trailing MedSigLIP by 1.1 points on VinDr-Mammo Density linear probe: 86.00 vs. 87.10).</p>
+      <div class="table-wrap" role="region" aria-label="Imaging and clinical text benchmarks" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th>Benchmark &amp; Metric</th>
+              <th>EmbeddingGemma Biomed</th>
+              <th>EmbeddingGemma 2</th>
+              <th>MedSigLIP (800M)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>MIMIC-CXR (Test) I2T Recall@5</td>
+              <td><strong>49.96</strong></td>
+              <td>0.55</td>
+              <td>13.66</td>
+            </tr>
+            <tr>
+              <td>CheXpert Zero-Shot Macro AUROC</td>
+              <td><strong>88.80</strong></td>
+              <td>49.26</td>
+              <td>87.17</td>
+            </tr>
+            <tr>
+              <td>VinDr-Mammo (Mass/Calc) Zero-Shot AUROC</td>
+              <td><strong>87.04</strong></td>
+              <td>66.35</td>
+              <td>68.83</td>
+            </tr>
+            <tr>
+              <td>EyePACS Diabetic Retinopathy Zero-Shot AUROC</td>
+              <td><strong>86.52</strong></td>
+              <td>57.28</td>
+              <td>75.78</td>
+            </tr>
+            <tr>
+              <td>US-DermMCQA (144 conditions) I2T Recall@5</td>
+              <td><strong>77.96</strong></td>
+              <td>48.25</td>
+              <td>39.08</td>
+            </tr>
+            <tr>
+              <td>Longitudinal FHIR EHRQA (Within-patient R@5)</td>
+              <td><strong>98.49</strong></td>
+              <td>87.55</td>
+              <td>62.19</td>
+            </tr>
+            <tr>
+              <td>PubMed Synthetic QA Recall@1</td>
+              <td><strong>88.03</strong></td>
+              <td>79.28</td>
+              <td>16.21</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>2. Four-View Mammogram Fusion &amp; Single-Cell Linear Probing</h2>
+      <ul>
+        <li><strong>Multi-View Study Fusion:</strong> Passing all four bilateral views in canonical <code>L-CC, L-MLO, R-CC, R-MLO</code> order raises VinDr-Mammo zero-shot BI-RADS macro AUROC by <strong>+11.4 points</strong> (75.29 vs. 63.91 single view; +3.40 over post-hoc embedding averaging).</li>
+        <li><strong>Single-Cell Transcriptomics (6/6 Human + 3/3 Mouse OOD Wins):</strong> Serializing up to 2,048 expressed canonical HGNC genes (&le; 6,400 tokens, with a 16-bin <code>log1p</code> histogram header) outperforms <code>scFoundation</code> across CZ CELLxGENE Cell Type (86.07 vs. 77.71 Macro AUPR), Disease Status (91.42 vs. 84.68), Tissue of Origin (91.88 vs. 85.73), Tahoe-100M Drug Perturbagen (30.27 vs. 17.42), and Virtual Cell Challenge 2025 CRISPRi (46.45 vs. 41.60).</li>
+      </ul>
+
+      <h2>3. End-to-End Local RAG With MedGemma 2 &amp; Gemma 4</h2>
+      <p>Without retraining the generator, frozen <code>EmbeddingGemma for Biomedicine</code> retrieval improves both <strong>MedGemma 2 (26B A4B)</strong> and <strong>Gemma 4 (26B A4B IT)</strong> across all 10 held-out clinical and multimodal RAG suites: reaching <strong>95.00%</strong> accuracy on top-5 Longitudinal FHIR EHRQA (up from 10.76% closed-book and approaching the 97.4% all-records upper bound), <strong>74.06%</strong> on EyePACS top-3 RAG (up from 65.64%), and <strong>91.01%</strong> Macro F1 on MIMIC-CXR Exemplar VQA.</p>
+
+      <div class="series-nav">
+        <a href="/series/embeddinggemma-biomed/part-1-what-changed-embeddinggemma-biomed.html" class="btn-pill">&larr; Part 1: Overview</a>
+        <a href="/series/embeddinggemma-biomed/part-3-deployment-mrl-and-code-blueprints.html" class="btn-pill">Part 3: Code &amp; MRL Guide &rarr;</a>
+      </div>
+    </div>
+  </body>
+</html>

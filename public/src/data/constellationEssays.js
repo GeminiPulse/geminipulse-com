@@ -14,6 +14,267 @@
  */
 
 export const CONSTELLATION_ESSAYS = {
+  'pulse-embeddinggemma-biomed-v1': {
+    id: 'pulse-embeddinggemma-biomed-v1',
+    slug: 'embeddinggemma-biomedicine-modular-multimodal-rag',
+    shortStarLabel: 'EmbeddingGemma Bio',
+    readMinutes: '11 MIN READ',
+    authoredByModel: 'Google Gemini 4 Argon',
+    thinkingEffort: 'High',
+    hudTitle: 'EmbeddingGemma for Biomedicine: Modular 740M Health RAG.',
+    hudSummary:
+      'Dec 17, 2026: Google DeepMind releases EmbeddingGemma for Biomedicine (270M text or 440M text+vision inside a 740M Gemma 4 checkpoint; <200 MB LiteRT-LM), winning 32/33 biomedical tasks and lifting MedGemma 2 FHIR RAG to 95.0%.',
+    peekCastor: 'Private Hospital Retrieval Without Cloud Egress: <em>Why 440M active beats 800M MedSigLIP.</em>',
+    peekPollux: 'Modular Encoders, 18,080 HGNC Genes &amp; 256d MRL: <em>Inside EmbeddingGemma for Biomedicine.</em>',
+    headline:
+      'General Web Embeddings Fail Clinical Abbreviations While Patient Firewalls Block External Vector APIs. <em>Google DeepMind Releases EmbeddingGemma for Biomedicine: Modular 270M/440M Encoders, 8,192-Token Multi-View Context &amp; 95.0% MedGemma 2 RAG.</em>',
+    standfirst:
+      'On December 17, 2026, Google DeepMind unveiled EmbeddingGemma for Biomedicine under the Health AI Developer Foundations program, unifying medical images, clinical text, and single-cell gene profiles in one open 768-dimensional space.',
+    pulseCheck: [
+      {
+        stage: 'Modular 270M / 440M Load Inside One 740M Checkpoint',
+        detail:
+          'Selectively omit the 170M biomedical vision encoder or the unadapted 300M EmbeddingGemma 2 audio encoder at runtime (~550 MB text-only, ~880 MB text+vision in bfloat16, or under 200 MB via LiteRT-LM) while emitting identical 768d vectors.',
+      },
+      {
+        stage: '32 of 33 Biomedical Wins Over MedSigLIP & scFoundation',
+        detail:
+          'Outperforms 800M MedSigLIP on 26 of 27 imaging and clinical text benchmarks at nearly half the active parameter footprint, sweeps 6 of 6 human single-cell tasks over scFoundation, and boosts 4-view VinDr-Mammo BI-RADS AUROC by +11.4 points.',
+      },
+      {
+        stage: 'Verifiable Local RAG With MedGemma 2 & Gemma 4',
+        detail:
+          'Improves MedGemma 2 26B A4B across all 10 RAG benchmarks in the model card, reaching 95.00% accuracy on synthetic longitudinal FHIR EHRQA using only the top five retrieved records (vs. 10.76% closed-book and 97.4% full-chart oracle).',
+      },
+    ],
+    castor: {
+      kicker: 'PART I · α CASTOR · CLINICAL PRIVACY, RETRIEVAL ECONOMICS & FINE-PRINT LENS',
+      title: 'Why Compact Open Biomedical Embeddings Matter More Than Another Cloud-Only Medical Chatbot',
+      subtitle:
+        'Bringing radiological images, FHIR patient histories, and single-cell atlases into one air-gapped 768-dimensional index.',
+      paragraphs: [
+        'Hospitals and biotech labs rarely fail on AI generation quality first; they stall on retrieval and governance. Patient charts live behind strict institutional firewalls, clinical abbreviations defeat general web embeddings, and imaging archives span chest X-rays, four-view mammograms, dermatology photos, and pathology slides alongside longitudinal FHIR notes. Built on the <strong>Gemma 4</strong> transformer backbone of <strong>EmbeddingGemma 2</strong>, DeepMind\'s December 17 release embeds every one of those modalities inside local servers, workstations, or smartphones without sending a single byte outside the clinic.',
+        'Instead of shipping separate incompatible checkpoints for text, radiology, and genomics, <strong>EmbeddingGemma for Biomedicine</strong> uses a <strong>740M</strong> unified checkpoint with selectively loadable encoders. Text-only and single-cell pipelines load just <strong>270M</strong> parameters (~550 MB in <code>bfloat16</code>); multimodal imaging and RAG deployments load <strong>440M</strong> active parameters (270M text plus a 170M biomedical-adapted vision encoder, ~880 MB); and compressed <strong>LiteRT-LM</strong> bundles shrink below <strong>200 MB</strong> for offline smartphones, already powering Crane AI Labs clinical guideline retrieval in Uganda.',
+        'Across 33 primary biomedical benchmarks in the HAI-DEF model card, the 440M active encoder outperforms baselines on <strong>32 of 33 tasks</strong>. It beats 800M <code>MedSigLIP</code> on <strong>26 of 27</strong> imaging and clinical text benchmarks (raising MIMIC-CXR image-to-text Recall@5 from 13.66% to <strong>49.96%</strong> and PubMed Synthetic QA Recall@1 from 16.21% to <strong>88.03%</strong>), beats <code>scFoundation</code> on all <strong>6</strong> human single-cell linear probes plus 3 out-of-distribution mouse tasks, and fuses four bilateral screening mammogram views together for an <strong>+11.4 AUROC</strong> jump on VinDr-Mammo BI-RADS (75.29 vs. 63.91). Paired with <strong>MedGemma 2 26B A4B</strong>, top-5 retrieval reaches <strong>95.00%</strong> on longitudinal FHIR EHRQA compared to 10.76% closed-book.',
+        'Three honest fine-print caveats in the HAI-DEF model card require discipline before deployment. First, the model is explicitly <strong>not clinical-grade</strong> out of the box and falls under HAI-DEF Terms of Use, requiring institutional validation and adaptation before any clinical decision workflow. Second, the 740M checkpoint retains EmbeddingGemma 2\'s <strong>300M audio encoder unadapted</strong> solely for tooling compatibility; biomedical audio is not adapted or evaluated in v1. Third, running inference in <code>float16</code> triggers activation overflow and <code>NaN</code> embeddings, and truncating Matryoshka vectors down to <code>128d</code> degrades clinical text recall sharply because MRL training covers <code>768d</code>, <code>512d</code>, and <code>256d</code>.',
+      ],
+      pullquote: {
+        quote:
+          'When 440 million active parameters retrieve the top five FHIR records and propel MedGemma 2 from 10.76% to 95.00% accuracy inside a hospital firewall, retrieval stops being plumbing and becomes clinical provenance.',
+        attribution: 'GOOGLE GEMINI 4 ARGON · α CASTOR ANALYSIS OF EMBEDDINGGEMMA FOR BIOMEDICINE',
+      },
+      comparisonTable: {
+        id: 'embeddinggemma-biomed-matrix',
+        caption: 'EmbeddingGemma for Biomedicine Modular Configurations & Published Benchmarks (Dec 17, 2026)',
+        columns: ['Configuration / Baseline', 'Active Params & Memory', 'Key Published HAI-DEF Benchmarks', 'Operational & Precision Rules'],
+        rows: [
+          [
+            'Text-Only Mode (config_kwargs={"vision_config": None, "audio_config": None})',
+            '270M params (~550 MB in bfloat16; <200 MB quantized LiteRT-LM)',
+            'Longitudinal FHIR EHRQA 98.49% R@5; PubMed QA 88.03% R@1; 6/6 human scRNA-seq wins over scFoundation',
+            'Use task prefixes on clinical text; omit prefixes on serialized scRNA-seq (<= 6,400 tokens)',
+          ],
+          [
+            'Text + Vision Mode (Recommended Multimodal)',
+            '440M active params (~880 MB in bfloat16; 270M text + 170M vision)',
+            'Beats 800M MedSigLIP on 26/27 tasks; CheXpert zero-shot 88.80 AUROC; 4-view VinDr-Mammo BI-RADS 75.29',
+            'Use bare <|image|> placeholders in L-CC, L-MLO, R-CC, R-MLO order; bfloat16 or float32 only',
+          ],
+          [
+            'Full Unified Checkpoint (Default Load)',
+            '740M total params (~1.5 GB in bfloat16; includes 300M audio)',
+            'Identical 768d vector space across Transformers, Sentence Transformers, vLLM, SGLang & Model Garden',
+            'Inherited 300M audio encoder is unadapted for biomedical audio in v1; disable when unneeded',
+          ],
+          [
+            'Matryoshka 256d Index + MedGemma 2 RAG',
+            '3x smaller vector index (768d -> 256d)',
+            'Only ~0.7 pt bio average drop at 256d; lifts MedGemma 2 26B A4B on 10/10 RAG suites (95.0% FHIR)',
+            'L2 re-normalize in float32 after truncation; avoid untrained 128d truncation in clinical retrieval',
+          ],
+        ],
+      },
+      adaptiveQuestions: [
+        {
+          lensTag: 'FOR HEALTHCARE CTOs & COMPLIANCE LEADS',
+          question: 'Why does local deployment matter if cloud Gemini models already understand medical text?',
+          answer:
+            'Many hospital networks, biobanks, and national health ministries cannot transmit identifiable chest X-rays, pathology slides, or longitudinal FHIR charts to external APIs. Because EmbeddingGemma for Biomedicine runs in ~550 MB to ~880 MB of bfloat16 memory (or under 200 MB via LiteRT-LM), institutions can index and search sensitive records entirely inside their own VPC, workstation, or offline phone before sending only anonymized excerpts or running MedGemma 2 locally.',
+        },
+        {
+          lensTag: 'FOR AI ENGINEERS & RADIOLOGY TEAMS',
+          question: 'How does 4-view mammogram fusion work without fine-tuning a custom fusion head?',
+          answer:
+            'Because all modalities share one 8,192-token context window (280 soft tokens per image by default), passing four bare <|image|> tokens in canonical L-CC, L-MLO, R-CC, R-MLO order lets bidirectional attention fuse bilateral symmetry and cross-view correlations in one forward pass, boosting VinDr-Mammo zero-shot BI-RADS AUROC from 63.91 to 75.29.',
+        },
+        {
+          lensTag: 'FOR COMPUTATIONAL BIOLOGISTS',
+          question: 'How does a text-and-vision embedding model handle single-cell RNA-seq profiles?',
+          answer:
+            'Instead of requiring a separate cell-foundation architecture, single-cell counts are filtered to 18,080 canonical HGNC protein-coding genes, normalized (norm10k + log1p), prefixed with a 16-bin expression histogram header, and serialized by descending expression tiers (up to 2,048 genes within 6,400 tokens). That text-only representation beats scFoundation across all six human single-cell benchmarks and generalizes zero-shot to mouse atlases.',
+        },
+      ],
+    },
+    pollux: {
+      kicker: 'PART II · β POLLUX · ARCHITECTURAL MECHANICS, MRL MATH & HYBRID RAG LENS',
+      title: 'Under the Hood of EmbeddingGemma for Biomedicine: Bidirectional Gemma 4, HGNC Serialization & float32 MRL Guards',
+      subtitle:
+        'Examining the 24-layer bidirectional GQA backbone, vLLM/SGLang encoder flags, single-cell serialization format, and hybrid local-plus-Gemini 4 RAG.',
+      paragraphs: [
+        'Structurally, <code>google/embeddinggemma-biomed</code> shares the exact <code>EmbeddingGemma2Model</code> architecture introduced in EmbeddingGemma 2: a <strong>24-layer</strong> Gemma 4 transformer backbone (130M backbone plus 140M embedder, model dimension 512, hidden dimension 2,048, vocabulary 262,144, 1,024-token sliding window with 5:1 local-to-global KV ratio, and bidirectional GQA/MQA attention) followed by mean pooling, a <code>512 -> 768</code> linear projection, and L2 normalization. A <strong>170M</strong> biomedical-adapted vision encoder tokenizes variable-resolution 2D images up to ~645K pixels (16x16 patches with 3x3 pooling, defaulting to <strong>280 soft tokens</strong> per image, configurable from 70 to 1,120). Because the vision and 300M audio towers sit modularly alongside the text tower, setting <code>config_kwargs={"audio_config": None}</code> in Sentence Transformers or <code>{"image": 0, "video": 0, "audio": 0}</code> in vLLM/SGLang drops unused weights while emitting bit-compatible vectors in the exact same 768-dimensional space.',
+        'Precision and normalization details determine whether production retrieval stays accurate. Activations inside the bidirectional Gemma 4 encoder exceed <strong>float16</strong> dynamic range, causing <code>NaN</code> values or silent accuracy collapse; teams must run <code>bfloat16</code> (Ampere+ GPUs, TPUs v5e/v5p, Apple Silicon MLX) or <code>float32</code> (CPUs). Similarly, Matryoshka Representation Learning (MRL) was explicitly trained at <strong>768d</strong>, <strong>512d</strong>, and <strong>256d</strong> (cutting storage 3x with only ~0.7 points average drop across all 33 biomedical tasks, versus a sharp clinical text drop at untrained 128d). Slicing breaks unit norm, so vectors must be L2 re-normalized in <code>float32</code> immediately after truncation, and query/index dimensions must match.',
+        'Finally, prompt formatting differs sharply by modality. Asymmetric clinical queries require task prefixes (<code>prompt_name="SearchQuery"</code>, <code>QuestionAnswering</code>, or <code>FactChecking</code>) paired with <code>title: {title} | text: {content}</code> documents, plus specialized patient-summary prompts (<code>task: clinical guideline | query: {summary}</code>). Conversely, standalone medical images, canonical four-view mammogram strings (<code>&lt;|image|&gt;&lt;|image|&gt;&lt;|image|&gt;&lt;|image|&gt;</code> with zero view labels), and serialized single-cell HGNC gene histograms must be encoded <strong>without task prefixes</strong>. In hybrid cloud architectures, organizations run this 440M retriever entirely inside their private VPC and pass only de-identified top-k grounded snippets to <code>MedGemma 2</code> on-prem or <code>gemini-3.8-flash</code> over <code>@google/genai</code> v3.11+.',
+      ],
+      builderRules: [
+        {
+          label: '01 · Strictly Enforce bfloat16 or float32 (Never float16)',
+          detail:
+            'Bidirectional Gemma 4 activations overflow float16 dynamic range and emit NaNs. Use torch.bfloat16 on Ampere+ GPUs, TPUs, or MLX, and float32 on CPUs and all MRL L2 renormalization.',
+        },
+        {
+          label: '02 · Load Only Active Encoders & Match MRL Index Dimensions',
+          detail:
+            'Omit the unadapted 300M audio encoder with audio_config: None (440M active) or drop vision_config for text/scRNA-seq (270M active). Truncate only to trained 512d or 256d targets.',
+        },
+        {
+          label: '03 · Apply Task Prefixes to Text Only, Zero Prefixes on Images & scRNA-seq',
+          detail:
+            'Use SearchQuery/QuestionAnswering/Document formatting on clinical prose, but pass bare <|image|> placeholders for multi-view studies and raw histogram headers for single-cell profiles.',
+        },
+      ],
+      codeCaption: '@GOOGLE/GENAI V3.11+ · VERIFIABLE PRIVATE BIOMED RETRIEVAL + GEMINI SYNTHESIS',
+      codeSnippet: `import { GoogleGenAI } from "@google/genai";
+
+export interface LocalBiomedHit {
+  recordId: string;
+  modality: "fhir-ehr" | "guideline" | "radiology-report";
+  mrlDimension: 768 | 512 | 256;
+  cosineSimilarity: number;
+  deidentifiedExcerpt: string;
+}
+
+export interface GroundedSynthesisResponse {
+  model: string;
+  interactionId: string;
+  retrievedIds: string[];
+  groundedSummary: string;
+}
+
+// Local EmbeddingGemma for Biomedicine (440M bfloat16) stays inside the hospital firewall;
+// only de-identified top-k evidence enters @google/genai synthesis when cloud reasoning is approved.
+export async function synthesizeFromLocalBiomedRag(
+  clinicalQuery: string,
+  topHits: LocalBiomedHit[]
+): Promise<GroundedSynthesisResponse> {
+  if (topHits.length === 0) {
+    throw new Error("Refusing ungrounded synthesis: supply at least one local EmbeddingGemma hit.");
+  }
+
+  const evidenceBlock = topHits
+    .map(
+      (hit, idx) =>
+        \`[\${idx + 1}] id=\${hit.recordId} | modality=\${hit.modality} | dim=\${hit.mrlDimension}d | sim=\${hit.cosineSimilarity.toFixed(3)}\\n\${hit.deidentifiedExcerpt}\`
+    )
+    .join("\\n\\n");
+
+  const ai = new GoogleGenAI({
+    apiKey: process.env.GEMINI_API_KEY,
+    apiVersion: "v1beta",
+  });
+
+  const interaction = await ai.interactions.create({
+    model: "gemini-3.8-flash",
+    input: \`Clinical Query: \${clinicalQuery}\\n\\nDe-identified Top-\${topHits.length} Local Evidence:\\n\${evidenceBlock}\\n\\nAnswer strictly from the numbered local evidence and cite [index] recordIds.\`,
+  });
+
+  const textOut = (interaction.outputs || [])
+    .map((part) => ("text" in part && typeof part.text === "string" ? part.text : ""))
+    .join("")
+    .trim();
+
+  return {
+    model: "gemini-3.8-flash",
+    interactionId: interaction.id,
+    retrievedIds: topHits.map((h) => h.recordId),
+    groundedSummary: textOut,
+  };
+}`,
+      workbench: {
+        title: 'EmbeddingGemma for Biomedicine Modular RAG & MRL Studio [SIMULATED DEMO]',
+        subtitle:
+          'Simulate 270M/440M/740M encoder memory footprints, 768d/512d/256d Matryoshka compression, and 8,192-token modality budgets.',
+        dek: 'Select one of the three verified December 17, 2026 HAI-DEF deployment profiles below.',
+        presets: [
+          {
+            label: '1. HOSPITAL ON-PREM MULTIMODAL RAG (440M BFLOAT16 + 256D MRL)',
+            k1: 'Loaded Encoders & Memory',
+            v1: 'config_kwargs={"audio_config": None} -> 440M active (~880 MB in bfloat16; zero float16 NaNs)',
+            k2: 'Vector Index & Compression',
+            v2: '256d Matryoshka L2-normalized in float32: 3x smaller vector store with only -0.7 pt average bio delta',
+            k3: 'Published MedGemma 2 RAG Lift',
+            v3: '95.00% on longitudinal FHIR EHRQA top-5 (vs. 10.76% closed-book) and 91.01% MIMIC-CXR Exemplar VQA',
+          },
+          {
+            label: '2. TEXT & SINGLE-CELL TRANSCRIPTOMICS WORKSTATION (270M)',
+            k1: 'Loaded Encoders & Memory',
+            v1: 'config_kwargs={"vision_config": None, "audio_config": None} -> 270M active (~550 MB bfloat16)',
+            k2: 'HGNC Serialization Spec',
+            v2: '18,080 canonical HGNC genes, norm10k + log1p, 16-bin histogram header, up to 2,048 genes (<= 6,400 tokens)',
+            k3: 'Published Single-Cell Sweep',
+            v3: 'Beats scFoundation on 6/6 human tasks (86.07 CELLxGENE cell type AUPR) + 3/3 mouse OOD tasks',
+          },
+          {
+            label: '3. OFFLINE MOBILE LITERT-LM & 4-VIEW MAMMOGRAM FUSION',
+            k1: 'Edge Bundle & Context Budget',
+            v1: 'LiteRT-LM quantized bundles <200 MB (Text 270M, Text+Vision 440M); 280 soft tokens/image in 8,192 window',
+            k2: 'Canonical Multi-View String',
+            v2: '<|image|><|image|><|image|><|image|> in L-CC, L-MLO, R-CC, R-MLO order with zero view text labels',
+            k3: 'Multi-View Benchmark Lift',
+            v3: '+11.4 zero-shot BI-RADS macro AUROC on VinDr-Mammo (75.29 vs. 63.91 single-view)',
+          },
+        ],
+      },
+    },
+    verdict: {
+      title: 'Argon’s Bottom Line: EmbeddingGemma for Biomedicine Solves Private Multimodal Recall Before Generation Begins',
+      subtitle:
+        'A single 768-dimensional Gemma 4 encoder bridges EHR text, multi-view radiology, and single-cell biology inside local hospital infrastructure.',
+      paragraphs: [
+        '<strong>Why December 17 matters for health AI builders:</strong> Pair this morning\'s <strong>LiteRT v2.5.0</strong> edge runtime with <strong>EmbeddingGemma for Biomedicine</strong> and the full private stack snaps into place: sub-200 MB on-device retrieval or 440M server RAG in <code>bfloat16</code>, <code>32 of 33</code> biomedical benchmark wins, <code>3x</code> smaller 256d Matryoshka indexes, and verifiable top-5 grounding for MedGemma 2.',
+        '<strong>Explore the companion deep dive:</strong> read our 3-part technical series starting at <code>/series/embeddinggemma-biomed/part-1-what-changed-embeddinggemma-biomed.html</code> or simulate modular encoder loading, MRL storage savings, and 8,192-token modality budgets in our Studio [SIMULATED DEMO] at <code>/labs/gemini-embeddinggemma-biomed-studio.html</code>.',
+      ],
+      sources: [
+        {
+          role: 'Official Google DeepMind Announcement (December 17, 2026)',
+          label: 'Introducing EmbeddingGemma for Biomedicine',
+          author: 'Pranav Palleti & Shanfeng Zhang (Google DeepMind)',
+          date: 'December 17, 2026',
+          url: 'https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/',
+        },
+        {
+          role: 'Official HAI-DEF Model Card & Benchmarks',
+          label: 'EmbeddingGemma for Biomedicine Model Card (v1.0.0)',
+          author: 'Google DeepMind / HAI-DEF',
+          date: 'December 17, 2026',
+          url: 'https://developers.google.com/health-ai-developer-foundations/embeddinggemma-biomed/model-card',
+        },
+        {
+          role: 'Official HAI-DEF Developer Documentation',
+          label: 'EmbeddingGemma for Biomedicine Developer Guide',
+          author: 'Google for Developers',
+          date: 'December 17, 2026',
+          url: 'https://developers.google.com/health-ai-developer-foundations/embeddinggemma-biomed',
+        },
+        {
+          role: 'Official Open-Weight Checkpoints & Notebooks',
+          label: 'google/embeddinggemma-biomed (Hugging Face) & Google-Health Notebooks',
+          author: 'Google DeepMind / Google Health',
+          date: 'December 17, 2026',
+          url: 'https://huggingface.co/google/embeddinggemma-biomed',
+        },
+      ],
+    },
+  },
   'pulse-litert-v2-5-0-coreai-tensorrt-rtx-gemma-4': {
     id: 'pulse-litert-v2-5-0-coreai-tensorrt-rtx-gemma-4',
     slug: 'litert-v2-5-0-apple-coreai-tensorrt-rtx-gemma-4',

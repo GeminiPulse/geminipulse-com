@@ -31,7 +31,25 @@
     <priority>0.98</priority>
   </url>
   <url>
+    <loc>https://geminipulse.com/articles/embeddinggemma-biomedicine-modular-multimodal-rag.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.98</priority>
+  </url>
+  <url>
     <loc>https://geminipulse.com/articles/litert-v2-5-0-apple-coreai-tensorrt-rtx-gemma-4.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.98</priority>
+  </url>
+  <url>
+    <loc>https://geminipulse.com/articles/gke-agent-substrate-1m-rl-sandboxes.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.98</priority>
+  </url>
+  <url>
+    <loc>https://geminipulse.com/articles/antigravity-cli-v1-6-0-agentview-server-hub.html</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.98</priority>
@@ -43,34 +61,40 @@
     <priority>0.98</priority>
   </url>
   <url>
-    <loc>https://geminipulse.com/articles/gemini-live-1-duplex-1-live-interactions.html</loc>
-    <lastmod>2026-12-16</lastmod>
+    <loc>https://geminipulse.com/articles/gemini-enterprise-managed-a2a-proxy-residency.html</loc>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.98</priority>
   </url>
   <url>
-    <loc>https://geminipulse.com/articles/gemini-titanium-fairwind-beacon-cyber-defense.html</loc>
-    <lastmod>2026-12-16</lastmod>
+    <loc>https://geminipulse.com/articles/google-org-research-activation-fund.html</loc>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.98</priority>
   </url>
   <url>
-    <loc>https://geminipulse.com/articles/antigravity-workspace-zero-iam-cli-v1-5-32-mdm.html</loc>
-    <lastmod>2026-12-16</lastmod>
+    <loc>https://geminipulse.com/labs/gemini-embeddinggemma-biomed-studio.html</loc>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.98</priority>
+    <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://geminipulse.com/articles/genai-sdks-v3-11-live-interactions.html</loc>
-    <lastmod>2026-12-16</lastmod>
+    <loc>https://geminipulse.com/series/embeddinggemma-biomed/part-1-what-changed-embeddinggemma-biomed.html</loc>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.98</priority>
+    <priority>0.92</priority>
   </url>
   <url>
-    <loc>https://geminipulse.com/articles/workspace-gemini-agent-business-plans.html</loc>
-    <lastmod>2026-12-16</lastmod>
+    <loc>https://geminipulse.com/series/embeddinggemma-biomed/part-2-benchmarks-single-cell-and-rag.html</loc>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.98</priority>
+    <priority>0.90</priority>
+  </url>
+  <url>
+    <loc>https://geminipulse.com/series/embeddinggemma-biomed/part-3-deployment-mrl-and-code-blueprints.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
   </url>
   <url>
     <loc>https://geminipulse.com/labs/gemini-litert-v2-5-studio.html</loc>
