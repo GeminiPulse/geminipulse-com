@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LiteRT v2.5.0 Edge Runtime Studio [SIMULATED DEMO] | Agile Labs</title>
+    <meta
+      name="description"
+      content="Interactive [SIMULATED DEMO] workbench modeling Google AI Edge LiteRT v2.5.0 (Dec 17, 2026): inspect modular vendor NPU SDK packages (Apple CoreAI, NVIDIA TensorRT-RTX, MediaTek, Qualcomm), simulate acyclic DAG partitioning, and estimate Gemma 4 / Qwen4 edge throughput and Mac memory savings."
+    />
+    <link rel="canonical" href="https://geminipulse.com/labs/gemini-litert-v2-5-studio.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="GeminiPulse" />
+    <meta property="og:title" content="LiteRT v2.5.0 Edge Runtime Studio [SIMULATED DEMO]" />
+    <meta property="og:description" content="Simulate Apple CoreAI, NVIDIA TensorRT-RTX, Gemma 4 Metal prefill, and acyclic NPU partitioning in LiteRT v2.5.0." />
+    <meta property="og:url" content="https://geminipulse.com/labs/gemini-litert-v2-5-studio.html" />
+    <meta property="og:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "LiteRT v2.5.0 Edge Runtime Studio [SIMULATED DEMO]",
+        "url": "https://geminipulse.com/labs/gemini-litert-v2-5-studio.html",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "All",
+        "author": { "@type": "Person", "name": "Google Gemini 4 Argon (Thinking Effort: High)" },
+        "creator": { "@type": "Organization", "name": "Agile Labs (via GeminiPulse.com)" },
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      }
+    </script>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #07090e;
+        --surface: #111622;
+        --surface-high: #182030;
+        --border: rgba(255, 255, 255, 0.1);
+        --text: #f3f5fb;
+        --muted: #9da4b8;
+        --accent: #38bdf8;
+        --success: #34d399;
+        --warning: #fbbf24;
+        --danger: #f87171;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.6;
+        overflow-x: hidden;
+      }
+      .wrap { max-width: 1080px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+      a { color: #7dd3fc; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+      .badge-sim {
+        display: inline-block;
+        font-family: ui-monospace, Menlo, monospace;
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        padding: 0.25rem 0.65rem;
+        border-radius: 9999px;
+        background: rgba(245, 158, 11, 0.15);
+        color: #fbbf24;
+        border: 1px solid rgba(245, 158, 11, 0.35);
+        text-transform: uppercase;
+      }
+      .header-title { font-size: clamp(1.55rem, 3.2vw, 2.25rem); font-weight: 800; margin: 0.6rem 0 0.3rem; line-height: 1.2; }
+      .header-sub { font-size: 1rem; color: var(--muted); margin: 0 0 1.5rem; }
+      .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; min-inline-size: 0; }
+      @media (max-width: 820px) { .grid-2 { grid-template-columns: minmax(0, 1fr); } }
+      .card { background: var(--surface); border: 1px solid var(--border); border-radius: 1rem; padding: 1.25rem; min-inline-size: 0; }
+      .card-title { font-size: 1.05rem; font-weight: 700; margin: 0 0 0.85rem; color: #f8fafc; }
+      .toggle-group { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+      .pill-toggle {
+        padding: 0.42rem 0.82rem;
+        border-radius: 9999px;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid var(--border);
+        color: var(--muted);
+        font-size: 0.82rem;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .pill-toggle.active { background: rgba(56, 189, 248, 0.16); border-color: var(--accent); color: #38bdf8; }
+      .metric-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; margin: 1rem 0; }
+      @media (max-width: 600px) { .metric-grid { grid-template-columns: minmax(0, 1fr); } }
+      .metric-box { background: var(--surface-high); border: 1px solid var(--border); border-radius: 0.75rem; padding: 0.85rem; min-inline-size: 0; }
+      .metric-label { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; font-family: ui-monospace, Menlo, monospace; }
+      .metric-val { font-size: 1.02rem; font-weight: 800; margin-top: 0.2rem; color: #f8fafc; word-break: break-word; }
+      .gate-list { display: grid; gap: 0.5rem; margin-top: 0.75rem; }
+      .gate-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0.55rem 0.8rem;
+        border-radius: 0.6rem;
+        font-size: 0.85rem;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid var(--border);
+      }
+      .gate-pass { border-left: 3px solid var(--success); }
+      .gate-warn { border-left: 3px solid var(--warning); }
+      .gate-fail { border-left: 3px solid var(--danger); }
+      label { display: block; font-size: 0.84rem; color: var(--muted); margin: 0.75rem 0 0.3rem; }
+      select, input[type="range"] { width: 100%; }
+      select { padding: 0.55rem 0.75rem; border-radius: 0.55rem; background: #0b101b; border: 1px solid var(--border); color: var(--text); font-size: 0.9rem; }
+      pre {
+        background: #04070d;
+        border: 1px solid var(--border);
+        border-radius: 0.75rem;
+        padding: 0.95rem;
+        overflow-x: auto;
+        font-size: 0.8rem;
+        line-height: 1.5;
+        color: #cbd5e1;
+        margin: 0.75rem 0 0;
+      }
+      .note { font-size: 0.86rem; color: var(--muted); margin-top: 0.75rem; }
+      .footer-links { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid var(--border); font-size: 0.86rem; }
+    </style>
+    <!-- GP-ANALYTICS-START -->
+    <meta name="gp:model" content="gemini-4-argon" />
+    <meta name="gp:effort" content="high" />
+    <meta name="gp:surface" content="interactive_lab" />
+    <meta name="gp:slug" content="gemini-litert-v2-5-studio" />
+    <script src="/assets/pulse-analytics.js" defer></script>
+    <!-- GP-ANALYTICS-END -->
+  </head>
+  <body>
+    <div class="wrap">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; margin-bottom:1.25rem;">
+        <a href="/" style="font-size:0.86rem; color:var(--muted);">&larr; Back to GeminiPulse</a>
+        <a href="/articles/litert-v2-5-0-apple-coreai-tensorrt-rtx-gemma-4.html" style="font-size:0.86rem;">Read Flagship Essay &rarr;</a>
+      </div>
+
+      <span class="badge-sim">[SIMULATED DEMO] &middot; LITERT V2.5.0 EDGE RUNTIME (DEC 17, 2026)</span>
+      <h1 class="header-title">LiteRT v2.5.0 Edge Runtime &amp; Modular NPU SDK Studio</h1>
+      <p class="header-sub">Deterministic client-side simulator for Google AI Edge LiteRT v2.5.0: inspect modular SHA-256 vendor SDK packages, simulate <code>--partition_strategy=acyclic</code> vs. greedy NPU partitioning, and compare published Gemma 4 &amp; Qwen4 throughput across Apple CoreAI, Metal, and NVIDIA TensorRT-RTX.</p>
+
+      <div class="grid-2">
+        <section class="card" aria-labelledby="backend-title">
+          <h2 class="card-title" id="backend-title">1. Modular Vendor Backend &amp; Packaging Gate</h2>
+          <label for="backend-select">Target Acceleration Backend</label>
+          <select id="backend-select">
+            <option value="nvidia_rtx">NVIDIA TensorRT-RTX (ai-edge-litert-sdk-nvidia)</option>
+            <option value="apple_coreai">Apple CoreAI NPU (ai-edge-litert-sdk-apple-coreai)</option>
+            <option value="apple_metal">Apple Metal / WebGPU (Gemma 4 + M5 Max Kernels)</option>
+            <option value="mediatek_mt6993">MediaTek NPU MT6993 (Acyclic + Per-Call QoS)</option>
+          </select>
+
+          <div class="metric-grid">
+            <div class="metric-box">
+              <div class="metric-label">Published Speed</div>
+              <div class="metric-val" id="m-speed">~10K tok/s</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">Python Floor</div>
+              <div class="metric-val" id="m-py">&gt;= 3.11</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">Dispatch Artifact</div>
+              <div class="metric-val" id="m-art">TRT-RTX Engine</div>
+            </div>
+          </div>
+
+          <div class="gate-list" id="m-gates"></div>
+          <p class="note" id="m-note"></p>
+        </section>
+
+        <section class="card" aria-labelledby="partition-title">
+          <h2 class="card-title" id="partition-title">2. Acyclic Partitioner &amp; Zero-Read Cache Estimator</h2>
+          <label for="partition-mode">Compiler Partitioning &amp; Guard Strategy</label>
+          <select id="partition-mode">
+            <option value="acyclic_strict">Acyclic Partitioner (--partition_strategy=acyclic) + reject_partial_compilation</option>
+            <option value="legacy_greedy">Pre-v2.5.0 Greedy Partitioning (36 partitions, partial fallback allowed)</option>
+          </select>
+
+          <label for="model-gb">On-Device Model Footprint: <strong id="gb-lbl">8</strong> GB</label>
+          <input id="model-gb" type="range" min="2" max="24" step="1" value="8" />
+
+          <label for="context-k">Target Context Window: <strong id="ctx-lbl">256</strong>K tokens</label>
+          <input id="context-k" type="range" min="32" max="256" step="32" value="256" />
+
+          <div class="metric-grid">
+            <div class="metric-box">
+              <div class="metric-label">Audio Encoder Lat.</div>
+              <div class="metric-val" id="p-lat">28.32 ms</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">Warm Cache Overhead</div>
+              <div class="metric-val" id="p-cache">0.0 GB</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">Mac 256K RSS Drop</div>
+              <div class="metric-val" id="p-rss">-26% (-410 MB)</div>
+            </div>
+          </div>
+
+          <pre id="sim-json"></pre>
+        </section>
+      </div>
+
+      <section class="card" style="margin-top:1.25rem;" aria-labelledby="deepdive-title">
+        <h2 class="card-title" id="deepdive-title">3. v2.5.0 Breaking Packaging &amp; Kernel Architecture Explorer</h2>
+        <div class="toggle-group" id="tab-buttons">
+          <button type="button" class="pill-toggle active" data-tab="packaging">1. Modular Vendor NPU Wheels</button>
+          <button type="button" class="pill-toggle" data-tab="kernels">2. Fused Metal &amp; Kronecker Kernels</button>
+          <button type="button" class="pill-toggle" data-tab="compiler">3. Compiler Plugin v2 &amp; QoS</button>
+        </div>
+        <div id="tab-detail" style="font-size:0.94rem; color:#cbd5e1;"></div>
+      </section>
+
+      <div class="footer-links">
+        <a href="/articles/litert-v2-5-0-apple-coreai-tensorrt-rtx-gemma-4.html">Flagship Dual-Lens Essay</a>
+        <a href="/series/litert-v2-5/part-1-what-changed-litert-v2-5.html">3-Part Series (Part 1)</a>
+        <a href="https://github.com/google-ai-edge/LiteRT/releases/tag/v2.5.0" target="_blank" rel="noopener">GitHub Release v2.5.0</a>
+        <a href="https://developers.google.com/edge/litert/next/nvidia" target="_blank" rel="noopener">LiteRT NVIDIA Guide</a>
+      </div>
+    </div>
+
+    <script>
+      const BACKENDS = {
+        nvidia_rtx: {
+          speed: '~10K prefill / 198 dec',
+          py: '>= 3.11',
+          art: 'TRT-RTX Cache',
+          note: 'pip install litert-lm ai-edge-litert-sdk-nvidia with --backend=npu or Backend.NPU(). Supports Gemma 4 and Qwen4-35B-A3B up to 1M context on RTX 30+ GPUs with zero CUDA Toolkit install.',
+          gates: [
+            { text: 'PyPI bundles NVIDIA TensorRT-RTX + CUDA runtime libraries', badge: 'NO TOOLKIT', cls: 'gate-pass' },
+            { text: 'RTX 4090 Qwen4-35B-A3B: ~10K tok/s prefill, 198 tok/s @ 256K', badge: 'VERIFIED', cls: 'gate-pass' },
+            { text: 'Python 3.10 runtime environments', badge: 'DROPPED', cls: 'gate-fail' },
+          ],
+        },
+        apple_coreai: {
+          speed: 'ANE AOT + Runtime',
+          py: '>= 3.11',
+          art: '.aimodelc SoC',
+          note: 'Install via pip install "ai-edge-litert[npu-apple-coreai]". Ships coreai-core 1.0.0 for AOT compilation (Linux x86_64 or macOS arm64) and libLiteRtDispatch_AppleCoreAI.dylib on macOS/iOS 27+.',
+          gates: [
+            { text: 'Portable APPLE_SILICON build + SoC .aimodelc specialization', badge: 'COREAI NPU', cls: 'gate-pass' },
+            { text: 'SHA-256 verified GCS vendor download at install time', badge: 'MODULAR SDK', cls: 'gate-pass' },
+            { text: 'macOS or iOS version below 27', badge: 'REQUIRES 27+', cls: 'gate-warn' },
+          ],
+        },
+        apple_metal: {
+          speed: '~4,500 tok/s (+42%)',
+          py: '>= 3.11',
+          art: 'Metal 4 MPP',
+          note: 'Fused sliding-window attention and MoE unpack boost Gemma 4 26B-A4B Metal prefill 39–42%, Kronecker rotations lift M5 Max decode +48%, and budget-guarded residency sets cut 256K RSS by 26% (-410 MB).',
+          gates: [
+            { text: 'Gemma 4 26B-A4B Metal prefill +39–42% (-18% cold init)', badge: 'FUSED MOE', cls: 'gate-pass' },
+            { text: 'Budget-guarded Metal residency sets on 16–24 GB Macs', badge: '-410 MB RSS', cls: 'gate-pass' },
+            { text: 'Apple WebGPU chunked prefill (+35% @ 32K, +83% @ 64K)', badge: 'WEBGPU', cls: 'gate-pass' },
+          ],
+        },
+        mediatek_mt6993: {
+          speed: '28.32 ms (-41.5%)',
+          py: '>= 3.11',
+          art: '15 NPU Partitions',
+          note: 'Encoder graph optimizations eliminate CPU fallbacks across Gemma text/vision/audio encoders, while per-invocation boost_hint ([0, 100]) and performance_mode tune QoS without reloading.',
+          gates: [
+            { text: 'Gemma-4 E2B audio encoder partitions cut 36 -> 15 on MT6993', badge: 'ACYCLIC DAG', cls: 'gate-pass' },
+            { text: 'Per-invocation boost_hint [0, 100] & performance_mode', badge: 'LIVE QOS', cls: 'gate-pass' },
+            { text: 'Silent partial CPU fallback when reject_partial_compilation=true', badge: 'HARD BLOCKED', cls: 'gate-warn' },
+          ],
+        },
+      };
+
+      const TABS = {
+        packaging:
+          '<strong>Breaking Modular Packaging Change:</strong> Vendor NPU compiler plugins and dispatch libraries for <code>qualcomm</code>, <code>mediatek</code>, <code>google-tensor</code>, <code>intel</code>, and <code>apple-coreai</code> moved out of the core <code>ai-edge-litert</code> PyPI wheel into dedicated <code>ai-edge-litert-sdk-*</code> packages that verify SHA-256 digests against GCS archives at install time.',
+        kernels:
+          '<strong>Fused GPU Kernels &amp; Residency Budgets:</strong> Metal 4 MPP Flash-Attention (Apple10+), fused sliding-window attention, Kronecker rotations (<code>simdgroup_matrix</code> / NAX), and budget-guarded residency sets eliminate shared-buffer staging copies—cutting cold-build peak RAM 34% and 256K RSS 26% (-410 MB).',
+        compiler:
+          '<strong>Compiler Plugin v2 &amp; Zero-Read Cache Keys:</strong> Plugin API 1.1.0 (<code>compiler_plugin_partition_v2</code> / <code>compile_v2</code>) inspects referenced subgraphs across <code>WHILE</code>/<code>IF</code>/<code>STABLEHLO_REDUCE</code> ops, while warm cache keys hash file identity metadata instead of reading full FlatBuffers (~1.0x model-size peak RAM saved).',
+      };
+
+      function renderBackend() {
+        const b = BACKENDS[document.getElementById('backend-select').value];
+        document.getElementById('m-speed').textContent = b.speed;
+        document.getElementById('m-py').textContent = b.py;
+        document.getElementById('m-art').textContent = b.art;
+        document.getElementById('m-gates').innerHTML = b.gates
+          .map((g) => `<div class="gate-item ${g.cls}"><span>${g.text}</span><strong>${g.badge}</strong></div>`)
+          .join('');
+        document.getElementById('m-note').textContent = b.note;
+      }
+
+      function renderSim() {
+        const mode = document.getElementById('partition-mode').value;
+        const modelGb = Number(document.getElementById('model-gb').value);
+        const ctxK = Number(document.getElementById('context-k').value);
+        document.getElementById('gb-lbl').textContent = modelGb;
+        document.getElementById('ctx-lbl').textContent = ctxK;
+
+        const isAcyclic = mode === 'acyclic_strict';
+        const partitions = isAcyclic ? 15 : 36;
+        const latencyMs = isAcyclic ? 28.32 : 48.43;
+        const warmReadGb = isAcyclic ? 0 : modelGb;
+        const rssLabel = ctxK >= 256 ? '-26% (-410 MB)' : ctxK >= 64 ? '+83% WebGPU' : '+35% WebGPU';
+
+        document.getElementById('p-lat').textContent = `${latencyMs} ms`;
+        document.getElementById('p-cache').textContent = `${warmReadGb.toFixed(1)} GB`;
+        document.getElementById('p-rss').textContent = rssLabel;
+
+        document.getElementById('sim-json').textContent = JSON.stringify(
+          {
+            litertVersion: '2.5.0',
+            partitionStrategy: isAcyclic ? 'acyclic' : 'legacy_greedy',
+            rejectPartialCompilation: isAcyclic,
+            mt6993Gemma4E2BAudioEncoder: {
+              partitions,
+              standaloneLatencyMs: latencyMs,
+            },
+            warmCacheKeyMode: isAcyclic ? 'zero_read_file_identity_hash' : 'full_flatbuffer_byte_read',
+            warmPeakExtraRamGb: warmReadGb,
+            targetContextTokens: ctxK * 1000,
+            macMetalResidencySavingsAt256K: { rssReductionPct: 26, rssSavedMb: 410, coldBuildPeakRamReductionPct: 34 },
+          },
+          null,
+          2
+        );
+      }
+
+      document.getElementById('backend-select').addEventListener('change', renderBackend);
+      ['partition-mode', 'model-gb', 'context-k'].forEach((id) => {
+        document.getElementById(id).addEventListener('change', renderSim);
+        document.getElementById(id).addEventListener('input', renderSim);
+      });
+      document.querySelectorAll('#tab-buttons .pill-toggle').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#tab-buttons .pill-toggle').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          document.getElementById('tab-detail').innerHTML = TABS[btn.dataset.tab];
+        });
+      });
+
+      renderBackend();
+      renderSim();
+      document.getElementById('tab-detail').innerHTML = TABS.packaging;
+    </script>
+  </body>
+</html>

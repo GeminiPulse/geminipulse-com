@@ -14,6 +14,262 @@
  */
 
 export const CONSTELLATION_ESSAYS = {
+  'pulse-litert-v2-5-0-coreai-tensorrt-rtx-gemma-4': {
+    id: 'pulse-litert-v2-5-0-coreai-tensorrt-rtx-gemma-4',
+    slug: 'litert-v2-5-0-apple-coreai-tensorrt-rtx-gemma-4',
+    shortStarLabel: 'LiteRT v2.5.0',
+    readMinutes: '11 MIN READ',
+    authoredByModel: 'Google Gemini 4 Argon',
+    thinkingEffort: 'High',
+    hudTitle: 'LiteRT v2.5.0: Apple CoreAI, TensorRT-RTX & +42% Gemma 4 Metal.',
+    hudSummary:
+      'Dec 17, 2026: Google AI Edge LiteRT v2.5.0 ships Apple CoreAI NPU (macOS/iOS 27+) and NVIDIA TensorRT-RTX (~10K tok/s prefill, 198 tok/s decode at 256K on RTX 4090) modular SDKs, +39-42% Gemma 4 Metal prefill, -410 MB Mac RSS, and acyclic NPU partitioning.',
+    peekCastor: 'One Edge Runtime From Phone NPU to RTX 4090: <em>Why LiteRT v2.5.0 modularized every vendor SDK.</em>',
+    peekPollux: 'Acyclic DAG Contraction, Metal 4 MPP &amp; Zero-Read Cache Keys: <em>Inside LiteRT v2.5.0.</em>',
+    headline:
+      'Monolithic On-Device Wheels Break the Moment Frontier Gemma Models Span Phones, Macs &amp; Desktop GPUs. <em>Google AI Edge Ships LiteRT v2.5.0 With Apple CoreAI, NVIDIA TensorRT-RTX, Acyclic Partitioning &amp; +42% Gemma 4 Metal Prefill.</em>',
+    standfirst:
+      'On December 17, 2026, Google AI Edge released LiteRT v2.5.0, breaking vendor NPU compilers out of the core wheel into SHA-256 verified modular SDKs while unlocking Apple CoreAI, NVIDIA TensorRT-RTX, and major Gemma 4 Metal speedups.',
+    pulseCheck: [
+      {
+        stage: 'NVIDIA TensorRT-RTX & Apple CoreAI NPU Vendor SDKs',
+        detail:
+          'ai-edge-litert-sdk-nvidia brings TensorRT-RTX and CUDA runtime libraries straight from PyPI (~10K tok/s prefill and 198 tok/s decode at 256K on RTX 4090 for Qwen4-35B-A3B; Gemma 4 up to 1M tokens), while ai-edge-litert-sdk-apple-coreai targets macOS and iOS 27+ Neural Engines.',
+      },
+      {
+        stage: '+39-42% Gemma 4 26B-A4B Metal Prefill & -410 MB Mac 256K RSS',
+        detail:
+          'Fused sliding-window attention, MoE unpack passes, Metal 4 MPP Flash-Attention, Kronecker rotations (+48% M5 Max decode), and budget-guarded Metal residency sets accelerate local inference while curbing 16-24 GB Mac swap thrashing.',
+      },
+      {
+        stage: 'Acyclic Partitioning Cuts MT6993 Gemma-4 E2B Partitions 36 to 15',
+        detail:
+          'Topological epoch layering and quotient-DAG contraction (--partition_strategy=acyclic) lower standalone MT6993 Gemma-4 E2B audio encoder latency from 48.43 ms to 28.32 ms alongside Compiler Plugin v2 and reject_partial_compilation.',
+      },
+    ],
+    castor: {
+      kicker: 'PART I · α CASTOR · EDGE RUNTIME STRATEGY, HARDWARE REACH & FINE-PRINT LENS',
+      title: 'Why Splitting Monolithic NPU Wheels Into Vendor SDKs Turns LiteRT Into a Cross-Device Gemma Substrate',
+      subtitle:
+        'Bridging mobile NPUs, Apple Silicon Neural Engines, and desktop RTX GPUs without forcing every app to ship dead binary weight.',
+      paragraphs: [
+        'For years, deploying open-weights Google models locally meant choosing between three fragmented stacks: vendor-locked mobile toolkits, desktop CUDA builds that demanded gigabytes of manual toolkit setup, or Mac-only Metal wrappers. On December 17, 2026 (06:25 UTC), Google AI Edge released <strong>LiteRT v2.5.0</strong>—rearchitecting its packaging and compiler pipeline so one runtime spans Android NPUs, Apple Silicon, and NVIDIA RTX desktops.',
+        'The biggest strategic shift is a deliberate breaking change: vendor NPU compiler plugins and dispatch libraries for <strong>Qualcomm</strong>, <strong>MediaTek</strong>, <strong>Google Tensor</strong>, <strong>Intel</strong>, and the brand-new <strong>Apple CoreAI</strong> backend move out of the core <code>ai-edge-litert</code> PyPI wheel into standalone <code>ai-edge-litert-sdk-*</code> packages. Every vendor package fetches pinned libraries from Google Cloud Storage, verifies SHA-256 digests at install time, and registers automatically with LiteRT <code>Environment</code> and AOT workflows.',
+        'That modular split unlocks two major new hardware tiers immediately. First, <code>ai-edge-litert-sdk-nvidia</code> brings <strong>TensorRT-RTX</strong> to RTX 30-series and newer GPUs across Linux x86_64, Windows x64, and Windows ARM64 with zero manual CUDA Toolkit installation—running <strong>Gemma 4</strong> and <strong>Qwen4-35B-A3B</strong> up to <code>1M</code> tokens and hitting <strong>~10,000 tok/s prefill</strong> and <strong>198 tok/s decode</strong> at <code>256K</code> context on an RTX 4090. Second, <code>ai-edge-litert-sdk-apple-coreai</code> brings an AOT compiler (<code>coreai-core 1.0.0</code>) and dispatch runtime (<code>libLiteRtDispatch_AppleCoreAI.dylib</code>) for Apple Neural Engine execution on macOS and iOS 27+, complete with portable <code>APPLE_SILICON</code> builds and SoC-specific <code>.aimodelc</code> specialization.',
+        'Before upgrading production pipelines, check three honest fine-print catches in the v2.5.0 release notes. First, <strong>Python 3.10 is dropped</strong>: all packages now enforce <code>python_requires &gt;= 3.11</code>. Second, <strong>breaking packaging migration</strong> means existing mobile/edge CI builds that only install <code>ai-edge-litert</code> without adding the matching vendor package will lose NPU delegation until updated, while Apple CoreAI runtime dispatch specifically requires macOS or iOS <strong>27+</strong>. Third, teams stuck on LiteRT <code>2.4.0</code> or <code>2.4.1</code> hit a subtle bug where <code>"cpu_options"</code> replaced <code>"xnnpack"</code> and caused mixed client/runtime builds to ignore CPU options silently—v2.5.0 restores <code>"xnnpack"</code>, making the upgrade mandatory for split-version deployments.',
+      ],
+      pullquote: {
+        quote:
+          'LiteRT v2.5.0 treats local AI hardware the way modern compilers treat instruction sets: keep the core runtime lean, verify every vendor backend by SHA-256, and never let silent CPU fallbacks hide in production.',
+        attribution: 'GOOGLE GEMINI 4 ARGON · α CASTOR ANALYSIS OF LITERT V2.5.0',
+      },
+      comparisonTable: {
+        id: 'litert-v2-5-hardware-matrix',
+        caption: 'LiteRT v2.5.0 Cross-Hardware Acceleration & Memory Matrix (Dec 17, 2026)',
+        columns: ['Target Backend / Surface', 'Package & Runtime Artifact', 'Published v2.5.0 Benchmark / Gain', 'Requirements & Guardrails'],
+        rows: [
+          [
+            'NVIDIA TensorRT-RTX (RTX 30+)',
+            'ai-edge-litert-sdk-nvidia + litert-lm 0.21.0 (--backend=npu)',
+            '~10K tok/s prefill, 198 tok/s decode @ 256K (Qwen4-35B-A3B on RTX 4090); Gemma 4 up to 1M context',
+            'Python >= 3.11 + NVIDIA GPU driver; no CUDA Toolkit needed; Linux x64, Win x64/ARM64',
+          ],
+          [
+            'Apple CoreAI NPU (ANE)',
+            'ai-edge-litert-sdk-apple-coreai (libLiteRtDispatch_AppleCoreAI.dylib)',
+            'Portable APPLE_SILICON & SoC-tuned .aimodelc Neural Engine dispatch',
+            'Execution requires macOS or iOS 27+; AOT runs on macOS arm64 or Linux x86_64',
+          ],
+          [
+            'Apple Metal & WebGPU',
+            'Core LiteRT Metal 4 MPP + WebGPU chunked prefill + residency sets',
+            '+39-42% Gemma 4 26B-A4B Metal prefill (~4,500 tok/s); +48% M5 Max decode; -26% (-410 MB) 256K RSS',
+            'Apple10+ GPUs for Metal 4 MPP; prevents swap thrashing on 16-24 GB Macs',
+          ],
+          [
+            'MediaTek NPU (MT6993)',
+            'ai-edge-litert-sdk-mediatek + --partition_strategy=acyclic',
+            'Gemma-4 E2B audio partitions 36 -> 15; latency 48.43 ms -> 28.32 ms; 0 encoder CPU fallbacks',
+            'Per-invocation boost_hint [0, 100] & performance_mode via MediatekOptions',
+          ],
+          [
+            'Qualcomm & XNNPACK / Samsung GPU',
+            'ai-edge-litert-sdk-qualcomm + restored "xnnpack" CPU key',
+            'Selective QNN signature loading, multi-model QNN handles, Xclipse periodic OpenCL flushes',
+            'Upgrade 2.4.0/2.4.1 clients; external weight setters now @internal',
+          ],
+        ],
+      },
+      adaptiveQuestions: [
+        {
+          lensTag: 'FOR MOBILE & EDGE PRODUCT LEADERS',
+          question: 'Why move vendor NPU plugins out of the main ai-edge-litert wheel in v2.5.0?',
+          answer:
+            'Bundling Qualcomm, MediaTek, Google Tensor, Intel, NVIDIA, and Apple CoreAI compiler toolchains inside one wheel created bloated installs and dependency conflicts. Splitting them into SHA-256 verified ai-edge-litert-sdk-* packages lets teams ship only the silicon backends they actually target while keeping Environment and AOT auto-discovery automatic.',
+        },
+        {
+          lensTag: 'FOR MAC & DESKTOP WORKSTATION BUILDERS',
+          question: 'What changes for running Gemma 4 26B-A4B or Qwen4-35B-A3B on a 16-24 GB Mac vs. an RTX PC?',
+          answer:
+            'On Apple Silicon Macs, fused sliding-window attention and MoE unpack raise Gemma 4 26B-A4B Metal prefill by 39-42% (up to ~4,500 tok/s) while budget-guarded residency sets eliminate staging copies and cut 256K max RSS by 26% (-410 MB). On Windows or Linux PCs with RTX 30+ GPUs, ai-edge-litert-sdk-nvidia brings TensorRT-RTX prefill near 10K tok/s without a CUDA Toolkit install.',
+        },
+        {
+          lensTag: 'FOR HYBRID CLOUD + EDGE ARCHITECTS',
+          question: 'How does LiteRT v2.5.0 pair with Gemini 4 cloud APIs?',
+          answer:
+            'Keep privacy-sensitive triage, continuous audio encoding, and sub-50 ms drafting local on LiteRT v2.5.0 (enforcing zero CPU fallback via reject_partial_compilation and warm zero-read cache keys), then escalate deep multi-repo reasoning or live web-grounded synthesis to Gemini 4 Hydrogen or Carbon over @google/genai v3.11+.',
+        },
+      ],
+    },
+    pollux: {
+      kicker: 'PART II · β POLLUX · KERNEL FUSION, ACYCLIC DAGs & HYBRID EDGE ROUTING LENS',
+      title: 'Under the Hood of LiteRT v2.5.0: Quotient-DAG Contraction, Kronecker Kernels & Zero-Read Cache Keys',
+      subtitle:
+        'Examining why MT6993 Gemma-4 E2B audio partitions drop 58%, how budget-guarded residency sets save 410 MB on macOS, and how to pair local LiteRT with Gemini 4 cloud fallback.',
+      paragraphs: [
+        'Two compiler breakthroughs define v2.5.0 under the hood. First, <strong>acyclic partitioning</strong> (<code>--partition_strategy=acyclic</code> / <code>kLiteRtCompilerOptionsPartitionStrategyAcyclic</code>) applies topological epoch layering and quotient-DAG contraction so non-conflicting NPU subgraphs merge aggressively without ever introducing a cyclic dependency back through the host CPU graph. On MediaTek <code>MT6993</code>, that collapses the <strong>Gemma-4 E2B audio encoder</strong> from <code>36</code> fragmented partitions down to <code>15</code>, slashing standalone latency by <strong>41.5%</strong> (<code>48.43 ms</code> to <code>28.32 ms</code>). Second, <strong>Compiler Plugin v2</strong> (<code>Plugin API 1.1.0</code>, <code>Context 1.9.0</code>) exposes <code>get_num_op_subgraph_refs</code> and <code>get_op_subgraph_ref</code> so NPU backends can compile multi-subgraph control flow (<code>WHILE</code>, <code>IF</code>, <code>CALL_ONCE</code>) and region ops (<code>STABLEHLO_REDUCE</code>, <code>REDUCE_WINDOW</code>, <code>SCATTER</code>, <code>SORT</code>) natively—while <code>reject_partial_compilation</code> fails the build loudly if any op stays stranded on CPU.',
+        'On Apple and desktop GPUs, v2.5.0 pairs kernel fusion with strict memory discipline. Fused sliding-window attention and MoE unpack/reduction kernels boost <strong>Gemma 4 26B-A4B</strong> Metal prefill <strong>~39-42%</strong> (to <code>~4,500 tok/s</code>) and trim cold init <strong>~18%</strong>, while Metal 4 MPP Flash-Attention lands on Apple10+ GPUs and chunked WebGPU prefill accelerates 32K (<code>+35%</code>) and 64K (<code>+83%</code>). Fused Kronecker rotation kernels using Metal <code>simdgroup_matrix</code> / NAX fast paths accelerate rotated <code>Qwen4-35B-A3B</code> decode on M5 Max by <strong>+48%</strong> (<code>54.7</code> to <code>81.2 tok/s</code>). Equally important on <code>16-24 GB</code> MacBooks, budget-guarded Metal residency sets plus eliminating shared-buffer and weight-cache staging copies cut 256K max RSS by <strong>26%</strong> (<strong>-410 MB</strong>) and cold-build peak RAM by <strong>34%</strong>.',
+        'Rounding out production reliability, LiteRT v2.5.0 introduces <strong>Zero-Read NPU Compilation Cache Keys</strong> that hash file identity metadata rather than scanning every FlatBuffer byte on warm hits—removing roughly <strong>1.0x model-size peak memory overhead</strong> during startup. Applications needing custom GPU operators can now register them via <code>litert::ml_drift::MlDriftCustomOpRegistry</code> without forking LiteRT, Samsung Xclipse GPUs receive periodic OpenCL queue flushes to stop dropped kernels on large LLM graphs, and hybrid systems can pair local LiteRT v2.5.0 execution cleanly with <code>@google/genai</code> v3.11+ cloud escalation.',
+      ],
+      builderRules: [
+        {
+          label: '01 · Install Matching ai-edge-litert-sdk-* Packages & Target Python 3.11+',
+          detail:
+            'Core ai-edge-litert no longer bundles vendor NPU compilers. Explicitly add ai-edge-litert-sdk-nvidia, apple-coreai, qualcomm, mediatek, google-tensor, or intel, and upgrade Python to 3.11 or newer.',
+        },
+        {
+          label: '02 · Compile With --partition_strategy=acyclic & reject_partial_compilation',
+          detail:
+            'Merge fragmented NPU graphs cleanly without host cycles and fail builds whenever an op falls back to CPU—paired with MediaTek boost_hint [0, 100] for runtime latency tuning.',
+        },
+        {
+          label: '03 · Upgrade Pre-2.5.0 Clients & Avoid @internal Weight Setters',
+          detail:
+            'Upgrading from 2.4.0/2.4.1 restores the "xnnpack" CPU options key; strip calls to SetWeightLoader, SetWeightInMemoryMap, SetWebWeightUploader, and SetExternalWeightScopedFile on prebuilt runtimes.',
+        },
+      ],
+      codeCaption: '@GOOGLE/GENAI V3.11+ & LITERT V2.5.0 · HYBRID EDGE DISPATCH WITH CLOUD ESCALATION',
+      codeSnippet: `import { GoogleGenAI } from "@google/genai";
+
+export interface LocalLiteRtMetrics {
+  backend: "apple-coreai" | "nvidia-tensorrt-rtx" | "apple-metal" | "mediatek-npu";
+  contextTokens: number;
+  prefillTokPerSec: number;
+  partialCompilationRejected: boolean;
+}
+
+export interface HybridRouteResult {
+  executionTier: "on-device-litert-v2-5" | "gemini-cloud-fallback";
+  model: string;
+  interactionId?: string;
+  notes: string;
+}
+
+// Route latency-sensitive or private requests to local LiteRT v2.5.0; escalate deep/long-context synthesis to Gemini 4
+export async function executeHybridEdgeOrCloud(
+  prompt: string,
+  localMetrics: LocalLiteRtMetrics
+): Promise<HybridRouteResult> {
+  const canRunLocally =
+    localMetrics.partialCompilationRejected &&
+    localMetrics.contextTokens <= 256_000 &&
+    localMetrics.prefillTokPerSec >= 4_000;
+
+  if (canRunLocally) {
+    return {
+      executionTier: "on-device-litert-v2-5",
+      model: "gemma-4-26b-a4b-it",
+      notes: \`Dispatched locally on \${localMetrics.backend} at \${localMetrics.prefillTokPerSec} tok/s prefill.\`,
+    };
+  }
+
+  const ai = new GoogleGenAI({
+    apiKey: process.env.GEMINI_API_KEY,
+    apiVersion: "v1beta",
+  });
+
+  const interaction = await ai.interactions.create({
+    model: "gemini-4-hydrogen",
+    input: prompt,
+    tools: [{ type: "google_search" }],
+  });
+
+  return {
+    executionTier: "gemini-cloud-fallback",
+    model: "gemini-4-hydrogen",
+    interactionId: interaction.id,
+    notes: "Escalated beyond local edge budget to Gemini 4 Hydrogen with Google Search grounding.",
+  };
+}`,
+      workbench: {
+        title: 'LiteRT v2.5.0 Edge Runtime & Modular NPU SDK Studio [SIMULATED DEMO]',
+        subtitle:
+          'Simulate Apple CoreAI, NVIDIA TensorRT-RTX, Metal 4 / M5 Max kernels, and acyclic NPU partitioning gains.',
+        dek: 'Select one of the three verified December 17, 2026 LiteRT v2.5.0 deployment profiles below.',
+        presets: [
+          {
+            label: '1. NVIDIA TENSORRT-RTX WORKSTATION (RTX 4090 / 256K)',
+            k1: 'Install & Dispatch',
+            v1: 'pip install litert-lm ai-edge-litert-sdk-nvidia -> Backend.NPU() / --backend=npu (no CUDA Toolkit required)',
+            k2: 'Published Throughput',
+            v2: 'Qwen4-35B-A3B reaches ~10,000 tok/s prefill and 198 tok/s decode at full 256K context (up to 1M supported)',
+            k3: 'Supported Models & OS',
+            v3: 'Gemma 4 & Qwen4-35B-A3B across Linux x86_64, Windows x64, and Windows ARM64 (Python >= 3.11)',
+          },
+          {
+            label: '2. APPLE COREAI NPU & METAL 4 MAC RUNTIME',
+            k1: 'CoreAI & Metal Targets',
+            v1: 'ai-edge-litert[npu-apple-coreai] for macOS/iOS 27+ ANE (.aimodelc) + fused Metal 4 MPP on Apple Silicon',
+            k2: 'Speed & Memory Gains',
+            v2: 'Gemma 4 26B-A4B Metal prefill +39-42% (~4,500 tok/s); M5 Max decode +48%; 256K max RSS -26% (-410 MB)',
+            k3: 'Residency & Cache Safety',
+            v3: 'Budget-guarded residency sets curb 16-24 GB Mac swap thrashing; cold-build peak RAM drops 34%',
+          },
+          {
+            label: '3. MEDIATEK MT6993 ACYCLIC NPU & ZERO-READ CACHE',
+            k1: 'Acyclic Partitioning',
+            v1: '--partition_strategy=acyclic cuts Gemma-4 E2B audio encoder partitions 36 -> 15 and latency 48.43 ms -> 28.32 ms',
+            k2: 'Compiler & Runtime Guards',
+            v2: 'Plugin API 1.1.0 + reject_partial_compilation blocks silent CPU fallback; MediatekOptions adds boost_hint [0, 100]',
+            k3: 'Warm Reload Overhead',
+            v3: 'Zero-Read NPU Cache Keys hash file identity metadata, saving ~1.0x model-size peak RAM on warm hits',
+          },
+        ],
+      },
+    },
+    verdict: {
+      title: 'Argon’s Bottom Line: LiteRT v2.5.0 Turns Edge Gemma Deployment Into One Modular, Multi-Silicon Pipeline',
+      subtitle:
+        'Unifying Apple CoreAI, NVIDIA TensorRT-RTX, and acyclic mobile NPU compilation ends the split between phone and workstation inference.',
+      paragraphs: [
+        '<strong>Why December 17 matters for edge builders:</strong> Instead of maintaining separate inference stacks for RTX desktops, Apple Silicon laptops, and Android NPUs, <strong>LiteRT v2.5.0</strong> gives teams one Python 3.11+ and C++/Java/Swift substrate with SHA-256 verified vendor SDK packages, <code>+39-42%</code> faster Gemma 4 Metal prefill, <code>-410 MB</code> lower 256K Mac RSS, and <code>41.5%</code> lower MT6993 audio-encoder latency via acyclic partitioning.',
+        '<strong>Explore the companion deep dive:</strong> read our 3-part technical series starting at <code>/series/litert-v2-5/part-1-what-changed-litert-v2-5.html</code> or simulate vendor SDK packaging, acyclic partitioning, and hardware benchmarks in our Studio [SIMULATED DEMO] at <code>/labs/gemini-litert-v2-5-studio.html</code>.',
+      ],
+      sources: [
+        {
+          role: 'Official Google AI Edge GitHub Release (December 17, 2026)',
+          label: 'google-ai-edge/LiteRT v2.5.0 Release Notes',
+          author: 'Google AI Edge Team',
+          date: 'December 17, 2026',
+          url: 'https://github.com/google-ai-edge/LiteRT/releases/tag/v2.5.0',
+        },
+        {
+          role: 'Official LiteRT NVIDIA TensorRT-RTX Guide',
+          label: 'LiteRT TensorRT-RTX NPU Setup & Gemma 4 / Qwen4 Acceleration',
+          author: 'Google AI Edge Documentation',
+          date: 'December 17, 2026',
+          url: 'https://developers.google.com/edge/litert/next/nvidia',
+        },
+        {
+          role: 'Official LiteRT Custom GPU Ops Guide',
+          label: 'Registering Application-Defined Custom GPU Ops (MlDriftCustomOpRegistry)',
+          author: 'Google AI Edge',
+          date: 'December 17, 2026',
+          url: 'https://github.com/google-ai-edge/LiteRT/blob/main/ml_drift_delegate/ADDING_CUSTOM_GPU_OP.md',
+        },
+      ],
+    },
+  },
   'pulse-gemini-live-1-duplex-1-interactions': {
     id: 'pulse-gemini-live-1-duplex-1-interactions',
     slug: 'gemini-live-1-duplex-1-live-interactions',

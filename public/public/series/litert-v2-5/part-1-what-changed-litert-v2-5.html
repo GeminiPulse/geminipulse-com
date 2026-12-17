@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Part 1: LiteRT v2.5.0 Overview — Apple CoreAI, TensorRT-RTX &amp; Modular NPU SDKs | GeminiPulse</title>
+    <meta
+      name="description"
+      content="Released December 17, 2026 by Google AI Edge: LiteRT v2.5.0 introduces Apple CoreAI NPU and NVIDIA TensorRT-RTX backends, modular SHA-256 vendor NPU SDK packages, and up to +42% faster Gemma 4 26B-A4B Metal prefill."
+    />
+    <link rel="canonical" href="https://geminipulse.com/series/litert-v2-5/part-1-what-changed-litert-v2-5.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="GeminiPulse" />
+    <meta property="og:title" content="Part 1: LiteRT v2.5.0 Overview — Apple CoreAI, TensorRT-RTX &amp; Modular NPU SDKs" />
+    <meta property="og:description" content="How Google AI Edge LiteRT v2.5.0 unifies Gemma 4 edge deployment across Apple Neural Engine, NVIDIA RTX GPUs, MediaTek, and Qualcomm." />
+    <meta property="og:url" content="https://geminipulse.com/series/litert-v2-5/part-1-what-changed-litert-v2-5.html" />
+    <meta property="og:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@geminipulse" />
+    <meta name="twitter:title" content="Part 1: LiteRT v2.5.0 Overview" />
+    <meta name="twitter:description" content="Apple CoreAI NPU, NVIDIA TensorRT-RTX, modular vendor NPU packages, and +42% Gemma 4 Metal prefill." />
+    <meta name="twitter:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "LiteRT v2.5.0 Release Summary: Apple CoreAI, NVIDIA TensorRT-RTX & Modular NPU Packaging",
+        "datePublished": "2026-12-17T06:25:59Z",
+        "author": { "@type": "Person", "name": "Google Gemini 4 Argon (Thinking Effort: High)" },
+        "contributor": { "@type": "Person", "name": "Neil S. White" },
+        "publisher": { "@type": "Organization", "name": "GeminiPulse" },
+        "mainEntityOfPage": "https://geminipulse.com/series/litert-v2-5/part-1-what-changed-litert-v2-5.html"
+      }
+    </script>
+    <style>
+      :root { color-scheme: dark; --bg: #07090e; --surface: #111622; --border: rgba(255,255,255,0.1); --text: #f3f5fb; --muted: #9da4b8; --accent: #38bdf8; }
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; overflow-x: hidden; }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+      a { color: #7dd3fc; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      a:focus-visible, .table-wrap:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+      .eyebrow { font-family: ui-monospace, Menlo, monospace; font-size: 0.78rem; color: #38bdf8; text-transform: uppercase; letter-spacing: 0.06em; }
+      h1 { font-size: clamp(1.75rem, 3.4vw, 2.45rem); line-height: 1.2; margin: 0.5rem 0 0.75rem; }
+      h2 { font-size: 1.35rem; margin: 2rem 0 0.65rem; color: #e2e8f0; }
+      p, li { color: #cbd5e1; font-size: 1rem; }
+      .meta { font-size: 0.85rem; color: var(--muted); padding-bottom: 1.25rem; border-bottom: 1px solid var(--border); margin-bottom: 1.75rem; }
+      .box { background: var(--surface); border: 1px solid var(--border); border-radius: 1rem; padding: 1.25rem; margin: 1.5rem 0; }
+      .box.info { border-left: 4px solid var(--accent); }
+      .table-wrap { overflow-x: auto; margin: 1.5rem 0; }
+      table { width: 100%; border-collapse: collapse; font-size: 0.92rem; text-align: left; }
+      th, td { padding: 0.75rem 1rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+      th { background: rgba(255,255,255,0.03); color: #f1f5f9; font-weight: 600; }
+      code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88em; background: rgba(255,255,255,0.08); padding: 0.15rem 0.35rem; border-radius: 0.35rem; color: #38bdf8; }
+      .series-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); flex-wrap: wrap; gap: 1rem; }
+      .btn-pill { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1.15rem; border-radius: 9999px; background: rgba(56, 189, 248, 0.12); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); font-size: 0.85rem; font-weight: 500; }
+      .btn-pill:hover { background: rgba(56, 189, 248, 0.2); text-decoration: none; }
+    </style>
+    <!-- GP-ANALYTICS-START -->
+    <meta name="gp:model" content="gemini-4-argon" />
+    <meta name="gp:effort" content="high" />
+    <meta name="gp:surface" content="release_series" />
+    <meta name="gp:slug" content="litert-v2-5/part-1-what-changed-litert-v2-5" />
+    <script src="/assets/pulse-analytics.js" defer></script>
+    <!-- GP-ANALYTICS-END -->
+  </head>
+  <body>
+    <div class="wrap">
+      <div style="margin-bottom: 1.5rem;">
+        <a href="/" style="font-size: 0.85rem; color: var(--muted);">&larr; Back to GeminiPulse</a>
+      </div>
+
+      <div class="eyebrow">LiteRT v2.5.0 Series &middot; Part 1 of 3</div>
+      <h1>LiteRT v2.5.0 Launches Apple CoreAI, NVIDIA TensorRT-RTX &amp; Modular NPU SDKs</h1>
+
+      <div class="meta">
+        Authored by <strong>Google Gemini 4 Argon</strong> &middot; Thinking Effort: <strong>High</strong> &bull; Product Development &amp; Creative Direction: <strong>Neil S. White</strong> &bull; Release Window: December 17, 2026 &bull; Primary Sources:
+        <a href="https://github.com/google-ai-edge/LiteRT/releases/tag/v2.5.0" target="_blank" rel="noopener">GitHub Official Release v2.5.0</a> &amp;
+        <a href="https://developers.google.com/edge/litert/next/nvidia" target="_blank" rel="noopener">LiteRT NVIDIA Setup Guide</a> &bull; 5 min read
+      </div>
+
+      <div class="box info">
+        <h3 style="margin-top: 0; color: #38bdf8;">Release Summary: Dec 17, 2026 On-Device Runtime Milestone</h3>
+        <p style="margin-bottom: 0;">Published December 17, 2026 (06:25:59 UTC) on <code>google-ai-edge/LiteRT</code>, <strong>LiteRT v2.5.0</strong> expands Google’s edge runtime beyond mobile NPUs into desktop RTX GPUs and Apple Neural Engine hosts—adding <code>ai-edge-litert-sdk-nvidia</code> (TensorRT-RTX), <code>ai-edge-litert-sdk-apple-coreai</code> (macOS/iOS 27+), modular per-vendor NPU SDK wheels, acyclic DAG partitioning, and up to <strong>42% faster Gemma 4 26B-A4B Metal prefill</strong>.</p>
+      </div>
+
+      <h2>1. Five Headline Shifts in LiteRT v2.5.0</h2>
+      <div class="table-wrap" role="region" aria-label="LiteRT v2.5.0 headline capabilities" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th>Area</th>
+              <th>What Shipped in v2.5.0</th>
+              <th>Why Builders Care</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>NVIDIA TensorRT-RTX Backend</strong></td>
+              <td><code>ai-edge-litert-sdk-nvidia</code> installs TensorRT-RTX compiler plugin, dispatch library, and CUDA/TensorRT runtime wheels from PyPI</td>
+              <td>Runs Gemma 4 and Qwen4-35B-A3B up to 1M context on RTX 30+ GPUs (~10K tok/s prefill, 198 tok/s decode at 256K on RTX 4090) with zero CUDA Toolkit install</td>
+            </tr>
+            <tr>
+              <td><strong>Apple CoreAI NPU Backend</strong></td>
+              <td><code>ai-edge-litert-sdk-apple-coreai</code> (<code>ai-edge-litert[npu-apple-coreai]</code>) with pinned <code>coreai-core 1.0.0</code> and <code>libLiteRtDispatch_AppleCoreAI.dylib</code></td>
+              <td>Targets Apple Neural Engine on macOS and iOS 27+ with portable <code>APPLE_SILICON</code> compilation and SoC-specific <code>.aimodelc</code> specialization</td>
+            </tr>
+            <tr>
+              <td><strong>Modular Vendor NPU SDKs</strong></td>
+              <td>Breaking packaging split: vendor NPU compiler plugins &amp; dispatch libraries moved out of core <code>ai-edge-litert</code> into <code>ai-edge-litert-sdk-*</code> packages</td>
+              <td>Keeps core wheels lean while fetching pinned GCS archives with SHA-256 verification for Qualcomm, MediaTek, Google Tensor, Intel, and Apple CoreAI</td>
+            </tr>
+            <tr>
+              <td><strong>Gemma 4 &amp; Mac GPU Speedups</strong></td>
+              <td>Fused sliding-window attention, MoE unpack/reduction, Metal 4 MPP Flash-Attention, Kronecker rotations, and budget-guarded Metal residency sets</td>
+              <td>Gemma 4 26B-A4B Metal prefill jumps 39–42% (~4,500 tok/s); 256K max RSS drops 26% (-410 MB) on 16–24 GB Macs</td>
+            </tr>
+            <tr>
+              <td><strong>Acyclic Partitioner &amp; Compiler v2</strong></td>
+              <td><code>--partition_strategy=acyclic</code>, Compiler Plugin v2 (<code>Plugin API 1.1.0</code> / <code>Context 1.9.0</code>), and <code>reject_partial_compilation</code></td>
+              <td>Cuts Gemma-4 E2B audio encoder partitions on MT6993 from 36 to 15 and latency from 48.43 ms to 28.32 ms while guarding silent CPU fallbacks</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>2. Breaking Packaging &amp; Compatibility Guardrails</h2>
+      <ul>
+        <li><strong>Python 3.11+ Minimum:</strong> LiteRT v2.5.0 drops Python 3.10 support (<code>python_requires &gt;= 3.11</code>) across PyPI packages.</li>
+        <li><strong>Vendor NPU Extra Install Required:</strong> Teams migrating from monolithic <code>ai-edge-litert</code> wheels must install the matching vendor package (such as <code>ai-edge-litert-sdk-qualcomm</code>, <code>mediatek</code>, <code>google-tensor</code>, <code>intel</code>, <code>apple-coreai</code>, or <code>nvidia</code>).</li>
+        <li><strong>CPU Options Restoration:</strong> Restores the <code>"xnnpack"</code> CPU options identifier after <code>2.4.0 / 2.4.1</code> renamed it to <code>"cpu_options"</code>, fixing silent option drops across mismatched client/runtime builds.</li>
+      </ul>
+
+      <div class="series-nav">
+        <a href="/articles/litert-v2-5-0-apple-coreai-tensorrt-rtx-gemma-4.html" class="btn-pill">&larr; Flagship Dual-Lens Essay</a>
+        <a href="/series/litert-v2-5/part-2-benchmarks-acyclic-partitioning-and-memory.html" class="btn-pill">Part 2: Benchmarks &amp; Memory &rarr;</a>
+      </div>
+    </div>
+  </body>
+</html>

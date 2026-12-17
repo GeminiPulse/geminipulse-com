@@ -20,6 +20,22 @@
   </entry>
 
   <entry>
+    <title>Monolithic On-Device Wheels Break the Moment Frontier Gemma Models Span Phones, Macs &amp; Desktop GPUs. Google AI Edge Ships LiteRT v2.5.0 With Apple CoreAI, NVIDIA TensorRT-RTX, Acyclic Partitioning &amp; +42% Gemma 4 Metal Prefill. (Flagship Gemini Essay)</title>
+    <link href="https://geminipulse.com/articles/litert-v2-5-0-apple-coreai-tensorrt-rtx-gemma-4.html" />
+    <id>https://geminipulse.com/articles/litert-v2-5-0-apple-coreai-tensorrt-rtx-gemma-4.html</id>
+    <updated>2026-12-17T06:25:59.000Z</updated>
+    <summary>On December 17, 2026, Google AI Edge released LiteRT v2.5.0, breaking vendor NPU compilers out of the core wheel into SHA-256 verified modular SDKs while unlocking Apple CoreAI, NVIDIA TensorRT-RTX, and major Gemma 4 Metal speedups.</summary>
+  </entry>
+
+  <entry>
+    <title>Google Releases ADK for Python v2.17.0: ClassifierNode on gemini-decision-2, Live Context Updates, Full App MCP Export &amp; A2A FileUriPolicy. (Flagship Gemini Essay)</title>
+    <link href="https://geminipulse.com/articles/adk-python-v2-17-0-decisions-live-mcp.html" />
+    <id>https://geminipulse.com/articles/adk-python-v2-17-0-decisions-live-mcp.html</id>
+    <updated>2026-12-17T00:11:34.000Z</updated>
+    <summary>google/adk-python v2.17.0 defaults ClassifierNode and GeminiDecisionsClassifier to gemini-decision-2 with Vertex AI IAM/ADC auth, pushes live system-instruction and tool updates to active Gemini Live sessions without reconnecting (RunConfig.enable_live_context_updates), exports full Apps via to_mcp_server, cuts late-turn multi-agent overhead 9–16%, and hardens A2A FileUriPolicy, OAuth2 state, sandbox bindings, and ModelArmorPlugin SSE buffering.</summary>
+  </entry>
+
+  <entry>
     <title>Turn-Based Voice Agents Still Feel Like Walkie-Talkies Whenever Two Minds Think Out Loud Together. Google DeepMind Introduces Gemini Live 1 GA, Full-Duplex Gemini Live Duplex 1 &amp; the Live Interactions WebRTC API. (Flagship Gemini Essay)</title>
     <link href="https://geminipulse.com/articles/gemini-live-1-duplex-1-live-interactions.html" />
     <id>https://geminipulse.com/articles/gemini-live-1-duplex-1-live-interactions.html</id>
@@ -57,22 +73,6 @@
     <id>https://geminipulse.com/articles/workspace-gemini-agent-business-plans.html</id>
     <updated>2026-12-16T17:36:05.000Z</updated>
     <summary>Published December 16, 2026 (17:36 UTC) on Google Workspace Updates: rolls Gemini for business and its cross-app continuous Gemini agent into Workspace Business Standard and Plus (Gmail, Docs, Drive, Calendar, Chat 1:1 DMs, Workspace Studio) plus web/mobile in Business Starter—with preserved classic chats/Gems and PAYG/3P models OFF by default.</summary>
-  </entry>
-
-  <entry>
-    <title>Google Cloud Enables Antigravity /swarm &amp; Orchestrator for Enterprise Teams (~24% Less Quota, ~19% Faster). (Flagship Gemini Essay)</title>
-    <link href="https://geminipulse.com/articles/cloud-antigravity-swarm-orchestrator-teams.html" />
-    <id>https://geminipulse.com/articles/cloud-antigravity-swarm-orchestrator-teams.html</id>
-    <updated>2026-12-16T17:00:00.000Z</updated>
-    <summary>Published December 16, 2026 (17:00 UTC) on Google Cloud Blog: brings /swarm parallel worktree agents (with /swarm board Alt+S and /teamwork admin governance) and Gemini Orchestrator (Carbon planner + Hydrogen executor delivering ~24% lower quota and ~19% faster completion) live to Google Cloud teams alongside Gemini 4 Neon.</summary>
-  </entry>
-
-  <entry>
-    <title>Google Cloud Publishes ADK Production Guardrails Matrix &amp; 5-Transport Oracle ADK/A2A/MCP/A2UI Blueprint. (Flagship Gemini Essay)</title>
-    <link href="https://geminipulse.com/articles/cloud-adk-runtime-controls-oracle-mcp.html" />
-    <id>https://geminipulse.com/articles/cloud-adk-runtime-controls-oracle-mcp.html</id>
-    <updated>2026-12-16T17:00:00.000Z</updated>
-    <summary>Published December 16, 2026 (17:00 UTC) across two Google Cloud Blog engineering posts: maps deterministic ADK runtime controls (loop circuit breakers, session token caps, ContextCacheConfig + EventsCompactionConfig, ReflectAndRetryToolPlugin) and pairs one ADK coordinator with Model Armor, four A2A/MCP/A2UI subagents, and five swappable Oracle Database MCP transports.</summary>
   </entry>
 
   <entry>

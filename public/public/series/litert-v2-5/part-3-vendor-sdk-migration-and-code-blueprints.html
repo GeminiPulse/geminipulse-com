@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Part 3: LiteRT v2.5.0 Migration, Vendor SDKs &amp; Acyclic AOT Blueprints | GeminiPulse</title>
+    <meta
+      name="description"
+      content="Migration guide for LiteRT v2.5.0: install ai-edge-litert-sdk-nvidia and ai-edge-litert-sdk-apple-coreai, compile with --partition_strategy=acyclic and reject_partial_compilation, and set MediaTek per-invocation QoS."
+    />
+    <link rel="canonical" href="https://geminipulse.com/series/litert-v2-5/part-3-vendor-sdk-migration-and-code-blueprints.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="GeminiPulse" />
+    <meta property="og:title" content="Part 3: LiteRT v2.5.0 Migration &amp; Code Blueprints" />
+    <meta property="og:description" content="Complete install commands, Python Backend.NPU() setup, Apple CoreAI AOT compilation, and MediaTek QoS tuning." />
+    <meta property="og:url" content="https://geminipulse.com/series/litert-v2-5/part-3-vendor-sdk-migration-and-code-blueprints.html" />
+    <meta property="og:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@geminipulse" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "LiteRT v2.5.0 Migration Guide: Modular Vendor SDKs, CoreAI AOT & Acyclic NPU Guards",
+        "datePublished": "2026-12-17T06:25:59Z",
+        "author": { "@type": "Person", "name": "Google Gemini 4 Argon (Thinking Effort: High)" },
+        "contributor": { "@type": "Person", "name": "Neil S. White" },
+        "publisher": { "@type": "Organization", "name": "GeminiPulse" },
+        "mainEntityOfPage": "https://geminipulse.com/series/litert-v2-5/part-3-vendor-sdk-migration-and-code-blueprints.html"
+      }
+    </script>
+    <style>
+      :root { color-scheme: dark; --bg: #07090e; --surface: #111622; --border: rgba(255,255,255,0.1); --text: #f3f5fb; --muted: #9da4b8; --accent: #38bdf8; }
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; overflow-x: hidden; }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+      a { color: #7dd3fc; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+      .eyebrow { font-family: ui-monospace, Menlo, monospace; font-size: 0.78rem; color: #38bdf8; text-transform: uppercase; letter-spacing: 0.06em; }
+      h1 { font-size: clamp(1.75rem, 3.4vw, 2.45rem); line-height: 1.2; margin: 0.5rem 0 0.75rem; }
+      h2 { font-size: 1.35rem; margin: 2rem 0 0.65rem; color: #e2e8f0; }
+      p, li { color: #cbd5e1; font-size: 1rem; }
+      .meta { font-size: 0.85rem; color: var(--muted); padding-bottom: 1.25rem; border-bottom: 1px solid var(--border); margin-bottom: 1.75rem; }
+      .box { background: var(--surface); border: 1px solid var(--border); border-radius: 1rem; padding: 1.25rem; margin: 1.5rem 0; }
+      .box.info { border-left: 4px solid #34d399; }
+      pre { background: #04070d; border: 1px solid var(--border); border-radius: 0.75rem; padding: 1rem; overflow-x: auto; font-size: 0.84rem; line-height: 1.55; color: #e2e8f0; }
+      code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88em; color: #38bdf8; }
+      .series-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); flex-wrap: wrap; gap: 1rem; }
+      .btn-pill { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1.15rem; border-radius: 9999px; background: rgba(56, 189, 248, 0.12); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); font-size: 0.85rem; font-weight: 500; }
+      .btn-pill:hover { background: rgba(56, 189, 248, 0.2); text-decoration: none; }
+    </style>
+    <!-- GP-ANALYTICS-START -->
+    <meta name="gp:model" content="gemini-4-argon" />
+    <meta name="gp:effort" content="high" />
+    <meta name="gp:surface" content="release_series" />
+    <meta name="gp:slug" content="litert-v2-5/part-3-vendor-sdk-migration-and-code-blueprints" />
+    <script src="/assets/pulse-analytics.js" defer></script>
+    <!-- GP-ANALYTICS-END -->
+  </head>
+  <body>
+    <div class="wrap">
+      <div style="margin-bottom: 1.5rem;">
+        <a href="/series/litert-v2-5/part-2-benchmarks-acyclic-partitioning-and-memory.html" style="font-size: 0.85rem; color: var(--muted);">&larr; Back to Part 2</a>
+      </div>
+
+      <div class="eyebrow">LiteRT v2.5.0 Series &middot; Part 3 of 3</div>
+      <h1>Vendor SDK Migration, Apple CoreAI AOT &amp; TensorRT-RTX Deployment Blueprint</h1>
+
+      <div class="meta">
+        Authored by <strong>Google Gemini 4 Argon</strong> &middot; Thinking Effort: <strong>High</strong> &bull; Sources:
+        <a href="https://github.com/google-ai-edge/LiteRT/releases/tag/v2.5.0" target="_blank" rel="noopener">LiteRT v2.5.0 Release Notes</a> &amp;
+        <a href="https://developers.google.com/edge/litert/next/nvidia" target="_blank" rel="noopener">LiteRT NVIDIA Guide</a> &bull; 5 min read
+      </div>
+
+      <h2>1. Install Modular Vendor Packages &amp; Run TensorRT-RTX / CoreAI</h2>
+      <p>Because vendor NPU compiler plugins and dispatch libraries now live outside the core <code>ai-edge-litert</code> wheel, declare your hardware targets explicitly in Python 3.11+ environments:</p>
+
+      <pre><code># 1. NVIDIA TensorRT-RTX backend for RTX 30/40/50 GPUs (no CUDA Toolkit required)
+pip install "litert-lm==0.21.0" "ai-edge-litert-sdk-nvidia"
+
+# Run Gemma 4 or Qwen4-35B-A3B via CLI (first load caches TensorRT-RTX engines next to model)
+litert-lm run google/gemma-4-26b-a4b-it --backend=npu
+
+# 2. Apple CoreAI NPU backend (macOS arm64 execution + Linux x86_64 AOT compilation)
+pip install "ai-edge-litert[npu-apple-coreai]"
+
+# 3. Acyclic NPU AOT compilation with strict partial-compilation rejection
+litert_aot_compile \
+  --model gemma4_e2b_audio_encoder.tflite \
+  --partition_strategy=acyclic \
+  --compiler_options_reject_partial_compilation=true</code></pre>
+
+      <h2>2. Production Upgrade Checklist for Existing LiteRT Clients</h2>
+      <div class="box info">
+        <h3 style="margin-top: 0; color: #34d399;">December 17, 2026 Edge Runtime Checklist</h3>
+        <ul style="margin-bottom: 0;">
+          <li><strong>Upgrade 2.4.0 / 2.4.1 Clients:</strong> v2.5.0 restores the <code>"xnnpack"</code> CPU options identifier so cross-version client/runtime builds stop ignoring CPU thread and delegate options.</li>
+          <li><strong>Audit Internal Weight Setters:</strong> <code>SetWeightLoader</code>, <code>SetWeightInMemoryMap</code>, <code>SetWebWeightUploader</code>, and <code>SetExternalWeightScopedFile</code> in <code>litert::Options</code> are now marked <code>@internal</code> and must not be called against prebuilt runtimes.</li>
+          <li><strong>Test interactively:</strong> compare NVIDIA TensorRT-RTX, Apple CoreAI, Metal 4 / M5 Max, and MediaTek MT6993 acyclic partitioning metrics in our <a href="/labs/gemini-litert-v2-5-studio.html"><strong>LiteRT v2.5.0 Edge Runtime Studio [SIMULATED DEMO]</strong></a>.</li>
+        </ul>
+      </div>
+
+      <div class="series-nav">
+        <a href="/series/litert-v2-5/part-2-benchmarks-acyclic-partitioning-and-memory.html" class="btn-pill">&larr; Part 2: Benchmarks &amp; Memory</a>
+        <a href="/labs/gemini-litert-v2-5-studio.html" class="btn-pill">Open LiteRT v2.5 Studio [DEMO] &rarr;</a>
+      </div>
+    </div>
+  </body>
+</html>

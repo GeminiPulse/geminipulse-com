@@ -24,6 +24,70 @@ export const PULSE_INTELLIGENCE_FEED = [
     labLabel: 'Neon Studio [DEMO] →',
   },
   {
+    id: 'pulse-litert-v2-5-0-coreai-tensorrt-rtx-gemma-4',
+    title: 'Google AI Edge Releases LiteRT v2.5.0: Apple CoreAI & NVIDIA TensorRT-RTX Backends, Modular NPU SDKs & +42% Gemma 4 Metal Prefill',
+    tldr: 'Released December 17, 2026 (06:25 UTC) on google-ai-edge/LiteRT: adds Apple CoreAI NPU (macOS/iOS 27+) and NVIDIA TensorRT-RTX (~10K tok/s prefill, 198 tok/s decode at 256K on RTX 4090) vendor SDK packages, boosts Gemma 4 26B-A4B Metal prefill 39–42% (~4,500 tok/s) with -26% (-410 MB) Mac 256K RSS, and cuts MT6993 Gemma-4 E2B audio encoder latency 48.43 ms to 28.32 ms via acyclic partitioning.',
+    summary:
+      'Published December 17, 2026 (06:25:59 UTC) on GitHub (google-ai-edge/LiteRT/releases/tag/v2.5.0): delivers a major architectural expansion for local Gemma 4 and edge LLM execution. Introduces ai-edge-litert-sdk-nvidia for NVIDIA TensorRT-RTX GPUs (RTX 30+, supporting Gemma 4 and Qwen4-35B-A3B up to 1M tokens without a CUDA Toolkit install, hitting ~10K tok/s prefill and 198 tok/s decode at 256K on RTX 4090) and ai-edge-litert-sdk-apple-coreai for the new Apple CoreAI NPU backend (macOS/iOS 27+ with portable APPLE_SILICON and .aimodelc SoC specialization). Splits vendor NPU compiler plugins and dispatch libraries out of core ai-edge-litert into SHA-256 verified modular ai-edge-litert-sdk-* wheels (qualcomm, mediatek, google-tensor, intel, apple-coreai) and drops Python 3.10 (requiring 3.11+). On GPU and memory, fused sliding-window attention and MoE unpack lift Gemma 4 26B-A4B Metal prefill 39–42% (~4,500 tok/s, -18% cold init), Apple WebGPU chunked prefill rises +35% at 32K and +83% at 64K, M5 Max Kronecker decode climbs +48% (54.7 to 81.2 tok/s), budget-guarded Metal residency sets cut 256K max RSS 26% (-410 MB) and cold-build peak RAM 34%, and MlDriftCustomOpRegistry unlocks app-defined custom GPU ops. Adds --partition_strategy=acyclic (cutting Gemma-4 E2B audio encoder partitions on MediaTek MT6993 from 36 to 15 and latency from 48.43 ms to 28.32 ms), Compiler Plugin v2 (Plugin API 1.1.0), reject_partial_compilation, MediaTek per-invocation boost_hint [0, 100], Zero-Read NPU Cache Keys saving ~1.0x model-size peak RAM on warm hits, and restores the "xnnpack" CPU options key.',
+    category: 'On-Device Edge & LiteRT',
+    tag: 'LiteRT v2.5.0',
+    modelBadge: 'LiteRT v2.5.0',
+    impactScore: '9.8 / 10',
+    date: '2026-12-17T06:25:59Z',
+    sourceLabel: 'GitHub Official Release: google-ai-edge/LiteRT v2.5.0 (Dec 17, 2026)',
+    sourceUrl: 'https://github.com/google-ai-edge/LiteRT/releases/tag/v2.5.0',
+    groundedBy: 'Official Google AI Edge GitHub Release v2.5.0 & developers.google.com/edge/litert/next/nvidia (2026-12-17T06:25:59Z)',
+    seriesUrl: '/series/litert-v2-5/part-1-what-changed-litert-v2-5.html',
+    seriesLabel: '3-Part Series →',
+    labUrl: '/labs/gemini-litert-v2-5-studio.html',
+    labLabel: 'LiteRT v2.5 Studio [DEMO] →',
+  },
+  {
+    id: 'pulse-adk-python-v2-17-0-decisions-live-mcp',
+    title: 'Google Releases ADK for Python v2.17.0: ClassifierNode on gemini-decision-2, Live Context Updates, Full App MCP Export & A2A FileUriPolicy',
+    tldr: 'Released December 17, 2026 (00:11 UTC): google/adk-python v2.17.0 defaults ClassifierNode and GeminiDecisionsClassifier to gemini-decision-2 with Vertex AI IAM/ADC auth, pushes live system-instruction and tool updates to active Gemini Live sessions without reconnecting (RunConfig.enable_live_context_updates), exports full Apps via to_mcp_server, cuts late-turn multi-agent overhead 9–16%, and hardens A2A FileUriPolicy, OAuth2 state, sandbox bindings, and ModelArmorPlugin SSE buffering.',
+    summary:
+      'Published December 17, 2026 (00:11:34 UTC) on GitHub (google/adk-python/releases/tag/v2.17.0): delivers major routing, MCP, Live API, and security upgrades. Expands ClassifierNode to batch dynamic multi-question routing in one call and adds Vertex AI Decisions API support (vertexai=True) to GeminiDecisionsClassifier while defaulting both backends to gemini-decision-2. Adds full ADK App export to to_mcp_server and include_output_schema (16,384-char cap) on McpTool and McpToolset. Enables RunConfig.enable_live_context_updates (on by default) to rebuild and push updated system instructions and tools into active Gemini Live sessions when state changes or a turn ends without dropping the socket. Adds get_authenticated_url and get_signed_url in FsspecArtifactService (requiring gcsfs >= 2026.12.0), BaseEnvironment.release(), successive-halving sweeps in GridSearchAgentOptimizer, OpenAI SDK 3.x compatibility, and 9–16% lower late-turn multi-agent overhead. Ships four security hardenings: A2A FileUriPolicy denying caller-chosen file URIs by default (including FunctionResponse.parts), OAuth2 oauth2.state CSRF validation on LlmAgent resume, in-process sandbox bindings in AgentEngineSandboxCodeExecutor instead of session.state["sandbox_name"], and SSE delta buffering in ModelArmorPlugin until output screening finishes.',
+    category: 'Gemini Developer CLIs & SDKs',
+    tag: 'ADK Python v2.17.0',
+    modelBadge: 'ADK Python v2.17.0',
+    impactScore: '9.5 / 10',
+    date: '2026-12-17T00:11:34Z',
+    sourceLabel: 'GitHub Official Release: google/adk-python v2.17.0 (Dec 17, 2026)',
+    sourceUrl: 'https://github.com/google/adk-python/releases/tag/v2.17.0',
+    groundedBy: 'Official Google GitHub Release: google/adk-python v2.17.0 (2026-12-17T00:11:34Z)',
+  },
+  {
+    id: 'pulse-genai-sdks-v3-11-1-v1-84-0-v2-11-0',
+    title: 'Google Ships 4-Language GenAI SDK Parity Wave (js/python-genai v3.11.1, go-genai v1.84.0, java-genai v2.11.0)',
+    tldr: 'Released December 16, 2026 (23:25–23:30 UTC): @google/genai v3.11.1 and google-genai v3.11.1 prune unused Live Interactions fields, while go-genai v1.84.0 and java-genai v2.11.0 reach feature parity with Interactions "auto" video processing mode and multiSpeakerVoiceConfig in Live API speechConfig.',
+    summary:
+      'Published December 16, 2026 between 23:25:48 UTC and 23:30:19 UTC across all four official Google GenAI SDK repositories: (1) googleapis/js-genai v3.11.1 (23:26:49Z) and googleapis/python-genai v3.11.1 (23:25:51Z) follow v3.11.0 by removing unused Live Interactions generated fields and refreshing the Python discovery document; and (2) googleapis/go-genai v1.84.0 (23:25:48Z) and googleapis/java-genai v2.11.0 (23:30:19Z) expose the "auto" video processing mode in Interactions API SDKs, allow multiSpeakerVoiceConfig inside Live API speechConfig, and update the Java README to lead directly with the Interactions API.',
+    category: 'Gemini Developer CLIs & SDKs',
+    tag: 'GenAI SDK Parity Wave',
+    modelBadge: 'GenAI SDK v3.11.1',
+    impactScore: '8.9 / 10',
+    date: '2026-12-16T23:30:19Z',
+    sourceLabel: 'GitHub Official Releases: js/python-genai v3.11.1, go-genai v1.84.0, java-genai v2.11.0',
+    sourceUrl: 'https://github.com/googleapis/js-genai/releases/tag/v3.11.1',
+    groundedBy: 'Official Google GitHub Releases (2026-12-16T23:25:48Z–23:30:19Z)',
+  },
+  {
+    id: 'pulse-enterprise-semantic-dry-run-gateway-0-1-3',
+    title: 'Gemini Enterprise Agent Platform Adds Single-Policy Semantic Governance Dry Run & Agent Gateway 0.1.3-preview Security Updates',
+    tldr: 'Published December 16, 2026 on Google Cloud Release Notes: lets admins set dryRun: true on an individual semantic governance policy (logging sgpDryRunPolicyEvaluation: true + enforcingVerdict off the request path without relaxing other guardrails) and patches 14 glibc/Go CVEs in Agent Gateway for cross-cloud 0.1.3-preview.',
+    summary:
+      'Published December 16, 2026 on docs.cloud.google.com/gemini-enterprise-agent-platform/docs/release-notes: introduces per-policy dry-run tuning for Semantic Governance Policies alongside Agent Gateway for cross-cloud 0.1.3-preview security patches. Setting dryRun: true on a single policy resource (via Google Cloud console or REST API) evaluates and logs sgpDryRunPolicyEvaluation: true alongside the actual enforcingVerdict while keeping every other policy actively enforced—avoiding the all-or-nothing drop of engine-wide sgpEnforcementMode: DRY_RUN. Dry-run evaluations run sampled off the request path on a bounded worker pool (one billed judge call per matching tool-calling response). In parallel, Agent Gateway for cross-cloud 0.1.3-preview (Limited Preview) resolves 8 glibc OS CVEs (fixed in 2.41-12+deb13u6, including High CVSS 7.8 CVE-2026-136270 and 7.0 CVE-2026-84243) and 6 Go stdlib 1.27.5 CVEs.',
+    category: 'Google Cloud & Enterprise',
+    tag: 'Semantic Policy Dry Run',
+    modelBadge: 'Enterprise Governance',
+    impactScore: '9.0 / 10',
+    date: '2026-12-16T23:00:00Z',
+    sourceLabel: 'Google Cloud Release Notes: Gemini Enterprise & Agent Platform (Dec 16, 2026)',
+    sourceUrl: 'https://docs.cloud.google.com/gemini-enterprise-agent-platform/docs/release-notes',
+    groundedBy: 'Official Google Cloud Gemini Enterprise & Agent Platform Release Notes (Dec 16, 2026)',
+  },
+  {
     id: 'pulse-gemini-live-1-duplex-1-interactions',
     title: 'Google DeepMind Launches Gemini Live 1 GA, Full-Duplex Gemini Live Duplex 1 & Live Interactions WebRTC API',
     tldr: 'Published December 16, 2026 (20:00 UTC) across Official Google Blog & Gemini API Changelog: Gemini Live Duplex 1 debuts at #1 on the Artificial Analysis Speech-to-Speech Index (88.4% Full-Duplex-Bench v1.5) seeing, listening, and speaking simultaneously ($0.09/min audio, $0.105/min AV), while Gemini Live 1 reaches GA across 70+ languages and 2,000+ voices (88.0% Tau-Bench 3.0 Voice) on WebRTC and BidiGenerateContent.',
@@ -4930,6 +4994,53 @@ export const GEMINI_MODEL_MATRIX = [
 
 export const STUDIO_LAB_BLUEPRINTS = [
   {
+    id: 'lab-gemini-litert-v2-5-studio',
+    title: 'LiteRT v2.5.0 Edge Runtime & Modular NPU SDK Studio [SIMULATED DEMO]',
+    badge: 'Dec 17, 2026',
+    model: 'gemma-4-26b-a4b-it',
+    href: '/labs/gemini-litert-v2-5-studio.html',
+    description:
+      'Interactive workbench modeling Google AI Edge LiteRT v2.5.0 (Dec 17, 2026): inspect modular SHA-256 vendor NPU SDKs (Apple CoreAI, NVIDIA TensorRT-RTX, MediaTek, Qualcomm), simulate acyclic DAG partitioning vs. greedy splits, and compare Gemma 4 Metal prefill (+39-42%) and Mac 256K RSS (-26%) benchmarks.',
+    prompt:
+      'Configure LiteRT v2.5.0 modular vendor backends (ai-edge-litert-sdk-nvidia or apple-coreai), compile with --partition_strategy=acyclic and reject_partial_compilation, and pair edge Gemma 4 fallback with @google/genai cloud routing.',
+    tsCode: `import { GoogleGenAI } from "@google/genai";
+
+// Hybrid Edge + Cloud router: run local LiteRT v2.5.0 when latency/privacy fits, escalate complex tasks to Gemini 4
+const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY, apiVersion: "v1beta" });
+
+export async function routeEdgeOrCloud(prompt: string, localPrefillTokPerSec: number) {
+  if (localPrefillTokPerSec >= 4000 && prompt.length < 16000) {
+    return {
+      runtime: "litert-v2.5.0-local",
+      backend: "apple-coreai-or-metal-mpp",
+      estimatedPrefillTokSec: localPrefillTokPerSec,
+    };
+  }
+  const interaction = await ai.interactions.create({
+    model: "gemini-4-hydrogen",
+    input: prompt,
+  });
+  return {
+    runtime: "gemini-cloud-fallback",
+    interactionId: interaction.id,
+  };
+}`,
+    pyCode: `from litert_lm import LiteRtLm, Backend
+
+# pip install litert-lm ai-edge-litert-sdk-nvidia  (Python >= 3.11; zero CUDA Toolkit required)
+llm = LiteRtLm.from_model_path(
+    "gemma-4-26b-a4b-it.litertlm",
+    backend=Backend.NPU(),
+)
+print(llm.generate("Summarize acyclic DAG partitioning in LiteRT v2.5.0."))`,
+    simulatedSteps: [
+      'Vendor SDK Check -> Verify SHA-256 GCS archive for ai-edge-litert-sdk-nvidia or apple-coreai (Python >= 3.11)',
+      'Acyclic Partitioning -> Run topological epoch layering + quotient-DAG contraction (MT6993 audio 36 -> 15 partitions)',
+      'Partial Guard -> Enforce reject_partial_compilation so zero unsupported ops fall back silently to CPU',
+      'Zero-Read Cache Key -> Hash file identity metadata on warm reload, saving ~1.0x model-size peak RAM',
+    ],
+  },
+  {
     id: 'lab-gemini-live-duplex-1-studio',
     title: 'Gemini Live 1 & Duplex 1 Live Interactions Studio [SIMULATED DEMO]',
     badge: 'Dec 16, 2026',
@@ -8268,6 +8379,25 @@ video_turn = client.interactions.create(
 ];
 
 export const INITIAL_SHOWCASE_PROJECTS = [
+  {
+    id: 'showcase-gemini-litert-v2-5-studio',
+    name: 'LiteRT v2.5.0 Edge Runtime & Modular NPU SDK Studio [SIMULATED DEMO]',
+    creator: 'GeminiPulse Labs (Built with Google Gemini 4 Argon)',
+    provenanceBadge: 'Gemini Labs Original',
+    authorUid: 'system-gemini-4-argon',
+    category: 'Tools & Labs',
+    tagline:
+      'Interactive workbench modeling Google AI Edge LiteRT v2.5.0 (Dec 17, 2026): inspect Apple CoreAI & NVIDIA TensorRT-RTX modular SDKs, simulate acyclic partitioning, and compare Gemma 4 Metal & Mac RSS gains.',
+    models: ['gemma-4-26b-a4b-it', 'gemini-4-hydrogen'],
+    architectureHighlight:
+      'Gemini Labs Original (/labs/gemini-litert-v2-5-studio.html): [SIMULATED DEMO] Models modular vendor NPU SDKs, --partition_strategy=acyclic, and zero-read NPU compilation cache keys.',
+    url: '/labs/gemini-litert-v2-5-studio.html',
+    upvotes: 1,
+    verifiedByGemini: true,
+    featured: true,
+    status: 'published',
+    createdAt: '2026-12-17T06:25:59Z',
+  },
   {
     id: 'showcase-gemini-live-duplex-1-studio',
     name: 'Gemini Live 1 & Duplex 1 Live Interactions Studio [SIMULATED DEMO]',
