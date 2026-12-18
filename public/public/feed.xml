@@ -20,11 +20,35 @@
   </entry>
 
   <entry>
+    <title>High-Volume Agent Swarms Fail When Reasoning Models Over-Emit Tokens and Stall on Short Clips. Google Launches Gemini Helium ( gemini-helium ) GA: Over 40% Fewer Output Tokens, Five Thinking Levels, Automatic Video Routing &amp; 55 on AA Index v5.1. (Flagship Gemini Essay)</title>
+    <link href="https://geminipulse.com/articles/gemini-helium-ga-speed-thinking-levels.html" />
+    <id>https://geminipulse.com/articles/gemini-helium-ga-speed-thinking-levels.html</id>
+    <updated>2026-12-18T16:00:00.000Z</updated>
+    <summary>On December 18, 2026, Google DeepMind and Google Cloud released Gemini Helium across developer APIs, Google Antigravity, Search AI Mode, Google Workspace, and the Gemini app, succeeding Gemini 4 Hydrogen at identical </author>.50/$7.50 pricing.</summary>
+  </entry>
+
+  <entry>
     <title>Fine-Tuning Weights Is Too Slow When Production Agents Fail Inside Brittle Harnesses, Solvers &amp; Rules. Google Publishes Project Chrysalis Part 2: Six Governed Self-Evolving AI Patterns Across AlphaEvolve, Harbor, WikiSkill &amp; Gemini Agent. (Flagship Gemini Essay)</title>
     <link href="https://geminipulse.com/articles/project-chrysalis-part-2-self-evolving-enterprise-ai.html" />
     <id>https://geminipulse.com/articles/project-chrysalis-part-2-self-evolving-enterprise-ai.html</id>
     <updated>2026-12-18T13:00:00.000Z</updated>
     <summary>On December 18, 2026, Google engineers published Project Chrysalis Part 2 on the Google Developers Blog, moving recursive self-improvement out of SRE into six audited enterprise domains under fixed model weights.</summary>
+  </entry>
+
+  <entry>
+    <title>Google Expands Antigravity Robotics Suite With Four Plugins &amp; Gemini Helium: 100% Hardware Pass Rate &amp; MuJoCo Studio Integration. (Flagship Gemini Essay)</title>
+    <link href="https://geminipulse.com/articles/gemini-helium-robotics-antigravity.html" />
+    <id>https://geminipulse.com/articles/gemini-helium-robotics-antigravity.html</id>
+    <updated>2026-12-18T16:15:00.000Z</updated>
+    <summary>Published December 18, 2026 on Google Developers Blog: pairs Gemini Helium with four Apache 2.0 Antigravity plugins (Robotics Planning &amp; Control, Robotics Simulation with MuJoCo Studio, Robotics Hardware Design + CAD, and Human-Robot Interaction) across SO-101, I2RT YAM, Franka Research 3 Duo, and XLeRobot—finishing interactive control up to 55% faster with 58% fewer tokens, cutting ChArUco reprojection error 51% and SysID tracking error 24%, and hitting 100% (up from 71%) on 21-task hardware benchmarks with 76% fewer output tokens.</summary>
+  </entry>
+
+  <entry>
+    <title>Google Ships 4-Language GenAI SDK Parity Wave (JS/Python v3.12.0, Go v1.85.0, Java v2.12.0) &amp; Gemini Skills for Gemini Helium. (Flagship Gemini Essay)</title>
+    <link href="https://geminipulse.com/articles/genai-sdks-v3-12-0-helium-parity.html" />
+    <id>https://geminipulse.com/articles/genai-sdks-v3-12-0-helium-parity.html</id>
+    <updated>2026-12-18T16:32:13.000Z</updated>
+    <summary>googleapis/js-genai v3.12.0, python-genai v3.12.0, go-genai v1.85.0, and java-genai v2.12.0 add &quot;gemini-helium&quot; and &quot;gemini-transcribe-1&quot; to Interactions API Model enums, while python-genai v3.12.0 fixes Google Cloud credential file downloads and google-gemini/gemini-skills adds Gemini Helium migration guidance.</summary>
   </entry>
 
   <entry>
@@ -44,35 +68,11 @@
   </entry>
 
   <entry>
-    <title>General Web Embeddings Fail Clinical Abbreviations While Patient Firewalls Block External Vector APIs. Google DeepMind Releases EmbeddingGemma for Biomedicine: Modular 270M/440M Encoders, 8,192-Token Multi-View Context &amp; 95.0% MedGemma 2 RAG. (Flagship Gemini Essay)</title>
-    <link href="https://geminipulse.com/articles/embeddinggemma-biomedicine-modular-multimodal-rag.html" />
-    <id>https://geminipulse.com/articles/embeddinggemma-biomedicine-modular-multimodal-rag.html</id>
-    <updated>2026-12-17T17:00:00.000Z</updated>
-    <summary>On December 17, 2026, Google DeepMind unveiled EmbeddingGemma for Biomedicine under the Health AI Developer Foundations program, unifying medical images, clinical text, and single-cell gene profiles in one open 768-dimensional space.</summary>
-  </entry>
-
-  <entry>
-    <title>Monolithic On-Device Wheels Break the Moment Frontier Gemma Models Span Phones, Macs &amp; Desktop GPUs. Google AI Edge Ships LiteRT v2.5.0 With Apple CoreAI, NVIDIA TensorRT-RTX, Acyclic Partitioning &amp; +42% Gemma 4 Metal Prefill. (Flagship Gemini Essay)</title>
-    <link href="https://geminipulse.com/articles/litert-v2-5-0-apple-coreai-tensorrt-rtx-gemma-4.html" />
-    <id>https://geminipulse.com/articles/litert-v2-5-0-apple-coreai-tensorrt-rtx-gemma-4.html</id>
-    <updated>2026-12-17T06:25:59.000Z</updated>
-    <summary>On December 17, 2026, Google AI Edge released LiteRT v2.5.0, breaking vendor NPU compilers out of the core wheel into SHA-256 verified modular SDKs while unlocking Apple CoreAI, NVIDIA TensorRT-RTX, and major Gemma 4 Metal speedups.</summary>
-  </entry>
-
-  <entry>
-    <title>Google Cloud Scales Agent Substrate &amp; env-rl on GKE: 1 Million Concurrent RL Sandboxes in Under 28 Seconds. (Flagship Gemini Essay)</title>
-    <link href="https://geminipulse.com/articles/gke-agent-substrate-1m-rl-sandboxes.html" />
-    <id>https://geminipulse.com/articles/gke-agent-substrate-1m-rl-sandboxes.html</id>
-    <updated>2026-12-17T17:00:00.000Z</updated>
-    <summary>Published December 17, 2026 (17:00 UTC) on Google Cloud Blog: expands CNCF Agent Substrate with env-rl on standard GKE clusters, launching 1M concurrent isolated sandboxes in under 28 seconds with zero failures (1.9x faster than the 54s baseline) and sustaining 1.01M active sandboxes across 55 TB of 36,840 streamed SWE-RL images on 628 VMs.</summary>
-  </entry>
-
-  <entry>
-    <title>Google Releases Antigravity CLI v1.6.0: Agent View Split UI, Shared Server /detach, --hub Web Mode &amp; Hardened MCP/Auto Controls. (Flagship Gemini Essay)</title>
-    <link href="https://geminipulse.com/articles/antigravity-cli-v1-6-0-agentview-server-hub.html" />
-    <id>https://geminipulse.com/articles/antigravity-cli-v1-6-0-agentview-server-hub.html</id>
-    <updated>2026-12-17T16:26:21.000Z</updated>
-    <summary>google-antigravity/antigravity-cli v1.6.0 introduces full-screen Agent View (agy agentview / Alt+[), persistent background agy server with /detach, --hub local Web UI on port 4400, custom themes in ~/.gemini/antigravity-cli/themes/, Business voice dictation, non-interactive subagents by default, Auto mode readOnlyHint MCP approval, and strict credential/OAuth hardening.</summary>
+    <title>Google Research Unveils Model Specializer: Autonomous Agentic Adaptation of Gemini &amp; Gemma Models (+11.7 pt Open / +7.5 pt API Gains). (Flagship Gemini Essay)</title>
+    <link href="https://geminipulse.com/articles/google-research-model-specializer.html" />
+    <id>https://geminipulse.com/articles/google-research-model-specializer.html</id>
+    <updated>2026-12-18T16:53:57.000Z</updated>
+    <summary>Published December 18, 2026 (16:53 UTC) on Google Research Blog: experimental autonomous agent system enabling domain experts to adapt Gemini 3.1 Flash Lite, Gemma 3 4B IT, and MedGemma 1.5 4B IT via automated leakage/imbalance checks, SFT, and APO in ~5 turns (&lt;1.5 hours avg)—following sound ML practices 98% of the time across 13 datasets and improving 76% of core runs (+29.37 pts open / +21.65 pts API on Civil Comments macro-F1).</summary>
   </entry>
 
   <entry>

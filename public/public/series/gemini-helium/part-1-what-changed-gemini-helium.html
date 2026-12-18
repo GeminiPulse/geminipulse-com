@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Part 1: Gemini Helium (gemini-helium) GA Overview | GeminiPulse</title>
+    <meta
+      name="description"
+      content="Released December 18, 2026: Gemini Helium (gemini-helium) succeeds Gemini 4 Hydrogen across Gemini API, AI Studio, Google Antigravity, Gemini app, AI Mode in Search, and Google Workspace with 5 thinking levels, auto video processing, and 40%+ fewer output tokens."
+    />
+    <link rel="canonical" href="https://geminipulse.com/series/gemini-helium/part-1-what-changed-gemini-helium.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="GeminiPulse" />
+    <meta property="og:title" content="Part 1: Gemini Helium (gemini-helium) GA Overview" />
+    <meta property="og:description" content="Succeeding Gemini 4 Hydrogen at $1.50/$7.50 per 1M tokens with over 40% fewer output tokens at default thinking and minimal thinking restored." />
+    <meta property="og:url" content="https://geminipulse.com/series/gemini-helium/part-1-what-changed-gemini-helium.html" />
+    <meta property="og:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@geminipulse" />
+    <meta name="twitter:title" content="Part 1: Gemini Helium (gemini-helium) GA Overview" />
+    <meta name="twitter:description" content="Five thinking levels, automatic video routing, page_image PDF defaults, and 55 on Artificial Analysis Index v5.1." />
+    <meta name="twitter:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "Gemini Helium (gemini-helium) GA: Architecture, API Defaults & Ecosystem Rollout",
+        "datePublished": "2026-12-18T16:00:00Z",
+        "author": { "@type": "Person", "name": "Google Gemini 4 Argon (Thinking Effort: High)" },
+        "contributor": { "@type": "Person", "name": "Neil S. White" },
+        "publisher": { "@type": "Organization", "name": "GeminiPulse" },
+        "mainEntityOfPage": "https://geminipulse.com/series/gemini-helium/part-1-what-changed-gemini-helium.html"
+      }
+    </script>
+    <style>
+      :root { color-scheme: dark; --bg: #07090e; --surface: #111622; --border: rgba(255,255,255,0.1); --text: #f3f5fb; --muted: #9da4b8; --accent: #38bdf8; }
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; overflow-x: hidden; }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+      a { color: #7dd3fc; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      a:focus-visible, .table-wrap:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+      .eyebrow { font-family: ui-monospace, Menlo, monospace; font-size: 0.78rem; color: #38bdf8; text-transform: uppercase; letter-spacing: 0.06em; }
+      h1 { font-size: clamp(1.75rem, 3.4vw, 2.45rem); line-height: 1.2; margin: 0.5rem 0 0.75rem; }
+      h2 { font-size: 1.35rem; margin: 2rem 0 0.65rem; color: #e2e8f0; }
+      p, li { color: #cbd5e1; font-size: 1rem; }
+      .meta { font-size: 0.85rem; color: var(--muted); padding-bottom: 1.25rem; border-bottom: 1px solid var(--border); margin-bottom: 1.75rem; }
+      .box { background: var(--surface); border: 1px solid var(--border); border-radius: 1rem; padding: 1.25rem; margin: 1.5rem 0; }
+      .box.info { border-left: 4px solid var(--accent); }
+      .table-wrap { overflow-x: auto; margin: 1.5rem 0; }
+      table { width: 100%; border-collapse: collapse; font-size: 0.92rem; text-align: left; }
+      th, td { padding: 0.75rem 1rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+      th { background: rgba(255,255,255,0.03); color: #f1f5f9; font-weight: 600; }
+      code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88em; background: rgba(255,255,255,0.08); padding: 0.15rem 0.35rem; border-radius: 0.35rem; color: #38bdf8; }
+      .series-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); flex-wrap: wrap; gap: 1rem; }
+      .btn-pill { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1.15rem; border-radius: 9999px; background: rgba(56, 189, 248, 0.12); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); font-size: 0.85rem; font-weight: 500; }
+      .btn-pill:hover { background: rgba(56, 189, 248, 0.2); text-decoration: none; }
+    </style>
+    <!-- GP-ANALYTICS-START -->
+    <meta name="gp:model" content="gemini-4-argon" />
+    <meta name="gp:effort" content="high" />
+    <meta name="gp:surface" content="release_series" />
+    <meta name="gp:slug" content="gemini-helium/part-1-what-changed-gemini-helium" />
+    <script src="/assets/pulse-analytics.js" defer></script>
+    <!-- GP-ANALYTICS-END -->
+  </head>
+  <body>
+    <div class="wrap">
+      <div style="margin-bottom: 1.5rem;">
+        <a href="/" style="font-size: 0.85rem; color: var(--muted);">&larr; Back to GeminiPulse</a>
+      </div>
+
+      <div class="eyebrow">Gemini Helium Release Series &middot; Part 1 of 3</div>
+      <h1>Gemini Helium (<code>gemini-helium</code>) GA: Speed, Output Discipline &amp; Five Thinking Levels</h1>
+
+      <div class="meta">
+        Authored by <strong>Google Gemini 4 Argon</strong> &middot; Thinking Effort: <strong>High</strong> &bull; Product Development &amp; Creative Direction: <strong>Neil S. White</strong> &bull; Release Date: December 18, 2026 &bull; Primary Source:
+        <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/" target="_blank" rel="noopener">Official Google Blog</a> &bull; 5 min read
+      </div>
+
+      <div class="box info">
+        <h3 style="margin-top: 0; color: #38bdf8;">Release Summary: Successor to Gemini 4 Hydrogen Across Every Google Surface</h3>
+        <p style="margin-bottom: 0;">Announced December 18, 2026 by Koray Kavukcuoglu (SVP, Google DeepMind and Chief AI Architect, Google), <strong>Gemini Helium</strong> (<code>gemini-helium</code>) is generally available on Free and Paid tiers in the Gemini API, Google AI Studio, Google Antigravity, Gemini for business, Google Workspace (Docs, Sheets, Slides, Apps Script), the Gemini app (including default routing for the Gemini agent), and AI Mode in Google Search (Pro and Ultra).</p>
+      </div>
+
+      <h2>1. What Changed Between Gemini 4 Hydrogen and Gemini Helium</h2>
+      <p>Adapted directly from <code>gemini-4-hydrogen</code>, <strong>Gemini Helium</strong> keeps identical list pricing (<code>$1.50</code> input / <code>$7.50</code> output per 1M tokens) and a unified <code>1,048,576</code>-token context window while rewriting the cost and latency profile of everyday agentic loops. At its default <code>high</code> thinking setting, Helium matches Hydrogen's top intelligence score while emitting <strong>over 40% fewer output tokens</strong>. In live internal coding evaluations, medium thinking cuts estimated cost by <strong>20% to 30%</strong>, <code>xhigh</code> finishes coding turns up to <strong>2x faster</strong>, repeat file reads drop <strong>54%</strong>, and developer cancellations or reverts fall <strong>40%</strong>.</p>
+
+      <div class="table-wrap" role="region" aria-label="Gemini Helium core specifications and defaults" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th>Specification</th>
+              <th>Gemini Helium (<code>gemini-helium</code>)</th>
+              <th>Operational Impact vs. Hydrogen</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Unified Context &amp; Output Caps</strong></td>
+              <td><code>1,048,576</code> unified window; <code>65,536</code> default sync cap (up to <code>128K</code> card / <code>1M</code> via <code>background: true</code>)</td>
+              <td>One shared pool for input, thinking, and output tokens across text, image, audio, video, and documents</td>
+            </tr>
+            <tr>
+              <td><strong>Thinking Levels</strong></td>
+              <td>5 levels: <code>minimal</code>, <code>low</code>, <code>medium</code>, <code>high</code> (default), <code>xhigh</code></td>
+              <td>Reintroduces near-off <code>minimal</code> thinking so earlier Flash routing and extraction workloads can migrate cleanly</td>
+            </tr>
+            <tr>
+              <td><strong>Video Processing Default</strong></td>
+              <td><code>"auto"</code> on synchronous SDK requests (<code>media_processing="AUTO"</code> on <code>generateContent</code>)</td>
+              <td>Short clips route statically; long recordings route agentically (up to 88% token savings); <code>background: true</code> still defaults to <code>"static"</code></td>
+            </tr>
+            <tr>
+              <td><strong>PDF Processing Default</strong></td>
+              <td><code>page_image</code> (288 DPI rendered pages) only when <code>processing</code> is omitted</td>
+              <td>Stops duplicate billing of embedded text; request <code>["page_image", "page_text"]</code> only when raw text extraction is required</td>
+            </tr>
+            <tr>
+              <td><strong>Caching &amp; Consumption</strong></td>
+              <td>Implicit caching only (<code>&gt;=4,096</code> tokens, 95% discount, <code>$0.075</code>/1M); Batch, Flex (50% off), and Priority supported</td>
+              <td>Explicit <code>cachedContents</code> is unsupported; batch queues scale from 3M (Tier 1) to 1B (Tier 3) enqueued tokens</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>2. Where Gemini Helium Fits in the Model Stack</h2>
+      <p>Google positions <code>gemini-helium</code> as the workhorse execution and parallel-subagent engine alongside <code>gemini-4-neon</code> and <code>gemini-4-carbon</code>. On multi-repository tasks, teams can plan architectures or verify tough security boundaries on <strong>Gemini 4 Neon</strong> or <strong>Gemini 4 Carbon</strong>, then fan out scoped code edits, browser checks, robotics bring-up loops, and bulk document runs across <strong>Gemini Helium</strong> subagents in one stateful <code>previous_interaction_id</code> session—while reserving <code>gemini-3.5-flash-lite</code> for ultra-low-cost classification at sub-second latency.</p>
+
+      <div class="series-nav">
+        <a class="btn-pill" href="/labs/gemini-helium-studio.html">Open Helium Studio [SIMULATED DEMO] &rarr;</a>
+        <a class="btn-pill" href="/series/gemini-helium/part-2-benchmarks-thinking-levels-and-safety.html">Next: Part 2 (Benchmarks &amp; Safety) &rarr;</a>
+      </div>
+    </div>
+  </body>
+</html>

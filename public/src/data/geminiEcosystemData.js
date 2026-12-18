@@ -24,6 +24,100 @@ export const PULSE_INTELLIGENCE_FEED = [
     labLabel: 'Neon Studio [DEMO] →',
   },
   {
+    id: 'pulse-gemini-helium-ga',
+    title: 'Google Launches Gemini Helium (gemini-helium) GA: >40% Fewer Output Tokens, 5 Thinking Levels, Auto Video & Search/Workspace Rollout',
+    tldr: 'Released December 18, 2026 across blog.google, DeepMind Model Card, Gemini API, AI Studio, Antigravity, Gemini app, Search AI Mode, and Google Workspace: succeeds Gemini 4 Hydrogen at identical $1.50/$7.50 per 1M token pricing with a unified 1M-token context window, >40% fewer output tokens at default high thinking, 20% to 30% lower live coding cost at medium, 2x faster turns at xhigh, newly restored minimal thinking, default "auto" video processing, page_image-only PDF defaults, 55 on AA Index v5.1, 52.0% AutomationBench v1.5, 86.8% GraphWalks, and 1.3% Gray Swan IPI 2.0 ASR.',
+    summary:
+      'Published December 18, 2026 (16:00 UTC) by Koray Kavukcuoglu alongside the Google DeepMind Model Card, Gemini API Changelog (#12-18-2026), Gemini Platform Release Notes, and Google Workspace Updates: Gemini Helium (gemini-helium) is generally available on Free and Paid tiers as the direct successor to Gemini 4 Hydrogen and default engine for the Gemini agent in the Gemini app. Adapted from Hydrogen on a unified 1,048,576-token window (65,536 default synchronous cap; background=true long decode up to 1M) at $1.50 input / $7.50 output per 1M tokens ($0.75/$3.75 Batch & Flex; $2.70/$13.50 Priority; $0.075 implicit caching only at >=4,096 tokens), Helium emits >40% fewer output tokens at default high thinking while matching Hydrogen intelligence, trims live coding costs 20% to 30% at medium, doubles turn speed at xhigh, cuts repeat file reads 54% and developer reverts 40%, and restores minimal near-off thinking. Defaults synchronous SDK video parts to "auto" (static short clips, agentic long clips up to 88% token savings; background=true still falls back to "static" unless "processing": "auto" is passed) and defaults PDFs to 288 DPI page_image renders unless content_layers: ["page_image", "page_text"] is specified. On the DeepMind Model Card, Helium scores 55 on AA Index v5.1 (vs. 50 Hydrogen, 47 GPT-6.1 Terra, 52 Claude Sonnet 5.5), 18.9% on SWE-sweep Antigravity CLI (9.1% mini-SWE), 52.0% on AutomationBench v1.5 Pass^5, 74.3% on Agents Last Exam v1.1, 86.8% on GraphWalks 256K-1M, 64.7% on HLE-Diamond, 1,755 on Code Arena WebDev, and 1.3% ASR on Gray Swan IPI 2.0 (cutting bio red-team attacks ~3x). Rolling out across Gemini API, AI Studio, Antigravity, Gemini for business, Gemini app, Search AI Mode (Pro/Ultra), and Workspace Docs, Sheets, Slides, and Apps Script.',
+    category: 'Frontier Models & API',
+    tag: 'Gemini Helium GA',
+    modelBadge: 'Gemini Helium',
+    impactScore: '10.0 / 10',
+    date: '2026-12-18T16:00:00Z',
+    sourceLabel: 'Official Google Blog & DeepMind Model Card: Gemini Helium (Dec 18, 2026)',
+    sourceUrl: 'https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/',
+    groundedBy: 'Google Blog, DeepMind Model Card, Gemini API Docs (#12-18-2026) & Workspace Updates (Dec 18, 2026)',
+    seriesUrl: '/series/gemini-helium/part-1-what-changed-gemini-helium.html',
+    seriesLabel: '3-Part Series →',
+    labUrl: '/labs/gemini-helium-studio.html',
+    labLabel: 'Helium Studio [DEMO] →',
+  },
+  {
+    id: 'pulse-gemini-helium-robotics-antigravity',
+    title: 'Google Expands Antigravity Robotics Suite With Four Plugins & Gemini Helium: 100% Hardware Pass Rate & MuJoCo Studio Integration',
+    tldr: 'Published December 18, 2026 on Google Developers Blog: pairs Gemini Helium with four Apache 2.0 Antigravity plugins (Robotics Planning & Control, Robotics Simulation with MuJoCo Studio, Robotics Hardware Design + CAD, and Human-Robot Interaction) across SO-101, I2RT YAM, Franka Research 3 Duo, and XLeRobot—finishing interactive control up to 55% faster with 58% fewer tokens, cutting ChArUco reprojection error 51% and SysID tracking error 24%, and hitting 100% (up from 71%) on 21-task hardware benchmarks with 76% fewer output tokens.',
+    summary:
+      'Published December 18, 2026 on developers.googleblog.com by Alvin Zhou and Alex Gruenstein: expands the Robotics & Hardware Engineering shelf in Google Antigravity alongside Gemini Helium with four open Apache 2.0 plugin suites. Robotics Planning & Control adds visual-servoing interactive manipulation, standalone offline Python script export, ChArUco extrinsics/latency/joint-offset calibration (cutting reprojection error up to 51%), MuJoCo system identification (cutting held-out joint tracking error up to 24%), improved SO-101, I2RT YAM, and Franka Research 3 (FR3 Duo) bring-up, guided XLeRobot setup, and an OEM Bring-Up Contribution Guide. Robotics Simulation embeds MuJoCo Studio inside Antigravity for prompt-to-scene authoring, reachability/collision/gravity checks, solved IK keyframes, direct object dragging, and live 0 to 100% scoring. Robotics Hardware Design pairs with CAD and Simulation to export STL/3MF and SKILL.md and fix bounce/slip bugs from desk test clips (12/12 collision-free MuJoCo ball-track passes vs. 0/12 for CAD-only or control-only edits; 21-task hardware pass rate up from 71% to 100%, 71% lower wall time, and 76% fewer output tokens). Human-Robot Interaction converts short human video clips into MuJoCo-verified gestures and audio-synced robot performances.',
+    category: 'Robotics & Physical AI',
+    tag: 'Antigravity Robotics + Helium',
+    modelBadge: 'Antigravity Robotics',
+    impactScore: '9.6 / 10',
+    date: '2026-12-18T16:15:00Z',
+    sourceLabel: 'Google Developers Blog: Robotics with Gemini Helium & Antigravity (Dec 18, 2026)',
+    sourceUrl: 'https://developers.googleblog.com/go-agentic-across-robotics-domains-with-gemini-helium-and-google-antigravity/',
+    groundedBy: 'Official Google Developers Blog (Dec 18, 2026)',
+  },
+  {
+    id: 'pulse-genai-sdks-v3-12-0-helium-parity',
+    title: 'Google Ships 4-Language GenAI SDK Parity Wave (JS/Python v3.12.0, Go v1.85.0, Java v2.12.0) & Gemini Skills for Gemini Helium',
+    tldr: 'Released December 18, 2026 (16:28 to 16:32 UTC): googleapis/js-genai v3.12.0, python-genai v3.12.0, go-genai v1.85.0, and java-genai v2.12.0 add "gemini-helium" and "gemini-transcribe-1" to Interactions API Model enums, while python-genai v3.12.0 fixes Google Cloud credential file downloads and google-gemini/gemini-skills adds Gemini Helium migration guidance.',
+    summary:
+      'Published December 18, 2026 (16:28 to 16:32 UTC) across GitHub (googleapis/js-genai v3.12.0, python-genai v3.12.0, go-genai v1.85.0, java-genai v2.12.0, and google-gemini/gemini-skills commit f4f25e3): delivers day-0 typed SDK support for Gemini Helium ("gemini-helium") and Gemini Transcribe 1 ("gemini-transcribe-1") in Interactions API Model enums across TypeScript/JavaScript, Python, Go, and Java alongside automatic ("auto") synchronous video routing on gemini-helium. Python SDK v3.12.0 additionally resolves authenticated file downloads using Google Cloud credentials, while gemini-api-dev skills in google-gemini/gemini-skills document automated project migration to gemini-helium.',
+    category: 'Gemini Developer CLIs & SDKs',
+    tag: 'GenAI SDKs v3.12.0',
+    modelBadge: 'GenAI SDKs v3.12.0',
+    impactScore: '9.4 / 10',
+    date: '2026-12-18T16:32:13Z',
+    sourceLabel: 'GitHub Official Releases: js-genai & python-genai v3.12.0, go v1.85.0, java v2.12.0 (Dec 18, 2026)',
+    sourceUrl: 'https://github.com/googleapis/js-genai/releases/tag/v3.12.0',
+    groundedBy: 'Official Google GitHub Releases & gemini-skills Commit f4f25e3 (2026-12-18T16:28Z-16:38Z)',
+  },
+  {
+    id: 'pulse-google-research-model-specializer',
+    title: 'Google Research Unveils Model Specializer: Autonomous Agentic Adaptation of Gemini & Gemma Models (+11.7 pt Open / +7.5 pt API Gains)',
+    tldr: 'Published December 18, 2026 (16:53 UTC) on Google Research Blog: experimental autonomous agent system enabling domain experts to adapt Gemini 3.1 Flash Lite, Gemma 3 4B IT, and MedGemma 1.5 4B IT via automated leakage/imbalance checks, SFT, and APO in ~5 turns (<1.5 hours avg)—following sound ML practices 98% of the time across 13 datasets and improving 76% of core runs (+29.37 pts open / +21.65 pts API on Civil Comments macro-F1).',
+    summary:
+      'Published December 18, 2026 (16:53:57 UTC) on research.google/blog by Peggy Bui and Andy Gao: introduces Model Specializer, an experimental agentic prototyping system that guides non-ML domain experts through problem definition, exploratory data auditing, Automated Prompt Optimization (APO), and Supervised Fine-Tuning (SFT) across API models (Gemini 3.1 Flash Lite) and open-weight models (Gemma 3 4B IT, MedGemma 1.5 4B IT) in roughly five conversational turns and under 1.5 hours on average (~45 minutes fastest). Across 13 clinical, biomedical, and civic datasets, Model Specializer applied valid train/test grouping and metric selection 98% of the time and improved 76% of core runs (auto-preserving untuned baselines when tuning did not help), averaging +11.7 percentage points on open-weight models and +7.5 points on API models—matching blind human ML experts within 5% in single-pass runs without grid search. Highlights include deduplicating and switching Civil Comments (<0.2% toxic) to macro-F1 (+29.37 pts open / +21.65 pts API), patient-grouped TrialGPT (+8.14 pts open), claim-grouped MedFact (+19.62 pts open), document-grouped TNER BC5CDR (+12.32 pts API), Cochrane APO (+1.14 pts open), and a 100% autorater pass rate across 8 breadth benchmarks including MedHallu (+17.39 pts) and MEDEC-MS (+13.99 pts).',
+    category: 'Research & Science AI',
+    tag: 'Model Specializer Research',
+    modelBadge: 'Model Specializer',
+    impactScore: '9.3 / 10',
+    date: '2026-12-18T16:53:57Z',
+    sourceLabel: 'Official Google Research Blog: Model Specializer (Dec 18, 2026)',
+    sourceUrl: 'https://research.google/blog/beyond-the-bottleneck-rapid-ai-prototyping-with-model-specializer/',
+    groundedBy: 'Official Google Research Blog (2026-12-18T16:53:57Z)',
+  },
+  {
+    id: 'pulse-adk-go-java-kotlin-dec18-wave',
+    title: 'Google Releases ADK Go v2.11.0 (GCS Artifact Isolation), ADK Java v2.0.1 (Unversioned Gemini Names) & ADK Kotlin v2.2.0',
+    tldr: 'Released December 18, 2026 (13:58 to 16:02 UTC): ADK Go v2.11.0 & v1.12.0 patch GHSA-v8g9-9ph5-xcxr GCS artifact collisions, reject unauthenticated A2A tool confirmations, and add duration telemetry; ADK Java v2.0.1 adds unversioned Gemini model support (like gemini-helium), Spring AI reasoning preservation, and executable JAR skill discovery; ADK Kotlin v2.2.0 delivers tool media for Firebase/Spring AI/LiteRT-LM, Plugin.onAgentError, and sessionLoadConfig.',
+    summary:
+      'Published December 18, 2026 across Google ADK repositories (google/adk-go v2.11.0 & v1.12.0 at 13:59 UTC, google/adk-java v2.0.1 at 16:02 UTC, and google/adk-kotlin v2.2.0 at 14:36 UTC): hardens multi-tenant artifact isolation and adds full compatibility for unversioned Gemini 4 / Helium model names. ADK Go v2.11.0 resolves GHSA-v8g9-9ph5-xcxr by escaping app name, user ID, session ID, and filename in gcsartifact (deprecating NewService in favor of New), adds an adka2a guard rejecting tool confirmations from unauthenticated callers, strips internal A2A metadata, and emits tool/agent/workflow telemetry. ADK Java v2.0.1 recognizes unversioned Gemini model identifiers such as gemini-helium as current models, preserves Spring AI reasoning content across turns, loads skills from executable JAR classpaths, redacts DEBUG session failure logs, and fixes Flyway/SQLite migration races. ADK Kotlin v2.2.0 forwards function-response media to Firebase, Spring AI, and LiteRT-LM, adds RunConfig.sessionLoadConfig and Plugin.onAgentError, exposes artifact version metadata, and adds PATCH session state updates.',
+    category: 'Gemini Developer CLIs & SDKs',
+    tag: 'ADK Go/Java/Kotlin Dec 18',
+    modelBadge: 'ADK Multi-Lang Wave',
+    impactScore: '9.2 / 10',
+    date: '2026-12-18T16:02:35Z',
+    sourceLabel: 'GitHub Official Releases: adk-go v2.11.0, adk-java v2.0.1 & adk-kotlin v2.2.0 (Dec 18, 2026)',
+    sourceUrl: 'https://github.com/google/adk-go/releases/tag/v2.11.0',
+    groundedBy: 'Official Google GitHub Releases (2026-12-18T13:58Z-16:02Z)',
+  },
+  {
+    id: 'pulse-workspace-chat-agents-section',
+    title: 'Google Workspace Launches Dedicated Agents Section in Google Chat for Gemini, Team Minis & Custom AI Agents',
+    tldr: 'Published December 18, 2026 (16:18 UTC) on Google Workspace Updates: adds a dedicated, pinnable, and sortable Agents section to Google Chat across desktop, Android, and iOS—bringing together the primary Gemini agent (renamed from Ask Gemini), Team minis coworker agents, org-built agents, and third-party AI agents.',
+    summary:
+      'Published December 18, 2026 (16:18:56 UTC) on workspaceupdates.googleblog.com: introduces a unified Agents section in the Google Chat conversation list on desktop (below shortcuts), Android, and iOS (top of sections tab) that surfaces automatically once a user has access to at least one agent. Centralizes the personal Gemini agent (updating its label from "Ask Gemini" to "Gemini" as Workspace rolls out the new Gemini agent), Team minis coworker agents, custom organization agents, and third-party AI agents with pinning, sorting, resizing, and filtering controls on by default for Rapid and Scheduled Release domains.',
+    category: 'Google Antigravity & Workspace AI',
+    tag: 'Google Chat Agents Hub',
+    modelBadge: 'Workspace Chat Agents',
+    impactScore: '8.9 / 10',
+    date: '2026-12-18T16:18:56Z',
+    sourceLabel: 'Official Google Workspace Updates: Agents Section in Google Chat (Dec 18, 2026)',
+    sourceUrl: 'https://workspaceupdates.googleblog.com/2026/12/find-and-organize-your-ai-agents-in-new-Agents-section-in-Google-Chat.html',
+    groundedBy: 'Official Google Workspace Updates Blog (2026-12-18T16:18:56Z)',
+  },
+  {
     id: 'pulse-project-chrysalis-part-2-self-evolving-ai',
     title: 'Google Publishes Project Chrysalis Part 2: Six Governed Self-Evolving Enterprise AI Patterns on AlphaEvolve, Harbor & Gemini Agent',
     tldr: 'Published December 18, 2026 on Google Developers Blog: extends Project Chrysalis across six governed recursive self-improvement (RSI) domains—harness evolution (AlphaEvolve + Harbor ~5% Terminal-Bench 2.0 lift, Meta-Harness 4x fewer tokens, WikiSkill), optical tracking (>95% exact frame) & air-cargo (>70% overflow cut, >85% LP gap closed under $100), cybersecurity (Windows 30.0% to 86.7%, Terraform 21.5% to 87.6% across 206 configs), marketing rules, CRM sales replay, and Gemini Agent knowledge graphs.',
@@ -4951,6 +5045,18 @@ export const PULSE_INTELLIGENCE_FEED = [
 
 export const GEMINI_MODEL_MATRIX = [
   {
+    id: 'gemini-helium',
+    name: 'Gemini Helium (GA — Replaces Hydrogen)',
+    apiString: 'gemini-helium',
+    tier: 'High-Speed Everyday & Subagent Workhorse (GA)',
+    group: 'Frontier & Flash',
+    contextWindow: '1,048,576 Unified Tokens (64K Sync Default / 1M Background)',
+    modalities: 'Text, Image, Audio, Video (Auto Routing) & Documents (page_image default) → Text & Tools',
+    bestFor: 'Parallel subagents, scoped coding, multi-step Workspace/business automation, robotics bring-up, and high-volume workflows (>40% fewer output tokens than Hydrogen, 5 thinking levels minimal–xhigh, $1.50/$7.50 per 1M).',
+    highlightMetric: 'AA Index 55 • 52.0% AutomationBench v1.5 • >40% Fewer Out Tokens',
+    accentColor: 'from-cyan-400 to-emerald-500',
+  },
+  {
     id: 'embeddinggemma-biomed',
     name: 'EmbeddingGemma for Biomedicine',
     apiString: 'google/embeddinggemma-biomed (Open Weights / HAI-DEF)',
@@ -4988,14 +5094,14 @@ export const GEMINI_MODEL_MATRIX = [
   },
   {
     id: 'gemini-4-hydrogen',
-    name: 'Gemini 4 Hydrogen',
+    name: 'Gemini 4 Hydrogen (Succeeded by Gemini Helium)',
     apiString: 'gemini-4-hydrogen',
-    tier: 'Everyday Execution & Coding',
+    tier: 'Previous Execution Tier (Migrate to gemini-helium)',
     group: 'Frontier & Flash',
     contextWindow: '1,000,000 tokens',
     modalities: 'Multimodal In → High-Speed Code, Edits & Tools',
-    bestFor: 'Rapid iteration, surgical repo debugging, Antigravity multi-model orchestration, and high-frequency agentic loops.',
-    highlightMetric: 'AA Index 51–54 • $1.50/$7.50 • 2.5x Speed',
+    bestFor: 'Legacy Nov–Dec 2026 execution workloads; migrate to gemini-helium at identical $1.50/$7.50 pricing for >40% fewer output tokens, 5 thinking levels, and default auto video routing.',
+    highlightMetric: 'AA Index 50 • $1.50/$7.50 • Migrate to gemini-helium',
     accentColor: 'from-cyan-400 to-emerald-500',
   },
   {
@@ -5193,6 +5299,72 @@ export const GEMINI_MODEL_MATRIX = [
 ];
 
 export const STUDIO_LAB_BLUEPRINTS = [
+  {
+    id: 'lab-gemini-helium-studio',
+    title: 'Gemini Helium Thinking-Level, Auto-Video & Cost Studio [SIMULATED DEMO]',
+    badge: 'Dec 18, 2026',
+    model: 'gemini-helium',
+    href: '/labs/gemini-helium-studio.html',
+    description:
+      'Interactive workbench modeling Google Gemini Helium (Dec 18, 2026): simulate all 5 thinking levels (minimal, low, medium, high, xhigh), estimate Standard/Batch/Flex/Priority costs with >40% output-token reduction vs. Hydrogen, verify "auto" video & page_image PDF defaults, and inspect DeepMind Model Card scores.',
+    prompt:
+      'Route fast triage to gemini-helium with thinking_level="minimal", delegate parallel code edits at "medium" or "high", pass processing="auto" explicitly on background video jobs, and keep PDF content_layers=["page_image"] unless raw extracted text is needed.',
+    tsCode: `import { GoogleGenAI } from "@google/genai";
+
+// Verified @google/genai v3.12.0+ blueprint for Gemini Helium (gemini-helium)
+const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY, apiVersion: "v1beta" });
+
+export async function runHeliumSubagentFlow(taskBrief: string, clipUri?: string) {
+  // 1. Minimal thinking for fast sub-second triage (replaces legacy Flash routing)
+  const triage = await ai.interactions.create({
+    model: "gemini-helium",
+    input: \`Classify subsystem and risk tier for: \${taskBrief}\`,
+    generation_config: { thinking_level: "minimal" },
+  });
+
+  // 2. Continue in the same stateful session at medium/high for scoped implementation
+  const parts: Array<Record<string, string>> = [
+    { type: "text", text: \`Execute scoped patch for: \${taskBrief}\` },
+  ];
+  if (clipUri) {
+    // Synchronous requests default to "auto"; pass "auto" explicitly when background=true
+    parts.unshift({ type: "video", uri: clipUri, mime_type: "video/mp4", processing: "auto" });
+  }
+
+  const patch = await ai.interactions.create({
+    model: "gemini-helium",
+    previous_interaction_id: triage.id,
+    input: parts,
+    generation_config: { thinking_level: "high" },
+  });
+
+  return { triageId: triage.id, patchId: patch.id, output: patch.output_text };
+}`,
+    pyCode: `from google import genai
+
+# Verified google-genai v3.12.0+ blueprint for Gemini Helium (gemini-helium)
+client = genai.Client()
+
+triage = client.interactions.create(
+    model="gemini-helium",
+    input="Classify priority and component for retry-queue lock contention.",
+    generation_config={"thinking_level": "minimal"},
+)
+
+fix = client.interactions.create(
+    model="gemini-helium",
+    previous_interaction_id=triage.id,
+    input="Write a minimal patch and unit tests for the retry queue.",
+    generation_config={"thinking_level": "high"},
+)
+print(fix.output_text)`,
+    simulatedSteps: [
+      'Stage 1 (minimal thinking) -> Near-off reasoning classifies task in sub-second latency at minimal output tokens',
+      'Stage 2 (default high / medium) -> Emits >40% fewer output tokens than Gemini 4 Hydrogen at matching intelligence',
+      'Stage 3 (auto video + page_image PDF) -> Routes short clips statically, long clips agentically (up to 88% savings), and avoids duplicate PDF text billing',
+      'Stage 4 (Implicit Cache >=4,096 tok) -> Applies automatic 95% input discount ($0.075/1M) across multi-turn previous_interaction_id chains',
+    ],
+  },
   {
     id: 'lab-gemini-chrysalis-self-evolving-studio',
     title: 'Project Chrysalis Part 2 Governed RSI & AlphaEvolve Gate Studio [SIMULATED DEMO]',
@@ -8732,6 +8904,25 @@ video_turn = client.interactions.create(
 ];
 
 export const INITIAL_SHOWCASE_PROJECTS = [
+  {
+    id: 'showcase-gemini-helium-studio',
+    name: 'Gemini Helium Thinking-Level, Auto-Video & Cost Studio [SIMULATED DEMO]',
+    creator: 'GeminiPulse Labs (Built with Google Gemini 4 Argon)',
+    provenanceBadge: 'Gemini Labs Original',
+    authorUid: 'system-gemini-4-argon',
+    category: 'Tools & Labs',
+    tagline:
+      'Interactive workbench modeling Google Gemini Helium (Dec 18, 2026): simulate all 5 thinking levels (minimal to xhigh), inspect >40% output-token savings vs. Hydrogen, verify Auto Video & page_image PDF defaults, and compare DeepMind Model Card benchmarks.',
+    models: ['gemini-helium', 'gemini-4-neon', 'gemini-4-hydrogen'],
+    architectureHighlight:
+      'Gemini Labs Original (/labs/gemini-helium-studio.html): [SIMULATED DEMO] Models 5 thinking levels, Standard/Batch/Flex/Priority pricing, and Interactions API v1beta migration guardrails.',
+    url: '/labs/gemini-helium-studio.html',
+    upvotes: 1,
+    verifiedByGemini: true,
+    featured: true,
+    status: 'published',
+    createdAt: '2026-12-18T16:00:00Z',
+  },
   {
     id: 'showcase-gemini-chrysalis-self-evolving-studio',
     name: 'Project Chrysalis Part 2 Governed RSI & AlphaEvolve Gate Studio [SIMULATED DEMO]',

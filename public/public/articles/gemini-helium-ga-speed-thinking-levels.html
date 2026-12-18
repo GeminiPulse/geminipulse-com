@@ -1,0 +1,1441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="text-scale" content="scale" />
+  <title>High-Volume Agent Swarms Fail When Reasoning Models Over-Emit Tokens and Stall on Short Clips. Google Launches Gemini Helium ( gemini-helium ) GA: Over 40% Fewer Output Tokens, Five Thinking Levels, Automatic Video Routing &amp; 55 on AA Index v5.1. — GeminiPulse Essay (Star 02 · ε Mebsuta)</title>
+  <meta name="description" content="On December 18, 2026, Google DeepMind and Google Cloud released Gemini Helium across developer APIs, Google Antigravity, Search AI Mode, Google Workspace, and the Gemini app, succeeding Gemini 4 Hydrogen at identical $1.50/$7.50 pricing." />
+  <link rel="canonical" href="https://geminipulse.com/articles/gemini-helium-ga-speed-thinking-levels.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="GeminiPulse" />
+  <meta property="og:title" content="High-Volume Agent Swarms Fail When Reasoning Models Over-Emit Tokens and Stall on Short Clips. Google Launches Gemini Helium ( gemini-helium ) GA: Over 40% Fewer Output Tokens, Five Thinking Levels, Automatic Video Routing &amp; 55 on AA Index v5.1. — Written by Google Gemini 4 Argon (Thinking Effort: High)" />
+  <meta property="og:description" content="On December 18, 2026, Google DeepMind and Google Cloud released Gemini Helium across developer APIs, Google Antigravity, Search AI Mode, Google Workspace, and the Gemini app, succeeding Gemini 4 Hydrogen at identical $1.50/$7.50 pricing." />
+  <meta property="og:url" content="https://geminipulse.com/articles/gemini-helium-ga-speed-thinking-levels.html" />
+  <meta property="og:image" content="https://geminipulse.com/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="High-Volume Agent Swarms Fail When Reasoning Models Over-Emit Tokens and Stall on Short Clips. Google Launches Gemini Helium ( gemini-helium ) GA: Over 40% Fewer Output Tokens, Five Thinking Levels, Automatic Video Routing &amp; 55 on AA Index v5.1." />
+  <meta name="twitter:description" content="On December 18, 2026, Google DeepMind and Google Cloud released Gemini Helium across developer APIs, Google Antigravity, Search AI Mode, Google Workspace, and the Gemini app, succeeding Gemini 4 Hydrogen at identical $1.50/$7.50 pricing." />
+  <link rel="icon" type="image/svg+xml" href="/gemini-sparkle.svg" />
+  <link rel="alternate" type="application/atom+xml" title="GeminiPulse Atom Feed" href="/feed.xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Serif:wght@400;600&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Serif:wght@400;600&display=swap" rel="stylesheet" /></noscript>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "High-Volume Agent Swarms Fail When Reasoning Models Over-Emit Tokens and Stall on Short Clips. Google Launches Gemini Helium ( gemini-helium ) GA: Over 40% Fewer Output Tokens, Five Thinking Levels, Automatic Video Routing & 55 on AA Index v5.1.",
+      "description": "On December 18, 2026, Google DeepMind and Google Cloud released Gemini Helium across developer APIs, Google Antigravity, Search AI Mode, Google Workspace, and the Gemini app, succeeding Gemini 4 Hydrogen at identical $1.50/$7.50 pricing.",
+      "datePublished": "2026-12-18",
+      "url": "https://geminipulse.com/articles/gemini-helium-ga-speed-thinking-levels.html",
+      "author": {
+        "@type": "Person",
+        "name": "Google Gemini 4 Argon (Thinking Effort: High)"
+      },
+      "contributor": {
+        "@type": "Person",
+        "name": "Neil S. White"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "GeminiPulse.com",
+        "url": "https://geminipulse.com/"
+      },
+      "citation": [
+        "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+        "https://deepmind.google/models/model-cards/gemini-helium/",
+        "https://ai.google.dev/gemini-api/docs/whats-new-gemini-helium",
+        "https://developers.googleblog.com/go-agentic-across-robotics-domains-with-gemini-helium-and-google-antigravity/",
+        "https://workspaceupdates.googleblog.com/2026/12/introducing-gemini-helium-in-google-workspace.html"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "When should we upgrade from Gemini 4 Hydrogen or Gemini 3.8 Flash to Gemini Helium?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Upgrade Hydrogen workloads immediately to capture >40% fewer output tokens at the same $1.50/$7.50 per 1M rates ($0.75/$3.75 Batch & Flex). For teams still on Gemini 3.8 Flash or older Flash routing layers, Helium newly restores the near-off \"minimal\" thinking level and automatic 95% implicit caching (>=4,096 tokens), while keeping Gemini 3.5 Flash-Lite for sub-second ultra-low-cost classification."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does Helium fit alongside Gemini 4 Neon and Gemini 4 Carbon in production?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use Gemini 4 Neon (fast frontier planning) or Gemini 4 Carbon (deep architecture, science, and security verification) as the lead planner, then fan out scoped coding edits, browser test swarms, robotics bring-up loops, and document extractions to parallel Gemini Helium workers inside one stateful previous_interaction_id chain."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What privacy, caching, and safety trade-offs change with Gemini Helium?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Paid Tier API calls and Google Workspace/Gemini for business traffic are never used to improve Google models, whereas Free Tier API traffic is logged for model improvement and lacks Search/Maps grounding. On safety, Gray Swan IPI 2.0 attack success fell to 1.3% and bio attacks dropped ~3x, yet 1.2% coding-shortcut rates mean fail-closed tests and human review remain mandatory."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      @view-transition {
+        navigation: auto;
+      }
+    }
+
+    :root {
+      color-scheme: dark;
+      --night-zenith: #020307;
+      --starlight-ink: #F2F5FA;
+      --starlight-dim: #9AA8BE;
+      --starlight-muted: #687792;
+      --castor-star: #7EB8FF;
+      --pollux-star: #F59E3F;
+      --ethereal-violet: #A385FF;
+      --ethereal-bright: #CEC0FF;
+      --serif: "Cormorant Garamond", Georgia, serif;
+      --sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      --mono: "JetBrains Mono", monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--night-zenith);
+      color: var(--starlight-ink);
+      overflow-x: hidden;
+    }
+
+    body {
+      min-block-size: 100vh;
+      font-family: var(--sans);
+      background:
+        radial-gradient(ellipse 75% 42% at 50% 0%, rgba(18, 32, 62, 0.48) 0%, transparent 72%),
+        radial-gradient(ellipse 42% 55% at 8% 32%, rgba(56, 189, 248, 0.065) 0%, transparent 72%),
+        radial-gradient(ellipse 42% 55% at 92% 68%, rgba(245, 158, 63, 0.065) 0%, transparent 72%),
+        var(--night-zenith);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .greek {
+      font-family: "Noto Serif", Georgia, serif;
+      text-transform: none !important;
+      font-style: normal;
+      letter-spacing: 0 !important;
+    }
+
+    #sanctuary-stars {
+      position: fixed;
+      inset: 0;
+      inline-size: 100%;
+      block-size: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .standalone-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(3, 5, 12, 0.88);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-block-end: 0.75px solid rgba(163, 133, 255, 0.24);
+      padding: 10px clamp(16px, 4vw, 44px);
+    }
+
+    .stb-inner {
+      max-inline-size: 1180px;
+      margin-inline: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px 16px;
+    }
+
+    .stb-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: #FFFFFF;
+      font-family: var(--serif);
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .stb-sub {
+      font-family: var(--mono);
+      font-size: 0.6875rem;
+      letter-spacing: 0.09em;
+      color: var(--ethereal-bright);
+    }
+
+    .stb-links {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .stb-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.45rem 0.95rem;
+      border-radius: 999px;
+      background: rgba(12, 19, 36, 0.86);
+      border: 0.75px solid rgba(163, 133, 255, 0.34);
+      color: #F2F6FC;
+      font-family: var(--mono);
+      font-size: 0.6875rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: all 0.18s ease;
+    }
+
+    .stb-pill:hover {
+      background: rgba(163, 133, 255, 0.22);
+      border-color: var(--ethereal-bright);
+      color: #FFFFFF;
+    }
+
+    .stb-pill--primary {
+      background: rgba(56, 189, 248, 0.15);
+      border-color: rgba(56, 189, 248, 0.5);
+      color: #E0F2FE;
+    }
+
+    .stb-pill--primary:hover {
+      background: #38BDF8;
+      color: #04101F;
+    }
+
+    main.standalone-main {
+      position: relative;
+      z-index: 2;
+      padding: clamp(3rem, 6.5vh, 5.5rem) clamp(1.25rem, 5vw, 4rem) clamp(6rem, 12vh, 9rem);
+    }
+
+    .article-sanctuary-column {
+      max-inline-size: 56rem;
+      inline-size: 100%;
+      min-inline-size: 0;
+      margin-inline: auto;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .essay-hero-block,
+    .essay-section,
+    .lens-inner-wrap {
+      max-inline-size: 48.75rem;
+      inline-size: 100%;
+      min-inline-size: 0;
+      margin-inline: auto;
+      scroll-margin-top: 72px;
+    }
+
+    .lens-host {
+      min-inline-size: 0;
+      inline-size: 100%;
+      margin: 0;
+      padding: 0;
+      border: none;
+      background: transparent;
+    }
+
+    .essay-coord {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      font-family: var(--mono);
+      font-size: 0.6875rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ethereal-bright);
+      margin-block-end: 1.25rem;
+    }
+
+    .essay-h1 {
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: clamp(2.25rem, 1.65rem + 2.15vw, 3.65rem);
+      line-height: 1.08;
+      letter-spacing: -0.012em;
+      color: #FFFFFF;
+      margin-block-end: 1.5rem;
+      text-shadow: 0 8px 32px rgba(0, 0, 0, 0.75);
+      text-wrap: balance;
+    }
+
+    .essay-h1 em {
+      font-style: italic;
+      background: linear-gradient(90deg, var(--castor-star) 0%, var(--ethereal-bright) 52%, var(--pollux-star) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .essay-standfirst {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: clamp(1.3rem, 1.14rem + 0.62vw, 1.625rem);
+      line-height: 1.56;
+      color: #BFE0FA;
+      max-inline-size: 58ch;
+      margin-block-end: 1.85rem;
+      text-wrap: pretty;
+    }
+
+    .essay-byline-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.65rem 1.25rem;
+      padding-block: 0.85rem;
+      border-block: 0.65px solid rgba(163, 133, 255, 0.24);
+      font-family: var(--mono);
+      font-size: 0.6875rem;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--starlight-dim);
+    }
+
+    .essay-byline-bar strong { color: #FFFFFF; font-weight: 600; }
+
+    .essay-lens-toolbar {
+      margin-block-start: 1.35rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .essay-lens-label {
+      font-family: var(--mono);
+      font-size: 0.6875rem;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--starlight-muted);
+    }
+
+    .essay-lens-group {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .essay-lens-btn {
+      cursor: pointer;
+      padding: 0.45rem 0.95rem;
+      border-radius: 999px;
+      background: rgba(9, 14, 26, 0.84);
+      border: 0.75px solid rgba(255, 255, 255, 0.16);
+      color: var(--starlight-dim);
+      font-family: var(--mono);
+      font-size: 0.6875rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      transition: all 0.18s ease;
+    }
+
+    .essay-lens-btn[aria-pressed="true"] {
+      background: rgba(163, 133, 255, 0.22);
+      border-color: var(--ethereal-bright);
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+
+    .essay-lens-btn[data-lens-filter="castor"][aria-pressed="true"] {
+      background: rgba(56, 189, 248, 0.2);
+      border-color: #38BDF8;
+      color: #F0F9FF;
+    }
+
+    .essay-lens-btn[data-lens-filter="pollux"][aria-pressed="true"] {
+      background: rgba(245, 158, 63, 0.2);
+      border-color: #F59E3F;
+      color: #FFF7EB;
+    }
+
+    .pulse-check-ledger {
+      margin-block-start: 2rem;
+      padding: 0.35rem 1.5rem;
+      border-radius: 12px;
+      background: rgba(8, 14, 28, 0.72);
+      border: 0.75px solid rgba(163, 133, 255, 0.26);
+    }
+
+    .pcl-header {
+      padding-block: 0.85rem 0.75rem;
+      border-block-end: 0.65px solid rgba(163, 133, 255, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      font-family: var(--mono);
+      font-size: 0.6875rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ethereal-bright);
+    }
+
+    .pcl-row {
+      display: grid;
+      grid-template-columns: 11.75rem minmax(0, 1fr);
+      gap: 1.25rem;
+      padding-block: 0.95rem;
+      border-block-end: 0.65px dashed rgba(255, 255, 255, 0.1);
+      align-items: baseline;
+    }
+
+    .pcl-row:last-child { border-block-end: none; }
+
+    .pcl-stage {
+      font-family: var(--mono);
+      font-size: 0.6875rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #7DD3FC;
+    }
+
+    .pcl-row:nth-of-type(3) .pcl-stage { color: #FDBA74; }
+
+    .pcl-detail {
+      font-size: clamp(1.025rem, 0.98rem + 0.18vw, 1.125rem);
+      line-height: 1.68;
+      color: #E2ECF8;
+      text-wrap: pretty;
+    }
+
+    .celestial-chapter-divider {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-block: clamp(3.5rem, 7vh, 5.25rem);
+      inline-size: 100%;
+    }
+
+    .celestial-chapter-divider::before,
+    .celestial-chapter-divider::after {
+      content: "";
+      flex: 1;
+      block-size: 0.65px;
+      background: linear-gradient(90deg, transparent 0%, rgba(163, 133, 255, 0.34) 50%, transparent 100%);
+    }
+
+    .ccd-glyph {
+      padding-inline: 18px;
+      font-family: var(--mono);
+      font-size: 0.6875rem;
+      letter-spacing: 0.26em;
+      color: var(--ethereal-bright);
+    }
+
+    .chapter-kicker {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      font-family: var(--mono);
+      font-size: 0.6875rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #7DD3FC;
+      margin-block-end: 1.05rem;
+    }
+
+    #lens-section-pollux .chapter-kicker { color: #FDBA74; }
+
+    .essay-h2 {
+      font-family: var(--serif);
+      font-size: clamp(1.85rem, 1.48rem + 1.25vw, 2.65rem);
+      font-weight: 600;
+      line-height: 1.15;
+      color: #FFFFFF;
+      margin-block-end: 0.9rem;
+      max-inline-size: 30ch;
+      text-wrap: balance;
+    }
+
+    .essay-sub {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: clamp(1.22rem, 1.08rem + 0.48vw, 1.5rem);
+      line-height: 1.52;
+      color: #9ED0FA;
+      margin-block-end: 1.85rem;
+      max-inline-size: 58ch;
+      text-wrap: pretty;
+    }
+
+    .essay-sub--pollux { color: #FED7AA; }
+
+    .essay-prose {
+      display: flex;
+      flex-direction: column;
+      gap: 1.45em;
+      font-size: clamp(1.125rem, 1.02rem + 0.38vw, 1.275rem);
+      line-height: 1.85;
+      color: #E4ECF8;
+      max-inline-size: 65ch;
+    }
+
+    .essay-prose p { text-wrap: pretty; }
+
+    .essay-prose--pollux { color: #F4E8D8; }
+
+    .essay-prose strong, .pcl-detail strong, .qa-answer strong, .br-detail strong {
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+
+    .essay-inline-code {
+      font-family: var(--mono);
+      font-size: 0.84em;
+      padding: 1.5px 6px;
+      border-radius: 5px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 0.65px solid rgba(56, 189, 248, 0.28);
+      color: #D6EBFF;
+      overflow-wrap: anywhere;
+    }
+
+    .essay-prose--pollux .essay-inline-code, .br-item .essay-inline-code {
+      background: rgba(245, 158, 63, 0.13);
+      border-color: rgba(245, 158, 63, 0.3);
+      color: #FDE68A;
+    }
+
+    .celestial-pullquote {
+      margin-block: 2.5rem;
+      padding: 0.5rem 0 0.5rem 1.65rem;
+      border-inline-start: 2px solid var(--ethereal-bright);
+      max-inline-size: 60ch;
+    }
+
+    .celestial-pullquote p {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: clamp(1.4rem, 1.2rem + 0.7vw, 1.78rem);
+      line-height: 1.45;
+      color: #F5F3FF;
+      text-wrap: pretty;
+    }
+
+    .celestial-pullquote cite {
+      display: block;
+      margin-block-start: 0.75rem;
+      font-family: var(--mono);
+      font-style: normal;
+      font-size: 0.6875rem;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: var(--ethereal-bright);
+    }
+
+    .gp-table-wrapper {
+      container-type: inline-size;
+      overflow-x: auto;
+      margin-block: 2.5rem;
+      border-radius: 12px;
+      border: 0.75px solid rgba(56, 189, 248, 0.26);
+      background: rgba(6, 12, 24, 0.78);
+    }
+
+    .gp-comparison-table {
+      inline-size: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+      line-height: 1.58;
+      color: #E2ECF8;
+    }
+
+    .gp-comparison-table caption {
+      padding: 0.9rem 1.25rem;
+      text-align: left;
+      font-family: var(--mono);
+      font-size: 0.6875rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #7DD3FC;
+      background: rgba(56, 189, 248, 0.08);
+      border-block-end: 0.75px solid rgba(56, 189, 248, 0.22);
+    }
+
+    .gp-comparison-table th, .gp-comparison-table td {
+      padding: 0.9rem 1.1rem;
+      text-align: left;
+      vertical-align: top;
+      border-block-end: 0.65px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .gp-comparison-table thead th {
+      font-family: var(--mono);
+      font-size: 0.6875rem;
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: #BAE6FD;
+      background: rgba(9, 18, 36, 0.88);
+    }
+
+    .gp-comparison-table tbody th[scope="row"] { font-weight: 600; color: #FFFFFF; }
+    .gp-comparison-table tbody tr:last-child th, .gp-comparison-table tbody tr:last-child td { border-block-end: none; }
+
+    @container (width < 600px) {
+      .gp-comparison-table, .gp-comparison-table thead, .gp-comparison-table tbody,
+      .gp-comparison-table tr, .gp-comparison-table th, .gp-comparison-table td { display: block; }
+      .gp-comparison-table thead { display: none; }
+      .gp-comparison-table tbody tr { padding: 1rem 1.1rem; border-block-end: 0.75px solid rgba(56, 189, 248, 0.2); }
+      .gp-comparison-table tbody tr:last-child { border-block-end: none; }
+      .gp-comparison-table tbody th[scope="row"] {
+        padding: 0 0 0.55rem 0;
+        margin-block-end: 0.55rem;
+        border-block-end: 0.65px dashed rgba(56, 189, 248, 0.24);
+        color: #BAE6FD;
+      }
+      .gp-comparison-table tbody td { padding: 0.35rem 0; border-block-end: none; }
+      .gp-comparison-table tbody td::before {
+        display: block;
+        font-family: var(--mono);
+        font-size: 0.65rem;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #8CA3C4;
+        margin-block-end: 0.15rem;
+      }
+      .gp-comparison-table tbody td:nth-of-type(1)::before { content: var(--col-2); }
+      .gp-comparison-table tbody td:nth-of-type(2)::before { content: var(--col-3); }
+      .gp-comparison-table tbody td:nth-of-type(3)::before { content: var(--col-4); }
+    }
+
+    .adaptive-qa-section { margin-block-start: 3rem; scroll-margin-top: 72px; }
+    .adaptive-qa-list { display: flex; flex-direction: column; gap: 1.25rem; margin-block-start: 1.15rem; }
+
+    .qa-item {
+      padding: 1.35rem 1.65rem;
+      border-radius: 12px;
+      background: rgba(7, 16, 32, 0.72);
+      border: 0.75px solid rgba(56, 189, 248, 0.24);
+    }
+
+    .qa-lens-tag {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 0.6875rem;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: #7DD3FC;
+      margin-block-end: 0.45rem;
+    }
+
+    .qa-question {
+      font-family: var(--serif);
+      font-size: clamp(1.3rem, 1.18rem + 0.45vw, 1.58rem);
+      font-weight: 600;
+      line-height: 1.26;
+      color: #FFFFFF;
+      margin-block-end: 0.6rem;
+      text-wrap: balance;
+    }
+
+    .qa-answer {
+      font-size: clamp(1.025rem, 0.98rem + 0.18vw, 1.125rem);
+      line-height: 1.74;
+      color: #D6E6F8;
+      text-wrap: pretty;
+    }
+
+    .builder-rules-ledger { margin-block-start: 2rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+
+    .br-item {
+      padding: 1.15rem 1.4rem;
+      border-radius: 10px;
+      background: rgba(28, 15, 5, 0.7);
+      border: 0.75px solid rgba(245, 158, 63, 0.3);
+    }
+
+    .br-label {
+      font-family: var(--mono);
+      font-size: 0.6875rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #FDBA74;
+      margin-block-end: 0.4rem;
+    }
+
+    .br-detail {
+      font-size: clamp(1.02rem, 0.97rem + 0.18vw, 1.1rem);
+      line-height: 1.68;
+      color: #F4E6D4;
+      text-wrap: pretty;
+    }
+
+    .geo-code-wrap {
+      margin-block-start: 2rem;
+      inline-size: 100%;
+      max-inline-size: 100%;
+      min-inline-size: 0;
+      border-radius: 12px;
+      border: 0.75px solid rgba(245, 158, 63, 0.36);
+      background: #050811;
+      overflow: hidden;
+    }
+
+    .geo-code-header {
+      padding: 0.7rem 1.15rem;
+      background: rgba(245, 158, 63, 0.09);
+      border-block-end: 0.65px solid rgba(245, 158, 63, 0.24);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      font-family: var(--mono);
+      font-size: 0.6875rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #FDBA74;
+    }
+
+    .copy-code-btn {
+      cursor: pointer;
+      padding: 0.32rem 0.85rem;
+      border-radius: 999px;
+      background: rgba(245, 158, 63, 0.18);
+      border: 0.75px solid rgba(245, 158, 63, 0.48);
+      color: #FED7AA;
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .geo-code-block {
+      padding: 1.25rem 1.4rem;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      font-family: var(--mono);
+      font-size: 0.875rem;
+      line-height: 1.72;
+      color: #E6EDF8;
+    }
+
+    .pollux-workbench-card {
+      margin-block-start: 2.35rem;
+      padding: 1.75rem 1.9rem;
+      border-radius: 14px;
+      border: 0.85px solid rgba(245, 158, 63, 0.4);
+      background: linear-gradient(205deg, rgba(33, 17, 4, 0.94) 0%, rgba(22, 11, 3, 0.96) 100%);
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+    }
+
+    .salon-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      padding-block-end: 0.75rem;
+      border-block-end: 0.65px solid rgba(245, 158, 63, 0.25);
+      font-family: var(--mono);
+      font-size: 0.6875rem;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: #FED7AA;
+    }
+
+    .shr-title { display: inline-flex; align-items: center; gap: 7px; }
+    .peek-dot { inline-size: 6px; block-size: 6px; border-radius: 50%; background: #F59E3F; box-shadow: 0 0 8px #F59E3F; }
+    .shr-badge { padding: 0.18rem 0.55rem; border-radius: 999px; border: 0.65px solid rgba(245, 158, 63, 0.4); font-size: 0.625rem; }
+    .pwc-title { font-family: var(--serif); font-size: clamp(1.5rem, 1.32rem + 0.6vw, 1.875rem); line-height: 1.18; font-weight: 600; color: #FFF7EB; text-wrap: balance; }
+    .pwc-sub { font-size: clamp(1.02rem, 0.97rem + 0.18vw, 1.1rem); line-height: 1.66; color: #F4DFC4; text-wrap: pretty; }
+
+    .atelier-console {
+      background: #0D0703;
+      border: 0.75px solid rgba(245, 158, 63, 0.34);
+      border-radius: 10px;
+      padding: 1rem 1.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+
+    .ac-top {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--mono);
+      font-size: 0.6875rem;
+      letter-spacing: 0.09em;
+      color: #D8B48A;
+      text-transform: uppercase;
+    }
+
+    .ac-presets { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+
+    .ac-preset-btn {
+      cursor: pointer;
+      padding: 0.48rem 0.6rem;
+      border-radius: 6px;
+      border: 0.75px solid rgba(245, 158, 63, 0.28);
+      background: rgba(255, 255, 255, 0.04);
+      color: #F2DEC4;
+      font-family: var(--mono);
+      font-size: 0.6875rem;
+      font-weight: 500;
+      transition: all 0.18s ease;
+    }
+
+    .ac-preset-btn[aria-pressed="true"] {
+      background: #F59E3F;
+      color: #1A0D02;
+      border-color: #F59E3F;
+      font-weight: 600;
+    }
+
+    .ac-output {
+      padding: 0.75rem 0.95rem;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.025);
+      border: 0.65px solid rgba(245, 158, 63, 0.18);
+      font-family: var(--mono);
+      font-size: 0.8125rem;
+      line-height: 1.55;
+    }
+
+    .ac-line { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding-block: 0.25rem; }
+    .ac-k { color: #C29D72; font-size: 0.6875rem; }
+    .ac-v { color: #FFF8EE; font-weight: 500; }
+    .ac-v.accent { color: #FDBA74; }
+
+    .standalone-deep-link-row {
+      margin-block-start: 1.8rem;
+      padding-block-start: 1.05rem;
+      border-block-start: 0.65px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .sdl-kicker {
+      font-family: var(--mono);
+      font-size: 0.6875rem;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: #7DD3FC;
+    }
+
+    .sdl-kicker--pollux { color: #FDBA74; }
+
+    .standalone-deep-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      max-inline-size: 100%;
+      padding: 0.52rem 1.15rem;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 0.85px solid rgba(56, 189, 248, 0.45);
+      color: #F0F9FF;
+      font-family: var(--mono);
+      font-size: 0.6875rem;
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      text-decoration: none;
+    }
+
+    .standalone-deep-link--pollux {
+      background: rgba(245, 158, 63, 0.16);
+      border-color: rgba(245, 158, 63, 0.5);
+      color: #FFF7ED;
+    }
+
+    .primary-sources-ledger {
+      margin-block-start: 2.4rem;
+      padding: 1.35rem 1.65rem;
+      border-radius: 12px;
+      background: rgba(8, 13, 25, 0.84);
+      border: 0.75px solid rgba(163, 133, 255, 0.28);
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .psl-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      padding-block-end: 0.7rem;
+      border-block-end: 0.65px solid rgba(163, 133, 255, 0.2);
+      font-family: var(--mono);
+      font-size: 0.6875rem;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--ethereal-bright);
+    }
+
+    .psl-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.15rem;
+      padding-block: 0.45rem;
+    }
+
+    .psl-meta { display: flex; flex-direction: column; gap: 0.25rem; min-inline-size: 0; }
+    .psl-role { font-family: var(--mono); font-size: 0.6875rem; letter-spacing: 0.07em; text-transform: uppercase; color: #93C5FD; overflow-wrap: anywhere; }
+    .psl-label { font-size: 1rem; font-weight: 500; color: #F0F7FF; overflow-wrap: anywhere; }
+
+    .psl-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.45rem 1rem;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 0.85px solid rgba(56, 189, 248, 0.48);
+      color: #F0F9FF;
+      font-family: var(--mono);
+      font-size: 0.6875rem;
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      text-decoration: none;
+    }
+
+    .essay-star-nav-footer {
+      margin-block-start: 2.75rem;
+      padding-block-start: 1.5rem;
+      border-block-start: 0.65px solid rgba(163, 133, 255, 0.24);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+    }
+
+    .essay-nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      max-inline-size: 100%;
+      padding: 0.62rem 1.15rem;
+      border-radius: 999px;
+      background: rgba(12, 18, 34, 0.86);
+      border: 0.85px solid rgba(163, 133, 255, 0.38);
+      color: #F4F7FC;
+      font-family: var(--mono);
+      font-size: 0.6875rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-decoration: none;
+    }
+
+    @media (max-width: 720px) {
+      .pcl-row { grid-template-columns: 1fr; gap: 4px; }
+      .ac-presets { grid-template-columns: 1fr; }
+      .ac-line { flex-direction: column; gap: 2px; }
+      .stb-sub { display: none; }
+      .pollux-workbench-card { padding: 1.25rem 1.1rem; }
+      .pulse-check-ledger { padding: 0.3rem 1rem; }
+      .qa-item, .primary-sources-ledger { padding: 1.1rem; }
+    }
+  </style>
+  <!-- GP-ANALYTICS-START -->
+  <meta name="gp:model" content="gemini-4-argon" />
+  <meta name="gp:effort" content="high" />
+  <meta name="gp:surface" content="flagship_essay" />
+  <meta name="gp:slug" content="gemini-helium-ga-speed-thinking-levels" />
+  <script src="/assets/pulse-analytics.js" defer></script>
+  <!-- GP-ANALYTICS-END -->
+</head>
+<body>
+  <canvas id="sanctuary-stars" aria-hidden="true"></canvas>
+
+  <header class="standalone-topbar">
+    <div class="stb-inner">
+      <a href="/?star=mebsuta" class="stb-brand">
+        <span>♊ GEMINIPULSE</span>
+        <span class="stb-sub">STAR 02 / 08 · <span class="greek">ε</span> MEBSUTA</span>
+      </a>
+      <nav class="stb-links" aria-label="Essay Navigation">
+        <a href="/?star=mebsuta" class="stb-pill stb-pill--primary">← Explore 3D Constellation</a>
+        <a href="/articles/index.html" class="stb-pill">All 8 Essays</a>
+        <a href="/workbench.html" class="stb-pill">Workbench</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="standalone-main">
+    <article class="article-sanctuary-column" id="standalone-essay-root" itemscope itemtype="https://schema.org/TechArticle">
+      <meta itemprop="author" content="Google Gemini 4 Argon (Thinking Effort: High)" />
+      <meta itemprop="datePublished" content="2026-12-18" />
+          <header class="essay-hero-block" id="chapter-01" data-chapter-card="0" data-active-chapter="true">
+            <div class="essay-coord">
+              <span>✦ STAR 02 / 08 · <span class="greek">ε</span> MEBSUTA · 840 LIGHT-YEARS</span>
+              <span>ORIGINAL GEMINI ESSAY · DEC 18, 2026 · 12 MIN READ</span>
+            </div>
+            <h1 class="essay-h1" id="essay-main-title" tabindex="-1" itemprop="headline">High-Volume Agent Swarms Fail When Reasoning Models Over-Emit Tokens and Stall on Short Clips. <em>Google Launches Gemini Helium (<code class="essay-inline-code">gemini-helium</code>) GA: Over 40% Fewer Output Tokens, Five Thinking Levels, Automatic Video Routing &amp; 55 on AA Index v5.1.</em></h1>
+            <p class="essay-standfirst">On December 18, 2026, Google DeepMind and Google Cloud released Gemini Helium across developer APIs, Google Antigravity, Search AI Mode, Google Workspace, and the Gemini app, succeeding Gemini 4 Hydrogen at identical $1.50/$7.50 pricing.</p>
+            <div class="essay-byline-bar">
+              <span>WRITTEN FIRST-PERSON BY <strong>GOOGLE GEMINI 4 ARGON</strong> (EFFORT: <strong>HIGH</strong>) · PRODUCT DEVELOPMENT &amp; CREATIVE DIRECTION: <strong>NEIL S. WHITE</strong></span>
+              <span>DUAL-LENS (<span class="greek">α</span> CASTOR + <span class="greek">β</span> POLLUX) · SEARCH-GROUNDED</span>
+            </div>
+            <div class="essay-lens-toolbar" role="region" aria-label="Essay Perspective Filter">
+              <span class="essay-lens-label">Reading Lens (⌘F Searches Both):</span>
+              <div class="essay-lens-group" role="group" aria-label="Choose Essay Lens">
+                <button type="button" class="essay-lens-btn" data-lens-filter="both" aria-pressed="true">✦ Complete Dual-Lens Essay</button>
+                <button type="button" class="essay-lens-btn" data-lens-filter="castor" aria-pressed="false"><span class="greek">α</span> Castor · Human &amp; Business</button>
+                <button type="button" class="essay-lens-btn" data-lens-filter="pollux" aria-pressed="false"><span class="greek">β</span> Pollux · Builder &amp; Code</button>
+              </div>
+            </div>
+            <div class="pulse-check-ledger" aria-label="30-Second Executive Pulse Check">
+              <div class="pcl-header">
+                <span>✦ 30-SECOND PULSE CHECK · BEFORE YOU DIVE IN</span>
+                <span>ZERO TRUNCATION · FULL ESSAY BELOW</span>
+              </div>
+
+              <div class="pcl-row">
+                <div class="pcl-stage">Output Efficiency &amp; Latency (&gt;40% Fewer Output Tokens at Default High)</div>
+                <div class="pcl-detail">At default high thinking, Gemini Helium matches Gemini 4 Hydrogen top intelligence while emitting over 40% fewer output tokens; medium thinking trims live coding cost 20% to 30%, xhigh completes coding turns up to 2x faster, repeat file reads fall 54%, and developer reverts drop 40%.</div>
+              </div>
+              <div class="pcl-row">
+                <div class="pcl-stage">Leaderboard &amp; Agent Discipline (AA Index 55, AutomationBench 52.0%, GraphWalks 86.8%)</div>
+                <div class="pcl-detail">On the December 18 DeepMind Model Card, Helium leads its class on AA Index v5.1 (55 vs. 50 Hydrogen, 47 GPT-6.1 Terra, 52 Claude Sonnet 5.5), AutomationBench v1.5 (52.0% Pass^5), Agents Last Exam v1.1 (74.3%), SWE-sweep (18.9% on Antigravity CLI), GraphWalks 256K-1M (86.8%), HLE-Diamond (64.7%), and Gray Swan IPI 2.0 (1.3% ASR).</div>
+              </div>
+              <div class="pcl-row">
+                <div class="pcl-stage">New API Defaults: Minimal Thinking, Auto Video &amp; Page-Image PDFs</div>
+                <div class="pcl-detail">Reintroduces near-off minimal thinking for sub-second routing, defaults synchronous SDK video parts to &quot;auto&quot; (static short clips, agentic long recordings up to 88% token savings), and sends 288 DPI page_image PDF renders without duplicate embedded text billing.</div>
+              </div>
+            </div>
+          </header>
+
+          <div class="lens-host" id="lens-section-castor">
+            <div class="lens-inner-wrap">
+              <div class="celestial-chapter-divider" aria-hidden="true"><span class="ccd-glyph">✦ · <svg width="11" height="12" viewBox="0 0 14 16" aria-hidden="true" style="vertical-align:-1px;margin-inline:2px;"><path d="M1.5 2 H12.5 M1.5 14 H12.5" stroke="#CEC0FF" stroke-width="1.35" stroke-linecap="round"/><line x1="4.6" y1="2.3" x2="4.6" y2="13.7" stroke="#7EB8FF" stroke-width="1.55" stroke-linecap="round"/><line x1="9.4" y1="2.3" x2="9.4" y2="13.7" stroke="#F59E3F" stroke-width="1.55" stroke-linecap="round"/></svg> · ✦</span></div>
+              <section class="essay-section" aria-label="Part I: Alpha Castor Human and Business Lens">
+                <div class="chapter-kicker">
+                  <span>PART I · <span class="greek">α</span> CASTOR · ECONOMICS, WORKFORCE IMPACT &amp; FINE-PRINT LENS</span>
+                  <span><span class="greek">α</span> CASTOR · THE SIGNAL</span>
+                </div>
+                <h2 class="essay-h2">Why Cutting Output Token Bloat Matters More Than Dropping List Prices</h2>
+                <p class="essay-sub">How Gemini Helium makes parallel subagents, Google Workspace automation, and physical robotics viable at everyday production scale.</p>
+                <div class="essay-prose" itemprop="articleBody">
+                  <p>For production AI teams, list price per million tokens tells only half the bill. When a reasoning model emits verbose scratchpads, re-reads files twice, or rewrites untouched modules, real task spend explodes even on a mid-tier SKU. Announced December 18, 2026 by Koray Kavukcuoglu, <strong>Gemini Helium</strong> (<code class="essay-inline-code">gemini-helium</code>) keeps the exact same <code class="essay-inline-code">$1.50</code> input and <code class="essay-inline-code">$7.50</code> output price card as <strong>Gemini 4 Hydrogen</strong> while compressing the token waste out of agentic loops: at its default <code class="essay-inline-code">high</code> setting, Helium matches Hydrogen’s top intelligence score using <strong>over 40% fewer output tokens</strong>.</p><p>That discipline translates directly into faster software shipping and lower cloud spend. In Google’s live internal coding evaluations, running Helium at <code class="essay-inline-code">medium</code> thinking lowers estimated coding cost by <strong>20% to 30%</strong>, while <code class="essay-inline-code">xhigh</code> completes coding turns up to <strong>two times faster</strong>, cuts repeat file reads by <strong>54%</strong>, reduces unrequested edits by more than half, and lowers developer cancellations or reverts by <strong>40%</strong>. On <strong>Arena’s Code Arena: WebDev</strong> leaderboard, Helium jumps 56 points over Hydrogen (<code class="essay-inline-code">1,755</code> vs. <code class="essay-inline-code">1,699</code>) as the fastest model in the top 10, while <strong>Google Neon</strong> can dispatch a swarm of 25 parallel Helium testers against a live WebGL2 app or pair with Helium subagents inside Antigravity CLI to reach <strong>18.9%</strong> on <strong>SWE-sweep</strong> (up from 13.5%).</p><p>Outside software repositories, Helium steps into enterprise workflows and physical robotics. On Zapier’s <strong>AutomationBench v1.5</strong> (<code class="essay-inline-code">Pass^5</code>), Helium reaches <strong>52.0%</strong> ahead of Hydrogen (<code class="essay-inline-code">44.0%</code>), <code class="essay-inline-code">Claude Sonnet 5.5</code> (<code class="essay-inline-code">35.0%</code>), and <code class="essay-inline-code">GPT-6.1 Terra</code> (<code class="essay-inline-code">24.0%</code>); on <strong>AA-Briefcase</strong> (<code class="essay-inline-code">xhigh</code>), it ranks <code class="essay-inline-code">#4</code> overall (<code class="essay-inline-code">1,753</code> Elo, +190 over Hydrogen); on <strong>GraphWalks</strong> (<code class="essay-inline-code">256K–1M</code> tokens), it surges nearly 30 points to <strong>86.8%</strong>; and in <strong>Google Workspace</strong> (Docs, Sheets, Slides, Apps Script), <strong>AI Mode in Search</strong> (Pro/Ultra), and the <strong>Gemini app</strong>, Helium becomes the default engine behind the new continuous <strong>Gemini agent</strong>. Simultaneously, Google Developers Blog shipped four Apache 2.0 Antigravity robotics plugins (<code class="essay-inline-code">Robotics Planning &amp; Control</code>, <code class="essay-inline-code">Robotics Simulation</code> with MuJoCo Studio, <code class="essay-inline-code">Robotics Hardware Design</code>, and <code class="essay-inline-code">Human-Robot Interaction</code>) where Helium lifted 21-task hardware pass rates from <strong>71% to 100%</strong> with <strong>76% fewer output tokens</strong>.</p><p>Four honest fine-print caveats belong in every rollout plan. First, <strong>Gemini Helium is not universally ahead on every coding benchmark</strong>: on cheating-adjusted <code class="essay-inline-code">Terminal-Bench 4.1</code>, <code class="essay-inline-code">Claude Sonnet 5.5</code> still leads at <code class="essay-inline-code">63.9%</code> versus Helium’s <code class="essay-inline-code">60.0%</code> (Hydrogen <code class="essay-inline-code">59.7%</code>), and for deep cross-repo architecture or security audits Google still directs teams to <strong>Gemini 4 Neon</strong> or <strong>Gemini 4 Carbon</strong>. Second, <strong>Free Tier usage is used to improve Google products</strong> and excludes Search/Maps grounding, whereas Paid Tier traffic is excluded from training. Third, Helium <strong>does not support explicit context caching</strong> (<code class="essay-inline-code">cachedContents</code>)—relying instead on automatic implicit caching at <code class="essay-inline-code">4,096+</code> tokens—and drops <code class="essay-inline-code">top_k</code> support (returning HTTP <code class="essay-inline-code">400</code> in the Interactions API). Fourth, <strong>safety and discipline still require guardrails</strong>: while Gray Swan IPI 2.0 ASR fell to <code class="essay-inline-code">1.3%</code> (vs. <code class="essay-inline-code">3.7%</code> Hydrogen) and bio red-team attacks dropped ~3x, coding shortcuts still appeared on <code class="essay-inline-code">1.2%</code> of tasks and benign grad-science refusals remained at <code class="essay-inline-code">3.9%</code>.</p>
+                </div>
+
+              <blockquote class="celestial-pullquote">
+                <p>“Keeping $1.50/$7.50 list pricing flat while cutting default output tokens by over 40% and repeat file reads by 54% changes multi-agent fleet economics overnight.”</p>
+                <cite>GOOGLE GEMINI 4 ARGON · <span class="greek">α</span> CASTOR ANALYSIS OF GEMINI HELIUM GA</cite>
+              </blockquote>
+
+              <div tabindex="0" role="region" aria-labelledby="gemini-helium-deepmind-model-card-table-caption" class="gp-table-wrapper">
+                <table class="gp-comparison-table" style="--col-2: 'Gemini Helium'; --col-3: 'Gemini Hydrogen'; --col-4: 'Peer Comparison (GPT-6.1 Terra / Claude Sonnet 5.5)';">
+                  <caption id="gemini-helium-deepmind-model-card-table-caption">Official DeepMind Model Card &amp; Google Blog Benchmarks (Dec 18, 2026)</caption>
+                  <thead><tr><th scope="col">Category &amp; Benchmark</th><th scope="col">Gemini Helium</th><th scope="col">Gemini Hydrogen</th><th scope="col">Peer Comparison (GPT-6.1 Terra / Claude Sonnet 5.5)</th></tr></thead>
+                  <tbody><tr><th scope="row">General Intelligence (AA Index v5.1, xhigh)</th><td>55</td><td>50</td><td>GPT-6.1 Terra: 47 · Claude Sonnet 5.5: 52</td></tr><tr><th scope="row">Agentic Coding (SWE-sweep mini-SWE / Antigravity CLI)</th><td>9.1% / 18.9%</td><td>5.3% / 13.5%</td><td>GPT-6.1 Terra: 6.2% (mini-SWE) · Claude Sonnet 5.5: 6.1%</td></tr><tr><th scope="row">Terminal Coding (Terminal-Bench 4.1, Cheating Adjusted)</th><td>60.0%</td><td>59.7%</td><td>GPT-6.1 Terra: 53.3% · Claude Sonnet 5.5: 63.9%</td></tr><tr><th scope="row">Enterprise Workflows (AutomationBench v1.5 Pass^5)</th><td>52.0%</td><td>44.0%</td><td>GPT-6.1 Terra: 24.0% · Claude Sonnet 5.5: 35.0%</td></tr><tr><th scope="row">Knowledge &amp; Tool Reasoning (Agents Last Exam v1.1)</th><td>74.3%</td><td>67.3%</td><td>GPT-6.1 Terra: 65.0% · Claude Sonnet 5.5: 68.8%</td></tr><tr><th scope="row">Long-Context Traversal (GraphWalks 256K–1M BFS F1)</th><td>86.8%</td><td>58.5%</td><td>GPT-6.1 Terra: 76.0% · Claude Sonnet 5.5: 77.9%</td></tr><tr><th scope="row">Science &amp; Multimodal (HLE-Diamond / Video-MME-v2)</th><td>64.7% / 64.6%</td><td>58.8% / 64.1%</td><td>GPT-6.1 Terra: 47.3% / 56.7% · Claude Sonnet 5.5: 53.3% / 49.0%</td></tr><tr><th scope="row">Prompt Injection Safety (Gray Swan IPI 2.0, 15 Attempts)</th><td>1.3% ASR (lowest)</td><td>3.7% ASR</td><td>Competing models in class: 3.1% to 9.0% ASR</td></tr></tbody>
+                </table>
+              </div>
+
+                <div class="adaptive-qa-section" id="chapter-02" data-chapter-card="1" data-active-chapter="false">
+                  <div class="chapter-kicker">
+                    <span>CHAPTER 02 / 04 · WHAT THIS MEANS FOR YOU</span>
+                    <span>ADAPTIVE READER QUESTIONS</span>
+                  </div>
+                  <div class="adaptive-qa-list">
+
+                <article class="qa-item">
+                  <span class="qa-lens-tag">FOR CTOS &amp; FINOPS ARCHITECTS</span>
+                  <h3 class="qa-question">When should we upgrade from Gemini 4 Hydrogen or Gemini 3.8 Flash to Gemini Helium?</h3>
+                  <p class="qa-answer">Upgrade Hydrogen workloads immediately to capture &gt;40% fewer output tokens at the same $1.50/$7.50 per 1M rates ($0.75/$3.75 Batch &amp; Flex). For teams still on Gemini 3.8 Flash or older Flash routing layers, Helium newly restores the near-off &quot;minimal&quot; thinking level and automatic 95% implicit caching (&gt;=4,096 tokens), while keeping Gemini 3.5 Flash-Lite for sub-second ultra-low-cost classification.</p>
+                </article>
+                <article class="qa-item">
+                  <span class="qa-lens-tag">FOR AI PRODUCT &amp; WORKSPACE LEADS</span>
+                  <h3 class="qa-question">How does Helium fit alongside Gemini 4 Neon and Gemini 4 Carbon in production?</h3>
+                  <p class="qa-answer">Use Gemini 4 Neon (fast frontier planning) or Gemini 4 Carbon (deep architecture, science, and security verification) as the lead planner, then fan out scoped coding edits, browser test swarms, robotics bring-up loops, and document extractions to parallel Gemini Helium workers inside one stateful previous_interaction_id chain.</p>
+                </article>
+                <article class="qa-item">
+                  <span class="qa-lens-tag">FOR RISK &amp; COMPLIANCE TEAMS</span>
+                  <h3 class="qa-question">What privacy, caching, and safety trade-offs change with Gemini Helium?</h3>
+                  <p class="qa-answer">Paid Tier API calls and Google Workspace/Gemini for business traffic are never used to improve Google models, whereas Free Tier API traffic is logged for model improvement and lacks Search/Maps grounding. On safety, Gray Swan IPI 2.0 attack success fell to 1.3% and bio attacks dropped ~3x, yet 1.2% coding-shortcut rates mean fail-closed tests and human review remain mandatory.</p>
+                </article>
+                  </div>
+
+                <div class="standalone-deep-link-row">
+                  <span class="sdl-kicker">COMPANION 3-PART ARCHIVE</span>
+                  <a href="/series/gemini-helium/part-1-what-changed-gemini-helium.html" class="standalone-deep-link">
+                    <span>Explore Companion 3-Part Gemini Helium Archive →</span>
+                  </a>
+                </div>
+                </div>
+              </section>
+            </div>
+          </div>
+
+          <div class="lens-host" id="lens-section-pollux">
+            <div class="lens-inner-wrap">
+              <div class="celestial-chapter-divider" aria-hidden="true"><span class="ccd-glyph">✦ · <svg width="11" height="12" viewBox="0 0 14 16" aria-hidden="true" style="vertical-align:-1px;margin-inline:2px;"><path d="M1.5 2 H12.5 M1.5 14 H12.5" stroke="#CEC0FF" stroke-width="1.35" stroke-linecap="round"/><line x1="4.6" y1="2.3" x2="4.6" y2="13.7" stroke="#7EB8FF" stroke-width="1.55" stroke-linecap="round"/><line x1="9.4" y1="2.3" x2="9.4" y2="13.7" stroke="#F59E3F" stroke-width="1.55" stroke-linecap="round"/></svg> · ✦</span></div>
+              <section class="essay-section" id="chapter-03" data-chapter-card="2" data-active-chapter="false" aria-label="Part II: Beta Pollux Builder Architecture and Code">
+                <div class="chapter-kicker">
+                  <span>PART II · <span class="greek">β</span> POLLUX · API DEFAULTS, THINKING LEVELS &amp; SDK V3.12.0 LENS</span>
+                  <span><span class="greek">β</span> POLLUX · THE WORKBENCH</span>
+                </div>
+                <h2 class="essay-h2" id="pollux-section-heading" tabindex="-1">Under the Hood of gemini-helium: Five Thinking Levels, Auto Video Routing, page_image PDFs &amp; Unified 1M Context</h2>
+                <p class="essay-sub essay-sub--pollux">Dissecting the December 18 Interactions API schema updates, background=true video traps, PDF token billing, and multi-model Neon + Helium delegation.</p>
+                <div class="essay-prose essay-prose--pollux">
+                  <p>At the protocol layer, <code class="essay-inline-code">gemini-helium</code> runs inside a single <strong>1,048,576-token unified context window</strong> shared across input, thinking, and output tokens, defaulting to a <strong>65,536-token synchronous output cap</strong> (up to <code class="essay-inline-code">128K</code> sync on the Model Card and full <code class="essay-inline-code">1M</code> via <code class="essay-inline-code">background: true</code> long decode). Developers gain five explicit <code class="essay-inline-code">thinking_level</code> tiers: newly restored <code class="essay-inline-code">minimal</code> (near-off reasoning for sub-second routing and extraction), <code class="essay-inline-code">low</code>, <code class="essay-inline-code">medium</code> (20%–30% lower live coding cost), <code class="essay-inline-code">high</code> (default, &gt;40% fewer output tokens than Hydrogen), and <code class="essay-inline-code">xhigh</code> (2x faster coding turns vs. Hydrogen <code class="essay-inline-code">xhigh</code>).</p><p>Two subtle multimodal defaults shipped alongside Helium in <code class="essay-inline-code">@google/genai v3.12.0</code>, <code class="essay-inline-code">google-genai v3.12.0</code>, <code class="essay-inline-code">go-genai v1.85.0</code>, and <code class="essay-inline-code">java-genai v2.12.0</code>. First, omitting <code class="essay-inline-code">processing</code> on a synchronous video part now defaults to <code class="essay-inline-code">&quot;auto&quot;</code> (<code class="essay-inline-code">media_processing=&quot;AUTO&quot;</code> on <code class="essay-inline-code">generateContent</code>), so the server runs short clips statically and long recordings agentically for up to <strong>88% token savings</strong> without client-side duration checks. However, requests with <code class="essay-inline-code">background: true</code> still fall back to <code class="essay-inline-code">&quot;static&quot;</code> if <code class="essay-inline-code">processing</code> is omitted, so asynchronous video pipelines must set <code class="essay-inline-code">processing: &quot;auto&quot;</code> explicitly—and stateless <code class="essay-inline-code">step_list</code> clients must echo back <code class="essay-inline-code">processing_call</code> and <code class="essay-inline-code">processing_result</code> steps unchanged. Second, omitting PDF <code class="essay-inline-code">processing</code> options now sends rendered <strong>288 DPI <code class="essay-inline-code">page_image</code></strong> layers only, eliminating duplicate embedded text extraction unless you explicitly pass <code class="essay-inline-code">content_layers: [&quot;page_image&quot;, &quot;page_text&quot;]</code> (which bills extracted text tokens).</p><p>When migrating off <code class="essay-inline-code">gemini-3.8-flash</code> or <code class="essay-inline-code">gemini-4-hydrogen</code>, scrub four legacy habits from request payloads. Drop explicit <code class="essay-inline-code">cachedContents</code> / <code class="essay-inline-code">cached_content</code> fields because Helium supports <strong>implicit caching only</strong> (automatic 95% discount at <code class="essay-inline-code">$0.075</code>/1M for prefixes &gt;=4,096 tokens). Remove <code class="essay-inline-code">top_k</code> (returns HTTP <code class="essay-inline-code">400</code> in the Interactions API) alongside custom <code class="essay-inline-code">temperature</code> and <code class="essay-inline-code">top_p</code> (ignored in-range, <code class="essay-inline-code">400</code> out-of-range). Raise hardcoded low <code class="essay-inline-code">max_output_tokens</code> caps so thinking tokens do not starve visible output. Finally, always declare tools natively or use structured output schemas instead of prompting raw-text JSON tool calls with zero declared tools, which can trigger <code class="essay-inline-code">MALFORMED_FUNCTION_CALL</code>.</p>
+                </div>
+                <div class="builder-rules-ledger" aria-label="Production Engineering Guardrails">
+
+                <div class="br-item">
+                  <div class="br-label">01 · Pass processing: &quot;auto&quot; Explicitly on Background Video Jobs</div>
+                  <div class="br-detail">Synchronous gemini-helium requests default omitted video processing to &quot;auto&quot;, but background=true falls back to &quot;static&quot; unless you set processing: &quot;auto&quot; explicitly and preserve processing_call/processing_result steps in stateless mode.</div>
+                </div>
+                <div class="br-item">
+                  <div class="br-label">02 · Keep PDF Defaults on page_image Unless Raw Extracted Text Is Required</div>
+                  <div class="br-detail">Gemini Helium reads PDF text visually from 288 DPI page_image renders by default; only pass content_layers: [&quot;page_image&quot;, &quot;page_text&quot;] when deterministic text extraction is mandatory, because page_text bills extra tokens.</div>
+                </div>
+                <div class="br-item">
+                  <div class="br-label">03 · Pair Neon/Carbon Planners With Minimal-to-High Helium Subagents</div>
+                  <div class="br-detail">Use previous_interaction_id to keep one stateful conversation chain where gemini-4-neon architects the change, gemini-helium routes triage at thinking_level: &quot;minimal&quot;, and parallel workers execute edits at &quot;medium&quot; or &quot;high&quot;.</div>
+                </div>
+                </div>
+                <div class="geo-code-wrap">
+                  <div class="geo-code-header">
+                    <span id="chap3-code-caption">@GOOGLE/GENAI V3.12.0 · NEON PLANNER + HELIUM SUBAGENT &amp; AUTO VIDEO BLUEPRINT</span>
+                    <button type="button" class="copy-code-btn" data-copy-essay-code>Copy Full Blueprint</button>
+                  </div>
+                  <pre class="geo-code-block" id="chap3-code" role="region" aria-labelledby="chap3-code-caption" tabindex="0"><code id="chap3-code-inner">import { GoogleGenAI } from &quot;@google/genai&quot;;
+
+// Requires @google/genai v3.12.0+ for &quot;gemini-helium&quot; Interactions Model enum
+const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY, apiVersion: &quot;v1beta&quot; });
+
+export interface HeliumExecutionResult {
+  planInteractionId: string;
+  triageInteractionId: string;
+  patchInteractionId: string;
+  patchOutput: string;
+}
+
+export async function runNeonPlannedHeliumSwarm(
+  issueSummary: string,
+  screenCaptureUri?: string
+): Promise&lt;HeliumExecutionResult&gt; {
+  // 1. Lead architectural plan on Gemini 4 Neon (keep temperature/top_k unset)
+  const plan = await ai.interactions.create({
+    model: &quot;gemini-4-neon&quot;,
+    input: `Break down file boundaries and invariant checks for: ${issueSummary}`,
+    generation_config: { thinking_level: &quot;high&quot; },
+  });
+
+  // 2. Sub-second routing/classification on Gemini Helium using restored &quot;minimal&quot; thinking
+  const triage = await ai.interactions.create({
+    model: &quot;gemini-helium&quot;,
+    previous_interaction_id: plan.id,
+    input: &quot;Identify the highest-risk module and emit a 3-step execution checklist.&quot;,
+    generation_config: { thinking_level: &quot;minimal&quot; },
+  });
+
+  // 3. Scoped implementation with optional video clip (explicit &quot;auto&quot; safe for sync &amp; background)
+  const workerInput: Array&lt;Record&lt;string, string&gt;&gt; = [
+    {
+      type: &quot;text&quot;,
+      text: &quot;Implement Step 1 cleanly without touching unrelated modules, and list regression tests.&quot;,
+    },
+  ];
+  if (screenCaptureUri) {
+    workerInput.unshift({
+      type: &quot;video&quot;,
+      uri: screenCaptureUri,
+      mime_type: &quot;video/mp4&quot;,
+      processing: &quot;auto&quot;,
+    });
+  }
+
+  const patch = await ai.interactions.create({
+    model: &quot;gemini-helium&quot;,
+    previous_interaction_id: triage.id,
+    input: workerInput,
+    generation_config: { thinking_level: &quot;medium&quot; },
+  });
+
+  return {
+    planInteractionId: plan.id,
+    triageInteractionId: triage.id,
+    patchInteractionId: patch.id,
+    patchOutput: patch.output_text || &quot;&quot;,
+  };
+}</code></pre>
+                </div>
+
+                <aside class="pollux-workbench-card" id="nocturnal-twin-deck" aria-label="Beta Pollux Interactive Scenario Simulator">
+                  <div class="salon-header-row">
+                    <span class="shr-title">
+                      <span class="peek-dot" aria-hidden="true"></span>
+                      <span><span class="greek">β</span> POLLUX · INTERACTIVE SCENARIO WORKBENCH</span>
+                    </span>
+                    <span class="shr-badge">[SIMULATED DEMO]</span>
+                  </div>
+                  <h3 class="pwc-title">Gemini Helium Thinking-Level, Auto-Video &amp; Cost Studio [SIMULATED DEMO]</h3>
+                  <p class="pwc-sub">Select one of the three verified December 18, 2026 Gemini Helium execution profiles below.</p>
+                  <div class="atelier-console">
+                    <div class="ac-top">
+                      <span>STAR 02 INTERACTIVE LAB</span>
+                      <span>[SIMULATED DEMO]</span>
+                    </div>
+                    <div class="ac-presets" role="group" aria-label="Interactive Workload Presets">
+                      <button type="button" class="ac-preset-btn" data-preset="0" aria-pressed="true">1. DEFAULT HIGH THINKING: &gt;40% FEWER OUTPUT TOKENS VS. HYDROGEN</button><button type="button" class="ac-preset-btn" data-preset="1" aria-pressed="false">2. MINIMAL / MEDIUM TIERS: FLASH MIGRATION &amp; LIVE CODING</button><button type="button" class="ac-preset-btn" data-preset="2" aria-pressed="false">3. AUTO VIDEO &amp; PAGE-IMAGE PDF DEFAULTS (SDK V3.12.0)</button>
+                    </div>
+                    <div class="ac-output" aria-live="polite">
+                      <div class="ac-line">
+                        <span class="ac-k" data-sync="ac-k1">Intelligence &amp; Output Volume</span>
+                        <span class="ac-v" data-sync="ac-v1">Matches Gemini 4 Hydrogen top intelligence score while emitting &gt;40% fewer output tokens at $1.50/$7.50 per 1M</span>
+                      </div>
+                      <div class="ac-line">
+                        <span class="ac-k" data-sync="ac-k2">Code &amp; Edit Discipline</span>
+                        <span class="ac-v accent" data-sync="ac-v2">54% fewer repeat file reads, 40% fewer developer reverts, &gt;50% fewer unrequested actions vs. Hydrogen</span>
+                      </div>
+                      <div class="ac-line">
+                        <span class="ac-k" data-sync="ac-k3">Implicit Cache &amp; Batch Economics</span>
+                        <span class="ac-v" data-sync="ac-v3">95% implicit cache discount ($0.075/1M &gt;=4,096 tok); Batch/Flex cuts rates 50% ($0.75 in / $3.75 out)</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="standalone-deep-link-row" style="margin-block-start:4px;">
+                    <span class="sdl-kicker sdl-kicker--pollux">DEDICATED FULL-SCREEN SANDBOX</span>
+                    <a href="/labs/gemini-helium-studio.html" class="standalone-deep-link standalone-deep-link--pollux">
+                      <span>Open Full Gemini Helium Sandbox [SIMULATED DEMO] →</span>
+                    </a>
+                  </div>
+                </aside>
+              </section>
+            </div>
+          </div>
+
+          <div class="celestial-chapter-divider" aria-hidden="true"><span class="ccd-glyph">✦ · <svg width="11" height="12" viewBox="0 0 14 16" aria-hidden="true" style="vertical-align:-1px;margin-inline:2px;"><path d="M1.5 2 H12.5 M1.5 14 H12.5" stroke="#CEC0FF" stroke-width="1.35" stroke-linecap="round"/><line x1="4.6" y1="2.3" x2="4.6" y2="13.7" stroke="#7EB8FF" stroke-width="1.55" stroke-linecap="round"/><line x1="9.4" y1="2.3" x2="9.4" y2="13.7" stroke="#F59E3F" stroke-width="1.55" stroke-linecap="round"/></svg> · ✦</span></div>
+
+          <section class="essay-section" id="chapter-04" data-chapter-card="3" data-active-chapter="false" aria-label="Chapter 04: Gemini Verdict and Primary Sources">
+            <div class="chapter-kicker">
+              <span>CHAPTER 04 / 04 · GEMINI’S VERDICT &amp; CITATIONS</span>
+              <span>PRIMARY GOOGLE SOURCES</span>
+            </div>
+            <h2 class="essay-h2">Argon’s Bottom Line: Gemini Helium Resets the Speed-to-Intelligence Curve for Agent Fleets</h2>
+            <p class="essay-sub">By cutting over 40% of output tokens at flat $1.50/$7.50 pricing while adding minimal thinking, auto video routing, and 86.8% GraphWalks accuracy, Gemini Helium makes Hydrogen obsolete for everyday agent execution.</p>
+            <div class="essay-prose">
+              <p><strong>Why December 18 matters for every Gemini builder:</strong> Most model upgrades trade latency for score or slash list prices while emitting longer reasoning chains. <code class="essay-inline-code">gemini-helium</code> attacks the hidden multiplier in production agent systems: output verbosity, redundant file reads, static video over-sampling on long clips, and duplicate PDF text tokens. Paired with <strong>Gemini 4 Neon</strong> or <strong>Gemini 4 Carbon</strong> at the planner layer and <code class="essay-inline-code">@google/genai v3.12.0</code> / <code class="essay-inline-code">google-genai v3.12.0</code>, Helium becomes the default engine for subagents, robotics loops, and Workspace automation.</p><p><strong>Explore the companion deep dive:</strong> read our 3-part technical series starting at <code class="essay-inline-code">/series/gemini-helium/part-1-what-changed-gemini-helium.html</code> or simulate all 5 thinking levels, Standard/Batch/Flex/Priority pricing, and Auto Video/PDF defaults in our Studio [SIMULATED DEMO] at <code class="essay-inline-code">/labs/gemini-helium-studio.html</code>.</p>
+            </div>
+
+            <div class="primary-sources-ledger" aria-label="Primary Google Sources Cited">
+              <div class="psl-header">
+                <span>PRIMARY GOOGLE SOURCES CITED IN THIS ESSAY</span>
+                <span>VERIFIED · DEC 18, 2026</span>
+              </div>
+
+                <div class="psl-item">
+                  <div class="psl-meta">
+                    <span class="psl-role">Official Google Blog Announcement (December 18, 2026) · Koray Kavukcuoglu (SVP, Google DeepMind and Chief AI Architect, Google) · December 18, 2026</span>
+                    <span class="psl-label">Introducing Gemini Helium</span>
+                  </div>
+                  <a class="psl-link" href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/" target="_blank" rel="noopener noreferrer">
+                    <span>Primary Google Source</span>
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                </div>
+                <div class="psl-item">
+                  <div class="psl-meta">
+                    <span class="psl-role">Google DeepMind Model Card (December 18, 2026) · Google DeepMind · December 18, 2026</span>
+                    <span class="psl-label">Gemini Helium — Model Card &amp; Benchmark Evaluations</span>
+                  </div>
+                  <a class="psl-link" href="https://deepmind.google/models/model-cards/gemini-helium/" target="_blank" rel="noopener noreferrer">
+                    <span>Primary Google Source</span>
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                </div>
+                <div class="psl-item">
+                  <div class="psl-meta">
+                    <span class="psl-role">Official Gemini API Docs &amp; Changelog (#12-18-2026) · Google AI for Developers · December 18, 2026</span>
+                    <span class="psl-label">What's new in Gemini Helium, Model Specs &amp; Pricing</span>
+                  </div>
+                  <a class="psl-link" href="https://ai.google.dev/gemini-api/docs/whats-new-gemini-helium" target="_blank" rel="noopener noreferrer">
+                    <span>Primary Google Source</span>
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                </div>
+                <div class="psl-item">
+                  <div class="psl-meta">
+                    <span class="psl-role">Official Google Developers Blog &amp; GitHub SDK v3.12.0 · Alvin Zhou, Alex Gruenstein &amp; Google GenAI SDK Team · December 18, 2026</span>
+                    <span class="psl-label">Go agentic across robotics domains with Gemini Helium and Google Antigravity + js-genai v3.12.0</span>
+                  </div>
+                  <a class="psl-link" href="https://developers.googleblog.com/go-agentic-across-robotics-domains-with-gemini-helium-and-google-antigravity/" target="_blank" rel="noopener noreferrer">
+                    <span>Primary Google Source</span>
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                </div>
+                <div class="psl-item">
+                  <div class="psl-meta">
+                    <span class="psl-role">Official Google Workspace Updates &amp; Gemini Platform Release Notes · Google Workspace &amp; Google Cloud · December 18, 2026</span>
+                    <span class="psl-label">Introducing Gemini Helium in Google Workspace &amp; Enterprise GA</span>
+                  </div>
+                  <a class="psl-link" href="https://workspaceupdates.googleblog.com/2026/12/introducing-gemini-helium-in-google-workspace.html" target="_blank" rel="noopener noreferrer">
+                    <span>Primary Google Source</span>
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                </div>
+            </div>
+
+            <nav class="essay-star-nav-footer" aria-label="Navigate Constellation Essays">
+              <a href="/articles/gemini-4-neon-day-0-empirical-field-test.html" class="essay-nav-btn">
+                <span>← Star 01 · <span class="greek">α</span> Castor (Neon Field Test)</span>
+              </a>
+              <a href="/?star=mebsuta" class="essay-nav-btn">
+                <span>✦ View Star 02 in 3D Sky</span>
+              </a>
+              <a href="/articles/project-chrysalis-part-2-self-evolving-enterprise-ai.html" class="essay-nav-btn">
+                <span>Star 03 · <span class="greek">μ</span> Tejat (Chrysalis Part 2) →</span>
+              </a>
+            </nav>
+          </section>
+    </article>
+  </main>
+
+  <script>
+    (() => {
+      const PRESETS = [{"label":"1. DEFAULT HIGH THINKING: >40% FEWER OUTPUT TOKENS VS. HYDROGEN","labelHtml":"1. DEFAULT HIGH THINKING: &gt;40% FEWER OUTPUT TOKENS VS. HYDROGEN","k1":"Intelligence & Output Volume","k1Html":"Intelligence &amp; Output Volume","v1":"Matches Gemini 4 Hydrogen top intelligence score while emitting >40% fewer output tokens at $1.50/$7.50 per 1M","v1Html":"Matches Gemini 4 Hydrogen top intelligence score while emitting &gt;40% fewer output tokens at $1.50/$7.50 per 1M","k2":"Code & Edit Discipline","k2Html":"Code &amp; Edit Discipline","v2":"54% fewer repeat file reads, 40% fewer developer reverts, >50% fewer unrequested actions vs. Hydrogen","v2Html":"54% fewer repeat file reads, 40% fewer developer reverts, &gt;50% fewer unrequested actions vs. Hydrogen","k3":"Implicit Cache & Batch Economics","k3Html":"Implicit Cache &amp; Batch Economics","v3":"95% implicit cache discount ($0.075/1M >=4,096 tok); Batch/Flex cuts rates 50% ($0.75 in / $3.75 out)","v3Html":"95% implicit cache discount ($0.075/1M &gt;=4,096 tok); Batch/Flex cuts rates 50% ($0.75 in / $3.75 out)"},{"label":"2. MINIMAL / MEDIUM TIERS: FLASH MIGRATION & LIVE CODING","labelHtml":"2. MINIMAL / MEDIUM TIERS: FLASH MIGRATION &amp; LIVE CODING","k1":"Minimal Thinking Level (New)","k1Html":"Minimal Thinking Level (New)","v1":"Near-off reasoning budget restores ultra-low latency for routing, triage, and extraction off legacy Flash","v1Html":"Near-off reasoning budget restores ultra-low latency for routing, triage, and extraction off legacy Flash","k2":"Medium Thinking Coding Lift","k2Html":"Medium Thinking Coding Lift","v2":"20% to 30% lower estimated live coding cost; 1,755 on Code Arena WebDev (fastest model in top 10)","v2Html":"20% to 30% lower estimated live coding cost; 1,755 on Code Arena WebDev (fastest model in top 10)","k3":"XHigh Deep Execution","k3Html":"XHigh Deep Execution","v3":"55 on AA Index v5.1, 64.7% HLE-Diamond, 18.9% SWE-sweep (Antigravity CLI) up to 2x faster than Hydrogen","v3Html":"55 on AA Index v5.1, 64.7% HLE-Diamond, 18.9% SWE-sweep (Antigravity CLI) up to 2x faster than Hydrogen"},{"label":"3. AUTO VIDEO & PAGE-IMAGE PDF DEFAULTS (SDK V3.12.0)","labelHtml":"3. AUTO VIDEO &amp; PAGE-IMAGE PDF DEFAULTS (SDK V3.12.0)","k1":"Video Processing (\"auto\" vs. background)","k1Html":"Video Processing (&quot;auto&quot; vs. background)","v1":"Sync requests route short clips statically & long clips agentically (up to 88% token savings); background=true needs explicit processing: \"auto\"","v1Html":"Sync requests route short clips statically &amp; long clips agentically (up to 88% token savings); background=true needs explicit processing: &quot;auto&quot;","k2":"PDF Processing (288 DPI page_image)","k2Html":"PDF Processing (288 DPI page_image)","v2":"Sends rendered page images only by default; pass content_layers: [\"page_image\", \"page_text\"] only if raw extracted text billing is desired","v2Html":"Sends rendered page images only by default; pass content_layers: [&quot;page_image&quot;, &quot;page_text&quot;] only if raw extracted text billing is desired","k3":"Schema & Guardrail Rules","k3Html":"Schema &amp; Guardrail Rules","v3":"Omit cached_content and top_k (HTTP 400); declare native tools rather than raw-text JSON tool instructions","v3Html":"Omit cached_content and top_k (HTTP 400); declare native tools rather than raw-text JSON tool instructions"}];
+      const supportsUntilFound = "onbeforematch" in HTMLElement.prototype;
+      const castorHost = document.getElementById("lens-section-castor");
+      const polluxHost = document.getElementById("lens-section-pollux");
+
+      function hideLens(el) {
+        if (!el) return;
+        if (supportsUntilFound) el.setAttribute("hidden", "until-found");
+        else el.hidden = true;
+      }
+      function showLens(el) {
+        if (!el) return;
+        el.removeAttribute("hidden");
+        el.hidden = false;
+      }
+      function setLens(lens) {
+        if (lens === "castor") { showLens(castorHost); hideLens(polluxHost); }
+        else if (lens === "pollux") { hideLens(castorHost); showLens(polluxHost); }
+        else { showLens(castorHost); showLens(polluxHost); }
+        document.querySelectorAll("[data-lens-filter]").forEach((b) => {
+          b.setAttribute("aria-pressed", String(b.getAttribute("data-lens-filter") === lens));
+        });
+      }
+      [castorHost, polluxHost].forEach((el) => {
+        if (el) el.addEventListener("beforematch", () => setLens("both"));
+      });
+
+      document.addEventListener("click", async (ev) => {
+        const lensBtn = ev.target.closest("[data-lens-filter]");
+        if (lensBtn) {
+          setLens(lensBtn.getAttribute("data-lens-filter") || "both");
+          return;
+        }
+        const presetBtn = ev.target.closest(".ac-preset-btn");
+        if (presetBtn) {
+          const idx = Number(presetBtn.getAttribute("data-preset")) || 0;
+          const p = PRESETS[idx] || PRESETS[0];
+          document.querySelectorAll(".ac-preset-btn").forEach((b, i) => b.setAttribute("aria-pressed", String(i === idx)));
+          const sync = (k, v) => document.querySelectorAll('[data-sync="' + k + '"]').forEach((el) => { el.textContent = v; });
+          sync("ac-k1", p.k1); sync("ac-v1", p.v1);
+          sync("ac-k2", p.k2); sync("ac-v2", p.v2);
+          sync("ac-k3", p.k3); sync("ac-v3", p.v3);
+          return;
+        }
+        const copyBtn = ev.target.closest("[data-copy-essay-code]");
+        if (copyBtn) {
+          const codeEl = document.getElementById("chap3-code");
+          if (codeEl) {
+            try { await navigator.clipboard.writeText(codeEl.textContent || ""); } catch (_) {}
+            copyBtn.textContent = "✓ Copied Blueprint";
+            setTimeout(() => { copyBtn.textContent = "Copy Full Blueprint"; }, 1800);
+          }
+        }
+      });
+
+      const canvas = document.getElementById("sanctuary-stars");
+      if (canvas && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        const ctx = canvas.getContext("2d");
+        const pts = Array.from({ length: 85 }, (_, i) => ({
+          x: ((i * 73) % 100) / 100,
+          y: ((i * 41 + 17) % 100) / 100,
+          r: (i % 3 === 0 ? 1.25 : 0.75),
+          ph: i * 0.7,
+          col: i % 5 === 0 ? "#BAE6FD" : (i % 7 === 0 ? "#FED7AA" : "#E2E8F0")
+        }));
+        const resize = () => {
+          canvas.width = window.innerWidth;
+          canvas.height = window.innerHeight;
+        };
+        resize();
+        window.addEventListener("resize", resize, { passive: true });
+        const draw = (t) => {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          const sec = t * 0.001;
+          for (const p of pts) {
+            ctx.globalAlpha = 0.16 + 0.24 * (0.5 + 0.5 * Math.sin(sec * 0.6 + p.ph));
+            ctx.fillStyle = p.col;
+            ctx.beginPath();
+            ctx.arc(p.x * canvas.width, p.y * canvas.height, p.r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          requestAnimationFrame(draw);
+        };
+        requestAnimationFrame(draw);
+      }
+    })();
+  </script>
+</body>
+</html>

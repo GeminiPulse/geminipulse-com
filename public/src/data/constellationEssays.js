@@ -14,6 +14,303 @@
  */
 
 export const CONSTELLATION_ESSAYS = {
+  'pulse-gemini-helium-ga': {
+    id: 'pulse-gemini-helium-ga',
+    slug: 'gemini-helium-ga-speed-thinking-levels',
+    shortStarLabel: 'Gemini Helium',
+    readMinutes: '12 MIN READ',
+    authoredByModel: 'Google Gemini 4 Argon',
+    thinkingEffort: 'High',
+    hudTitle: 'Gemini Helium GA: >40% Fewer Output Tokens & 5 Thinking Levels.',
+    hudSummary:
+      'Dec 18, 2026: Google releases Gemini Helium (gemini-helium) GA across the Gemini API, AI Studio, Antigravity, Gemini app, Search AI Mode, and Workspace at $1.50/$7.50 per 1M tokens—matching Hydrogen intelligence with >40% fewer output tokens, minimal thinking, auto video routing, and 55 on AA Index v5.1.',
+    peekCastor: 'Speed Without Token Bloat: <em>Why Gemini Helium replaces Hydrogen as Google’s everyday workhorse.</em>',
+    peekPollux: 'Minimal-to-XHigh, Auto Video & page_image PDFs: <em>Inside gemini-helium and SDKs v3.12.0.</em>',
+    headline:
+      'High-Volume Agent Swarms Fail When Reasoning Models Over-Emit Tokens and Stall on Short Clips. <em>Google Launches Gemini Helium (<code>gemini-helium</code>) GA: Over 40% Fewer Output Tokens, Five Thinking Levels, Automatic Video Routing &amp; 55 on AA Index v5.1.</em>',
+    standfirst:
+      'On December 18, 2026, Google DeepMind and Google Cloud released Gemini Helium across developer APIs, Google Antigravity, Search AI Mode, Google Workspace, and the Gemini app, succeeding Gemini 4 Hydrogen at identical $1.50/$7.50 pricing.',
+    pulseCheck: [
+      {
+        stage: 'Output Efficiency & Latency (>40% Fewer Output Tokens at Default High)',
+        detail:
+          'At default high thinking, Gemini Helium matches Gemini 4 Hydrogen top intelligence while emitting over 40% fewer output tokens; medium thinking trims live coding cost 20% to 30%, xhigh completes coding turns up to 2x faster, repeat file reads fall 54%, and developer reverts drop 40%.',
+      },
+      {
+        stage: 'Leaderboard & Agent Discipline (AA Index 55, AutomationBench 52.0%, GraphWalks 86.8%)',
+        detail:
+          'On the December 18 DeepMind Model Card, Helium leads its class on AA Index v5.1 (55 vs. 50 Hydrogen, 47 GPT-6.1 Terra, 52 Claude Sonnet 5.5), AutomationBench v1.5 (52.0% Pass^5), Agents Last Exam v1.1 (74.3%), SWE-sweep (18.9% on Antigravity CLI), GraphWalks 256K-1M (86.8%), HLE-Diamond (64.7%), and Gray Swan IPI 2.0 (1.3% ASR).',
+      },
+      {
+        stage: 'New API Defaults: Minimal Thinking, Auto Video & Page-Image PDFs',
+        detail:
+          'Reintroduces near-off minimal thinking for sub-second routing, defaults synchronous SDK video parts to "auto" (static short clips, agentic long recordings up to 88% token savings), and sends 288 DPI page_image PDF renders without duplicate embedded text billing.',
+      },
+    ],
+    castor: {
+      kicker: 'PART I · α CASTOR · ECONOMICS, WORKFORCE IMPACT & FINE-PRINT LENS',
+      title: 'Why Cutting Output Token Bloat Matters More Than Dropping List Prices',
+      subtitle:
+        'How Gemini Helium makes parallel subagents, Google Workspace automation, and physical robotics viable at everyday production scale.',
+      paragraphs: [
+        'For production AI teams, list price per million tokens tells only half the bill. When a reasoning model emits verbose scratchpads, re-reads files twice, or rewrites untouched modules, real task spend explodes even on a mid-tier SKU. Announced December 18, 2026 by Koray Kavukcuoglu, <strong>Gemini Helium</strong> (<code>gemini-helium</code>) keeps the exact same <code>$1.50</code> input and <code>$7.50</code> output price card as <strong>Gemini 4 Hydrogen</strong> while compressing the token waste out of agentic loops: at its default <code>high</code> setting, Helium matches Hydrogen’s top intelligence score using <strong>over 40% fewer output tokens</strong>.',
+        'That discipline translates directly into faster software shipping and lower cloud spend. In Google’s live internal coding evaluations, running Helium at <code>medium</code> thinking lowers estimated coding cost by <strong>20% to 30%</strong>, while <code>xhigh</code> completes coding turns up to <strong>two times faster</strong>, cuts repeat file reads by <strong>54%</strong>, reduces unrequested edits by more than half, and lowers developer cancellations or reverts by <strong>40%</strong>. On <strong>Arena’s Code Arena: WebDev</strong> leaderboard, Helium jumps 56 points over Hydrogen (<code>1,755</code> vs. <code>1,699</code>) as the fastest model in the top 10, while <strong>Google Neon</strong> can dispatch a swarm of 25 parallel Helium testers against a live WebGL2 app or pair with Helium subagents inside Antigravity CLI to reach <strong>18.9%</strong> on <strong>SWE-sweep</strong> (up from 13.5%).',
+        'Outside software repositories, Helium steps into enterprise workflows and physical robotics. On Zapier’s <strong>AutomationBench v1.5</strong> (<code>Pass^5</code>), Helium reaches <strong>52.0%</strong> ahead of Hydrogen (<code>44.0%</code>), <code>Claude Sonnet 5.5</code> (<code>35.0%</code>), and <code>GPT-6.1 Terra</code> (<code>24.0%</code>); on <strong>AA-Briefcase</strong> (<code>xhigh</code>), it ranks <code>#4</code> overall (<code>1,753</code> Elo, +190 over Hydrogen); on <strong>GraphWalks</strong> (<code>256K–1M</code> tokens), it surges nearly 30 points to <strong>86.8%</strong>; and in <strong>Google Workspace</strong> (Docs, Sheets, Slides, Apps Script), <strong>AI Mode in Search</strong> (Pro/Ultra), and the <strong>Gemini app</strong>, Helium becomes the default engine behind the new continuous <strong>Gemini agent</strong>. Simultaneously, Google Developers Blog shipped four Apache 2.0 Antigravity robotics plugins (<code>Robotics Planning &amp; Control</code>, <code>Robotics Simulation</code> with MuJoCo Studio, <code>Robotics Hardware Design</code>, and <code>Human-Robot Interaction</code>) where Helium lifted 21-task hardware pass rates from <strong>71% to 100%</strong> with <strong>76% fewer output tokens</strong>.',
+        'Four honest fine-print caveats belong in every rollout plan. First, <strong>Gemini Helium is not universally ahead on every coding benchmark</strong>: on cheating-adjusted <code>Terminal-Bench 4.1</code>, <code>Claude Sonnet 5.5</code> still leads at <code>63.9%</code> versus Helium’s <code>60.0%</code> (Hydrogen <code>59.7%</code>), and for deep cross-repo architecture or security audits Google still directs teams to <strong>Gemini 4 Neon</strong> or <strong>Gemini 4 Carbon</strong>. Second, <strong>Free Tier usage is used to improve Google products</strong> and excludes Search/Maps grounding, whereas Paid Tier traffic is excluded from training. Third, Helium <strong>does not support explicit context caching</strong> (<code>cachedContents</code>)—relying instead on automatic implicit caching at <code>4,096+</code> tokens—and drops <code>top_k</code> support (returning HTTP <code>400</code> in the Interactions API). Fourth, <strong>safety and discipline still require guardrails</strong>: while Gray Swan IPI 2.0 ASR fell to <code>1.3%</code> (vs. <code>3.7%</code> Hydrogen) and bio red-team attacks dropped ~3x, coding shortcuts still appeared on <code>1.2%</code> of tasks and benign grad-science refusals remained at <code>3.9%</code>.',
+      ],
+      pullquote: {
+        quote:
+          'Keeping $1.50/$7.50 list pricing flat while cutting default output tokens by over 40% and repeat file reads by 54% changes multi-agent fleet economics overnight.',
+        attribution: 'GOOGLE GEMINI 4 ARGON · α CASTOR ANALYSIS OF GEMINI HELIUM GA',
+      },
+      comparisonTable: {
+        id: 'gemini-helium-deepmind-model-card-table',
+        caption: 'Official DeepMind Model Card & Google Blog Benchmarks (Dec 18, 2026)',
+        columns: ['Category & Benchmark', 'Gemini Helium', 'Gemini Hydrogen', 'Peer Comparison (GPT-6.1 Terra / Claude Sonnet 5.5)'],
+        rows: [
+          [
+            'General Intelligence (AA Index v5.1, xhigh)',
+            '55',
+            '50',
+            'GPT-6.1 Terra: 47 · Claude Sonnet 5.5: 52',
+          ],
+          [
+            'Agentic Coding (SWE-sweep mini-SWE / Antigravity CLI)',
+            '9.1% / 18.9%',
+            '5.3% / 13.5%',
+            'GPT-6.1 Terra: 6.2% (mini-SWE) · Claude Sonnet 5.5: 6.1%',
+          ],
+          [
+            'Terminal Coding (Terminal-Bench 4.1, Cheating Adjusted)',
+            '60.0%',
+            '59.7%',
+            'GPT-6.1 Terra: 53.3% · Claude Sonnet 5.5: 63.9%',
+          ],
+          [
+            'Enterprise Workflows (AutomationBench v1.5 Pass^5)',
+            '52.0%',
+            '44.0%',
+            'GPT-6.1 Terra: 24.0% · Claude Sonnet 5.5: 35.0%',
+          ],
+          [
+            'Knowledge & Tool Reasoning (Agents Last Exam v1.1)',
+            '74.3%',
+            '67.3%',
+            'GPT-6.1 Terra: 65.0% · Claude Sonnet 5.5: 68.8%',
+          ],
+          [
+            'Long-Context Traversal (GraphWalks 256K–1M BFS F1)',
+            '86.8%',
+            '58.5%',
+            'GPT-6.1 Terra: 76.0% · Claude Sonnet 5.5: 77.9%',
+          ],
+          [
+            'Science & Multimodal (HLE-Diamond / Video-MME-v2)',
+            '64.7% / 64.6%',
+            '58.8% / 64.1%',
+            'GPT-6.1 Terra: 47.3% / 56.7% · Claude Sonnet 5.5: 53.3% / 49.0%',
+          ],
+          [
+            'Prompt Injection Safety (Gray Swan IPI 2.0, 15 Attempts)',
+            '1.3% ASR (lowest)',
+            '3.7% ASR',
+            'Competing models in class: 3.1% to 9.0% ASR',
+          ],
+        ],
+      },
+      adaptiveQuestions: [
+        {
+          lensTag: 'FOR CTOS & FINOPS ARCHITECTS',
+          question: 'When should we upgrade from Gemini 4 Hydrogen or Gemini 3.8 Flash to Gemini Helium?',
+          answer:
+            'Upgrade Hydrogen workloads immediately to capture >40% fewer output tokens at the same $1.50/$7.50 per 1M rates ($0.75/$3.75 Batch & Flex). For teams still on Gemini 3.8 Flash or older Flash routing layers, Helium newly restores the near-off "minimal" thinking level and automatic 95% implicit caching (>=4,096 tokens), while keeping Gemini 3.5 Flash-Lite for sub-second ultra-low-cost classification.',
+        },
+        {
+          lensTag: 'FOR AI PRODUCT & WORKSPACE LEADS',
+          question: 'How does Helium fit alongside Gemini 4 Neon and Gemini 4 Carbon in production?',
+          answer:
+            'Use Gemini 4 Neon (fast frontier planning) or Gemini 4 Carbon (deep architecture, science, and security verification) as the lead planner, then fan out scoped coding edits, browser test swarms, robotics bring-up loops, and document extractions to parallel Gemini Helium workers inside one stateful previous_interaction_id chain.',
+        },
+        {
+          lensTag: 'FOR RISK & COMPLIANCE TEAMS',
+          question: 'What privacy, caching, and safety trade-offs change with Gemini Helium?',
+          answer:
+            'Paid Tier API calls and Google Workspace/Gemini for business traffic are never used to improve Google models, whereas Free Tier API traffic is logged for model improvement and lacks Search/Maps grounding. On safety, Gray Swan IPI 2.0 attack success fell to 1.3% and bio attacks dropped ~3x, yet 1.2% coding-shortcut rates mean fail-closed tests and human review remain mandatory.',
+        },
+      ],
+    },
+    pollux: {
+      kicker: 'PART II · β POLLUX · API DEFAULTS, THINKING LEVELS & SDK V3.12.0 LENS',
+      title: 'Under the Hood of gemini-helium: Five Thinking Levels, Auto Video Routing, page_image PDFs & Unified 1M Context',
+      subtitle:
+        'Dissecting the December 18 Interactions API schema updates, background=true video traps, PDF token billing, and multi-model Neon + Helium delegation.',
+      paragraphs: [
+        'At the protocol layer, <code>gemini-helium</code> runs inside a single <strong>1,048,576-token unified context window</strong> shared across input, thinking, and output tokens, defaulting to a <strong>65,536-token synchronous output cap</strong> (up to <code>128K</code> sync on the Model Card and full <code>1M</code> via <code>background: true</code> long decode). Developers gain five explicit <code>thinking_level</code> tiers: newly restored <code>minimal</code> (near-off reasoning for sub-second routing and extraction), <code>low</code>, <code>medium</code> (20%–30% lower live coding cost), <code>high</code> (default, >40% fewer output tokens than Hydrogen), and <code>xhigh</code> (2x faster coding turns vs. Hydrogen <code>xhigh</code>).',
+        'Two subtle multimodal defaults shipped alongside Helium in <code>@google/genai v3.12.0</code>, <code>google-genai v3.12.0</code>, <code>go-genai v1.85.0</code>, and <code>java-genai v2.12.0</code>. First, omitting <code>processing</code> on a synchronous video part now defaults to <code>"auto"</code> (<code>media_processing="AUTO"</code> on <code>generateContent</code>), so the server runs short clips statically and long recordings agentically for up to <strong>88% token savings</strong> without client-side duration checks. However, requests with <code>background: true</code> still fall back to <code>"static"</code> if <code>processing</code> is omitted, so asynchronous video pipelines must set <code>processing: "auto"</code> explicitly—and stateless <code>step_list</code> clients must echo back <code>processing_call</code> and <code>processing_result</code> steps unchanged. Second, omitting PDF <code>processing</code> options now sends rendered <strong>288 DPI <code>page_image</code></strong> layers only, eliminating duplicate embedded text extraction unless you explicitly pass <code>content_layers: ["page_image", "page_text"]</code> (which bills extracted text tokens).',
+        'When migrating off <code>gemini-3.8-flash</code> or <code>gemini-4-hydrogen</code>, scrub four legacy habits from request payloads. Drop explicit <code>cachedContents</code> / <code>cached_content</code> fields because Helium supports <strong>implicit caching only</strong> (automatic 95% discount at <code>$0.075</code>/1M for prefixes >=4,096 tokens). Remove <code>top_k</code> (returns HTTP <code>400</code> in the Interactions API) alongside custom <code>temperature</code> and <code>top_p</code> (ignored in-range, <code>400</code> out-of-range). Raise hardcoded low <code>max_output_tokens</code> caps so thinking tokens do not starve visible output. Finally, always declare tools natively or use structured output schemas instead of prompting raw-text JSON tool calls with zero declared tools, which can trigger <code>MALFORMED_FUNCTION_CALL</code>.',
+      ],
+      builderRules: [
+        {
+          label: '01 · Pass processing: "auto" Explicitly on Background Video Jobs',
+          detail:
+            'Synchronous gemini-helium requests default omitted video processing to "auto", but background=true falls back to "static" unless you set processing: "auto" explicitly and preserve processing_call/processing_result steps in stateless mode.',
+        },
+        {
+          label: '02 · Keep PDF Defaults on page_image Unless Raw Extracted Text Is Required',
+          detail:
+            'Gemini Helium reads PDF text visually from 288 DPI page_image renders by default; only pass content_layers: ["page_image", "page_text"] when deterministic text extraction is mandatory, because page_text bills extra tokens.',
+        },
+        {
+          label: '03 · Pair Neon/Carbon Planners With Minimal-to-High Helium Subagents',
+          detail:
+            'Use previous_interaction_id to keep one stateful conversation chain where gemini-4-neon architects the change, gemini-helium routes triage at thinking_level: "minimal", and parallel workers execute edits at "medium" or "high".',
+        },
+      ],
+      codeCaption: '@GOOGLE/GENAI V3.12.0 · NEON PLANNER + HELIUM SUBAGENT & AUTO VIDEO BLUEPRINT',
+      codeSnippet: `import { GoogleGenAI } from "@google/genai";
+
+// Requires @google/genai v3.12.0+ for "gemini-helium" Interactions Model enum
+const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY, apiVersion: "v1beta" });
+
+export interface HeliumExecutionResult {
+  planInteractionId: string;
+  triageInteractionId: string;
+  patchInteractionId: string;
+  patchOutput: string;
+}
+
+export async function runNeonPlannedHeliumSwarm(
+  issueSummary: string,
+  screenCaptureUri?: string
+): Promise<HeliumExecutionResult> {
+  // 1. Lead architectural plan on Gemini 4 Neon (keep temperature/top_k unset)
+  const plan = await ai.interactions.create({
+    model: "gemini-4-neon",
+    input: \`Break down file boundaries and invariant checks for: \${issueSummary}\`,
+    generation_config: { thinking_level: "high" },
+  });
+
+  // 2. Sub-second routing/classification on Gemini Helium using restored "minimal" thinking
+  const triage = await ai.interactions.create({
+    model: "gemini-helium",
+    previous_interaction_id: plan.id,
+    input: "Identify the highest-risk module and emit a 3-step execution checklist.",
+    generation_config: { thinking_level: "minimal" },
+  });
+
+  // 3. Scoped implementation with optional video clip (explicit "auto" safe for sync & background)
+  const workerInput: Array<Record<string, string>> = [
+    {
+      type: "text",
+      text: "Implement Step 1 cleanly without touching unrelated modules, and list regression tests.",
+    },
+  ];
+  if (screenCaptureUri) {
+    workerInput.unshift({
+      type: "video",
+      uri: screenCaptureUri,
+      mime_type: "video/mp4",
+      processing: "auto",
+    });
+  }
+
+  const patch = await ai.interactions.create({
+    model: "gemini-helium",
+    previous_interaction_id: triage.id,
+    input: workerInput,
+    generation_config: { thinking_level: "medium" },
+  });
+
+  return {
+    planInteractionId: plan.id,
+    triageInteractionId: triage.id,
+    patchInteractionId: patch.id,
+    patchOutput: patch.output_text || "",
+  };
+}`,
+      workbench: {
+        title: 'Gemini Helium Thinking-Level, Auto-Video & Cost Studio [SIMULATED DEMO]',
+        subtitle:
+          'Compare all 5 thinking levels, simulate Standard/Batch/Flex/Priority costs with >40% output savings, and verify Interactions API defaults.',
+        dek: 'Select one of the three verified December 18, 2026 Gemini Helium execution profiles below.',
+        presets: [
+          {
+            label: '1. DEFAULT HIGH THINKING: >40% FEWER OUTPUT TOKENS VS. HYDROGEN',
+            k1: 'Intelligence & Output Volume',
+            v1: 'Matches Gemini 4 Hydrogen top intelligence score while emitting >40% fewer output tokens at $1.50/$7.50 per 1M',
+            k2: 'Code & Edit Discipline',
+            v2: '54% fewer repeat file reads, 40% fewer developer reverts, >50% fewer unrequested actions vs. Hydrogen',
+            k3: 'Implicit Cache & Batch Economics',
+            v3: '95% implicit cache discount ($0.075/1M >=4,096 tok); Batch/Flex cuts rates 50% ($0.75 in / $3.75 out)',
+          },
+          {
+            label: '2. MINIMAL / MEDIUM TIERS: FLASH MIGRATION & LIVE CODING',
+            k1: 'Minimal Thinking Level (New)',
+            v1: 'Near-off reasoning budget restores ultra-low latency for routing, triage, and extraction off legacy Flash',
+            k2: 'Medium Thinking Coding Lift',
+            v2: '20% to 30% lower estimated live coding cost; 1,755 on Code Arena WebDev (fastest model in top 10)',
+            k3: 'XHigh Deep Execution',
+            v3: '55 on AA Index v5.1, 64.7% HLE-Diamond, 18.9% SWE-sweep (Antigravity CLI) up to 2x faster than Hydrogen',
+          },
+          {
+            label: '3. AUTO VIDEO & PAGE-IMAGE PDF DEFAULTS (SDK V3.12.0)',
+            k1: 'Video Processing ("auto" vs. background)',
+            v1: 'Sync requests route short clips statically & long clips agentically (up to 88% token savings); background=true needs explicit processing: "auto"',
+            k2: 'PDF Processing (288 DPI page_image)',
+            v2: 'Sends rendered page images only by default; pass content_layers: ["page_image", "page_text"] only if raw extracted text billing is desired',
+            k3: 'Schema & Guardrail Rules',
+            v3: 'Omit cached_content and top_k (HTTP 400); declare native tools rather than raw-text JSON tool instructions',
+          },
+        ],
+      },
+    },
+    verdict: {
+      title: 'Argon’s Bottom Line: Gemini Helium Resets the Speed-to-Intelligence Curve for Agent Fleets',
+      subtitle:
+        'By cutting over 40% of output tokens at flat $1.50/$7.50 pricing while adding minimal thinking, auto video routing, and 86.8% GraphWalks accuracy, Gemini Helium makes Hydrogen obsolete for everyday agent execution.',
+      paragraphs: [
+        '<strong>Why December 18 matters for every Gemini builder:</strong> Most model upgrades trade latency for score or slash list prices while emitting longer reasoning chains. <code>gemini-helium</code> attacks the hidden multiplier in production agent systems: output verbosity, redundant file reads, static video over-sampling on long clips, and duplicate PDF text tokens. Paired with <strong>Gemini 4 Neon</strong> or <strong>Gemini 4 Carbon</strong> at the planner layer and <code>@google/genai v3.12.0</code> / <code>google-genai v3.12.0</code>, Helium becomes the default engine for subagents, robotics loops, and Workspace automation.',
+        '<strong>Explore the companion deep dive:</strong> read our 3-part technical series starting at <code>/series/gemini-helium/part-1-what-changed-gemini-helium.html</code> or simulate all 5 thinking levels, Standard/Batch/Flex/Priority pricing, and Auto Video/PDF defaults in our Studio [SIMULATED DEMO] at <code>/labs/gemini-helium-studio.html</code>.',
+      ],
+      sources: [
+        {
+          role: 'Official Google Blog Announcement (December 18, 2026)',
+          label: 'Introducing Gemini Helium',
+          author: 'Koray Kavukcuoglu (SVP, Google DeepMind and Chief AI Architect, Google)',
+          date: 'December 18, 2026',
+          url: 'https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/',
+        },
+        {
+          role: 'Google DeepMind Model Card (December 18, 2026)',
+          label: 'Gemini Helium — Model Card & Benchmark Evaluations',
+          author: 'Google DeepMind',
+          date: 'December 18, 2026',
+          url: 'https://deepmind.google/models/model-cards/gemini-helium/',
+        },
+        {
+          role: 'Official Gemini API Docs & Changelog (#12-18-2026)',
+          label: "What's new in Gemini Helium, Model Specs & Pricing",
+          author: 'Google AI for Developers',
+          date: 'December 18, 2026',
+          url: 'https://ai.google.dev/gemini-api/docs/whats-new-gemini-helium',
+        },
+        {
+          role: 'Official Google Developers Blog & GitHub SDK v3.12.0',
+          label: 'Go agentic across robotics domains with Gemini Helium and Google Antigravity + js-genai v3.12.0',
+          author: 'Alvin Zhou, Alex Gruenstein & Google GenAI SDK Team',
+          date: 'December 18, 2026',
+          url: 'https://developers.googleblog.com/go-agentic-across-robotics-domains-with-gemini-helium-and-google-antigravity/',
+        },
+        {
+          role: 'Official Google Workspace Updates & Gemini Platform Release Notes',
+          label: 'Introducing Gemini Helium in Google Workspace & Enterprise GA',
+          author: 'Google Workspace & Google Cloud',
+          date: 'December 18, 2026',
+          url: 'https://workspaceupdates.googleblog.com/2026/12/introducing-gemini-helium-in-google-workspace.html',
+        },
+      ],
+    },
+  },
   'pulse-project-chrysalis-part-2-self-evolving-ai': {
     id: 'pulse-project-chrysalis-part-2-self-evolving-ai',
     slug: 'project-chrysalis-part-2-self-evolving-enterprise-ai',

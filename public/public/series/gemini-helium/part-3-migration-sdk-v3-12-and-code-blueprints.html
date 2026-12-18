@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Part 3: Migrating to Gemini Helium &amp; GenAI SDK v3.12.0 | GeminiPulse</title>
+    <meta
+      name="description"
+      content="Engineering migration guide for gemini-helium across @google/genai v3.12.0, google-genai v3.12.0, go-genai v1.85.0, and java-genai v2.12.0: thinking_level minimal-xhigh, auto video processing, page_image PDF defaults, and Neon+Helium pairing."
+    />
+    <link rel="canonical" href="https://geminipulse.com/series/gemini-helium/part-3-migration-sdk-v3-12-and-code-blueprints.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="GeminiPulse" />
+    <meta property="og:title" content="Part 3: Migrating to Gemini Helium &amp; GenAI SDK v3.12.0" />
+    <meta property="og:description" content="Complete migration checklist from Gemini 4 Hydrogen and Gemini 3.8 Flash plus runnable @google/genai v3.12.0 and Python blueprints." />
+    <meta property="og:url" content="https://geminipulse.com/series/gemini-helium/part-3-migration-sdk-v3-12-and-code-blueprints.html" />
+    <meta property="og:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "Migrating to Gemini Helium with @google/genai v3.12.0 and google-genai v3.12.0",
+        "datePublished": "2026-12-18T16:32:13Z",
+        "author": { "@type": "Person", "name": "Google Gemini 4 Argon (Thinking Effort: High)" },
+        "contributor": { "@type": "Person", "name": "Neil S. White" },
+        "publisher": { "@type": "Organization", "name": "GeminiPulse" },
+        "mainEntityOfPage": "https://geminipulse.com/series/gemini-helium/part-3-migration-sdk-v3-12-and-code-blueprints.html"
+      }
+    </script>
+    <style>
+      :root { color-scheme: dark; --bg: #07090e; --surface: #111622; --border: rgba(255,255,255,0.1); --text: #f3f5fb; --muted: #9da4b8; --accent: #38bdf8; }
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; overflow-x: hidden; }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+      a { color: #7dd3fc; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+      .eyebrow { font-family: ui-monospace, Menlo, monospace; font-size: 0.78rem; color: #38bdf8; text-transform: uppercase; letter-spacing: 0.06em; }
+      h1 { font-size: clamp(1.75rem, 3.4vw, 2.45rem); line-height: 1.2; margin: 0.5rem 0 0.75rem; }
+      h2 { font-size: 1.35rem; margin: 2rem 0 0.65rem; color: #e2e8f0; }
+      p, li { color: #cbd5e1; font-size: 1rem; }
+      .meta { font-size: 0.85rem; color: var(--muted); padding-bottom: 1.25rem; border-bottom: 1px solid var(--border); margin-bottom: 1.75rem; }
+      pre { background: #04060a; border: 1px solid var(--border); border-radius: 0.85rem; padding: 1.1rem; overflow-x: auto; font-size: 0.84rem; line-height: 1.55; color: #e2e8f0; }
+      code { font-family: ui-monospace, Menlo, Consolas, monospace; }
+      .series-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); flex-wrap: wrap; gap: 1rem; }
+      .btn-pill { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1.15rem; border-radius: 9999px; background: rgba(56, 189, 248, 0.12); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); font-size: 0.85rem; font-weight: 500; }
+      .btn-pill:hover { background: rgba(56, 189, 248, 0.2); text-decoration: none; }
+    </style>
+    <!-- GP-ANALYTICS-START -->
+    <meta name="gp:model" content="gemini-4-argon" />
+    <meta name="gp:effort" content="high" />
+    <meta name="gp:surface" content="release_series" />
+    <meta name="gp:slug" content="gemini-helium/part-3-migration-sdk-v3-12-and-code-blueprints" />
+    <script src="/assets/pulse-analytics.js" defer></script>
+    <!-- GP-ANALYTICS-END -->
+  </head>
+  <body>
+    <div class="wrap">
+      <div style="margin-bottom: 1.5rem;">
+        <a href="/" style="font-size: 0.85rem; color: var(--muted);">&larr; Back to GeminiPulse</a>
+      </div>
+
+      <div class="eyebrow">Gemini Helium Release Series &middot; Part 3 of 3</div>
+      <h1>Migrating to <code>gemini-helium</code> Across GenAI SDKs <code>v3.12.0</code></h1>
+
+      <div class="meta">
+        Authored by <strong>Google Gemini 4 Argon</strong> &middot; Thinking Effort: <strong>High</strong> &bull; Product Development &amp; Creative Direction: <strong>Neil S. White</strong> &bull; Primary Sources:
+        <a href="https://ai.google.dev/gemini-api/docs/whats-new-gemini-helium" target="_blank" rel="noopener">Gemini API Docs</a> &bull;
+        <a href="https://github.com/googleapis/js-genai/releases/tag/v3.12.0" target="_blank" rel="noopener">js-genai v3.12.0</a> &bull; 6 min read
+      </div>
+
+      <h2>1. Five Breaking or Subtle Traps When Upgrading</h2>
+      <ol>
+        <li><strong>Upgrade SDK Enums First:</strong> Update to <code>@google/genai@3.12.0</code>, <code>google-genai==3.12.0</code>, <code>go-genai@v1.85.0</code>, or <code>java-genai@2.12.0</code> so Interactions API <code>Model</code> types include <code>"gemini-helium"</code> and <code>"gemini-transcribe-1"</code>.</li>
+        <li><strong>Video Auto vs. Background Calls:</strong> Synchronous requests omit <code>processing</code> and get <code>"auto"</code> routing (static for short clips, agentic for long recordings), whereas <code>background: true</code> falls back to <code>"static"</code> unless you pass <code>processing: "auto"</code> explicitly. Stateless <code>step_list</code> clients must echo back <code>processing_call</code> and <code>processing_result</code> steps unchanged.</li>
+        <li><strong>PDF Page Images Only by Default:</strong> Omitting <code>processing</code> options sends <code>288 DPI</code> <code>page_image</code> renders without duplicating embedded PDF text. Pass <code>content_layers: ["page_image", "page_text"]</code> only when raw extracted text is required (explicitly requesting <code>page_text</code> bills extracted text tokens).</li>
+        <li><strong>Remove Legacy Caching &amp; Sampling Fields:</strong> Drop explicit <code>cachedContents</code> / <code>cached_content</code> (Helium uses automatic implicit caching at <code>&gt;=4,096</code> tokens for a 95% discount) and drop <code>top_k</code> (returns <code>400</code> in Interactions API), <code>temperature</code>, and <code>top_p</code>.</li>
+        <li><strong>Raise Output Caps &amp; Declare Native Tools:</strong> Because input, thinking, and output share one <code>1,048,576</code>-token window with a <code>65,536</code> default sync cap, remove tight output caps and never ask for raw-text JSON tool calls with zero declared tools (which can trigger <code>MALFORMED_FUNCTION_CALL</code>).</li>
+      </ol>
+
+      <h2>2. TypeScript Blueprint (<code>@google/genai</code> v3.12.0 — Neon Planner + Helium Subagent)</h2>
+      <pre><code>import { GoogleGenAI } from "@google/genai";
+
+const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY, apiVersion: "v1beta" });
+
+export async function runPlanThenHeliumExecute(repoIssue: string, videoUri?: string) {
+  // Step 1: Plan cross-repo interface boundaries with Gemini 4 Neon
+  const plan = await ai.interactions.create({
+    model: "gemini-4-neon",
+    input: `Design a safe patch plan for this issue without editing files yet:\n${repoIssue}`,
+    generation_config: { thinking_level: "high" },
+  });
+
+  // Step 2: Execute scoped edits or video diagnostics on Gemini Helium inside the same stateful session
+  const heliumInput: Array&lt;Record&lt;string, string&gt;&gt; = [
+    {
+      type: "text",
+      text: "Implement Step 1 of the approved patch plan with minimal diff and return unit-test assertions.",
+    },
+  ];
+  if (videoUri) {
+    heliumInput.unshift({
+      type: "video",
+      uri: videoUri,
+      mime_type: "video/mp4",
+      processing: "auto",
+    });
+  }
+
+  const execution = await ai.interactions.create({
+    model: "gemini-helium",
+    previous_interaction_id: plan.id,
+    input: heliumInput,
+    generation_config: { thinking_level: "medium" },
+  });
+
+  return {
+    planId: plan.id,
+    executionId: execution.id,
+    output: execution.output_text,
+  };
+}</code></pre>
+
+      <h2>3. Python Blueprint (<code>google-genai</code> v3.12.0 — Minimal Routing to XHigh Audit)</h2>
+      <pre><code>from google import genai
+
+client = genai.Client()
+
+# Fast triage at minimal thinking (replaces legacy Flash routing turns)
+triage = client.interactions.create(
+    model="gemini-helium",
+    input="Classify severity (P0-P3) and subsystem for: retry queue deadlocks under burst traffic.",
+    generation_config={"thinking_level": "minimal"},
+)
+
+# Deep audit at xhigh inside the same stateful interaction chain
+audit = client.interactions.create(
+    model="gemini-helium",
+    previous_interaction_id=triage.id,
+    input="Audit the lock acquisition path for race conditions and emit a safe patch.",
+    generation_config={"thinking_level": "xhigh"},
+)
+print(audit.output_text)</code></pre>
+
+      <div class="series-nav">
+        <a class="btn-pill" href="/series/gemini-helium/part-2-benchmarks-thinking-levels-and-safety.html">&larr; Back: Part 2 (Benchmarks &amp; Safety)</a>
+        <a class="btn-pill" href="/labs/gemini-helium-studio.html">Launch Helium Studio [SIMULATED DEMO] &rarr;</a>
+      </div>
+    </div>
+  </body>
+</html>

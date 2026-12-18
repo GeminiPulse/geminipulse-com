@@ -31,7 +31,25 @@
     <priority>0.98</priority>
   </url>
   <url>
+    <loc>https://geminipulse.com/articles/gemini-helium-ga-speed-thinking-levels.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.98</priority>
+  </url>
+  <url>
     <loc>https://geminipulse.com/articles/project-chrysalis-part-2-self-evolving-enterprise-ai.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.98</priority>
+  </url>
+  <url>
+    <loc>https://geminipulse.com/articles/gemini-helium-robotics-antigravity.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.98</priority>
+  </url>
+  <url>
+    <loc>https://geminipulse.com/articles/genai-sdks-v3-12-0-helium-parity.html</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.98</priority>
@@ -49,28 +67,34 @@
     <priority>0.98</priority>
   </url>
   <url>
-    <loc>https://geminipulse.com/articles/embeddinggemma-biomedicine-modular-multimodal-rag.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <loc>https://geminipulse.com/articles/google-research-model-specializer.html</loc>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.98</priority>
   </url>
   <url>
-    <loc>https://geminipulse.com/articles/litert-v2-5-0-apple-coreai-tensorrt-rtx-gemma-4.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <loc>https://geminipulse.com/labs/gemini-helium-studio.html</loc>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.98</priority>
+    <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://geminipulse.com/articles/gke-agent-substrate-1m-rl-sandboxes.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <loc>https://geminipulse.com/series/gemini-helium/part-1-what-changed-gemini-helium.html</loc>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.98</priority>
+    <priority>0.92</priority>
   </url>
   <url>
-    <loc>https://geminipulse.com/articles/antigravity-cli-v1-6-0-agentview-server-hub.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <loc>https://geminipulse.com/series/gemini-helium/part-2-benchmarks-thinking-levels-and-safety.html</loc>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.98</priority>
+    <priority>0.90</priority>
+  </url>
+  <url>
+    <loc>https://geminipulse.com/series/gemini-helium/part-3-migration-sdk-v3-12-and-code-blueprints.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
   </url>
   <url>
     <loc>https://geminipulse.com/labs/gemini-embeddinggemma-biomed-studio.html</loc>
