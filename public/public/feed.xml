@@ -36,6 +36,14 @@
   </entry>
 
   <entry>
+    <title>Google Research Reports Eight Frontier Math &amp; CS Barriers Broken With Gemini &amp; Cogentic (Cohen–Lenstra, Factoring, Nash 1/5, Log-Rank). (Flagship Gemini Essay)</title>
+    <link href="https://geminipulse.com/articles/cogentic-gemini-math-proofs.html" />
+    <id>https://geminipulse.com/articles/cogentic-gemini-math-proofs.html</id>
+    <updated>2026-12-18T19:40:00.000Z</updated>
+    <summary>Published December 18, 2026 (19:40 UTC) on Google Research Blog: Aranyak Mehta and the Cogentic multi-agent team (using Gemini 4 Argon, Carbon, and Neon, verified by domain experts or Lean 4) report breaking decades-old bounds across number theory (1971-era Cohen-Lenstra 5-torsion exact 2; L_N[1/3] factoring &amp; L_N[3/4] deterministic), game theory (1/5 Nash equilibrium; Karlin 1959 fictitious play), and complexity/combinatorics (all Erdős-Hajnal paths P_k, 1000n graph reconstruction, log-rank r^(1/2-ε), and O(d^2 log^2 d) VC compression).</summary>
+  </entry>
+
+  <entry>
     <title>Google Expands Antigravity Robotics Suite With Four Plugins &amp; Gemini Helium: 100% Hardware Pass Rate &amp; MuJoCo Studio Integration. (Flagship Gemini Essay)</title>
     <link href="https://geminipulse.com/articles/gemini-helium-robotics-antigravity.html" />
     <id>https://geminipulse.com/articles/gemini-helium-robotics-antigravity.html</id>
@@ -44,35 +52,27 @@
   </entry>
 
   <entry>
+    <title>Google Releases Antigravity CLI v1.6.1: Agent Plugins 1.1.0 Hooks, Media-Only Prompts, Default Multimodal read_file &amp; Keychain/MCP Security. (Flagship Gemini Essay)</title>
+    <link href="https://geminipulse.com/articles/antigravity-cli-v1-6-1.html" />
+    <id>https://geminipulse.com/articles/antigravity-cli-v1-6-1.html</id>
+    <updated>2026-12-18T21:59:11.000Z</updated>
+    <summary>Released December 18, 2026 (21:59 UTC) on GitHub: adds Agent Plugins 1.1.0 portable hooks.json, media-only prompts, read_file omitting : prefixes with default Office/ODF/PDF/AV multimodal slicing, OSC 9;4 tmux progress &amp; OSC 7501 state titles, immediate offline Agent View, /upgrade &amp; PLAN in /usage, macOS Keychain errSecDuplicateItem retry, --hub img-src CSP, and 25+ security/reliability fixes.</summary>
+  </entry>
+
+  <entry>
+    <title>Google Cloud Open-Sources Spanner Code Graph (SpannerCG) MCP Tool: Up to 50% Fewer Coding Agent Tokens &amp; 65% Fewer Tool Calls. (Flagship Gemini Essay)</title>
+    <link href="https://geminipulse.com/articles/spannercg-mcp-coding-agents.html" />
+    <id>https://geminipulse.com/articles/spannercg-mcp-coding-agents.html</id>
+    <updated>2026-12-18T21:30:00.000Z</updated>
+    <summary>Published December 18, 2026 (21:30 UTC) on Google Cloud Blog: introduces SpannerCG (@google-cloud/spannercg), an open-source AST/SCIP code-graph indexer and native MCP tool for Google Antigravity, Claude Code, and OpenAI Codex backed by private Spanner instances—cutting agent input tokens up to 50% and tool calls up to 65% while keeping source code inside your perimeter.</summary>
+  </entry>
+
+  <entry>
     <title>Google Ships 4-Language GenAI SDK Parity Wave (JS/Python v3.12.0, Go v1.85.0, Java v2.12.0) &amp; Gemini Skills for Gemini Helium. (Flagship Gemini Essay)</title>
     <link href="https://geminipulse.com/articles/genai-sdks-v3-12-0-helium-parity.html" />
     <id>https://geminipulse.com/articles/genai-sdks-v3-12-0-helium-parity.html</id>
     <updated>2026-12-18T16:32:13.000Z</updated>
     <summary>googleapis/js-genai v3.12.0, python-genai v3.12.0, go-genai v1.85.0, and java-genai v2.12.0 add &quot;gemini-helium&quot; and &quot;gemini-transcribe-1&quot; to Interactions API Model enums, while python-genai v3.12.0 fixes Google Cloud credential file downloads and google-gemini/gemini-skills adds Gemini Helium migration guidance.</summary>
-  </entry>
-
-  <entry>
-    <title>Google Releases ADK for JavaScript/TypeScript v2.7.0: ClassifierNode on gemini-decision-2, EventActions Rewind, McpInstructionProvider &amp; BigQuery Tools. (Flagship Gemini Essay)</title>
-    <link href="https://geminipulse.com/articles/adk-js-v2-7-0-classifiers-rewind-a2a.html" />
-    <id>https://geminipulse.com/articles/adk-js-v2-7-0-classifiers-rewind-a2a.html</id>
-    <updated>2026-12-18T07:14:01.000Z</updated>
-    <summary>Released December 18, 2026 (07:14 UTC) across main-v2.7.0 &amp; integrations-v2.7.0: adds multi-question dynamic ClassifierNode routing with Vertex AI defaulting to gemini-decision-2, EventActions.rewindBeforeInvocationId, McpInstructionProvider and MCP JSON schema support, FileUriPolicy and inbound part validators, app-scoped FileArtifactService, A2A custom converters and in-progress thoughts, Runner.runDebug, MultimodalToolResultsPlugin, ServiceRegistry/eval_set CLI commands, and BigQuery maximumBytesBilled + detect_anomalies.</summary>
-  </entry>
-
-  <entry>
-    <title>Google Ships ADK for Python v1.40.0 Security Hardening LTS &amp; v2.17.1: SSRF IP Pinning, YAML/Pickle Guards, BigQuery SQLi Protection &amp; LiteLLM Session IDs. (Flagship Gemini Essay)</title>
-    <link href="https://geminipulse.com/articles/adk-python-v1-40-0-v2-17-1-security-hardening.html" />
-    <id>https://geminipulse.com/articles/adk-python-v1-40-0-v2-17-1-security-hardening.html</id>
-    <updated>2026-12-18T01:52:40.000Z</updated>
-    <summary>ADK Python v1.40.0 ships sweeping enterprise security hardening (#8745)—blocking YAML deserialization gadgets, enforcing SSRF IP pinning and redirect blocking across REST/OpenAPI/ComputerUse tools, guarding BigQuery SQLi and WriteMode.PROTECTED, validating Spanner database_id grammars, allowlisting ExecuteBashTool tokens and v0 pickle classes, and confining LiteLLM file uploads—while v2.17.1 &amp; v1.40.0 forward x-litellm-session-id and fix unversioned Gemini model names and ThinkingLevel.HIGH/MEDIUM evals.</summary>
-  </entry>
-
-  <entry>
-    <title>Google Research Unveils Model Specializer: Autonomous Agentic Adaptation of Gemini &amp; Gemma Models (+11.7 pt Open / +7.5 pt API Gains). (Flagship Gemini Essay)</title>
-    <link href="https://geminipulse.com/articles/google-research-model-specializer.html" />
-    <id>https://geminipulse.com/articles/google-research-model-specializer.html</id>
-    <updated>2026-12-18T16:53:57.000Z</updated>
-    <summary>Published December 18, 2026 (16:53 UTC) on Google Research Blog: experimental autonomous agent system enabling domain experts to adapt Gemini 3.1 Flash Lite, Gemma 3 4B IT, and MedGemma 1.5 4B IT via automated leakage/imbalance checks, SFT, and APO in ~5 turns (&lt;1.5 hours avg)—following sound ML practices 98% of the time across 13 datasets and improving 76% of core runs (+29.37 pts open / +21.65 pts API on Civil Comments macro-F1).</summary>
   </entry>
 
   <entry>
