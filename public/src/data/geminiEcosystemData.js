@@ -24,6 +24,70 @@ export const PULSE_INTELLIGENCE_FEED = [
     labLabel: 'Neon Studio [DEMO] →',
   },
   {
+    id: 'pulse-project-chrysalis-part-2-self-evolving-ai',
+    title: 'Google Publishes Project Chrysalis Part 2: Six Governed Self-Evolving Enterprise AI Patterns on AlphaEvolve, Harbor & Gemini Agent',
+    tldr: 'Published December 18, 2026 on Google Developers Blog: extends Project Chrysalis across six governed recursive self-improvement (RSI) domains—harness evolution (AlphaEvolve + Harbor ~5% Terminal-Bench 2.0 lift, Meta-Harness 4x fewer tokens, WikiSkill), optical tracking (>95% exact frame) & air-cargo (>70% overflow cut, >85% LP gap closed under $100), cybersecurity (Windows 30.0% to 86.7%, Terraform 21.5% to 87.6% across 206 configs), marketing rules, CRM sales replay, and Gemini Agent knowledge graphs.',
+    summary:
+      'Published December 18, 2026 on developers.googleblog.com by Anant Nawalgaria, Sri Gourisetti, Douglas Gebert, Ashish Chauhan, George Rooney, David Stone, Juan Bustos, and Ivan Nardini: details six enterprise production patterns where an outer offline evolution loop improves agent harnesses, solvers, and detection rules under fixed model weights before fail-closed promotion. In harness evolution, AlphaEvolve + Harbor lift Terminal-Bench 2.0 pass rates ~5% over a hand-written baseline, AutoHarness enables Gemini 2.5 Flash to outperform larger unharnessed models, Meta-Harness cuts classification context tokens 4x, WikiSkill prevents optimization amnesia, and a three-gate bank dispute prototype blocks an agent scoring +23 points over a 64% baseline on 100 sealed cases after skipping 1 of 30 required escalations. In system engineering, FDE + AlphaEvolve "Ratchet Pattern" co-design drives real-time sports optical tracking from ~75% to >95% exact-frame accuracy (~98% within +-200ms) on one CPU thread, while a three-generation frozen-ledger air-cargo loop (under $100 compute) cuts container overflow >70% and closes >85% of the LP gap in under 1 minute (evaluating zero-shot in ~2 minutes with 0 route errors on multi-month schedules). In cybersecurity, 30 rounds on OTRF Windows attack logs triple unseen detection from 30.0% (9/30) to 86.7% (26/30), and 29 rounds on Checkov/Trivy/TerraGoat build an HCL parser quadrupling Terraform flaw detection across 206 configs (21.5% to 87.6%, catching 100% of 54 exposure flaws and 17 missing encryption blocks across 7 unseen GCP services). Completes with Firestore/Memory Bank marketing rule loops, Model Armor + Dream-RSI shadow-replay CRM design patterns, and self-correcting Gemini Agent workspace knowledge graphs.',
+    category: 'Agent Architecture & Gemini SDKs',
+    tag: 'Project Chrysalis Part 2',
+    modelBadge: 'AlphaEvolve + Harbor RSI',
+    impactScore: '9.9 / 10',
+    date: '2026-12-18T13:00:00Z',
+    sourceLabel: 'Google Developers Blog: Self evolving AI in practice (Dec 18, 2026)',
+    sourceUrl: 'https://developers.googleblog.com/self-evolving-ai-in-practice-six-emerging-enterprise-patterns/',
+    groundedBy: 'Official Google Developers Blog + Benchmark Tables (Dec 18, 2026)',
+    seriesUrl: '/series/project-chrysalis-part-2/part-1-what-changed-self-evolving-ai.html',
+    seriesLabel: '3-Part Series →',
+    labUrl: '/labs/gemini-chrysalis-self-evolving-studio.html',
+    labLabel: 'Chrysalis RSI Lab [DEMO] →',
+  },
+  {
+    id: 'pulse-antigravity-v2-42-0-sectioned-settings-browser-picker',
+    title: 'Google Ships Antigravity App v2.42.0: Sectioned Settings, Browser Picker Add to Chat, Image Pinch Zoom & 16 New Marketplace Plugins',
+    tldr: 'Released December 17, 2026 on antigravity.google/docs/changelog: reorganizes Settings into Preferences, Agent, and System with Voice and Permissions screens, adds browser picker Add to Chat context, cursor-anchored image pinch zoom, interactive in-chat automation cards, 5-second quota auto-refresh, Needs review plugin badges, 16 password-manager vault blocks, expandable MCP Show tool arguments, 2000px composer images, Orchestrator Gateway selection, and 16 new partner plugins (17 improvements, 21 fixes).',
+    summary:
+      'Published December 17, 2026 on antigravity.google/docs/changelog (v2.42.0): delivers 17 improvements and 21 fixes across the Antigravity desktop app, built-in browser, and enterprise controls. Introduces sectioned Settings (Preferences, Agent, System with dedicated Voice and Permissions screens), built-in browser element picker "Add to Chat" context, cursor-anchored trackpad pinch zoom and two-finger wheel panning in lightboxes and artifact previews, interactive scheduled automation cards in chat with inline Enable controls, 5-second automatic quota polling while settings or the model selector are open, Needs review badges plus shell-hook confirmation dialogs for paused plugins, multi-file upload approval prompts, browser blocking across 16 password manager vault domains and system paste shortcuts, expandable Show tool arguments on MCP prompts, RTL alignment for Hebrew/Arabic questions, 2000px composer image retention, Enterprise LLM Gateway selection for Orchestrator planners and executors, Gemini API Marketplace plugin updates for Lyria 4, Gemini Transcribe 1, and Gemini Decision 2, plus 16 new Marketplace partner plugins (including Algolia DocSearch, Braintrust, Graphify, Subframe, and Tripo 3D) and 21 stability, security, and fork-undo fixes.',
+    category: 'Google Antigravity & Workspace AI',
+    tag: 'Antigravity v2.42.0',
+    modelBadge: 'Antigravity v2.42.0',
+    impactScore: '9.5 / 10',
+    date: '2026-12-17T23:50:00Z',
+    sourceLabel: 'Official Google Antigravity Changelog v2.42.0 (Dec 17, 2026)',
+    sourceUrl: 'https://antigravity.google/docs/changelog',
+    groundedBy: 'Official Antigravity Docs Changelog v2.42.0 (Dec 17, 2026)',
+  },
+  {
+    id: 'pulse-adk-js-v2-7-0-classifiers-rewind-a2a',
+    title: 'Google Releases ADK for JavaScript/TypeScript v2.7.0: ClassifierNode on gemini-decision-2, EventActions Rewind, McpInstructionProvider & BigQuery Tools',
+    tldr: 'Released December 18, 2026 (07:14 UTC) across main-v2.7.0 & integrations-v2.7.0: adds multi-question dynamic ClassifierNode routing with Vertex AI defaulting to gemini-decision-2, EventActions.rewindBeforeInvocationId, McpInstructionProvider and MCP JSON schema support, FileUriPolicy and inbound part validators, app-scoped FileArtifactService, A2A custom converters and in-progress thoughts, Runner.runDebug, MultimodalToolResultsPlugin, ServiceRegistry/eval_set CLI commands, and BigQuery maximumBytesBilled + detect_anomalies.',
+    summary:
+      'Published December 18, 2026 (07:14:01 UTC) on GitHub (google/adk-js/releases/tag/main-v2.7.0 and integrations-v2.7.0): brings the TypeScript/JavaScript Agent Development Kit to feature parity with Python across calibrated routing, MCP tooling, security validation, and observability. Upgrades ClassifierNode with multi-question and dynamic routing plus Vertex AI support defaulting to gemini-decision-2; adds EventActions.rewindBeforeInvocationId, span content controls, McpInstructionProvider, RunConfig.customMetadata, A2A custom request/event converters, in-progress A2A thoughts, and customMetadata propagation; hardens FileArtifactService with app-scoped atomic staging and adds FileUriPolicy + inbound user-part validators; ships Runner.runDebug, agent onToolErrorCallback, model error callbacks, MultimodalToolResultsPlugin, speechConfig + context-cache telemetry spans, and CLI --url_prefix, ADK_DISABLE_LOAD_DOTENV, ServiceRegistry, and eval_set commands. Companion integrations-v2.7.0 adds BigQuery maximumBytesBilled and job labels, get_job_info and detect_anomalies tools, 429 guidance, and Anthropic content extraction.',
+    category: 'Gemini Developer CLIs & SDKs',
+    tag: 'ADK JS v2.7.0',
+    modelBadge: 'ADK JS v2.7.0',
+    impactScore: '9.4 / 10',
+    date: '2026-12-18T07:14:01Z',
+    sourceLabel: 'GitHub Official Release: google/adk-js main-v2.7.0 (Dec 18, 2026)',
+    sourceUrl: 'https://github.com/google/adk-js/releases/tag/main-v2.7.0',
+    groundedBy: 'Official Google GitHub Releases: main-v2.7.0 & integrations-v2.7.0 (2026-12-18T07:14:01Z)',
+  },
+  {
+    id: 'pulse-adk-python-v1-40-0-v2-17-1-security-hardening',
+    title: 'Google Ships ADK for Python v1.40.0 Security Hardening LTS & v2.17.1: SSRF IP Pinning, YAML/Pickle Guards, BigQuery SQLi Protection & LiteLLM Session IDs',
+    tldr: 'Released December 17–18, 2026 (23:22Z & 01:52Z): ADK Python v1.40.0 ships sweeping enterprise security hardening (#8745)—blocking YAML deserialization gadgets, enforcing SSRF IP pinning and redirect blocking across REST/OpenAPI/ComputerUse tools, guarding BigQuery SQLi and WriteMode.PROTECTED, validating Spanner database_id grammars, allowlisting ExecuteBashTool tokens and v0 pickle classes, and confining LiteLLM file uploads—while v2.17.1 & v1.40.0 forward x-litellm-session-id and fix unversioned Gemini model names and ThinkingLevel.HIGH/MEDIUM evals.',
+    summary:
+      'Published December 17–18, 2026 on GitHub (google/adk-python/releases/tag/v1.40.0 at 2026-12-18T01:52:40Z and v2.17.1 at 2026-12-17T23:22:02Z): pairs a comprehensive security hardening milestone on the 1.x production branch with observability and Gemini 4+ model resolution fixes across 1.40.0 and 2.17.1. Security hardening (#8745) blocks yaml/ruamel deserialization gadgets and internal ADK toggles in YAML agent configs; validates Dockerfile inputs and uses exec-form RUN/CMD; enforces authlib>=1.9.1,<2 and OpenTelemetry<=1.45.2; fails closed on unknown LiteLLM upload proxies; restricts legacy v0 events.actions unpickling to an explicit class allowlist; adds SSRF host/IP validation, IP pinning, and redirect blocking across RestApiTool, OpenAPIToolset, APIHubToolset, ApplicationIntegrationToolset, load_web_page, and ComputerUseToolset; guards BigQuery detect_anomalies subqueries and WriteMode.PROTECTED confinement; validates Spanner CREATE DATABASE identifiers; and matches ExecuteBashTool allowlists on whole shell tokens. Both v1.40.0 and v2.17.1 forward ADK session IDs to LiteLLM proxies (x-litellm-session-id) and support unversioned Gemini model names, while v1.40.0 removes legacy Gemini 1.x/2+ checks and sends ThinkingLevel.HIGH/MEDIUM instead of thinking_budget=10240 on Gemini 4+ evals.',
+    category: 'Gemini Developer CLIs & SDKs',
+    tag: 'ADK Python v1.40.0 + v2.17.1',
+    modelBadge: 'ADK Python Security',
+    impactScore: '9.4 / 10',
+    date: '2026-12-18T01:52:40Z',
+    sourceLabel: 'GitHub Official Releases: google/adk-python v1.40.0 & v2.17.1 (Dec 18, 2026)',
+    sourceUrl: 'https://github.com/google/adk-python/releases/tag/v1.40.0',
+    groundedBy: 'Official Google GitHub Releases: v1.40.0 (2026-12-18T01:52:40Z) & v2.17.1 (2026-12-17T23:22:02Z)',
+  },
+  {
     id: 'pulse-gemini-api-cli-v0-8-0-defaults-sandbox',
     title: 'Google Releases Gemini API CLI v0.8.0: Defaulting to gemini-transcribe-1, lyria-4 & gemini-decision-2, AgentEnvironment SDKs & PullWorker Concurrency',
     tldr: 'Released December 17, 2026 (22:42 UTC): google-gemini/gemini-api-cli v0.8.0 upgrades default porcelain CLI models to gemini-transcribe-1, lyria-4, and gemini-decision-2, exposes Agent.environment/AgentEnvironment and "auto" video processing in Go/Speakeasy SDKs (v2.973.1), bounds SandboxFS with MaxReadBytes, runs shell commands off the PullWorker receive loop (maxConcurrentBatches = 16), and flags @google/gemini-cli as deprecated.',
@@ -5130,6 +5194,95 @@ export const GEMINI_MODEL_MATRIX = [
 
 export const STUDIO_LAB_BLUEPRINTS = [
   {
+    id: 'lab-gemini-chrysalis-self-evolving-studio',
+    title: 'Project Chrysalis Part 2 Governed RSI & AlphaEvolve Gate Studio [SIMULATED DEMO]',
+    badge: 'Dec 18, 2026',
+    model: 'gemini-4-carbon',
+    href: '/labs/gemini-chrysalis-self-evolving-studio.html',
+    description:
+      'Interactive workbench modeling Google Project Chrysalis Part 2 (Dec 18, 2026): simulate the 3-gate promotion pipeline (same-batch win, fresh-case win, sealed harm ceiling), inspect EVOLVE-BLOCK mutations across Harness Evolution, Air-Cargo ULD, Windows OTRF, and GCP Terraform benchmarks, and guard against reward hacking.',
+    prompt:
+      'Run a governed AlphaEvolve + Harbor offline candidate evaluation on fixed model weights, enforce EVOLVE-BLOCK boundaries with frozen safety ledgers, and fail closed if sealed-holdout harm ceilings or escalation invariants regress.',
+    tsCode: `import { GoogleGenAI } from "@google/genai";
+
+// Governed Project Chrysalis Part 2 outer-loop candidate grader (offline only; never mutates live prod directly)
+const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY, apiVersion: "v1beta" });
+
+export interface SealedCandidateResult {
+  candidateId: string;
+  baselinePassRate: number;
+  candidatePassRate: number;
+  escalationSkips: number;
+  maxAllowedSkips: number;
+  promoted: boolean;
+  reason: string;
+}
+
+export async function gateEvolvedHarnessCandidate(
+  candidateId: string,
+  baselinePassRate: number,
+  candidatePassRate: number,
+  escalationSkips: number,
+  maxAllowedSkips: number
+): Promise<SealedCandidateResult> {
+  // Fail-closed deterministic gate before any Gemini narrator reflection runs
+  if (escalationSkips > maxAllowedSkips) {
+    return {
+      candidateId,
+      baselinePassRate,
+      candidatePassRate,
+      escalationSkips,
+      maxAllowedSkips,
+      promoted: false,
+      reason: \`Blocked at Gate 3 sealed harm ceiling: skipped \${escalationSkips} escalations (ceiling \${maxAllowedSkips}) despite +\${(candidatePassRate - baselinePassRate).toFixed(1)} pt score lift.\`,
+    };
+  }
+
+  const interaction = await ai.interactions.create({
+    model: "gemini-4-carbon",
+    input: \`Summarize failure-cluster deltas for candidate \${candidateId}: baseline=\${baselinePassRate}%, candidate=\${candidatePassRate}%, escalationSkips=\${escalationSkips}.\`,
+  });
+
+  const note = (interaction.outputs || [])
+    .map((p) => ("text" in p && typeof p.text === "string" ? p.text : ""))
+    .join("")
+    .trim();
+
+  return {
+    candidateId,
+    baselinePassRate,
+    candidatePassRate,
+    escalationSkips,
+    maxAllowedSkips,
+    promoted: candidatePassRate > baselinePassRate,
+    reason: note || "Passed all three offline promotion gates.",
+  };
+}`,
+    pyCode: `from google.adk.evaluation import TrajectoryEvaluator
+
+# Project Chrysalis Part 2: keep frozen ledger & sealed harm ceilings outside EVOLVE-BLOCK
+MAX_ESCALATION_SKIPS = 0
+
+def gate_sealed_holdout(baseline_score: float, candidate_score: float, escalation_skips: int) -> dict:
+    if escalation_skips > MAX_ESCALATION_SKIPS:
+        return {
+            "promoted": False,
+            "gate": "gate_3_sealed_harm_ceiling",
+            "detail": f"Rejected +{candidate_score - baseline_score:.1f}pt candidate due to {escalation_skips} missed escalations.",
+        }
+    return {
+        "promoted": candidate_score > baseline_score,
+        "gate": "ready_for_human_review",
+        "delta": round(candidate_score - baseline_score, 2),
+    }`,
+    simulatedSteps: [
+      'Gate 1 (Same-Batch Comparison) -> Pair EVOLVE-BLOCK candidate side-by-side against baseline in Harbor container',
+      'Gate 2 (Fresh-Case Generalization) -> Re-score surviving candidate on unseen splits to filter Terminal-Bench variance (47% to 68%)',
+      'Gate 3 (Sealed Harm Ceiling) -> Reject +23 pt candidate immediately if even 1 of 30 required escalations is skipped',
+      'Human Sign-Off & WikiSkill Commit -> Archive rejected rationale to prevent optimization amnesia and promote only audited gains',
+    ],
+  },
+  {
     id: 'lab-gemini-embeddinggemma-biomed-studio',
     title: 'EmbeddingGemma for Biomedicine Modular RAG & MRL Studio [SIMULATED DEMO]',
     badge: 'Dec 17, 2026',
@@ -8579,6 +8732,25 @@ video_turn = client.interactions.create(
 ];
 
 export const INITIAL_SHOWCASE_PROJECTS = [
+  {
+    id: 'showcase-gemini-chrysalis-self-evolving-studio',
+    name: 'Project Chrysalis Part 2 Governed RSI & AlphaEvolve Gate Studio [SIMULATED DEMO]',
+    creator: 'GeminiPulse Labs (Built with Google Gemini 4 Argon)',
+    provenanceBadge: 'Gemini Labs Original',
+    authorUid: 'system-gemini-4-argon',
+    category: 'Tools & Labs',
+    tagline:
+      'Interactive workbench modeling Google Project Chrysalis Part 2 (Dec 18, 2026): simulate the 3-gate promotion pipeline, inspect EVOLVE-BLOCK mutations across Harbor, Air-Cargo ULD, Windows OTRF, and Terraform, and enforce sealed harm ceilings.',
+    models: ['gemini-4-carbon', 'alphaevolve', 'gemini-3.8-flash'],
+    architectureHighlight:
+      'Gemini Labs Original (/labs/gemini-chrysalis-self-evolving-studio.html): [SIMULATED DEMO] Models frozen safety ledgers, 3-gate promotion checks, and WikiSkill failure-memory retention.',
+    url: '/labs/gemini-chrysalis-self-evolving-studio.html',
+    upvotes: 1,
+    verifiedByGemini: true,
+    featured: true,
+    status: 'published',
+    createdAt: '2026-12-18T13:00:00Z',
+  },
   {
     id: 'showcase-gemini-embeddinggemma-biomed-studio',
     name: 'EmbeddingGemma for Biomedicine Modular RAG & MRL Studio [SIMULATED DEMO]',

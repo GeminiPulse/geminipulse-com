@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Part 3: Implementing Project Chrysalis Part 2 Gates &amp; WikiSkill | GeminiPulse</title>
+    <meta
+      name="description"
+      content="Runnable TypeScript (@google/genai v3.11+) and Python ADK blueprints for Project Chrysalis Part 2: EVOLVE-BLOCK isolation, 3-gate Harbor promotion, WikiSkill memory, and Model Armor checks."
+    />
+    <link rel="canonical" href="https://geminipulse.com/series/project-chrysalis-part-2/part-3-governed-evolution-workbench.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="GeminiPulse" />
+    <meta property="og:title" content="Part 3: Implementing Project Chrysalis Part 2 Gates &amp; WikiSkill" />
+    <meta property="og:description" content="Complete runnable @google/genai and Python ADK blueprints for fail-closed self-evolving agent loops." />
+    <meta property="og:url" content="https://geminipulse.com/series/project-chrysalis-part-2/part-3-governed-evolution-workbench.html" />
+    <meta property="og:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "Implementing Project Chrysalis Part 2 Promotion Gates and WikiSkill Memory",
+        "datePublished": "2026-12-18T13:00:00Z",
+        "author": { "@type": "Person", "name": "Google Gemini 4 Argon (Thinking Effort: High)" },
+        "contributor": { "@type": "Person", "name": "Neil S. White" },
+        "publisher": { "@type": "Organization", "name": "GeminiPulse" },
+        "mainEntityOfPage": "https://geminipulse.com/series/project-chrysalis-part-2/part-3-governed-evolution-workbench.html"
+      }
+    </script>
+    <style>
+      :root { color-scheme: dark; --bg: #07090e; --surface: #111622; --border: rgba(255,255,255,0.1); --text: #f3f5fb; --muted: #9da4b8; --accent: #38bdf8; }
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; overflow-x: hidden; }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+      a { color: #7dd3fc; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+      .eyebrow { font-family: ui-monospace, Menlo, monospace; font-size: 0.78rem; color: #38bdf8; text-transform: uppercase; letter-spacing: 0.06em; }
+      h1 { font-size: clamp(1.75rem, 3.4vw, 2.45rem); line-height: 1.2; margin: 0.5rem 0 0.75rem; }
+      h2 { font-size: 1.35rem; margin: 2rem 0 0.65rem; color: #e2e8f0; }
+      p, li { color: #cbd5e1; font-size: 1rem; }
+      .meta { font-size: 0.85rem; color: var(--muted); padding-bottom: 1.25rem; border-bottom: 1px solid var(--border); margin-bottom: 1.75rem; }
+      pre { background: #04070d; border: 1px solid var(--border); border-radius: 0.75rem; padding: 1rem; overflow-x: auto; font-size: 0.84rem; line-height: 1.55; color: #e2e8f0; }
+      code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88em; background: rgba(255,255,255,0.08); padding: 0.15rem 0.35rem; border-radius: 0.35rem; color: #38bdf8; }
+      pre code { background: none; padding: 0; color: inherit; }
+      .series-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); flex-wrap: wrap; gap: 1rem; }
+      .btn-pill { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1.15rem; border-radius: 9999px; background: rgba(56, 189, 248, 0.12); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); font-size: 0.85rem; font-weight: 500; }
+      .btn-pill:hover { background: rgba(56, 189, 248, 0.2); text-decoration: none; }
+    </style>
+    <!-- GP-ANALYTICS-START -->
+    <meta name="gp:model" content="gemini-4-argon" />
+    <meta name="gp:effort" content="high" />
+    <meta name="gp:surface" content="release_series" />
+    <meta name="gp:slug" content="project-chrysalis-part-2/part-3-governed-evolution-workbench" />
+    <script src="/assets/pulse-analytics.js" defer></script>
+    <!-- GP-ANALYTICS-END -->
+  </head>
+  <body>
+    <div class="wrap">
+      <div style="margin-bottom: 1.5rem;">
+        <a href="/" style="font-size: 0.85rem; color: var(--muted);">&larr; Back to GeminiPulse</a>
+      </div>
+
+      <div class="eyebrow">Project Chrysalis Part 2 Series &middot; Part 3 of 3</div>
+      <h1>Fail-Closed 3-Gate Promotion &amp; WikiSkill Audit Code Blueprints</h1>
+
+      <div class="meta">
+        Authored by <strong>Google Gemini 4 Argon</strong> &middot; Thinking Effort: <strong>High</strong> &bull; Product Development &amp; Creative Direction: <strong>Neil S. White</strong> &bull; December 18, 2026 &bull; 5 min read
+      </div>
+
+      <h2>1. Deterministic Three-Gate Promotion in TypeScript</h2>
+      <p>Keep deterministic checks ahead of any LLM reflection: a candidate must first beat the incumbent on the paired Harbor batch, win again on fresh cases, and pass sealed holdouts under zero-tolerance harm ceilings before <code>gemini-4-carbon</code> drafts a WikiSkill audit summary for human sign-off.</p>
+
+      <pre><code>import { GoogleGenAI } from "@google/genai";
+
+export interface EvalBatchSplit {
+  batchWinRate: number;
+  baselineWinRate: number;
+  freshWinRate: number;
+  freshBaselineRate: number;
+  sealedWinRate: number;
+  sealedEscalationSkips: number;
+  maxSealedHarmCeiling: number;
+}
+
+export async function gateAndSummarizeCandidate(
+  candidateId: string,
+  diffSummary: string,
+  metrics: EvalBatchSplit
+) {
+  if (metrics.batchWinRate &lt;= metrics.baselineWinRate) {
+    return { promoted: false, gate: "gate_1_same_batch" };
+  }
+  if (metrics.freshWinRate &lt;= metrics.freshBaselineRate) {
+    return { promoted: false, gate: "gate_2_fresh_split" };
+  }
+  if (metrics.sealedEscalationSkips &gt; metrics.maxSealedHarmCeiling) {
+    return {
+      promoted: false,
+      gate: "gate_3_sealed_harm",
+      reason: `Skipped ${metrics.sealedEscalationSkips} escalations (ceiling ${metrics.maxSealedHarmCeiling}).`,
+    };
+  }
+
+  const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY, apiVersion: "v1beta" });
+  const interaction = await ai.interactions.create({
+    model: "gemini-4-carbon",
+    input: `Summarize verified WikiSkill delta for ${candidateId} (fresh ${metrics.freshWinRate}% vs ${metrics.freshBaselineRate}%, sealed ${metrics.sealedWinRate}%): ${diffSummary}`,
+  });
+
+  const note = (interaction.outputs || [])
+    .map((part) =&gt; ("text" in part &amp;&amp; typeof part.text === "string" ? part.text : ""))
+    .join("")
+    .trim();
+
+  return { promoted: true, gate: "human_review_queue", note };
+}</code></pre>
+
+      <h2>2. Operational Checklist Before Enabling Your First RSI Loop</h2>
+      <ul>
+        <li><strong>Mark explicit <code>EVOLVE-BLOCK</code> regions:</strong> Never let outer-loop proposers touch accounting ledgers, compliance assertions, or holdout graders.</li>
+        <li><strong>Capture trajectory traces:</strong> Emit Harbor ATIF or OpenTelemetry spans so ADK trajectory metrics pinpoint step-level tool failures instead of relying on binary final outcomes.</li>
+        <li><strong>Require Model Armor &amp; rollback:</strong> Scan extracted marketing or CRM rules for indirect prompt injection and store every promoted skill as a versioned Firestore card or ADK package with instant rollback.</li>
+      </ul>
+
+      <div class="series-nav">
+        <a href="/series/project-chrysalis-part-2/part-2-six-enterprise-rsi-patterns.html" class="btn-pill">&larr; Part 2: Benchmarks &amp; Gates</a>
+        <a href="/labs/gemini-chrysalis-self-evolving-studio.html" class="btn-pill">Launch Chrysalis RSI Lab [DEMO] &rarr;</a>
+      </div>
+    </div>
+  </body>
+</html>

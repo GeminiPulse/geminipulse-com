@@ -20,6 +20,30 @@
   </entry>
 
   <entry>
+    <title>Fine-Tuning Weights Is Too Slow When Production Agents Fail Inside Brittle Harnesses, Solvers &amp; Rules. Google Publishes Project Chrysalis Part 2: Six Governed Self-Evolving AI Patterns Across AlphaEvolve, Harbor, WikiSkill &amp; Gemini Agent. (Flagship Gemini Essay)</title>
+    <link href="https://geminipulse.com/articles/project-chrysalis-part-2-self-evolving-enterprise-ai.html" />
+    <id>https://geminipulse.com/articles/project-chrysalis-part-2-self-evolving-enterprise-ai.html</id>
+    <updated>2026-12-18T13:00:00.000Z</updated>
+    <summary>On December 18, 2026, Google engineers published Project Chrysalis Part 2 on the Google Developers Blog, moving recursive self-improvement out of SRE into six audited enterprise domains under fixed model weights.</summary>
+  </entry>
+
+  <entry>
+    <title>Google Releases ADK for JavaScript/TypeScript v2.7.0: ClassifierNode on gemini-decision-2, EventActions Rewind, McpInstructionProvider &amp; BigQuery Tools. (Flagship Gemini Essay)</title>
+    <link href="https://geminipulse.com/articles/adk-js-v2-7-0-classifiers-rewind-a2a.html" />
+    <id>https://geminipulse.com/articles/adk-js-v2-7-0-classifiers-rewind-a2a.html</id>
+    <updated>2026-12-18T07:14:01.000Z</updated>
+    <summary>Released December 18, 2026 (07:14 UTC) across main-v2.7.0 &amp; integrations-v2.7.0: adds multi-question dynamic ClassifierNode routing with Vertex AI defaulting to gemini-decision-2, EventActions.rewindBeforeInvocationId, McpInstructionProvider and MCP JSON schema support, FileUriPolicy and inbound part validators, app-scoped FileArtifactService, A2A custom converters and in-progress thoughts, Runner.runDebug, MultimodalToolResultsPlugin, ServiceRegistry/eval_set CLI commands, and BigQuery maximumBytesBilled + detect_anomalies.</summary>
+  </entry>
+
+  <entry>
+    <title>Google Ships ADK for Python v1.40.0 Security Hardening LTS &amp; v2.17.1: SSRF IP Pinning, YAML/Pickle Guards, BigQuery SQLi Protection &amp; LiteLLM Session IDs. (Flagship Gemini Essay)</title>
+    <link href="https://geminipulse.com/articles/adk-python-v1-40-0-v2-17-1-security-hardening.html" />
+    <id>https://geminipulse.com/articles/adk-python-v1-40-0-v2-17-1-security-hardening.html</id>
+    <updated>2026-12-18T01:52:40.000Z</updated>
+    <summary>ADK Python v1.40.0 ships sweeping enterprise security hardening (#8745)—blocking YAML deserialization gadgets, enforcing SSRF IP pinning and redirect blocking across REST/OpenAPI/ComputerUse tools, guarding BigQuery SQLi and WriteMode.PROTECTED, validating Spanner database_id grammars, allowlisting ExecuteBashTool tokens and v0 pickle classes, and confining LiteLLM file uploads—while v2.17.1 &amp; v1.40.0 forward x-litellm-session-id and fix unversioned Gemini model names and ThinkingLevel.HIGH/MEDIUM evals.</summary>
+  </entry>
+
+  <entry>
     <title>General Web Embeddings Fail Clinical Abbreviations While Patient Firewalls Block External Vector APIs. Google DeepMind Releases EmbeddingGemma for Biomedicine: Modular 270M/440M Encoders, 8,192-Token Multi-View Context &amp; 95.0% MedGemma 2 RAG. (Flagship Gemini Essay)</title>
     <link href="https://geminipulse.com/articles/embeddinggemma-biomedicine-modular-multimodal-rag.html" />
     <id>https://geminipulse.com/articles/embeddinggemma-biomedicine-modular-multimodal-rag.html</id>
@@ -49,30 +73,6 @@
     <id>https://geminipulse.com/articles/antigravity-cli-v1-6-0-agentview-server-hub.html</id>
     <updated>2026-12-17T16:26:21.000Z</updated>
     <summary>google-antigravity/antigravity-cli v1.6.0 introduces full-screen Agent View (agy agentview / Alt+[), persistent background agy server with /detach, --hub local Web UI on port 4400, custom themes in ~/.gemini/antigravity-cli/themes/, Business voice dictation, non-interactive subagents by default, Auto mode readOnlyHint MCP approval, and strict credential/OAuth hardening.</summary>
-  </entry>
-
-  <entry>
-    <title>Google Releases ADK for Python v2.17.0: ClassifierNode on gemini-decision-2, Live Context Updates, Full App MCP Export &amp; A2A FileUriPolicy. (Flagship Gemini Essay)</title>
-    <link href="https://geminipulse.com/articles/adk-python-v2-17-0-decisions-live-mcp.html" />
-    <id>https://geminipulse.com/articles/adk-python-v2-17-0-decisions-live-mcp.html</id>
-    <updated>2026-12-17T00:11:34.000Z</updated>
-    <summary>google/adk-python v2.17.0 defaults ClassifierNode and GeminiDecisionsClassifier to gemini-decision-2 with Vertex AI IAM/ADC auth, pushes live system-instruction and tool updates to active Gemini Live sessions without reconnecting via RunConfig enable_live_context_updates, exports full Apps via to_mcp_server, cuts late-turn multi-agent overhead 9–16%, and hardens A2A FileUriPolicy, OAuth2 state, sandbox bindings, and ModelArmorPlugin SSE buffering.</summary>
-  </entry>
-
-  <entry>
-    <title>Google Releases Gemini API CLI v0.8.0: Defaulting to gemini-transcribe-1, lyria-4 &amp; gemini-decision-2, AgentEnvironment SDKs &amp; PullWorker Concurrency. (Flagship Gemini Essay)</title>
-    <link href="https://geminipulse.com/articles/gemini-api-cli-v0-8-0-defaults-sandbox.html" />
-    <id>https://geminipulse.com/articles/gemini-api-cli-v0-8-0-defaults-sandbox.html</id>
-    <updated>2026-12-17T22:42:28.000Z</updated>
-    <summary>google-gemini/gemini-api-cli v0.8.0 upgrades default porcelain CLI models to gemini-transcribe-1, lyria-4, and gemini-decision-2, exposes Agent.environment/AgentEnvironment and &quot;auto&quot; video processing in Go/Speakeasy SDKs (v2.973.1), bounds SandboxFS with MaxReadBytes, runs shell commands off the PullWorker receive loop (maxConcurrentBatches = 16), and flags @google/gemini-cli as deprecated.</summary>
-  </entry>
-
-  <entry>
-    <title>Gemini Enterprise Exposes Managed A2A 0.3.0 HTTP+JSON Proxy for ADK Agents &amp; Ships US Security Data Residency GA. (Flagship Gemini Essay)</title>
-    <link href="https://geminipulse.com/articles/gemini-enterprise-managed-a2a-proxy-residency.html" />
-    <id>https://geminipulse.com/articles/gemini-enterprise-managed-a2a-proxy-residency.html</id>
-    <updated>2026-12-17T17:00:00.000Z</updated>
-    <summary>Published December 17, 2026 across Google Developers Blog &amp; Gemini Platform Release Notes: registered ADK, Dialogflow, remote A2A, and Workflow Builder chat agents automatically expose governed A2A 0.3.0 endpoints (/v1/message:send, /v1/message:stream, /v1/card) that avoid v1 streamAssist headless confirmation stops, while the Gemini platform Security page reaches GA in the US jurisdictional console.</summary>
   </entry>
 
   <entry>
