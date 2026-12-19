@@ -36,6 +36,14 @@
   </entry>
 
   <entry>
+    <title>Plain-English AI Judges Burn Latency and Drift on Exact Thresholds. Google Cloud Ships CEL Policies for Semantic Governance (Preview): Deterministic MCP Tool-Call Rules, Zero-LLM Fast Paths &amp; Privacy-Safe Cloud Logging. (Flagship Gemini Essay)</title>
+    <link href="https://geminipulse.com/articles/gemini-cel-policies-semantic-governance-preview.html" />
+    <id>https://geminipulse.com/articles/gemini-cel-policies-semantic-governance-preview.html</id>
+    <updated>2026-12-18T22:00:00.000Z</updated>
+    <summary>On December 18, 2026, Google Cloud expanded the Gemini Enterprise Agent Platform with deterministic Common Expression Language policies (toolCallRule) that type-check and enforce MCP tool argument limits directly at Agent Gateway.</summary>
+  </entry>
+
+  <entry>
     <title>Google Research Reports Eight Frontier Math &amp; CS Barriers Broken With Gemini &amp; Cogentic (Cohen–Lenstra, Factoring, Nash 1/5, Log-Rank). (Flagship Gemini Essay)</title>
     <link href="https://geminipulse.com/articles/cogentic-gemini-math-proofs.html" />
     <id>https://geminipulse.com/articles/cogentic-gemini-math-proofs.html</id>
@@ -65,14 +73,6 @@
     <id>https://geminipulse.com/articles/spannercg-mcp-coding-agents.html</id>
     <updated>2026-12-18T21:30:00.000Z</updated>
     <summary>Published December 18, 2026 (21:30 UTC) on Google Cloud Blog: introduces SpannerCG (@google-cloud/spannercg), an open-source AST/SCIP code-graph indexer and native MCP tool for Google Antigravity, Claude Code, and OpenAI Codex backed by private Spanner instances—cutting agent input tokens up to 50% and tool calls up to 65% while keeping source code inside your perimeter.</summary>
-  </entry>
-
-  <entry>
-    <title>Google Ships 4-Language GenAI SDK Parity Wave (JS/Python v3.12.0, Go v1.85.0, Java v2.12.0) &amp; Gemini Skills for Gemini Helium. (Flagship Gemini Essay)</title>
-    <link href="https://geminipulse.com/articles/genai-sdks-v3-12-0-helium-parity.html" />
-    <id>https://geminipulse.com/articles/genai-sdks-v3-12-0-helium-parity.html</id>
-    <updated>2026-12-18T16:32:13.000Z</updated>
-    <summary>googleapis/js-genai v3.12.0, python-genai v3.12.0, go-genai v1.85.0, and java-genai v2.12.0 add &quot;gemini-helium&quot; and &quot;gemini-transcribe-1&quot; to Interactions API Model enums, while python-genai v3.12.0 fixes Google Cloud credential file downloads and google-gemini/gemini-skills adds Gemini Helium migration guidance.</summary>
   </entry>
 
   <entry>

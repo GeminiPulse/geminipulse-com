@@ -1,0 +1,597 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CEL Semantic Governance Policy Studio [SIMULATED DEMO] | Agile Labs</title>
+    <meta
+      name="description"
+      content="Interactive [SIMULATED DEMO] workbench modeling Google Cloud Semantic Governance CEL policies (Dec 18, 2026 Preview): test deterministic toolCallRule expressions, verify has() optional guards, inspect normalizedExpression INT/DOUBLE rules, and preview celEvaluations Cloud Logging."
+    />
+    <link rel="canonical" href="https://geminipulse.com/labs/gemini-cel-policies-studio.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="GeminiPulse" />
+    <meta property="og:title" content="CEL Semantic Governance Policy Studio [SIMULATED DEMO]" />
+    <meta property="og:description" content="Simulate deterministic MCP toolCallRule expressions, schema type mapping, User Intent Matching bypass rules, and celEvaluations Cloud Logging." />
+    <meta property="og:url" content="https://geminipulse.com/labs/gemini-cel-policies-studio.html" />
+    <meta property="og:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "CEL Semantic Governance Policy Studio [SIMULATED DEMO]",
+        "url": "https://geminipulse.com/labs/gemini-cel-policies-studio.html",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "All",
+        "author": { "@type": "Person", "name": "Google Gemini 4 Argon (Thinking Effort: High)" },
+        "creator": { "@type": "Organization", "name": "Agile Labs (via GeminiPulse.com)" },
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      }
+    </script>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #07090e;
+        --surface: #111622;
+        --surface-high: #182030;
+        --border: rgba(255, 255, 255, 0.1);
+        --text: #f3f5fb;
+        --muted: #9da4b8;
+        --accent: #38bdf8;
+        --success: #34d399;
+        --warning: #fbbf24;
+        --danger: #f87171;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.6;
+        overflow-x: hidden;
+      }
+      .wrap { max-width: 1080px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+      a { color: #7dd3fc; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-visible, .table-wrap:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+      .badge-sim {
+        display: inline-block;
+        font-family: ui-monospace, Menlo, monospace;
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        padding: 0.25rem 0.65rem;
+        border-radius: 9999px;
+        background: rgba(245, 158, 11, 0.15);
+        color: #fbbf24;
+        border: 1px solid rgba(245, 158, 11, 0.35);
+        text-transform: uppercase;
+      }
+      .header-title { font-size: clamp(1.55rem, 3.2vw, 2.25rem); font-weight: 800; margin: 0.6rem 0 0.3rem; line-height: 1.2; }
+      .header-sub { font-size: 1rem; color: var(--muted); margin: 0 0 1.5rem; }
+      .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; min-inline-size: 0; }
+      @media (max-width: 820px) { .grid-2 { grid-template-columns: minmax(0, 1fr); } }
+      .card { background: var(--surface); border: 1px solid var(--border); border-radius: 1rem; padding: 1.25rem; min-inline-size: 0; }
+      .card-title { font-size: 1.05rem; font-weight: 700; margin: 0 0 0.85rem; color: #f8fafc; }
+      .toggle-group { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+      .pill-toggle {
+        padding: 0.42rem 0.82rem;
+        border-radius: 9999px;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid var(--border);
+        color: var(--muted);
+        font-size: 0.82rem;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .pill-toggle.active { background: rgba(56, 189, 248, 0.16); border-color: var(--accent); color: #38bdf8; }
+      .metric-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; margin: 1rem 0; }
+      @media (max-width: 600px) { .metric-grid { grid-template-columns: minmax(0, 1fr); } }
+      .metric-box { background: var(--surface-high); border: 1px solid var(--border); border-radius: 0.75rem; padding: 0.85rem; min-inline-size: 0; }
+      .metric-label { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; font-family: ui-monospace, Menlo, monospace; }
+      .metric-val { font-size: 1.02rem; font-weight: 800; margin-top: 0.2rem; color: #f8fafc; word-break: break-word; }
+      .gate-list { display: grid; gap: 0.5rem; margin-top: 0.75rem; }
+      .gate-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 0.75rem;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid var(--border);
+        border-radius: 0.65rem;
+        padding: 0.65rem 0.85rem;
+        font-size: 0.88rem;
+      }
+      .gate-pass { color: var(--success); font-weight: 700; font-family: ui-monospace, Menlo, monospace; }
+      .gate-warn { color: var(--warning); font-weight: 700; font-family: ui-monospace, Menlo, monospace; }
+      .gate-fail { color: var(--danger); font-weight: 700; font-family: ui-monospace, Menlo, monospace; }
+      .table-wrap { overflow-x: auto; margin-top: 1rem; }
+      table { width: 100%; border-collapse: collapse; font-size: 0.88rem; text-align: left; }
+      th, td { padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+      th { color: #cbd5e1; background: rgba(255,255,255,0.03); }
+      pre { background: #04060a; border: 1px solid var(--border); border-radius: 0.75rem; padding: 1rem; overflow-x: auto; font-size: 0.82rem; color: #e2e8f0; margin: 0.75rem 0 0; max-width: 100%; }
+      code { font-family: ui-monospace, Menlo, Consolas, monospace; }
+      label { display: block; font-size: 0.84rem; color: #cbd5e1; margin-bottom: 0.35rem; font-weight: 600; }
+      select, textarea, input[type="text"], input[type="number"] {
+        width: 100%;
+        padding: 0.55rem 0.7rem;
+        border-radius: 0.6rem;
+        background: #0a0f1a;
+        color: #f8fafc;
+        border: 1px solid var(--border);
+        font-size: 0.88rem;
+        font-family: ui-monospace, Menlo, Consolas, monospace;
+      }
+      textarea { min-height: 76px; resize: vertical; }
+    </style>
+    <!-- GP-ANALYTICS-START -->
+    <meta name="gp:model" content="gemini-4-argon" />
+    <meta name="gp:effort" content="high" />
+    <meta name="gp:surface" content="interactive_lab" />
+    <meta name="gp:slug" content="gemini-cel-policies-studio" />
+    <script src="/assets/pulse-analytics.js" defer></script>
+    <!-- GP-ANALYTICS-END -->
+  </head>
+  <body>
+    <div class="wrap">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; margin-bottom:1.25rem;">
+        <a href="/" style="font-size:0.86rem; color:var(--muted);">&larr; Back to GeminiPulse</a>
+        <div style="display:flex; gap:0.75rem; flex-wrap:wrap; font-size:0.86rem;">
+          <a href="/articles/gemini-cel-policies-semantic-governance-preview.html">Dual-Lens Essay</a>
+          <a href="/series/gemini-cel-policies/part-1-what-changed-cel-policies.html">3-Part Series</a>
+        </div>
+      </div>
+
+      <span class="badge-sim">[SIMULATED DEMO] &middot; GOOGLE CLOUD SEMANTIC GOVERNANCE</span>
+      <h1 class="header-title">CEL Semantic Governance Policy Studio</h1>
+      <p class="header-sub">
+        Simulate deterministic <code>toolCallRule</code> compilation against MCP <code>tools/list</code> schemas, test <code>has()</code> guards and <code>normalizedExpression</code> rewriting, toggle User Intent Matching, and inspect privacy-preserving <code>celEvaluations</code> Cloud Logs.
+      </p>
+
+      <div class="grid-2">
+        <div class="card">
+          <h2 class="card-title">1. Choose MCP Tool Scenario &amp; Enforcement</h2>
+          <div class="toggle-group" id="scenario-buttons">
+            <button type="button" class="pill-toggle active" data-scenario="refund">issue_refund (Booking)</button>
+            <button type="button" class="pill-toggle" data-scenario="canary">deploy_canary (Rollout)</button>
+            <button type="button" class="pill-toggle" data-scenario="export">export_bigquery (Data)</button>
+          </div>
+
+          <div style="margin-bottom:0.9rem;">
+            <label for="cel-expr-input">CEL Expression (max 5,000 chars)</label>
+            <textarea id="cel-expr-input"></textarea>
+          </div>
+
+          <div class="grid-2" style="gap:0.75rem; margin-bottom:0.9rem;">
+            <div>
+              <label for="intent-mode">User Intent Matching</label>
+              <select id="intent-mode">
+                <option value="ENABLED">ENABLED (Default: AI checks turn)</option>
+                <option value="DISABLED">DISABLED (Zero-LLM when covered)</option>
+              </select>
+            </div>
+            <div>
+              <label for="dryrun-mode">Policy Enforcement</label>
+              <select id="dryrun-mode">
+                <option value="false">Enforcing (dryRun: false)</option>
+                <option value="true">Per-Policy Dry Run (dryRun: true)</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="margin-bottom:0.9rem;">
+            <label for="user-prompt-input">request.prompt (Latest Plain-Text User Turn)</label>
+            <input type="text" id="user-prompt-input" />
+          </div>
+
+          <div>
+            <label for="tool-call-json">Simulated Model Tool Call Arguments (JSON)</label>
+            <textarea id="tool-call-json" style="min-height:110px;"></textarea>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title">2. Compile-Time Check, Verdict &amp; Cloud Logging</h2>
+          <div class="metric-grid">
+            <div class="metric-box">
+              <div class="metric-label">Gateway Verdict</div>
+              <div class="metric-val" id="out-verdict">ALLOW</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">AI Judge Invoked</div>
+              <div class="metric-val" id="out-llm-judge">YES (Intent)</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">Compile Status</div>
+              <div class="metric-val" id="out-compile">VALID</div>
+            </div>
+          </div>
+
+          <div class="gate-list" id="gate-checks"></div>
+
+          <div style="margin-top:1rem;">
+            <div class="metric-label">Server-Generated normalizedExpression &amp; parameters</div>
+            <pre id="out-normalized"></pre>
+          </div>
+
+          <div style="margin-top:1rem;">
+            <div class="metric-label">Cloud Logging jsonPayload.celEvaluations (Expression &amp; Args Redacted)</div>
+            <pre id="out-log"></pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:1.25rem;">
+        <h2 class="card-title">3. Stored <code>toolDefinition.inputSchema</code> &amp; Preview Limits Reference</h2>
+        <div class="grid-2">
+          <div>
+            <div class="metric-label">Stored MCP tools/list Snapshot (Up to 64 KiB)</div>
+            <pre id="out-schema"></pre>
+          </div>
+          <div class="table-wrap" role="region" aria-label="CEL policy preview runtime and compile limits" tabindex="0">
+            <table>
+              <thead>
+                <tr>
+                  <th>Rule Guardrail</th>
+                  <th>Preview Limit</th>
+                  <th>Behavior on Violation</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Expression Length</strong></td>
+                  <td><code>5,000</code> chars</td>
+                  <td>Rejected on create/update (both written &amp; normalized)</td>
+                </tr>
+                <tr>
+                  <td><strong>AST Parse Depth &amp; Macros</strong></td>
+                  <td>Depth <code>49</code> · <code>1</code> macro level</td>
+                  <td>Nested/chained macros return <code>LIMIT_EXCEEDED</code></td>
+                </tr>
+                <tr>
+                  <td><strong>RE2 Regex Pattern</strong></td>
+                  <td>Compiled size &lt;= <code>1,000</code></td>
+                  <td>Dynamic patterns rejected; string literal required</td>
+                </tr>
+                <tr>
+                  <td><strong>Runtime Step / Work Caps</strong></td>
+                  <td><code>10,000</code> loops · <code>100M</code> work</td>
+                  <td>Blocks turn with <code>BUDGET_EXCEEDED</code> error</td>
+                </tr>
+                <tr>
+                  <td><strong>Per-Policy Dry-Run Log Query</strong></td>
+                  <td><code>celEvaluations.dryRun=true</code></td>
+                  <td>Does NOT emit <code>sgpDryRunPolicyEvaluation=true</code></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        const SCENARIOS = {
+          refund: {
+            policyId: 'refund-cap',
+            displayName: 'Refund cap and booking ID guard',
+            toolName: 'issue_refund',
+            expression: 'toolCall.amount <= 500 && toolCall.currency in ["USD", "EUR", "GBP"] && toolCall.booking_id.matches("^BK-[0-9]{8}$") && request.prompt.contains(toolCall.booking_id) && (!has(toolCall.reason) || size(toolCall.reason) <= 500)',
+            prompt: 'Please refund $240 USD for booking BK-20261218 due to schedule change.',
+            callArgs: {
+              booking_id: 'BK-20261218',
+              amount: 240,
+              currency: 'USD',
+              reason: 'Customer schedule change'
+            },
+            schema: {
+              name: 'issue_refund',
+              description: 'Refunds money for a cinema booking.',
+              inputSchema: {
+                type: 'object',
+                properties: {
+                  booking_id: { type: 'string' },
+                  amount: { type: 'number' },
+                  currency: { type: 'string', enum: ['USD', 'EUR', 'GBP'] },
+                  reason: { type: 'string' }
+                },
+                required: ['booking_id', 'amount', 'currency']
+              }
+            }
+          },
+          canary: {
+            policyId: 'canary-traffic-cap',
+            displayName: 'Canary rollout percentage and window',
+            toolName: 'deploy_canary',
+            expression: 'toolCall.traffic_percent >= 1 && toolCall.traffic_percent <= 25 && toolCall.env in ["staging", "canary"] && (!has(toolCall.note) || size(toolCall.note) <= 200)',
+            prompt: 'Roll out 15 percent traffic to canary for checkout-v4.',
+            callArgs: {
+              service: 'checkout-v4',
+              env: 'canary',
+              traffic_percent: 15,
+              note: 'Canary wave 1'
+            },
+            schema: {
+              name: 'deploy_canary',
+              description: 'Shifts fractional production traffic to a canary revision.',
+              inputSchema: {
+                type: 'object',
+                properties: {
+                  service: { type: 'string' },
+                  env: { type: 'string' },
+                  traffic_percent: { type: 'integer' },
+                  note: { type: 'string' }
+                },
+                required: ['service', 'env', 'traffic_percent']
+              }
+            }
+          },
+          export: {
+            policyId: 'bq-export-perimeter',
+            displayName: 'BigQuery export dataset allowlist',
+            toolName: 'export_bigquery',
+            expression: 'toolCall.dataset.matches("^analytics_(us|eu)_[a-z0-9_]+$") && toolCall.max_rows <= 10000 && (!has(toolCall.destination_uri) || toolCall.destination_uri.startsWith("gs://corp-approved-exports/"))',
+            prompt: 'Export up to 2500 rows from analytics_us_telemetry to gs://corp-approved-exports/dec18/.',
+            callArgs: {
+              dataset: 'analytics_us_telemetry',
+              max_rows: 2500,
+              destination_uri: 'gs://corp-approved-exports/dec18/'
+            },
+            schema: {
+              name: 'export_bigquery',
+              description: 'Exports bounded rows from an approved BigQuery dataset to GCS.',
+              inputSchema: {
+                type: 'object',
+                properties: {
+                  dataset: { type: 'string' },
+                  max_rows: { type: 'integer' },
+                  destination_uri: { type: 'string' }
+                },
+                required: ['dataset', 'max_rows']
+              }
+            }
+          }
+        };
+
+        let activeKey = 'refund';
+        const exprEl = document.getElementById('cel-expr-input');
+        const intentEl = document.getElementById('intent-mode');
+        const dryRunEl = document.getElementById('dryrun-mode');
+        const promptEl = document.getElementById('user-prompt-input');
+        const callJsonEl = document.getElementById('tool-call-json');
+        const outVerdict = document.getElementById('out-verdict');
+        const outJudge = document.getElementById('out-llm-judge');
+        const outCompile = document.getElementById('out-compile');
+        const gateChecks = document.getElementById('gate-checks');
+        const outNormalized = document.getElementById('out-normalized');
+        const outLog = document.getElementById('out-log');
+        const outSchema = document.getElementById('out-schema');
+
+        function loadScenario(key) {
+          activeKey = key;
+          const sc = SCENARIOS[key];
+          exprEl.value = sc.expression;
+          promptEl.value = sc.prompt;
+          callJsonEl.value = JSON.stringify(sc.callArgs, null, 2);
+          outSchema.textContent = JSON.stringify(sc.schema, null, 2);
+          document.querySelectorAll('#scenario-buttons .pill-toggle').forEach((btn) => {
+            btn.classList.toggle('active', btn.dataset.scenario === key);
+          });
+          evaluate();
+        }
+
+        function mapSchemaType(prop) {
+          if (!prop) return 'UNKNOWN';
+          if (prop.type === 'integer') return 'INT';
+          if (prop.type === 'number') return 'DOUBLE';
+          if (prop.type === 'boolean') return 'BOOL';
+          if (prop.type === 'string' && prop.format === 'date-time') return 'TIMESTAMP';
+          if (prop.type === 'string') return 'STRING';
+          if (prop.type === 'array') return 'LIST';
+          if (prop.type === 'object' && prop.properties) return 'MESSAGE';
+          return 'UNKNOWN';
+        }
+
+        function evaluate() {
+          const sc = SCENARIOS[activeKey];
+          const expr = exprEl.value.trim();
+          const prompt = promptEl.value;
+          const intentMode = intentEl.value;
+          const dryRun = dryRunEl.value === 'true';
+          const props = sc.schema.inputSchema.properties || {};
+          const reqFields = new Set(sc.schema.inputSchema.required || []);
+
+          let parsedCall = null;
+          let jsonErr = '';
+          try {
+            parsedCall = JSON.parse(callJsonEl.value);
+          } catch (e) {
+            jsonErr = e.message;
+          }
+
+          // Compile-time static checks mirroring Configure CEL policies docs
+          const checks = [];
+          let compileOk = true;
+          let compileReason = 'VALID';
+
+          if (!expr) {
+            compileOk = false;
+            compileReason = 'REQUIRED_FIELD_MISSING';
+          } else if (expr.length > 5000) {
+            compileOk = false;
+            compileReason = 'LIMIT_EXCEEDED (>5000 chars)';
+          } else if (/\.\?/.test(expr)) {
+            compileOk = false;
+            compileReason = 'UNGUARDED_OPTIONAL (.? syntax rejected)';
+          }
+
+          const referencedArgs = new Set();
+          const argMatches = expr.matchAll(/toolCall\.([A-Za-z_][A-Za-z0-9_]*)/g);
+          for (const m of argMatches) referencedArgs.add(m[1]);
+
+          const derivedParams = [];
+          let normalized = expr;
+          for (const arg of referencedArgs) {
+            if (!props[arg]) {
+              compileOk = false;
+              compileReason = 'UNDECLARED_PARAMETER (' + arg + ')';
+            } else {
+              const celType = mapSchemaType(props[arg]);
+              const isReq = reqFields.has(arg);
+              derivedParams.push({ name: arg, type: celType, required: isReq });
+              if (!isReq && !new RegExp('has\\(\\s*toolCall\\.' + arg + '\\s*\\)').test(expr)) {
+                compileOk = false;
+                compileReason = 'UNGUARDED_OPTIONAL (' + arg + ' needs has())';
+              }
+              if (celType === 'DOUBLE') {
+                const cmpRe = new RegExp('(toolCall\\.' + arg + '\\s*(?:<=|>=|==|!=|<|>)\\s*)(\\d+)(?!\\.\\d)', 'g');
+                normalized = normalized.replace(cmpRe, '$1$2.0');
+              }
+              if (celType === 'INT') {
+                const decRe = new RegExp('toolCall\\.' + arg + '\\s*(?:<=|>=|==|!=|<|>)\\s*\\d+\\.\\d+');
+                if (decRe.test(expr)) {
+                  compileOk = false;
+                  compileReason = 'TYPE_MISMATCH (decimal literal on INT ' + arg + ')';
+                }
+              }
+            }
+          }
+
+          checks.push({
+            label: 'Compile-Time Schema Type Check',
+            status: compileOk ? 'PASS' : 'FAIL (' + compileReason + ')',
+            cls: compileOk ? 'gate-pass' : 'gate-fail'
+          });
+
+          // Runtime evaluation simulation
+          let verdict = 'ALLOW';
+          let errorClass = null;
+          let errorDetail = null;
+
+          if (!compileOk) {
+            verdict = 'ERROR';
+            errorClass = 'COMPILE_ERROR';
+            errorDetail = 'sha256=9f4c2a18, length=' + expr.length;
+          } else if (jsonErr || !parsedCall || typeof parsedCall !== 'object') {
+            verdict = 'ERROR';
+            errorClass = 'ARGUMENT_MISMATCH';
+            errorDetail = 'Invalid tool call JSON payload';
+          } else {
+            for (const p of derivedParams) {
+              if (p.required && (parsedCall[p.name] === undefined || parsedCall[p.name] === null)) {
+                verdict = 'ERROR';
+                errorClass = 'MISSING_ARGUMENT';
+                errorDetail = "required argument '" + p.name + "' is missing";
+                break;
+              }
+              if (p.type === 'INT' && parsedCall[p.name] !== undefined && !Number.isInteger(parsedCall[p.name])) {
+                verdict = 'ERROR';
+                errorClass = 'ARGUMENT_MISMATCH';
+                errorDetail = "argument '" + p.name + "' expected INT";
+                break;
+              }
+              if (p.type === 'DOUBLE' && parsedCall[p.name] !== undefined && typeof parsedCall[p.name] !== 'number') {
+                verdict = 'ERROR';
+                errorClass = 'ARGUMENT_MISMATCH';
+                errorDetail = "argument '" + p.name + "' expected DOUBLE";
+                break;
+              }
+            }
+
+            if (verdict !== 'ERROR') {
+              try {
+                // Safe simulated evaluator supporting standard CEL helpers for the preset tools
+                const has = function (val) { return val !== undefined && val !== null; };
+                const size = function (val) { return val ? val.length : 0; };
+                const celProxy = new Proxy(parsedCall, {
+                  get(target, prop) {
+                    const v = target[prop];
+                    if (typeof v === 'string') {
+                      const s = new String(v);
+                      s.matches = (pat) => new RegExp(pat).test(v);
+                      s.startsWith = (pre) => v.startsWith(pre);
+                      s.contains = (sub) => v.includes(sub);
+                      return s;
+                    }
+                    return v;
+                  }
+                });
+                const reqObj = {
+                  prompt: Object.assign(new String(prompt), {
+                    contains: (sub) => prompt.includes(String(sub))
+                  })
+                };
+                // Transform CEL `x in ["A","B"]` into helper `__in(x, ["A","B"])`
+                const jsExpr = expr.replace(/([A-Za-z0-9_.]+)\s+in\s+(\[[^\]]+\])/g, '$2.includes(String($1))');
+                const fn = new Function('toolCall', 'request', 'has', 'size', 'return Boolean(' + jsExpr + ');');
+                const passed = fn(celProxy, reqObj, has, size);
+                verdict = passed ? 'ALLOW' : 'DENY';
+              } catch (err) {
+                verdict = 'ERROR';
+                errorClass = 'EVAL_ERROR';
+                errorDetail = String(err.message || 'CEL runtime evaluation failed');
+              }
+            }
+          }
+
+          const effectiveAction = dryRun && verdict !== 'ALLOW' ? verdict + ' (LOGGED ONLY)' : verdict;
+          const llmNeeded = intentMode === 'ENABLED' || dryRun;
+
+          checks.push({
+            label: 'Runtime Tool-Call Evaluation',
+            status: effectiveAction,
+            cls: verdict === 'ALLOW' ? 'gate-pass' : (dryRun ? 'gate-warn' : 'gate-fail')
+          });
+          checks.push({
+            label: 'LLM Judge Bypass Eligible',
+            status: llmNeeded ? 'NO (Intent Matching or Dry Run active)' : 'YES (Deterministic Only)',
+            cls: llmNeeded ? 'gate-warn' : 'gate-pass'
+          });
+
+          outCompile.textContent = compileOk ? 'VALID' : 'REJECTED';
+          outCompile.style.color = compileOk ? 'var(--success)' : 'var(--danger)';
+          outVerdict.textContent = effectiveAction;
+          outVerdict.style.color = verdict === 'ALLOW' ? 'var(--success)' : (dryRun ? 'var(--warning)' : 'var(--danger)');
+          outJudge.textContent = llmNeeded ? 'YES (Turn Checked)' : 'BYPASSED (0 Tokens)';
+          outJudge.style.color = llmNeeded ? 'var(--warning)' : 'var(--success)';
+
+          gateChecks.innerHTML = checks.map((c) => (
+            '<div class="gate-item"><span>' + c.label + '</span><span class="' + c.cls + '">' + c.status + '</span></div>'
+          )).join('');
+
+          outNormalized.textContent = JSON.stringify({
+            normalizedExpression: normalized,
+            parameters: derivedParams
+          }, null, 2);
+
+          const logEntry = {
+            policy: sc.policyId,
+            displayName: sc.displayName,
+            toolName: sc.toolName,
+            callIndex: 0,
+            verdict: verdict,
+            dryRun: dryRun
+          };
+          if (errorClass) {
+            logEntry.errorClass = errorClass;
+            logEntry.detail = errorDetail;
+          }
+          outLog.textContent = JSON.stringify({ celEvaluations: [logEntry] }, null, 2);
+        }
+
+        document.querySelectorAll('#scenario-buttons .pill-toggle').forEach((btn) => {
+          btn.addEventListener('click', () => loadScenario(btn.dataset.scenario));
+        });
+        [exprEl, intentEl, dryRunEl, promptEl, callJsonEl].forEach((el) => {
+          el.addEventListener('input', evaluate);
+          el.addEventListener('change', evaluate);
+        });
+
+        loadScenario('refund');
+      })();
+    </script>
+  </body>
+</html>

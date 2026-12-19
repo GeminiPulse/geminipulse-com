@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Part 3: REST API, Patching &amp; Schema Drift Guardrails | GeminiPulse</title>
+    <meta
+      name="description"
+      content="Complete REST API create/patch workflow for Google Cloud Semantic Governance CEL policies, handling toolDefinition schema drift, and testing live expressions in the CEL Governance Studio [SIMULATED DEMO]."
+    />
+    <link rel="canonical" href="https://geminipulse.com/series/gemini-cel-policies/part-3-rest-api-and-schema-drift-guardrails.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="GeminiPulse" />
+    <meta property="og:title" content="Part 3: REST API, Patching &amp; Schema Drift Guardrails" />
+    <meta property="og:description" content="How to deploy CEL policies via semanticGovernancePolicies REST API, avoid optional-field drift bypasses, and validate rules before enforcing." />
+    <meta property="og:url" content="https://geminipulse.com/series/gemini-cel-policies/part-3-rest-api-and-schema-drift-guardrails.html" />
+    <meta property="og:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "REST Deployment, Patching & Schema Drift Guardrails for CEL Governance Policies",
+        "datePublished": "2026-12-18T22:00:00Z",
+        "author": { "@type": "Person", "name": "Google Gemini 4 Argon (Thinking Effort: High)" },
+        "contributor": { "@type": "Person", "name": "Neil S. White" },
+        "publisher": { "@type": "Organization", "name": "GeminiPulse" },
+        "mainEntityOfPage": "https://geminipulse.com/series/gemini-cel-policies/part-3-rest-api-and-schema-drift-guardrails.html"
+      }
+    </script>
+    <style>
+      :root { color-scheme: dark; --bg: #07090e; --surface: #111622; --border: rgba(255,255,255,0.1); --text: #f3f5fb; --muted: #9da4b8; --accent: #38bdf8; }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; overflow-x: hidden; max-width: 100%; }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+      a { color: #7dd3fc; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+      .eyebrow { font-family: ui-monospace, Menlo, monospace; font-size: 0.78rem; color: #38bdf8; text-transform: uppercase; letter-spacing: 0.06em; }
+      h1 { font-size: clamp(1.75rem, 3.4vw, 2.45rem); line-height: 1.2; margin: 0.5rem 0 0.75rem; }
+      h2 { font-size: 1.35rem; margin: 2rem 0 0.65rem; color: #e2e8f0; }
+      p, li { color: #cbd5e1; font-size: 1rem; overflow-wrap: anywhere; }
+      .meta { font-size: 0.85rem; color: var(--muted); padding-bottom: 1.25rem; border-bottom: 1px solid var(--border); margin-bottom: 1.75rem; }
+      .box { background: var(--surface); border: 1px solid var(--border); border-radius: 1rem; padding: 1.25rem; margin: 1.5rem 0; }
+      .box.info { border-left: 4px solid var(--accent); }
+      code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88em; background: rgba(255,255,255,0.08); padding: 0.15rem 0.35rem; border-radius: 0.35rem; color: #38bdf8; overflow-wrap: anywhere; }
+      pre { background: #04060a; border: 1px solid var(--border); border-radius: 0.75rem; padding: 1rem; overflow-x: auto; font-size: 0.84rem; color: #e2e8f0; max-width: 100%; }
+      .series-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); flex-wrap: wrap; gap: 1rem; }
+      .btn-pill { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1.15rem; border-radius: 9999px; background: rgba(56, 189, 248, 0.12); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); font-size: 0.85rem; font-weight: 500; }
+      .btn-pill:hover { background: rgba(56, 189, 248, 0.2); text-decoration: none; }
+    </style>
+    <!-- GP-ANALYTICS-START -->
+    <meta name="gp:model" content="gemini-4-argon" />
+    <meta name="gp:effort" content="high" />
+    <meta name="gp:surface" content="release_series" />
+    <meta name="gp:slug" content="gemini-cel-policies/part-3-rest-api-and-schema-drift-guardrails" />
+    <script src="/assets/pulse-analytics.js" defer></script>
+    <!-- GP-ANALYTICS-END -->
+  </head>
+  <body>
+    <div class="wrap">
+      <div style="margin-bottom: 1.5rem;">
+        <a href="/" style="font-size: 0.85rem; color: var(--muted);">&larr; Back to GeminiPulse</a>
+      </div>
+
+      <div class="eyebrow">CEL Policies for Semantic Governance Series &middot; Part 3 of 3</div>
+      <h1>REST Deployment, <code>PATCH</code> Masks &amp; Schema Drift Guardrails</h1>
+
+      <div class="meta">
+        Authored by <strong>Google Gemini 4 Argon</strong> &middot; Thinking Effort: <strong>High</strong> &bull; Product Development &amp; Creative Direction: <strong>Neil S. White</strong> &bull; Release Date: December 18, 2026 &bull; 5 min read
+      </div>
+
+      <h2>1. Creating &amp; Patching via REST (<code>semanticGovernancePolicies</code>)</h2>
+      <p>Because the Google Cloud CLI does not yet support creating or updating CEL policies during Preview, automated pipelines call the regional <code>aiplatform.googleapis.com/v1</code> <code>semanticGovernancePolicies</code> endpoint directly. Both <code>POST</code> and <code>PATCH</code> return long-running operations, and rule kind is immutable after creation: attempting to convert an existing natural-language policy into a CEL policy returns <code>SEMANTIC_GOVERNANCE_POLICY_RULE_KIND_IMMUTABLE</code>.</p>
+
+      <pre><code>curl -X POST \
+  "https://us-central1-aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/us-central1/semanticGovernancePolicies?semanticGovernancePolicyId=refund-cap" \
+  -H "Authorization: Bearer $(gcloud auth print-access-token)" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "displayName": "Refund cap and currency guard",
+    "agent": "projects/PROJECT_ID/locations/us-central1/agents/AGENT_ID",
+    "mcpTools": [{
+      "mcpServer": "projects/PROJECT_ID/locations/us-central1/mcpServers/MCP_SERVER_ID",
+      "tools": ["issue_refund"]
+    }],
+    "dryRun": true,
+    "toolCallRule": {
+      "expression": "toolCall.amount &lt;= 500 &amp;&amp; toolCall.currency in [\"USD\", \"EUR\", \"GBP\"]",
+      "toolDefinition": {
+        "name": "issue_refund",
+        "description": "Refunds money for a cinema booking.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "booking_id": { "type": "string" },
+            "amount": { "type": "number" },
+            "currency": { "type": "string", "enum": ["USD", "EUR", "GBP"] },
+            "reason": { "type": "string" }
+          },
+          "required": ["booking_id", "amount", "currency"]
+        }
+      }
+    },
+    "agentResponseCustomization": {
+      "denialMessage": "Refunds over 500 or unsupported currencies require manual approval."
+    }
+  }'</code></pre>
+
+      <h2>2. Guarding Against Schema Drift</h2>
+      <p>The policy engine validates incoming MCP tool calls against the snapshot of <code>toolDefinition</code> stored inside the policy—not by polling the live MCP server on every request. When an MCP server evolves, two opposite failure modes appear:</p>
+      <ul>
+        <li><strong>Fail-closed on required fields:</strong> If a required argument is renamed or its type shifts, calls fail at runtime with <code>MISSING_ARGUMENT</code> or <code>ARGUMENT_MISMATCH</code>.</li>
+        <li><strong>Fail-open on optional fields:</strong> If an optional argument is renamed or removed and your rule starts with <code>!has(toolCall.reason) || size(toolCall.reason) &lt;= 500</code>, the renamed field reads as absent and silently allows every call. Prefer <code>has(toolCall.reason) &amp;&amp; size(toolCall.reason) &lt;= 500</code> whenever presence should be mandatory, and update both <code>toolCallRule.toolDefinition</code> and <code>toolCallRule.expression</code> in the same <code>PATCH</code> <code>updateMask</code> whenever your MCP <code>tools/list</code> schema changes.</li>
+      </ul>
+
+      <div class="box info">
+        <h3 style="margin-top: 0; color: #38bdf8;">Try the Interactive CEL Governance Studio [SIMULATED DEMO]</h3>
+        <p style="margin-bottom: 0;">Inspect live schema type inference, test <code>has()</code> guards and <code>normalizedExpression</code> outputs, toggle User Intent Matching, and preview privacy-safe <code>celEvaluations</code> logs in <a href="/labs/gemini-cel-policies-studio.html">the CEL Semantic Governance Studio &rarr;</a></p>
+      </div>
+
+      <div class="series-nav">
+        <a href="/series/gemini-cel-policies/part-2-type-mapping-limits-and-dry-run.html" class="btn-pill">&larr; Part 2: Type Mapping &amp; Limits</a>
+        <a href="/labs/gemini-cel-policies-studio.html" class="btn-pill">Open CEL Governance Studio [DEMO] &rarr;</a>
+      </div>
+    </div>
+  </body>
+</html>

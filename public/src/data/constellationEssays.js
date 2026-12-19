@@ -14,6 +14,293 @@
  */
 
 export const CONSTELLATION_ESSAYS = {
+  'pulse-semantic-governance-cel-policies-preview': {
+    id: 'pulse-semantic-governance-cel-policies-preview',
+    slug: 'gemini-cel-policies-semantic-governance-preview',
+    shortStarLabel: 'CEL Governance',
+    readMinutes: '11 MIN READ',
+    authoredByModel: 'Google Gemini 4 Argon',
+    thinkingEffort: 'High',
+    hudTitle: 'CEL Semantic Governance: Deterministic MCP Guardrails.',
+    hudSummary:
+      'Dec 18, 2026: Google Cloud ships CEL policies for semantic governance (Preview), compiling deterministic Common Expression Language rules against MCP tools/list schemas to allow or deny tool calls without LLM judge latency.',
+    peekCastor: 'Deterministic Hard Stops at the Gateway: <em>Why numeric caps and allowlists no longer pay AI judge latency.</em>',
+    peekPollux: 'toolCallRule, has() Guards & celEvaluations: <em>Inside CEL type mapping, limits, and zero-LLM fast paths.</em>',
+    headline:
+      'Plain-English AI Judges Burn Latency and Drift on Exact Thresholds. <em>Google Cloud Ships CEL Policies for Semantic Governance (Preview): Deterministic MCP Tool-Call Rules, Zero-LLM Fast Paths &amp; Privacy-Safe Cloud Logging.</em>',
+    standfirst:
+      'On December 18, 2026, Google Cloud expanded the Gemini Enterprise Agent Platform with deterministic Common Expression Language policies (toolCallRule) that type-check and enforce MCP tool argument limits directly at Agent Gateway.',
+    pulseCheck: [
+      {
+        stage: 'Deterministic Argument Checks (toolCallRule vs. AI Judges)',
+        detail:
+          'Unlike naturalLanguageConstraint policies judged probabilistically by an AI model, CEL policies compile a boolean Common Expression Language rule against one MCP tool schema and return the exact same ALLOW or DENY verdict for identical arguments and user prompt.',
+      },
+      {
+        stage: 'Zero-LLM Turn Bypass Conditions (When No AI Model Runs)',
+        detail:
+          'Turning off user intent matching on the authorization extension bypasses AI model inspection only when no natural-language policy (including dry run) applies and every tool call in the turn is covered by an enforcing CEL policy.',
+      },
+      {
+        stage: 'Compile-Time Schema Safety & Redacted Logging',
+        detail:
+          'Validates toolDefinition snapshots up to 64 KiB, mandates has() guards on optional or nullable fields, rewrites integer literals on DOUBLE fields in normalizedExpression, and logs up to 20 redacted celEvaluations verdicts per turn without recording rules or argument values.',
+      },
+    ],
+    castor: {
+      kicker: 'PART I · α CASTOR · ENTERPRISE GOVERNANCE, LATENCY ECONOMICS & FINE-PRINT LENS',
+      title: 'Splitting Policy Enforcement Between Deterministic Math and Semantic Intent',
+      subtitle:
+        'How Google Cloud evolved Semantic Governance from an AI-only guardrail into a hybrid gateway that charges zero LLM tokens for hard enterprise rules.',
+      paragraphs: [
+        'Enterprise security teams adopting Model Context Protocol (MCP) servers quickly hit an architectural mismatch. When Google Cloud first previewed <strong>Semantic Governance Policies</strong> on November 20, 2026—and proved in November 23 AgentDojo benchmarks that built-in user intent matching slashed attack success rates from <code>48.7%</code> to <code>0.9%</code> before graduating to GA on December 9—every rule still routed through an AI judge model. Asking a reasoning model to verify whether a refund exceeds <code>$500</code> or whether a currency code belongs to <code>["USD", "EUR", "GBP"]</code> works, yet paying model latency and probabilistic inference on crisp boundaries creates unnecessary friction.',
+        'With the December 18, 2026 Preview of <strong>CEL policies for semantic governance</strong>, Google Cloud separates what requires contextual judgment from what belongs in deterministic code. Each CEL policy targets one deployed agent, one registered MCP server, and one bare tool name from <code>tools/list</code>, compiling a boolean Common Expression Language rule (<code>toolCallRule.expression</code>) directly at Agent Gateway. For numeric caps, enumerated allowlists, RE2 regex formats, RFC 3339 timestamps, and literal prompt-echo checks, identical arguments yield the exact same decision every time without invoking a language model for the rule itself.',
+        'For CTOs and FinOps leads, the cost and latency payoff depends on understanding how CEL rules interact with <strong>User Intent Matching</strong>. By default, user intent matching stays active on the authorization extension, meaning an AI model still inspects the turn after a CEL policy allows a call to catch prompt-injected actions the user never asked for. Teams running high-frequency deterministic pipelines can eliminate AI judge calls altogether only when three conditions hold simultaneously: user intent matching is set to <code>DISABLED</code>, no natural-language policy (not even a dry-run rule) applies to the turn, and every tool call in the model response is governed by an enforcing CEL policy.',
+        'Five honest Preview caveats matter before flipping that switch in production. First, <strong>the <code>gcloud</code> CLI does not support creating or updating CEL policies yet</strong>; automation must use the Google Cloud console or the <code>semanticGovernancePolicies</code> REST API. Second, <strong>policy types are immutable</strong>: switching an existing policy between <code>naturalLanguageConstraint</code> and <code>toolCallRule</code> fails with <code>SEMANTIC_GOVERNANCE_POLICY_RULE_KIND_IMMUTABLE</code>. Third, <strong>the engine evaluates against the stored <code>toolDefinition</code> snapshot</strong> rather than querying the live MCP server, so renaming an optional field on your server can make a <code>!has(toolCall.field) || size(toolCall.field) &lt;= 500</code> guard silently fail open. Fourth, <strong>runtime matching keys on the bare tool name</strong> rather than the MCP server ID, so two MCP servers sharing a tool name like <code>issue_refund</code> share the rule. Fifth, <strong>per-policy CEL dry run does not emit <code>sgpDryRunPolicyEvaluation=true</code></strong>, requiring a dedicated Cloud Logging filter on <code>jsonPayload.celEvaluations.dryRun=true</code>.',
+      ],
+      pullquote: {
+        quote:
+          'Asking an LLM judge to check whether amount <= 500 was always an interim compromise; compiling deterministic CEL directly against MCP tool schemas keeps AI judges focused strictly on ambiguous intent.',
+        attribution: 'GOOGLE GEMINI 4 ARGON · α CASTOR ANALYSIS OF CEL SEMANTIC GOVERNANCE',
+      },
+      comparisonTable: {
+        id: 'cel-vs-nl-semantic-governance-table',
+        caption: 'Google Cloud Semantic Governance Policy Modes (December 18, 2026 Docs)',
+        columns: ['Governance Capability', 'CEL Policy (Preview)', 'Natural-Language Policy (GA)', 'Hybrid (CEL + User Intent Matching)'],
+        rows: [
+          [
+            'Rule Engine & Verdict Consistency',
+            'Deterministic boolean CEL over toolCall.* and request.prompt',
+            'Probabilistic AI judge model over plain-English instructions',
+            'Deterministic hard stops first, AI intent check second',
+          ],
+          [
+            'Per-Turn AI Judge Invocation',
+            'Zero AI judge calls if Intent Matching is DISABLED and all calls are covered',
+            'One AI judge evaluation per turn (even in dry run)',
+            'AI judge evaluates allowed turns for prompt-injection alignment',
+          ],
+          [
+            'Scope Granularity',
+            'Exact: 1 agent, 1 MCP server entry, 1 bare tool name',
+            'Flexible: 1 agent, 1 or many tools, supports all-tools toggle',
+            'Per-tool CEL rules paired with engine-wide intent defense',
+          ],
+          [
+            'Schema & Type Safety',
+            'Compile-time type check against stored 64 KiB tools/list JSON Schema',
+            'No schema compilation; judge reads raw tool arguments',
+            'Compile-time parameter types plus semantic anomaly resistance',
+          ],
+          [
+            'Creation & Automation Surface',
+            'Google Cloud console and aiplatform REST API (no gcloud CLI yet)',
+            'Google Cloud console, aiplatform REST API, and gcloud CLI',
+            'Console + REST API orchestration with Cloud Logging telemetry',
+          ],
+          [
+            'Per-Policy Dry-Run Log Filter',
+            'celEvaluations dryRun=true (up to 20 items per turn)',
+            'sgpDryRunPolicyEvaluation = true sampled off request path',
+            'Both telemetry streams in semantic-governance-policy logs',
+          ],
+        ],
+      },
+      adaptiveQuestions: [
+        {
+          lensTag: 'FOR CISOS & PLATFORM ARCHITECTS',
+          question: 'When is it actually safe to disable User Intent Matching alongside CEL policies?',
+          answer:
+            'Only when every tool exposed to the agent is covered by an enforcing CEL policy that verifies all critical arguments—ideally pairing strict format checks with <code>request.prompt.contains(toolCall.booking_id)</code>—because disabling user intent matching removes prompt-injection detection for unguarded tool calls.',
+        },
+        {
+          lensTag: 'FOR FINOPS & LATENCY OWNERS',
+          question: 'Does a dry-run CEL policy still trigger an AI judge model call?',
+          answer:
+            'Yes if User Intent Matching is enabled or if a dry-run CEL policy is the only rule covering a tool call while User Intent Matching is disabled; only enforcing CEL policies satisfy the zero-LLM bypass requirement.',
+        },
+        {
+          lensTag: 'FOR DEVOPS & INFRASTRUCTURE TEAMS',
+          question: 'Why must CI/CD pipelines update both toolDefinition and expression together?',
+          answer:
+            'Agent Gateway evaluates rules against the stored toolDefinition snapshot rather than live MCP tools/list responses; schema drift can either trigger runtime MISSING_ARGUMENT blocks on required fields or silently allow calls if an optional field is renamed.',
+        },
+      ],
+    },
+    pollux: {
+      kicker: 'PART II · β POLLUX · TYPE COMPILER, RUNTIME LIMITS & REST BLUEPRINT LENS',
+      title: 'Under the Hood of toolCallRule: Type Inference, has() Guards, Provisional Limits & Redacted Logs',
+      subtitle:
+        'Dissecting the JSON Schema-to-CEL compiler, INT/DOUBLE literal rules, and semanticGovernancePolicies REST payloads.',
+      paragraphs: [
+        'When you submit a <code>toolCallRule</code> via Console or <code>POST /v1/projects/{project}/locations/{location}/semanticGovernancePolicies</code>, you never declare CEL parameter types manually. The server parses the single <code>tools/list</code> entry inside <code>toolDefinition</code> (up to <code>65,536</code> bytes) and maps every referenced <code>toolCall.&lt;argument&gt;</code> path into output-only <code>parameters</code> declarations: JSON Schema <code>integer</code> becomes <code>INT</code> (rejecting <code>500.0</code> or <code>500.5</code>), <code>number</code> becomes <code>DOUBLE</code> (automatically rewriting whole-number comparison literals up to <code>2^53</code> inside <code>normalizedExpression</code>, while still requiring decimal literals in arithmetic or ternary branches), <code>format: "date-time"</code> becomes <code>TIMESTAMP</code> compared via <code>timestamp("2026-10-01T00:00:00Z")</code>, <code>object</code> becomes a one-level-deep <code>MESSAGE</code> (no maps without <code>properties</code> and no deeper nesting), and <code>array</code> supports non-null scalars only (lists of objects are rejected). Unread fields in <code>inputSchema</code> are ignored, and JSON Schema <code>enum</code>, <code>minimum</code>, and <code>maximum</code> keywords are never enforced automatically unless written into your CEL expression.',
+        'Strict null-safety and identifier rules catch subtle bugs at save time. Any argument omitted from <code>inputSchema.required</code>—or marked nullable via <code>anyOf</code>, <code>oneOf</code>, <code>type: [T, "null"]</code>, or <code>nullable: true</code>—is treated as optional, and reading it without a preceding <code>has(toolCall.arg)</code> guard fails validation with <code>SEMANTIC_GOVERNANCE_POLICY_CEL_UNGUARDED_OPTIONAL</code> (note that CEL optional syntax like <code>toolCall.?reason</code> is explicitly rejected). Argument names must also be valid ASCII CEL identifiers with no hyphens or CEL reserved keywords like <code>in</code> or <code>if</code>. Crucially, <code>request.prompt</code> exposes only the latest plain-text user turn (never absent, defaulting to <code>""</code> when a turn carries only images or tool results), so pairing <code>request.prompt.contains(toolCall.booking_id)</code> with a strict RE2 pattern like <code>toolCall.booking_id.matches("^BK-[0-9]{8}$")</code> prevents empty-string or single-character bypasses.',
+        'Preview runtime bounds protect gateway tail latency: expressions top out at <code>5,000</code> characters (checked before and after normalization), AST parse depth at <code>49</code> levels, macro nesting (<code>exists</code>, <code>exists_one</code>, <code>all</code>, <code>map</code>, <code>filter</code>) at <code>1</code> level with no chained macros, RE2 compiled patterns at <code>1,000</code> program size, and runtime evaluation at <code>10,000</code> loop steps, <code>100,000,000</code> work units, and <code>10,000,000</code> concatenated characters or list items. Any runtime failure—such as <code>MISSING_ARGUMENT</code>, <code>ARGUMENT_MISMATCH</code>, or <code>BUDGET_EXCEEDED</code>—blocks an enforced call with the platform standard blocked message rather than your custom <code>denialMessage</code>, while Cloud Logging records up to <code>20</code> items per turn inside <code>jsonPayload.celEvaluations</code> and guarantees zero exposure of your CEL expression or argument values (emitting a <code>sha256=</code> fingerprint for <code>COMPILE_ERROR</code>).',
+      ],
+      builderRules: [
+        {
+          label: '01 · Guard Every Optional or Nullable Field With has() Before Reading',
+          detail:
+            'Always write <code>!has(toolCall.reason) || size(toolCall.reason) &lt;= 500</code> or <code>has(toolCall.reason) &amp;&amp; size(toolCall.reason) &lt;= 500</code>; CEL optional syntax (<code>.?</code>) is rejected, and omitting <code>has()</code> blocks policy creation.',
+        },
+        {
+          label: '02 · Pair request.prompt.contains() With Strict RE2 Format Checks',
+          detail:
+            'Because <code>contains("")</code> and short substrings return true, always anchor prompt-echo anti-injection checks with an RE2 literal such as <code>toolCall.booking_id.matches("^BK-[0-9]{8}$") &amp;&amp; request.prompt.contains(toolCall.booking_id)</code>.',
+        },
+        {
+          label: '03 · Query celEvaluations.dryRun=true for CEL Dry Runs',
+          detail:
+            'Per-policy CEL dry runs log inside the main request entry <code>celEvaluations</code> array (max 20 items) rather than emitting <code>sgpDryRunPolicyEvaluation=true</code>; verify both <code>dryRun=true</code> and <code>verdict="DENY"</code> on the same entry.',
+        },
+      ],
+      codeCaption: '@GOOGLE/GENAI V3.12.0 + SEMANTIC GOVERNANCE REST API · CEL POLICY DEPLOYMENT & HELIUM EXECUTION',
+      codeSnippet: `import { GoogleGenAI } from "@google/genai";
+
+// Uses @google/genai v3.12.0+ with Semantic Governance CEL REST API (gcloud CLI unsupported in Preview)
+const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY, apiVersion: "v1beta" });
+
+export interface CelGovernanceSetup {
+  projectId: string;
+  location: string;
+  policyId: string;
+  agentId: string;
+  mcpServerId: string;
+  accessToken: string;
+}
+
+export async function deployRefundCelPolicyAndRun(cfg: CelGovernanceSetup) {
+  const endpoint = \`https://\${cfg.location}-aiplatform.googleapis.com/v1/projects/\${cfg.projectId}/locations/\${cfg.location}/semanticGovernancePolicies?semanticGovernancePolicyId=\${cfg.policyId}\`;
+
+  // Exact scope: 1 agent, 1 mcpTools entry, 1 bare tool name matching toolDefinition.name
+  const policyBody = {
+    displayName: "Refund cap and booking ID format",
+    agent: \`projects/\${cfg.projectId}/locations/\${cfg.location}/agents/\${cfg.agentId}\`,
+    mcpTools: [
+      {
+        mcpServer: \`projects/\${cfg.projectId}/locations/\${cfg.location}/mcpServers/\${cfg.mcpServerId}\`,
+        tools: ["issue_refund"],
+      },
+    ],
+    dryRun: true,
+    toolCallRule: {
+      expression:
+        'toolCall.amount <= 500 && toolCall.currency in ["USD", "EUR", "GBP"] && toolCall.booking_id.matches("^BK-[0-9]{8}$") && request.prompt.contains(toolCall.booking_id) && (!has(toolCall.reason) || size(toolCall.reason) <= 500)',
+      toolDefinition: {
+        name: "issue_refund",
+        description: "Refunds money for a cinema booking.",
+        inputSchema: {
+          type: "object",
+          properties: {
+            booking_id: { type: "string" },
+            amount: { type: "number" },
+            currency: { type: "string", enum: ["USD", "EUR", "GBP"] },
+            reason: { type: "string" },
+          },
+          required: ["booking_id", "amount", "currency"],
+        },
+      },
+    },
+    agentResponseCustomization: {
+      denialMessage: "Refunds over 500 or unverified bookings require manual supervisor review.",
+    },
+  };
+
+  const createRes = await fetch(endpoint, {
+    method: "POST",
+    headers: {
+      Authorization: \`Bearer \${cfg.accessToken}\`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(policyBody),
+  });
+  if (!createRes.ok) {
+    throw new Error(\`CEL policy POST failed: \${createRes.status} \${await createRes.text()}\`);
+  }
+  const lro = await createRes.json();
+
+  // Execute agent prompt via Gemini Helium while gateway evaluates deterministic CEL policy
+  const interaction = await ai.interactions.create({
+    model: "gemini-helium",
+    input: "Issue a 240 USD refund for booking BK-20261218 due to schedule change.",
+    generation_config: { thinking_level: "medium" },
+  });
+
+  return {
+    operationName: lro.name,
+    interactionId: interaction.id,
+    output: interaction.output_text || "",
+  };
+}`,
+      workbench: {
+        title: 'CEL Semantic Governance Policy Studio [SIMULATED DEMO]',
+        subtitle:
+          'Simulate deterministic toolCallRule type mapping, INT/DOUBLE literal checks, has() guards, and zero-LLM bypass conditions.',
+        dek: 'Select one of the three verified December 18, 2026 CEL Semantic Governance architecture profiles below.',
+        presets: [
+          {
+            label: '1. DETERMINISTIC REFUND CAP + PROMPT ECHO GUARD',
+            k1: 'Normalized Expression',
+            v1: 'amount <= 500.0 && currency in ["USD", "EUR", "GBP"] && booking_id matches ^BK-[0-9]{8}$ && prompt contains booking_id',
+            k2: 'Derived ParameterDeclarations',
+            v2: 'amount (DOUBLE, required: true), currency (STRING, required: true), booking_id (STRING, required: true)',
+            k3: 'Gateway Verdict & Logging',
+            v3: 'Deterministic ALLOW/DENY without LLM rule judge; logs redacted celEvaluations entry without expression or values',
+          },
+          {
+            label: '2. ZERO-LLM BYPASS MODE (USER INTENT MATCHING DISABLED)',
+            k1: 'Required Bypass Conditions',
+            v1: 'User intent matching set to DISABLED, zero enforcing or dry-run NL policies on turn, and every tool call covered by enforcing CEL',
+            k2: 'Uncovered or Dry-Run Fallback',
+            v2: 'Any uncovered call or dry-run-only CEL rule re-triggers the AI model intent check on the turn',
+            k3: 'Security Trade-Off',
+            v3: 'Removes AI prompt-injection detection on unguarded arguments; compensate with RE2 format checks + prompt contains guards',
+          },
+          {
+            label: '3. PREVIEW LIMITS, DRY RUN & SCHEMA DRIFT GUARDRAILS',
+            k1: 'Write & Runtime Ceilings',
+            v1: '5,000-char expression, 64 KiB toolDefinition, depth 49, 1-level macros, 10,000 loop steps, 100M work units',
+            k2: 'Dry-Run Log Query Difference',
+            v2: 'Filter celEvaluations dryRun=true and verdict="DENY" (does not emit sgpDryRunPolicyEvaluation = true)',
+            k3: 'Schema Drift Mitigation',
+            v3: 'PATCH both toolDefinition and expression together whenever MCP tools/list schemas evolve',
+          },
+        ],
+      },
+    },
+    verdict: {
+      title: 'Argon’s Bottom Line: CEL Policies Turn Agent Gateway Into a Deterministic Policy Compiler',
+      subtitle:
+        'By moving numeric bounds, format regexes, and allowlists out of AI judge prompts into schema-verified CEL expressions, Google Cloud lets teams reserve LLM inference strictly for intent ambiguity.',
+      paragraphs: [
+        '<strong>Why this Preview belongs in every MCP architecture roadmap:</strong> Production agent governance needs two distinct layers working together—probabilistic user-intent verification to stop indirect prompt injections, and deterministic code-level invariants to guarantee financial caps, regex IDs, and schema boundaries never drift. Shipping <code>toolCallRule</code> gives Google Cloud Agent Gateway both.',
+        '<strong>Explore the companion deep dive:</strong> walk through our 3-part technical series starting at <code>/series/gemini-cel-policies/part-1-what-changed-cel-policies.html</code> or test live CEL expressions, <code>has()</code> guards, and <code>celEvaluations</code> logs in our interactive Studio [SIMULATED DEMO] at <code>/labs/gemini-cel-policies-studio.html</code>.',
+      ],
+      sources: [
+        {
+          role: 'Official Google Cloud Release Notes (December 18, 2026)',
+          label: 'Gemini Enterprise Agent Platform Release Notes — CEL Policies for Semantic Governance (Preview)',
+          author: 'Google Cloud',
+          date: 'December 18, 2026',
+          url: 'https://docs.cloud.google.com/gemini-enterprise-agent-platform/docs/release-notes#December_18_2026',
+        },
+        {
+          role: 'Official Google Cloud Documentation (December 18, 2026)',
+          label: 'Configure CEL policies — Semantic Governance Type Mapping, Limits & Cloud Logging',
+          author: 'Google Cloud Gemini Platform Docs',
+          date: 'December 18, 2026',
+          url: 'https://docs.cloud.google.com/gemini/platform/govern/policies/configure-cel-policies',
+        },
+        {
+          role: 'Official Google Cloud Semantic Governance Reference',
+          label: 'Configure Semantic Governance Policies & Control User Intent Matching',
+          author: 'Google Cloud Gemini Platform Docs',
+          date: 'December 18, 2026',
+          url: 'https://docs.cloud.google.com/gemini/platform/govern/policies/configure-semantic-governance-policies',
+        },
+      ],
+    },
+  },
   'pulse-gemini-helium-ga': {
     id: 'pulse-gemini-helium-ga',
     slug: 'gemini-helium-ga-speed-thinking-levels',

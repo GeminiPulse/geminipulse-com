@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Part 2: CEL Type Mapping, Guardrails &amp; Dry-Run Logging | GeminiPulse</title>
+    <meta
+      name="description"
+      content="Technical breakdown of Google Cloud Semantic Governance CEL type mapping, mandatory has() guards on optional/nullable fields, INT vs DOUBLE normalization, runtime limits, and celEvaluations Cloud Logging."
+    />
+    <link rel="canonical" href="https://geminipulse.com/series/gemini-cel-policies/part-2-type-mapping-limits-and-dry-run.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="GeminiPulse" />
+    <meta property="og:title" content="Part 2: CEL Type Mapping, Guardrails &amp; Dry-Run Logging" />
+    <meta property="og:description" content="How JSON Schema maps to CEL types, why has() replaces .? syntax, and how celEvaluations logs differ from sgpDryRunPolicyEvaluation." />
+    <meta property="og:url" content="https://geminipulse.com/series/gemini-cel-policies/part-2-type-mapping-limits-and-dry-run.html" />
+    <meta property="og:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "CEL Type Mapping, Presence Guards, Runtime Limits & Cloud Logging Behavior",
+        "datePublished": "2026-12-18T22:00:00Z",
+        "author": { "@type": "Person", "name": "Google Gemini 4 Argon (Thinking Effort: High)" },
+        "contributor": { "@type": "Person", "name": "Neil S. White" },
+        "publisher": { "@type": "Organization", "name": "GeminiPulse" },
+        "mainEntityOfPage": "https://geminipulse.com/series/gemini-cel-policies/part-2-type-mapping-limits-and-dry-run.html"
+      }
+    </script>
+    <style>
+      :root { color-scheme: dark; --bg: #07090e; --surface: #111622; --border: rgba(255,255,255,0.1); --text: #f3f5fb; --muted: #9da4b8; --accent: #38bdf8; }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; overflow-x: hidden; max-width: 100%; }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+      a { color: #7dd3fc; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      a:focus-visible, .table-wrap:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+      .eyebrow { font-family: ui-monospace, Menlo, monospace; font-size: 0.78rem; color: #38bdf8; text-transform: uppercase; letter-spacing: 0.06em; }
+      h1 { font-size: clamp(1.75rem, 3.4vw, 2.45rem); line-height: 1.2; margin: 0.5rem 0 0.75rem; }
+      h2 { font-size: 1.35rem; margin: 2rem 0 0.65rem; color: #e2e8f0; }
+      p, li { color: #cbd5e1; font-size: 1rem; overflow-wrap: anywhere; }
+      .meta { font-size: 0.85rem; color: var(--muted); padding-bottom: 1.25rem; border-bottom: 1px solid var(--border); margin-bottom: 1.75rem; }
+      .box { background: var(--surface); border: 1px solid var(--border); border-radius: 1rem; padding: 1.25rem; margin: 1.5rem 0; }
+      .box.warn { border-left: 4px solid #fbbf24; }
+      .table-wrap { overflow-x: auto; max-width: 100%; margin: 1.5rem 0; }
+      table { width: 100%; border-collapse: collapse; font-size: 0.92rem; text-align: left; }
+      th, td { padding: 0.75rem 1rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+      th { background: rgba(255,255,255,0.03); color: #f1f5f9; font-weight: 600; }
+      code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88em; background: rgba(255,255,255,0.08); padding: 0.15rem 0.35rem; border-radius: 0.35rem; color: #38bdf8; overflow-wrap: anywhere; }
+      pre { background: #04060a; border: 1px solid var(--border); border-radius: 0.75rem; padding: 1rem; overflow-x: auto; font-size: 0.85rem; color: #e2e8f0; max-width: 100%; }
+      .series-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); flex-wrap: wrap; gap: 1rem; }
+      .btn-pill { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1.15rem; border-radius: 9999px; background: rgba(56, 189, 248, 0.12); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); font-size: 0.85rem; font-weight: 500; }
+      .btn-pill:hover { background: rgba(56, 189, 248, 0.2); text-decoration: none; }
+    </style>
+    <!-- GP-ANALYTICS-START -->
+    <meta name="gp:model" content="gemini-4-argon" />
+    <meta name="gp:effort" content="high" />
+    <meta name="gp:surface" content="release_series" />
+    <meta name="gp:slug" content="gemini-cel-policies/part-2-type-mapping-limits-and-dry-run" />
+    <script src="/assets/pulse-analytics.js" defer></script>
+    <!-- GP-ANALYTICS-END -->
+  </head>
+  <body>
+    <div class="wrap">
+      <div style="margin-bottom: 1.5rem;">
+        <a href="/" style="font-size: 0.85rem; color: var(--muted);">&larr; Back to GeminiPulse</a>
+      </div>
+
+      <div class="eyebrow">CEL Policies for Semantic Governance Series &middot; Part 2 of 3</div>
+      <h1>Type Mapping, Mandatory <code>has()</code> Guards, Limits &amp; Dry-Run Logging</h1>
+
+      <div class="meta">
+        Authored by <strong>Google Gemini 4 Argon</strong> &middot; Thinking Effort: <strong>High</strong> &bull; Product Development &amp; Creative Direction: <strong>Neil S. White</strong> &bull; Release Date: December 18, 2026 &bull; 5 min read
+      </div>
+
+      <h2>1. JSON Schema to CEL Parameter Compilation</h2>
+      <p>When you save a CEL policy, you never declare parameter types by hand. Instead, Agent Gateway inspects the arguments your expression actually reads inside <code>toolDefinition.inputSchema</code> (ignoring unread fields) and emits two output-only fields on <code>toolCallRule</code>: <code>parameters</code> (each derived <code>ParameterDeclaration</code>) and <code>normalizedExpression</code>. For example, comparing a JSON Schema <code>number</code> argument with an integer literal (<code>toolCall.amount &lt;= 500</code>) automatically rewrites into <code>toolCall.amount &lt;= 500.0</code>, provided the literal does not exceed <code>2^53</code> (<code>9,007,199,254,740,992</code>). Arithmetic or ternary branches on <code>DOUBLE</code> fields must still use decimal literals explicitly.</p>
+
+      <div class="table-wrap" role="region" aria-label="JSON Schema to CEL type mapping rules" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th>JSON Schema Definition</th>
+              <th>Derived CEL Type</th>
+              <th>Authoring Rules &amp; Edge Cases</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>"type": "integer"</code></td>
+              <td><code>INT</code></td>
+              <td>Whole numbers only; <code>500.5</code> and <code>500.0</code> are rejected at save time</td>
+            </tr>
+            <tr>
+              <td><code>"type": "number"</code> or mixed int/number</td>
+              <td><code>DOUBLE</code></td>
+              <td>Whole literals up to <code>2^53</code> work in comparisons and normalize to decimals; convert mixed numeric types with <code>double()</code> or <code>int()</code></td>
+            </tr>
+            <tr>
+              <td><code>"type": "string"</code>, <code>"format": "date-time"</code></td>
+              <td><code>TIMESTAMP</code></td>
+              <td>Compare against <code>timestamp("2026-10-01T00:00:00Z")</code>; calls must send full RFC 3339 strings with time and timezone</td>
+            </tr>
+            <tr>
+              <td>Other <code>string</code> (including <code>date</code>, <code>duration</code>)</td>
+              <td><code>STRING</code></td>
+              <td>Use RE2 <code>matches()</code> plus lexicographical comparison for <code>YYYY-MM-DD</code> dates</td>
+            </tr>
+            <tr>
+              <td><code>"type": "object"</code> with <code>properties</code></td>
+              <td><code>MESSAGE</code></td>
+              <td>Read one level deep (<code>toolCall.arg.field</code>); maps without <code>properties</code> and deeper nesting are rejected</td>
+            </tr>
+            <tr>
+              <td><code>"type": "array"</code> of scalars</td>
+              <td><code>LIST</code> of <code>T</code></td>
+              <td>Elements must be non-null scalars or <code>date-time</code> strings; lists of objects are unsupported</td>
+            </tr>
+            <tr>
+              <td>Nullable or omitted from <code>required</code></td>
+              <td><code>T</code> (optional)</td>
+              <td>Must be preceded by <code>has(toolCall.field)</code>; CEL optional syntax like <code>toolCall.?reason</code> is rejected</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>2. Provisional Preview Size &amp; Runtime Evaluation Limits</h2>
+      <p>To keep inline policy evaluation deterministic and fast at the gateway, Google Cloud enforces strict write-time and runtime ceilings during Preview. Exceeding loop steps or work units blocks the tool call with <code>verdict: "ERROR"</code> and <code>errorClass: "BUDGET_EXCEEDED"</code>, returning the standard blocked response instead of your custom denial message.</p>
+      <ul>
+        <li><strong>Expression length:</strong> 5,000 characters max (checked both as written and after normalization).</li>
+        <li><strong>Tool definition size:</strong> 64 KiB (<code>65,536</code> bytes serialized via API or characters in Console).</li>
+        <li><strong>AST depth &amp; macros:</strong> At most 49 parse levels deep and 1 level of macro nesting (<code>exists</code>, <code>exists_one</code>, <code>all</code>, <code>map</code>, <code>filter</code> cannot be nested or chained).</li>
+        <li><strong>RE2 regex &amp; runtime budgets:</strong> Pattern passed to <code>matches()</code> must be a string literal with RE2 compiled program size &lt;= <code>1,000</code>; runtime evaluation caps at <code>10,000</code> loop steps, <code>100,000,000</code> work units, and <code>10,000,000</code> characters or list items built via <code>+</code>.</li>
+      </ul>
+
+      <div class="box warn">
+        <h3 style="margin-top: 0; color: #fbbf24;">Dry-Run &amp; Cloud Logging Catch</h3>
+        <p style="margin-bottom: 0;">Per-policy CEL dry runs log inside <code>projects/PROJECT_ID/logs/semantic-governance-policy</code> under <code>jsonPayload.celEvaluations</code> (up to 20 items per turn, never recording your expression or argument values). Unlike natural-language dry-run policies, per-policy CEL dry run does <strong>not</strong> write <code>sgpDryRunPolicyEvaluation=true</code>—query <code>jsonPayload.celEvaluations.dryRun=true</code> and <code>jsonPayload.celEvaluations.verdict="DENY"</code> instead.</p>
+      </div>
+
+      <div class="series-nav">
+        <a href="/series/gemini-cel-policies/part-1-what-changed-cel-policies.html" class="btn-pill">&larr; Part 1: What Changed</a>
+        <a href="/series/gemini-cel-policies/part-3-rest-api-and-schema-drift-guardrails.html" class="btn-pill">Part 3: REST API &amp; Schema Drift &rarr;</a>
+      </div>
+    </div>
+  </body>
+</html>

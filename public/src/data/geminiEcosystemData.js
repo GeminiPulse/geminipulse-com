@@ -24,6 +24,25 @@ export const PULSE_INTELLIGENCE_FEED = [
     labLabel: 'Neon Studio [DEMO] →',
   },
   {
+    id: 'pulse-semantic-governance-cel-policies-preview',
+    title: 'Google Cloud Ships CEL Policies for Semantic Governance (Preview): Deterministic MCP Tool Guardrails Without AI Judge Latency',
+    tldr: 'Published December 18, 2026 on Google Cloud Gemini Enterprise Agent Platform Release Notes: adds deterministic Common Expression Language (toolCallRule) policies alongside natural-language AI judge rules, type-checked at save time against MCP tools/list schemas with zero LLM invocation when user intent matching is disabled and all turn tool calls are covered.',
+    summary:
+      'Published December 18, 2026 on docs.cloud.google.com/gemini-enterprise-agent-platform/docs/release-notes and docs.cloud.google.com/gemini/platform/govern/policies/configure-cel-policies: introduces CEL policies for semantic governance (Preview), enabling teams to enforce deterministic boolean rules via toolCallRule over MCP tool arguments (toolCall.<arg>, one-level nested toolCall.<arg>.<field>, and literal request.prompt from the latest plain-text user turn). On save via Google Cloud console or semanticGovernancePolicies REST API (gcloud CLI is not yet supported), the server type-checks expressions against the stored tools/list toolDefinition (up to 64 KiB), populates parameters and normalizedExpression (rewriting integer comparisons against DOUBLE fields up to 2^53), requires has() presence guards on optional or nullable fields while rejecting .? optional syntax, enforces RE2 literal matches(), and executes within provisional limits (5,000-char expressions, 49-level depth, 1-level macros, 10,000 loop steps, and 100M work units). Per-policy dryRun logs up to 20 redacted celEvaluations entries per turn inside Cloud Logging without writing sgpDryRunPolicyEvaluation=true, and disabling user intent matching removes AI judge calls on turns where every tool call is governed by an enforcing CEL policy.',
+    category: 'Agent Architecture & Gemini SDKs',
+    tag: 'Semantic Governance CEL',
+    modelBadge: 'Agent Gateway CEL',
+    impactScore: '9.6 / 10',
+    date: '2026-12-18T22:00:00Z',
+    sourceLabel: 'Official Google Cloud Release Notes & CEL Policy Docs (Dec 18, 2026)',
+    sourceUrl: 'https://docs.cloud.google.com/gemini/platform/govern/policies/configure-cel-policies',
+    groundedBy: 'Google Cloud Gemini Enterprise Agent Platform Release Notes & Configure CEL Policies Docs (Dec 18, 2026)',
+    seriesUrl: '/series/gemini-cel-policies/part-1-what-changed-cel-policies.html',
+    seriesLabel: '3-Part Series →',
+    labUrl: '/labs/gemini-cel-policies-studio.html',
+    labLabel: 'CEL Governance Studio [DEMO] →',
+  },
+  {
     id: 'pulse-gemini-helium-ga',
     title: 'Google Launches Gemini Helium (gemini-helium) GA: >40% Fewer Output Tokens, 5 Thinking Levels, Auto Video & Search/Workspace Rollout',
     tldr: 'Released December 18, 2026 across blog.google, DeepMind Model Card, Gemini API, AI Studio, Antigravity, Gemini app, Search AI Mode, and Google Workspace: succeeds Gemini 4 Hydrogen at identical $1.50/$7.50 per 1M token pricing with a unified 1M-token context window, >40% fewer output tokens at default high thinking, 20% to 30% lower live coding cost at medium, 2x faster turns at xhigh, newly restored minimal thinking, default "auto" video processing, page_image-only PDF defaults, 55 on AA Index v5.1, 52.0% AutomationBench v1.5, 86.8% GraphWalks, and 1.3% Gray Swan IPI 2.0 ASR.',
@@ -5390,6 +5409,94 @@ export const GEMINI_MODEL_MATRIX = [
 
 export const STUDIO_LAB_BLUEPRINTS = [
   {
+    id: 'lab-gemini-cel-policies-studio',
+    title: 'CEL Semantic Governance Policy Studio [SIMULATED DEMO]',
+    badge: 'Dec 18, 2026',
+    model: 'gemini-helium',
+    href: '/labs/gemini-cel-policies-studio.html',
+    description:
+      'Interactive workbench modeling Google Cloud Semantic Governance CEL policies (Dec 18, 2026 Preview): test deterministic toolCallRule expressions against MCP tools/list schemas, verify has() optional guards and INT/DOUBLE normalizedExpression rewriting, toggle User Intent Matching bypass rules, and inspect redacted celEvaluations Cloud Logging.',
+    prompt:
+      'Enforce deterministic MCP thresholds, currency allowlists, RE2 format checks, and request.prompt alignment via toolCallRule CEL policies before invoking external tools.',
+    tsCode: `import { GoogleGenAI } from "@google/genai";
+
+// Verified @google/genai v3.12.0+ client paired with Semantic Governance CEL REST setup
+const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY, apiVersion: "v1beta" });
+
+export interface CelPolicyCreatePayload {
+  displayName: string;
+  agent: string;
+  mcpTools: Array<{ mcpServer: string; tools: [string] }>;
+  dryRun: boolean;
+  toolCallRule: {
+    expression: string;
+    toolDefinition: Record<string, unknown>;
+  };
+  agentResponseCustomization?: { denialMessage: string };
+}
+
+export async function createCelPolicyAndRun(
+  projectId: string,
+  location: string,
+  policyId: string,
+  accessToken: string,
+  payload: CelPolicyCreatePayload
+) {
+  const endpoint = \`https://\${location}-aiplatform.googleapis.com/v1/projects/\${projectId}/locations/\${location}/semanticGovernancePolicies?semanticGovernancePolicyId=\${policyId}\`;
+  const resp = await fetch(endpoint, {
+    method: "POST",
+    headers: {
+      Authorization: \`Bearer \${accessToken}\`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(payload),
+  });
+  if (!resp.ok) {
+    throw new Error(\`Policy creation failed: \${resp.status}\`);
+  }
+  const operation = await resp.json();
+
+  const turn = await ai.interactions.create({
+    model: "gemini-helium",
+    input: "Refund 240 USD on booking BK-20261218 due to schedule change.",
+    generation_config: { thinking_level: "medium" },
+  });
+  return { operationName: operation.name, reply: turn.output_text || "" };
+}`,
+    pyCode: `import requests
+from google import genai
+
+# Verified google-genai v3.12.0+ + Semantic Governance CEL REST policy registration
+client = genai.Client()
+
+def register_cel_policy(project_id: str, location: str, policy_id: str, token: str, payload: dict):
+    url = (
+        f"https://{location}-aiplatform.googleapis.com/v1/projects/{project_id}"
+        f"/locations/{location}/semanticGovernancePolicies?semanticGovernancePolicyId={policy_id}"
+    )
+    resp = requests.post(
+        url,
+        headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json"},
+        json=payload,
+        timeout=30,
+    )
+    resp.raise_for_status()
+    return resp.json()
+
+res = client.interactions.create(
+    model="gemini-helium",
+    input="Refund 240 USD on booking BK-20261218 due to schedule change.",
+    generation_config={"thinking_level": "medium"},
+)
+print(res.output_text)`,
+    simulatedSteps: [
+      'Stage 1 (Compile-Time Check) -> Validates toolDefinition (<=64 KiB), derives parameters, enforces has() on optional fields, and rewrites INT comparisons on DOUBLE to decimals',
+      'Stage 2 (Runtime Evaluation) -> Evaluates boolean CEL expression over toolCall.<arg> and request.prompt within 10,000 loop steps and 100M work units',
+      'Stage 3 (Intent Bypass Check) -> Skips AI judge call completely only when User Intent Matching is DISABLED, no NL policy applies, and every tool call is CEL-covered',
+      'Stage 4 (Cloud Logging) -> Appends up to 20 redacted celEvaluations verdicts per turn to semantic-governance-policy without logging expressions or argument values',
+    ],
+  },
+  {
     id: 'lab-gemini-helium-studio',
     title: 'Gemini Helium Thinking-Level, Auto-Video & Cost Studio [SIMULATED DEMO]',
     badge: 'Dec 18, 2026',
@@ -8994,6 +9101,25 @@ video_turn = client.interactions.create(
 ];
 
 export const INITIAL_SHOWCASE_PROJECTS = [
+  {
+    id: 'showcase-gemini-cel-policies-studio',
+    name: 'CEL Semantic Governance Policy Studio [SIMULATED DEMO]',
+    creator: 'GeminiPulse Labs (Built with Google Gemini 4 Argon)',
+    provenanceBadge: 'Gemini Labs Original',
+    authorUid: 'system-gemini-4-argon',
+    category: 'Tools & Labs',
+    tagline:
+      'Interactive workbench modeling Google Cloud Semantic Governance CEL policies (Dec 18, 2026 Preview): test deterministic toolCallRule expressions against MCP schemas, verify has() guards and normalizedExpression rewriting, and preview redacted celEvaluations Cloud Logs.',
+    models: ['gemini-helium', 'gemini-4-neon', 'gemini-3.8-flash'],
+    architectureHighlight:
+      'Gemini Labs Original (/labs/gemini-cel-policies-studio.html): [SIMULATED DEMO] Models deterministic MCP tool-call CEL validation, zero-LLM fast-path eligibility, and schema drift guardrails.',
+    url: '/labs/gemini-cel-policies-studio.html',
+    upvotes: 1,
+    verifiedByGemini: true,
+    featured: true,
+    status: 'published',
+    createdAt: '2026-12-18T22:00:00Z',
+  },
   {
     id: 'showcase-gemini-helium-studio',
     name: 'Gemini Helium Thinking-Level, Auto-Video & Cost Studio [SIMULATED DEMO]',
