@@ -25,6 +25,15 @@
 
 ---
 
+## 0zzm. 5:45 PM ET West Coast Afternoon SDK & YouTube Curation Check (Round 112 — Dec 20, 2026)
+
+| Source Stream | Verification Status | Curated Finding & Action Taken |
+| :--- | :--- | :--- |
+| **YouTube Official Channels & Standout Gemini Creators (`youtube.com/oembed` HTTP 200 Verified — `Ctk7EMydMgo`, `uVGqTI4nWsk`, `PaWsGrClIus`, `VCtklFot0TE`, `HJHmU8wAx3Y`)** | **VERIFIED NEW DEC 20 VIDEOS — FEATURED VIDEO OF THE DAY UPDATED** | Promoted **`@googlecloudtech`** **`AI coding agents: Why deterministic checks beat prompts`** (`Ctk7EMydMgo`, `2026-12-20T20:00:10Z` / `12:00 PT`, `80s` / `1m 20s`, `395+` views, Aron Eidelman) to **`featuredOfTheDay: true`** in `GEMINI_VIDEO_SHOWCASE` (demoting Dec 19 `uh90dlMwsCk`), and added **`@googlecloudtech`** **`Stop AI agents from cheating tests with Git hooks`** (`uVGqTI4nWsk`, `2026-12-20T17:00:03Z`, `33s`, `724+` views, Aron Eidelman), **`Jolly Tech` (`@JollyTechWithJoe`)** **`Gemini Helium Is Insane (But There's One Wild Catch)`** (`PaWsGrClIus`, `2026-12-20T01:00:36Z` / Dec 19 `17:00 PT`, `603s` / `10m 03s`, `121+` views), **`AI Biceps` (`@aibiceps`)** **`How to Edit Videos with Google Antigravity for FREE (Gemini Helium)`** (`VCtklFot0TE`, `2026-12-20T22:30:19Z` / `14:30 PT`, `894s` / `14m 54s`), and **`Mark Santos` (`@markksantos`)** **`Gemini 4 Helium vs GPT-6.2 Astra: Interlocking 3D Gears Test #Shorts`** (`HJHmU8wAx3Y`, `2026-12-20T15:30:26Z`, `11s`, `1,228+` views; also verified companion Short `y5aKKt--BV4`, `17s`). |
+| **Official Google Primary Blogs, Changelogs & Tracked GitHub Repos (`blog.google/rss/`, `deepmind.google/blog/`, `research.google/blog/rss/`, `developers.googleblog.com`, `workspaceupdates.googleblog.com`, `firebase.blog/rss.xml`, `cloudblog.withgoogle.com/rss/`, `ai.google.dev/gemini-api/docs/changelog`, `antigravity.google/docs/changelog` `v2.42.0`, `antigravity.google/blog/rss.xml`, `docs.cloud.google.com/gemini-enterprise-agent-platform/docs/release-notes`, `js/python-genai` `v3.12.0`, `go-genai` `v1.85.0`, `java-genai` `v2.12.0`, `gemini-cli` `v0.76.0-nightly.20261218`, `gemini-api-cli` `v0.8.0`, `antigravity-cli` `1.6.1`, `adk-python` `v1.40.0`/`v2.17.1`, `adk-go` `v2.11.0`, `adk-java` `v2.0.1`, `adk-js` `main-v2.7.0`, `adk-kotlin` `v2.2.0`, `LiteRT` `v2.5.0`/`quantizer-v0.13.0`, `google/ax` `v0.4.0`, `GoogleCloudLabs/swarm-coordinator` `v0.6.2`, `gemini-skills` `f4f25e3`)** | **VERIFIED UP-TO-DATE (`2026-12-20 17:50 EST`)** | Confirmed zero additional text releases, API changelog entries, or SDK/ADK/CLI releases since Round 111; preserved `CEL Policies for Semantic Governance (Preview)` (`Star 04 η Propus`, `/articles/gemini-cel-policies-semantic-governance-preview.html`) and `Gemini Helium GA` (`Star 02 ε Mebsuta`). |
+
+---
+
 ## 0zzl. 5:45 PM ET West Coast Afternoon SDK & YouTube Curation Check (Round 111 — Dec 19, 2026)
 
 | Source Stream | Verification Status | Curated Finding & Action Taken |

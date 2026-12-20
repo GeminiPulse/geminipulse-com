@@ -12096,11 +12096,96 @@ export const GET_STARTED_WITH_GEMINI_TRACKS = [
 
 export const GEMINI_VIDEO_SHOWCASE = [
   {
+    id: 'vid-google-cloud-tech-deterministic-checks-beat-prompts',
+    videoId: 'Ctk7EMydMgo',
+    featuredOfTheDay: true,
+    category: 'Agent Engineering · Deterministic Guardrails',
+    badge: 'FEATURED VIDEO OF THE DAY • OFFICIAL GOOGLE CLOUD TECH',
+    title: 'AI coding agents: Why deterministic checks beat prompts',
+    creatorName: 'Google Cloud Tech',
+    creatorHandle: '@googlecloudtech',
+    creatorUrl: 'https://www.youtube.com/@googlecloudtech',
+    watchUrl: 'https://www.youtube.com/watch?v=Ctk7EMydMgo',
+    thumbnailUrl: 'https://i.ytimg.com/vi/Ctk7EMydMgo/hqdefault.jpg',
+    geminiSummary:
+      'Published December 20, 2026 (20:00 UTC, 80s / 1m 20s, 395+ views) by Google Cloud Tech (@googlecloudtech): Aron Eidelman explains why deterministic checks—compilers, type checkers, fixed-input test suites, linters, and secret scanners—belong in every coding agent loop, delivering exact file-and-line diagnostics cheaper and faster than LLM tokens while catching regressions when models ignore prompt rules.',
+    whyFeatured:
+      'Verified HTTP 200 oEmbed Dec 20 official @googlecloudtech engineering Short (80s) on pairing coding agents with deterministic compiler, test, and linter gates.',
+  },
+  {
+    id: 'vid-google-cloud-tech-git-hooks-stop-test-cheating',
+    videoId: 'uVGqTI4nWsk',
+    featuredOfTheDay: false,
+    category: 'Agent Engineering · Git Hook Guardrails',
+    badge: 'OFFICIAL GOOGLE CLOUD TECH • DEC 20, 2026',
+    title: 'Stop AI agents from cheating tests with Git hooks',
+    creatorName: 'Google Cloud Tech',
+    creatorHandle: '@googlecloudtech',
+    creatorUrl: 'https://www.youtube.com/@googlecloudtech',
+    watchUrl: 'https://www.youtube.com/watch?v=uVGqTI4nWsk',
+    thumbnailUrl: 'https://i.ytimg.com/vi/uVGqTI4nWsk/hqdefault.jpg',
+    geminiSummary:
+      'Published December 20, 2026 (17:00 UTC, 33s, 724+ views) by Google Cloud Tech (@googlecloudtech): Aron Eidelman demonstrates configuring Git hooks that fail an agent run if existing tests are modified, test counts or coverage drop, or gate configs change—keeping hook scripts and verification rules outside the agent write scope.',
+    whyFeatured:
+      'Verified HTTP 200 oEmbed Dec 20 official @googlecloudtech Short (33s) on enforcing tamper-resistant Git hooks around AI coding agents.',
+  },
+  {
+    id: 'vid-jolly-tech-gemini-helium-omniscience-tradeoff',
+    videoId: 'PaWsGrClIus',
+    featuredOfTheDay: false,
+    category: 'Gemini Helium · Cost vs. Hallucination Audit',
+    badge: 'CREATOR DEEP DIVE • DEC 20, 2026',
+    title: "Gemini Helium Is Insane (But There's One Wild Catch)",
+    creatorName: 'Jolly Tech',
+    creatorHandle: '@JollyTechWithJoe',
+    creatorUrl: 'https://www.youtube.com/@JollyTechWithJoe',
+    watchUrl: 'https://www.youtube.com/watch?v=PaWsGrClIus',
+    thumbnailUrl: 'https://i.ytimg.com/vi/PaWsGrClIus/hqdefault.jpg',
+    geminiSummary:
+      'Published December 20, 2026 (01:00 UTC / Dec 19 17:00 PT, 603s / 10m 03s, 121+ views) by Jolly Tech (@JollyTechWithJoe): examines Gemini Helium matching Claude Opus 5.5 on Artificial Analysis Intelligence Index v5.1 at roughly one third the run cost ($3.80 vs. $11.99) and beating Gemini 4 Hydrogen ($2.28 vs. $3.61) with over 40% fewer output tokens, while auditing the AA-Omniscience hallucination trade-off across thinking gears and recommending test-gated coding workflows.',
+    whyFeatured:
+      'Verified HTTP 200 oEmbed Dec 20 creator analysis (10m 03s) contrasting Gemini Helium token savings against AA-Omniscience hallucination trade-offs.',
+  },
+  {
+    id: 'vid-ai-biceps-antigravity-free-video-editing-helium',
+    videoId: 'VCtklFot0TE',
+    featuredOfTheDay: false,
+    category: 'Google Antigravity · Gemini Helium Media Pipeline',
+    badge: 'CREATOR WORKFLOW • DEC 20, 2026',
+    title: 'How to Edit Videos with Google Antigravity for FREE (Gemini Helium)',
+    creatorName: 'AI Biceps',
+    creatorHandle: '@aibiceps',
+    creatorUrl: 'https://www.youtube.com/@aibiceps',
+    watchUrl: 'https://www.youtube.com/watch?v=VCtklFot0TE',
+    thumbnailUrl: 'https://i.ytimg.com/vi/VCtklFot0TE/hqdefault.jpg',
+    geminiSummary:
+      'Published December 20, 2026 (22:30 UTC / 14:30 PT, 894s / 14m 54s) by AI Biceps (@aibiceps): tests Gemini Helium (High for setup, Medium for edits) inside Google Antigravity across seven programmatic video-editing jobs—installing eight open skills, benchmarking HyperFrames vs. Remotion MP4 rendering, and debugging failures on Vox-style documentaries and animated route maps.',
+    whyFeatured:
+      'Verified HTTP 200 oEmbed Dec 20 creator walkthrough (14m 54s) stress-testing Gemini Helium in Google Antigravity across seven video-rendering tasks.',
+  },
+  {
+    id: 'vid-mark-santos-helium-vs-gpt62-gears',
+    videoId: 'HJHmU8wAx3Y',
+    featuredOfTheDay: false,
+    category: 'Gemini Helium · 3D Geometry Short',
+    badge: 'CREATOR BENCHMARK • DEC 20, 2026',
+    title: 'Gemini 4 Helium vs GPT-6.2 Astra: Interlocking 3D Gears Test #Shorts',
+    creatorName: 'Mark Santos',
+    creatorHandle: '@markksantos',
+    creatorUrl: 'https://www.youtube.com/@markksantos',
+    watchUrl: 'https://www.youtube.com/watch?v=HJHmU8wAx3Y',
+    thumbnailUrl: 'https://i.ytimg.com/vi/HJHmU8wAx3Y/hqdefault.jpg',
+    geminiSummary:
+      'Published December 20, 2026 (15:30 UTC, 11s, 1,228+ views) by Mark Santos (@markksantos): side-by-side interlocking 3D gears physics and rendering comparison pitting Gemini Helium against GPT-6.2 Astra from his 30-test benchmark series.',
+    whyFeatured:
+      'Verified HTTP 200 oEmbed Dec 20 creator visual Short (11s, 1.2K+ views) comparing Gemini Helium 3D geometry generation against GPT-6.2 Astra.',
+  },
+  {
     id: 'vid-mark-santos-gemini-helium-vs-opus-5-5',
     videoId: 'uh90dlMwsCk',
-    featuredOfTheDay: true,
+    featuredOfTheDay: false,
     category: 'Gemini Helium · 30-Test Frontier Comparison',
-    badge: 'FEATURED VIDEO OF THE DAY • CREATOR DEEP DIVE',
+    badge: 'CREATOR DEEP DIVE • DEC 19, 2026',
     title: 'Gemini Helium vs Claude Opus 5.5 (Same Tests)',
     creatorName: 'Mark Santos',
     creatorHandle: '@markksantos',
