@@ -12096,11 +12096,96 @@ export const GET_STARTED_WITH_GEMINI_TRACKS = [
 
 export const GEMINI_VIDEO_SHOWCASE = [
   {
+    id: 'vid-mark-santos-gemini-helium-vs-opus-5-5',
+    videoId: 'uh90dlMwsCk',
+    featuredOfTheDay: true,
+    category: 'Gemini Helium · 30-Test Frontier Comparison',
+    badge: 'FEATURED VIDEO OF THE DAY • CREATOR DEEP DIVE',
+    title: 'Gemini Helium vs Claude Opus 5.5 (Same Tests)',
+    creatorName: 'Mark Santos',
+    creatorHandle: '@markksantos',
+    creatorUrl: 'https://www.youtube.com/@markksantos',
+    watchUrl: 'https://www.youtube.com/watch?v=uh90dlMwsCk',
+    thumbnailUrl: 'https://i.ytimg.com/vi/uh90dlMwsCk/hqdefault.jpg',
+    geminiSummary:
+      'Published December 19, 2026 (05:17 UTC, 962s / 16m 02s, 16,541+ views) by Mark Santos (@markksantos): runs Gemini Helium head-to-head against Claude Opus 5.5, Gemini Hydrogen, Gemini 4 Neon, Claude Sonnet 5.5, Claude Fable 5.2, GPT-6.3 Astra, and DeepSeek V4.1 Flash across 30 identical 3D, SVG, and coding builds—covering $1.50/$7.50 per 1M token economics, AA Index v5.1 and Arena.ai WebDev rankings, and two documented catches (xHigh effort-level regression on a 3D build and hallucination profile).',
+    whyFeatured:
+      'Verified HTTP 200 oEmbed Dec 19 creator benchmark (16m 02s, 16.5K+ views) testing Gemini Helium side-by-side across 30 real builds with transparent failure analysis.',
+  },
+  {
+    id: 'vid-aicodeking-gemini-helium-antigravity-cli',
+    videoId: 'Ri_Mdxh_KPM',
+    featuredOfTheDay: false,
+    category: 'Gemini Helium · Antigravity CLI Parallel Builds',
+    badge: 'CREATOR BENCHMARK • DEC 19, 2026',
+    title: 'Gemini Helium is FREE in Antigravity and QUITE GOOD! (Fully Tested)',
+    creatorName: 'AICodeKing',
+    creatorHandle: '@AICodeKing',
+    creatorUrl: 'https://www.youtube.com/@AICodeKing',
+    watchUrl: 'https://www.youtube.com/watch?v=Ri_Mdxh_KPM',
+    thumbnailUrl: 'https://i.ytimg.com/vi/Ri_Mdxh_KPM/hqdefault.jpg',
+    geminiSummary:
+      'Published December 19, 2026 (10:34 UTC, 687s / 11m 27s, 6,581+ views) by AICodeKing (@AICodeKing): runs Gemini Helium at Extra High in parallel across all six KingBench 4 coding tasks inside the Antigravity CLI (15.8-minute slowest parallel build, 32.9/60 total vs. Hydrogen 24.9/60, and $13.60 Standard API equivalent moving a $20 Google AI Pro weekly allowance only 2 percentage points from 82% to 80%) while auditing real misses on Keyvolt and Fitbit cleanup.',
+    whyFeatured:
+      'Verified HTTP 200 oEmbed Dec 19 creator stress test (11m 27s, 6.5K+ views) measuring parallel Antigravity CLI builds and Google AI Pro quota economics.',
+  },
+  {
+    id: 'vid-google-cloud-tech-visual-qa-hydrogen-agents',
+    videoId: 'C4b8hzNDwmA',
+    featuredOfTheDay: false,
+    category: 'Gemini 4 Hydrogen · Automated Visual QA',
+    badge: 'OFFICIAL GOOGLE CLOUD TECH • DEC 19, 2026',
+    title: 'Automate visual QA testing with Gemini 4 Hydrogen agents',
+    creatorName: 'Google Cloud Tech',
+    creatorHandle: '@googlecloudtech',
+    creatorUrl: 'https://www.youtube.com/@googlecloudtech',
+    watchUrl: 'https://www.youtube.com/watch?v=C4b8hzNDwmA',
+    thumbnailUrl: 'https://i.ytimg.com/vi/C4b8hzNDwmA/hqdefault.jpg',
+    geminiSummary:
+      'Published December 19, 2026 (16:00 PT / Dec 20 00:00 UTC, 56s) by Google Cloud Tech (@googlecloudtech): YK Sugi demonstrates an automated visual QA pipeline using Gemini 4 Hydrogen that records a live web app across viewports and dispatches multimodal critic agents to inspect the video and screenshots for overlapping UI bugs and report fixes back to the main thread.',
+    whyFeatured:
+      'Verified HTTP 200 oEmbed Dec 19 official @googlecloudtech Short (56s) demonstrating multi-viewport video/screenshot critic agents for UI bug detection.',
+  },
+  {
+    id: 'vid-google-cloud-tech-pr-interactive-visualizer',
+    videoId: 'kc0Gb7747b0',
+    featuredOfTheDay: false,
+    category: 'Agent Skills · PR Architecture Visualizer',
+    badge: 'OFFICIAL GOOGLE CLOUD TECH • DEC 19, 2026',
+    title: 'AI code review: Turn any PR into an interactive visualizer',
+    creatorName: 'Google Cloud Tech',
+    creatorHandle: '@googlecloudtech',
+    creatorUrl: 'https://www.youtube.com/@googlecloudtech',
+    watchUrl: 'https://www.youtube.com/watch?v=kc0Gb7747b0',
+    thumbnailUrl: 'https://i.ytimg.com/vi/kc0Gb7747b0/hqdefault.jpg',
+    geminiSummary:
+      'Published December 19, 2026 (20:00 UTC, 66s / 1m 06s, 554+ views) by Google Cloud Tech (@googlecloudtech): YK Sugi demos repo-walkthrough, an agent skill that converts any pull request, diff, or repository into an interactive visualizer website and walkthrough video—tracing layers from README and SKILL.md down to an SVG architecture graph and diff view.',
+    whyFeatured:
+      'Verified HTTP 200 oEmbed Dec 19 official @googlecloudtech Short (66s) showcasing the repo-walkthrough PR visualization skill.',
+  },
+  {
+    id: 'vid-hardware-busters-gemini-helium-13-models',
+    videoId: 'kskrx_o4Dyg',
+    featuredOfTheDay: false,
+    category: 'Gemini Helium · 52-Point Harness Benchmark',
+    badge: 'CREATOR BENCHMARK • DEC 19, 2026',
+    title: 'Gemini Helium Tested: 13 Live Runs vs Sonnet 5.5, GPT-6.2 Sol, Qwen4 & DeepSeek!',
+    creatorName: 'Hardware Busters',
+    creatorHandle: '@HardwareBusters',
+    creatorUrl: 'https://www.youtube.com/@HardwareBusters',
+    watchUrl: 'https://www.youtube.com/watch?v=kskrx_o4Dyg',
+    thumbnailUrl: 'https://i.ytimg.com/vi/kskrx_o4Dyg/hqdefault.jpg',
+    geminiSummary:
+      'Published December 19, 2026 (14:15 UTC, 430s / 7m 10s, 263+ views) by Hardware Busters (@HardwareBusters): evaluates 13 live model configurations on a 52-point first-party harness alongside Artificial Analysis v5.1 tables, where Gemini Helium scores 52/52 (100%) in 176.6s at High and 314.0s at XHigh vs. Hydrogen (202.6s), Neon (479.8s), and Claude Opus 5.5 (181.1s).',
+    whyFeatured:
+      'Verified HTTP 200 oEmbed Dec 19 creator harness benchmark (7m 10s) comparing Gemini Helium against 12 peer models on a reproducible 52-point suite.',
+  },
+  {
     id: 'vid-google-cloud-tech-antigravity-multimodel-swarms',
     videoId: 'fFywoZYP66w',
-    featuredOfTheDay: true,
+    featuredOfTheDay: false,
     category: 'Google Antigravity · Multi-Model /swarm',
-    badge: 'FEATURED VIDEO OF THE DAY • OFFICIAL GOOGLE CLOUD TECH',
+    badge: 'OFFICIAL GOOGLE CLOUD TECH • DEC 18, 2026',
     title: 'How to build multi-model swarms in Google Antigravity',
     creatorName: 'Google Cloud Tech',
     creatorHandle: '@googlecloudtech',

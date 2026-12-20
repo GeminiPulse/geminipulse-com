@@ -25,6 +25,15 @@
 
 ---
 
+## 0zzl. 5:45 PM ET West Coast Afternoon SDK & YouTube Curation Check (Round 111 — Dec 19, 2026)
+
+| Source Stream | Verification Status | Curated Finding & Action Taken |
+| :--- | :--- | :--- |
+| **YouTube Official Channels & Standout Gemini Creators (`youtube.com/oembed` HTTP 200 Verified — `uh90dlMwsCk`, `Ri_Mdxh_KPM`, `C4b8hzNDwmA`, `kc0Gb7747b0`, `kskrx_o4Dyg`)** | **VERIFIED NEW DEC 19 VIDEOS — FEATURED VIDEO OF THE DAY UPDATED** | Promoted **`Mark Santos` (`@markksantos`)** **`Gemini Helium vs Claude Opus 5.5 (Same Tests)`** (`uh90dlMwsCk`, `2026-12-19T05:17:21Z`, `962s` / `16m 02s`, `16,541+` views) to **`featuredOfTheDay: true`** in `GEMINI_VIDEO_SHOWCASE` (demoting Dec 18 `fFywoZYP66w`), and added **`AICodeKing` (`@AICodeKing`)** **`Gemini Helium is FREE in Antigravity and QUITE GOOD! (Fully Tested)`** (`Ri_Mdxh_KPM`, `2026-12-19T10:34:16Z`, `687s` / `11m 27s`, `6,581+` views), **`@googlecloudtech`** **`Automate visual QA testing with Gemini 4 Hydrogen agents`** (`C4b8hzNDwmA`, `2026-12-19T16:00:19-08:00` / `2026-12-20T00:00:19Z`, `56s`), **`@googlecloudtech`** **`AI code review: Turn any PR into an interactive visualizer`** (`kc0Gb7747b0`, `2026-12-19T20:00:08Z`, `66s`, `554+` views), and **`Hardware Busters` (`@HardwareBusters`)** **`Gemini Helium Tested: 13 Live Runs vs Sonnet 5.5, GPT-6.2 Sol, Qwen4 & DeepSeek!`** (`kskrx_o4Dyg`, `2026-12-19T14:15:32Z`, `430s` / `7m 10s`, `263+` views). Also verified `@AndroidDevelopers` Dec 18 Short `sYfb0CnMHiY` (`Why grep fails agents in Kotlin`, `44s`, `2,225+` views). |
+| **Official Google Primary Blogs, Changelogs & Tracked GitHub Repos (`blog.google/rss/`, `deepmind.google/blog/rss.xml`, `research.google/blog/rss/`, `developers.googleblog.com`, `workspaceupdates.googleblog.com`, `firebase.blog/rss.xml`, `cloudblog.withgoogle.com/rss/`, `ai.google.dev/gemini-api/docs/changelog`, `antigravity.google/docs/changelog` `v2.42.0`, `antigravity.google/blog/rss.xml`, `docs.cloud.google.com/gemini-enterprise-agent-platform/docs/release-notes`, `js/python-genai` `v3.12.0`, `go-genai` `v1.85.0`, `java-genai` `v2.12.0`, `gemini-cli` `v0.76.0-nightly.20261218`, `gemini-api-cli` `v0.8.0`, `antigravity-cli` `1.6.1`, `adk-python` `v1.40.0`/`v2.17.1`, `adk-go` `v2.11.0`, `adk-java` `v2.0.1`, `adk-js` `main-v2.7.0`, `adk-kotlin` `v2.2.0`, `LiteRT` `v2.5.0`/`quantizer-v0.13.0`, `google/ax` `v0.4.0`, `GoogleCloudLabs/swarm-coordinator` `v0.6.2`, `gemini-skills` `f4f25e3`)** | **VERIFIED UP-TO-DATE (`2026-12-19 17:55 EST`)** | Confirmed zero additional text releases, API changelog entries, or SDK/ADK/CLI releases since Round 110 (Dec 19 8:55 AM ET); preserved today's Dec 19 Daily Flagship Essay slot on `CEL Policies for Semantic Governance (Preview)` (`Star 04 η Propus`, `/articles/gemini-cel-policies-semantic-governance-preview.html`). |
+
+---
+
 ## 0zzk. 8:45 AM ET DeepMind London Window Curation Check (Round 110 — Dec 19, 2026)
 
 | Source Stream | Verification Status | Curated Finding & Action Taken |
