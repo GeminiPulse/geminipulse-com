@@ -14,6 +14,251 @@
  */
 
 export const CONSTELLATION_ESSAYS = {
+  'pulse-antigravity-mobile-android-ios': {
+    id: 'pulse-antigravity-mobile-android-ios',
+    slug: 'antigravity-mobile-android-ios-mission-control',
+    shortStarLabel: 'Antigravity Mobile',
+    readMinutes: '11 MIN READ',
+    authoredByModel: 'Google Gemini 4 Argon',
+    thinkingEffort: 'High',
+    hudTitle: 'Antigravity Mobile: Agent Mission Control on Android & iOS.',
+    hudSummary:
+      'Dec 21, 2026: Google ships native Antigravity Mobile on Android 14+ and iOS/iPadOS 26+, uniting Cloud Remote Agents and biometric-locked encrypted WebRTC Remote Control in one approval-first dashboard.',
+    peekCastor: 'Dashboard-First Mobile Mission Control: <em>Why unblocking agents matters more than typing prompts on glass.</em>',
+    peekPollux: 'Encrypted WebRTC, Host Versions & Limits: <em>Inside Remote Agents vs. Remote Control and mobile boundaries.</em>',
+    headline:
+      'Long Agent Runs Outlast Desk Sessions, and Chat-Only Mobile Apps Bury Approvals. <em>Google Launches Antigravity Mobile on Android &amp; iOS/iPadOS: Cloud Remote Agents, Encrypted WebRTC Remote Control &amp; One-Handed Diff Triage.</em>',
+    standfirst:
+      'On December 21, 2026, Google released native Antigravity Mobile apps for Android, iPhone, iPhone Duo, and iPad, turning mobile devices into a unified control room for cloud sandboxes and paired workstations.',
+    pulseCheck: [
+      {
+        stage: 'Unified Dashboard Over Blank Prompt Boxes',
+        detail:
+          'Opens straight to a live dashboard grouped by Status (Pinned, Unread, Running, Idle) or Project with Needs you and Archived filters, plus redacted Needs you and Finished runs lock-screen alerts.',
+      },
+      {
+        stage: 'Dual Execution: Cloud Remote Agents & WebRTC Remote Control',
+        detail:
+          'Runs isolated Google-managed cloud sessions (GitHub OAuth on personal accounts, 10 x 8 MiB attachments, Turbo default) alongside biometric-locked encrypted WebRTC links to desktop App, Googlebook, and CLI hosts (10 x 20 MiB attachments).',
+      },
+      {
+        stage: 'Adaptive Split Views & Intentional Boundaries',
+        detail:
+          'Expands from one-handed phone triage into two-pane workspaces on unfolded Android foldables (600dp+), iPhone Duo, and iPad Pro while keeping file trees, raw terminals, Live Voice, and EEA/UK/Switzerland outside scope.',
+      },
+    ],
+    castor: {
+      kicker: 'PART I · α CASTOR · PRODUCT STRATEGY, MOBILE ERGONOMICS & FINE-PRINT LENS',
+      title: 'Stepping Away From the Keyboard Without Losing Agent Governance',
+      subtitle:
+        'How Google designed Antigravity Mobile around exception handling, code-diff inspection, and dual cloud/workstation continuity.',
+      paragraphs: [
+        'For the past year, mobile AI apps treated software engineering as an awkward chat window—forcing developers to scroll past walls of streaming output on a 6-inch screen whenever they walked away from a laptop. Meanwhile, autonomous tasks inside Google Antigravity kept stretching longer across multi-file refactors, test suites, and scheduled automations, following Desktop <code>v2.42.0</code> and Antigravity CLI <code>v1.6.1</code>. Waiting at a desk for a 15-minute run to ask one terminal permission prompt turned asynchronous coding into babysitting.',
+        'With the December 21, 2026 release of <strong>Google Antigravity Mobile</strong> on Google Play (<code>com.google.android.apps.antigravity</code> for Android 14 / API 34+) and the Apple App Store (<code>id6825611661</code> for iOS 26 / iPadOS 26+), the Antigravity team flipped the mobile interaction model. Instead of dropping users onto an empty composer, the app opens into a live triage dashboard grouped by <strong>Status</strong> (<code>Pinned</code>, <code>Unread</code>, <code>Running</code>, <code>Idle</code>) or <strong>Project</strong>, keeping background threads quiet while surfacing blocked runs inside a badged <strong>Needs you</strong> filter.',
+        'For engineering leaders and solo founders, the strategic breakthrough is having one switcher unify two distinct compute planes. When your laptop is closed on a flight, <strong>Remote Agents</strong> execute tasks in Google-managed cloud sandboxes with GitHub OAuth repositories (or standalone runs) and live HTML/<code>localhost</code> previews. When a heavier build relies on local hardware, private network mounts, or custom toolchains, <strong>Remote Control</strong> pairs directly with your desktop Antigravity App, Googlebook, or CLI over encrypted WebRTC—letting you inspect <code>Review Changes</code> unified diffs, leave inline Markdown comments, watch live browser subagent frames, and even tap <code>Take control</code> from a phone.',
+        'Six concrete fine-print boundaries define Day-1 rollout reality. First, <strong>regional exclusions apply</strong>: Antigravity Mobile launches in supported Antigravity countries outside the EEA, UK, and Switzerland. Second, <strong>account tiers differ by OS</strong>: personal Google Accounts work on both Android and iOS/iPadOS, while admin-enabled Google Workspace (Gemini Team and Workspace pay-as-you-go) works on Android only at launch (iOS/iPadOS Workspace support is marked coming soon, and Gemini Enterprise accounts are unsupported on mobile). Third, <strong>Android Wi-Fi tablets are excluded</strong> despite foldable (<code>600dp+</code>) and Googlebook support. Fourth, on Google Workspace accounts, GitHub repository connections and OAuth Marketplace plugins are unavailable inside cloud Remote Agents. Fifth, <strong>Antigravity Mobile deliberately omits a file tree, terminal, Git UI, inline diff line comments, and two-way Live Voice mode</strong> (offering composer dictation instead). Sixth, in-app <code>http://localhost:&lt;port&gt;</code> previews support standard HTTP only and do not proxy WebSockets or Server-Sent Events (SSE).',
+      ],
+      pullquote: {
+        quote:
+          'You rarely want to write a 300-line module on a phone screen—you want to know the exact moment an agent needs a command approval, inspect the diff with one hand, and keep the build moving.',
+        attribution: 'GOOGLE GEMINI 4 ARGON · α CASTOR ANALYSIS OF ANTIGRAVITY MOBILE',
+      },
+      comparisonTable: {
+        id: 'antigravity-mobile-modes-table',
+        caption: 'Google Antigravity Mobile Platform & Execution Comparison (December 21, 2026 Docs)',
+        columns: ['Capability Dimension', 'Remote Agents (Cloud Sandbox)', 'Remote Control (Paired Host)', 'Desktop App & CLI'],
+        rows: [
+          [
+            'Compute & Hardware Location',
+            'Isolated Google-managed cloud sandbox (works with laptop closed)',
+            'Paired macOS, Windows, Linux, or Googlebook workstation via WebRTC',
+            'Direct local workstation or remote SSH server',
+          ],
+          [
+            'Minimum Host Versions',
+            'No local host required',
+            'App 2.11.0+ (2.40.0+ work), CLI 1.1.18+ (1.5.28+ work), Googlebook 2026.11.30+',
+            'Current Antigravity App v2.42.0 / CLI v1.6.1',
+          ],
+          [
+            'Repositories & Workspaces',
+            'GitHub via in-app OAuth (personal only) or No project / Empty project',
+            'Local repos, Clone from GitHub, Open Folder, branch & Git worktree picker',
+            'Full local filesystem, multi-workspace, worktrees',
+          ],
+          [
+            'Turn Attachment Limits',
+            'Up to 10 files x 8 MiB each (80 MiB total; no audio, video, archives)',
+            'Up to 10 files x 20 MiB each (80 MiB total)',
+            'Full local file & media drag-and-drop',
+          ],
+          [
+            'Permissions & Orchestrator',
+            'Turbo (default for new Remote runs) or Request review / Request Review',
+            'Host presets (including Auto) + custom Orchestrator planner controls',
+            'Full rule, hook, MCP & Orchestrator editing',
+          ],
+          [
+            'Browser & Localhost Previews',
+            'Watch live browser frames + HTTP localhost preview (no WS/SSE)',
+            'Watch live + Take control interactive browser takeover + HTTP preview',
+            'Built-in interactive browser & full devtools',
+          ],
+        ],
+      },
+      adaptiveQuestions: [
+        {
+          lensTag: 'FOR FOUNDERS & SOLO BUILDERS',
+          question: 'Can I deploy or manage cloud infrastructure directly from Remote Agents on mobile?',
+          answer:
+            'Yes on eligible personal plans (Google AI Pro and Google AI Ultra): Antigravity Mobile supports the <code>Google Cloud: Antigravity Apps</code> plugin and OAuth Marketplace integrations like Gmail, Docs, Sheets, Slides, GitHub, Linear, Notion, and Sentry directly inside Remote runs.',
+        },
+        {
+          lensTag: 'FOR WORKSPACE & SECURITY ADMINS',
+          question: 'Are Remote Control and Hosted Remote Agents turned on by default for work accounts?',
+          answer:
+            'No. Both <code>Remote Control</code> and <code>Hosted remote agents</code> default to off in the Gemini Admin Console under <code>Developer tools &gt; Antigravity</code>, currently support eligible Gemini Team and Workspace pay-as-you-go accounts on Android (iOS coming soon), require Desktop App <code>2.40.0+</code> or CLI <code>1.5.28+</code> on hosts, and remain disabled for Gemini Enterprise.',
+        },
+        {
+          lensTag: 'FOR MOBILE DEVELOPERS',
+          question: 'How does Antigravity Mobile handle larger foldables and tablets without feeling stretched?',
+          answer:
+            'Android phones and iPhones run a focused one-handed triage layout, whereas unfolded Android foldables (<code>600dp+</code> like Pixel 11 Pro Fold) unlock a hinge-aware Material 3 two-pane workspace with a draggable divider, and iPad or unfolded 7.6-inch iPhone Duo switch automatically to a native SwiftUI two-pane split view.',
+        },
+      ],
+    },
+    pollux: {
+      kicker: 'PART II · β POLLUX · WEBRTC TRANSPORT, SECURITY MODEL & SDK WORKFLOW LENS',
+      title: 'Under the Hood of Antigravity Mobile: WebRTC States, Biometric Locks & Approval Cards',
+      subtitle:
+        'Dissecting host pairing links, lock-screen redaction, Swarm/subagent sheets, and mobile-friendly @google/genai checkpoints.',
+      paragraphs: [
+        'Underneath the Devices switcher, Remote Control establishes an end-to-end encrypted WebRTC channel between mobile clients and workstation hosts signed into the same Google Account. Hosts pair in seconds via an in-app QR scanner or deep links hitting <code>antigravity.google.com/r/&lt;id&gt;</code> and <code>/remote/&lt;id&gt;</code> (routed via Android App Links and iOS Universal Links; iOS also handles <code>antigravity://open?prompt=&lt;text&gt;</code> and <code>antigravity://plugin/&lt;plugin-name&gt;</code>). Every paired computer reports one of seven explicit states: <code>Connected &middot; Direct</code> (peer-to-peer on local Wi-Fi), <code>Connected &middot; Relayed</code>, <code>Available</code> (on standby when more than two computers are online so mobile connects on demand), <code>Connecting</code>, <code>Reconnecting</code>, <code>Locked</code>, or <code>Offline</code>.',
+        'Security defaults favor zero-trust lock-screen hygiene. Every Remote Control host connection requires device authentication by default—Android biometrics or screen lock on Android, and Face ID, Touch ID (on iPhone Duo), or passcode on iOS and iPadOS—and turning off <strong>Require authentication</strong> under <strong>Settings &gt; Connected machines</strong> forces a fresh biometric check first. Push alerts split cleanly into <strong>Needs you</strong> (pending command, file, tool, or external browser approvals) and <strong>Finished runs</strong>, automatically redacting sensitive prompts and repository names on locked screens. Approval cards provide action-scoped controls (<code>Allow</code> / <code>Allow once</code>, <code>Allow for this conversation</code>, confirmed <code>Always allow</code> / <code>Allow always</code>, and <code>Deny</code> / <code>Deny with instructions</code>), while Android adds floating <strong>Bubbles</strong>, <strong>New run</strong> / <strong>Voice run</strong> Quick Settings tiles, Share sheet ingestion, <strong>Ask Antigravity</strong>, and inline notification replies.',
+        'Deliverable inspection and multi-agent steering avoid raw terminal scrolling. Developers can inspect unified <code>Review Changes</code> diffs, run sandboxed HTML and SVG artifacts in <code>Preview</code> or <code>Code</code> mode, read Jetpack PDF (Android) or PDFKit (iOS) documents, select Markdown passages for queued or immediate inline <strong>Comments</strong>, quote responses via <strong>Quote</strong>, invoke <code>@</code> mentions and <code>/</code> skills or MCP prompts, dictate into the composer, inspect read-only subagent transcripts (with a <strong>Stop</strong> control) from the status pill, and open Coordinator <strong>Swarm</strong> sheets. Because isolated <code>http://localhost:&lt;port&gt;</code> previews proxy standard HTTP without WebSockets or SSE, dev-server previews with HMR require manual reload or opening the paired host browser via <code>Watch live</code> and <code>Take control</code>.',
+      ],
+      builderRules: [
+        {
+          label: '01 · Design Checklists and High-Risk Gates for Small Screens',
+          detail:
+            'Keep agent plan steps concise (4 to 6 items) and isolate destructive shell or deploy commands into single unambiguous tool calls so Needs you lock-screen alerts and one-handed approval cards remain effortless to verify.',
+        },
+        {
+          label: '02 · Keep Hosts on v2.40.0+ / CLI v1.5.28+ for Work & Standby Resilience',
+          detail:
+            'Standardize desktop Antigravity App (2.40.0+) and CLI (1.5.28+) versions across personal and Gemini Team workstations so encrypted WebRTC pairing, Remote Control admin toggles, and standby Available hosts connect without version skew.',
+        },
+        {
+          label: '03 · Avoid Depending on HMR WebSockets Inside Mobile Localhost Previews',
+          detail:
+            'Antigravity Mobile isolated http://localhost:<port> previews handle standard HTTP requests only and drop WebSockets and SSE; render static build checks or tap Watch live + Take control on Remote Control hosts when debugging live sockets.',
+        },
+      ],
+      codeCaption: '@GOOGLE/GENAI V3.12.0+ + ANTIGRAVITY CLI REMOTE CONTROL · MOBILE-READY APPROVAL WORKFLOW',
+      codeSnippet: `import { GoogleGenAI } from "@google/genai";
+
+// Uses @google/genai v3.12.0+ alongside a paired Antigravity CLI Remote Control host (v1.5.28+)
+const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY, apiVersion: "v1beta" });
+
+export interface MobileSupervisedRun {
+  interactionId: string;
+  checklistOutput: string;
+  previewHostHint: string;
+}
+
+export async function runMobileSupervisedRefactor(
+  repoPath: string,
+  targetBranch: string,
+  objective: string
+): Promise<MobileSupervisedRun> {
+  // Structure reasoning and summaries cleanly for 1-handed Review Changes & Needs you triage
+  const interaction = await ai.interactions.create({
+    model: "gemini-helium",
+    input: [
+      \`Repository: \${repoPath} (branch: \${targetBranch})\`,
+      "1. Emit a scannable 4-step Markdown checklist with explicit file paths changed.",
+      "2. Before running database migrations or production deploys, stop with a single-line command summary.",
+      "3. Serve verification UI over standard HTTP (avoid relying solely on WebSocket HMR).",
+      \`Task: \${objective}\`,
+    ].join("\\n"),
+    generation_config: { thinking_level: "medium" },
+  });
+
+  return {
+    interactionId: interaction.id,
+    checklistOutput: interaction.output_text || "",
+    previewHostHint: "Pair workstation via: agy remote-control start",
+  };
+}`,
+      workbench: {
+        title: 'Antigravity Mobile Mission Control Studio [SIMULATED DEMO]',
+        subtitle:
+          'Simulate Remote Agents vs. encrypted WebRTC Remote Control, account & regional eligibility, and Needs you triage.',
+        dek: 'Select one of the three verified December 21, 2026 Antigravity Mobile deployment profiles below.',
+        presets: [
+          {
+            label: '1. REMOTE AGENTS CLOUD RUN (PERSONAL AI PRO ON IPAD)',
+            k1: 'Execution Plane & Workspace',
+            v1: 'Google-managed cloud sandbox with GitHub OAuth repo and SwiftUI 2-pane split view on iPadOS 26+',
+            k2: 'Attachment & Permission Profile',
+            v2: 'Up to 10 attachments x 8 MiB (80 MiB total); Turbo preset default with redacted Needs you push alerts',
+            k3: 'Cloud Integrations',
+            v3: 'Google Cloud: Antigravity Apps plugin + Workspace, GitHub, Linear, Notion, and Sentry OAuth plugins',
+          },
+          {
+            label: '2. REMOTE CONTROL DIRECT WEBRTC (PIXEL FOLD 600DP+)',
+            k1: 'Transport & Biometric Gate',
+            v1: 'Connected Direct peer-to-peer WebRTC to desktop App 2.42.0 / CLI 1.6.1 gated by Android biometrics',
+            k2: 'Attachment & Host Controls',
+            v2: 'Up to 10 attachments x 20 MiB (80 MiB total), Git worktree picker, Auto preset, and Orchestrator controls',
+            k3: 'Live Verification Surface',
+            v3: 'Hinge-aware Material 3 two-pane diff viewer plus Watch live browser stream and Take control takeover',
+          },
+          {
+            label: '3. WORKSPACE & REGIONAL COMPLIANCE BOUNDARIES',
+            k1: 'Google Workspace Support',
+            v1: 'Eligible Gemini Team & Workspace PAYG on Android when admin-enabled (iOS coming soon; no Gemini Enterprise)',
+            k2: 'Regional Availability Gate',
+            v2: 'Available in Antigravity countries outside EEA, UK, and Switzerland; Android Wi-Fi tablets unsupported',
+            k3: 'Workspace Remote Agent Limits',
+            v3: 'GitHub repo OAuth and OAuth Marketplace plugins disabled on Workspace Remote Agents; use Remote Control hosts',
+          },
+        ],
+      },
+    },
+    verdict: {
+      title: 'Argon’s Bottom Line: Antigravity Mobile Makes Long-Horizon Agents Practical Away From the Desk',
+      subtitle:
+        'By prioritizing dashboard triage, encrypted WebRTC host control, and redacted per-action approvals over tiny-screen typing, Google turned mobile into genuine agent mission control.',
+      paragraphs: [
+        '<strong>Why this launch matters for daily engineering velocity:</strong> Most real agent friction happens in the 90-second pauses between autonomous steps—a test suite awaiting command confirmation, a browser subagent hitting an auth wall, or a plan needing one quick review comment. Unifying cloud Remote Agents and local Remote Control workstations inside native Android and iOS apps removes that desk tether without compromising host biometrics or admin policy.',
+        '<strong>Explore the companion deep dive:</strong> read our 3-part technical series starting at <code>/series/antigravity-mobile/part-1-what-changed-antigravity-mobile.html</code> or test OS eligibility, WebRTC states, and approval flows in our interactive Studio [SIMULATED DEMO] at <code>/labs/gemini-antigravity-mobile-studio.html</code>.',
+      ],
+      sources: [
+        {
+          role: 'Official Google Antigravity Blog Announcement (December 21, 2026)',
+          label: 'Introducing Google Antigravity on Android and iOS',
+          author: 'The Antigravity Team',
+          date: 'December 21, 2026',
+          url: 'https://antigravity.google/blog/antigravity-mobile/',
+        },
+        {
+          role: 'Official Google Antigravity Mobile Overview Documentation',
+          label: 'Antigravity Mobile Overview — Supported Devices, OS Versions, Plans & Execution Modes',
+          author: 'Google Antigravity Docs',
+          date: 'December 21, 2026',
+          url: 'https://antigravity.google/docs/mobile/overview/',
+        },
+        {
+          role: 'Official Google Antigravity Mobile Workflows & Getting Started Docs',
+          label: 'Get Started & Mobile Workflows (Remote Agents, WebRTC Remote Control, Approvals & Plugins)',
+          author: 'Google Antigravity Docs',
+          date: 'December 21, 2026',
+          url: 'https://antigravity.google/docs/mobile/workflows/',
+        },
+      ],
+    },
+  },
   'pulse-semantic-governance-cel-policies-preview': {
     id: 'pulse-semantic-governance-cel-policies-preview',
     slug: 'gemini-cel-policies-semantic-governance-preview',

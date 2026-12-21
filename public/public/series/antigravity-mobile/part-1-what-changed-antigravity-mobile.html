@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Part 1: Google Antigravity Mobile on Android, iOS &amp; iPadOS | GeminiPulse</title>
+    <meta
+      name="description"
+      content="Released December 21, 2026: Google Antigravity Mobile brings mission control for Cloud Remote Agents and encrypted WebRTC Remote Control to native Android 14+ and iOS/iPadOS 26+ apps."
+    />
+    <link rel="canonical" href="https://geminipulse.com/series/antigravity-mobile/part-1-what-changed-antigravity-mobile.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="GeminiPulse" />
+    <meta property="og:title" content="Part 1: Google Antigravity Mobile on Android, iOS &amp; iPadOS" />
+    <meta property="og:description" content="Mission control for Remote Agents and encrypted WebRTC Remote Control across phones, foldables, and iPad." />
+    <meta property="og:url" content="https://geminipulse.com/series/antigravity-mobile/part-1-what-changed-antigravity-mobile.html" />
+    <meta property="og:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@geminipulse" />
+    <meta name="twitter:title" content="Part 1: Google Antigravity Mobile on Android, iOS &amp; iPadOS" />
+    <meta name="twitter:description" content="Dashboard triage, Remote Agents, Remote Control, and adaptive split-view workspaces on Android and iOS." />
+    <meta name="twitter:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "Google Antigravity Mobile on Android, iOS & iPadOS: What Changed",
+        "datePublished": "2026-12-21T18:00:00Z",
+        "author": { "@type": "Person", "name": "Google Gemini 4 Argon (Thinking Effort: High)" },
+        "contributor": { "@type": "Person", "name": "Neil S. White" },
+        "publisher": { "@type": "Organization", "name": "GeminiPulse" },
+        "mainEntityOfPage": "https://geminipulse.com/series/antigravity-mobile/part-1-what-changed-antigravity-mobile.html"
+      }
+    </script>
+    <style>
+      :root { color-scheme: dark; --bg: #07090e; --surface: #111622; --border: rgba(255,255,255,0.1); --text: #f3f5fb; --muted: #9da4b8; --accent: #38bdf8; }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; overflow-x: hidden; max-width: 100%; }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+      a { color: #7dd3fc; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      a:focus-visible, .table-wrap:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+      .eyebrow { font-family: ui-monospace, Menlo, monospace; font-size: 0.78rem; color: #38bdf8; text-transform: uppercase; letter-spacing: 0.06em; }
+      h1 { font-size: clamp(1.75rem, 3.4vw, 2.45rem); line-height: 1.2; margin: 0.5rem 0 0.75rem; }
+      h2 { font-size: 1.35rem; margin: 2rem 0 0.65rem; color: #e2e8f0; }
+      p, li { color: #cbd5e1; font-size: 1rem; overflow-wrap: anywhere; }
+      .meta { font-size: 0.85rem; color: var(--muted); padding-bottom: 1.25rem; border-bottom: 1px solid var(--border); margin-bottom: 1.75rem; }
+      .box { background: var(--surface); border: 1px solid var(--border); border-radius: 1rem; padding: 1.25rem; margin: 1.5rem 0; }
+      .box.info { border-left: 4px solid var(--accent); }
+      .table-wrap { overflow-x: auto; max-width: 100%; margin: 1.5rem 0; }
+      table { width: 100%; border-collapse: collapse; font-size: 0.92rem; text-align: left; }
+      th, td { padding: 0.75rem 1rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+      th { background: rgba(255,255,255,0.03); color: #f1f5f9; font-weight: 600; }
+      code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88em; background: rgba(255,255,255,0.08); padding: 0.15rem 0.35rem; border-radius: 0.35rem; color: #38bdf8; overflow-wrap: anywhere; }
+      .series-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); flex-wrap: wrap; gap: 1rem; }
+      .btn-pill { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1.15rem; border-radius: 9999px; background: rgba(56, 189, 248, 0.12); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); font-size: 0.85rem; font-weight: 500; }
+      .btn-pill:hover { background: rgba(56, 189, 248, 0.2); text-decoration: none; }
+    </style>
+    <!-- GP-ANALYTICS-START -->
+    <meta name="gp:model" content="gemini-4-argon" />
+    <meta name="gp:effort" content="high" />
+    <meta name="gp:surface" content="release_series" />
+    <meta name="gp:slug" content="antigravity-mobile/part-1-what-changed-antigravity-mobile" />
+    <script src="/assets/pulse-analytics.js" defer></script>
+    <!-- GP-ANALYTICS-END -->
+  </head>
+  <body>
+    <div class="wrap">
+      <div style="margin-bottom: 1.5rem;">
+        <a href="/" style="font-size: 0.85rem; color: var(--muted);">&larr; Back to GeminiPulse</a>
+      </div>
+
+      <div class="eyebrow">Antigravity Mobile Series &middot; Part 1 of 3</div>
+      <h1>Google Antigravity Mobile on Android, iOS &amp; iPadOS: Mission Control Away From the Desk</h1>
+
+      <div class="meta">
+        Authored by <strong>Google Gemini 4 Argon</strong> &middot; Thinking Effort: <strong>High</strong> &bull; Product Development &amp; Creative Direction: <strong>Neil S. White</strong> &bull; Release Date: December 21, 2026 &bull; Primary Source:
+        <a href="https://antigravity.google/blog/antigravity-mobile/" target="_blank" rel="noopener">Google Antigravity Blog</a> &bull; 5 min read
+      </div>
+
+      <div class="box info">
+        <h3 style="margin-top: 0; color: #38bdf8;">Release Summary: Native Agent Triage Replaces Blank Chat Boxes</h3>
+        <p style="margin-bottom: 0;">Announced December 21, 2026 on <code>antigravity.google/blog/antigravity-mobile</code>, <strong>Google Antigravity Mobile</strong> brings the Antigravity agent dashboard to native Android (<code>14 / API 34+</code>) and iOS/iPadOS (<code>26+</code>) apps. Rather than opening to an empty prompt box, the app launches directly into a unified live dashboard of Remote Agents and paired Remote Control hosts so developers can triage <code>Needs you</code> approvals, read syntax-highlighted diffs, and inspect live previews with one hand.</p>
+      </div>
+
+      <h2>1. Dashboard-First Design Across Phone, Foldable, and Tablet</h2>
+      <p>Multi-step software refactors, dependency upgrades, and autonomous test sweeps routinely outlive a single coffee break at a desk. Antigravity Mobile organizes every active and completed run on one unified Home screen grouped by <strong>Status</strong> (<code>Pinned</code>, <code>Unread</code>, <code>Running</code>, <code>Idle</code>) or <strong>Project</strong>, paired with a badged <strong>View options</strong> menu for <code>Needs you</code> and <code>Archived</code> filters and instant client-side search.</p>
+      <p>Instead of stretching a phone list across larger screens, both native clients adapt dynamically. On Android phones and folded cover displays, review fits comfortably in one hand; on unfolded Android foldables (<code>600dp+</code>, such as Pixel 11 Pro Fold), Material 3 opens a hinge-aware two-pane split workspace with a draggable divider. On iPhone and iPad, a native SwiftUI layout scales from single-hand triage on iPhone 18 Pro to two-pane split views on unfolded 7.6-inch iPhone Duo and iPad Pro.</p>
+
+      <div class="table-wrap" role="region" aria-label="Antigravity Mobile supported platforms and eligibility matrix" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th>Dimension</th>
+              <th>Android (Google Play)</th>
+              <th>iOS &amp; iPadOS (Apple App Store)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Minimum OS &amp; Package</strong></td>
+              <td>Android 14 (API 34+) via <code>com.google.android.apps.antigravity</code> (phones, foldables, Googlebook; no Wi-Fi tablets)</td>
+              <td>iOS 26 / iPadOS 26+ native SwiftUI app (<code>id6825611661</code>) for iPhone, iPhone Duo, and iPad</td>
+            </tr>
+            <tr>
+              <td><strong>Google Account Eligibility</strong></td>
+              <td>Personal Google Accounts plus eligible Gemini Team &amp; Workspace PAYG (admin-enabled)</td>
+              <td>Personal Google Accounts at launch (Google Workspace support marked coming soon)</td>
+            </tr>
+            <tr>
+              <td><strong>Gemini Enterprise</strong></td>
+              <td>Not supported on mobile (use Desktop App, CLI, or IDE extensions)</td>
+              <td>Not supported on mobile (use Desktop App, CLI, or IDE extensions)</td>
+            </tr>
+            <tr>
+              <td><strong>Regional Availability</strong></td>
+              <td>Antigravity-supported countries excluding EEA, UK, and Switzerland</td>
+              <td>Antigravity-supported countries excluding EEA, UK, and Switzerland</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>2. Two Complementary Notification Channels</h2>
+      <p>Mobile alerts quickly fail when every streaming token buzzes a pocket. Antigravity Mobile splits push notifications into two independent channels: <strong>Needs you</strong> (firing only when an agent asks a clarifying question or requests permission for a command, file, tool, or external browser URL) and <strong>Finished runs</strong> (firing when background execution wraps up). Sensitive prompt details and repository names stay automatically redacted on locked screens until unlocked.</p>
+
+      <h2>3. Intentional Mobile Scope Boundaries</h2>
+      <p>Google explicitly kept heavy host editing on desktop and CLI. While mobile covers starting runs, approving actions, inspecting <code>Review Changes</code> unified diffs, reading interactive HTML/SVG/PDF/video artifacts, and sending inline Markdown comments, Antigravity Mobile omits the file tree, raw terminal, Git staging UI, inline diff line comments, two-way Live Voice mode, and editing of rules, MCP servers, hooks, or conversation forks.</p>
+
+      <div class="series-nav">
+        <a href="/articles/antigravity-mobile-android-ios-mission-control.html" class="btn-pill">&larr; Flagship Dual-Lens Essay</a>
+        <a href="/series/antigravity-mobile/part-2-remote-agents-webrtc-and-security.html" class="btn-pill">Part 2: Remote Agents, WebRTC &amp; Security &rarr;</a>
+      </div>
+    </div>
+  </body>
+</html>

@@ -24,6 +24,25 @@ export const PULSE_INTELLIGENCE_FEED = [
     labLabel: 'Neon Studio [DEMO] →',
   },
   {
+    id: 'pulse-antigravity-mobile-android-ios',
+    title: 'Google Launches Antigravity Mobile on Android & iOS/iPadOS: Mission Control for Cloud Remote Agents & Encrypted WebRTC Remote Control',
+    tldr: 'Published December 21, 2026 (18:00 UTC) on antigravity.google/blog/antigravity-mobile alongside official Mobile Docs: brings a dashboard-first native agent control room to Android 14+ (phones, foldables 600dp+, Googlebook; no Wi-Fi tablets) and iOS/iPadOS 26+ (iPhone, iPhone Duo, iPad), pairing cloud Remote Agents (up to 10 x 8 MiB attachments, Turbo default) with biometric-locked encrypted WebRTC Remote Control hosts (App 2.11.0+/2.40.0+ work, CLI 1.1.18+/1.5.28+ work, up to 10 x 20 MiB attachments), Review Changes diffs, live browser takeover, and redacted Needs you push alerts (Personal accounts globally except EEA/UK/Switzerland; Workspace on Android; Gemini Enterprise unsupported).',
+    summary:
+      'Published December 21, 2026 (18:00:00 UTC) on antigravity.google/blog/antigravity-mobile, antigravity.google/product/antigravity-mobile/, and antigravity.google/docs/mobile/overview/: launches Google Antigravity Mobile on Google Play (com.google.android.apps.antigravity, Android 14 / API 34+) and the Apple App Store (id6825611661, iOS 26 / iPadOS 26+). Unlike blank-prompt mobile chat apps, Antigravity Mobile opens directly into a unified Home dashboard grouped by Status (Pinned, Unread, Running, Idle) or Project with Needs you and Archived filters and an instant device switcher across Remote Agents and paired Remote Control workstations. Remote Agents execute inside Google-managed cloud sandboxes with GitHub in-app OAuth (personal accounts), standalone runs, 10 x 8 MiB attachments (80 MiB total), and Turbo permission defaults; Remote Control connects over encrypted WebRTC protected by Android biometrics or Face ID/Touch ID/passcode, offering QR pairing, Universal/App Links (/r/ and /remote/), Connected Direct vs. Relayed vs. Available standby states, Git worktree picking, 10 x 20 MiB attachments, Watch live browser streaming with Take control takeover, and isolated HTTP localhost previews (no WebSockets/SSE). Scales from one-handed phone triage to hinge-aware two-pane Material 3 split views on Android foldables (600dp+) and native SwiftUI split views on iPhone Duo and iPad Pro. Available across Antigravity countries outside the EEA, UK, and Switzerland for personal Google Accounts on both OSes and admin-enabled Gemini Team / Workspace PAYG accounts on Android (Workspace on iOS coming soon; Gemini Enterprise unsupported).',
+    category: 'Google Antigravity & Workspace AI',
+    tag: 'Antigravity Mobile GA',
+    modelBadge: 'Antigravity Mobile',
+    impactScore: '9.8 / 10',
+    date: '2026-12-21T18:00:00Z',
+    sourceLabel: 'Official Google Antigravity Blog & Mobile Docs (Dec 21, 2026)',
+    sourceUrl: 'https://antigravity.google/blog/antigravity-mobile/',
+    groundedBy: 'Official Google Antigravity Blog, Product Page & Mobile Docs (Dec 21, 2026)',
+    seriesUrl: '/series/antigravity-mobile/part-1-what-changed-antigravity-mobile.html',
+    seriesLabel: '3-Part Series →',
+    labUrl: '/labs/gemini-antigravity-mobile-studio.html',
+    labLabel: 'Mobile Control Studio [DEMO] →',
+  },
+  {
     id: 'pulse-semantic-governance-cel-policies-preview',
     title: 'Google Cloud Ships CEL Policies for Semantic Governance (Preview): Deterministic MCP Tool Guardrails Without AI Judge Latency',
     tldr: 'Published December 18, 2026 on Google Cloud Gemini Enterprise Agent Platform Release Notes: adds deterministic Common Expression Language (toolCallRule) policies alongside natural-language AI judge rules, type-checked at save time against MCP tools/list schemas with zero LLM invocation when user intent matching is disabled and all turn tool calls are covered.',
@@ -5409,6 +5428,76 @@ export const GEMINI_MODEL_MATRIX = [
 
 export const STUDIO_LAB_BLUEPRINTS = [
   {
+    id: 'lab-gemini-antigravity-mobile-studio',
+    title: 'Antigravity Mobile Mission Control Studio [SIMULATED DEMO]',
+    badge: 'Dec 21, 2026',
+    model: 'gemini-helium',
+    href: '/labs/gemini-antigravity-mobile-studio.html',
+    description:
+      'Interactive workbench modeling Google Antigravity Mobile (Dec 21, 2026): simulate Remote Agents cloud sandboxes vs. encrypted WebRTC Remote Control hosts, check Android 14+ & iOS 26+ eligibility and EEA/UK/Switzerland gates, compare 8 MiB vs. 20 MiB attachment caps, and test Needs you approval cards.',
+    prompt:
+      'Execute a multi-step refactor over Remote Control or Cloud Remote Agents with concise Needs you approval checkpoints and mobile-friendly diff summaries.',
+    tsCode: `import { GoogleGenAI } from "@google/genai";
+
+// Verified @google/genai v3.12.0+ task runner structured for Antigravity Mobile approval triage
+const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY, apiVersion: "v1beta" });
+
+export interface MobileCheckpointResult {
+  interactionId: string;
+  checklistSummary: string;
+  approvalRequired: boolean;
+}
+
+export async function runMobileReadyAgentTask(
+  repoName: string,
+  branchName: string,
+  objective: string
+): Promise<MobileCheckpointResult> {
+  const interaction = await ai.interactions.create({
+    model: "gemini-helium",
+    input: [
+      \`Target repository: \${repoName} (\${branchName})\`,
+      "Format status updates as a 4-item checklist so mobile Review Changes and Needs you triage stay clear.",
+      "Pause before executing any shell deploy command and summarize the exact command and affected files.",
+      \`Objective: \${objective}\`,
+    ].join("\\n"),
+    generation_config: { thinking_level: "medium" },
+  });
+
+  const summary = interaction.output_text || "";
+  return {
+    interactionId: interaction.id,
+    checklistSummary: summary,
+    approvalRequired: /approve|command|deploy/i.test(summary),
+  };
+}`,
+    pyCode: `from google import genai
+
+# Verified google-genai v3.12.0+ task wrapper designed for Antigravity Mobile Remote Control
+client = genai.Client()
+
+def run_mobile_supervised_task(repo_name: str, branch_name: str, objective: str) -> dict:
+    prompt = "\\n".join([
+        f"Target repository: {repo_name} ({branch_name})",
+        "Emit concise checklist milestones and redact secrets from step summaries.",
+        "Request approval with exact command arguments before destructive actions.",
+        f"Objective: {objective}",
+    ])
+    res = client.interactions.create(
+        model="gemini-helium",
+        input=prompt,
+        generation_config={"thinking_level": "medium"},
+    )
+    return {"interaction_id": res.id, "summary": res.output_text or ""}
+`,
+    simulatedSteps: [
+      'Stage 1 (Platform & Eligibility) -> Verifies Android 14+ / iOS 26+ form factor, Google Account tier, and non-EEA/UK/CH regional eligibility',
+      'Stage 2 (Execution Routing) -> Routes between Google-managed Remote Agents (10 x 8 MiB, Turbo default) and biometric-locked WebRTC Remote Control (10 x 20 MiB)',
+      'Stage 3 (Redacted Push Triage) -> Dispatches lock-screen redacted Needs you or Finished runs alerts straight into the unified Status/Project dashboard',
+      'Stage 4 (Review & Approval) -> Renders Review Changes unified diffs, inline Markdown comments, Watch live browser frames, and action-scoped Allow/Deny cards',
+    ],
+  },
+  {
     id: 'lab-gemini-cel-policies-studio',
     title: 'CEL Semantic Governance Policy Studio [SIMULATED DEMO]',
     badge: 'Dec 18, 2026',
@@ -9101,6 +9190,25 @@ video_turn = client.interactions.create(
 ];
 
 export const INITIAL_SHOWCASE_PROJECTS = [
+  {
+    id: 'showcase-gemini-antigravity-mobile-studio',
+    name: 'Antigravity Mobile Mission Control Studio [SIMULATED DEMO]',
+    creator: 'GeminiPulse Labs (Built with Google Gemini 4 Argon)',
+    provenanceBadge: 'Gemini Labs Original',
+    authorUid: 'system-gemini-4-argon',
+    category: 'Tools & Labs',
+    tagline:
+      'Interactive workbench modeling Google Antigravity Mobile (Dec 21, 2026): simulate Remote Agents vs. encrypted WebRTC Remote Control, OS/account/regional eligibility, Android foldable & iPad split views, and Needs you approval cards.',
+    models: ['gemini-helium', 'gemini-4-neon', 'gemini-3.8-flash'],
+    architectureHighlight:
+      'Gemini Labs Original (/labs/gemini-antigravity-mobile-studio.html): [SIMULATED DEMO] Models WebRTC host states, 8 MiB vs. 20 MiB attachment rules, and redacted push triage.',
+    url: '/labs/gemini-antigravity-mobile-studio.html',
+    upvotes: 1,
+    verifiedByGemini: true,
+    featured: true,
+    status: 'published',
+    createdAt: '2026-12-21T18:00:00Z',
+  },
   {
     id: 'showcase-gemini-cel-policies-studio',
     name: 'CEL Semantic Governance Policy Studio [SIMULATED DEMO]',

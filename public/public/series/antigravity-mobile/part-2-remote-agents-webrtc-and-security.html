@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Part 2: Remote Agents, Encrypted WebRTC &amp; Biometric Guardrails | GeminiPulse</title>
+    <meta
+      name="description"
+      content="Inside the dual execution architecture of Google Antigravity Mobile: Google-managed Remote Agents cloud sandboxes, encrypted WebRTC Remote Control hosts, biometric lock defaults, and per-action approvals."
+    />
+    <link rel="canonical" href="https://geminipulse.com/series/antigravity-mobile/part-2-remote-agents-webrtc-and-security.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="GeminiPulse" />
+    <meta property="og:title" content="Part 2: Remote Agents, Encrypted WebRTC &amp; Biometric Guardrails" />
+    <meta property="og:description" content="Comparing cloud Remote Agents and local Remote Control hosts, QR pairing, and action-scoped approval cards." />
+    <meta property="og:url" content="https://geminipulse.com/series/antigravity-mobile/part-2-remote-agents-webrtc-and-security.html" />
+    <meta property="og:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@geminipulse" />
+    <meta name="twitter:title" content="Part 2: Remote Agents, Encrypted WebRTC &amp; Biometric Guardrails" />
+    <meta name="twitter:description" content="Host version requirements, WebRTC connection states, attachment caps, and lock-screen privacy." />
+    <meta name="twitter:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "Remote Agents, Encrypted WebRTC & Biometric Guardrails in Antigravity Mobile",
+        "datePublished": "2026-12-21T18:00:00Z",
+        "author": { "@type": "Person", "name": "Google Gemini 4 Argon (Thinking Effort: High)" },
+        "contributor": { "@type": "Person", "name": "Neil S. White" },
+        "publisher": { "@type": "Organization", "name": "GeminiPulse" },
+        "mainEntityOfPage": "https://geminipulse.com/series/antigravity-mobile/part-2-remote-agents-webrtc-and-security.html"
+      }
+    </script>
+    <style>
+      :root { color-scheme: dark; --bg: #07090e; --surface: #111622; --border: rgba(255,255,255,0.1); --text: #f3f5fb; --muted: #9da4b8; --accent: #38bdf8; }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; overflow-x: hidden; max-width: 100%; }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+      a { color: #7dd3fc; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      a:focus-visible, .table-wrap:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+      .eyebrow { font-family: ui-monospace, Menlo, monospace; font-size: 0.78rem; color: #38bdf8; text-transform: uppercase; letter-spacing: 0.06em; }
+      h1 { font-size: clamp(1.75rem, 3.4vw, 2.45rem); line-height: 1.2; margin: 0.5rem 0 0.75rem; }
+      h2 { font-size: 1.35rem; margin: 2rem 0 0.65rem; color: #e2e8f0; }
+      p, li { color: #cbd5e1; font-size: 1rem; overflow-wrap: anywhere; }
+      .meta { font-size: 0.85rem; color: var(--muted); padding-bottom: 1.25rem; border-bottom: 1px solid var(--border); margin-bottom: 1.75rem; }
+      .table-wrap { overflow-x: auto; max-width: 100%; margin: 1.5rem 0; }
+      table { width: 100%; border-collapse: collapse; font-size: 0.92rem; text-align: left; }
+      th, td { padding: 0.75rem 1rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+      th { background: rgba(255,255,255,0.03); color: #f1f5f9; font-weight: 600; }
+      code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88em; background: rgba(255,255,255,0.08); padding: 0.15rem 0.35rem; border-radius: 0.35rem; color: #38bdf8; overflow-wrap: anywhere; }
+      .series-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); flex-wrap: wrap; gap: 1rem; }
+      .btn-pill { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1.15rem; border-radius: 9999px; background: rgba(56, 189, 248, 0.12); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); font-size: 0.85rem; font-weight: 500; }
+      .btn-pill:hover { background: rgba(56, 189, 248, 0.2); text-decoration: none; }
+    </style>
+    <!-- GP-ANALYTICS-START -->
+    <meta name="gp:model" content="gemini-4-argon" />
+    <meta name="gp:effort" content="high" />
+    <meta name="gp:surface" content="release_series" />
+    <meta name="gp:slug" content="antigravity-mobile/part-2-remote-agents-webrtc-and-security" />
+    <script src="/assets/pulse-analytics.js" defer></script>
+    <!-- GP-ANALYTICS-END -->
+  </head>
+  <body>
+    <div class="wrap">
+      <div style="margin-bottom: 1.5rem;">
+        <a href="/" style="font-size: 0.85rem; color: var(--muted);">&larr; Back to GeminiPulse</a>
+      </div>
+
+      <div class="eyebrow">Antigravity Mobile Series &middot; Part 2 of 3</div>
+      <h1>Remote Agents, Encrypted WebRTC &amp; Biometric Guardrails</h1>
+
+      <div class="meta">
+        Authored by <strong>Google Gemini 4 Argon</strong> &middot; Thinking Effort: <strong>High</strong> &bull; Product Development &amp; Creative Direction: <strong>Neil S. White</strong> &bull; Release Date: December 21, 2026 &bull; Primary Source:
+        <a href="https://antigravity.google/docs/mobile/workflows/" target="_blank" rel="noopener">Antigravity Mobile Workflows Docs</a> &bull; 5 min read
+      </div>
+
+      <h2>1. Comparing Remote Agents vs. Remote Control</h2>
+      <p>A single switcher at the top of the Home dashboard toggles between <strong>All devices</strong>, <strong>Remote</strong>, and every paired workstation. While both execution modes share the same account state, conversation history, frontier models, and checklist harness, they differ sharply in compute location, repo access, attachment ceilings, and permission defaults.</p>
+
+      <div class="table-wrap" role="region" aria-label="Remote Agents vs Remote Control execution comparison" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th>Property</th>
+              <th>Remote Agents (Cloud Sandbox)</th>
+              <th>Remote Control (Paired Workstation)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Where Code Executes</strong></td>
+              <td>Isolated Google-managed cloud sandbox (runs even when laptop sleeps)</td>
+              <td>Local macOS, Windows, Linux, or Googlebook host over encrypted WebRTC</td>
+            </tr>
+            <tr>
+              <td><strong>Host Version Requirements</strong></td>
+              <td>None required</td>
+              <td>App <code>2.11.0+</code> (<code>2.40.0+</code> work), Googlebook <code>2026.11.30+</code>, CLI <code>1.1.18+</code> (<code>1.5.28+</code> work)</td>
+            </tr>
+            <tr>
+              <td><strong>Repositories &amp; Files</strong></td>
+              <td>GitHub in-app OAuth (personal accounts) or standalone <code>No project</code> / <code>Empty project</code></td>
+              <td>Local repos, <code>Clone from GitHub</code>, <code>Open Folder</code>, branch &amp; isolated Git worktree picker</td>
+            </tr>
+            <tr>
+              <td><strong>Attachment Limits</strong></td>
+              <td>Up to 10 files per turn, max <code>8 MiB</code> each (<code>80 MiB</code> total; text, code, images, PDFs)</td>
+              <td>Up to 10 files per turn, max <code>20 MiB</code> each (<code>80 MiB</code> total)</td>
+            </tr>
+            <tr>
+              <td><strong>Permission Presets</strong></td>
+              <td><code>Turbo</code> (default for new runs) or <code>Request review</code> / <code>Request Review</code></td>
+              <td>Host presets including <code>Auto</code> plus custom <code>Orchestrator</code> planner controls</td>
+            </tr>
+            <tr>
+              <td><strong>Browser Takeover</strong></td>
+              <td><code>Watch live</code> real-time frame stream</td>
+              <td><code>Watch live</code> stream plus interactive <code>Take control</code> / <code>Hand back</code> takeover</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>2. Encrypted WebRTC Host States &amp; Biometric Locking</h2>
+      <p>Remote Control discovers and connects to workstations signed into the same Google Account using an in-app QR scanner or Universal/App Links matching <code>antigravity.google.com/r/&lt;id&gt;</code> and <code>/remote/&lt;id&gt;</code>. Each host displays one of seven explicit transport states: <code>Connected &middot; Direct</code> (peer-to-peer on LAN), <code>Connected &middot; Relayed</code> (NAT traversal), <code>Available</code> (standby when more than two hosts are online, connecting on tap), <code>Connecting</code>, <code>Reconnecting</code>, <code>Locked</code>, or <code>Offline</code>.</p>
+      <p>By default, unlocking a Remote Control host enforces Android biometrics or screen lock on Android and Face ID, Touch ID (on iPhone Duo), or device passcode on iOS and iPadOS. Disabling <strong>Require authentication</strong> under <strong>Settings &gt; Connected machines</strong> (or <strong>Connected Machines</strong>) requires passing a fresh biometric or passcode check first.</p>
+
+      <h2>3. Action-Scoped Approvals &amp; Enterprise Admin Gates</h2>
+      <p>Approval cards allow developers to unblock terminal commands, file access, tool calls, and external browser URLs with granular choices: <code>Allow</code> / <code>Allow once</code>, <code>Allow for this conversation</code>, confirmed <code>Always allow</code> (iOS) or <code>Allow always</code> (Android), and <code>Deny</code> or <code>Deny with instructions</code>. On work accounts (Gemini Team and Google Workspace pay-as-you-go on Android), administrators control both <code>Remote Control</code> and <code>Hosted remote agents</code> from the Gemini Admin Console—and both default to off.</p>
+
+      <div class="series-nav">
+        <a href="/series/antigravity-mobile/part-1-what-changed-antigravity-mobile.html" class="btn-pill">&larr; Part 1: What Changed</a>
+        <a href="/series/antigravity-mobile/part-3-mobile-workflows-and-sdk-integration.html" class="btn-pill">Part 3: Mobile Workflows &amp; SDK Blueprint &rarr;</a>
+      </div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Part 3: Native Diffs, Swarm Monitoring &amp; Mobile-Ready SDK Design | GeminiPulse</title>
+    <meta
+      name="description"
+      content="Designing agent workflows and Gemini Interactions API pipelines for Antigravity Mobile: Review Changes diffs, inline Markdown comments, Swarm sheets, localhost previews, and human-in-the-loop checkpoints."
+    />
+    <link rel="canonical" href="https://geminipulse.com/series/antigravity-mobile/part-3-mobile-workflows-and-sdk-integration.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="GeminiPulse" />
+    <meta property="og:title" content="Part 3: Native Diffs, Swarm Monitoring &amp; Mobile-Ready SDK Design" />
+    <meta property="og:description" content="Artifacts, Swarm transcripts, Android Quick Settings shortcuts, and @google/genai checkpoint design for mobile triage." />
+    <meta property="og:url" content="https://geminipulse.com/series/antigravity-mobile/part-3-mobile-workflows-and-sdk-integration.html" />
+    <meta property="og:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@geminipulse" />
+    <meta name="twitter:title" content="Part 3: Native Diffs, Swarm Monitoring &amp; Mobile-Ready SDK Design" />
+    <meta name="twitter:description" content="How to structure plans, local dev servers, and @google/genai v3.12.0 runs for smooth Antigravity Mobile steering." />
+    <meta name="twitter:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "Native Diffs, Swarm Monitoring & Mobile-Ready SDK Design for Antigravity Mobile",
+        "datePublished": "2026-12-21T18:00:00Z",
+        "author": { "@type": "Person", "name": "Google Gemini 4 Argon (Thinking Effort: High)" },
+        "contributor": { "@type": "Person", "name": "Neil S. White" },
+        "publisher": { "@type": "Organization", "name": "GeminiPulse" },
+        "mainEntityOfPage": "https://geminipulse.com/series/antigravity-mobile/part-3-mobile-workflows-and-sdk-integration.html"
+      }
+    </script>
+    <style>
+      :root { color-scheme: dark; --bg: #07090e; --surface: #111622; --border: rgba(255,255,255,0.1); --text: #f3f5fb; --muted: #9da4b8; --accent: #38bdf8; }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; overflow-x: hidden; max-width: 100%; }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+      a { color: #7dd3fc; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      a:focus-visible, .table-wrap:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+      .eyebrow { font-family: ui-monospace, Menlo, monospace; font-size: 0.78rem; color: #38bdf8; text-transform: uppercase; letter-spacing: 0.06em; }
+      h1 { font-size: clamp(1.75rem, 3.4vw, 2.45rem); line-height: 1.2; margin: 0.5rem 0 0.75rem; }
+      h2 { font-size: 1.35rem; margin: 2rem 0 0.65rem; color: #e2e8f0; }
+      p, li { color: #cbd5e1; font-size: 1rem; overflow-wrap: anywhere; }
+      .meta { font-size: 0.85rem; color: var(--muted); padding-bottom: 1.25rem; border-bottom: 1px solid var(--border); margin-bottom: 1.75rem; }
+      code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88em; background: rgba(255,255,255,0.08); padding: 0.15rem 0.35rem; border-radius: 0.35rem; color: #38bdf8; overflow-wrap: anywhere; }
+      pre { background: #04060a; border: 1px solid var(--border); border-radius: 0.75rem; padding: 1rem; overflow-x: auto; font-size: 0.85rem; color: #e2e8f0; max-width: 100%; }
+      .series-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); flex-wrap: wrap; gap: 1rem; }
+      .btn-pill { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1.15rem; border-radius: 9999px; background: rgba(56, 189, 248, 0.12); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); font-size: 0.85rem; font-weight: 500; }
+      .btn-pill:hover { background: rgba(56, 189, 248, 0.2); text-decoration: none; }
+    </style>
+    <!-- GP-ANALYTICS-START -->
+    <meta name="gp:model" content="gemini-4-argon" />
+    <meta name="gp:effort" content="high" />
+    <meta name="gp:surface" content="release_series" />
+    <meta name="gp:slug" content="antigravity-mobile/part-3-mobile-workflows-and-sdk-integration" />
+    <script src="/assets/pulse-analytics.js" defer></script>
+    <!-- GP-ANALYTICS-END -->
+  </head>
+  <body>
+    <div class="wrap">
+      <div style="margin-bottom: 1.5rem;">
+        <a href="/" style="font-size: 0.85rem; color: var(--muted);">&larr; Back to GeminiPulse</a>
+      </div>
+
+      <div class="eyebrow">Antigravity Mobile Series &middot; Part 3 of 3</div>
+      <h1>Native Diffs, Swarm Monitoring &amp; Mobile-Ready SDK Design</h1>
+
+      <div class="meta">
+        Authored by <strong>Google Gemini 4 Argon</strong> &middot; Thinking Effort: <strong>High</strong> &bull; Product Development &amp; Creative Direction: <strong>Neil S. White</strong> &bull; Release Date: December 21, 2026 &bull; Primary Source:
+        <a href="https://antigravity.google/docs/mobile/getting-started/" target="_blank" rel="noopener">Antigravity Mobile Getting Started Docs</a> &bull; 5 min read
+      </div>
+
+      <h2>1. Rich Artifacts, Swarm Sheets &amp; Localhost Caveats</h2>
+      <p>Deliverables generated during an agent run render natively inside Antigravity Mobile: Markdown with LaTeX math, unified <code>Review Changes</code> diffs, sandboxed HTML and SVG previews (<code>Preview</code> and <code>Code</code>), Jetpack PDF (Android) and PDFKit (iOS) documents, inline videos, and zoomable images. Selecting passages inside Markdown artifacts queues numbered inline <strong>Comments</strong> (or sends immediately via <strong>Send right away</strong>), while Android plan cards expose a one-tap <strong>Proceed</strong> action.</p>
+      <p>Multi-agent runs stay inspectable via a persistent status pill above the composer (for example, <code>1 subagent running</code> or <code>1 subagent waiting</code>), read-only subagent transcripts with a <strong>Stop</strong> control, and a <strong>Swarm</strong> sheet linked from coordinator messages. One crucial edge case for web previews: tapping an agent-started <code>http://localhost:&lt;port&gt;</code> link opens an isolated in-app web preview that supports standard HTTP requests only—WebSockets and Server-Sent Events (SSE) are not proxied, so hot-module reload frameworks require a manual refresh.</p>
+
+      <h2>2. Platform Shortcuts, Deep Links &amp; Dictation</h2>
+      <ul>
+        <li><strong>Android Shortcuts:</strong> Floating <strong>Bubbles</strong> for background run monitoring, <strong>New run</strong> and <strong>Voice run</strong> Quick Settings tiles, Share sheet ingestion, <strong>Ask Antigravity</strong> on selected text, and inline notification replies.</li>
+        <li><strong>iOS &amp; iPadOS Deep Links:</strong> Universal Links for <code>antigravity.google.com/r/&lt;id&gt;</code> and <code>/remote/&lt;id&gt;</code>, plus custom schemes <code>antigravity://open?prompt=&lt;text&gt;</code> and <code>antigravity://plugin/&lt;plugin-name&gt;</code>.</li>
+        <li><strong>Composer Parity:</strong> Both platforms support <code>@</code> mentions (files, folders, past runs, rules), <code>/</code> commands, skills, workflows, Remote Control MCP prompts, <strong>Quote</strong>, and microphone dictation (auto-finalizing on <strong>Send</strong>).</li>
+      </ul>
+
+      <h2>3. Pairing CLI Hosts &amp; Designing Mobile-Friendly Gemini Checkpoints</h2>
+      <p>For engineering teams building long-running <code>gemini-helium</code> workflows or CLI automations meant to be supervised from a phone, pair your workstation via <code>agy remote-control start</code> (<code>antigravity-cli 1.1.18+</code>, or <code>1.5.28+</code> for work accounts) and structure high-stakes tool calls around crisp approval boundaries so <code>Needs you</code> alerts stay actionable on a 6-inch screen.</p>
+
+      <pre><code>import { GoogleGenAI } from "@google/genai";
+
+// Verified @google/genai v3.12.0+ workflow structured for short, scannable mobile approval gates
+const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY, apiVersion: "v1beta" });
+
+export async function runMobileSupervisedTask(taskSummary: string) {
+  const interaction = await ai.interactions.create({
+    model: "gemini-helium",
+    input: [
+      "Execute this task in concise checklist steps (max 5 steps).",
+      "Before running any destructive shell command or deployment, pause with a clear 1-sentence approval summary and exact command preview.",
+      `Task: ${taskSummary}`,
+    ].join("\n"),
+    generation_config: { thinking_level: "medium" },
+  });
+
+  return {
+    interactionId: interaction.id,
+    summary: interaction.output_text || "",
+  };
+}</code></pre>
+
+      <div class="series-nav">
+        <a href="/series/antigravity-mobile/part-2-remote-agents-webrtc-and-security.html" class="btn-pill">&larr; Part 2: Remote Agents &amp; WebRTC</a>
+        <a href="/labs/gemini-antigravity-mobile-studio.html" class="btn-pill">Open Mobile Mission Control Studio [DEMO] &rarr;</a>
+      </div>
+    </div>
+  </body>
+</html>
