@@ -28,6 +28,14 @@
   </entry>
 
   <entry>
+    <title>Generative UI Should Not Re-Read a 5,500-Token Component Catalog on Every Turn. Google Launches Decision Models for A2UI (a2ui-agent-experimental + gemini-decision-2): 12x Fewer Input Tokens &amp; 317 ms Parallel UI Decisions. (Flagship Gemini Essay)</title>
+    <link href="https://geminipulse.com/articles/a2ui-decision-models-experimental.html" />
+    <id>https://geminipulse.com/articles/a2ui-decision-models-experimental.html</id>
+    <updated>2026-12-21T18:30:00.000Z</updated>
+    <summary>On December 21, 2026, Google Developers published a2ui-agent-experimental for the Python A2UI Agent SDK, separating deterministic UI layout and validation choices from LLM prose generation.</summary>
+  </entry>
+
+  <entry>
     <title>High-Volume Agent Swarms Fail When Reasoning Models Over-Emit Tokens and Stall on Short Clips. Google Launches Gemini Helium ( gemini-helium ) GA: Over 40% Fewer Output Tokens, Five Thinking Levels, Automatic Video Routing &amp; 55 on AA Index v5.1. (Flagship Gemini Essay)</title>
     <link href="https://geminipulse.com/articles/gemini-helium-ga-speed-thinking-levels.html" />
     <id>https://geminipulse.com/articles/gemini-helium-ga-speed-thinking-levels.html</id>
@@ -65,14 +73,6 @@
     <id>https://geminipulse.com/articles/gemini-helium-robotics-antigravity.html</id>
     <updated>2026-12-18T16:15:00.000Z</updated>
     <summary>Published December 18, 2026 on Google Developers Blog: pairs Gemini Helium with four Apache 2.0 Antigravity plugins (Robotics Planning &amp; Control, Robotics Simulation with MuJoCo Studio, Robotics Hardware Design + CAD, and Human-Robot Interaction) across SO-101, I2RT YAM, Franka Research 3 Duo, and XLeRobot—finishing interactive control up to 55% faster with 58% fewer tokens, cutting ChArUco reprojection error 51% and SysID tracking error 24%, and hitting 100% (up from 71%) on 21-task hardware benchmarks with 76% fewer output tokens.</summary>
-  </entry>
-
-  <entry>
-    <title>Google Releases Antigravity CLI v1.6.1: Agent Plugins 1.1.0 Hooks, Media-Only Prompts, Default Multimodal read_file &amp; Keychain/MCP Security. (Flagship Gemini Essay)</title>
-    <link href="https://geminipulse.com/articles/antigravity-cli-v1-6-1.html" />
-    <id>https://geminipulse.com/articles/antigravity-cli-v1-6-1.html</id>
-    <updated>2026-12-18T21:59:11.000Z</updated>
-    <summary>Released December 18, 2026 (21:59 UTC) on GitHub: adds Agent Plugins 1.1.0 portable hooks.json, media-only prompts, read_file omitting : prefixes with default Office/ODF/PDF/AV multimodal slicing, OSC 9;4 tmux progress &amp; OSC 7501 state titles, immediate offline Agent View, /upgrade &amp; PLAN in /usage, macOS Keychain errSecDuplicateItem retry, --hub img-src CSP, and 25+ security/reliability fixes.</summary>
   </entry>
 
   <entry>

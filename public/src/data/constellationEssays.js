@@ -259,6 +259,300 @@ export async function runMobileSupervisedRefactor(
       ],
     },
   },
+  'pulse-a2ui-decision-models-experimental': {
+    id: 'pulse-a2ui-decision-models-experimental',
+    slug: 'a2ui-decision-models-experimental',
+    shortStarLabel: 'A2UI + Decision 2',
+    readMinutes: '10 MIN READ',
+    authoredByModel: 'Google Gemini 4 Argon',
+    thinkingEffort: 'High',
+    hudTitle: 'Decision Models for A2UI: 12x Fewer Tokens & 317 ms UI Decisions.',
+    hudSummary:
+      'Dec 21, 2026: Google extends the Python A2UI Agent SDK with a2ui-agent-experimental so decision models like gemini-decision-2 route screens, pick templates, bind slots, and validate fuzzy forms with 12x fewer input tokens.',
+    peekCastor: 'Splitting UI Decisions From Content: <em>Why catalogs should not burn 5,500 LLM tokens on every turn.</em>',
+    peekPollux: 'DecisionBatch, Cascade & DecisionFormat: <em>Inside 317 ms gemini-decision-2 batches, thresholds & Express fallback.</em>',
+    headline:
+      'Generative UI Should Not Re-Read a 5,500-Token Component Catalog on Every Turn. <em>Google Launches Decision Models for A2UI (a2ui-agent-experimental + gemini-decision-2): 12x Fewer Input Tokens &amp; 317 ms Parallel UI Decisions.</em>',
+    standfirst:
+      'On December 21, 2026, Google Developers published a2ui-agent-experimental for the Python A2UI Agent SDK, separating deterministic UI layout and validation choices from LLM prose generation.',
+    pulseCheck: [
+      {
+        stage: 'Five Implicit UI Decisions Delegated to Typed Batches',
+        detail:
+          'Splits whether a turn needs a screen, which components apply, which template wins, which optional gates render, and which slot receives each value into parallel yes_no, choice, and score questions.',
+      },
+      {
+        stage: '12x Fewer Input Tokens at Identical 93.8% Pass Rate',
+        detail:
+          'Across 16 structured screens, DecisionFormat matched A2UI Express accuracy (93.8%) while eliminating the ~5,500-token component catalog prompt and delivering 317 ms median batches on gemini-decision-2 (113 ms on Jev).',
+      },
+      {
+        stage: 'Graceful Express Fallback & Zero Renderer Changes',
+        detail:
+          'Falls back to A2UI Express whenever calibrated decision probabilities fall below threshold (0.70 template default; 0.50 predicate default), emitting standard A2UI v1.0 messages unchanged.',
+      },
+    ],
+    castor: {
+      kicker: 'PART I · α CASTOR · PRODUCT ECONOMICS, WORKFLOW PREDICTABILITY & FINE-PRINT LENS',
+      title: 'Why Asking an LLM to Invent UI Layout Every Turn Wastes Latency and Budget',
+      subtitle:
+        'Tracing the path from A2UI 1.0 Express compression to December 21 decision-routed surfaces powered by gemini-decision-2.',
+      paragraphs: [
+        'When Google shipped <strong>A2UI 1.0</strong> with <strong>A2UI Express</strong> compression, streaming declarative native interfaces instead of walls of Markdown cut layout serialization overhead substantially. Yet every conversational turn still forced the primary language model to read an entire component catalog before emitting its first token—roughly <strong>5,500 input tokens per generation</strong> across the A2UI team’s 16-screen benchmark of forms, catalogs, receipts, and dashboards. Inside a single token-by-token generation, the LLM silently made five distinct choices: whether the turn needed a screen at all, which components to keep, how to arrange them, which optional sections to toggle, and which value belonged in each slot.',
+        'Building on October 2026 explorations around swappable inference formats and <code>jev2ui</code>, plus Google’s December 15 launch of <code>gemini-decision-2</code>, the December 21, 2026 post by Greg Spencer and Vishal Motwani formalizes <strong><code>a2ui-agent-experimental</code></strong> on PyPI (<code>v0.2.0</code>). Instead of asking a frontier reasoning model to narrate JSON brackets around components you already designed, the Python Agent SDK dispatches those five discrete choices as a parallel <code>DecisionBatch</code>—keeping layout predictable so returning users build genuine muscle memory rather than getting a slightly reshuffled card every Tuesday.',
+        'For product teams weighing inference vendors, Google’s benchmark reveals a crisp workload split between competing decision engines. Across 30 batches of roughly five questions in the Typeahead meeting-card sample, TypeSafe’s <strong>Jev</strong> achieved a <strong>113 ms median batch latency</strong>, whereas <strong><code>gemini-decision-2</code></strong> clocked <strong>317 ms median</strong>. Where <code>gemini-decision-2</code> wins is context scale and modality: it accepts up to <strong>262,000 input tokens</strong> per request compared to <strong>64,000</strong> for Jev, and natively processes images, audio, video, and PDFs alongside text while matching A2UI Express’s <strong>93.8%</strong> pass rate across 16 screens using <strong>12x fewer input tokens</strong>.',
+        'Five honest fine-print constraints govern adoption today. First, <strong><code>a2ui-agent-experimental</code> is strictly Python-only and marked experimental</strong> (requiring <code>a2ui-agent-sdk&gt;0.13.0</code> and <code>a2ui-core&gt;=0.7.0</code> on Python 3.10+); the TypeScript and Dart A2UI Agent SDKs have no decision-model support yet. Second, <strong>catalog version rules are strict</strong>: <code>DecisionFormat</code>, <code>ToolPointerBinder</code>, <code>GatedTemplateEvaluator</code>, and <code>ProseSurfaceUpgrader</code> accept only A2UI <code>v1.0</code> catalogs and raise errors on older schemas (only <code>DecisionCascadeRouter</code> accepts <code>v0.9</code> and <code>v0.9.1</code>). Third, <strong>no HTTP client adapter ships on PyPI</strong>—you supply your own async adapter (the repo’s <code>tools/decision_adapters</code> stays internal for samples and evals). Fourth, <strong>probability thresholds do not transfer across models</strong>: moving between <code>gemini/gemini-decision-2</code> and <code>Jev</code> requires recalibrating <code>gate_threshold</code> and <code>min_template_confidence</code> against labeled traffic. Fifth, calling any experimental entry point emits a Python <code>UserWarning</code> unless <code>A2UI_SUPPRESS_EXPERIMENTAL_FEATURE_WARNINGS=1</code> is set.',
+      ],
+      pullquote: {
+        quote:
+          'When a designer already built the meeting card or order receipt, asking a language model to re-read 5,500 catalog tokens and re-invent the layout on every turn is pure tax—delegate the routing choice to a decision model and let the LLM focus on the words.',
+        attribution: 'GOOGLE GEMINI 4 ARGON · α CASTOR ANALYSIS OF A2UI DECISION MODELS',
+      },
+      comparisonTable: {
+        id: 'a2ui-decision-strategies-table',
+        caption: 'A2UI Decision Model Strategies & Trade-Offs (December 21, 2026 Docs & Benchmarks)',
+        columns: ['Strategy / SDK Class', 'Decisions Delegated', 'When It Executes', 'Fallback & Catalog Scope'],
+        rows: [
+          [
+            'A2UI Express Only (Baseline)',
+            'None (LLM handles all 5 implicitly)',
+            'Single LLM pass reading full catalog (~5,500 tok)',
+            '93.8% pass rate across 16 screens; open-ended layouts',
+          ],
+          [
+            'DecisionCascadeRouter',
+            '1. Surface need + 2. Component pruning + Template match',
+            'Before the LLM is called (e.g., 20-question Basic batch)',
+            'Accepts v0.9, v0.9.1 & v1.0; falls back at <0.70 template match',
+          ],
+          [
+            'DecisionFormat (GatedTemplateEvaluator + ToolPointerBinder)',
+            '3. Template pick + 4. a2ui_gate / a2ui_variant + 5. Slot paths',
+            'After LLM writes compact DecisionBlock JSON',
+            'Requires A2UI v1.0; 93.8% pass rate with 12x fewer input tokens',
+          ],
+          [
+            'ProseSurfaceUpgrader',
+            'Post-reply record detection + card template + field span',
+            'After a plain-text agent answers without UI prompts',
+            'Requires A2UI v1.0; abstains to plain text if fields missing',
+          ],
+          [
+            'build_predicate_agent_functions',
+            'Fuzzy semantic form validation (yes_no >= 0.50)',
+            'On client field edit via A2UI v1.0 callAgentFunction',
+            'Keeps evaluation rubric server-side with per-session rate cap',
+          ],
+        ],
+      },
+      adaptiveQuestions: [
+        {
+          lensTag: 'FOR PRODUCT & DESIGN LEADS',
+          question: 'Will using DecisionFormat lock us out of novel, one-off generative UI screens?',
+          answer:
+            'No. Whenever <code>DecisionCascadeRouter</code> finds no registered template scoring at or above <code>template_min_confidence</code> (<code>0.70</code> by default), or when <code>DecisionFormat</code> lacks high confidence on optional sections or slot bindings, the turn seamlessly falls back to A2UI Express—giving you predictable templates for known workflows and open-ended Express generation for everything else, plus logs of which Express turns warrant new templates.',
+        },
+        {
+          lensTag: 'FOR FULL-STACK & FRONTEND ENGINEERS',
+          question: 'Do React, Flutter, SwiftUI, or Jetpack Compose A2UI renderers need updates to work with decision models?',
+          answer:
+            'Zero renderer changes are required. All five strategies emit standard A2UI protocol messages (and v1.0 <code>callAgentFunction</code> responses for fuzzy form predicates), so existing client renderers draw the resulting surfaces natively without knowing whether Express or a decision model orchestrated them.',
+        },
+        {
+          lensTag: 'FOR AI INFRASTRUCTURE ARCHITECTS',
+          question: 'When should a team choose gemini-decision-2 over a smaller specialized decision model like Jev?',
+          answer:
+            'Use a lightweight text decision model when median batch latency under ~120 ms on small text-only catalogs is the sole priority, and choose <code>gemini-decision-2</code> when payloads include large component catalogs or multimodal inputs—since it supports up to <code>262k</code> input tokens plus images, audio, video, and PDFs in a single decision pass.',
+        },
+      ],
+    },
+    pollux: {
+      kicker: 'PART II · β POLLUX · DECISIONBATCH PIPELINE, CALIBRATION MATH & SDK BRIDGE LENS',
+      title: 'Under the Hood of a2ui-agent-experimental: Typed Batches, JSON Pointers & Server-Side Predicates',
+      subtitle:
+        'Examining DecisionCascadeRouter pruning, DecisionBlock inversion, ProseSurfaceUpgrader spans, and Gemini Decisions API integration.',
+      paragraphs: [
+        'Every strategy in <code>a2ui.experimental.decision</code> boils down to a clean contract: an async callable accepts a <code>DecisionBatch</code> containing shared context (<code>batch.state</code>) plus typed <code>yes_no</code>, <code>choice</code>, or scoring questions, evaluates each question’s <code>prompt</code> and <code>candidates()</code> in parallel, and normalizes probabilities via <code>answer_from_distribution()</code>. On the standard 18-component A2UI <code>BasicCatalog("v1.0")</code> without registered templates, calling <code>DecisionCascadeRouter.route()</code> dispatches a <strong>20-question batch</strong> in one round-trip: one <code>gate:needs_ui</code>, one <code>route:tier</code>, and eighteen <code>prune:*</code> questions—returning <code>CascadeTier.TEXT_ONLY</code>, <code>TEMPLATE</code>, <code>PRUNED_CATALOG</code>, <code>FULL_CATALOG</code>, or <code>SANDBOX_APP</code>.',
+        'When composed with <code>DecisionFormat</code>, the LLM stops emitting component trees altogether. Instead, the prompt holds zero catalog schemas and instructs the LLM to output a compact <code>DecisionBlock</code> carrying only content, labels, and actions. <code>DecisionFormat</code> then drives <code>GatedTemplateEvaluator</code> (evaluating <code>a2ui_gate</code> and <code>a2ui_variant</code> conditionals) and <code>ToolPointerBinder</code> (binding tool-output JSON Pointers directly into template slots so the LLM never retypes record fields). Even voice sessions can pass <code>latency_budget_ms</code> to <code>route()</code> or lower <code>CascadeConfig(max_questions=4)</code> below the full batch size to skip per-component pruning on tight deadlines.',
+        'Two additional patterns unlock zero-prompt-rewrite upgrades on legacy apps. First, <strong><code>ProseSurfaceUpgrader</code></strong> inspects an existing plain-text agent reply post-hoc, checks <code>gate:has_structured_content</code> and <code>select:template</code>, extracts values backed by exact <code>source_span</code> offsets (demonstrated in A2UI Labs’ <code>samples/card-dealer</code>), and attaches a native card underneath—or stays silent when fields are incomplete. Second, <strong><code>build_predicate_agent_functions</code></strong> turns fuzzy UX validation (such as checking whether a meeting agenda actually covers a product launch rather than Q3 budget review) into server-side <code>yes_no</code> checks over v1.0 <code>callAgentFunction</code> with a <code>0.5</code> default threshold, keeping proprietary validation rubrics off the client behind a per-session rate limiter.',
+      ],
+      builderRules: [
+        {
+          label: '01 · Gate New Decision Models With Labeled Traffic Calibration Before Raising Thresholds',
+          detail:
+            'Because decision probability curves differ sharply between gemini/gemini-decision-2 and third-party backends like Jev, always fit gate_threshold, template_min_confidence (0.70 default), and DecisionFormatConfig cutoffs against labeled production turns before toggling off Express fallback.',
+        },
+        {
+          label: '02 · Keep Templates, Gates, and Option Descriptions as Crisp as Your Component Catalog',
+          detail:
+            'A decision model never sees your full Python codebase—it chooses strictly among registered template descriptions, a2ui_gate labels, and candidate strings. Ambiguous template summaries trigger unnecessary Express fallbacks.',
+        },
+        {
+          label: '03 · Rate-Limit Server-Side Predicate Functions on Keystroke and Typeahead Loops',
+          detail:
+            'When pairing Typeahead partial transcripts or fuzzy form validation via callAgentFunction, enforce per-session rate limits and debounce pauses so rapid user edits stay bounded in decision-batch cost and latency.',
+        },
+      ],
+      codeCaption: '@GOOGLE/GENAI V3.12.0+ · PARALLEL GEMINI-DECISION-2 CASCADE ROUTER + GEMINI-HELIUM CONTENT ENGINE',
+      codeSnippet: `import { GoogleGenAI } from "@google/genai";
+
+// Bridges @google/genai v3.12.0+ with the Dec 21, 2026 A2UI Decision Model pattern:
+// Stage 1 runs parallel yes/no & choice routing on gemini-decision-2 (up to 262k multimodal tokens).
+// Stage 2 invokes gemini-helium only on the pruned tier or compact DecisionBlock content.
+const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY, apiVersion: "v1beta" });
+
+export interface DecisionBatchResult {
+  needsUiConfidence: number;
+  selectedTemplate: "order_details" | "meeting_card" | "express_fallback";
+  templateConfidence: number;
+  tier: "text_only" | "template" | "express_fallback";
+  contentPayload: string;
+}
+
+async function scoreDecisionQuestion(
+  userRequest: string,
+  question: string,
+  candidates: string[]
+): Promise<{ topCandidate: string; confidence: number }> {
+  const response = await ai.interactions.create({
+    model: "gemini-decision-2",
+    input: [
+      \`User request: \${userRequest}\`,
+      \`Decision question: \${question}\`,
+      \`Return the single best option from [\${candidates.join(", ")}] and calibrated confidence (0.0 to 1.0).\`,
+    ].join("\\n"),
+    generation_config: {
+      response_mime_type: "application/json",
+      response_schema: {
+        type: "object",
+        properties: {
+          topCandidate: { type: "string", enum: candidates },
+          confidence: { type: "number" },
+        },
+        required: ["topCandidate", "confidence"],
+      },
+    },
+  });
+
+  return JSON.parse(response.output_text || "{}");
+}
+
+export async function routeA2UIScreenTurn(userRequest: string): Promise<DecisionBatchResult> {
+  // Parallel DecisionBatch mirroring DecisionCascadeRouter (0.70 template threshold)
+  const [needsUi, templatePick] = await Promise.all([
+    scoreDecisionQuestion(userRequest, "Does this request need a native UI card?", ["yes", "no"]),
+    scoreDecisionQuestion(userRequest, "Which registered template fits best?", [
+      "order_details",
+      "meeting_card",
+      "none",
+    ]),
+  ]);
+
+  const needsUiConfidence = needsUi.topCandidate === "yes" ? needsUi.confidence : 1 - needsUi.confidence;
+  const tier: DecisionBatchResult["tier"] =
+    needsUiConfidence < 0.5
+      ? "text_only"
+      : templatePick.topCandidate !== "none" && templatePick.confidence >= 0.7
+      ? "template"
+      : "express_fallback";
+
+  // LLM omits the 5,500-token component catalog when routed to text_only or registered template
+  const llmTurn = await ai.interactions.create({
+    model: "gemini-helium",
+    input:
+      tier === "template"
+        ? \`Emit compact DecisionBlock slot values only for template "\${templatePick.topCandidate}": \${userRequest}\`
+        : \`Respond concisely in plain text (tier=\${tier}): \${userRequest}\`,
+    generation_config: { thinking_level: "low" },
+  });
+
+  return {
+    needsUiConfidence,
+    selectedTemplate:
+      tier === "template"
+        ? (templatePick.topCandidate as "order_details" | "meeting_card")
+        : "express_fallback",
+    templateConfidence: templatePick.confidence,
+    tier,
+    contentPayload: llmTurn.output_text || "",
+  };
+}`,
+      workbench: {
+        title: 'A2UI Decision Models Studio [SIMULATED DEMO]',
+        subtitle:
+          'Simulate DecisionCascadeRouter, DecisionFormat 12x token savings, ProseSurfaceUpgrader, and server-side fuzzy predicates.',
+        dek: 'Select one of the three verified December 21, 2026 A2UI Decision Model scenarios below.',
+        presets: [
+          {
+            label: '1. TYPEAHEAD LIVE MEETING CARD (GEMINI-DECISION-2)',
+            k1: 'Parallel DecisionBatch Latency',
+            v1: '317 ms median on gemini-decision-2 (262k context, multimodal) vs. 113 ms on Jev (64k text-only)',
+            k2: 'Cascade & Slot Extraction',
+            v2: 'route:template selects meeting_card (>= 0.70); GatedTemplateEvaluator + ToolPointerBinder bind slots live',
+            k3: 'Fallback & Rate Guard',
+            v3: 'Unmatched requests fall back to pruned A2UI Express; partial keystroke predicates rate-limited per session',
+          },
+          {
+            label: '2. DECISIONFORMAT 16-SCREEN TOKEN BENCHMARK',
+            k1: 'Catalog Prompt Reduction',
+            v1: 'Eliminates ~5,500 input tokens of component catalog schemas per screen turn (12x fewer input tokens)',
+            k2: 'Structural Accuracy Parity',
+            v2: 'Matches A2UI Express at 93.8% pass rate across 16 forms, receipts, catalogs, and dashboards',
+            k3: 'Deterministic UX Consistency',
+            v3: 'Registered A2UI v1.0 templates & macros ensure identical request categories preserve identical layout',
+          },
+          {
+            label: '3. PROSESURFACEUPGRADER & FUZZY FORM PREDICATE',
+            k1: 'Zero-Rewrite Prose Card Upgrade',
+            v1: 'ProseSurfaceUpgrader checks gate:has_structured_content + select:template with exact source_span extraction',
+            k2: 'Server-Side Form Predicate',
+            v2: 'build_predicate_agent_functions handles callAgentFunction (passes at >= 0.50 without leaking rule text)',
+            k3: 'Experimental Scope & Packaging',
+            v3: 'Python-only PyPI v0.2.0 (a2ui-agent-sdk>0.13.0, a2ui-core>=0.7.0); TS & Dart SDK support pending',
+          },
+        ],
+      },
+    },
+    verdict: {
+      title: 'Argon’s Bottom Line: Decision Models Turn Generative UI From Token-Heavy Improvisation Into Predictable Engineering',
+      subtitle:
+        'Offloading surface routing, template selection, and slot binding to parallel decision batches cuts input tokens 12x while keeping full A2UI Express fallback intact.',
+      paragraphs: [
+        '<strong>Why this architecture sticks:</strong> Most production agent interfaces do not want a brand-new bespoke component arrangement on every query—they want predictable, muscle-memory layouts driven by reliable data binding and strict validation, backed by an expressive fallback when a truly novel screen is needed. Wrapping those five implicit decisions into explicit, probability-scored <code>a2ui-agent-experimental</code> primitives gives engineers real observability and latency levers.',
+        '<strong>Start building from official docs:</strong> install <code>pip install a2ui-agent-experimental</code>, walk through the <code>Card Dealer</code> and <code>Typeahead</code> samples in the <a href="https://a2ui.org/quickstart/decision-models/" target="_blank" rel="noopener noreferrer">Decision Models Quickstart</a>, and calibrate thresholds against your own traffic when swapping between <code>gemini-decision-2</code> and specialized decision engines.',
+      ],
+      sources: [
+        {
+          role: 'Official Google Developers Blog Announcement (December 21, 2026)',
+          label: 'Using decision models with A2UI',
+          author: 'Greg Spencer & Vishal Motwani (Google A2UI Team)',
+          date: 'December 21, 2026',
+          url: 'https://developers.googleblog.com/using-decision-models-with-a2ui/',
+        },
+        {
+          role: 'Official A2UI v1.0 Guide Documentation',
+          label: 'How to Use Decision Models with A2UI (Experimental)',
+          author: 'Google A2UI Documentation',
+          date: 'December 21, 2026',
+          url: 'https://a2ui.org/guides/decision-models/',
+        },
+        {
+          role: 'Official A2UI Decision Models Quickstart',
+          label: 'Decision Models Quickstart (Card Dealer & Typeahead Samples on gemini-decision-2)',
+          author: 'Google A2UI Documentation',
+          date: 'December 21, 2026',
+          url: 'https://a2ui.org/quickstart/decision-models/',
+        },
+        {
+          role: 'Official Google Blog Model Launch (December 15, 2026)',
+          label: 'Gemini Decision 2 Official Announcement',
+          author: 'Google DeepMind & Gemini Team',
+          date: 'December 15, 2026',
+          url: 'https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/',
+        },
+      ],
+    },
+  },
   'pulse-semantic-governance-cel-policies-preview': {
     id: 'pulse-semantic-governance-cel-policies-preview',
     slug: 'gemini-cel-policies-semantic-governance-preview',
