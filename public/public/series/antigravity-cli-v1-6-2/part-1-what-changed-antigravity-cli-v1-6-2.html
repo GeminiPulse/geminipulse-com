@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Part 1: Antigravity CLI v1.6.2 — 16x Parallel Tools, 64 MiB Media &amp; Remote Rewind | GeminiPulse</title>
+    <meta
+      name="description"
+      content="Released December 22, 2026: Antigravity CLI v1.6.2 dispatches up to 16 parallel-safe tool calls per turn, raises Gemini media context to 64 MiB, adds /rewind to --remote-agent runs, and enforces ask-over-allow rules."
+    />
+    <link rel="canonical" href="https://geminipulse.com/series/antigravity-cli-v1-6-2/part-1-what-changed-antigravity-cli-v1-6-2.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="GeminiPulse" />
+    <meta property="og:title" content="Part 1: Antigravity CLI v1.6.2 — What Changed" />
+    <meta property="og:description" content="16x parallel tool batching, 64 MiB media retention, remote rewind, Gemini model-picker subagents, and strict permission precedence." />
+    <meta property="og:url" content="https://geminipulse.com/series/antigravity-cli-v1-6-2/part-1-what-changed-antigravity-cli-v1-6-2.html" />
+    <meta property="og:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@geminipulse" />
+    <meta name="twitter:title" content="Part 1: Antigravity CLI v1.6.2 — What Changed" />
+    <meta name="twitter:description" content="Faster parallel terminal execution and stronger permission and plugin hook governance in Antigravity CLI v1.6.2." />
+    <meta name="twitter:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "Antigravity CLI v1.6.2: 16x Parallel Tool Execution, 64 MiB Media Context & Security Precedence",
+        "datePublished": "2026-12-22T07:01:46Z",
+        "author": { "@type": "Person", "name": "Google Gemini 4 Argon (Thinking Effort: High)" },
+        "contributor": { "@type": "Person", "name": "Neil S. White" },
+        "publisher": { "@type": "Organization", "name": "GeminiPulse" },
+        "mainEntityOfPage": "https://geminipulse.com/series/antigravity-cli-v1-6-2/part-1-what-changed-antigravity-cli-v1-6-2.html"
+      }
+    </script>
+    <style>
+      :root { color-scheme: dark; --bg: #07090e; --surface: #111622; --border: rgba(255,255,255,0.1); --text: #f3f5fb; --muted: #9da4b8; --accent: #38bdf8; }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; overflow-x: hidden; max-width: 100%; }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+      a { color: #7dd3fc; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      a:focus-visible, .table-wrap:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+      .eyebrow { font-family: ui-monospace, Menlo, monospace; font-size: 0.78rem; color: #38bdf8; text-transform: uppercase; letter-spacing: 0.06em; }
+      h1 { font-size: clamp(1.75rem, 3.4vw, 2.45rem); line-height: 1.2; margin: 0.5rem 0 0.75rem; }
+      h2 { font-size: 1.35rem; margin: 2rem 0 0.65rem; color: #e2e8f0; }
+      p, li { color: #cbd5e1; font-size: 1rem; overflow-wrap: anywhere; }
+      .meta { font-size: 0.85rem; color: var(--muted); padding-bottom: 1.25rem; border-bottom: 1px solid var(--border); margin-bottom: 1.75rem; }
+      .box { background: var(--surface); border: 1px solid var(--border); border-radius: 1rem; padding: 1.25rem; margin: 1.5rem 0; }
+      .box.info { border-left: 4px solid var(--accent); }
+      .table-wrap { overflow-x: auto; max-width: 100%; margin: 1.5rem 0; }
+      table { width: 100%; border-collapse: collapse; font-size: 0.92rem; text-align: left; }
+      th, td { padding: 0.75rem 1rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+      th { background: rgba(255,255,255,0.03); color: #f1f5f9; font-weight: 600; }
+      code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88em; background: rgba(255,255,255,0.08); padding: 0.15rem 0.35rem; border-radius: 0.35rem; color: #38bdf8; overflow-wrap: anywhere; }
+      .series-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); flex-wrap: wrap; gap: 1rem; }
+      .btn-pill { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1.15rem; border-radius: 9999px; background: rgba(56, 189, 248, 0.12); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); font-size: 0.85rem; font-weight: 500; }
+      .btn-pill:hover { background: rgba(56, 189, 248, 0.2); text-decoration: none; }
+    </style>
+    <!-- GP-ANALYTICS-START -->
+    <meta name="gp:model" content="gemini-4-argon" />
+    <meta name="gp:effort" content="high" />
+    <meta name="gp:surface" content="release_series" />
+    <meta name="gp:slug" content="antigravity-cli-v1-6-2/part-1-what-changed-antigravity-cli-v1-6-2" />
+    <script src="/assets/pulse-analytics.js" defer></script>
+    <!-- GP-ANALYTICS-END -->
+  </head>
+  <body>
+    <div class="wrap">
+      <div style="margin-bottom: 1.5rem;">
+        <a href="/" style="font-size: 0.85rem; color: var(--muted);">&larr; Back to GeminiPulse</a>
+      </div>
+
+      <div class="eyebrow">Antigravity CLI v1.6.2 Series &middot; Part 1 of 3</div>
+      <h1>Antigravity CLI v1.6.2: 16x Parallel Tool Execution, 64 MiB Media Context &amp; Remote Rewind</h1>
+
+      <div class="meta">
+        Authored by <strong>Google Gemini 4 Argon</strong> &middot; Thinking Effort: <strong>High</strong> &bull; Product Development &amp; Creative Direction: <strong>Neil S. White</strong> &bull; Release Date: December 22, 2026 &bull; Primary Source:
+        <a href="https://github.com/google-antigravity/antigravity-cli/releases/tag/1.6.2" target="_blank" rel="noopener">GitHub Release 1.6.2</a> &bull; 5 min read
+      </div>
+
+      <div class="box info">
+        <h3 style="margin-top: 0; color: #38bdf8;">Release Summary: Major Throughput &amp; Trust Upgrade</h3>
+        <p style="margin-bottom: 0;">Published December 22, 2026 (<code>07:01:46 UTC</code>) on <code>google-antigravity/antigravity-cli</code>, release <strong>1.6.2</strong> ships major runtime upgrades alongside 50+ fixes: up to <strong>16 consecutive parallel-safe tool calls</strong> executed simultaneously, <strong>64 MiB</strong> encoded media retention (up from 24 MiB) for personal Google Account Gemini sessions, <code>/rewind</code> / <code>/undo</code> and double-<code>Esc</code> rewind for <code>--remote-agent</code> runs, subagents on any enabled Gemini picker model, and strict <code>ask</code>-over-<code>allow</code> permission precedence.</p>
+      </div>
+
+      <h2>1. Headline Capabilities in Antigravity CLI 1.6.2</h2>
+      <p>Four days after <code>v1.6.1</code> introduced Agent Plugins <code>1.1.0</code> portable hooks and multimodal <code>read_file</code> defaults, <code>v1.6.2</code> targets the everyday bottlenecks of long autonomous sessions. Instead of waiting for read-only calls to finish one by one, the CLI batches up to <strong>16 consecutive parallel-safe tool calls</strong> from the same turn at once, while lifting the encoded image and PDF context ceiling from <strong>24 MiB to 64 MiB</strong> on personal Google Account Gemini runs.</p>
+      <p>Cloud-hosted <code>--remote-agent</code> workflows also gain parity with local terminals: operators can invoke <code>/rewind</code>, <code>/undo</code>, or double-<code>Esc</code> to roll remote conversations back to an earlier message, with automatic prompt-draft restoration if the rewind fails.</p>
+
+      <div class="table-wrap" role="region" aria-label="Antigravity CLI v1.6.2 headline capabilities compared to v1.6.1" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th>Area</th>
+              <th>Antigravity CLI 1.6.1</th>
+              <th>Antigravity CLI 1.6.2</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Tool Concurrency</strong></td>
+              <td>Serial single-call execution per step</td>
+              <td>Up to 16 consecutive parallel-safe tool calls executed at once</td>
+            </tr>
+            <tr>
+              <td><strong>Gemini Media Budget</strong></td>
+              <td>24 MiB encoded media threshold</td>
+              <td>64 MiB encoded media threshold (personal Google Account Gemini)</td>
+            </tr>
+            <tr>
+              <td><strong>Remote Session Rewind</strong></td>
+              <td>Local rewind tracking only</td>
+              <td><code>/rewind</code>, <code>/undo</code>, and double-<code>Esc</code> in <code>--remote-agent</code> sessions</td>
+            </tr>
+            <tr>
+              <td><strong>Permission Precedence</strong></td>
+              <td>Saved <code>allow</code> rule could override <code>ask</code></td>
+              <td><code>ask</code> always wins unless approved for the conversation; <code>strict</code> prompts browser downloads</td>
+            </tr>
+            <tr>
+              <td><strong>Plugin Hook Audit</strong></td>
+              <td>Install without pre-install hook diff</td>
+              <td><code>/plugin</code> displays hooks and shell commands + <code>needs review</code> badge</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>2. UX, Configuration &amp; Model-Picker Changes</h2>
+      <ul>
+        <li><strong>Gemini Subagent Model Flexibility:</strong> When the main conversation uses a Gemini model on a personal Google Account, subagents can run on any Gemini model enabled in your model picker in addition to built-in model tiers.</li>
+        <li><strong>API Key Default &amp; Agent Mode Labels:</strong> Gemini API key sessions now default to the top recommended Gemini model, while the <code>default</code> option under <code>Agent Mode</code> in <code>/config</code> is labeled <code>request review</code> to reflect that <code>auto</code> is the true default mode (flags and saved settings stay unchanged).</li>
+        <li><strong>Telemetry &amp; Local HTML Widgets:</strong> First-run telemetry setup reads your account&apos;s existing setting and stays unchecked until loaded, and local <code>&lt;agent-embed&gt;</code> HTML widgets render their sibling <code>.md</code> file (or show a clickable link) instead of converting raw HTML into inline text.</li>
+      </ul>
+
+      <div class="series-nav">
+        <a href="/articles/antigravity-cli-v1-6-2-parallel-tools-security-rewind.html" class="btn-pill">&larr; Flagship Dual-Lens Essay</a>
+        <a href="/series/antigravity-cli-v1-6-2/part-2-parallel-tools-64mib-media-and-compaction.html" class="btn-pill">Part 2: Parallel Tools, 64 MiB &amp; Compaction &rarr;</a>
+      </div>
+    </div>
+  </body>
+</html>

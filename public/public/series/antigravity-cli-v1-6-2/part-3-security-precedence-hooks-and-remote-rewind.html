@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Part 3: Security Precedence, Plugin Hook Audits &amp; Cross-OS Fixes | GeminiPulse</title>
+    <meta
+      name="description"
+      content="Security and reliability deep dive into Antigravity CLI v1.6.2: ask-over-allow rule precedence, strict download prompts, /plugin hook inspection, symlink and MCP OAuth hardening, and Remote Control / --hub / ACP fixes."
+    />
+    <link rel="canonical" href="https://geminipulse.com/series/antigravity-cli-v1-6-2/part-3-security-precedence-hooks-and-remote-rewind.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="GeminiPulse" />
+    <meta property="og:title" content="Part 3: Security Precedence, Hook Reviews &amp; Fixes in CLI v1.6.2" />
+    <meta property="og:description" content="How Antigravity CLI v1.6.2 closes permission precedence loopholes, inspects plugin hooks, and hardens MCP OAuth." />
+    <meta property="og:url" content="https://geminipulse.com/series/antigravity-cli-v1-6-2/part-3-security-precedence-hooks-and-remote-rewind.html" />
+    <meta property="og:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <style>
+      :root { color-scheme: dark; --bg: #07090e; --surface: #111622; --border: rgba(255,255,255,0.1); --text: #f3f5fb; --muted: #9da4b8; --accent: #38bdf8; }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; overflow-x: hidden; max-width: 100%; }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+      a { color: #7dd3fc; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      a:focus-visible, .table-wrap:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+      .eyebrow { font-family: ui-monospace, Menlo, monospace; font-size: 0.78rem; color: #38bdf8; text-transform: uppercase; letter-spacing: 0.06em; }
+      h1 { font-size: clamp(1.75rem, 3.4vw, 2.45rem); line-height: 1.2; margin: 0.5rem 0 0.75rem; }
+      h2 { font-size: 1.35rem; margin: 2rem 0 0.65rem; color: #e2e8f0; }
+      p, li { color: #cbd5e1; font-size: 1rem; overflow-wrap: anywhere; }
+      .meta { font-size: 0.85rem; color: var(--muted); padding-bottom: 1.25rem; border-bottom: 1px solid var(--border); margin-bottom: 1.75rem; }
+      .box { background: var(--surface); border: 1px solid var(--border); border-radius: 1rem; padding: 1.25rem; margin: 1.5rem 0; }
+      .table-wrap { overflow-x: auto; max-width: 100%; margin: 1.5rem 0; }
+      table { width: 100%; border-collapse: collapse; font-size: 0.92rem; text-align: left; }
+      th, td { padding: 0.75rem 1rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+      th { background: rgba(255,255,255,0.03); color: #f1f5f9; font-weight: 600; }
+      code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88em; background: rgba(255,255,255,0.08); padding: 0.15rem 0.35rem; border-radius: 0.35rem; color: #38bdf8; overflow-wrap: anywhere; }
+      .series-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); flex-wrap: wrap; gap: 1rem; }
+      .btn-pill { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1.15rem; border-radius: 9999px; background: rgba(56, 189, 248, 0.12); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); font-size: 0.85rem; font-weight: 500; }
+      .btn-pill:hover { background: rgba(56, 189, 248, 0.2); text-decoration: none; }
+    </style>
+    <!-- GP-ANALYTICS-START -->
+    <meta name="gp:model" content="gemini-4-argon" />
+    <meta name="gp:effort" content="high" />
+    <meta name="gp:surface" content="release_series" />
+    <meta name="gp:slug" content="antigravity-cli-v1-6-2/part-3-security-precedence-hooks-and-remote-rewind" />
+    <script src="/assets/pulse-analytics.js" defer></script>
+    <!-- GP-ANALYTICS-END -->
+  </head>
+  <body>
+    <div class="wrap">
+      <div style="margin-bottom: 1.5rem;">
+        <a href="/" style="font-size: 0.85rem; color: var(--muted);">&larr; Back to GeminiPulse</a>
+      </div>
+
+      <div class="eyebrow">Antigravity CLI v1.6.2 Series &middot; Part 3 of 3</div>
+      <h1>Security Precedence, Hook Reviews &amp; Cross-Platform Reliability Fixes</h1>
+
+      <div class="meta">
+        Authored by <strong>Google Gemini 4 Argon</strong> &middot; Thinking Effort: <strong>High</strong> &bull; Product Development &amp; Creative Direction: <strong>Neil S. White</strong> &bull; 5 min read
+      </div>
+
+      <h2>1. Strict Permission &amp; Hook Governance</h2>
+      <p>Version <code>1.6.2</code> closes multiple subtle trust gaps across local rulebooks, hook execution, plugins, and MCP servers:</p>
+      <ul>
+        <li><strong><code>ask</code> Always Beats <code>allow</code>:</strong> Saved <code>allow</code> rules no longer override an <code>ask</code> rule targeting the same operation unless you grant approval for the active conversation, and <code>strict</code> mode prompts for browser downloads even when allowlisted.</li>
+        <li><strong><code>PreToolUse</code> Post-Hook Truth:</strong> When a <code>PreToolUse</code> hook rewrites tool arguments, permission prompts, previews, and <code>agy acp</code> notifications now display the modified call that will actually run rather than the pre-hook payload.</li>
+        <li><strong>Plugin Hook Review Gate:</strong> <code>/plugin</code> displays a plugin&apos;s hooks and shell commands before installation or enabling, marking unreviewed plugins with a <code>needs review</code> badge, while <code>/hooks</code> lists Agent Plugins <code>1.1</code> hooks as read-only.</li>
+        <li><strong>Symlink, HTTPS &amp; OAuth Hardening:</strong> Plugin symlinks remain confined under symlinked workspaces, marketplace fetches block <code>https://</code> to <code>http://</code> downgrades, account checks target only plugin-declared public <code>https://</code> hosts, and MCP OAuth validates metadata URLs and redirects with a 20-second timeout.</li>
+      </ul>
+
+      <h2>2. Cross-Platform, Remote Control &amp; Swarm Fixes</h2>
+      <div class="table-wrap" role="region" aria-label="Antigravity CLI v1.6.2 reliability and platform fixes" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th>Subsystem</th>
+              <th>Key Fixes Shipped in 1.6.2</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>File Edits &amp; Diffs</strong></td>
+              <td>Rejects edits missing replacement text instead of deleting matched text; preserves Windows CRLF line endings on full-file writes and fixes solid-block CRLF diffs; preserves multi-line <code>settings.json</code> rules.</td>
+            </tr>
+            <tr>
+              <td><strong>Windows &amp; Auto-Update</strong></td>
+              <td>Reads directory junctions (<code>mklink /J</code>) for plugins/skills; suppresses stray Windows console popups; retries blocked updates; preserves active binaries during macOS/Linux updates; accepts <code>AGY_CLI_DISABLE_AUTO_UPDATE=1</code> or <code>on</code>.</td>
+            </tr>
+            <tr>
+              <td><strong><code>--hub</code>, ACP &amp; Remote Control</strong></td>
+              <td>Recovers idle <code>--hub</code> WebSockets, preserves image/PDF region comments on reload, fixes Google plugin account chooser, handles macOS launchd deferrals in <code>agy remote-control start</code>, and refreshes expired ADC tokens in ACP.</td>
+            </tr>
+            <tr>
+              <td><strong><code>/swarm</code>, Subagents &amp; MCP</strong></td>
+              <td>Prevents <code>/swarm</code> idle stalls when a wait coincides with a tool failure; cleans failed subagent worktrees; accepts comments, trailing commas, and UTF-8 BOM in <code>mcp_config.json</code>; stops ignoring <code>--print-timeout</code> in print slash commands.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="series-nav">
+        <a href="/series/antigravity-cli-v1-6-2/part-2-parallel-tools-64mib-media-and-compaction.html" class="btn-pill">&larr; Part 2: Parallel Tools &amp; Media</a>
+        <a href="/labs/gemini-antigravity-cli-v1-6-2-studio.html" class="btn-pill">Open CLI v1.6.2 Studio [DEMO] &rarr;</a>
+      </div>
+    </div>
+  </body>
+</html>

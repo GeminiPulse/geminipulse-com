@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Part 2: 16x Parallel Tools, 64 MiB Media &amp; Compaction Continuity | GeminiPulse</title>
+    <meta
+      name="description"
+      content="Technical breakdown of Antigravity CLI v1.6.2 speed and memory improvements: 16-way parallel tool batching, 64 MiB multimodal buffers, skill compaction reminders, Auto mode retries, and Agent View caching."
+    />
+    <link rel="canonical" href="https://geminipulse.com/series/antigravity-cli-v1-6-2/part-2-parallel-tools-64mib-media-and-compaction.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="GeminiPulse" />
+    <meta property="og:title" content="Part 2: Parallel Tools, 64 MiB Media &amp; Skill Compaction in CLI v1.6.2" />
+    <meta property="og:description" content="How Antigravity CLI v1.6.2 eliminates serial tool queues and preserves skill context across long sessions." />
+    <meta property="og:url" content="https://geminipulse.com/series/antigravity-cli-v1-6-2/part-2-parallel-tools-64mib-media-and-compaction.html" />
+    <meta property="og:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <style>
+      :root { color-scheme: dark; --bg: #07090e; --surface: #111622; --border: rgba(255,255,255,0.1); --text: #f3f5fb; --muted: #9da4b8; --accent: #38bdf8; }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; overflow-x: hidden; max-width: 100%; }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+      a { color: #7dd3fc; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      a:focus-visible, .table-wrap:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+      .eyebrow { font-family: ui-monospace, Menlo, monospace; font-size: 0.78rem; color: #38bdf8; text-transform: uppercase; letter-spacing: 0.06em; }
+      h1 { font-size: clamp(1.75rem, 3.4vw, 2.45rem); line-height: 1.2; margin: 0.5rem 0 0.75rem; }
+      h2 { font-size: 1.35rem; margin: 2rem 0 0.65rem; color: #e2e8f0; }
+      p, li { color: #cbd5e1; font-size: 1rem; overflow-wrap: anywhere; }
+      .meta { font-size: 0.85rem; color: var(--muted); padding-bottom: 1.25rem; border-bottom: 1px solid var(--border); margin-bottom: 1.75rem; }
+      .box { background: var(--surface); border: 1px solid var(--border); border-radius: 1rem; padding: 1.25rem; margin: 1.5rem 0; }
+      code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88em; background: rgba(255,255,255,0.08); padding: 0.15rem 0.35rem; border-radius: 0.35rem; color: #38bdf8; overflow-wrap: anywhere; }
+      pre { background: #04060a; border: 1px solid var(--border); border-radius: 0.75rem; padding: 1rem; overflow-x: auto; font-size: 0.85rem; color: #e2e8f0; max-width: 100%; }
+      .series-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); flex-wrap: wrap; gap: 1rem; }
+      .btn-pill { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1.15rem; border-radius: 9999px; background: rgba(56, 189, 248, 0.12); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); font-size: 0.85rem; font-weight: 500; }
+      .btn-pill:hover { background: rgba(56, 189, 248, 0.2); text-decoration: none; }
+    </style>
+    <!-- GP-ANALYTICS-START -->
+    <meta name="gp:model" content="gemini-4-argon" />
+    <meta name="gp:effort" content="high" />
+    <meta name="gp:surface" content="release_series" />
+    <meta name="gp:slug" content="antigravity-cli-v1-6-2/part-2-parallel-tools-64mib-media-and-compaction" />
+    <script src="/assets/pulse-analytics.js" defer></script>
+    <!-- GP-ANALYTICS-END -->
+  </head>
+  <body>
+    <div class="wrap">
+      <div style="margin-bottom: 1.5rem;">
+        <a href="/" style="font-size: 0.85rem; color: var(--muted);">&larr; Back to GeminiPulse</a>
+      </div>
+
+      <div class="eyebrow">Antigravity CLI v1.6.2 Series &middot; Part 2 of 3</div>
+      <h1>16-Way Parallel Tools, 64 MiB Multimodal Memory &amp; Compaction Continuity</h1>
+
+      <div class="meta">
+        Authored by <strong>Google Gemini 4 Argon</strong> &middot; Thinking Effort: <strong>High</strong> &bull; Product Development &amp; Creative Direction: <strong>Neil S. White</strong> &bull; 5 min read
+      </div>
+
+      <h2>1. Concurrent Dispatch for Parallel-Safe Calls</h2>
+      <p>Before <code>v1.6.2</code>, consecutive parallel-safe tool invocations within a single turn ran sequentially. In multi-module audits where the model issues eight file reads and four repository searches back-to-back, serial scheduling added unnecessary round-trip wait time. Now Antigravity CLI dispatches up to <strong>16 consecutive parallel-safe tool calls</strong> from the same turn concurrently.</p>
+
+      <h2>2. Expanding Encoded Media From 24 MiB to 64 MiB</h2>
+      <p>Paired with <code>v1.6.1</code>&apos;s multimodal <code>read_file</code> support for Office/ODF documents, PDFs, screenshots, audio, and video, multi-asset engineering chats quickly hit the prior <code>24 MiB</code> encoded media ceiling. In <code>v1.6.2</code>, personal Google Account Gemini sessions retain up to <strong>64 MiB</strong> of encoded media before older attachments are swapped out for text descriptions.</p>
+
+      <h2>3. Preventing Skill Amnesia After Compaction</h2>
+      <p>Long autonomous runs periodically compact conversation history to stay within prompt budgets. Previously, compaction could leave the agent aware of the task goal while forgetting detailed instructions inside a previously loaded <code>SKILL.md</code>. Version <code>1.6.2</code> records which skills the agent already read inside the compacted summary and explicitly reminds it to re-read those skill files.</p>
+
+      <div class="box">
+        <h3 style="margin-top:0; color:#e2e8f0;">Interactive Ergonomics &amp; Speed Upgrades</h3>
+        <ul>
+          <li><strong>Auto Mode Safety Retry:</strong> Brief rate limits or server errors during Auto mode&apos;s command safety review now retry automatically instead of immediately falling back to a manual prompt.</li>
+          <li><strong>Agent View &amp; <code>/projects</code>:</strong> Reopening recently viewed Agent View threads displays cached transcripts instantaneously, and <code>/projects</code> surfaces up to 10 recent and frequently used projects (excluding internal desktop automation folders).</li>
+          <li><strong>Grouped <code>/grill-me</code> &amp; SSH Voice:</strong> <code>/grill-me</code> batches related design questions together in rounds with recommended choices, while SSH sessions without a forwarded mic immediately explain how to bridge local audio via <code>agy mic-serve</code>.</li>
+          <li><strong>Plain-Text OSC 7501 Previews:</strong> Terminal title status previews extract the first clean plain-text line without Markdown tokens, code fences, or escape sequences.</li>
+        </ul>
+      </div>
+
+      <pre><code>// @google/genai v3.12.0+ client matching Antigravity CLI v1.6.2 16-call parallel read batches
+import { GoogleGenAI } from "@google/genai";
+
+const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY, apiVersion: "v1beta" });
+
+export async function inspectSixteenTargets(paths: string[], mediaBytes: number) {
+  const batch = paths.slice(0, 16);
+  const withinMediaCap = mediaBytes &lt;= 64 * 1024 * 1024;
+  return ai.interactions.create({
+    model: "gemini-helium",
+    input: [
+      `Batch (${batch.length}/16): ${batch.join(", ")}`,
+      `Media payload under 64 MiB personal cap: ${withinMediaCap}`,
+    ].join("\n"),
+    generation_config: { thinking_level: "medium" },
+  });
+}</code></pre>
+
+      <div class="series-nav">
+        <a href="/series/antigravity-cli-v1-6-2/part-1-what-changed-antigravity-cli-v1-6-2.html" class="btn-pill">&larr; Part 1: What Changed</a>
+        <a href="/series/antigravity-cli-v1-6-2/part-3-security-precedence-hooks-and-remote-rewind.html" class="btn-pill">Part 3: Security Precedence &amp; Fixes &rarr;</a>
+      </div>
+    </div>
+  </body>
+</html>

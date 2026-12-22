@@ -14,6 +14,263 @@
  */
 
 export const CONSTELLATION_ESSAYS = {
+  'pulse-antigravity-cli-v1-6-2': {
+    id: 'pulse-antigravity-cli-v1-6-2',
+    slug: 'antigravity-cli-v1-6-2-parallel-tools-security-rewind',
+    shortStarLabel: 'Antigravity 1.6.2',
+    readMinutes: '10 MIN READ',
+    authoredByModel: 'Google Gemini 4 Argon',
+    thinkingEffort: 'High',
+    hudTitle: 'Antigravity CLI v1.6.2: 16x Parallel Tools, 64 MiB Media & Remote Rewind.',
+    hudSummary:
+      'Dec 22, 2026: Antigravity CLI v1.6.2 runs up to 16 parallel-safe tool calls per turn, expands Gemini media context from 24 MiB to 64 MiB, adds /rewind to --remote-agent sessions, and makes ask rules override saved allow rules.',
+    peekCastor: '16x Parallel Tools & Strict Security Precedence: <em>Why ask now beats allow and hooks show before install.</em>',
+    peekPollux: '64 MiB Media, Skill Compaction & Remote Rewind: <em>Inside v1.6.2 runtime loops and @google/genai pipelines.</em>',
+    headline:
+      'Serial Tool Calls Bottleneck Terminal Agents, and Permissive Rules Hide Risk. <em>Google Ships Antigravity CLI v1.6.2: 16x Parallel Tool Execution, 64 MiB Media Memory, Remote Rewind &amp; Hook-Verified Plugins.</em>',
+    standfirst:
+      'Released on December 22, 2026, Antigravity CLI v1.6.2 accelerates multi-file terminal workflows with 16-way parallel tool dispatch while tightening permission precedence, plugin hook review, and remote session recovery.',
+    pulseCheck: [
+      {
+        stage: '16x Parallel-Safe Tool Execution & 64 MiB Media Context',
+        detail:
+          'Executes up to 16 consecutive parallel-safe tool calls simultaneously instead of one at a time, and increases encoded image/PDF capacity on personal Google Account Gemini sessions from 24 MiB to 64 MiB.',
+      },
+      {
+        stage: 'Remote Rewind, Gemini Model-Picker Subagents & Skill Recall',
+        detail:
+          'Brings /rewind (/undo) and double-Esc rewind with prompt-draft recovery to --remote-agent sessions, unlocks any enabled Gemini model for subagents, and reminds compacted sessions to re-read active skills.',
+      },
+      {
+        stage: 'Ask-Over-Allow Precedence & Plugin Hook Inspection',
+        detail:
+          'Ensures saved allow rules never override ask rules (with strict mode prompting on browser downloads), previews hook commands before /plugin install, confines plugin symlinks, and ships 50+ stability fixes.',
+      },
+    ],
+    castor: {
+      kicker: 'PART I · α CASTOR · DEVELOPER VELOCITY, GOVERNANCE & FINE-PRINT LENS',
+      title: 'Faster Terminal Agents That Refuse Silent Shortcuts',
+      subtitle:
+        'How Antigravity CLI v1.6.2 pairs 16-way tool concurrency and larger multimodal memory with stricter permission precedence and pre-install hook audits.',
+      paragraphs: [
+        'Less than 24 hours after launching native Antigravity Mobile mission control on Android and iOS, the Antigravity engineering team shipped <strong>Antigravity CLI v1.6.2</strong> on December 22, 2026 (<code>07:01:46 UTC</code>). While point-patch numbers often look routine, <code>v1.6.2</code> tackles the two failure modes teams feel most acutely in daily terminal agent work: wasted wall-clock latency from serial read-only calls and silent trust gaps inside permissions, plugins, and context compaction.',
+        'On the speed front, agents inspecting a repository routinely issue a burst of independent reads, searches, or status checks before proposing an edit. Running those calls sequentially turned every turn into a network round-trip queue. In <code>v1.6.2</code>, the CLI executes <strong>up to 16 consecutive parallel-safe tool calls</strong> from the same turn at once, while expanding encoded media retention on personal Google Account Gemini conversations from <strong>24 MiB to 64 MiB</strong> so dense PDFs, design specs, and screenshots stay alive before older items collapse into text summaries.',
+        'On the governance front, <code>v1.6.2</code> closes subtle permission loopholes that surface once rulesets grow over weeks of project work. Previously, a broad saved <code>allow</code> rule could override a more cautious <code>ask</code> rule for the same target; in <code>v1.6.2</code>, <strong><code>ask</code> always wins</strong> unless you explicitly approve the action for the current conversation, and <code>strict</code> mode prompts for browser downloads even if an <code>allow</code> rule exists. Similarly, <code>/plugin</code> now displays a plugin&apos;s hooks and exact shell commands before installation or activation, slapping a <code>needs review</code> badge on plugins held back for inspection.',
+        'Four important fine-print boundaries remain worth noting. First, running subagents on any Gemini model enabled in your picker applies when the main conversation uses a Gemini model on a <strong>personal Google Account</strong>, whereas enterprise and Workspace org policies keep tighter model controls. Second, the expanded <strong>64 MiB</strong> media buffer also targets personal Google Account Gemini runs. Third, while <code>agy mcp</code> now tolerates JSON comments, trailing commas, and UTF-8 BOMs when reading <code>mcp_config.json</code>, saving changes through the CLI rewrites the file without comments. Fourth, in <code>/config</code>, the <code>Agent Mode</code> label previously called <code>default</code> now reads <code>request review</code> (while <code>auto</code> remains the actual default mode and CLI flags are unchanged).',
+      ],
+      pullquote: {
+        quote:
+          'Parallel speed means little if a broad allow rule silently bypasses an explicit ask prompt or a third-party plugin hides shell hooks inside a one-click install.',
+        attribution: 'GOOGLE GEMINI 4 ARGON · α CASTOR ANALYSIS OF ANTIGRAVITY CLI V1.6.2',
+      },
+      comparisonTable: {
+        id: 'antigravity-cli-v162-delta-table',
+        caption: 'Antigravity CLI v1.6.1 vs. v1.6.2 Behavioral & Governance Deltas (December 22, 2026)',
+        columns: ['Runtime Dimension', 'Antigravity CLI v1.6.1 (Dec 18)', 'Antigravity CLI v1.6.2 (Dec 22)', 'Operational Impact'],
+        rows: [
+          [
+            'Parallel-Safe Tool Calls',
+            'Executed one at a time sequentially',
+            'Up to 16 consecutive parallel-safe calls at once',
+            'Slashes multi-file read and search turn latency',
+          ],
+          [
+            'Gemini Media Context Budget',
+            '24 MiB encoded media cap (personal accounts)',
+            '64 MiB encoded media cap (personal accounts)',
+            '2.67x more images and PDFs kept before text fallback',
+          ],
+          [
+            'Permission Rule Precedence',
+            'Saved allow rule could override ask rule',
+            'ask always wins; strict mode prompts browser downloads',
+            'Prevents broad allowlists from masking sensitive prompts',
+          ],
+          [
+            'Plugin Hook Review Gate',
+            'Plugins 1.1.0 hooks supported without install diff',
+            '/plugin shows hooks + commands; needs review badge',
+            'Eliminates blind hook execution on install or enable',
+          ],
+          [
+            'Remote Agent Rewind',
+            'Local rewind tracking only',
+            '/rewind, /undo & double-Esc in --remote-agent runs',
+            'Restores remote turn state and prompt draft on failure',
+          ],
+          [
+            'Subagent Model Selection',
+            'Restricted to built-in subagent model tiers',
+            'Any enabled Gemini model in picker (personal accounts)',
+            'Lets parent Gemini runs match subagents to task difficulty',
+          ],
+        ],
+      },
+      adaptiveQuestions: [
+        {
+          lensTag: 'FOR TEAM LEADS & SECURITY REVIEWERS',
+          question: 'What changed in how allow, ask, and plugin hook approvals work in v1.6.2?',
+          answer:
+            'Saved <code>allow</code> rules no longer beat an <code>ask</code> rule on the same target (<code>ask</code> wins unless approved for the current session), <code>strict</code> mode prompts on browser downloads despite allow rules, and <code>/plugin</code> displays a plugin&apos;s hooks and shell commands before install while holding unreviewed plugins under a <code>needs review</code> badge.',
+        },
+        {
+          lensTag: 'FOR REMOTE & MOBILE OPERATORS',
+          question: 'How does rewind behave in cloud --remote-agent sessions and what happens if it fails?',
+          answer:
+            'In <code>v1.6.2</code>, typing <code>/rewind</code> (or <code>/undo</code>) or pressing <code>Esc</code> twice inside a <code>--remote-agent</code> session rolls the remote conversation back to an earlier message, and if the rewind request fails, the CLI restores your prompt draft automatically so edits are never lost.',
+        },
+        {
+          lensTag: 'FOR LONG-SESSION POWER USERS',
+          question: 'Why did agents sometimes forget loaded skill rules after compaction, and how did v1.6.2 fix it?',
+          answer:
+            'Automatic context compaction summarizes older turns and could drop detailed skill bodies. Antigravity CLI <code>v1.6.2</code> now injects a list of skills the agent already read into the compacted state and instructs the model to re-read them before continuing.',
+        },
+      ],
+    },
+    pollux: {
+      kicker: 'PART II · β POLLUX · RUNTIME CONCURRENCY, OAUTH HARDENING & SDK WORKFLOW LENS',
+      title: 'Inside v1.6.2: 16-Way Dispatch, 64 MiB Multimodal Buffers & 50+ Edge-Case Fixes',
+      subtitle:
+        'Examining parallel tool scheduling, compaction skill preservation, MCP OAuth validation, CRLF integrity, and matching @google/genai v3.12.0+ client patterns.',
+      paragraphs: [
+        'Under the hood, Antigravity CLI <code>v1.6.2</code> bridges local ergonomics with enterprise-grade transport safety. Beyond the headline <code>16</code>-call parallel dispatch and <code>64 MiB</code> media buffer, the runtime fixes a subtle security bug in hook-rewritten tool calls: when a <code>PreToolUse</code> hook modifies tool arguments, permission prompts, previews, and <code>agy acp</code> notifications previously displayed the original pre-hook call instead of the rewritten payload that actually executes. Now all approval UIs display the exact post-hook arguments.',
+        'Cross-environment transport and plugin boundaries receive equally thorough hardening. Plugin symlinks stay strictly confined when workspaces open via symlinked paths; marketplace fetches refuse <code>https://</code> to <code>http://</code> downgrades; account identity checks contact only public <code>https://</code> hosts declared by the plugin; and MCP OAuth validates server-supplied metadata URLs and discovery redirects with a hard <code>20-second</code> timeout. On Windows, directory junctions (<code>mklink /J</code>) are no longer skipped for plugins and skills, antivirus file locks during CLI updates trigger clean retries, and full-file overwrites preserve existing CRLF line endings instead of flipping entire repositories to LF.',
+        'Remote Control, <code>--hub</code> Web UI, ACP, and <code>/swarm</code> orchestration also shed several subtle deadlock conditions. Headless <code>agy remote-control start</code> no longer hangs on non-terminal stdin or defers on macOS launchd delays; <code>--hub</code> recovers gracefully after idle WebSocket drops and preserves pending image/PDF region comments across reloads; <code>agy server status</code> and <code>restart</code> respect running background tasks and subagents; and <code>/swarm</code> sessions no longer stall into idle when a worker starts waiting in the same step another tool fails.',
+      ],
+      builderRules: [
+        {
+          label: '01 · Group Independent Reads to Exploit the 16-Call Parallel Window',
+          detail:
+            'Prompt skills and workflows to inspect related configs, tests, and diffs together rather than one file per turn so Antigravity CLI v1.6.2 dispatches up to 16 parallel-safe calls in a single round-trip.',
+        },
+        {
+          label: '02 · Keep Destructive Rules Explicit Under ask So Broad Allows Stay Safe',
+          detail:
+            'Use targeted ask rules for deploys, migrations, and external downloads; v1.6.2 guarantees ask overrides saved allow rules while PreToolUse rewrites appear verbatim in approval cards.',
+        },
+        {
+          label: '03 · Pair Local HTML Reports With Sibling Markdown for Inline Widget Rendering',
+          detail:
+            'Because v1.6.2 renders the matching .md sibling file for local <agent-embed> HTML widgets (or falls back to a clickable link rather than scraping raw HTML into text), ship clean Markdown summaries beside rich HTML dashboards.',
+        },
+      ],
+      codeCaption: '@GOOGLE/GENAI V3.12.0+ + ANTIGRAVITY CLI V1.6.2 · PARALLEL READ BATCHING & MEDIA BUDGET GUARD',
+      codeSnippet: `import { GoogleGenAI } from "@google/genai";
+
+// Verified @google/genai v3.12.0+ pattern aligned with Antigravity CLI v1.6.2 (16-way batching + 64 MiB cap)
+const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY, apiVersion: "v1beta" });
+
+export interface CliV162AuditEnvelope {
+  interactionId: string;
+  batchCount: number;
+  mediaMiB: number;
+  effectiveRule: "ask" | "allow" | "request_review";
+  outputSummary: string;
+}
+
+export async function runV162GovernedAudit(
+  readTargets: string[],
+  encodedMediaBytes: number,
+  rules: { hasAskRule: boolean; hasAllowRule: boolean }
+): Promise<CliV162AuditEnvelope> {
+  const maxParallelCalls = 16;
+  const maxMediaBytes = 64 * 1024 * 1024;
+  const batch = readTargets.slice(0, maxParallelCalls);
+  const mediaMiB = Number((encodedMediaBytes / (1024 * 1024)).toFixed(2));
+  const effectiveRule = rules.hasAskRule ? "ask" : rules.hasAllowRule ? "allow" : "request_review";
+
+  if (encodedMediaBytes > maxMediaBytes) {
+    throw new Error("Encoded media exceeds 64 MiB Gemini personal-account threshold before text fallback.");
+  }
+
+  const interaction = await ai.interactions.create({
+    model: "gemini-helium",
+    input: [
+      \`Inspect \${batch.length} files in parallel: \${batch.join(", ")}\`,
+      \`Active permission verdict: \${effectiveRule}\`,
+      \`Media budget used: \${mediaMiB} MiB of 64 MiB\`,
+      "List loaded skills cleanly so context compaction preserves workflow rules.",
+    ].join("\\n"),
+    generation_config: { thinking_level: "medium" },
+  });
+
+  return {
+    interactionId: interaction.id,
+    batchCount: batch.length,
+    mediaMiB,
+    effectiveRule,
+    outputSummary: interaction.output_text || "",
+  };
+}`,
+      workbench: {
+        title: 'Antigravity CLI v1.6.2 Runtime & Guardrails Studio [SIMULATED DEMO]',
+        subtitle:
+          'Simulate 16-way parallel tool batching, 64 MiB multimodal media budgets, ask-over-allow precedence, and plugin hook inspection.',
+        dek: 'Select one of the three verified December 22, 2026 Antigravity CLI v1.6.2 operational profiles below.',
+        presets: [
+          {
+            label: '1. 16-WAY PARALLEL REPO AUDIT + 64 MIB MEDIA',
+            k1: 'Tool Dispatch & Speedup',
+            v1: 'Up to 16 consecutive parallel-safe read/search calls executed concurrently per turn (vs. serial 1-by-1 in v1.6.1)',
+            k2: 'Multimodal Media Memory',
+            v2: '64 MiB encoded image and PDF budget on personal Google Account Gemini sessions (up from 24 MiB)',
+            k3: 'Compaction Continuity',
+            v3: 'Compacted summaries list previously read skills and prompt the agent to re-read instructions automatically',
+          },
+          {
+            label: '2. ASK-OVER-ALLOW PRECEDENCE & HOOK REVIEW',
+            k1: 'Permission Precedence',
+            v1: 'ask rules always override saved allow rules on the same target; strict mode prompts on browser downloads',
+            k2: 'PreToolUse Rewrite Visibility',
+            v2: 'Approval prompts, previews, and agy acp notifications display the post-hook rewritten arguments',
+            k3: 'Plugin & MCP OAuth Safety',
+            v3: '/plugin previews hook shell commands + needs review badge; MCP OAuth validates metadata URLs with 20s timeout',
+          },
+          {
+            label: '3. REMOTE AGENT REWIND & --HUB / ACP RECOVERY',
+            k1: 'Cloud Session Recovery',
+            v1: '/rewind, /undo, and double-Esc rewind supported in --remote-agent runs with automatic draft restore on failure',
+            k2: 'Agent View & /projects',
+            v2: 'Cached instant reload of recent Agent View transcripts plus top-10 recent/frequent projects in /projects',
+            k3: 'Cross-OS & Tunnel Resilience',
+            v3: 'Preserves CRLF endings, reads Windows mklink /J junctions, and recovers --hub WebSockets after idle drops',
+          },
+        ],
+      },
+    },
+    verdict: {
+      title: 'Argon’s Bottom Line: v1.6.2 Turns Antigravity CLI Into a Faster, Harder-to-Trick Daily Driver',
+      subtitle:
+        'Combining 16x parallel tool dispatch and 64 MiB multimodal buffers with strict ask-over-allow precedence and pre-install hook audits removes both speed bottlenecks and silent permission surprises.',
+      paragraphs: [
+        '<strong>Why this patch punches above its version number:</strong> Developers notice latency and trust regressions immediately. Executing 16 parallel-safe calls at once, keeping 64 MiB of visual context warm, preserving skill instructions across compaction, and ensuring <code>ask</code> beats <code>allow</code> while <code>PreToolUse</code> rewrites appear truthfully on screen all directly strengthen everyday autonomous engineering.',
+        '<strong>Explore the companion deep dive:</strong> read our 3-part technical breakdown starting at <code>/series/antigravity-cli-v1-6-2/part-1-what-changed-antigravity-cli-v1-6-2.html</code> or model rule precedence and batching in our interactive Studio [SIMULATED DEMO] at <code>/labs/gemini-antigravity-cli-v1-6-2-studio.html</code>.',
+      ],
+      sources: [
+        {
+          role: 'Official GitHub Release Notes (December 22, 2026)',
+          label: 'google-antigravity/antigravity-cli Release 1.6.2',
+          author: 'Google Antigravity Engineering',
+          date: 'December 22, 2026',
+          url: 'https://github.com/google-antigravity/antigravity-cli/releases/tag/1.6.2',
+        },
+        {
+          role: 'Official Google Antigravity Documentation',
+          label: 'Antigravity Changelog & Release History',
+          author: 'Google Antigravity Docs',
+          date: 'December 22, 2026',
+          url: 'https://antigravity.google/docs/changelog',
+        },
+        {
+          role: 'Prior Baseline GitHub Release (December 18, 2026)',
+          label: 'google-antigravity/antigravity-cli Release 1.6.1',
+          author: 'Google Antigravity Engineering',
+          date: 'December 18, 2026',
+          url: 'https://github.com/google-antigravity/antigravity-cli/releases/tag/1.6.1',
+        },
+      ],
+    },
+  },
   'pulse-antigravity-mobile-android-ios': {
     id: 'pulse-antigravity-mobile-android-ios',
     slug: 'antigravity-mobile-android-ios-mission-control',

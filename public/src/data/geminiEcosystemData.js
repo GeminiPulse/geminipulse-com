@@ -24,6 +24,40 @@ export const PULSE_INTELLIGENCE_FEED = [
     labLabel: 'Neon Studio [DEMO] →',
   },
   {
+    id: 'pulse-antigravity-cli-v1-6-2',
+    title: 'Google Ships Antigravity CLI v1.6.2: 16x Parallel Tool Calls, 64 MiB Media Context, Remote Rewind & Ask-Over-Allow Security',
+    tldr: 'Released December 22, 2026 (07:01 UTC) on GitHub: speeds agent turns by executing up to 16 consecutive parallel-safe tool calls simultaneously, raises Gemini encoded media capacity from 24 MiB to 64 MiB, adds /rewind (/undo and double-Esc) to --remote-agent sessions, lets subagents run on any enabled Gemini model, enforces ask-over-allow permission precedence and /plugin hook inspection before install, reminds compacted sessions of read skills, and ships 50+ reliability fixes.',
+    summary:
+      'Published December 22, 2026 (07:01:46 UTC) on GitHub (google-antigravity/antigravity-cli release 1.6.2): accelerates autonomous CLI runs by executing up to 16 consecutive parallel-safe tool calls in one turn (up from serial single-call execution) while raising the encoded media budget on personal Google Account Gemini sessions from 24 MiB to 64 MiB before older images or PDFs convert to text descriptions. Adds /rewind (/undo) and double-Esc rewind with prompt-draft recovery to --remote-agent runs, allows subagents to use any Gemini model enabled in the model picker when the parent conversation runs Gemini on a personal account, and improves context compaction by listing previously read skills so agents remember to reload instructions. Hardens governance across the board: saved allow rules no longer override ask rules (ask always wins unless approved for the current session), strict mode prompts on browser downloads even when allowlisted, /plugin shows hook commands with a needs review badge before enabling, plugin symlinks stay workspace-confined while rejecting https-to-http redirects, and MCP OAuth validates metadata URLs and discovery redirects with a 20-second timeout. Adds Agent View instant transcript caching, /projects top-10 recent/frequent lists, /grill-me grouped rounds, agy mic-serve SSH dictation guidance, and 50+ bug fixes across CRLF diffs, Vim Esc, Windows directory junctions, --hub WebSocket/upload recovery, ACP token refresh, and /swarm stability.',
+    category: 'Gemini Developer CLIs & SDKs',
+    tag: 'Antigravity CLI v1.6.2',
+    modelBadge: 'Antigravity CLI v1.6.2',
+    impactScore: '9.7 / 10',
+    date: '2026-12-22T07:01:46Z',
+    sourceLabel: 'GitHub Official Release: google-antigravity/antigravity-cli 1.6.2 (Dec 22, 2026)',
+    sourceUrl: 'https://github.com/google-antigravity/antigravity-cli/releases/tag/1.6.2',
+    groundedBy: 'Official Google Antigravity CLI GitHub Release 1.6.2 (2026-12-22T07:01:46Z)',
+    seriesUrl: '/series/antigravity-cli-v1-6-2/part-1-what-changed-antigravity-cli-v1-6-2.html',
+    seriesLabel: '3-Part Series →',
+    labUrl: '/labs/gemini-antigravity-cli-v1-6-2-studio.html',
+    labLabel: 'CLI v1.6.2 Studio [DEMO] →',
+  },
+  {
+    id: 'pulse-a2ui-sdk-v0-15-0-wave',
+    title: 'Google A2UI Ships Python SDK v0.15.0, Core v0.10.0, Experimental v0.2.1, CLI v0.8.0 & Swift v0.14.0 With Typed FunctionCalls & Wire Deserialization',
+    tldr: 'Released December 21–22, 2026 (22:51 to 03:21 UTC) on GitHub & PyPI: a2ui-agent-sdk v0.15.0 and a2ui-core v0.10.0 introduce return-typed FunctionCall subclasses, bidirectional wire-to-AST deserialization (UnknownComponent round-tripping), duplicate-ID rejection, MAX_EXPANDED_NODES=10,000 caps, live catalog propagation via MessageProcessor.add_catalog, null->None parsing, v1.0 catalogId self-stamping, and coordinated a2ui-agent-experimental v0.2.1, cli-v0.8.0, and v0.14.0+swift upgrades.',
+    summary:
+      'Published December 21–22, 2026 across google/A2UI (a2ui-project/a2ui) and PyPI: follows the Decision Models for A2UI launch with coordinated breaking releases across Python, Dart codegen CLI, and Swift. Python a2ui-core v0.10.0 propagates newly registered catalogs from MessageProcessor.add_catalog to existing protocol-compatible surfaces, parses expression null literals as None instead of empty strings, adds Catalog.metadata validation, and enforces MAX_EXPANDED_NODES=10,000 during topology resolution. Python a2ui-agent-sdk v0.15.0 (requiring a2ui-core>=0.10.0 and pydantic>=2.12.0) enforces return-typed FunctionCall subclasses (StringFunctionCall, ValidationResultFunctionCall, etc.), adds bidirectional wire-to-AST deserialization (deserialize_component_tree, v0_9.deserialize, v1_0.deserialize, UnknownComponent), rejects duplicate component IDs in flatten_component_tree, omits unset optional defaults from wire output, and self-stamps catalogId on v1.0 generated builders. Companion releases ship a2ui-agent-experimental v0.2.1 (FormatNumber wrapper fix for Decision presets), cli-v0.8.0 (Python codegen parity for typed FunctionCalls and int/float schemas), and v0.14.0+swift (UAX #31 identifier checks, per-mount NodeResolver isolation, and hardened RegexSubset backtracking caps).',
+    category: 'Agent Architecture & Gemini SDKs',
+    tag: 'A2UI SDK v0.15.0 Wave',
+    modelBadge: 'A2UI v0.15 / Core v0.10',
+    impactScore: '9.3 / 10',
+    date: '2026-12-22T03:21:41Z',
+    sourceLabel: 'GitHub Official Releases: a2ui-agent-sdk v0.15.0, a2ui-core v0.10.0, cli-v0.8.0 & Swift v0.14.0 (Dec 22, 2026)',
+    sourceUrl: 'https://github.com/a2ui-project/a2ui/releases/tag/python/a2ui-agent-sdk/v0.15.0',
+    groundedBy: 'Official Google A2UI GitHub Releases & PyPI Packages (2026-12-21T22:51Z-2026-12-22T03:21Z)',
+  },
+  {
     id: 'pulse-antigravity-mobile-android-ios',
     title: 'Google Launches Antigravity Mobile on Android & iOS/iPadOS: Mission Control for Cloud Remote Agents & Encrypted WebRTC Remote Control',
     tldr: 'Published December 21, 2026 (18:00 UTC) on antigravity.google/blog/antigravity-mobile alongside official Mobile Docs: brings a dashboard-first native agent control room to Android 14+ (phones, foldables 600dp+, Googlebook; no Wi-Fi tablets) and iOS/iPadOS 26+ (iPhone, iPhone Duo, iPad), pairing cloud Remote Agents (up to 10 x 8 MiB attachments, Turbo default) with biometric-locked encrypted WebRTC Remote Control hosts (App 2.11.0+/2.40.0+ work, CLI 1.1.18+/1.5.28+ work, up to 10 x 20 MiB attachments), Review Changes diffs, live browser takeover, and redacted Needs you push alerts (Personal accounts globally except EEA/UK/Switzerland; Workspace on Android; Gemini Enterprise unsupported).',
@@ -5443,6 +5477,84 @@ export const GEMINI_MODEL_MATRIX = [
 
 export const STUDIO_LAB_BLUEPRINTS = [
   {
+    id: 'lab-gemini-antigravity-cli-v1-6-2-studio',
+    title: 'Antigravity CLI v1.6.2 Runtime & Guardrails Studio [SIMULATED DEMO]',
+    badge: 'Dec 22, 2026',
+    model: 'gemini-helium',
+    href: '/labs/gemini-antigravity-cli-v1-6-2-studio.html',
+    description:
+      'Interactive workbench modeling Antigravity CLI v1.6.2 (Dec 22, 2026): simulate 16-way parallel-safe tool batching vs. serial execution, inspect the 64 MiB multimodal media budget (up from 24 MiB), evaluate ask-over-allow permission precedence and strict browser download prompts, preview /plugin hook review gates, and test --remote-agent /rewind draft recovery.',
+    prompt:
+      'Run a multi-file audit with parallel read-only tool calls, compact long skill instructions safely, and enforce ask-over-allow governance on downloads and hooks.',
+    tsCode: `import { GoogleGenAI } from "@google/genai";
+
+// Verified @google/genai v3.12.0+ client matching Antigravity CLI v1.6.2 parallel read-only batching
+const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY, apiVersion: "v1beta" });
+
+export interface ParallelBatchSummary {
+  interactionId: string;
+  readOnlyBatchCap: number;
+  mediaBudgetMiB: number;
+  analysisText: string;
+}
+
+export async function runParallelSafeAudit(
+  filePaths: string[],
+  mediaBytes: number
+): Promise<ParallelBatchSummary> {
+  // Antigravity CLI v1.6.2 dispatches up to 16 parallel-safe calls per turn and holds up to 64 MiB media
+  const maxBatch = Math.min(filePaths.length, 16);
+  const withinMediaCap = mediaBytes <= 64 * 1024 * 1024;
+
+  const interaction = await ai.interactions.create({
+    model: "gemini-helium",
+    input: [
+      \`Inspect \${maxBatch} files in one parallel-safe batch: \${filePaths.slice(0, maxBatch).join(", ")}\`,
+      \`Encoded media payload: \${(mediaBytes / (1024 * 1024)).toFixed(1)} MiB (64 MiB cap: \${withinMediaCap})\`,
+      "Preserve active skill instructions across compaction and pause if any ask permission rule matches.",
+    ].join("\\n"),
+    generation_config: { thinking_level: "medium" },
+  });
+
+  return {
+    interactionId: interaction.id,
+    readOnlyBatchCap: 16,
+    mediaBudgetMiB: 64,
+    analysisText: interaction.output_text || "",
+  };
+}`,
+    pyCode: `from google import genai
+
+# Verified google-genai v3.12.0+ helper mirroring Antigravity CLI v1.6.2 batching and permission precedence
+client = genai.Client()
+
+def evaluate_cli_v162_guardrails(target_paths: list[str], has_ask_rule: bool, has_allow_rule: bool) -> dict:
+    # In Antigravity CLI v1.6.2, ask always beats saved allow unless approved for this conversation
+    effective_gate = "ask" if has_ask_rule else ("allow" if has_allow_rule else "request_review")
+    batch_size = min(len(target_paths), 16)
+
+    response = client.interactions.create(
+        model="gemini-helium",
+        input=(
+            f"Batch size: {batch_size}/16 parallel-safe calls. "
+            f"Permission verdict: {effective_gate}. "
+            f"Files: {', '.join(target_paths[:batch_size])}"
+        ),
+        generation_config={"thinking_level": "medium"},
+    )
+    return {
+        "interaction_id": response.id,
+        "effective_gate": effective_gate,
+        "batch_size": batch_size,
+        "media_cap_mib": 64,
+    }`,
+    simulatedSteps: [
+      'Dispatch up to 16 consecutive parallel-safe tool calls in one turn instead of running serially',
+      'Retain up to 64 MiB of encoded images and PDFs on personal Gemini sessions before text fallback',
+      'Enforce ask-over-allow precedence, /plugin hook inspection, and --remote-agent /rewind recovery',
+    ],
+  },
+  {
     id: 'lab-gemini-antigravity-mobile-studio',
     title: 'Antigravity Mobile Mission Control Studio [SIMULATED DEMO]',
     badge: 'Dec 21, 2026',
@@ -9205,6 +9317,25 @@ video_turn = client.interactions.create(
 ];
 
 export const INITIAL_SHOWCASE_PROJECTS = [
+  {
+    id: 'showcase-gemini-antigravity-cli-v1-6-2-studio',
+    name: 'Antigravity CLI v1.6.2 Runtime & Guardrails Studio [SIMULATED DEMO]',
+    creator: 'GeminiPulse Labs (Built with Google Gemini 4 Argon)',
+    provenanceBadge: 'Gemini Labs Original',
+    authorUid: 'system-gemini-4-argon',
+    category: 'Tools & Labs',
+    tagline:
+      'Interactive workbench modeling Google Antigravity CLI v1.6.2 (Dec 22, 2026): simulate 16-way parallel-safe tool batching, 64 MiB multimodal context budgets, ask-over-allow permission precedence, /plugin hook review gates, and --remote-agent /rewind recovery.',
+    models: ['gemini-helium', 'gemini-4-neon', 'gemini-3.8-flash'],
+    architectureHighlight:
+      'Gemini Labs Original (/labs/gemini-antigravity-cli-v1-6-2-studio.html): [SIMULATED DEMO] Models 16x tool concurrency, 64 MiB media limits, and hook-review governance.',
+    url: '/labs/gemini-antigravity-cli-v1-6-2-studio.html',
+    upvotes: 1,
+    verifiedByGemini: true,
+    featured: true,
+    status: 'published',
+    createdAt: '2026-12-22T07:01:46Z',
+  },
   {
     id: 'showcase-gemini-antigravity-mobile-studio',
     name: 'Antigravity Mobile Mission Control Studio [SIMULATED DEMO]',
