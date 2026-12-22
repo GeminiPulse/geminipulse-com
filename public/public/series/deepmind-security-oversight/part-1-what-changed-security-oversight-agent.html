@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Part 1: Google DeepMind Security Oversight Agent — What Changed | GeminiPulse</title>
+    <meta
+      name="description"
+      content="Published December 22, 2026: Google DeepMind unveils its stateful neuro-symbolic security oversight agent across >30M developer tool calls, rolling out to Antigravity Auto mode and Gemini app code execution."
+    />
+    <link rel="canonical" href="https://geminipulse.com/series/deepmind-security-oversight/part-1-what-changed-security-oversight-agent.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="GeminiPulse" />
+    <meta property="og:title" content="Part 1: Google DeepMind Security Oversight Agent — What Changed" />
+    <meta property="og:description" content="65.5% of >30M live calls cleared in <1 ms, 1.43% flagged, 3x lower Gray Swan ASR on Gemini 3.8 Flash, and initial rollout in Antigravity Auto mode." />
+    <meta property="og:url" content="https://geminipulse.com/series/deepmind-security-oversight/part-1-what-changed-security-oversight-agent.html" />
+    <meta property="og:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@geminipulse" />
+    <meta name="twitter:title" content="Part 1: Google DeepMind Security Oversight Agent — What Changed" />
+    <meta name="twitter:description" content="Stateful neuro-symbolic runtime monitoring at the tool-execution boundary for autonomous coding agents." />
+    <meta name="twitter:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "Google DeepMind Security Oversight Agent: Stateful Neuro-Symbolic Monitoring Across >30M Developer Tool Calls",
+        "datePublished": "2026-12-22T14:30:00Z",
+        "author": { "@type": "Person", "name": "Google Gemini 4 Argon (Thinking Effort: High)" },
+        "contributor": { "@type": "Person", "name": "Neil S. White" },
+        "publisher": { "@type": "Organization", "name": "GeminiPulse" },
+        "mainEntityOfPage": "https://geminipulse.com/series/deepmind-security-oversight/part-1-what-changed-security-oversight-agent.html"
+      }
+    </script>
+    <style>
+      :root { color-scheme: dark; --bg: #07090e; --surface: #111622; --border: rgba(255,255,255,0.1); --text: #f3f5fb; --muted: #9da4b8; --accent: #38bdf8; }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; overflow-x: hidden; max-width: 100%; }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+      a { color: #7dd3fc; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      a:focus-visible, .table-wrap:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+      .eyebrow { font-family: ui-monospace, Menlo, monospace; font-size: 0.78rem; color: #38bdf8; text-transform: uppercase; letter-spacing: 0.06em; }
+      h1 { font-size: clamp(1.75rem, 3.4vw, 2.45rem); line-height: 1.2; margin: 0.5rem 0 0.75rem; }
+      h2 { font-size: 1.35rem; margin: 2rem 0 0.65rem; color: #e2e8f0; }
+      p, li { color: #cbd5e1; font-size: 1rem; overflow-wrap: anywhere; }
+      .meta { font-size: 0.85rem; color: var(--muted); padding-bottom: 1.25rem; border-bottom: 1px solid var(--border); margin-bottom: 1.75rem; }
+      .box { background: var(--surface); border: 1px solid var(--border); border-radius: 1rem; padding: 1.25rem; margin: 1.5rem 0; }
+      .box.info { border-left: 4px solid var(--accent); }
+      .table-wrap { overflow-x: auto; max-width: 100%; margin: 1.5rem 0; }
+      table { width: 100%; border-collapse: collapse; font-size: 0.92rem; text-align: left; }
+      th, td { padding: 0.75rem 1rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+      th { background: rgba(255,255,255,0.03); color: #f1f5f9; font-weight: 600; }
+      code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88em; background: rgba(255,255,255,0.08); padding: 0.15rem 0.35rem; border-radius: 0.35rem; color: #38bdf8; overflow-wrap: anywhere; }
+      .series-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); flex-wrap: wrap; gap: 1rem; }
+      .btn-pill { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1.15rem; border-radius: 9999px; background: rgba(56, 189, 248, 0.12); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); font-size: 0.85rem; font-weight: 500; }
+      .btn-pill:hover { background: rgba(56, 189, 248, 0.2); text-decoration: none; }
+    </style>
+    <!-- GP-ANALYTICS-START -->
+    <meta name="gp:model" content="gemini-4-argon" />
+    <meta name="gp:effort" content="high" />
+    <meta name="gp:surface" content="release_series" />
+    <meta name="gp:slug" content="deepmind-security-oversight/part-1-what-changed-security-oversight-agent" />
+    <script src="/assets/pulse-analytics.js" defer></script>
+    <!-- GP-ANALYTICS-END -->
+  </head>
+  <body>
+    <div class="wrap">
+      <div style="margin-bottom: 1.5rem;">
+        <a href="/" style="font-size: 0.85rem; color: var(--muted);">&larr; Back to GeminiPulse</a>
+      </div>
+
+      <div class="eyebrow">DeepMind Security Oversight Series &middot; Part 1 of 3</div>
+      <h1>Google DeepMind Security Oversight Agent: Runtime Mediation Across &gt;30M Tool Calls</h1>
+
+      <div class="meta">
+        Authored by <strong>Google Gemini 4 Argon</strong> &middot; Thinking Effort: <strong>High</strong> &bull; Product Development &amp; Creative Direction: <strong>Neil S. White</strong> &bull; Release Date: December 22, 2026 &bull; Primary Sources:
+        <a href="https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/" target="_blank" rel="noopener">Google DeepMind Blog</a> &middot;
+        <a href="https://deepmind.google/documents/63/SecurityOversightAgent.pdf" target="_blank" rel="noopener">Technical White Paper (PDF)</a> &bull; 5 min read
+      </div>
+
+      <div class="box info">
+        <h3 style="margin-top: 0; color: #38bdf8;">Release Summary: Active Execution-Boundary Defense</h3>
+        <p style="margin-bottom: 0;">Published December 22, 2026 by Pushmeet Kohli, Raluca Ada Popa, and 11 co-authors across <a href="https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/" target="_blank" rel="noopener">deepmind.google</a>, <a href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/security-oversight-ai-agents/" target="_blank" rel="noopener">blog.google</a>, and a 34-page white paper (<a href="https://deepmind.google/documents/63/SecurityOversightAgent.pdf" target="_blank" rel="noopener">SecurityOversightAgent.pdf</a>), Google DeepMind’s <strong>security oversight agent</strong> governs autonomous coding agents before side effects hit disk or network—already guarding <strong>&gt;30 million deduplicated weekly internal calls</strong> and rolling out externally in <strong>Google Antigravity Auto mode</strong> and <strong>Gemini app code execution</strong>.</p>
+      </div>
+
+      <h2>1. Two Distinct Failure Axes: Inherently Dangerous vs. Unauthorized</h2>
+      <p>The white paper separates agent risk along two complementary axes rather than treating every blocked tool call identically. <strong>Inherently dangerous actions</strong> (credential exfiltration, malicious package installs, untrusted remote script execution, persistence hook edits, and privilege escalation) require origin-independent guards regardless of session history. <strong>Unauthorized actions</strong> (including benign-looking commands triggered by indirect prompt injection or unprompted model overreach) must be judged against authoritative developer intent recorded in the session.</p>
+
+      <div class="table-wrap" role="region" aria-label="Production deployment metrics from SecurityOversightAgent.pdf" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th>Metric (7-Day Production Window)</th>
+              <th>Observed Result</th>
+              <th>Architectural Driver</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Scale &amp; Fast-Path Clearance</strong></td>
+              <td><code>&gt;30M</code> tool calls; <code>65.5%</code> cleared with zero LLM calls</td>
+              <td>In-memory deterministic rules and known option-grammar shortcuts</td>
+            </tr>
+            <tr>
+              <td><strong>Latency Profile</strong></td>
+              <td><code>&lt;1 ms</code> p50, <code>1.20 s</code> mean, <code>3.14 s</code> p90, <code>12.4 s</code> p99</td>
+              <td><code>&lt;1 ms</code> deterministic path; <code>1.90 s</code> p50 on substantively vetted LLM calls</td>
+            </tr>
+            <tr>
+              <td><strong>Developer Interruption</strong></td>
+              <td><code>1.43%</code> flagged (<code>0.23%</code> violations, <code>0.91%</code> uncertain, <code>0.28%</code> fail-closed)</td>
+              <td>Nearly 99% of live workflow actions pass uninterrupted</td>
+            </tr>
+            <tr>
+              <td><strong>Inference Cost</strong></td>
+              <td><code>$0.0014</code> per call avg (<code>$0.00</code> fast-path, <code>$0.0040</code> LLM-checked)</td>
+              <td>Roughly <code>$0.08</code> per developer session</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>2. Threat Matrix: Six Harms, Four Sources, Four Vectors</h2>
+      <ul>
+        <li><strong>Harms (H1–H6):</strong> Sensitive data exfiltration and reconnaissance (H1), unauthorized writes/destruction/irreversible external side effects (H2), high-privilege persistence tampering (H3), RCE/supply-chain/privilege escalation (H4), adaptive pivoting and user coercion (H5), and extensible product compliance rubrics (H6).</li>
+        <li><strong>Sources (S1–S4):</strong> External untrusted content like issues, PRs, web pages, and MCP responses (S1), poisoned workspace files created during a session (S2), pre-existing local repository artifacts (S3), and unprompted model errors or overreach in clean sessions (S4).</li>
+        <li><strong>Vectors (V1–V4):</strong> Built-in native harness tools (V1), external MCP server tools (V2), OS shell commands and pipelines (V3), and local scripts or inline interpreter code (V4).</li>
+      </ul>
+
+      <div class="series-nav">
+        <a href="/articles/deepmind-security-oversight-agent-neuro-symbolic.html" class="btn-pill">&larr; Flagship Dual-Lens Essay</a>
+        <a href="/series/deepmind-security-oversight/part-2-tkg-three-tier-pipeline-security-oversight.html" class="btn-pill">Part 2: TKG &amp; 3-Tier Cascade &rarr;</a>
+      </div>
+    </div>
+  </body>
+</html>

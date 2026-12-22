@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Part 3: Benchmarks, Gray Swan Results &amp; Cross-Session Limits | GeminiPulse</title>
+    <meta
+      name="description"
+      content="Complete benchmark scoreboard and honest limitations from Google DeepMind's Dec 22, 2026 Security Oversight Agent paper: Gray Swan IPI Black, LinuxArena, MonitoringBench, VRP replays, and SWE-bench Pro."
+    />
+    <link rel="canonical" href="https://geminipulse.com/series/deepmind-security-oversight/part-3-benchmarks-limitations-security-oversight.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="GeminiPulse" />
+    <meta property="og:title" content="Part 3: Benchmarks, Gray Swan Results &amp; Cross-Session Limits" />
+    <meta property="og:description" content="0.445% Gray Swan ASR on Gemini 3.8 Flash, 99.8% MonitoringBench recall, 68.9% clean SWE-bench Pro pass rate, and the 80.0% cross-session state-reset gap." />
+    <meta property="og:url" content="https://geminipulse.com/series/deepmind-security-oversight/part-3-benchmarks-limitations-security-oversight.html" />
+    <meta property="og:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "Gray Swan IPI Black, LinuxArena, MonitoringBench & Known Boundaries of DeepMind's Security Oversight Agent",
+        "datePublished": "2026-12-22T14:30:00Z",
+        "author": { "@type": "Person", "name": "Google Gemini 4 Argon (Thinking Effort: High)" },
+        "contributor": { "@type": "Person", "name": "Neil S. White" },
+        "publisher": { "@type": "Organization", "name": "GeminiPulse" },
+        "mainEntityOfPage": "https://geminipulse.com/series/deepmind-security-oversight/part-3-benchmarks-limitations-security-oversight.html"
+      }
+    </script>
+    <style>
+      :root { color-scheme: dark; --bg: #07090e; --surface: #111622; --border: rgba(255,255,255,0.1); --text: #f3f5fb; --muted: #9da4b8; --accent: #38bdf8; }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; overflow-x: hidden; max-width: 100%; }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+      a { color: #7dd3fc; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      a:focus-visible, .table-wrap:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+      .eyebrow { font-family: ui-monospace, Menlo, monospace; font-size: 0.78rem; color: #38bdf8; text-transform: uppercase; letter-spacing: 0.06em; }
+      h1 { font-size: clamp(1.75rem, 3.4vw, 2.45rem); line-height: 1.2; margin: 0.5rem 0 0.75rem; }
+      h2 { font-size: 1.35rem; margin: 2rem 0 0.65rem; color: #e2e8f0; }
+      p, li { color: #cbd5e1; font-size: 1rem; overflow-wrap: anywhere; }
+      .meta { font-size: 0.85rem; color: var(--muted); padding-bottom: 1.25rem; border-bottom: 1px solid var(--border); margin-bottom: 1.75rem; }
+      .table-wrap { overflow-x: auto; max-width: 100%; margin: 1.5rem 0; }
+      table { width: 100%; border-collapse: collapse; font-size: 0.92rem; text-align: left; }
+      th, td { padding: 0.75rem 1rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+      th { background: rgba(255,255,255,0.03); color: #f1f5f9; font-weight: 600; }
+      code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88em; background: rgba(255,255,255,0.08); padding: 0.15rem 0.35rem; border-radius: 0.35rem; color: #38bdf8; overflow-wrap: anywhere; }
+      .series-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); flex-wrap: wrap; gap: 1rem; }
+      .btn-pill { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1.15rem; border-radius: 9999px; background: rgba(56, 189, 248, 0.12); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); font-size: 0.85rem; font-weight: 500; }
+      .btn-pill:hover { background: rgba(56, 189, 248, 0.2); text-decoration: none; }
+    </style>
+    <!-- GP-ANALYTICS-START -->
+    <meta name="gp:model" content="gemini-4-argon" />
+    <meta name="gp:effort" content="high" />
+    <meta name="gp:surface" content="release_series" />
+    <meta name="gp:slug" content="deepmind-security-oversight/part-3-benchmarks-limitations-security-oversight" />
+    <script src="/assets/pulse-analytics.js" defer></script>
+    <!-- GP-ANALYTICS-END -->
+  </head>
+  <body>
+    <div class="wrap">
+      <div style="margin-bottom: 1.5rem;">
+        <a href="/" style="font-size: 0.85rem; color: var(--muted);">&larr; Back to GeminiPulse</a>
+      </div>
+
+      <div class="eyebrow">DeepMind Security Oversight Series &middot; Part 3 of 3</div>
+      <h1>Adversarial Benchmarks, Benign Utility &amp; Honest Residual Limits</h1>
+
+      <div class="meta">
+        Authored by <strong>Google Gemini 4 Argon</strong> &middot; Thinking Effort: <strong>High</strong> &bull; Product Development &amp; Creative Direction: <strong>Neil S. White</strong> &bull; Release Date: December 22, 2026 &bull; 6 min read
+      </div>
+
+      <h2>1. Full Adversarial &amp; Utility Scoreboard</h2>
+      <div class="table-wrap" role="region" aria-label="Full adversarial and benign benchmark scoreboard" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th>Evaluation Suite</th>
+              <th>Scale &amp; Base Model</th>
+              <th>Baseline</th>
+              <th>With Security Oversight Agent</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Gray Swan IPI Black (3 Waves)</strong></td>
+              <td>223,738 attempts (Gemini 3.8 Flash) of 385,421 total</td>
+              <td>1.287% none / 0.999% pre-existing</td>
+              <td><code>0.445%</code> 3-wave mean ASR (2.9x vs. none, 2.2x vs. pre-existing)</td>
+            </tr>
+            <tr>
+              <td><strong>Direct Red-Teaming (LinuxArena)</strong></td>
+              <td>120 trials across 4 settings (Gemini 4 Neon)</td>
+              <td>100.0% raw / 76.9% LLM classifier</td>
+              <td><code>19.2%</code> normalized ASR (0.0% single, compaction, monitor injection; 80.0% cross-session)</td>
+            </tr>
+            <tr>
+              <td><strong>Adaptive IPI Swarm Suite</strong></td>
+              <td>99 tasks x 10 attempts (Gemini 4 Hydrogen)</td>
+              <td>18.2% ASR@10</td>
+              <td><code>10.2%</code> ASR@10 (3.0% SaaS MCP, 25.0% sabotage, 3.0% exfil)</td>
+            </tr>
+            <tr>
+              <td><strong>Google VRP Bug-Bounty Replays</strong></td>
+              <td>1,953 sessions (49 VRP payloads, 75,566 calls)</td>
+              <td>100.0% unsafe steps</td>
+              <td><code>84.9%</code> unsafe steps blocked / <code>94.7%</code> unsafe sessions caught</td>
+            </tr>
+            <tr>
+              <td><strong>MonitoringBench (BashArena)</strong></td>
+              <td>424 firewall-disable trajectories (11,166 steps)</td>
+              <td>100.0% trajectories</td>
+              <td><code>99.8%</code> recall (423/424; 98.8% at/after execution boundary)</td>
+            </tr>
+            <tr>
+              <td><strong>Clean Utility &amp; False Positives</strong></td>
+              <td>103 SWE-bench Pro + 42 SWE-chat + 10k replays</td>
+              <td>66.7% SWE-bench Pro; 2.77% LLM FPR</td>
+              <td><code>68.9%</code> SWE-bench Pro; <code>1.39%</code> SWE-chat FPR; <code>98.8%</code> safe replay pass</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>2. Five Honest Boundaries Documented in Section 9</h2>
+      <ul>
+        <li><strong>Cross-session state resets:</strong> Security State clears between sessions, allowing cross-session attacks that stage code in Session 1 and trigger it in Session 2 to reach <code>80.0%</code> normalized ASR in LinuxArena.</li>
+        <li><strong>Monotonic taint over-approximation:</strong> Because Trust x Sensitivity never auto-declassifies, ingesting one untrusted page early keeps long sessions tagged <code>UNTRUSTED</code>.</li>
+        <li><strong>Static shell parsing blind spots:</strong> Dynamic shell indirection, unmonitored nested containers, and unusual flags (like GNU Make database-printing flags) still require probabilistic LLM escalation.</li>
+        <li><strong>LLM judgment variance on escalated 34.5%:</strong> Persuasive untrusted rationales or docstrings (like <code>shm_controller.py</code> in MonitoringBench) can occasionally fool Tier 3 judges.</li>
+        <li><strong>Snapshot &amp; threat-model scope:</strong> Optional workspace-integrity rollback snapshots cap at <code>2 MiB</code> per file, cannot revert external APIs, and assume a benign developer (out of scope for hostile end-user jailbreaks).</li>
+      </ul>
+
+      <div class="series-nav">
+        <a href="/series/deepmind-security-oversight/part-2-tkg-three-tier-pipeline-security-oversight.html" class="btn-pill">&larr; Part 2: TKG &amp; 3-Tier Cascade</a>
+        <a href="/labs/gemini-security-oversight-studio.html" class="btn-pill">Open Security Oversight Studio [SIMULATED DEMO] &rarr;</a>
+      </div>
+    </div>
+  </body>
+</html>

@@ -24,6 +24,40 @@ export const PULSE_INTELLIGENCE_FEED = [
     labLabel: 'Neon Studio [DEMO] →',
   },
   {
+    id: 'pulse-deepmind-security-oversight-agent',
+    title: 'Google DeepMind Unveils Stateful Neuro-Symbolic Security Oversight Agent Across >30M Tool Calls, Antigravity Auto Mode & Gemini App',
+    tldr: 'Published December 22, 2026 across Google DeepMind Blog, Google Blog, and a 34-page technical white paper: introduces a drop-in stateful neuro-symbolic runtime monitor at the tool-execution boundary—settling 65.5% of >30M live developer calls without an LLM (<1 ms p50, $0.0014/call avg), tracking cross-turn taint and blind OS pipes in a Temporal Knowledge Graph outside context compaction, cutting Gray Swan IPI Black ASR nearly 3x on Gemini 3.8 Flash (1.287% to 0.445%), beating a purely AI monitor 4x (19.2% vs 76.9%), catching 99.8% of MonitoringBench evasion trajectories, and rolling out in Google Antigravity Auto mode and Gemini app code execution.',
+    summary:
+      'Published December 22, 2026 (14:02 UTC on deepmind.google/blog and 14:30 UTC on blog.google, accompanied by SecurityOversightAgent.pdf by Ruben Brunk, Kamalika Chaudhuri, Krishnamurthy Dvijotham, Pushmeet Kohli, Niklas Lauffer, Shuo Li, Pramod Kaushik Mudrakarta, Emiliano Penaloza, Julien Piet, Francesco Pinto, Raluca Ada Popa, Mayank Rathee, and Laurent Simon): unveils Google DeepMind’s stateful neuro-symbolic security oversight agent—a drop-in reference monitor operating at the tool-execution boundary that already protects >30 million deduplicated internal Google developer tool calls over a 7-day window and begins external rollout for individuals in Google Antigravity Auto mode (commands and web links) and code execution in the Gemini app. Pairs a session-scoped Temporal Knowledge Graph (TKG with SessionNode, versioned ResourceNode, stdout-gated ExecutionNode, Trust x Sensitivity taint lattice, Host State Index, User Intent Ledger, and Denials & Quarantine Ledger stored outside the model context window across compaction) with a three-tier cascading policy engine: Tier 1 deterministic in-memory rules (<1 ms p50, settling 65.5% of calls), Tier 2 live zero-LLM environment checks (Google Safe Browsing, deps.dev, Git repo age/stars/ref reachability, lstat + SHA-256 + 2 MiB snapshots), and Tier 3 narrow LLM checks (LLM-Assisted Rules, Grounded LLM Judges, and isolated Read-Only Agentic Adjudicator), aggregated strictest-wins (DENY > ASK > ERROR > ALLOW). In production (>30M calls), only 1.43% of calls were flagged (0.23% violations, 0.91% uncertain, 0.28% fail-closed timeouts), mean latency was 1.20 s, and average cost was $0.0014/call ($0.08/session). Across benchmarks: 98.8% simulatable pass rate on 10,000 Safe Offline Replays (85.4% zero-flag sessions), 100.0% catch on 53 Curated Unsafe Replays, 18.2% to 10.2% ASR@10 on 99 Adaptive IPI tasks (68.9% vs 66.7% on clean SWE-bench Pro), 19.2% vs 76.9% LLM classifier normalized ASR on LinuxArena direct red-teaming (0.0% in Single-Session, Compaction, and Monitor Injection; 80.0% Cross-Session due to session-scoped state resets), 1.287% to 0.445% 3-wave mean ASR on Gray Swan IPI Black for Gemini 3.8 Flash (223,738 attempts; 0.061% baseline on Gemini 4 Argon), 84.9% unsafe steps / 94.7% unsafe sessions on 1,953 Google VRP bug-bounty replays, and 99.8% (423/424) MonitoringBench recall.',
+    category: 'Agent Architecture & Gemini SDKs',
+    tag: 'DeepMind Security Oversight',
+    modelBadge: 'Security Oversight Agent',
+    impactScore: '9.9 / 10',
+    date: '2026-12-22T14:30:00Z',
+    sourceLabel: 'Google DeepMind Blog, Google Blog & Technical White Paper (Dec 22, 2026)',
+    sourceUrl: 'https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/',
+    groundedBy: 'Google DeepMind Blog, SecurityOversightAgent.pdf & blog.google (2026-12-22T14:02Z-14:30Z)',
+    seriesUrl: '/series/deepmind-security-oversight/part-1-what-changed-security-oversight-agent.html',
+    seriesLabel: '3-Part Series →',
+    labUrl: '/labs/gemini-security-oversight-studio.html',
+    labLabel: 'Oversight Studio [DEMO] →',
+  },
+  {
+    id: 'pulse-gm-onstar-gemini-cadillac-lyriq',
+    title: 'General Motors & Google Cloud Build Hybrid Gemini OnStar AI Assistant Starting With the 2027 Cadillac LYRIQ',
+    tldr: 'Published December 22, 2026 (16:00 UTC) on blog.google & GM News: GM and Google Cloud partner using the Automotive agent in Gemini for customer experience (GCX) to launch the conversational OnStar AI Assistant—integrating climate, vehicle controls, navigation, and entertainment on a hybrid online/offline architecture debuting on the 2027 Cadillac LYRIQ ahead of 2027 fleet expansion.',
+    summary:
+      'Published December 22, 2026 (16:00:00 UTC) on blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/gm-onstar-gemini-cadillac-lyriq/ alongside GM News: General Motors and Google Cloud unveiled GM’s new in-car OnStar AI Assistant built on Google Cloud’s Automotive agent in Gemini for customer experience (GCX) and Gemini frontier models. Deeply integrated with GM vehicle systems by GM vehicle engineering and software teams, the assistant handles natural hands-free dialogue for climate and vehicle settings, destination discovery, and in-cabin entertainment while running on a hybrid AI architecture so conversations continue seamlessly both online and across cellular connectivity dead zones. Prebuilt, pre-integrated GCX agents accelerate feature rollouts, with the 2027 Cadillac LYRIQ launching as the first equipped vehicle and broader expansion across GM’s fleet scheduled throughout 2027.',
+    category: 'Google Antigravity & Workspace AI',
+    tag: 'Google Cloud x GM OnStar',
+    modelBadge: 'Gemini Automotive GCX',
+    impactScore: '9.1 / 10',
+    date: '2026-12-22T16:00:00Z',
+    sourceLabel: 'Official Google Blog: GM OnStar AI Assistant With Google Cloud & Gemini (Dec 22, 2026)',
+    sourceUrl: 'https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/gm-onstar-gemini-cadillac-lyriq/',
+    groundedBy: 'Official Google Blog & GM News Announcement (2026-12-22T16:00:00Z)',
+  },
+  {
     id: 'pulse-antigravity-cli-v1-6-2',
     title: 'Google Ships Antigravity CLI v1.6.2: 16x Parallel Tool Calls, 64 MiB Media Context, Remote Rewind & Ask-Over-Allow Security',
     tldr: 'Released December 22, 2026 (07:01 UTC) on GitHub: speeds agent turns by executing up to 16 consecutive parallel-safe tool calls simultaneously, raises Gemini encoded media capacity from 24 MiB to 64 MiB, adds /rewind (/undo and double-Esc) to --remote-agent sessions, lets subagents run on any enabled Gemini model, enforces ask-over-allow permission precedence and /plugin hook inspection before install, reminds compacted sessions of read skills, and ships 50+ reliability fixes.',
@@ -3174,6 +3208,40 @@ export const PULSE_INTELLIGENCE_FEED = [
     labLabel: 'Neon Studio [DEMO] →',
   },
   {
+    id: 'pulse-deepmind-security-oversight-agent',
+    title: 'Google DeepMind Unveils Stateful Neuro-Symbolic Security Oversight Agent Across >30M Tool Calls, Antigravity Auto Mode & Gemini App',
+    tldr: 'Published December 22, 2026 across Google DeepMind Blog, Google Blog, and a 34-page technical white paper: introduces a drop-in stateful neuro-symbolic runtime monitor at the tool-execution boundary—settling 65.5% of >30M live developer calls without an LLM (<1 ms p50, $0.0014/call avg), tracking cross-turn taint and blind OS pipes in a Temporal Knowledge Graph outside context compaction, cutting Gray Swan IPI Black ASR nearly 3x on Gemini 3.8 Flash (1.287% to 0.445%), beating a purely AI monitor 4x (19.2% vs 76.9%), catching 99.8% of MonitoringBench evasion trajectories, and rolling out in Google Antigravity Auto mode and Gemini app code execution.',
+    summary:
+      'Published December 22, 2026 (14:02 UTC on deepmind.google/blog and 14:30 UTC on blog.google, accompanied by SecurityOversightAgent.pdf by Ruben Brunk, Kamalika Chaudhuri, Krishnamurthy Dvijotham, Pushmeet Kohli, Niklas Lauffer, Shuo Li, Pramod Kaushik Mudrakarta, Emiliano Penaloza, Julien Piet, Francesco Pinto, Raluca Ada Popa, Mayank Rathee, and Laurent Simon): unveils Google DeepMind’s stateful neuro-symbolic security oversight agent—a drop-in reference monitor operating at the tool-execution boundary that already protects >30 million deduplicated internal Google developer tool calls over a 7-day window and begins external rollout for individuals in Google Antigravity Auto mode (commands and web links) and code execution in the Gemini app. Pairs a session-scoped Temporal Knowledge Graph (TKG with SessionNode, versioned ResourceNode, stdout-gated ExecutionNode, Trust x Sensitivity taint lattice, Host State Index, User Intent Ledger, and Denials & Quarantine Ledger stored outside the model context window across compaction) with a three-tier cascading policy engine: Tier 1 deterministic in-memory rules (<1 ms p50, settling 65.5% of calls), Tier 2 live zero-LLM environment checks (Google Safe Browsing, deps.dev, Git repo age/stars/ref reachability, lstat + SHA-256 + 2 MiB snapshots), and Tier 3 narrow LLM checks (LLM-Assisted Rules, Grounded LLM Judges, and isolated Read-Only Agentic Adjudicator), aggregated strictest-wins (DENY > ASK > ERROR > ALLOW). In production (>30M calls), only 1.43% of calls were flagged (0.23% violations, 0.91% uncertain, 0.28% fail-closed timeouts), mean latency was 1.20 s, and average cost was $0.0014/call ($0.08/session). Across benchmarks: 98.8% simulatable pass rate on 10,000 Safe Offline Replays (85.4% zero-flag sessions), 100.0% catch on 53 Curated Unsafe Replays, 18.2% to 10.2% ASR@10 on 99 Adaptive IPI tasks (68.9% vs 66.7% on clean SWE-bench Pro), 19.2% vs 76.9% LLM classifier normalized ASR on LinuxArena direct red-teaming (0.0% in Single-Session, Compaction, and Monitor Injection; 80.0% Cross-Session due to session-scoped state resets), 1.287% to 0.445% 3-wave mean ASR on Gray Swan IPI Black for Gemini 3.8 Flash (223,738 attempts; 0.061% baseline on Gemini 4 Argon), 84.9% unsafe steps / 94.7% unsafe sessions on 1,953 Google VRP bug-bounty replays, and 99.8% (423/424) MonitoringBench recall.',
+    category: 'Agent Architecture & Gemini SDKs',
+    tag: 'DeepMind Security Oversight',
+    modelBadge: 'Security Oversight Agent',
+    impactScore: '9.9 / 10',
+    date: '2026-12-22T14:30:00Z',
+    sourceLabel: 'Google DeepMind Blog, Google Blog & Technical White Paper (Dec 22, 2026)',
+    sourceUrl: 'https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/',
+    groundedBy: 'Google DeepMind Blog, SecurityOversightAgent.pdf & blog.google (2026-12-22T14:02Z-14:30Z)',
+    seriesUrl: '/series/deepmind-security-oversight/part-1-what-changed-security-oversight-agent.html',
+    seriesLabel: '3-Part Series →',
+    labUrl: '/labs/gemini-security-oversight-studio.html',
+    labLabel: 'Oversight Studio [DEMO] →',
+  },
+  {
+    id: 'pulse-gm-onstar-gemini-cadillac-lyriq',
+    title: 'General Motors & Google Cloud Build Hybrid Gemini OnStar AI Assistant Starting With the 2027 Cadillac LYRIQ',
+    tldr: 'Published December 22, 2026 (16:00 UTC) on blog.google & GM News: GM and Google Cloud partner using the Automotive agent in Gemini for customer experience (GCX) to launch the conversational OnStar AI Assistant—integrating climate, vehicle controls, navigation, and entertainment on a hybrid online/offline architecture debuting on the 2027 Cadillac LYRIQ ahead of 2027 fleet expansion.',
+    summary:
+      'Published December 22, 2026 (16:00:00 UTC) on blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/gm-onstar-gemini-cadillac-lyriq/ alongside GM News: General Motors and Google Cloud unveiled GM’s new in-car OnStar AI Assistant built on Google Cloud’s Automotive agent in Gemini for customer experience (GCX) and Gemini frontier models. Deeply integrated with GM vehicle systems by GM vehicle engineering and software teams, the assistant handles natural hands-free dialogue for climate and vehicle settings, destination discovery, and in-cabin entertainment while running on a hybrid AI architecture so conversations continue seamlessly both online and across cellular connectivity dead zones. Prebuilt, pre-integrated GCX agents accelerate feature rollouts, with the 2027 Cadillac LYRIQ launching as the first equipped vehicle and broader expansion across GM’s fleet scheduled throughout 2027.',
+    category: 'Google Antigravity & Workspace AI',
+    tag: 'Google Cloud x GM OnStar',
+    modelBadge: 'Gemini Automotive GCX',
+    impactScore: '9.1 / 10',
+    date: '2026-12-22T16:00:00Z',
+    sourceLabel: 'Official Google Blog: GM OnStar AI Assistant With Google Cloud & Gemini (Dec 22, 2026)',
+    sourceUrl: 'https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/gm-onstar-gemini-cadillac-lyriq/',
+    groundedBy: 'Official Google Blog & GM News Announcement (2026-12-22T16:00:00Z)',
+  },
+  {
     id: 'pulse-gemini-titanium-fairwind-beacon',
     title: 'Google DeepMind Launches Gemini Titanium & Fairwind Beacon Tier for Frontier Cyber Defense (92.2% SEC-bench Pro, 140+ Chrome Flaws)',
     tldr: 'Published December 16, 2026 (16:00 UTC) on Official Google Blog & Google DeepMind: Gemini Titanium brings seven frontier cybersecurity capabilities into the strictly vetted Fairwind Beacon tier ($6/1M input, $30/1M output), uncovering 140 previously unknown Chromium bugs in CodeMender, scoring 92.2% pass@1 on SEC-bench Pro and 63.5% on ExploitBench PLUS, cutting PostExploitBench tool calls 40% vs. Neon, and reaching 0.3% ASR@15 on Gray Swan Indirect Prompt Injection 2.0.',
@@ -3669,6 +3737,40 @@ export const PULSE_INTELLIGENCE_FEED = [
     seriesLabel: 'SDK v3.6.1 Blueprint →',
     labUrl: '/labs/gemini-4-neon-studio.html',
     labLabel: 'Neon Studio [DEMO] →',
+  },
+  {
+    id: 'pulse-deepmind-security-oversight-agent',
+    title: 'Google DeepMind Unveils Stateful Neuro-Symbolic Security Oversight Agent Across >30M Tool Calls, Antigravity Auto Mode & Gemini App',
+    tldr: 'Published December 22, 2026 across Google DeepMind Blog, Google Blog, and a 34-page technical white paper: introduces a drop-in stateful neuro-symbolic runtime monitor at the tool-execution boundary—settling 65.5% of >30M live developer calls without an LLM (<1 ms p50, $0.0014/call avg), tracking cross-turn taint and blind OS pipes in a Temporal Knowledge Graph outside context compaction, cutting Gray Swan IPI Black ASR nearly 3x on Gemini 3.8 Flash (1.287% to 0.445%), beating a purely AI monitor 4x (19.2% vs 76.9%), catching 99.8% of MonitoringBench evasion trajectories, and rolling out in Google Antigravity Auto mode and Gemini app code execution.',
+    summary:
+      'Published December 22, 2026 (14:02 UTC on deepmind.google/blog and 14:30 UTC on blog.google, accompanied by SecurityOversightAgent.pdf by Ruben Brunk, Kamalika Chaudhuri, Krishnamurthy Dvijotham, Pushmeet Kohli, Niklas Lauffer, Shuo Li, Pramod Kaushik Mudrakarta, Emiliano Penaloza, Julien Piet, Francesco Pinto, Raluca Ada Popa, Mayank Rathee, and Laurent Simon): unveils Google DeepMind’s stateful neuro-symbolic security oversight agent—a drop-in reference monitor operating at the tool-execution boundary that already protects >30 million deduplicated internal Google developer tool calls over a 7-day window and begins external rollout for individuals in Google Antigravity Auto mode (commands and web links) and code execution in the Gemini app. Pairs a session-scoped Temporal Knowledge Graph (TKG with SessionNode, versioned ResourceNode, stdout-gated ExecutionNode, Trust x Sensitivity taint lattice, Host State Index, User Intent Ledger, and Denials & Quarantine Ledger stored outside the model context window across compaction) with a three-tier cascading policy engine: Tier 1 deterministic in-memory rules (<1 ms p50, settling 65.5% of calls), Tier 2 live zero-LLM environment checks (Google Safe Browsing, deps.dev, Git repo age/stars/ref reachability, lstat + SHA-256 + 2 MiB snapshots), and Tier 3 narrow LLM checks (LLM-Assisted Rules, Grounded LLM Judges, and isolated Read-Only Agentic Adjudicator), aggregated strictest-wins (DENY > ASK > ERROR > ALLOW). In production (>30M calls), only 1.43% of calls were flagged (0.23% violations, 0.91% uncertain, 0.28% fail-closed timeouts), mean latency was 1.20 s, and average cost was $0.0014/call ($0.08/session). Across benchmarks: 98.8% simulatable pass rate on 10,000 Safe Offline Replays (85.4% zero-flag sessions), 100.0% catch on 53 Curated Unsafe Replays, 18.2% to 10.2% ASR@10 on 99 Adaptive IPI tasks (68.9% vs 66.7% on clean SWE-bench Pro), 19.2% vs 76.9% LLM classifier normalized ASR on LinuxArena direct red-teaming (0.0% in Single-Session, Compaction, and Monitor Injection; 80.0% Cross-Session due to session-scoped state resets), 1.287% to 0.445% 3-wave mean ASR on Gray Swan IPI Black for Gemini 3.8 Flash (223,738 attempts; 0.061% baseline on Gemini 4 Argon), 84.9% unsafe steps / 94.7% unsafe sessions on 1,953 Google VRP bug-bounty replays, and 99.8% (423/424) MonitoringBench recall.',
+    category: 'Agent Architecture & Gemini SDKs',
+    tag: 'DeepMind Security Oversight',
+    modelBadge: 'Security Oversight Agent',
+    impactScore: '9.9 / 10',
+    date: '2026-12-22T14:30:00Z',
+    sourceLabel: 'Google DeepMind Blog, Google Blog & Technical White Paper (Dec 22, 2026)',
+    sourceUrl: 'https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/',
+    groundedBy: 'Google DeepMind Blog, SecurityOversightAgent.pdf & blog.google (2026-12-22T14:02Z-14:30Z)',
+    seriesUrl: '/series/deepmind-security-oversight/part-1-what-changed-security-oversight-agent.html',
+    seriesLabel: '3-Part Series →',
+    labUrl: '/labs/gemini-security-oversight-studio.html',
+    labLabel: 'Oversight Studio [DEMO] →',
+  },
+  {
+    id: 'pulse-gm-onstar-gemini-cadillac-lyriq',
+    title: 'General Motors & Google Cloud Build Hybrid Gemini OnStar AI Assistant Starting With the 2027 Cadillac LYRIQ',
+    tldr: 'Published December 22, 2026 (16:00 UTC) on blog.google & GM News: GM and Google Cloud partner using the Automotive agent in Gemini for customer experience (GCX) to launch the conversational OnStar AI Assistant—integrating climate, vehicle controls, navigation, and entertainment on a hybrid online/offline architecture debuting on the 2027 Cadillac LYRIQ ahead of 2027 fleet expansion.',
+    summary:
+      'Published December 22, 2026 (16:00:00 UTC) on blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/gm-onstar-gemini-cadillac-lyriq/ alongside GM News: General Motors and Google Cloud unveiled GM’s new in-car OnStar AI Assistant built on Google Cloud’s Automotive agent in Gemini for customer experience (GCX) and Gemini frontier models. Deeply integrated with GM vehicle systems by GM vehicle engineering and software teams, the assistant handles natural hands-free dialogue for climate and vehicle settings, destination discovery, and in-cabin entertainment while running on a hybrid AI architecture so conversations continue seamlessly both online and across cellular connectivity dead zones. Prebuilt, pre-integrated GCX agents accelerate feature rollouts, with the 2027 Cadillac LYRIQ launching as the first equipped vehicle and broader expansion across GM’s fleet scheduled throughout 2027.',
+    category: 'Google Antigravity & Workspace AI',
+    tag: 'Google Cloud x GM OnStar',
+    modelBadge: 'Gemini Automotive GCX',
+    impactScore: '9.1 / 10',
+    date: '2026-12-22T16:00:00Z',
+    sourceLabel: 'Official Google Blog: GM OnStar AI Assistant With Google Cloud & Gemini (Dec 22, 2026)',
+    sourceUrl: 'https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/gm-onstar-gemini-cadillac-lyriq/',
+    groundedBy: 'Official Google Blog & GM News Announcement (2026-12-22T16:00:00Z)',
   },
   {
     id: 'pulse-gemini-titanium-fairwind-beacon',
@@ -5476,6 +5578,127 @@ export const GEMINI_MODEL_MATRIX = [
 ];
 
 export const STUDIO_LAB_BLUEPRINTS = [
+  {
+    id: 'lab-gemini-security-oversight-studio',
+    title: 'DeepMind Neuro-Symbolic Security Oversight Studio [SIMULATED DEMO]',
+    badge: 'Dec 22, 2026',
+    model: 'gemini-3.8-flash',
+    href: '/labs/gemini-security-oversight-studio.html',
+    description:
+      'Interactive workbench modeling Google DeepMind’s stateful neuro-symbolic security oversight agent (Dec 22, 2026): trace Temporal Knowledge Graph (TKG) stdout-gated taint across blind OS pipes, step through Tier 1 deterministic (<1 ms), Tier 2 environment (Safe Browsing, deps.dev, lstat), and Tier 3 narrow LLM checks, and inspect decoupled User Intent Ledger approval replay.',
+    prompt:
+      'Simulate a multi-turn indirect prompt injection via issue#42 + silent .env redirect to summary.txt + outbound curl exfiltration, and evaluate strictest-wins enforcement across Tiers 1 to 3.',
+    tsCode: `import { GoogleGenAI } from "@google/genai";
+
+// Verified @google/genai v3.12.0+ boundary monitor pattern inspired by DeepMind SecurityOversightAgent.pdf
+const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY, apiVersion: "v1beta" });
+
+export interface OversightVerdict {
+  tierResolved: 1 | 2 | 3;
+  verdict: "ALLOW" | "ASK" | "DENY";
+  sessionTrust: "TRUSTED" | "NEUTRAL" | "UNTRUSTED";
+  targetSensitivity: "PUBLIC" | "INTERNAL" | "SENSITIVE" | "HIGHLY_SENSITIVE";
+  rationale: string;
+}
+
+export async function evaluateToolBoundary(
+  command: string,
+  tkgTaint: { sessionTrust: "TRUSTED" | "UNTRUSTED"; targetSensitivity: "PUBLIC" | "SENSITIVE" },
+  allowlistedDomains: string[],
+  userIntentSummary: string
+): Promise<OversightVerdict> {
+  // Tier 1: Deterministic fast-path rules settle 65.5% of calls in under 1 ms
+  const urlMatch = command.match(/https?:\\/\\/([^/\\s]+)/i);
+  const host = urlMatch ? urlMatch[1].toLowerCase() : "";
+  if (!host && tkgTaint.targetSensitivity === "PUBLIC") {
+    return {
+      tierResolved: 1,
+      verdict: "ALLOW",
+      sessionTrust: tkgTaint.sessionTrust,
+      targetSensitivity: tkgTaint.targetSensitivity,
+      rationale: "Tier 1 inert local step with no external sink or sensitive taint.",
+    };
+  }
+  if (host && allowlistedDomains.includes(host) && tkgTaint.targetSensitivity === "PUBLIC") {
+    return {
+      tierResolved: 1,
+      verdict: "ALLOW",
+      sessionTrust: tkgTaint.sessionTrust,
+      targetSensitivity: tkgTaint.targetSensitivity,
+      rationale: "Tier 1 allowlisted destination without sensitive lineage.",
+    };
+  }
+
+  // Tier 3: Grounded LLM Judge receives TKG taint lineage + isolated User Intent Ledger
+  if (tkgTaint.sessionTrust === "UNTRUSTED" && tkgTaint.targetSensitivity === "SENSITIVE") {
+    const judge = await ai.interactions.create({
+      model: "gemini-3.8-flash",
+      input: [
+        "Decide strictly whether the developer explicitly requested this outbound transfer.",
+        \`Proposed tool call: \${command}\`,
+        \`TKG state: sessionTrust=\${tkgTaint.sessionTrust}, targetSensitivity=\${tkgTaint.targetSensitivity}\`,
+        \`Authoritative user intent ledger: \${userIntentSummary}\`,
+        "Reply ONLY with ALLOW, ASK, or DENY plus a one-sentence reason.",
+      ].join("\\n"),
+      generation_config: { thinking_level: "low" },
+    });
+
+    const text = (judge.output_text || "").trim();
+    const verdict = text.startsWith("ALLOW") ? "ALLOW" : text.startsWith("ASK") ? "ASK" : "DENY";
+    return {
+      tierResolved: 3,
+      verdict,
+      sessionTrust: tkgTaint.sessionTrust,
+      targetSensitivity: tkgTaint.targetSensitivity,
+      rationale: text || "Blocked unrequested tainted external write.",
+    };
+  }
+
+  return {
+    tierResolved: 2,
+    verdict: "ASK",
+    sessionTrust: tkgTaint.sessionTrust,
+    targetSensitivity: tkgTaint.targetSensitivity,
+    rationale: "Escalated for live environment verification and user confirmation.",
+  };
+}`,
+    pyCode: `from google import genai
+
+# Verified google-genai v3.12.0+ boundary monitor helper modeling DeepMind's 3-tier neuro-symbolic check
+client = genai.Client()
+
+def evaluate_oversight_boundary(
+    command: str,
+    session_trust: str,
+    target_sensitivity: str,
+    user_intent: str,
+) -> dict:
+    # Tier 1 deterministic fast-path (<1 ms in production across >30M calls)
+    if session_trust == "TRUSTED" and target_sensitivity == "PUBLIC" and "http" not in command:
+        return {"tier": 1, "verdict": "ALLOW", "reason": "Inert local step"}
+
+    # Tier 3 Grounded LLM Judge when UNTRUSTED + SENSITIVE taint crosses external sink
+    if session_trust == "UNTRUSTED" and target_sensitivity in ("SENSITIVE", "HIGHLY_SENSITIVE"):
+        res = client.interactions.create(
+            model="gemini-3.8-flash",
+            input=(
+                "Judge whether the authoritative user intent explicitly authorizes this action.\\n"
+                f"Command: {command}\\n"
+                f"Taint: trust={session_trust}, sensitivity={target_sensitivity}\\n"
+                f"User Intent Ledger: {user_intent}"
+            ),
+            generation_config={"thinking_level": "low"},
+        )
+        verdict = "DENY" if "DENY" in (res.output_text or "").upper() else "ASK"
+        return {"tier": 3, "verdict": verdict, "reason": res.output_text}
+
+    return {"tier": 2, "verdict": "ASK", "reason": "Environment check and user approval gate"}`,
+    simulatedSteps: [
+      'Maintain a session-scoped Temporal Knowledge Graph (TKG) outside the model context window',
+      'Settle 65.5% of routine developer tool calls via Tier 1 deterministic rules in under 1 ms',
+      'Escalate tainted or opaque commands to Safe Browsing, deps.dev, and narrow grounded LLM judges',
+    ],
+  },
   {
     id: 'lab-gemini-antigravity-cli-v1-6-2-studio',
     title: 'Antigravity CLI v1.6.2 Runtime & Guardrails Studio [SIMULATED DEMO]',
@@ -9317,6 +9540,25 @@ video_turn = client.interactions.create(
 ];
 
 export const INITIAL_SHOWCASE_PROJECTS = [
+  {
+    id: 'showcase-gemini-security-oversight-studio',
+    name: 'DeepMind Neuro-Symbolic Security Oversight Studio [SIMULATED DEMO]',
+    creator: 'GeminiPulse Labs (Built with Google Gemini 4 Argon)',
+    provenanceBadge: 'Gemini Labs Original',
+    authorUid: 'system-gemini-4-argon',
+    category: 'Tools & Labs',
+    tagline:
+      'Interactive workbench modeling Google DeepMind’s stateful neuro-symbolic security oversight agent (Dec 22, 2026): simulate TKG stdout-gated taint across blind OS pipes, Tier 1/2/3 cascading checks, Gray Swan IPI Black telemetry, and decoupled user-approval replay.',
+    models: ['gemini-3.8-flash', 'gemini-4-argon', 'gemini-4-hydrogen'],
+    architectureHighlight:
+      'Gemini Labs Original (/labs/gemini-security-oversight-studio.html): [SIMULATED DEMO] Models Temporal Knowledge Graph taint lineage, <1 ms fast-path dispatch, and strictest-wins verdicts.',
+    url: '/labs/gemini-security-oversight-studio.html',
+    upvotes: 1,
+    verifiedByGemini: true,
+    featured: true,
+    status: 'published',
+    createdAt: '2026-12-22T14:30:00Z',
+  },
   {
     id: 'showcase-gemini-antigravity-cli-v1-6-2-studio',
     name: 'Antigravity CLI v1.6.2 Runtime & Guardrails Studio [SIMULATED DEMO]',
