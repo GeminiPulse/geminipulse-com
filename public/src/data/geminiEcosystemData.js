@@ -24,6 +24,40 @@ export const PULSE_INTELLIGENCE_FEED = [
     labLabel: 'Neon Studio [DEMO] →',
   },
   {
+    id: 'pulse-antigravity-v2-43-remote-agents-trust',
+    title: 'Google Ships Antigravity v2.43.0: Remote Agents on All Personal Plans, Workspace Trust, Two-Way Plugin Sync, /theme & Enhanced File Viewer',
+    tldr: 'Published December 22–23, 2026 on Antigravity Changelog: opens Remote Agents on the web to all personal Google Account plans (Free, Plus, Pro trials, Pro, Ultra) with MCP Apps, forking, custom Orchestrator models, Live Voice, and /btw; adds two-way desktop/web plugin sync (pausing synced local hooks for review), Restricted Mode Workspace Trust, CSV/TSV and sandboxed HTML/SVG file previews, custom /theme plugins, a 5-plugin Robotics Marketplace split + 4 new plugins, read-only MCP Auto-approvals, and Gemini Helium Enterprise LLM Gateway HTTP 400 fixes.',
+    summary:
+      'Released in the official Google Antigravity changelog (v2.43.0, December 22, 2026): delivers 15 major improvements and 4 fixes across desktop and web Remote Agents. Expands Remote Agents access to all personal Google Account tiers (adding Free, Google AI Plus, and Google AI Pro trials alongside Pro and Ultra) while bringing interactive MCP Apps, conversation forking, custom Orchestrator planner and executor model selection, multi-account cloud plugin sign-in (Add account), voice dictation, Live Voice, and /btw side questions to the web. Desktop gains two-way Marketplace plugin and sign-in sync with Remote Agents (pausing newly synced plugins with local hooks for review), gradual Workspace Trust Restricted Mode (blocking repo-level MCP servers, hooks, custom agents, workflows, and executable plugin components in untrusted folders), click-to-load confirmation for external Markdown images, automatic Auto-mode approval for read-only non-destructive MCP tools, paired Remote Control projects directly in the sidebar, specific Gemini selector models for subagents, custom /theme plugins, split Models and Usage settings screens, and an enhanced file viewer (CSV/TSV tables, offline sandboxed HTML/SVG Preview/Raw toggle, tree filter bar, word-wrap, gutter diff indicators). Marketplace adds the Robotics & Hardware Engineering shelf (splitting Robotics into Overview, MuJoCo Simulation, Planning & Control, Hardware Design, and Human-Robot Interaction) plus Stitch Design, Earth Science, Deep Review, and desktop GitHub, while fixes resolve Gemini Helium HTTP 400 errors on Enterprise LLM Gateways (populating Low/Medium/High/Extra catalogs), macOS native Edit shortcuts, Linux package updater visibility, and signed Windows ripgrep/Python binaries.',
+    category: 'Google Antigravity & Workspace AI',
+    tag: 'Antigravity App v2.43.0',
+    modelBadge: 'Antigravity v2.43.0',
+    impactScore: '9.8 / 10',
+    date: '2026-12-23T08:50:00Z',
+    sourceLabel: 'Official Google Antigravity Changelog v2.43.0 (Dec 22–23, 2026)',
+    sourceUrl: 'https://antigravity.google/docs/changelog#rel-hub-2.43.0',
+    groundedBy: 'Official Google Antigravity Changelog & Release Details API (v2.43.0)',
+    seriesUrl: '/series/antigravity-v2-43/part-1-what-changed-antigravity-v2-43.html',
+    seriesLabel: '3-Part Series →',
+    labUrl: '/labs/gemini-antigravity-v2-43-studio.html',
+    labLabel: 'v2.43 Trust & Sync Studio [DEMO] →',
+  },
+  {
+    id: 'pulse-antigravity-cli-v1-6-3',
+    title: 'Google Ships Antigravity CLI 1.6.3: Remote /diff Without Waking Stopped Envs, Multilingual Auto-Titles & Admin/Quota Race Fixes',
+    tldr: 'Released December 23, 2026 (04:03 UTC) on GitHub & Antigravity Releases: adds /diff (All Changes & Per Turn without waking stopped envs) and remote workspace vcs metadata to --remote-agent sessions, upgrades local auto-titles to multilingual sentence-case with model fallback, improves TLS/unavailable-model retry semantics, fixes --dangerously-skip-permissions vs. admin policy and --sandbox startup races, and stops quota recovery menus from shifting cursor selection while AI credit options load.',
+    summary:
+      'Published December 23, 2026 (04:03:42 UTC) on GitHub (google-antigravity/antigravity-cli release 1.6.3) and antigravity.google/releases?tab=cli: extends remote-agent inspection with /diff (All Changes for remote Git repos and Per Turn diffs without waking stopped environments, keeping Commit Tree hidden) and passes the remote workspace vcs field to custom status line scripts. Refines local interactive conversation titling with short sentence-case summaries in the prompt language, capacity/timeout model fallback, and greeting/single-word skip behavior, while clarifying account-license unavailable-model, TLS certificate, and timeout diagnostics (marking unavailable-model and TLS errors non-retryable in print mode and surfacing latest turn errors in Agent View). Closes a critical startup race where --dangerously-skip-permissions could override loaded admin controls or delayed admin refreshes could clear --sandbox (giving remote permission presets immediate precedence in --remote-agent runs) and eliminates cursor-shift accidents in quota recovery menus when AI credit or upgrade options finish loading. Ships 22 additional fixes across disappearing agent replies after thinking+tool steps, Tab-amend inline diff comments, /resume visibility, Kitty Alt+</Alt+> shortcuts, OSC 7501 blocked state during MCP OAuth, JSONC plugin.json/mcp_config.json metadata parsing, Git worktrees skipping untracked nested repos, and Windows path/antivirus file-lock retries.',
+    category: 'Gemini Developer CLIs & SDKs',
+    tag: 'Antigravity CLI v1.6.3',
+    modelBadge: 'Antigravity CLI 1.6.3',
+    impactScore: '9.4 / 10',
+    date: '2026-12-23T04:03:42Z',
+    sourceLabel: 'GitHub Official Release: google-antigravity/antigravity-cli 1.6.3 (Dec 23, 2026)',
+    sourceUrl: 'https://github.com/google-antigravity/antigravity-cli/releases/tag/1.6.3',
+    groundedBy: 'Official Google Antigravity CLI GitHub Release 1.6.3 & Antigravity Releases API (2026-12-23T04:03:42Z)',
+  },
+  {
     id: 'pulse-gemini-post-training-melvin-johnson',
     title: 'Google DeepMind VP Melvin Johnson Details How Gemini Returned to the Frontier: Flash 3.5–3.8 Loops, 100K Engineers & Raw CoT Monitoring',
     tldr: 'Published December 22, 2026 (19:20 UTC) on blog.google: Google DeepMind post-training VP Melvin Johnson reveals paid Google AI Ultra subscriptions more than doubled since Gemini 4 Argon, Carbon, Hydrogen, and Neon launched, details the Flash 3.5 to 3.8 fast-iteration loop and 100,000+ Google engineers running daily blind agent tests, discloses Neon (0.09% misaligned action rate, 99.2% honesty pass rate, -43% under-service, -13% overreach) and Helium (<1 in 1,000 misaligned actions, 1.2% coding shortcuts vs. 3.2% Hydrogen, -40% developer reverts), and affirms Google DeepMind never penalizes Chain-of-Thought or optimizes against its monitor.',
@@ -5609,6 +5643,116 @@ export const GEMINI_MODEL_MATRIX = [
 
 export const STUDIO_LAB_BLUEPRINTS = [
   {
+    id: 'lab-gemini-antigravity-v2-43-studio',
+    title: 'Antigravity v2.43.0 & CLI 1.6.3 Trust, Sync & Remote Studio [SIMULATED DEMO]',
+    badge: 'Dec 23, 2026',
+    model: 'gemini-4-neon',
+    href: '/labs/gemini-antigravity-v2-43-studio.html',
+    description:
+      'Interactive workbench modeling Google Antigravity v2.43.0 & CLI 1.6.3 (Dec 22–23, 2026): simulate Workspace Trust Restricted Mode blocking untrusted repo extensions, two-way plugin sync pausing local hooks for review, Remote Agents eligibility across all personal plans, and CLI 1.6.3 remote /diff and admin startup precedence.',
+    prompt:
+      'Evaluate Workspace Trust Restricted Mode, two-way plugin sync with local hooks, read-only MCP Auto-mode approvals, and custom Orchestrator planner/executor routing across personal and enterprise plans.',
+    tsCode: `import { GoogleGenAI } from "@google/genai";
+
+// Verified @google/genai v3.12.0+ planner + executor pattern inspired by Antigravity v2.43.0
+const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY, apiVersion: "v1beta" });
+
+export interface AntigravityV243GateResult {
+  workspaceMode: "restricted" | "trusted";
+  remoteAgentsEligible: boolean;
+  localHooksPausedForReview: boolean;
+  planId: string;
+  patchOutput: string;
+}
+
+export async function runAntigravityV243Orchestrator(
+  folderTrusted: boolean,
+  isPersonalAccount: boolean,
+  hasSyncedLocalHooks: boolean,
+  taskPrompt: string
+): Promise<AntigravityV243GateResult> {
+  if (!folderTrusted) {
+    return {
+      workspaceMode: "restricted",
+      remoteAgentsEligible: isPersonalAccount,
+      localHooksPausedForReview: hasSyncedLocalHooks,
+      planId: "restricted-no-exec",
+      patchOutput: "Restricted Mode: repo MCP servers, hooks, custom agents, workflows, and plugin binaries are blocked.",
+    };
+  }
+
+  const plan = await ai.interactions.create({
+    model: "gemini-4-neon",
+    input: \`Create a concise engineering plan for this trusted workspace task:\\n\${taskPrompt}\`,
+    generation_config: { thinking_level: "high" },
+  });
+
+  const execution = await ai.interactions.create({
+    model: "gemini-helium",
+    previous_interaction_id: plan.id,
+    input: "Return the minimal file patch and verification checklist.",
+    generation_config: { thinking_level: "medium" },
+  });
+
+  return {
+    workspaceMode: "trusted",
+    remoteAgentsEligible: isPersonalAccount,
+    localHooksPausedForReview: hasSyncedLocalHooks,
+    planId: plan.id,
+    patchOutput: execution.output_text || "",
+  };
+}`,
+    pyCode: `from google import genai
+from google.genai import types
+
+# Verified google-genai v3.12.0+ Orchestrator split inspired by Antigravity v2.43.0
+client = genai.Client(http_options={"api_version": "v1beta"})
+
+def run_antigravity_v243_orchestrator(folder_trusted: bool, task_prompt: str) -> dict:
+    if not folder_trusted:
+        return {
+            "workspace_mode": "restricted",
+            "blocked": ["repo_mcp", "hooks", "custom_agents", "workflows", "executable_plugins"],
+        }
+
+    plan = client.interactions.create(
+        model="gemini-4-neon",
+        input=f"Create a concise engineering plan for this trusted workspace task:\\n{task_prompt}",
+        generation_config=types.GenerateContentConfig(
+            thinking_config=types.ThinkingConfig(thinking_level="high")
+        ),
+    )
+
+    execution = client.interactions.create(
+        model="gemini-helium",
+        previous_interaction_id=plan.id,
+        input="Return the minimal file patch and verification checklist.",
+        generation_config=types.GenerateContentConfig(
+            thinking_config=types.ThinkingConfig(thinking_level="medium")
+        ),
+    )
+
+    return {
+        "workspace_mode": "trusted",
+        "plan_id": plan.id,
+        "patch_output": execution.output_text or "",
+    }`,
+    simulatedSteps: [
+      {
+        stage: '1. Workspace Trust & Plan Gate',
+        output: 'Remote Agents unlocked for Free/Plus/Pro-trial/Pro/Ultra personal accounts; untrusted local folders hold Restricted Mode.',
+      },
+      {
+        stage: '2. Two-Way Plugin Sync Check',
+        output: 'Cloud plugin installs and OAuth sign-ins sync bidirectionally; newly synced plugins with local hooks pause for explicit review.',
+      },
+      {
+        stage: '3. Custom Orchestrator & Remote /diff',
+        output: 'Planner (gemini-4-neon) + Executor (gemini-helium) dispatch cleanly; CLI 1.6.3 inspects remote /diff without waking stopped envs.',
+      },
+    ],
+  },
+  {
     id: 'lab-gemini-security-oversight-studio',
     title: 'DeepMind Neuro-Symbolic Security Oversight Studio [SIMULATED DEMO]',
     badge: 'Dec 22, 2026',
@@ -9570,6 +9714,25 @@ video_turn = client.interactions.create(
 ];
 
 export const INITIAL_SHOWCASE_PROJECTS = [
+  {
+    id: 'showcase-gemini-antigravity-v2-43-studio',
+    name: 'Antigravity v2.43.0 & CLI 1.6.3 Trust, Sync & Remote Studio [SIMULATED DEMO]',
+    creator: 'GeminiPulse Labs (Built with Google Gemini 4 Argon)',
+    provenanceBadge: 'Gemini Labs Original',
+    authorUid: 'system-gemini-4-argon',
+    category: 'Tools & Labs',
+    tagline:
+      'Interactive workbench modeling Google Antigravity v2.43.0 & CLI 1.6.3 (Dec 22–23, 2026): simulate Workspace Trust Restricted Mode, two-way plugin sync hook pauses, Remote Agents on all personal plans, custom Orchestrator routing, and CLI 1.6.3 remote /diff.',
+    models: ['gemini-helium', 'gemini-4-neon', 'gemini-3.8-flash'],
+    architectureHighlight:
+      'Gemini Labs Original (/labs/gemini-antigravity-v2-43-studio.html): [SIMULATED DEMO] Models Restricted Mode boundaries, synced local-hook review gates, and remote/desktop parity.',
+    url: '/labs/gemini-antigravity-v2-43-studio.html',
+    upvotes: 1,
+    verifiedByGemini: true,
+    featured: true,
+    status: 'published',
+    createdAt: '2026-12-23T08:50:00Z',
+  },
   {
     id: 'showcase-gemini-security-oversight-studio',
     name: 'DeepMind Neuro-Symbolic Security Oversight Studio [SIMULATED DEMO]',

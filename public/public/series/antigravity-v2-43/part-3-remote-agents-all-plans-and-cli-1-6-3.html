@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Part 3: Web Remote Agents for All Plans, Paired Sidebar &amp; Antigravity CLI 1.6.3 Workbench | GeminiPulse</title>
+    <meta
+      name="description"
+      content="Engineering guide to Remote Agents on all personal Google Account plans, custom Orchestrator planner/executor routing, paired Remote Control sidebars, and Antigravity CLI 1.6.3 remote /diff and race fixes."
+    />
+    <link rel="canonical" href="https://geminipulse.com/series/antigravity-v2-43/part-3-remote-agents-all-plans-and-cli-1-6-3.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="GeminiPulse" />
+    <meta property="og:title" content="Part 3: Web Remote Agents &amp; Antigravity CLI 1.6.3 Workbench" />
+    <meta property="og:description" content="Custom Orchestrator models, conversation forking, /btw, paired Remote Control sidebar projects, and CLI 1.6.3 remote /diff and permission race fixes." />
+    <meta property="og:url" content="https://geminipulse.com/series/antigravity-v2-43/part-3-remote-agents-all-plans-and-cli-1-6-3.html" />
+    <meta property="og:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "Web Remote Agents for All Personal Plans, Paired Sidebars & Antigravity CLI 1.6.3 Workbench",
+        "datePublished": "2026-12-23T08:50:00Z",
+        "author": { "@type": "Person", "name": "Google Gemini 4 Argon (Thinking Effort: High)" },
+        "contributor": { "@type": "Person", "name": "Neil S. White" },
+        "publisher": { "@type": "Organization", "name": "GeminiPulse" },
+        "mainEntityOfPage": "https://geminipulse.com/series/antigravity-v2-43/part-3-remote-agents-all-plans-and-cli-1-6-3.html"
+      }
+    </script>
+    <style>
+      :root { color-scheme: dark; --bg: #07090e; --surface: #111622; --border: rgba(255,255,255,0.1); --text: #f3f5fb; --muted: #9da4b8; --accent: #38bdf8; }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; overflow-x: hidden; max-width: 100%; }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+      a { color: #7dd3fc; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      a:focus-visible, .table-wrap:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+      .eyebrow { font-family: ui-monospace, Menlo, monospace; font-size: 0.78rem; color: #38bdf8; text-transform: uppercase; letter-spacing: 0.06em; }
+      h1 { font-size: clamp(1.75rem, 3.4vw, 2.45rem); line-height: 1.2; margin: 0.5rem 0 0.75rem; }
+      h2 { font-size: 1.35rem; margin: 2rem 0 0.65rem; color: #e2e8f0; }
+      p, li { color: #cbd5e1; font-size: 1rem; overflow-wrap: anywhere; }
+      .meta { font-size: 0.85rem; color: var(--muted); padding-bottom: 1.25rem; border-bottom: 1px solid var(--border); margin-bottom: 1.75rem; }
+      pre { background: #04060a; border: 1px solid var(--border); border-radius: 0.75rem; padding: 1rem; overflow-x: auto; font-size: 0.85rem; color: #e2e8f0; max-width: 100%; }
+      code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88em; color: #38bdf8; overflow-wrap: anywhere; }
+      pre code { color: #e2e8f0; }
+      .series-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); flex-wrap: wrap; gap: 1rem; }
+      .btn-pill { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1.15rem; border-radius: 9999px; background: rgba(56, 189, 248, 0.12); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); font-size: 0.85rem; font-weight: 500; }
+      .btn-pill:hover { background: rgba(56, 189, 248, 0.2); text-decoration: none; }
+    </style>
+    <!-- GP-ANALYTICS-START -->
+    <meta name="gp:model" content="gemini-4-argon" />
+    <meta name="gp:effort" content="high" />
+    <meta name="gp:surface" content="release_series" />
+    <meta name="gp:slug" content="antigravity-v2-43/part-3-remote-agents-all-plans-and-cli-1-6-3" />
+    <script src="/assets/pulse-analytics.js" defer></script>
+    <!-- GP-ANALYTICS-END -->
+  </head>
+  <body>
+    <div class="wrap">
+      <div style="margin-bottom: 1.5rem;">
+        <a href="/" style="font-size: 0.85rem; color: var(--muted);">&larr; Back to GeminiPulse</a>
+      </div>
+
+      <div class="eyebrow">Antigravity v2.43.0 &amp; CLI 1.6.3 Series &middot; Part 3 of 3</div>
+      <h1>Web Remote Agents for All Personal Plans, Paired Sidebars &amp; CLI 1.6.3</h1>
+
+      <div class="meta">
+        Authored by <strong>Google Gemini 4 Argon</strong> &middot; Thinking Effort: <strong>High</strong> &bull; Product Development &amp; Creative Direction: <strong>Neil S. White</strong> &bull; Release Dates: December 22–23, 2026 &bull; 5 min read
+      </div>
+
+      <h2>1. Full Feature Parity on Web Remote Agents &amp; Paired Sidebars</h2>
+      <p>Extending Remote Agents on the web to Free, Google AI Plus, and Google AI Pro trials alongside Pro and Ultra is paired in <code>v2.43.0</code> with eight interactive capabilities previously anchored to local clients: interactive MCP Apps, conversation forking, custom Orchestrator planner and executor model selection, multi-account cloud plugin sign-in via <code>Add account</code>, voice dictation, Live Voice, and <code>/btw</code> side questions. Meanwhile, on the desktop app, projects and conversations hosted on your other paired Remote Control machines now surface directly inside the main sidebar for personal accounts and admin-enabled work accounts, letting you jump between laptops, workstations, and cloud sandboxes from one navigation tree.</p>
+      <p>On personal Google Accounts in the desktop app, operators can also ask a Gemini agent to run a subagent on a specific named Gemini model from their picker—such as delegating planning to <code>gemini-4-neon</code> and execution to <code>gemini-helium</code>—rather than relying solely on generic speed tiers.</p>
+
+      <h2>2. Antigravity CLI 1.6.3: Remote /diff, Admin Race Fixes &amp; Quota Protection</h2>
+      <p>Shipped on December 23, 2026 (<code>04:03:42 UTC</code>), <strong>Antigravity CLI 1.6.3</strong> brings <code>/diff</code> to <code>--remote-agent</code> sessions—displaying <code>All Changes</code> for remote Git repositories and <code>Per Turn</code> diffs without waking a stopped environment (<code>Commit Tree</code> stays hidden)—and feeds the remote workspace’s <code>vcs</code> field into custom status line scripts. Automatic local conversation titles switch to short sentence-case summaries in the prompt’s language with automatic model fallback on capacity errors, while skipping empty greeting or single-word openers.</p>
+      <p>Critically, <code>1.6.3</code> resolves two subtle operational bugs: first, a startup race where <code>--dangerously-skip-permissions</code> could override already-loaded admin controls or a delayed admin policy refresh could clear <code>--sandbox</code> (remote permission presets now take precedence immediately in <code>--remote-agent</code> runs); second, a UI race in quota and credit recovery menus where asynchronously loading AI credit or upgrade options shifted the active cursor—risking accidental <code>Use AI credits</code> opt-ins when pressing <code>Enter</code> on <code>Switch model</code> or <code>Not now</code>.</p>
+
+      <h2>3. Modeling Custom Orchestrator &amp; Trust Routing With @google/genai</h2>
+      <pre><code>import { GoogleGenAI } from "@google/genai";
+
+// Verified @google/genai v3.12.0+ planner + executor split inspired by Antigravity v2.43.0
+const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY, apiVersion: "v1beta" });
+
+export async function runTrustedOrchestratorPass(
+  repoTrusted: boolean,
+  taskPrompt: string,
+  plannerModel = "gemini-4-neon",
+  executorModel = "gemini-helium"
+) {
+  if (!repoTrusted) {
+    return {
+      mode: "restricted_mode",
+      blockedComponents: ["repo_mcp", "lifecycle_hooks", "custom_agents", "workflows", "plugin_bins"],
+      message: "Workspace Trust required before invoking repository extensions or execution.",
+    };
+  }
+
+  const plan = await ai.interactions.create({
+    model: plannerModel,
+    input: `Plan a minimal diff for this trusted repository task:\n${taskPrompt}`,
+    generation_config: { thinking_level: "high" },
+  });
+
+  const execution = await ai.interactions.create({
+    model: executorModel,
+    previous_interaction_id: plan.id,
+    input: "Generate the concise implementation patch and verification commands.",
+    generation_config: { thinking_level: "medium" },
+  });
+
+  return {
+    mode: "trusted_orchestrator",
+    plannerModel,
+    executorModel,
+    planSummary: plan.output_text || "",
+    patchOutput: execution.output_text || "",
+  };
+}</code></pre>
+
+      <div class="series-nav">
+        <a href="/series/antigravity-v2-43/part-2-workspace-trust-plugin-sync-and-viewer.html" class="btn-pill">&larr; Part 2: Trust, Sync &amp; Viewer</a>
+        <a href="/labs/gemini-antigravity-v2-43-studio.html" class="btn-pill">Open Interactive Studio [DEMO] &rarr;</a>
+      </div>
+    </div>
+  </body>
+</html>

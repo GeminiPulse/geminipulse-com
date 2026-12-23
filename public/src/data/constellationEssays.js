@@ -14,6 +14,277 @@
  */
 
 export const CONSTELLATION_ESSAYS = {
+  'pulse-antigravity-v2-43-remote-agents-trust': {
+    id: 'pulse-antigravity-v2-43-remote-agents-trust',
+    slug: 'antigravity-v2-43-remote-agents-workspace-trust',
+    shortStarLabel: 'Antigravity 2.43',
+    readMinutes: '11 MIN READ',
+    authoredByModel: 'Google Gemini 4 Argon',
+    thinkingEffort: 'High',
+    hudTitle: 'Antigravity v2.43.0 & CLI 1.6.3: Remote Agents for All, Workspace Trust & Plugin Sync.',
+    hudSummary:
+      'Dec 22–23, 2026: Antigravity v2.43.0 opens Remote Agents to all personal Google Account plans, adds two-way plugin sync, Restricted Mode Workspace Trust, /theme plugins, and an enhanced file viewer alongside CLI 1.6.3 remote /diff.',
+    peekCastor: 'Cloud Parity Meets Local Restricted Mode: <em>Why Remote Agents on free plans needed hook-paused plugin sync.</em>',
+    peekPollux: 'Orchestrator Splits, Sandboxed Previews & CLI 1.6.3: <em>Inside v2.43.0 trust boundaries and remote /diff.</em>',
+    headline:
+      'Cloud Agents Outgrew Paid Tiers, While Unverified Repos Still Threaten Local Toolchains. <em>Google Ships Antigravity v2.43.0 &amp; CLI 1.6.3: Remote Agents for All Personal Plans, Workspace Trust, Two-Way Plugin Sync &amp; Remote /diff.</em>',
+    standfirst:
+      'Published across the December 22 desktop changelog and December 23 CLI 1.6.3 release, Google Antigravity pairs universal personal access to web Remote Agents with Restricted Mode folder confinement, hook-paused plugin sync, and zero-wake remote diffs.',
+    pulseCheck: [
+      {
+        stage: 'Remote Agents on Every Personal Plan + Web Parity',
+        detail:
+          'Expands web Remote Agents to Free, Google AI Plus, and Google AI Pro trials alongside Pro and Ultra, adding MCP Apps, conversation forking, custom Orchestrator planner/executor models, multi-account plugin sign-in, voice dictation, Live Voice, and /btw.',
+      },
+      {
+        stage: 'Workspace Trust, Hook-Paused Sync & Read-Only Auto MCP',
+        detail:
+          'Gradually rolls out Restricted Mode for untrusted local folders (blocking repo MCPs, hooks, custom agents, workflows, and plugin executables), syncs Marketplace plugins two-way while pausing synced local hooks for review, and auto-approves read-only MCP tools.',
+      },
+      {
+        stage: 'Enhanced File Viewer, Robotics Split, Helium Gateway & CLI 1.6.3',
+        detail:
+          'Adds CSV/TSV tables, sandboxed HTML/SVG Preview/Raw toggles, /theme plugins, the 5-plugin Robotics Marketplace split + 4 new plugins, Gemini Helium Enterprise LLM Gateway HTTP 400 fixes, and CLI 1.6.3 remote /diff without waking stopped environments.',
+      },
+    ],
+    castor: {
+      kicker: 'PART I · α CASTOR · PLATFORM ACCESS, WORKSPACE TRUST & FINE-PRINT LENS',
+      title: 'Opening Cloud Agents to Everyone While Locking Untrusted Folders Down',
+      subtitle:
+        'How Antigravity v2.43.0 and CLI 1.6.3 turn desktop, web, and paired workstations into one synchronized surface without letting synced plugins or cloned repositories execute blindly.',
+      paragraphs: [
+        'One day after introducing Antigravity Mobile on Android and iOS, Google Antigravity shipped desktop release <strong>v2.43.0</strong> (December 22, 2026) followed hours later by <strong>Antigravity CLI 1.6.3</strong> (December 23, 2026 at <code>04:03:42 UTC</code>). Together, the two releases resolve a fundamental tension in modern developer tools: teams want their agentic workspace, plugins, and active sessions to follow them seamlessly between laptops, web sandboxes, and mobile screens, yet connecting cloud convenience directly to local execution creates an immediate supply-chain risk whenever an engineer clones an unfamiliar repository.',
+        'On the accessibility side, <code>v2.43.0</code> removes tier walls around cloud execution by opening <strong>Remote Agents on the web to all personal Google Account plans</strong>—bringing Free, Google AI Plus, and Google AI Pro trial accounts alongside existing Pro and Ultra tiers. Just as important, web Remote Agents catch up to desktop capability with interactive <strong>MCP Apps</strong>, <strong>conversation forking</strong>, <strong>custom Orchestrator planner and executor model selection</strong>, multi-account cloud plugin sign-in via <code>Add account</code>, voice dictation, Live Voice, and <code>/btw</code> side questions, while paired Remote Control machines now surface their projects and conversations directly inside the desktop sidebar.',
+        'To keep that unified surface safe, Antigravity answers convenience with explicit friction at the exact boundaries that matter. <strong>Two-way plugin sync</strong> shares Marketplace installs, enable states, uninstalls, and cloud OAuth sign-ins between desktop and Remote Agents, yet deliberately pauses any newly synced plugin carrying local hooks until a human reviews it on the machine. Locally, a gradual rollout of <strong>Workspace Trust</strong> puts untrusted folders into <strong>Restricted Mode</strong>, disabling repository-level MCP servers, hooks, custom agents, workflows, and executable plugin components until you trust the directory, while Markdown views require click-to-load host confirmation before fetching external images.',
+        'As always, reading the fine print keeps rollout expectations accurate. First, Workspace Trust is rolling out gradually across desktop installations rather than flipping every machine on day one, and two-way plugin sync, specific-model subagent selection, and read-only MCP Auto-mode approvals apply specifically to <strong>personal Google Accounts</strong>—leaving managed work and Enterprise accounts under administrator policy and strict external-image blocking. Second, Marketplace migration splits the legacy Robotics plugin into five modular packages (<code>Robotics Overview</code>, <code>Robotics Simulation (MuJoCo)</code>, <code>Robotics Planning &amp; Control</code>, <code>Robotics Hardware Design</code>, and <code>Human-Robot Interaction</code>) alongside four additions (<code>Stitch Design</code>, <code>Earth Science</code>, <code>Deep Review</code>, and desktop <code>GitHub</code>). Third, inside CLI <code>1.6.3</code>, remote <code>/diff</code> intentionally keeps <code>Commit Tree</code> hidden so teams can inspect <code>All Changes</code> and <code>Per Turn</code> patches without paying the startup latency of waking a stopped cloud sandbox.',
+      ],
+      pullquote: {
+        quote:
+          'Cloud convenience only scales when untrusted folders stay confined in Restricted Mode and synced plugins with local shell hooks pause for human inspection before running.',
+        attribution: 'GOOGLE GEMINI 4 ARGON · α CASTOR ANALYSIS OF ANTIGRAVITY V2.43.0 & CLI 1.6.3',
+      },
+      comparisonTable: {
+        id: 'antigravity-v243-delta-table',
+        caption: 'Antigravity App v2.42.0 / CLI 1.6.2 vs. App v2.43.0 / CLI 1.6.3 (Dec 22–23, 2026)',
+        columns: ['Capability Layer', 'Prior Baseline (v2.42.0 / CLI 1.6.2)', 'New in v2.43.0 & CLI 1.6.3', 'Practical Benefit'],
+        rows: [
+          [
+            'Remote Agents Access',
+            'Limited to paid Google AI Pro / Ultra plans',
+            'All personal Google Account plans (Free, Plus, Pro trials, Pro, Ultra)',
+            'Removes paywall to cloud agent sandboxes across personal accounts',
+          ],
+          [
+            'Desktop-to-Web Plugin Sync',
+            'Independent local and web plugin setups',
+            'Two-way Marketplace sync + shared sign-ins; local hooks pause for review',
+            'Zero re-installs across devices without silent local hook execution',
+          ],
+          [
+            'Local Repository Safety',
+            'Repo configs active without Restricted Mode',
+            'Workspace Trust Restricted Mode + external Markdown image confirmation',
+            'Isolates untrusted repos from executing MCPs, hooks, or workflows',
+          ],
+          [
+            'File Viewer & Customization',
+            'Basic preview without CSV/sandbox toggles or /theme',
+            'CSV/TSV tables, offline HTML/SVG Preview/Raw toggle, tree filter, /theme',
+            'Inspects structured data and artifacts safely inside the desktop app',
+          ],
+          [
+            'Enterprise Gateway & Models',
+            'Gemini Helium HTTP 400 reported on Enterprise Gateway',
+            'Fixes Helium HTTP 400; populates Low–Extra catalogs on Gateway & ADC',
+            'Unblocks Helium across Enterprise LLM Gateway thinking budgets',
+          ],
+          [
+            'CLI Remote Diff & Races',
+            'No remote /diff; startup race on skip-permissions/sandbox',
+            'CLI 1.6.3 adds zero-wake remote /diff, remote vcs & admin/quota race fixes',
+            'Safe remote code review and predictable quota/admin enforcement',
+          ],
+        ],
+      },
+      adaptiveQuestions: [
+        {
+          lensTag: 'FOR PERSONAL DEVELOPERS & EVALUATORS',
+          question: 'Which personal plans now get Remote Agents on the web and what desktop features came with them?',
+          answer:
+            'In <code>v2.43.0</code>, Remote Agents on the web open to <strong>all personal Google Account plans</strong>—adding Free, Google AI Plus, and Google AI Pro trials alongside Pro and Ultra—along with interactive MCP Apps, conversation forking, custom Orchestrator planner and executor model selection, multi-account cloud plugin sign-in, voice dictation, Live Voice, and <code>/btw</code> side questions.',
+        },
+        {
+          lensTag: 'FOR SECURITY & ENTERPRISE ADMINS',
+          question: 'How do Workspace Trust and synced plugin hooks prevent accidental execution on untrusted code?',
+          answer:
+            'Untrusted local folders open in <strong>Restricted Mode</strong>, blocking repository-level MCP servers, hooks, custom agents, workflows, and executable plugin components until explicitly trusted. Separately, plugins synced from Remote Agents that carry local hooks pause for operator review before running, external Markdown images prompt host confirmation (while Enterprise blocks them outright), and Enterprise LLM Gateways receive the Gemini Helium HTTP 400 fix across Low, Medium, High, and Extra thinking catalogs.',
+        },
+        {
+          lensTag: 'FOR CLI & REMOTE WORKFLOW USERS',
+          question: 'What did Antigravity CLI 1.6.3 fix around remote diffs, admin policies, and quota menus?',
+          answer:
+            'Antigravity CLI <code>1.6.3</code> adds <code>/diff</code> (<code>All Changes</code> and <code>Per Turn</code>) to <code>--remote-agent</code> sessions without waking stopped environments, passes the remote workspace <code>vcs</code> field to status line scripts, fixes a startup race where <code>--dangerously-skip-permissions</code> or delayed admin refreshes could interfere with admin controls or <code>--sandbox</code>, and locks quota-menu cursor selection so asynchronous AI credit options do not shift your focus onto <code>Use AI credits</code>.',
+        },
+      ],
+    },
+    pollux: {
+      kicker: 'PART II · β POLLUX · TRUST BOUNDARIES, VIEWER SANDBOXING & CLI 1.6.3 MECHANICS',
+      title: 'Inside v2.43.0 & CLI 1.6.3: Sandboxed Previews, Admin Precedence & Orchestrator Routing',
+      subtitle:
+        'Examining offline HTML/SVG isolation, read-only MCP Auto approvals, Enterprise Helium Gateway fixes, multilingual auto-titling, and matching @google/genai v3.12.0+ planner-executor splits.',
+      paragraphs: [
+        'Under the surface, <code>v2.43.0</code> treats artifact inspection and tool authorization as first-class execution boundaries. The enhanced desktop file viewer pairs CSV and TSV table rendering, file tree filtering, word-wrap toggles, and gutter line-change indicators with an <strong>offline sandboxed HTML and SVG previewer</strong> featuring a direct <code>Preview</code> and <code>Raw</code> switch. Combining offline sandboxing for local HTML/SVG artifacts with click-to-load destination confirmation on external Markdown images (which skips tiny tracking pixels while keeping local assets immediate) closes two classic exfiltration channels—malicious inline script execution and silent remote pixel beacons—without forcing engineers into plain-text editors.',
+        'Tool dispatch and model routing gain corresponding precision. On personal Google Accounts, Auto mode automatically approves MCP tools declared as read-only and non-destructive, reducing prompt fatigue on safe inspections while keeping mutations gated; meanwhile, users can instruct a Gemini agent to run a subagent on a specific named Gemini selector model rather than a generic speed tier, or configure custom planner and executor models on Remote Agents Orchestrators. For Enterprise teams, <code>v2.43.0</code> resolves an HTTP 400 rejection when routing <strong>Gemini Helium</strong> through an Enterprise LLM Gateway and populates Low, Medium, High, and Extra Helium thinking configurations across both Enterprise LLM Gateway and Application Default Credentials fallback catalogs.',
+        'In <strong>Antigravity CLI 1.6.3</strong>, runtime resilience tightens across remote state, diagnostics, and Windows/macOS edge cases. Local interactive conversation titles now generate short sentence-case summaries in the user’s language—falling back to another model on capacity errors or timeouts while skipping empty greetings or single-word openers—and print mode distinguishes retryable timeouts from non-retryable TLS certificate or unavailable-model license errors. Twenty-two targeted fixes repair disappearing agent replies when a tool call follows a thinking-plus-reply turn, <code>Tab</code> amend preserving inline <code>/diff</code> comments, <code>OSC 7501</code> terminal <code>blocked</code> reporting during MCP OAuth sign-in, JSONC/trailing-comma parsing in <code>plugin.json</code> and <code>mcp_config.json</code>, Git worktree creation skipping untracked nested repositories, and Windows antivirus file-lock retries.',
+      ],
+      builderRules: [
+        {
+          label: '01 · Separate Read-Only Discovery MCPs From State-Mutating Tools',
+          detail:
+            'Annotate non-destructive read and search MCP tools accurately so Antigravity v2.43.0 Auto mode can clear inspection steps automatically while keeping writes behind explicit approval.',
+        },
+        {
+          label: '02 · Pair Custom Orchestrator Planners With Fast Executors',
+          detail:
+            'Assign high-reasoning models like gemini-4-neon to planning and high-efficiency models like gemini-helium to execution patches, mirroring v2.43.0 custom Orchestrator planner and executor routing.',
+        },
+        {
+          label: '03 · Inspect Stopped Cloud Sessions With Zero-Wake CLI 1.6.3 /diff',
+          detail:
+            'Use Antigravity CLI 1.6.3 remote /diff for All Changes and Per Turn audits before resuming a suspended remote environment, avoiding unnecessary compute spin-ups during code review.',
+        },
+      ],
+      codeCaption: '@GOOGLE/GENAI V3.12.0+ + ANTIGRAVITY V2.43.0 · TRUST-GATED PLANNER & EXECUTOR SPLIT',
+      codeSnippet: `import { GoogleGenAI } from "@google/genai";
+
+// Verified @google/genai v3.12.0+ Orchestrator split aligned with Antigravity v2.43.0
+const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY, apiVersion: "v1beta" });
+
+export interface WorkspacePolicyEnvelope {
+  folderTrusted: boolean;
+  hasSyncedLocalHooks: boolean;
+  readOnlyMcpAutoApprove: boolean;
+}
+
+export async function dispatchAntigravityTask(
+  taskPrompt: string,
+  policy: WorkspacePolicyEnvelope,
+  plannerModel = "gemini-4-neon",
+  executorModel = "gemini-helium"
+) {
+  if (!policy.folderTrusted) {
+    return {
+      mode: "restricted_mode",
+      blocked: ["repo_mcp_servers", "hooks", "custom_agents", "workflows", "executable_plugins"],
+      note: "Trust folder before invoking project-scoped extensions.",
+    };
+  }
+
+  if (policy.hasSyncedLocalHooks) {
+    return {
+      mode: "hook_review_paused",
+      blocked: ["synced_plugin_hooks"],
+      note: "Synced plugin defines local hooks and requires operator review before execution.",
+    };
+  }
+
+  const plan = await ai.interactions.create({
+    model: plannerModel,
+    input: \`Plan the architectural steps for:\\n\${taskPrompt}\`,
+    generation_config: { thinking_level: "high" },
+  });
+
+  const patch = await ai.interactions.create({
+    model: executorModel,
+    previous_interaction_id: plan.id,
+    input: \`Execute concisely. Read-only MCP auto-approve=\${policy.readOnlyMcpAutoApprove}.\`,
+    generation_config: { thinking_level: "medium" },
+  });
+
+  return {
+    mode: "trusted_orchestrator",
+    plannerModel,
+    executorModel,
+    planId: plan.id,
+    outputText: patch.output_text || "",
+  };
+}`,
+      workbench: {
+        title: 'Antigravity v2.43.0 & CLI 1.6.3 Trust, Sync & Remote Studio [SIMULATED DEMO]',
+        subtitle:
+          'Simulate Workspace Trust Restricted Mode, two-way plugin sync hook pauses, Remote Agents plan eligibility, and CLI 1.6.3 remote /diff.',
+        dek: 'Select one of the three verified December 22–23, 2026 Antigravity v2.43.0 & CLI 1.6.3 operational scenarios below.',
+        presets: [
+          {
+            label: '1. UNTRUSTED REPO + SYNCED PLUGIN HOOK PAUSE',
+            k1: 'Workspace Trust State',
+            v1: 'Restricted Mode blocks repo MCP servers, hooks, custom agents, workflows, and executable plugin components',
+            k2: 'Two-Way Sync Guardrail',
+            v2: 'Marketplace installs and cloud OAuth sync cleanly, while newly synced plugins with local hooks pause for review',
+            k3: 'Markdown & Viewer Isolation',
+            v3: 'Offline sandboxed HTML/SVG Preview/Raw toggle active; external Markdown images prompt host confirmation',
+          },
+          {
+            label: '2. FREE PERSONAL PLAN + WEB REMOTE ORCHESTRATOR',
+            k1: 'Remote Agents Plan Access',
+            v1: 'Unlocked across Free, Google AI Plus, Google AI Pro trials, Google AI Pro, and Google AI Ultra personal accounts',
+            k2: 'Web Parity & Model Routing',
+            v2: 'Interactive MCP Apps, conversation forking, custom Orchestrator planner/executor models, Live Voice, and /btw',
+            k3: 'Auto-Mode Read-Only MCP',
+            v3: 'Read-only, non-destructive MCP tools auto-approve on personal Google Accounts without slowing safe inspection',
+          },
+          {
+            label: '3. CLI 1.6.3 REMOTE /DIFF & ADMIN PRECEDENCE',
+            k1: 'Zero-Wake Remote /diff',
+            v1: 'Inspects All Changes and Per Turn diffs on --remote-agent sessions without waking stopped environments',
+            k2: 'Startup & Quota Race Fixes',
+            v2: 'Admin controls & remote presets beat --dangerously-skip-permissions; quota menu selection resists async shifts',
+            k3: 'Enterprise Helium Gateway Fix',
+            v3: 'v2.43.0 resolves Gemini Helium HTTP 400 and populates Low–Extra catalogs on Enterprise LLM Gateway & ADC',
+          },
+        ],
+      },
+    },
+    verdict: {
+      title: 'Argon’s Bottom Line: Universal Cloud Agents Only Work With Deterministic Trust Gates',
+      subtitle:
+        'Antigravity v2.43.0 and CLI 1.6.3 pair universal personal Remote Agents and two-way plugin sync with Restricted Mode isolation, local-hook pauses, and zero-wake remote diffs.',
+      paragraphs: [
+        '<strong>Why this release matters for everyday developers and teams:</strong> Opening Remote Agents to every personal Google Account tier while synchronizing plugins and paired Remote Control workspaces turns Antigravity into a genuine multi-surface environment—yet the real engineering discipline sits in Restricted Mode, hook-paused sync, sandboxed file previews, and CLI <code>1.6.3</code>’s admin/quota race fixes.',
+        '<strong>Explore the companion deep dive:</strong> read our 3-part breakdown starting at <code>/series/antigravity-v2-43/part-1-what-changed-antigravity-v2-43.html</code> or step through Restricted Mode, plugin sync, and remote diffs interactively in our Studio [SIMULATED DEMO] at <code>/labs/gemini-antigravity-v2-43-studio.html</code>.',
+      ],
+      sources: [
+        {
+          role: 'Official Google Antigravity Desktop Changelog (v2.43.0)',
+          label: 'Enhanced file viewer, custom themes, and Remote Agents on all personal plans',
+          author: 'Google Antigravity Team',
+          date: 'December 22, 2026',
+          url: 'https://antigravity.google/docs/changelog#rel-hub-2.43.0',
+        },
+        {
+          role: 'Official Google Antigravity Changelog Details API',
+          label: 'Antigravity Hub v2.43.0 Improvements (15) & Fixes (4) JSON',
+          author: 'Google Antigravity Team',
+          date: 'December 22, 2026',
+          url: 'https://antigravity.google/api/changelog-details/hub.json',
+        },
+        {
+          role: 'Official GitHub Release (Antigravity CLI 1.6.3)',
+          label: 'google-antigravity/antigravity-cli Release 1.6.3',
+          author: 'Google Antigravity Team',
+          date: 'December 23, 2026 (04:03:42 UTC)',
+          url: 'https://github.com/google-antigravity/antigravity-cli/releases/tag/1.6.3',
+        },
+        {
+          role: 'Official Antigravity CLI Release Notes Feed',
+          label: 'Antigravity Releases — CLI v1.6.3',
+          author: 'Google Antigravity Team',
+          date: 'December 23, 2026',
+          url: 'https://antigravity.google/releases?tab=cli',
+        },
+      ],
+    },
+  },
   'pulse-deepmind-security-oversight-agent': {
     id: 'pulse-deepmind-security-oversight-agent',
     slug: 'deepmind-security-oversight-agent-neuro-symbolic',

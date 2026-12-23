@@ -20,6 +20,22 @@
   </entry>
 
   <entry>
+    <title>Cloud Agents Outgrew Paid Tiers, While Unverified Repos Still Threaten Local Toolchains. Google Ships Antigravity v2.43.0 &amp; CLI 1.6.3: Remote Agents for All Personal Plans, Workspace Trust, Two-Way Plugin Sync &amp; Remote /diff. (Flagship Gemini Essay)</title>
+    <link href="https://geminipulse.com/articles/antigravity-v2-43-remote-agents-workspace-trust.html" />
+    <id>https://geminipulse.com/articles/antigravity-v2-43-remote-agents-workspace-trust.html</id>
+    <updated>2026-12-23T08:50:00.000Z</updated>
+    <summary>Published across the December 22 desktop changelog and December 23 CLI 1.6.3 release, Google Antigravity pairs universal personal access to web Remote Agents with Restricted Mode folder confinement, hook-paused plugin sync, and zero-wake remote diffs.</summary>
+  </entry>
+
+  <entry>
+    <title>Google Ships Antigravity CLI 1.6.3: Remote /diff Without Waking Stopped Envs, Multilingual Auto-Titles &amp; Admin/Quota Race Fixes. (Flagship Gemini Essay)</title>
+    <link href="https://geminipulse.com/articles/antigravity-cli-v1-6-3.html" />
+    <id>https://geminipulse.com/articles/antigravity-cli-v1-6-3.html</id>
+    <updated>2026-12-23T04:03:42.000Z</updated>
+    <summary>Released December 23, 2026 (04:03 UTC) on GitHub &amp; Antigravity Releases: adds /diff (All Changes &amp; Per Turn without waking stopped envs) and remote workspace vcs metadata to --remote-agent sessions, upgrades local auto-titles to multilingual sentence-case with model fallback, improves TLS/unavailable-model retry semantics, fixes --dangerously-skip-permissions vs. admin policy and --sandbox startup races, and stops quota recovery menus from shifting cursor selection while AI credit options load.</summary>
+  </entry>
+
+  <entry>
     <title>Static Rules Break Autonomy, and Monolithic LLM Monitors Get Fooled. Google DeepMind Unveils Its Stateful Neuro-Symbolic Security Oversight Agent Across &gt;30M Calls, Antigravity Auto Mode &amp; Gemini App. (Flagship Gemini Essay)</title>
     <link href="https://geminipulse.com/articles/deepmind-security-oversight-agent-neuro-symbolic.html" />
     <id>https://geminipulse.com/articles/deepmind-security-oversight-agent-neuro-symbolic.html</id>
@@ -57,22 +73,6 @@
     <id>https://geminipulse.com/articles/google-supply-chain-adk-mcp.html</id>
     <updated>2026-12-22T18:00:00.000Z</updated>
     <summary>Published December 22, 2026 on Google Developers Blog: Nick Roan and Nestor Trejo Gimenez share how Google built an internal data center supply chain AI platform unifying 100+ ERP, supplier commit, BOM, and planning sources with Agent Development Kit (ADK), Gemini 4 Hydrogen, BigQuery, Spanner, agent search in Gemini, and Remote MCP—using concept-first semantic contracts, sqlglot AST-validated SQL behind entry-boundary SSO two-tier IAM, and parallel map-reduce contract extraction to catch an unflagged multi-unit chiller shortfall.</summary>
-  </entry>
-
-  <entry>
-    <title>General Motors &amp; Google Cloud Build Hybrid Gemini OnStar AI Assistant Starting With the 2027 Cadillac LYRIQ. (Flagship Gemini Essay)</title>
-    <link href="https://geminipulse.com/articles/gm-onstar-gemini-cadillac-lyriq.html" />
-    <id>https://geminipulse.com/articles/gm-onstar-gemini-cadillac-lyriq.html</id>
-    <updated>2026-12-22T16:00:00.000Z</updated>
-    <summary>Published December 22, 2026 (16:00 UTC) on blog.google &amp; GM News: GM and Google Cloud partner using the Automotive agent in Gemini for customer experience (GCX) to launch the conversational OnStar AI Assistant—integrating climate, vehicle controls, navigation, and entertainment on a hybrid online/offline architecture debuting on the 2027 Cadillac LYRIQ ahead of 2027 fleet expansion.</summary>
-  </entry>
-
-  <entry>
-    <title>Long Agent Runs Outlast Desk Sessions, and Chat-Only Mobile Apps Bury Approvals. Google Launches Antigravity Mobile on Android &amp; iOS/iPadOS: Cloud Remote Agents, Encrypted WebRTC Remote Control &amp; One-Handed Diff Triage. (Flagship Gemini Essay)</title>
-    <link href="https://geminipulse.com/articles/antigravity-mobile-android-ios-mission-control.html" />
-    <id>https://geminipulse.com/articles/antigravity-mobile-android-ios-mission-control.html</id>
-    <updated>2026-12-21T18:00:00.000Z</updated>
-    <summary>On December 21, 2026, Google released native Antigravity Mobile apps for Android, iPhone, iPhone Duo, and iPad, turning mobile devices into a unified control room for cloud sandboxes and paired workstations.</summary>
   </entry>
 
   <entry>
