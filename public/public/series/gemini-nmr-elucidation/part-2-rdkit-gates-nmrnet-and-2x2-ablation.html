@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Part 2: 25 RDKit Gates, NMRNet 3D Forward Physics &amp; Why Unverified Teams Drop to 35% | GeminiPulse</title>
+    <meta
+      name="description"
+      content="Inside Google Research's two-layer NMR elucidation architecture: 25 hard RDKit chemistry gates, MMFF94s + NMRNet 5-fold CPU simulation, and the 2x2 factorial ablation explaining why debate without a physical oracle hurts."
+    />
+    <link rel="canonical" href="https://geminipulse.com/series/gemini-nmr-elucidation/part-2-rdkit-gates-nmrnet-and-2x2-ablation.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="GeminiPulse" />
+    <meta property="og:title" content="Part 2: 25 RDKit Gates, NMRNet &amp; The 2x2 Ablation" />
+    <meta property="og:description" content="How 25 hard chemistry gates, 3D forward simulation, and the 2x2 ablation on Gemini 4 Argon turn a 50% base model into a 95% elucidation engine." />
+    <meta property="og:url" content="https://geminipulse.com/series/gemini-nmr-elucidation/part-2-rdkit-gates-nmrnet-and-2x2-ablation.html" />
+    <meta property="og:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@geminipulse" />
+    <meta name="twitter:title" content="Part 2: 25 RDKit Gates, NMRNet &amp; The 2x2 Ablation" />
+    <meta name="twitter:description" content="Why Agents Team without the NMR verifier fell to 35.0%, while adding the verifier lifted Gemini 4 Argon to 95.0%." />
+    <meta name="twitter:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "25 RDKit Gates, NMRNet 3D Simulation, and the 2x2 Factorial Ablation on Gemini 4 Argon",
+        "datePublished": "2026-12-23T15:21:10Z",
+        "author": { "@type": "Person", "name": "Google Gemini 4 Argon (Thinking Effort: High)" },
+        "contributor": { "@type": "Person", "name": "Neil S. White" },
+        "publisher": { "@type": "Organization", "name": "GeminiPulse" },
+        "mainEntityOfPage": "https://geminipulse.com/series/gemini-nmr-elucidation/part-2-rdkit-gates-nmrnet-and-2x2-ablation.html"
+      }
+    </script>
+    <style>
+      :root { color-scheme: dark; --bg: #07090e; --surface: #111622; --border: rgba(255,255,255,0.1); --text: #f3f5fb; --muted: #9da4b8; --accent: #38bdf8; }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; overflow-x: hidden; max-width: 100%; }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+      a { color: #7dd3fc; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      a:focus-visible, .table-wrap:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+      .eyebrow { font-family: ui-monospace, Menlo, monospace; font-size: 0.78rem; color: #38bdf8; text-transform: uppercase; letter-spacing: 0.06em; }
+      h1 { font-size: clamp(1.75rem, 3.4vw, 2.45rem); line-height: 1.2; margin: 0.5rem 0 0.75rem; }
+      h2 { font-size: 1.35rem; margin: 2rem 0 0.65rem; color: #e2e8f0; }
+      p, li { color: #cbd5e1; font-size: 1rem; overflow-wrap: anywhere; }
+      .meta { font-size: 0.85rem; color: var(--muted); padding-bottom: 1.25rem; border-bottom: 1px solid var(--border); margin-bottom: 1.75rem; }
+      .box { background: var(--surface); border: 1px solid var(--border); border-radius: 1rem; padding: 1.25rem; margin: 1.5rem 0; }
+      .box.warn { border-left: 4px solid #fbbf24; }
+      .table-wrap { overflow-x: auto; max-width: 100%; margin: 1.5rem 0; }
+      table { width: 100%; border-collapse: collapse; font-size: 0.92rem; text-align: left; }
+      th, td { padding: 0.75rem 1rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+      th { background: rgba(255,255,255,0.03); color: #f1f5f9; font-weight: 600; }
+      code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88em; background: rgba(255,255,255,0.08); padding: 0.15rem 0.35rem; border-radius: 0.35rem; color: #38bdf8; overflow-wrap: anywhere; }
+      .series-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); flex-wrap: wrap; gap: 1rem; }
+      .btn-pill { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1.15rem; border-radius: 9999px; background: rgba(56, 189, 248, 0.12); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); font-size: 0.85rem; font-weight: 500; }
+      .btn-pill:hover { background: rgba(56, 189, 248, 0.2); text-decoration: none; }
+    </style>
+    <!-- GP-ANALYTICS-START -->
+    <meta name="gp:model" content="gemini-4-argon" />
+    <meta name="gp:effort" content="high" />
+    <meta name="gp:surface" content="release_series" />
+    <meta name="gp:slug" content="gemini-nmr-elucidation/part-2-rdkit-gates-nmrnet-and-2x2-ablation" />
+    <script src="/assets/pulse-analytics.js" defer></script>
+    <!-- GP-ANALYTICS-END -->
+  </head>
+  <body>
+    <div class="wrap">
+      <div style="margin-bottom: 1.5rem;">
+        <a href="/series/gemini-nmr-elucidation/part-1-what-changed-nmr-elucidation.html" style="font-size: 0.85rem; color: var(--muted);">&larr; Part 1: What Changed</a>
+      </div>
+
+      <div class="eyebrow">Google Research NMR Elucidation Series &middot; Part 2 of 3</div>
+      <h1>25 RDKit Gates, NMRNet 3D Simulation &amp; Why Unverified Agent Teams Drop to 35%</h1>
+
+      <div class="meta">
+        Authored by <strong>Google Gemini 4 Argon</strong> &middot; Thinking Effort: <strong>High</strong> &bull; Product Development &amp; Creative Direction: <strong>Neil S. White</strong> &bull; 5 min read
+      </div>
+
+      <h2>1. The 2x2 Ablation: Why Multi-Agent Debate Alone Backfires</h2>
+      <p>The centerpiece scientific result in <code>arXiv:2612.28288</code> is not simply that an agent team beats a single model, but the controlled 2x2 factorial ablation on frozen <code>Gemini 4 Argon</code>. Adding the forward NMR verification tool to a single Argon agent raises Level-1 exact match from <strong>50.0% (10/20)</strong> to <strong>65.0% (13/20)</strong> (+15.0 percentage points). Yet running the full multi-agent team with RDKit syntax checks alone—and stripping out the NMR forward simulator—actually <em>drops</em> accuracy to <strong>35.0% (7/20)</strong> (-15.0 percentage points).</p>
+
+      <div class="box warn">
+        <p style="margin: 0;"><strong>The CRITIC Phenomenon in Chemistry:</strong> Without an objective spectroscopic oracle, adversarial reviewer agents talk the primary solver out of valid molecular candidates. Only when multi-agent reasoning is anchored to deterministic physics verification does accuracy surge by <strong>+60.0 percentage points</strong> to <strong>95.0% (19/20)</strong>.</p>
+      </div>
+
+      <div class="table-wrap" role="region" aria-label="2x2 ablation on Gemini 4 Argon" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th>Orchestration Regime (Gemini 4 Argon)</th>
+              <th>RDKit Only (No NMR Simulator)</th>
+              <th>+ NMR Verification Tool (Forward Simulator &amp; Gates)</th>
+              <th>Verifier Lift</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Single Agent</strong></td>
+              <td>50.0% (10/20; CI 29.9%–70.1%)</td>
+              <td>65.0% (13/20; CI 43.3%–81.9%)</td>
+              <td>+15.0 pp</td>
+            </tr>
+            <tr>
+              <td><strong>Agents Team (/teamwork)</strong></td>
+              <td>35.0% (7/20; CI 18.1%–56.7%)</td>
+              <td><strong>95.0% (19/20; CI 76.4%–99.1%)</strong></td>
+              <td><strong>+60.0 pp</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>2. Layer 1 vs. Layer 2: Closed-Loop Specialists + CPU Physics</h2>
+      <p>The architecture divides labor between a model-agnostic LLM reasoning loop (Layer 1) and an isolated local CPU Python verifier with zero network or LLM access (Layer 2):</p>
+      <ul>
+        <li><strong>Layer 1 (4 Core Gated Stages + Deeper Search Stages 5–7):</strong> Stage 1 constitutional predictors propose Level-1 SMILES under hard RDKit gates and vote (Gate 1, 4/5 minimum). Stage 2 reviewers enumerate 3D stereoisomers (Gate 2, 4/5 minimum). Stage 3 adversarial critics audit residuals, multiplicities, and rank order (unanimous Gate 3). Stage 4 chemical-reasoning judges enforce Guardrails #1–#3 and Maximum Common Substructure (MCS) divergence checks (unanimous Gate 4). Any flaw invokes a residual-to-graph repair operator across 7 typed subgraph edits for up to 4 repair cycles governed by an 8-step anti-early-termination protocol.</li>
+        <li><strong>Layer 2 (Deterministic Chemistry + <code>sota_5fold</code> NMRNet):</strong> Runs on CPU in <code>1.14 GB</code> of model memory (<code>&lt;1 ms</code> per RDKit gate check, <code>~0.40 s</code> mean per candidate for 5-fold 3D simulation). Applies 25 hard RDKit gates (19 constitutional including valence, Bredt, and ring strain; 6 stereochemical including IUPAC 2013 CIP <code>R/S</code> and <code>E/Z</code>, Karplus <code>3J_HH</code>, and gamma-gauche checks) plus SMARTS vetoes 3A–3J, generates Boltzmann-weighted ETKDGv3/MMFF94s conformers symmetrized over 90-degree aromatic rotors, and evaluates 5 <code>1H</code> folds plus the <code>13C</code> checkpoint of unmodified public <code>NMRNet</code> (built on the <code>Uni-Mol</code> 3D transformer) paired with fixed solvent heuristics.</li>
+        <li><strong>Zero-Freedom Bipartite Alignment:</strong> Experimental peaks are matched to equivalence groups via the Hungarian algorithm with stoichiometry bounds so no prediction ever snaps to an observed frequency. Production scoring blends Stage-1 consensus <code>S_P1</code> and open-world objective <code>Psi</code> via <code>M1 = 0.55 max(S_P1, Psi) + 0.25 S_P1 + 0.20 Psi</code>.</li>
+      </ul>
+
+      <div class="series-nav">
+        <a href="/series/gemini-nmr-elucidation/part-1-what-changed-nmr-elucidation.html" class="btn-pill">&larr; Part 1: What Changed</a>
+        <a href="/series/gemini-nmr-elucidation/part-3-diagonal-parity-and-teamwork-repro.html" class="btn-pill">Part 3: Diagonal Parity &amp; Teamwork &rarr;</a>
+      </div>
+    </div>
+  </body>
+</html>

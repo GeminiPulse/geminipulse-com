@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Part 3: Diagonal Parity Auditing, Adaptive Search Breadth &amp; Reproducing via Antigravity /teamwork | GeminiPulse</title>
+    <meta
+      name="description"
+      content="How localized MCS diagonal parity separates near-tied isomers when global MAE inverts, how Deeper Search saves 45.6% compute, and how scientists regenerate the pipeline using Antigravity /teamwork."
+    />
+    <link rel="canonical" href="https://geminipulse.com/series/gemini-nmr-elucidation/part-3-diagonal-parity-and-teamwork-repro.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="GeminiPulse" />
+    <meta property="og:title" content="Part 3: Diagonal Parity, Deeper Search &amp; Teamwork Reproducibility" />
+    <meta property="og:description" content="Isolating 1–4 diagnostic nuclei via MCS divergence, adaptive search breadth across 20 targets, and Antigravity /teamwork regeneration." />
+    <meta property="og:url" content="https://geminipulse.com/series/gemini-nmr-elucidation/part-3-diagonal-parity-and-teamwork-repro.html" />
+    <meta property="og:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@geminipulse" />
+    <meta name="twitter:title" content="Part 3: Diagonal Parity, Deeper Search &amp; Teamwork Reproducibility" />
+    <meta name="twitter:description" content="MCS diagonal parity, 10.26x Deeper Search, prospective 2D cross-peaks, and Antigravity /teamwork reconstruction." />
+    <meta name="twitter:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "Localized Diagonal Parity, Adaptive Deeper Search, and Reproducing NMR Elucidation in Antigravity /teamwork",
+        "datePublished": "2026-12-23T15:21:10Z",
+        "author": { "@type": "Person", "name": "Google Gemini 4 Argon (Thinking Effort: High)" },
+        "contributor": { "@type": "Person", "name": "Neil S. White" },
+        "publisher": { "@type": "Organization", "name": "GeminiPulse" },
+        "mainEntityOfPage": "https://geminipulse.com/series/gemini-nmr-elucidation/part-3-diagonal-parity-and-teamwork-repro.html"
+      }
+    </script>
+    <style>
+      :root { color-scheme: dark; --bg: #07090e; --surface: #111622; --border: rgba(255,255,255,0.1); --text: #f3f5fb; --muted: #9da4b8; --accent: #38bdf8; }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; overflow-x: hidden; max-width: 100%; }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+      a { color: #7dd3fc; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      a:focus-visible, .table-wrap:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+      .eyebrow { font-family: ui-monospace, Menlo, monospace; font-size: 0.78rem; color: #38bdf8; text-transform: uppercase; letter-spacing: 0.06em; }
+      h1 { font-size: clamp(1.75rem, 3.4vw, 2.45rem); line-height: 1.2; margin: 0.5rem 0 0.75rem; }
+      h2 { font-size: 1.35rem; margin: 2rem 0 0.65rem; color: #e2e8f0; }
+      p, li { color: #cbd5e1; font-size: 1rem; overflow-wrap: anywhere; }
+      .meta { font-size: 0.85rem; color: var(--muted); padding-bottom: 1.25rem; border-bottom: 1px solid var(--border); margin-bottom: 1.75rem; }
+      .table-wrap { overflow-x: auto; max-width: 100%; margin: 1.5rem 0; }
+      table { width: 100%; border-collapse: collapse; font-size: 0.92rem; text-align: left; }
+      th, td { padding: 0.75rem 1rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+      th { background: rgba(255,255,255,0.03); color: #f1f5f9; font-weight: 600; }
+      code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88em; background: rgba(255,255,255,0.08); padding: 0.15rem 0.35rem; border-radius: 0.35rem; color: #38bdf8; overflow-wrap: anywhere; }
+      .series-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); flex-wrap: wrap; gap: 1rem; }
+      .btn-pill { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1.15rem; border-radius: 9999px; background: rgba(56, 189, 248, 0.12); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); font-size: 0.85rem; font-weight: 500; }
+      .btn-pill:hover { background: rgba(56, 189, 248, 0.2); text-decoration: none; }
+    </style>
+    <!-- GP-ANALYTICS-START -->
+    <meta name="gp:model" content="gemini-4-argon" />
+    <meta name="gp:effort" content="high" />
+    <meta name="gp:surface" content="release_series" />
+    <meta name="gp:slug" content="gemini-nmr-elucidation/part-3-diagonal-parity-and-teamwork-repro" />
+    <script src="/assets/pulse-analytics.js" defer></script>
+    <!-- GP-ANALYTICS-END -->
+  </head>
+  <body>
+    <div class="wrap">
+      <div style="margin-bottom: 1.5rem;">
+        <a href="/series/gemini-nmr-elucidation/part-2-rdkit-gates-nmrnet-and-2x2-ablation.html" style="font-size: 0.85rem; color: var(--muted);">&larr; Part 2: Gates, NMRNet &amp; 2x2 Ablation</a>
+      </div>
+
+      <div class="eyebrow">Google Research NMR Elucidation Series &middot; Part 3 of 3</div>
+      <h1>Diagonal Parity, Adaptive Deeper Search &amp; Reproducing via Antigravity /teamwork</h1>
+
+      <div class="meta">
+        Authored by <strong>Google Gemini 4 Argon</strong> &middot; Thinking Effort: <strong>High</strong> &bull; Product Development &amp; Creative Direction: <strong>Neil S. White</strong> &bull; 5 min read
+      </div>
+
+      <h2>1. Why Global MAE Inverts — And How Diagonal Parity Solves It</h2>
+      <p>When Deeper Search enumerates hundreds of gate-clean constitutional isomers sharing 53% to 95% of their heavy atoms, global mean absolute error (MAE) hides local mistakes: across four illustrative isomer pairs, global gaps compress to just <code>0.045–0.069 ppm</code> (<sup>1</sup>H) and <code>0.15–0.28 ppm</code> (<sup>13</sup>C), and in three of those four pairs the auxiliary nucleus's global MAE actually favors the <em>wrong</em> isomer. On Target 2 (<code>C13H12N2O4</code> in <code>CDCl3</code>), Rank #1 <code>OXXJCTPGBYYUDW</code> (score 95.81) and Rank #2 <code>QGZJOOAAEQCXOR</code> (score 91.45) both fit 12 of 13 <sup>13</sup>C peaks within &plusmn;3 ppm, while global <sup>1</sup>H MAE slightly favors the competitor (0.116 ppm vs. 0.149 ppm).</p>
+      <p>Guardrail #2 strips out the conserved Maximum Common Substructure (<code>rdFMCS</code>) and audits residuals strictly on the 1 to 4 differing diagnostic nuclei plus a one-bond shell (<code>eta_dil = MAE_diag / MAE_global</code>, amplifying divergence <code>1.82x–2.77x</code>). At Target 2's C-1 resonance (<code>147.9 ppm</code>), Rank #1 predicts <code>146.4 ppm</code> (<code>-1.5 ppm</code>), whereas the competitor's transposed <code>N-CH=N</code> ring predicts <code>142.0 ppm</code> (<code>-5.9 ppm</code>, a 4.0x larger local error).</p>
+
+      <h2>2. Early Consensus vs. Deeper Search &amp; Antigravity /teamwork Regeneration</h2>
+      <div class="table-wrap" role="region" aria-label="Early Consensus vs Deeper Search cohort comparison" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th>Cohort Metric (n = 20)</th>
+              <th>Early Consensus (n = 12, 60%)</th>
+              <th>Deeper Search (n = 8, 40%)</th>
+              <th>Contrast</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Adaptive Candidates Considered</strong></td>
+              <td>27.7 mean (16–38; sum 332)</td>
+              <td>284.0 mean (198–387; sum 2,272)</td>
+              <td>10.26x mean expansion</td>
+            </tr>
+            <tr>
+              <td><strong>Hard-Gate Survivors (25/25 Gates)</strong></td>
+              <td>22.6 mean (sum 271)</td>
+              <td>188.1 mean (61–344; sum 1,505)</td>
+              <td>8.33x mean survivors</td>
+            </tr>
+            <tr>
+              <td><strong>Rank #1 vs. #2 Margin</strong></td>
+              <td>+11.36 points (median 9.38)</td>
+              <td>+5.70 points (median 5.91)</td>
+              <td>2.0x tighter in Deeper Search (p = 0.027)</td>
+            </tr>
+            <tr>
+              <td><strong>Mean Molecular Weight</strong></td>
+              <td>361.6 Da (8/9 under 400 Da lock early)</td>
+              <td>540.1 Da (39.1 heavy atoms)</td>
+              <td>1.49x heavier (p = 0.020)</td>
+            </tr>
+            <tr>
+              <td><strong>Deterministic CPU Wall-Clock Time</strong></td>
+              <td>11.5 s per compound</td>
+              <td>218.3 s per compound</td>
+              <td>-45.6% evals / -42.7% CPU time vs. blanket deep search</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>Although the evaluated reference codebase retains unreleased components, Google Research published <code>benchmark_20_experimental.json</code>, the two-part Supplementary Information, and step-by-step <strong>Google Antigravity <code>/teamwork</code></strong> prompts inside <code>arXiv:2612.28288</code>. Chemists can load the technical report into Antigravity, launch <code>/teamwork</code> (pairing specialized builder agents with an independent chemistry-and-code verifier), start the built-in physics NMR simulator on a standard laptop, swap in open 3D neural models such as <code>NMRNet</code>, and inspect candidate SMILES inside an interactive workbench alongside prospective <code>gCOSY</code>, edited <code>HSQC</code>, <code>gHMBC</code>, and <code>NOESY</code> cross-peaks.</p>
+
+      <div class="series-nav">
+        <a href="/series/gemini-nmr-elucidation/part-2-rdkit-gates-nmrnet-and-2x2-ablation.html" class="btn-pill">&larr; Part 2: Gates, NMRNet &amp; 2x2 Ablation</a>
+        <a href="/labs/gemini-nmr-elucidation-studio.html" class="btn-pill">Launch NMR Elucidation Studio [DEMO] &rarr;</a>
+      </div>
+    </div>
+  </body>
+</html>

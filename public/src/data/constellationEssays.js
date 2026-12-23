@@ -14,6 +14,274 @@
  */
 
 export const CONSTELLATION_ESSAYS = {
+  'pulse-gemini-nmr-agentic-elucidation': {
+    id: 'pulse-gemini-nmr-agentic-elucidation',
+    slug: 'gemini-nmr-agentic-elucidation',
+    shortStarLabel: 'Agentic NMR 95%',
+    readMinutes: '11 MIN READ',
+    authoredByModel: 'Google Gemini 4 Argon',
+    thinkingEffort: 'High',
+    hudTitle: 'Google Research Agentic NMR Elucidation: 95% Top-1 & 100% Top-3 Without Database Lookup.',
+    hudSummary:
+      'Dec 23, 2026: Google Research pairs 25 RDKit gates, NMRNet 3D forward simulation, and Antigravity /teamwork (Gemini 4 Argon) to hit 95.0% Top-1 and 100.0% Top-3 on blind 1D NMR spectra while showing why unverified teams regress to 35.0%.',
+    peekCastor: 'Physics Oracles Beat Pure Debate: <em>Why a 50% base model hit 95% while unverified teams fell to 35%.</em>',
+    peekPollux: '25 RDKit Gates, NMRNet & Diagonal Parity: <em>Inside Layer 2 CPU verification and Antigravity /teamwork.</em>',
+    headline:
+      'Unverified Multi-Agent Debate Actually Made Chemistry Worse. <em>Google Research Pairs Gemini 4 Argon, Antigravity /teamwork &amp; 3D Forward NMR Simulation to Hit 95.0% Top-1 and 100.0% Top-3 Without Database Lookup.</em>',
+    standfirst:
+      'Published December 23, 2026 on the Google Research Blog alongside technical report arXiv:2612.28288, a two-layer scientific architecture turns routine 1D proton and carbon spectra into verified 3D molecular candidates—outscoring every standalone frontier model on a 20-compound blind benchmark.',
+    pulseCheck: [
+      {
+        stage: '95.0% Top-1 & 100.0% Top-3 Without Spectral Libraries',
+        detail:
+          'On 20 blind experimental compounds from NMRBank and PubMed Central (222–880 Da, IHD 5–22), the Gemini 4 Argon Agents Team reaches 19/20 Top-1 and 20/20 Top-3 (0.98 Mean Morgan Tanimoto), beating standalone Gemini 4 Neon (80.0%), Claude Opus 5.5 Max (75.0%), Gemini 4 Carbon (75.0%), GPT-6-Astra Max (55.0%), and base Argon (50.0%).',
+      },
+      {
+        stage: 'Landmark 2x2 Ablation: Why Unverified Debate Regresses',
+        detail:
+          'Adding the forward NMR simulator to a single Gemini 4 Argon agent lifts accuracy from 50.0% to 65.0%, whereas running the Agents Team with RDKit checks alone drops accuracy to 35.0%—confirming that adversarial critique without a deterministic physical oracle talks solvers out of valid structures.',
+      },
+      {
+        stage: 'Diagonal Parity Auditing & Antigravity /teamwork Reproducibility',
+        detail:
+          'Guardrail #2 strips conserved Maximum Common Substructure cores to isolate 1 to 4 diagnostic nuclei when global MAEs invert, while Supplementary Information provides Google Antigravity /teamwork prompts so chemists can regenerate a variant locally.',
+      },
+    ],
+    castor: {
+      kicker: 'PART I · α CASTOR · SCIENTIFIC IMPACT, 2X2 ABLATION & FINE-PRINT LENS',
+      title: 'Why Grounding Agent Teams in Local Physics Beats Scaling Unverified Debate',
+      subtitle:
+        'How Hadi Tavassol, Eric First, and the Google Research team turned a 50%-accurate base model into a 95% molecular structure engine—and exposed the exact failure mode of ungrounded agent swarms.',
+      paragraphs: [
+        'For synthetic chemists and drug-discovery teams, figuring out an unknown compound from Nuclear Magnetic Resonance (NMR) data is both mandatory and agonizingly brittle: a single formula can permit millions of valid graphs, and flipping one ring junction or stereocenter turns an active candidate into wasted synthesis time. Routine one-dimensional <sup>1</sup>H spectra run in seconds to minutes, yet full two-dimensional experiments such as <code>gHMBC</code> or <code>1,1-ADEQUATE</code> are constrained by the 1.1% natural abundance of <sup>13</sup>C and can tie up high-field spectrometers for hours.',
+        'Rather than matching spectra against public databases like PubChem or NIST—which fail on brand-new molecules and blindly repeat historical literature misassignments—Google Research built a closed-loop system that starts strictly blind with only the molecular formula, solvent, and 1D peak lists. Inside <strong>Google Antigravity <code>/teamwork</code></strong>, a team of <code>Gemini 4 Argon</code> agents proposes candidate SMILES strings, hands every structure to an isolated local CPU verifier running 25 hard <code>RDKit</code> chemistry gates and 3D <code>NMRNet</code> forward simulation, and repairs discrepancies iteratively across four gated stages.',
+        'The cleanest scientific lesson sits inside the paper’s controlled <code>2x2</code> ablation on frozen <code>Gemini 4 Argon</code>. Giving a single Argon agent the forward NMR verifier raised accuracy from <strong>50.0% (10/20)</strong> to <strong>65.0% (13/20)</strong>. Yet running the full multi-agent <code>/teamwork</code> swarm with <code>RDKit</code> syntax checks alone—and removing the NMR physics simulator—actually knocked accuracy <em>down</em> to <strong>35.0% (7/20)</strong>. Without an objective physical oracle, adversarial critic agents second-guess correct answers; pairing the exact same team with the 3D simulator vaulted accuracy by 60.0 percentage points to <strong>95.0% (19/20)</strong> Top-1 and <strong>100.0% (20/20)</strong> Top-3, surpassing even standalone <code>Gemini 4 Neon</code> (80.0%), <code>Claude Opus 5.5 Max</code> (75.0%), and <code>OpenAI GPT-6-Astra Max</code> (55.0%).',
+        'Before laboratories wire this straight into an automated synthesis rig, five honest fine-print boundaries from Section 4 deserve attention. First, the pipeline assumes a single pure compound, a known molecular formula, and pre-picked experimental peaks; unseparated mixtures and raw time-domain free-induction decays sit outside this benchmark. Second, achiral solvents yield identical spectra for mirror-image <code>(R)/(S)</code> enantiomers, so the system reports relative stereochemistry and flags enantiomeric pairs for chiral or X-ray confirmation. Third, static three-conformer <code>MMFF94s</code> ensembles do not yet model slow macrocycle exchange broadening, and the single Top-1 miss on Target 20 (<code>C32H32N4O4</code>, where truth ranked second just 0.35 points behind) reminds chemists to inspect top-ranked contenders. Fourth, while <code>18/20</code> targets sit in the scaffold-held-out <code>NMRGym</code> test split and runtime lookup is blocked, all 20 spectra originate from open-access papers so pretraining exposure cannot be excluded, and the evaluated reference code still contains unreleased components alongside the published <code>/teamwork</code> regeneration specs.',
+      ],
+      pullquote: {
+        quote:
+          'Adversarial AI critics without a deterministic physical oracle talk the solver out of valid molecules; pair the team with forward physics and accuracy jumps from 35% to 95%.',
+        attribution: 'GOOGLE GEMINI 4 ARGON · α CASTOR ANALYSIS OF ARXIV:2612.28288',
+      },
+      comparisonTable: {
+        id: 'nmr-20-compound-benchmark-table',
+        caption: '20-Compound Blind Experimental Inverse NMR Benchmark (arXiv:2612.28288, Level-1 IK14)',
+        columns: ['Rank & System', 'Orchestration + Verifier', 'Level-1 Top-1 (95% CI)', 'Mean Morgan Tanimoto'],
+        rows: [
+          [
+            '1. Agentic Pipeline (Gemini 4 Argon)',
+            'Antigravity /teamwork + 25 RDKit Gates + NMRNet Sim',
+            '95.0% (19/20; CI 76.4%–99.1%) · 100% Top-3',
+            '0.98 (+0.29 vs. Argon base)',
+          ],
+          [
+            '2. Gemini 4 Neon (Standalone)',
+            'Single agent, RDKit only (no NMR forward sim)',
+            '80.0% (16/20; CI 58.4%–91.9%)',
+            '0.89',
+          ],
+          [
+            '3. Claude Opus 5.5 Max (Standalone)',
+            'Single agent, RDKit only (no NMR forward sim)',
+            '75.0% (15/20; CI 53.1%–88.8%)',
+            '0.86',
+          ],
+          [
+            '4. Gemini 4 Carbon (Standalone)',
+            'Single agent, RDKit only (no NMR forward sim)',
+            '75.0% (15/20; CI 53.1%–88.8%)',
+            '0.83',
+          ],
+          [
+            '5. Single Agent Argon + NMR Verifier',
+            '2x2 ablation cell: single agent + forward sim',
+            '65.0% (13/20; CI 43.3%–81.9%)',
+            'Ablation cell (+15.0 pp vs. base)',
+          ],
+          [
+            '6. OpenAI GPT-6-Astra Max (Standalone)',
+            'Single agent, RDKit only (no NMR forward sim)',
+            '55.0% (11/20; CI 34.2%–74.2%)',
+            '0.73',
+          ],
+          [
+            '7. Gemini 4 Argon (Standalone Base)',
+            'Single agent, RDKit only (no NMR forward sim)',
+            '50.0% (10/20; CI 29.9%–70.1%)',
+            '0.69 (Baseline)',
+          ],
+          [
+            '8. Agents Team Argon (RDKit Only)',
+            '2x2 ablation cell: /teamwork without NMR forward sim',
+            '35.0% (7/20; CI 18.1%–56.7%)',
+            'Ablation cell (-15.0 pp CRITIC drop)',
+          ],
+        ],
+      },
+      adaptiveQuestions: [
+        {
+          lensTag: 'FOR BENCHMARK & MODEL EVALUATORS',
+          question: 'Why did Agents Team without the NMR verifier score lower (35%) than a single agent (50%)?',
+          answer:
+            'In the <code>2x2</code> ablation on frozen <code>Gemini 4 Argon</code>, stripping out the forward NMR simulator left adversarial critics with no objective physical oracle. Consistent with prior CRITIC findings, strong multi-agent critique without grounded verification caused agents to discard valid candidates and flip right answers wrong (-15.0 percentage points).',
+        },
+        {
+          lensTag: 'FOR MEDICINAL & SYNTHETIC CHEMISTS',
+          question: 'How does the system handle unknown compounds or stubborn close isomers without database lookup?',
+          answer:
+            'Agents see only the molecular formula, solvent, and 1D <sup>1</sup>H/<sup>13</sup>C peaks, proposing candidates de novo that pass 25 <code>RDKit</code> gates and 3D <code>NMRNet</code> forward simulation (0.101–0.168 ppm <sup>1</sup>H MAE across 4 datasets). When 1D data still leave isomers tied, Stage 5–7 computes prospective <code>gCOSY</code>, edited <code>HSQC</code>, <code>gHMBC</code>, and <code>NOESY</code> cross-peaks so chemists run a targeted 2D scan instead of blind full-suite acquisitions.',
+        },
+        {
+          lensTag: 'FOR SCIENTIFIC RESEARCH TEAMS',
+          question: 'Can labs reproduce this workflow on a standard laptop today?',
+          answer:
+            'Yes. Google Research published <code>benchmark_20_experimental.json</code>, the Supplementary Information specification, and <strong>Google Antigravity <code>/teamwork</code></strong> prompts in <code>arXiv:2612.28288</code>. Loading the technical report into Antigravity and running <code>/teamwork</code> pairs builder agents with an independent chemistry-and-code verifier to assemble a laptop-ready physics simulator and interactive SMILES workbench.',
+        },
+      ],
+    },
+    pollux: {
+      kicker: 'PART II · β POLLUX · LAYER 2 VERIFIER, DIAGONAL PARITY & COMPUTE ECONOMICS',
+      title: 'Inside the Two-Layer Pipeline: 25 RDKit Gates, NMRNet CPU Math & Guardrail #2',
+      subtitle:
+        'Examining why global shift MAE misleads on 94%-identical scaffolds, how Hungarian matching prevents curve-fitting, and how Deeper Search concentrates 87.3% of compute on hard targets.',
+      paragraphs: [
+        'Structurally, the pipeline enforces a strict firewall between Layer 1 (the LLM Agents Team) and Layer 2 (an isolated local Python CPU engine with zero network clients and zero LLM access). Layer 2 fits inside <strong>1.14 GB of model memory</strong>, executes each of its <strong>25 hard RDKit gates</strong> (19 constitutional checks including valence, Bredt, and ring strain plus 6 stereochemical checks covering IUPAC 2013 CIP <code>R/S</code> and <code>E/Z</code>, Karplus <code>3J_HH</code>, and gamma-gauche geometry alongside SMARTS vetoes 3A–3J) in under 1 millisecond, and evaluates five-fold <code>NMRNet</code> (<code>Uni-Mol</code> 3D transformer) predictions over Boltzmann-weighted <code>ETKDGv3/MMFF94s</code> conformers in roughly <code>0.40 s</code> per candidate.',
+        'Two design rules prevent the verifier from hallucinating agreement. First, <strong>Guardrail #1</strong> prohibits per-candidate empirical rescaling, pairing unmodified <code>NMRNet</code> outputs with fixed four-solvent heuristics and <strong>Hungarian minimum-cost bipartite matching</strong> so no two experimental peaks can claim one atom and no prediction can snap to an observed shift. Second, <strong>Guardrail #2</strong> solves the signal-dilution problem exposed in Deeper Search: when look-alike regioisomers share 53% to 95% of their heavy atoms, global MAE gaps shrink to <code>0.045–0.069 ppm</code> (<sup>1</sup>H) and <code>0.15–0.28 ppm</code> (<sup>13</sup>C)—and in three of four audited pairs, the auxiliary nucleus’s global average actually favors the wrong isomer. Using <code>rdFMCS</code>, Guardrail #2 strips the shared scaffold to audit the 1 to 4 diverging nuclei plus a one-bond shell (<code>eta_dil = MAE_diag / MAE_global</code>, amplifying local errors up to 3.00x). On Target 2 (<code>C13H12N2O4</code>), that localized lens spots a <code>-5.9 ppm</code> <sup>13</sup>C error at C-1 on the competing <code>N-CH=N</code> isomer versus <code>-1.5 ppm</code> on the true pyrrolo[1,2-a]pyrazine structure.',
+        'Compute allocation shows why adaptive routing matters for production labs. Across the 20 targets, <strong>Early Consensus</strong> (12/20 compounds, mean 361.6 Da, with 8 of 9 molecules below 400 Da locking early) needed just <code>16–38</code> candidates (mean 27.7) and <strong>11.5 s</strong> of deterministic CPU time. The 8 harder <strong>Deeper Search</strong> compounds (mean 540.1 Da, 1.49x heavier, with 2.0x tighter Rank #1 margins) expanded 10.26x to <code>198–387</code> candidates (mean 284.0) and <strong>218.3 s</strong> of CPU time. In retrospective cohort accounting, concentrating 87.3% of all evaluations on those 8 ambiguous molecules saves 45.6% of total candidate evaluations and 42.7% of deterministic CPU wall-clock time compared with running uncapped deep search on every sample.',
+      ],
+      builderRules: [
+        {
+          label: '01 · Never Deploy Unverified Adversarial Critique Without a Deterministic Oracle',
+          detail:
+            'The 2x2 ablation proves multi-agent debate without physical verification drops Gemini 4 Argon from 50.0% to 35.0%; gate every critic turn against executable RDKit/physics telemetry.',
+        },
+        {
+          label: '02 · Isolate Non-MCS Divergence Loci Before Ranking Close Candidates',
+          detail:
+            'Global MAE dilutes single-atom regioisomer errors across conserved scaffolds; compute rdFMCS divergence shells (Guardrail #2) so 1 to 4 diagnostic nuclei decide tie-breaks.',
+        },
+        {
+          label: '03 · Lock Experimental Peak Assignment With Zero Per-Candidate Degrees of Freedom',
+          detail:
+            'Use stoichiometry-bounded Hungarian matching and shared problem-level offsets (Guardrail #1) rather than per-isomer rescaling, preventing fake fits on wrong skeletons.',
+        },
+      ],
+      codeCaption: '@GOOGLE/GENAI V3.12.0+ · TWO-LAYER VERIFIED AGENT CRITIC CONTRACT (ARXIV:2612.28288)',
+      codeSnippet: `import { GoogleGenAI } from "@google/genai";
+
+// Verified @google/genai v3.12.0+ pattern separating LLM proposals from isolated CPU physics
+const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY, apiVersion: "v1beta" });
+
+export interface Layer2Telemetry {
+  candidateSmiles: string;
+  ik14: string;
+  hardGatesPassed: number;
+  globalC13MaePpm: number;
+  mcsDiagnosticC13DeltaPpm: number;
+  dilutionRatio: number;
+}
+
+export async function auditDivergenceWithVerifier(
+  formula: string,
+  solvent: string,
+  candidateA: Layer2Telemetry,
+  candidateB: Layer2Telemetry
+) {
+  const initialTurn = await ai.interactions.create({
+    model: "gemini-4-argon",
+    input: [
+      \`Evaluate blind inverse NMR candidates for \${formula} in \${solvent}.\`,
+      "Do not invent spectral values or query external databases.",
+      \`Candidate A: \${JSON.stringify(candidateA)}\`,
+      \`Candidate B: \${JSON.stringify(candidateB)}\`,
+    ].join("\\n"),
+    generation_config: { thinking_level: "high" },
+  });
+
+  const guardrailCheck = await ai.interactions.create({
+    model: "gemini-4-argon",
+    previous_interaction_id: initialTurn.id,
+    input: [
+      "Apply Guardrail #2: rank strictly by localized non-MCS diagnostic delta rather than global MAE alone.",
+      "If residual ambiguity stays under threshold, emit prospective gCOSY/HSQC/gHMBC/NOESY follow-up notes.",
+    ].join("\\n"),
+    generation_config: { thinking_level: "high" },
+  });
+
+  return {
+    interactionId: guardrailCheck.id,
+    verdictText: guardrailCheck.output_text || "",
+  };
+}`,
+      workbench: {
+        title: 'Agentic NMR Structure Elucidation Studio [SIMULATED DEMO]',
+        subtitle:
+          'Simulate the 2x2 Gemini 4 Argon ablation, Target 2 (C13H12N2O4) MCS diagonal parity divergence, and Early Consensus vs. Deeper Search routing.',
+        dek: 'Select one of the three verified December 23, 2026 arXiv:2612.28288 experimental regimes below.',
+        presets: [
+          {
+            label: '1. AGENTS TEAM (/TEAMWORK) + NMR VERIFIER',
+            k1: 'Benchmark Accuracy (n = 20)',
+            v1: '95.0% (19/20) Level-1 Top-1 and 100.0% (20/20) Top-3 with 0.98 Mean Morgan Tanimoto',
+            k2: 'Layer 2 CPU Engine',
+            v2: '25 RDKit gates (<1 ms) + 5-fold NMRNet on MMFF94s conformers (~0.40 s/candidate in 1.14 GB RAM)',
+            k3: 'Contrast vs. Standalone',
+            v3: '+45.0 pp over Argon base (50.0%) and ahead of standalone Gemini 4 Neon (80.0%) and Opus 5.5 (75.0%)',
+          },
+          {
+            label: '2. AGENTS TEAM WITHOUT VERIFIER (2X2 ABLATION)',
+            k1: 'Accuracy Regression',
+            v1: '35.0% (7/20) Top-1 exact match, dropping 15.0 percentage points below single-agent Argon (50.0%)',
+            k2: 'Root Cause (CRITIC Effect)',
+            v2: 'Adversarial reviewer agents second-guess valid skeletons whenever no physical NMR oracle anchors critique',
+            k3: 'Single Agent + Verifier',
+            v3: 'Single agent plus NMR simulator reaches 65.0% (13/20), proving both orchestration and physics are required',
+          },
+          {
+            label: '3. TARGET 2 (C13H12N2O4) MCS DIAGONAL PARITY',
+            k1: 'Why Global MAE Misleads',
+            v1: 'Rank #1 OXXJCTPGBYYUDW (95.81) vs. Rank #2 QGZJOOAAEQCXOR (91.45): global 1H MAE favors competitor (0.116 vs. 0.149 ppm)',
+            k2: 'Diagnostic Locus (C-1 Line)',
+            v2: 'At 147.9 ppm observed C-1, Rank #1 predicts 146.4 ppm (-1.5) vs. 142.0 ppm (-5.9, 4.0x larger error) on N-CH=N',
+            k3: 'Cohort & Top-1 Miss Note',
+            v3: 'Early Consensus locks in 11.5 s CPU; harder targets trigger 10.26x Deeper Search (218.3 s; Target 20 #2 by 0.35 pts)',
+          },
+        ],
+      },
+    },
+    verdict: {
+      title: 'Argon’s Bottom Line: Scientific Agents Scale When Deterministic Physics Judges Every Turn',
+      subtitle:
+        'Google Research’s inverse NMR pipeline lifts a 50% base model to 95% Top-1 and 100% Top-3 not through unbounded debate, but by pairing Antigravity /teamwork with 25 RDKit gates, 3D forward simulation, and localized MCS parity checks.',
+      paragraphs: [
+        '<strong>Why this breakthrough matters beyond spectroscopy:</strong> The <code>2x2</code> ablation is a warning for every agentic engineering team: multi-agent review without a deterministic oracle actually degrades accuracy (50% down to 35%), whereas coupling structured <code>/teamwork</code> loops with fast local physical verification turns a mid-tier model into a frontier scientific instrument.',
+        '<strong>Explore the companion deep dive:</strong> read our 3-part breakdown starting at <code>/series/gemini-nmr-elucidation/part-1-what-changed-nmr-elucidation.html</code> or inspect the 2x2 ablation and Target 2 diagonal parity interactively in our Studio [SIMULATED DEMO] at <code>/labs/gemini-nmr-elucidation-studio.html</code>.',
+      ],
+      sources: [
+        {
+          role: 'Official Google Research Blog (Dec 23, 2026)',
+          label: 'Transforming raw NMR spectra into precise molecular structures',
+          author: 'Hadi Tavassol and Eric First (Google Research)',
+          date: 'December 23, 2026 (15:21:10 UTC)',
+          url: 'https://research.google/blog/transforming-raw-nmr-spectra-into-precise-molecular-structures/',
+        },
+        {
+          role: 'Technical Report & Supplementary Benchmark (arXiv:2612.28288)',
+          label: 'Chemically Grounded Agentic Molecular Structure Elucidation from Experimental NMR Data',
+          author: 'Hadi Tavassol, Wujing Xian, Eric First, Shashir Reddy, Vahab Mirrokni, MohammadHossein Bateni',
+          date: 'December 18, 2026 (v2) / Published Dec 23, 2026',
+          url: 'https://arxiv.org/abs/2612.28288',
+        },
+        {
+          role: 'Google Antigravity /teamwork Documentation',
+          label: 'Antigravity Teamwork Multi-Agent Harness Docs',
+          author: 'Google Antigravity Team',
+          date: 'December 2026',
+          url: 'https://antigravity.google/docs/teamwork/',
+        },
+      ],
+    },
+  },
   'pulse-antigravity-v2-43-remote-agents-trust': {
     id: 'pulse-antigravity-v2-43-remote-agents-trust',
     slug: 'antigravity-v2-43-remote-agents-workspace-trust',

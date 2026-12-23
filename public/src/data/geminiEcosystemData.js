@@ -24,6 +24,25 @@ export const PULSE_INTELLIGENCE_FEED = [
     labLabel: 'Neon Studio [DEMO] →',
   },
   {
+    id: 'pulse-gemini-nmr-agentic-elucidation',
+    title: 'Google Research Unveils Chemically Grounded Agentic NMR Structure Elucidation: 95% Top-1 & 100% Top-3 via Gemini 4 Argon + Antigravity /teamwork',
+    tldr: 'Published December 23, 2026 (15:21 UTC) on Google Research Blog alongside arXiv:2612.28288: combines 25 hard RDKit chemistry gates, MMFF94s + NMRNet 3D forward simulation (0.101–0.168 ppm 1H MAE), Hungarian peak alignment, MCS diagonal parity auditing, and Antigravity /teamwork (Gemini 4 Argon) to reach 95.0% (19/20) Top-1 and 100.0% (20/20) Top-3 exact match (0.98 Mean Morgan Tanimoto) on blind 1D NMR spectra without database lookup—outperforming standalone Gemini 4 Neon (80.0%), Claude Opus 5.5 Max (75.0%), Gemini 4 Carbon (75.0%), and GPT-6-Astra Max (55.0%) while proving in a 2x2 ablation that unverified multi-agent teams drop from 50.0% to 35.0%.',
+    summary:
+      'Published December 23, 2026 (15:21:10 UTC) by Hadi Tavassol and Eric First on research.google/blog alongside arXiv:2612.28288 ("Chemically Grounded Agentic Molecular Structure Elucidation from Experimental NMR Data" with Wujing Xian, Shashir Reddy, Vahab Mirrokni, and MohammadHossein Bateni): introduces a database-free, scientist-guided inverse NMR pipeline pairing a 4-stage gated Agents Team (plus 3-stage Deeper Search) on Gemini 4 Argon via Google Antigravity /teamwork with an isolated local CPU verifier (1.14 GB RAM, <1 ms per RDKit gate, ~0.40 s per 5-fold 3D simulation). Across 20 blind experimental 1D 1H/13C spectra from NMRBank and PubMed Central (18 in NMRGym held-out test, 222–880 Da, 16–63 heavy atoms, IHD 5–22), the verified pipeline hits 95.0% (19/20) Level-1 Top-1 and 100.0% (20/20) Top-3 exact match with 0.98 Mean Morgan Tanimoto (missing Top-1 only on Target 20 C32H32N4O4, ranked #2 by 0.35 points), beating standalone Gemini 4 Neon (80.0%, 0.89), Claude Opus 5.5 Max (75.0%, 0.86), Gemini 4 Carbon (75.0%, 0.83), GPT-6-Astra Max (55.0%, 0.73), and base Gemini 4 Argon (50.0%, 0.69). A controlled 2x2 ablation on Argon shows single-agent + verifier reaches 65.0% while Agents Team without the NMR simulator falls to 35.0% due to ungrounded adversarial second-guessing, whereas localized MCS diagonal parity (Guardrail #2) isolates 1 to 4 diagnostic nuclei when global MAEs invert and Antigravity /teamwork guides let researchers regenerate a variant locally.',
+    category: 'Research & Science AI',
+    tag: 'Google Research + /teamwork',
+    modelBadge: 'Gemini 4 Argon + NMRNet',
+    impactScore: '9.9 / 10',
+    date: '2026-12-23T15:21:10Z',
+    sourceLabel: 'Google Research Blog & Technical Report arXiv:2612.28288 (Dec 23, 2026)',
+    sourceUrl: 'https://research.google/blog/transforming-raw-nmr-spectra-into-precise-molecular-structures/',
+    groundedBy: 'Official Google Research Blog (2026-12-23T15:21:10Z) & arXiv:2612.28288',
+    seriesUrl: '/series/gemini-nmr-elucidation/part-1-what-changed-nmr-elucidation.html',
+    seriesLabel: '3-Part Series →',
+    labUrl: '/labs/gemini-nmr-elucidation-studio.html',
+    labLabel: 'NMR Elucidation Studio [DEMO] →',
+  },
+  {
     id: 'pulse-antigravity-v2-43-remote-agents-trust',
     title: 'Google Ships Antigravity v2.43.0: Remote Agents on All Personal Plans, Workspace Trust, Two-Way Plugin Sync, /theme & Enhanced File Viewer',
     tldr: 'Published December 22–23, 2026 on Antigravity Changelog: opens Remote Agents on the web to all personal Google Account plans (Free, Plus, Pro trials, Pro, Ultra) with MCP Apps, forking, custom Orchestrator models, Live Voice, and /btw; adds two-way desktop/web plugin sync (pausing synced local hooks for review), Restricted Mode Workspace Trust, CSV/TSV and sandboxed HTML/SVG file previews, custom /theme plugins, a 5-plugin Robotics Marketplace split + 4 new plugins, read-only MCP Auto-approvals, and Gemini Helium Enterprise LLM Gateway HTTP 400 fixes.',
@@ -5643,6 +5662,105 @@ export const GEMINI_MODEL_MATRIX = [
 
 export const STUDIO_LAB_BLUEPRINTS = [
   {
+    id: 'lab-gemini-nmr-elucidation-studio',
+    title: 'Agentic NMR Structure Elucidation Studio [SIMULATED DEMO]',
+    badge: 'Dec 23, 2026',
+    model: 'gemini-4-argon',
+    href: '/labs/gemini-nmr-elucidation-studio.html',
+    description:
+      'Interactive workbench modeling Google Research’s chemically grounded inverse NMR pipeline (Dec 23, 2026, arXiv:2612.28288): simulate the 2x2 Gemini 4 Argon ablation (50% base, 65% single+verifier, 35% unverified team, 95% verified team), MCS diagonal parity on Target 2 (C13H12N2O4), and 10.26x Deeper Search cohort escalation.',
+    prompt:
+      'Audit a candidate SMILES list against experimental 1D 1H and 13C NMR peaks in CDCl3 using 25 RDKit gates, 5-fold NMRNet forward shifts, Hungarian alignment, and Guardrail #2 MCS diagonal parity without database lookup.',
+    tsCode: `import { GoogleGenAI } from "@google/genai";
+
+// Verified @google/genai v3.12.0+ two-layer chemistry verifier orchestration (Dec 23, 2026)
+const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY, apiVersion: "v1beta" });
+
+export interface NmrVerificationSummary {
+  formula: string;
+  solvent: string;
+  rdkitGatesPassed: number;
+  maxDiagnosticResidualPpm: number;
+  topCandidate: string;
+}
+
+export async function runChemicallyGroundedElucidation(
+  formula: string,
+  solvent: string,
+  peakSummary: string,
+  verifierTelemetry: NmrVerificationSummary
+) {
+  const stage1Proposals = await ai.interactions.create({
+    model: "gemini-4-argon",
+    input: [
+      "Propose 5 candidate SMILES without spectral database lookup.",
+      \`Formula: \${formula} | Solvent: \${solvent}\`,
+      \`Experimental 1D peaks: \${peakSummary}\`,
+    ].join("\\n"),
+    generation_config: { thinking_level: "high" },
+  });
+
+  const stage4Judge = await ai.interactions.create({
+    model: "gemini-4-argon",
+    previous_interaction_id: stage1Proposals.id,
+    input: [
+      "Apply Guardrail #2 MCS diagonal parity using ONLY deterministic Layer 2 verifier output:",
+      JSON.stringify(verifierTelemetry),
+      "Flag residual ambiguity for prospective gCOSY / HSQC / gHMBC / NOESY follow-up if tied.",
+    ].join("\\n"),
+    generation_config: { thinking_level: "high" },
+  });
+
+  return {
+    proposalInteractionId: stage1Proposals.id,
+    judgeInteractionId: stage4Judge.id,
+    verdictText: stage4Judge.output_text || "",
+  };
+}`,
+    pyCode: `from google import genai
+from google.genai import types
+import json
+
+# Verified google-genai v3.12.0+ closed-loop NMR critic + Layer 2 verifier contract
+client = genai.Client(http_options={"api_version": "v1beta"})
+
+def run_nmr_stage4_judge(formula: str, solvent: str, verifier_telemetry: dict) -> str:
+    proposals = client.interactions.create(
+        model="gemini-4-argon",
+        input=f"Propose blind Level-1 candidate SMILES for {formula} in {solvent} without web lookup.",
+        generation_config=types.GenerateContentConfig(
+            thinking_config=types.ThinkingConfig(thinking_level="high")
+        ),
+    )
+
+    verdict = client.interactions.create(
+        model="gemini-4-argon",
+        previous_interaction_id=proposals.id,
+        input=(
+            "Audit MCS diagonal parity (Guardrail #2) from local CPU RDKit + NMRNet telemetry:\\n"
+            + json.dumps(verifier_telemetry)
+        ),
+        generation_config=types.GenerateContentConfig(
+            thinking_config=types.ThinkingConfig(thinking_level="high")
+        ),
+    )
+    return verdict.output_text or ""`,
+    simulatedSteps: [
+      {
+        stage: '1. Layer 1 /teamwork Constitutional Proposal',
+        output: 'Five-agent specialist team generates candidate SMILES from formula and 1D 1H/13C peaks under strict blind isolation.',
+      },
+      {
+        stage: '2. Layer 2 CPU Physics & 25 RDKit Gates',
+        output: '25 RDKit constitutional/stereochemical checks (<1 ms) + MMFF94s/NMRNet 5-fold shift simulation (~0.40 s) + Hungarian alignment.',
+      },
+      {
+        stage: '3. Guardrail #2 MCS Diagonal Parity Verdict',
+        output: 'Isolates 1 to 4 diagnostic atoms beyond the shared MCS core; separates Target 2 C-1 (-1.5 ppm vs. -5.9 ppm competitor) at 95.0% Top-1.',
+      },
+    ],
+  },
+  {
     id: 'lab-gemini-antigravity-v2-43-studio',
     title: 'Antigravity v2.43.0 & CLI 1.6.3 Trust, Sync & Remote Studio [SIMULATED DEMO]',
     badge: 'Dec 23, 2026',
@@ -9714,6 +9832,25 @@ video_turn = client.interactions.create(
 ];
 
 export const INITIAL_SHOWCASE_PROJECTS = [
+  {
+    id: 'showcase-gemini-nmr-elucidation-studio',
+    name: 'Agentic NMR Structure Elucidation Studio [SIMULATED DEMO]',
+    creator: 'GeminiPulse Labs (Built with Google Gemini 4 Argon)',
+    provenanceBadge: 'Gemini Labs Original',
+    authorUid: 'system-gemini-4-argon',
+    category: 'Tools & Labs',
+    tagline:
+      'Interactive workbench modeling Google Research’s chemically grounded inverse NMR pipeline (Dec 23, 2026, arXiv:2612.28288): simulate the 2x2 Gemini 4 Argon ablation (35% unverified team vs. 95% verified team), MCS diagonal parity on Target 2 (C13H12N2O4), and Deeper Search cohort escalation.',
+    models: ['gemini-4-argon', 'gemini-4-neon', 'gemini-4-carbon'],
+    architectureHighlight:
+      'Gemini Labs Original (/labs/gemini-nmr-elucidation-studio.html): [SIMULATED DEMO] Models 25 RDKit gates, NMRNet 5-fold CPU simulation, and Guardrail #2 MCS diagonal parity.',
+    url: '/labs/gemini-nmr-elucidation-studio.html',
+    upvotes: 1,
+    verifiedByGemini: true,
+    featured: true,
+    status: 'published',
+    createdAt: '2026-12-23T15:21:10Z',
+  },
   {
     id: 'showcase-gemini-antigravity-v2-43-studio',
     name: 'Antigravity v2.43.0 & CLI 1.6.3 Trust, Sync & Remote Studio [SIMULATED DEMO]',

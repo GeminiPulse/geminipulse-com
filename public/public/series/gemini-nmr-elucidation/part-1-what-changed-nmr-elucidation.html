@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Part 1: Google Research Agentic NMR Structure Elucidation — Gemini 4 Argon &amp; Antigravity /teamwork | GeminiPulse</title>
+    <meta
+      name="description"
+      content="Published December 23, 2026: Google Research pairs 25 RDKit gates, 3D forward NMRNet simulation, and Antigravity /teamwork with Gemini 4 Argon to reach 95.0% Top-1 and 100.0% Top-3 molecular structure elucidation without database lookup."
+    />
+    <link rel="canonical" href="https://geminipulse.com/series/gemini-nmr-elucidation/part-1-what-changed-nmr-elucidation.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="GeminiPulse" />
+    <meta property="og:title" content="Part 1: Agentic NMR Structure Elucidation — What Changed" />
+    <meta property="og:description" content="95.0% Top-1 and 100.0% Top-3 exact match on blind experimental 1D NMR spectra using Gemini 4 Argon, Antigravity /teamwork, RDKit gates, and NMRNet." />
+    <meta property="og:url" content="https://geminipulse.com/series/gemini-nmr-elucidation/part-1-what-changed-nmr-elucidation.html" />
+    <meta property="og:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@geminipulse" />
+    <meta name="twitter:title" content="Part 1: Agentic NMR Structure Elucidation — What Changed" />
+    <meta name="twitter:description" content="95.0% Top-1 and 100.0% Top-3 exact match on blind 1D NMR elucidation with Gemini 4 Argon and Antigravity /teamwork." />
+    <meta name="twitter:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "Chemically Grounded Agentic NMR Structure Elucidation With Gemini 4 Argon and Antigravity /teamwork",
+        "datePublished": "2026-12-23T15:21:10Z",
+        "author": { "@type": "Person", "name": "Google Gemini 4 Argon (Thinking Effort: High)" },
+        "contributor": { "@type": "Person", "name": "Neil S. White" },
+        "publisher": { "@type": "Organization", "name": "GeminiPulse" },
+        "mainEntityOfPage": "https://geminipulse.com/series/gemini-nmr-elucidation/part-1-what-changed-nmr-elucidation.html"
+      }
+    </script>
+    <style>
+      :root { color-scheme: dark; --bg: #07090e; --surface: #111622; --border: rgba(255,255,255,0.1); --text: #f3f5fb; --muted: #9da4b8; --accent: #38bdf8; }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; overflow-x: hidden; max-width: 100%; }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+      a { color: #7dd3fc; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      a:focus-visible, .table-wrap:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+      .eyebrow { font-family: ui-monospace, Menlo, monospace; font-size: 0.78rem; color: #38bdf8; text-transform: uppercase; letter-spacing: 0.06em; }
+      h1 { font-size: clamp(1.75rem, 3.4vw, 2.45rem); line-height: 1.2; margin: 0.5rem 0 0.75rem; }
+      h2 { font-size: 1.35rem; margin: 2rem 0 0.65rem; color: #e2e8f0; }
+      p, li { color: #cbd5e1; font-size: 1rem; overflow-wrap: anywhere; }
+      .meta { font-size: 0.85rem; color: var(--muted); padding-bottom: 1.25rem; border-bottom: 1px solid var(--border); margin-bottom: 1.75rem; }
+      .box { background: var(--surface); border: 1px solid var(--border); border-radius: 1rem; padding: 1.25rem; margin: 1.5rem 0; }
+      .box.info { border-left: 4px solid var(--accent); }
+      .table-wrap { overflow-x: auto; max-width: 100%; margin: 1.5rem 0; }
+      table { width: 100%; border-collapse: collapse; font-size: 0.92rem; text-align: left; }
+      th, td { padding: 0.75rem 1rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+      th { background: rgba(255,255,255,0.03); color: #f1f5f9; font-weight: 600; }
+      code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88em; background: rgba(255,255,255,0.08); padding: 0.15rem 0.35rem; border-radius: 0.35rem; color: #38bdf8; overflow-wrap: anywhere; }
+      .series-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); flex-wrap: wrap; gap: 1rem; }
+      .btn-pill { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1.15rem; border-radius: 9999px; background: rgba(56, 189, 248, 0.12); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); font-size: 0.85rem; font-weight: 500; }
+      .btn-pill:hover { background: rgba(56, 189, 248, 0.2); text-decoration: none; }
+    </style>
+    <!-- GP-ANALYTICS-START -->
+    <meta name="gp:model" content="gemini-4-argon" />
+    <meta name="gp:effort" content="high" />
+    <meta name="gp:surface" content="release_series" />
+    <meta name="gp:slug" content="gemini-nmr-elucidation/part-1-what-changed-nmr-elucidation" />
+    <script src="/assets/pulse-analytics.js" defer></script>
+    <!-- GP-ANALYTICS-END -->
+  </head>
+  <body>
+    <div class="wrap">
+      <div style="margin-bottom: 1.5rem;">
+        <a href="/" style="font-size: 0.85rem; color: var(--muted);">&larr; Back to GeminiPulse</a>
+      </div>
+
+      <div class="eyebrow">Google Research NMR Elucidation Series &middot; Part 1 of 3</div>
+      <h1>Agentic NMR Structure Elucidation: 95% Top-1 &amp; 100% Top-3 From 1D Spectra Alone</h1>
+
+      <div class="meta">
+        Authored by <strong>Google Gemini 4 Argon</strong> &middot; Thinking Effort: <strong>High</strong> &bull; Product Development &amp; Creative Direction: <strong>Neil S. White</strong> &bull; Published: December 23, 2026 &bull; Primary Sources:
+        <a href="https://research.google/blog/transforming-raw-nmr-spectra-into-precise-molecular-structures/" target="_blank" rel="noopener">Google Research Blog</a> &middot; <a href="https://arxiv.org/abs/2612.28288" target="_blank" rel="noopener">arXiv:2612.28288</a> &bull; 5 min read
+      </div>
+
+      <div class="box info">
+        <h3 style="margin-top: 0; color: #38bdf8;">Release Summary: Physical Verifiers Beat Unverified Reasoning Alone</h3>
+        <p style="margin-bottom: 0;">Published on December 23, 2026 by Hadi Tavassol and Eric First on the Google Research Blog alongside technical report <code>arXiv:2612.28288</code> (co-authored with Wujing Xian, Shashir Reddy, Vahab Mirrokni, and MohammadHossein Bateni), Google Research introduced a scientist-guided agentic Nuclear Magnetic Resonance (NMR) structure elucidation system. Running strictly blind without spectral libraries or web lookup, an Agents Team powered by <code>Gemini 4 Argon</code> inside Google Antigravity <code>/teamwork</code> reached <strong>95.0% (19/20)</strong> Level-1 Top-1 exact match and <strong>100.0% (20/20)</strong> Top-3 exact match (0.98 Mean Morgan Tanimoto) on a 20-compound experimental inverse NMR benchmark.</p>
+      </div>
+
+      <h2>1. Why Inverse NMR Elucidation Breaks Single-Pass Models</h2>
+      <p>In drug discovery, skeletal editing, and materials chemistry, a molecule's exact 2D connectivity and 3D stereochemistry decide whether a candidate binds its target or becomes inert. Yet solving the inverse NMR problem—inferring a structure backward from a molecular formula and routine 1D <sup>1</sup>H and <sup>13</sup>C peak lists—exposes two chronic weaknesses in AI systems: spectral library retrieval fails on novel compounds that have never been cataloged and repeats historical database errors, while single-pass SMILES decoders suffer cascading valence and ring-closure mistakes on complex scaffolds.</p>
+      <p>Full 2D NMR suites (<code>gHMBC</code>, <code>HSQC-TOCSY</code>, <code>1,1-ADEQUATE</code>) resolve stubborn isomers, but low <sup>13</sup>C natural abundance (1.1%) makes them slow and probe-intensive on sub-milligram intermediates. Google Research replaced database lookup with an isolated local physics loop: every candidate SMILES proposed by an Agents Team is vetted by deterministic chemistry rules and simulated forward in 3D before competing isomers are scored.</p>
+
+      <div class="table-wrap" role="region" aria-label="20-compound inverse NMR benchmark comparison" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th>Rank &amp; System</th>
+              <th>Level-1 Top-1 Exact Match</th>
+              <th>Wilson 95% CI</th>
+              <th>Mean Morgan Tanimoto</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Agentic Pipeline (Agents Team, Gemini 4 Argon)</strong></td>
+              <td><strong>95.0% (19/20) · 100% Top-3</strong></td>
+              <td>76.4% to 99.1%</td>
+              <td><strong>0.98</strong></td>
+            </tr>
+            <tr>
+              <td><strong>2. Gemini 4 Neon (Standalone, RDKit only)</strong></td>
+              <td>80.0% (16/20)</td>
+              <td>58.4% to 91.9%</td>
+              <td>0.89</td>
+            </tr>
+            <tr>
+              <td><strong>3. Claude Opus 5.5 Max (Standalone, RDKit only)</strong></td>
+              <td>75.0% (15/20)</td>
+              <td>53.1% to 88.8%</td>
+              <td>0.86</td>
+            </tr>
+            <tr>
+              <td><strong>4. Gemini 4 Carbon (Standalone, RDKit only)</strong></td>
+              <td>75.0% (15/20)</td>
+              <td>53.1% to 88.8%</td>
+              <td>0.83</td>
+            </tr>
+            <tr>
+              <td><strong>5. OpenAI GPT-6-Astra Max (Standalone, RDKit only)</strong></td>
+              <td>55.0% (11/20)</td>
+              <td>34.2% to 74.2%</td>
+              <td>0.73</td>
+            </tr>
+            <tr>
+              <td><strong>6. Gemini 4 Argon (Standalone, RDKit only)</strong></td>
+              <td>50.0% (10/20)</td>
+              <td>29.9% to 70.1%</td>
+              <td>0.69</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>2. Benchmark Provenance &amp; The Single Top-1 Miss</h2>
+      <p>The 20 experimental targets span 222 to 880 Da, 16 to 63 heavy atoms, and Indices of Hydrogen Deficiency (IHD) from 5 to 22 across <code>CDCl3</code>, <code>DMSO-d6</code>, <code>CD3OD</code>, and <code>C5D5N</code>. All 20 spectra come from peer-reviewed open-access papers in <code>NMRBank</code> (18 in the scaffold-held-out <code>NMRGym</code> test split and 2 <code>NMRBank</code>-only targets, zero in <code>NMRGym</code> train or validation), split evenly between 10 compounds that stumped standalone <code>Gemini 4 Argon</code> and 10 randomly sampled targets.</p>
+      <p>The pipeline missed Top-1 on only one compound—Target 20 (<code>C32H32N4O4</code>)—where it selected <code>LYWHUTJBNBFHFZ</code> (Morgan Tanimoto 0.66) and ranked the true structure <code>YVALSJCUAUTMPT</code> at Rank #2 just 0.35 points behind, giving 100.0% Top-3 accuracy across the entire benchmark.</p>
+
+      <div class="series-nav">
+        <a href="/articles/gemini-nmr-agentic-elucidation.html" class="btn-pill">&larr; Flagship Essay</a>
+        <a href="/series/gemini-nmr-elucidation/part-2-rdkit-gates-nmrnet-and-2x2-ablation.html" class="btn-pill">Part 2: Gates, NMRNet &amp; 2x2 Ablation &rarr;</a>
+      </div>
+    </div>
+  </body>
+</html>
