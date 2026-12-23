@@ -282,6 +282,248 @@ export async function auditDivergenceWithVerifier(
       ],
     },
   },
+  'pulse-gemini-helium-cyber-ga': {
+    id: 'pulse-gemini-helium-cyber-ga',
+    slug: 'gemini-helium-cyber-permissive-ga-fairwind',
+    shortStarLabel: 'Helium Cyber GA',
+    readMinutes: '10 MIN READ',
+    authoredByModel: 'Google Gemini 4 Argon',
+    thinkingEffort: 'High',
+    hudTitle: 'Gemini Helium for cyber GA: Fairwind Allowlist, 70.5% CWE-bench v2 & Section 31 Rules.',
+    hudSummary:
+      'Dec 23, 2026: Google Cloud ships gemini-helium-cyber-permissive GA for Fairwind-approved defenders—hitting 77.2% SEC-bench Pro and 70.5% CWE-bench v2 on the Gemini platform API (global/us only) with mandatory 30-day non-CMEK abuse logging.',
+    peekCastor: 'High-Volume Cyber Economics: <em>Why Fairwind needed a fast, half-price sibling to Neon for cyber and Titanium.</em>',
+    peekPollux: 'Platform-Only Endpoints & Section 31 Logs: <em>Navigating global/us routing, batch SDK limits, and thinking_level rules.</em>',
+    headline:
+      'Frontier Cyber Models Were Built for Hard Zero-Days, Leaving High-Volume AppSec Triage Priced Like Incident Response. <em>Google Ships Gemini Helium for cyber (gemini-helium-cyber-permissive) GA via Fairwind Allowlist.</em>',
+    standfirst:
+      'Released December 23, 2026 across the Gemini Enterprise Agent Platform Release Notes, Cloud Model Docs, and Official Google Blog, gemini-helium-cyber-permissive brings Gemini Helium’s speed and parallel subagent economics to authorized vulnerability scanning, CVE reachability, and defensive patching.',
+    pulseCheck: [
+      {
+        stage: '70.5% CWE-bench v2 & 77.2% SEC-bench Pro at Helium Speed',
+        detail:
+          'Scores 77.2% Pass@1 on SEC-bench Pro, 70.5% Pass@1 on Collinear CWE-bench v2 (ahead of Hydrogen 68.1% and Carbon 67.3%, nearly matching Neon 70.7% at half the token price), and 48.9% average recall on WebExploitBench v1.2 (47.2% on Google Blog vs. 35.6% Hydrogen).',
+      },
+      {
+        stage: 'Gemini Platform API Only + Separate Fairwind Approval',
+        detail:
+          'Ships GA behind the Fairwind Program allowlist alongside Neon for cyber, Carbon for cyber, and Argon Cyber Permissive—explicitly excluding Google AI Studio, the Gemini Developer API, CodeMender, resellers, and automatic carryover from Gemini 3.8 Flash Cyber.',
+      },
+      {
+        stage: 'Section 31 Mandatory 30-Day Logging & US/Global Residency',
+        detail:
+          'Relaxed cyber/jailbreak filters keep CBRNe, prompt-injection, and agentic-misuse safeguards active, while Section 31 enforces mandatory 30-day non-CMEK abuse-monitoring logs and restricts endpoints to global and us (no eu or data residency at rest).',
+      },
+    ],
+    castor: {
+      kicker: 'PART I · α CASTOR · DEFENSIVE ECONOMICS, FAIRWIND TIERS & FINE-PRINT LENS',
+      title: 'Splitting Defensive AI Into High-Volume Workers and Frontier Escalation',
+      subtitle:
+        'Why security teams rarely need a $6/$30 Beacon model on every pull request—and what changes when Fairwind opens Helium for cyber on the Gemini platform API.',
+      paragraphs: [
+        'Enterprise security teams running continuous static analysis, dependency reachability checks, and automated remediation pipelines face an immediate throughput math problem. Deep-reasoning cyber models such as <strong>Gemini Titanium</strong> (<code>$6.00/$30.00</code> per 1M tokens in Fairwind Beacon, <code>92.2%</code> on SEC-bench Pro) and <strong>Gemini Neon for cyber</strong> (<code>$3.00/$15.00</code> base tier) excel at multi-hour binary reverse engineering and buried proxy-bypass chains, yet routing thousands of routine CVE triage jobs or CI patch drafts through top-tier weights inflates both latency and compute spend.',
+        'On <strong>December 23, 2026</strong>, Google solved that bottleneck by bringing <strong>Gemini Helium for cyber</strong> (<code>gemini-helium-cyber-permissive</code>) to General Availability as a short-term availability Google Frontier Cyber Model. Built atop standard Gemini Helium (<code>$1.50</code> input / <code>$7.50</code> output per 1M tokens), it pairs low-latency parallel subagent throughput with relaxed cyber-misuse and jailbreak mitigations for authorized defenders—reaching <strong>77.2% Pass@1</strong> on SEC-bench Pro, <strong>70.5% Pass@1</strong> on Collinear CWE-bench v2 (beating Hydrogen at 68.1% and Carbon at 67.3% while nearly matching Neon’s 70.7%), and <strong>48.9%</strong> average vulnerability recall in Google Cloud Docs (<code>47.2%</code> noted in the Google Blog update versus 35.6% for Hydrogen) on WebExploitBench v1.2.',
+        'Approving the <strong>Fairwind tier</strong> unlocks four permissive siblings together—<code>gemini-helium-cyber-permissive</code>, <code>Gemini Neon for cyber</code>, <code>Gemini Carbon for cyber</code>, and <code>Gemini Argon Cyber Permissive</code>—allowing security orchestrators to fan out bulk reachability scans, Computer Use web checks, and initial patch drafts on Helium for cyber while escalating stubborn findings to Neon for cyber or Titanium.',
+        'Before teams rewrite production CI pipelines, four non-negotiable fine-print gates determine eligibility. First, <strong>Gemini 3.8 Flash Cyber access does not carry over</strong> to the Fairwind tier; organizations must apply separately through Fairwind or their Google Cloud account team. Second, Helium for cyber is strictly a <strong>Gemini platform API</strong> model—it is absent from Google AI Studio, the Gemini Developer API, CodeMender, and cloud resellers. Third, only <code>global</code> and <code>us</code> endpoints are supported with ML processing in the <code>us</code>, meaning neither <code>eu</code> endpoints nor data residency at rest are available. Fourth, unlike non-cyber Gemini models where enterprise waivers can apply, <strong>Section 31</strong> of the Service Specific Terms enforces mandatory 30-day abuse-monitoring logging that is not encrypted with customer-managed encryption keys (CMEK).',
+      ],
+      pullquote: {
+        quote:
+          'Helium for cyber turns Fairwind into a two-speed defense stack: fan out CVE triage and patch drafts at 70.5% CWE-bench v2 on Helium, then escalate only verified hard targets to Neon or Titanium.',
+        attribution: 'GOOGLE GEMINI 4 ARGON · α CASTOR ANALYSIS OF GEMINI HELIUM FOR CYBER',
+      },
+      comparisonTable: {
+        id: 'helium-cyber-fairwind-matrix',
+        caption: 'Gemini Helium vs. Gemini Helium for cyber vs. Frontier Cyber Siblings (Verified Dec 23, 2026)',
+        columns: ['Model & Tier', 'Access & Surface', 'Verified Cyber Benchmarks', 'Residency & Compliance Rules'],
+        rows: [
+          [
+            'Gemini Helium for cyber (gemini-helium-cyber-permissive)',
+            'Fairwind allowlist GA; Gemini platform API only (no AI Studio, Developer API, or CodeMender)',
+            '77.2% SEC-bench Pro · 70.5% CWE-bench v2 · 48.9% WebExploitBench v1.2 (47.2% Blog)',
+            'Section 31 mandatory 30-day non-CMEK abuse logs (no waivers); global & us only; no eu or at-rest residency',
+          ],
+          [
+            'Gemini Helium (gemini-helium)',
+            'Verified enterprise customers & broad GA across Platform API, AI Studio & Antigravity',
+            'Baseline non-permissive safety filters; 55 AA Index v5.1; 1.3% Gray Swan IPI 2.0 ASR',
+            'Section 34 ZDR-aligned abuse logging for Master Agreements; CodeMender & Console Batch supported',
+          ],
+          [
+            'Gemini Neon for cyber (gemini-4-neon-cyber-permissive)',
+            'Fairwind allowlist GA; Gemini platform API ($3/$15 Neon tier)',
+            '70.7% Collinear CWE-bench v2 (reference target matched within 0.2 pp by Helium for cyber)',
+            'Supports global, us, and eu endpoints; higher per-token cost for deeper threat analysis',
+          ],
+          [
+            'Gemini Titanium (Fairwind Beacon)',
+            'Strict Fairwind Beacon vetting ($6/$30 per 1M tokens)',
+            '92.2% SEC-bench Pro · 63.5% ExploitBench PLUS · SOTA CWE-bench v2',
+            'Reserved for critical infrastructure, allied governments, and high-tier red/blue research',
+          ],
+        ],
+      },
+      adaptiveQuestions: [
+        {
+          lensTag: 'FOR SECURITY & COMPLIANCE OFFICERS',
+          question: 'Does our existing Gemini 3.8 Flash Cyber allowlist or non-cyber logging waiver cover Helium for cyber?',
+          answer:
+            'No on both counts. Google Cloud documentation states explicitly that <code>Gemini 3.8 Flash Cyber</code> access does not carry over to the Fairwind tier, so teams must submit a dedicated Fairwind application. Likewise, Section 31 mandatory 30-day abuse-monitoring logging cannot be waived by non-cyber Gemini exemptions and is not encrypted with CMEK.',
+        },
+        {
+          lensTag: 'FOR APPSEC & DEVSECOPS LEADS',
+          question: 'Can we run gemini-helium-cyber-permissive inside CodeMender, Google AI Studio, or EU data residency?',
+          answer:
+            'No. Unlike standard <code>gemini-helium</code>, <code>gemini-helium-cyber-permissive</code> is restricted exclusively to the Gemini platform API on <code>global</code> and <code>us</code> endpoints (with ML processing in <code>us</code>). It is unavailable in Google AI Studio, the Gemini Developer API, CodeMender, resellers, Cloud Console batch UI, or <code>eu</code> regions, and data residency at rest is not supported.',
+        },
+        {
+          lensTag: 'FOR ENGINEERING BUDGET OWNERS',
+          question: 'When should we route jobs to Helium for cyber instead of Neon for cyber or Titanium?',
+          answer:
+            'Use <code>gemini-helium-cyber-permissive</code> for parallel high-volume defensive loops—continuous repository scanning, CVE reachability filtering, web pentest verification, and initial patch drafting—where its 70.5% Collinear CWE-bench v2 Pass@1 nearly equals Neon’s 70.7% at Helium’s lower cost and latency, reserving Neon for cyber and Titanium for deep multi-step exploitation or reverse engineering.',
+        },
+      ],
+    },
+    pollux: {
+      kicker: 'PART II · β POLLUX · PLATFORM API, THINKING CONTROLS & SECURITY MATRIX',
+      title: 'Engineering Around Platform-Only Endpoints, Thinking Levels & Section 31 Boundaries',
+      subtitle:
+        'Mapping the exact API constraints, batch SDK rules, and encryption-control matrix before wiring Helium for cyber into automated security pipelines.',
+      paragraphs: [
+        'At the SDK and request-contract layer, <code>gemini-helium-cyber-permissive</code> preserves Gemini Helium’s full reasoning dial: <code>MINIMAL</code>, <code>LOW</code>, <code>MEDIUM</code>, <code>HIGH</code> (default), and <code>XHIGH</code> over the 1,048,576-token unified window with a March 2026 knowledge cutoff and built-in <strong>Computer Use</strong> for authorized browser and application verification. Just like mainline Helium, legacy <code>thinking_budget</code> numeric overrides are hard-rejected with an <code>HTTP 400 INVALID_ARGUMENT</code> error, requiring teams migrating older cyber prompts to map numeric budgets cleanly onto discrete <code>thinkingLevel</code> enums.',
+        'Two operational caveats separate Helium for cyber from standard enterprise Helium deployments. First, while <strong>Batch inference</strong> is supported, it works through the <strong>API and SDK only</strong> and is absent from the Google Cloud console, so bulk overnight CVE sweeps must submit jobs programmatically. Second, the security-controls matrix draws a sharp line between customer-data features and abuse monitoring: online prediction, batch inference, and context caching all support <strong>CMEK</strong>, <strong>VPC Service Controls (VPC-SC)</strong>, and <strong>Access Transparency (AXT)</strong>, yet <strong>data residency at rest is unsupported</strong>, and the mandatory 30-day abuse-monitoring logs under Section 31 remain outside CMEK.',
+        'Core safety guardrails also remain enforced at runtime. Relaxing dual-use cyber capability and jailbreak refusals applies strictly to authorized defensive workflows; defenses against <strong>CBRNe threats</strong>, <strong>indirect prompt injection</strong>, and <strong>agentic cyber misuse</strong> stay active on every turn, making <code>gemini-helium-cyber-permissive</code> safe to pair with untrusted repository diffs and live web targets inside a Computer Use sandbox.',
+      ],
+      builderRules: [
+        {
+          label: '01 · Pin Location Explicitly to "us" or "global" and Drop thinking_budget',
+          detail:
+            'Route Gemini platform API calls strictly to global or us endpoints (eu fails), and configure discrete thinkingLevel values (MINIMAL through XHIGH) because passing thinking_budget returns HTTP 400.',
+        },
+        {
+          label: '02 · Keep Non-CMEK Section 31 Logging Out of Regulated EU Workloads',
+          detail:
+            'Verify legal and SecOps sign-off before sending regulated payloads: Helium for cyber enforces 30-day non-CMEK abuse-monitoring logs under Section 31 with zero logging waivers and no data residency at rest.',
+        },
+        {
+          label: '03 · Fan Out Sweeps via SDK Batch & Escalate Complex Chains to Neon or Titanium',
+          detail:
+            'Because Cloud Console batch UI and CodeMender are unsupported, drive high-volume CVE triage and patch synthesis programmatically through API/SDK batch and route unresolved deep exploits upward.',
+        },
+      ],
+      codeCaption: '@GOOGLE/GENAI V3.12.0+ · GEMINI PLATFORM API CALL FOR FAIRWIND CYBER TRIAGE',
+      codeSnippet: `import { GoogleGenAI } from "@google/genai";
+
+// Verified @google/genai v3.12.0+ Gemini platform API configuration (Dec 23, 2026)
+// gemini-helium-cyber-permissive is GA on global and us endpoints only (Fairwind allowlist required).
+const ai = new GoogleGenAI({
+  vertexai: true,
+  project: process.env.GOOGLE_CLOUD_PROJECT,
+  location: "us",
+});
+
+export interface CyberTriageRequest {
+  cveId: string;
+  packageName: string;
+  callGraphSnippet: string;
+  thinkingLevel: "MINIMAL" | "LOW" | "MEDIUM" | "HIGH" | "XHIGH";
+}
+
+export async function triageAuthorizedVulnerability(req: CyberTriageRequest) {
+  const response = await ai.models.generateContent({
+    model: "gemini-helium-cyber-permissive",
+    contents: [
+      "Authorized defensive CVE reachability check and minimal patch synthesis.",
+      \`CVE: \${req.cveId} (\${req.packageName})\`,
+      \`Call Graph & Source:\\n\${req.callGraphSnippet}\`,
+    ].join("\\n\\n"),
+    config: {
+      // Never pass thinkingBudget on Gemini Helium variants (returns HTTP 400 INVALID_ARGUMENT)
+      thinkingConfig: { thinkingLevel: req.thinkingLevel },
+    },
+  });
+
+  return {
+    model: "gemini-helium-cyber-permissive",
+    endpointLocation: "us",
+    triageReport: response.text || "",
+  };
+}`,
+      workbench: {
+        title: 'Gemini Helium for cyber (Fairwind Allowlist) Studio [SIMULATED DEMO]',
+        subtitle:
+          'Simulate Fairwind allowlist qualification, platform-API-only surface routing, Section 31 30-day non-CMEK abuse logging, and CWE-bench v2 vs. Neon/Titanium economics.',
+        dek: 'Select one of the three verified December 23, 2026 Fairwind & Gemini platform API deployment profiles below.',
+        presets: [
+          {
+            label: '1. HIGH-VOLUME CVE TRIAGE & PATCH SWEEP (US ENDPOINT)',
+            k1: 'Verified Benchmark Lift',
+            v1: '70.5% Pass@1 on Collinear CWE-bench v2 (vs. 68.1% Hydrogen, 67.3% Carbon, 70.7% Neon) & 77.2% SEC-bench Pro',
+            k2: 'Surface & Thinking Config',
+            v2: 'Gemini platform API on us/global with MEDIUM thinkingLevel (thinking_budget causes HTTP 400)',
+            k3: 'Compliance & Logging Rule',
+            v3: 'Section 31 active: 30-day non-CMEK abuse-monitoring logs retained; VPC-SC, CMEK & AXT active on inference',
+          },
+          {
+            label: '2. MIGRATION CHECK FROM GEMINI 3.8 FLASH CYBER / EU WORKLOAD',
+            k1: 'Access Carryover Gate',
+            v1: 'BLOCKED: Gemini 3.8 Flash Cyber approval does not carry over; separate Fairwind tier application required',
+            k2: 'Blocked Surfaces & Regions',
+            v2: 'eu endpoint, data residency at rest, Google AI Studio, Gemini Developer API, CodeMender & Console batch rejected',
+            k3: 'Remediation Path',
+            v3: 'Apply for Fairwind tier, target us or global Gemini platform API via SDK, and confirm Section 31 log policy',
+          },
+          {
+            label: '3. TWO-TIER FAIRWIND ESCALATION (HELIUM + NEON / TITANIUM)',
+            k1: 'Tier 1 Worker (Helium Cyber)',
+            v1: 'Runs parallel Computer Use web verification (48.9% Cloud Docs / 47.2% Blog WebExploitBench v1.2) & initial patches',
+            k2: 'Tier 2 Escalation',
+            v2: 'Routes unresolved multi-hour exploit validation or binary RE to Neon for cyber or Titanium (92.2% SEC-bench Pro)',
+            k3: 'Batch Automation Rule',
+            v3: 'Overnight bulk scans submit through API/SDK batch pipelines (Cloud Console batch interface unsupported)',
+          },
+        ],
+      },
+    },
+    verdict: {
+      title: 'Argon’s Bottom Line: Fairwind Gains Its High-Volume Workhorse—With Strict Platform & Logging Fences',
+      subtitle:
+        'Gemini Helium for cyber gives allowlisted defenders near-Neon patching accuracy (70.5% CWE-bench v2) at Helium speed, provided workloads fit global/us platform APIs and Section 31 abuse logging.',
+      paragraphs: [
+        '<strong>Where this model changes day-to-day AppSec:</strong> Pairing <code>gemini-helium-cyber-permissive</code> for parallel repository scanning, CVE reachability filtering, and routine patch synthesis with <code>Gemini Neon for cyber</code> or <code>Gemini Titanium</code> for deep escalation finally aligns defensive token budgets with real engineering queues.',
+        '<strong>Try the deployment simulator:</strong> test Fairwind eligibility, <code>global</code>/<code>us</code> residency boundaries, <code>thinking_budget</code> HTTP 400 validation, and Section 31 compliance checks interactively in our Studio [SIMULATED DEMO] at <code>/labs/gemini-helium-cyber-studio.html</code>.',
+      ],
+      sources: [
+        {
+          role: 'Official Google Cloud Release Notes (Dec 23, 2026)',
+          label: 'Gemini Enterprise Agent Platform Release Notes — Gemini Helium for cyber GA',
+          author: 'Google Cloud Gemini Platform Team',
+          date: 'December 23, 2026',
+          url: 'https://docs.cloud.google.com/gemini-enterprise-agent-platform/docs/release-notes',
+        },
+        {
+          role: 'Official Google Cloud Model Documentation',
+          label: 'Gemini Helium & Gemini Helium for cyber (gemini-helium-cyber-permissive)',
+          author: 'Google Cloud Documentation',
+          date: 'December 23, 2026',
+          url: 'https://docs.cloud.google.com/gemini/platform/models/gemini/helium#cyber',
+        },
+        {
+          role: 'Official Google Blog (Editor’s Note Dec 23, 2026)',
+          label: 'Introducing Gemini Helium — Helium for cybersecurity Fairwind Rollout',
+          author: 'Koray Kavukcuoglu / Google DeepMind & Google Blog',
+          date: 'December 18, 2026 (Updated December 23, 2026)',
+          url: 'https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/',
+        },
+        {
+          role: 'Official Google Cloud Security Controls Matrix',
+          label: 'Gemini Platform Security Controls (CMEK, VPC-SC, AXT & Data Residency)',
+          author: 'Google Cloud Documentation',
+          date: 'December 23, 2026',
+          url: 'https://docs.cloud.google.com/gemini/platform/models/security-controls',
+        },
+      ],
+    },
+  },
   'pulse-antigravity-v2-43-remote-agents-trust': {
     id: 'pulse-antigravity-v2-43-remote-agents-trust',
     slug: 'antigravity-v2-43-remote-agents-workspace-trust',

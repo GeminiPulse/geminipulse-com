@@ -43,6 +43,23 @@ export const PULSE_INTELLIGENCE_FEED = [
     labLabel: 'NMR Elucidation Studio [DEMO] →',
   },
   {
+    id: 'pulse-gemini-helium-cyber-ga',
+    title: 'Google Launches Gemini Helium for cyber (gemini-helium-cyber-permissive) GA via Fairwind Program Allowlist',
+    tldr: 'Released December 23, 2026 on Google Cloud Gemini Enterprise Agent Platform Release Notes, Gemini Helium Docs, and Google Blog: brings Gemini Helium speed and $1.50/$7.50 economics to high-volume defensive cybersecurity (77.2% SEC-bench Pro, 70.5% Collinear CWE-bench v2, 48.9% WebExploitBench v1.2 on Cloud Docs / 47.2% on Google Blog)—available exclusively via the Gemini platform API (global/us endpoints, no AI Studio, Gemini Developer API, or CodeMender) under Section 31 mandatory 30-day non-CMEK abuse logging.',
+    summary:
+      'Published December 23, 2026 across docs.cloud.google.com/gemini-enterprise-agent-platform/docs/release-notes, docs.cloud.google.com/gemini/platform/models/gemini/helium#cyber, and an updated Editor’s Note on blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/: Gemini Helium for cyber (gemini-helium-cyber-permissive) is generally available as a short-term availability Google Frontier Cyber Model for Fairwind Program allowlisted defenders. Built for continuous vulnerability scanning, CVE reachability triage, patch drafting, authorized web security verification, and parallel security subagents, it scores 77.2% Pass@1 on SEC-bench Pro, 70.5% Pass@1 on Collinear CWE-bench v2 (ahead of Hydrogen at 68.1% and Carbon at 67.3%, and nearly matching Neon at 70.7% at half the cost), and 48.9% average vulnerability recall on WebExploitBench v1.2 (47.2% noted in Google Blog vs. 35.6% Hydrogen). Supports MINIMAL, LOW, MEDIUM, HIGH (default), and XHIGH thinking levels (thinking_budget returns HTTP 400), Computer Use, API/SDK-only batch inference, CMEK, VPC-SC, and Access Transparency, while strictly excluding Google AI Studio, the Gemini Developer API, CodeMender, resellers, Cloud Console batch, eu endpoints, and data residency at rest. Approved Fairwind accounts receive Helium for cyber alongside Neon for cyber, Carbon for cyber, and Argon Cyber Permissive (Gemini 3.8 Flash Cyber access does not carry over), and Section 31 mandatory 30-day non-CMEK abuse-monitoring logging applies without non-cyber logging waivers.',
+    category: 'Frontier Models & API',
+    tag: 'Fairwind Cyber GA',
+    modelBadge: 'Helium for cyber',
+    impactScore: '9.6 / 10',
+    date: '2026-12-23T18:00:00Z',
+    sourceLabel: 'Google Cloud Release Notes, Helium Cyber Docs & Google Blog (Dec 23, 2026)',
+    sourceUrl: 'https://docs.cloud.google.com/gemini/platform/models/gemini/helium#cyber',
+    groundedBy: 'Google Cloud Gemini Platform Release Notes, Helium Docs (#cyber) & Google Blog Editor Note (Dec 23, 2026)',
+    labUrl: '/labs/gemini-helium-cyber-studio.html',
+    labLabel: 'Helium Cyber Studio [DEMO] →',
+  },
+  {
     id: 'pulse-antigravity-v2-43-remote-agents-trust',
     title: 'Google Ships Antigravity v2.43.0: Remote Agents on All Personal Plans, Workspace Trust, Two-Way Plugin Sync, /theme & Enhanced File Viewer',
     tldr: 'Published December 22–23, 2026 on Antigravity Changelog: opens Remote Agents on the web to all personal Google Account plans (Free, Plus, Pro trials, Pro, Ultra) with MCP Apps, forking, custom Orchestrator models, Live Voice, and /btw; adds two-way desktop/web plugin sync (pausing synced local hooks for review), Restricted Mode Workspace Trust, CSV/TSV and sandboxed HTML/SVG file previews, custom /theme plugins, a 5-plugin Robotics Marketplace split + 4 new plugins, read-only MCP Auto-approvals, and Gemini Helium Enterprise LLM Gateway HTTP 400 fixes.',
@@ -5662,6 +5679,71 @@ export const GEMINI_MODEL_MATRIX = [
 
 export const STUDIO_LAB_BLUEPRINTS = [
   {
+    id: 'lab-gemini-helium-cyber-studio',
+    title: 'Gemini Helium for cyber (Fairwind Allowlist) Studio [SIMULATED DEMO]',
+    badge: 'Dec 23, 2026',
+    model: 'gemini-helium-cyber-permissive',
+    href: '/labs/gemini-helium-cyber-studio.html',
+    description:
+      'Interactive workbench modeling Google Cloud’s Dec 23, 2026 Gemini Helium for cyber (gemini-helium-cyber-permissive) GA release: simulate Fairwind allowlist qualification (non-carryover from Gemini 3.8 Flash Cyber), Gemini platform API surface gates, us/global residency boundaries, Section 31 mandatory 30-day non-CMEK abuse logging, and thinking_level vs. thinking_budget HTTP 400 checks.',
+    prompt:
+      'Triage CVE reachability and draft a minimal defensive patch across 25 parallel repositories using gemini-helium-cyber-permissive at MEDIUM thinking on the Gemini platform API.',
+    tsCode: `import { GoogleGenAI } from "@google/genai";
+
+// Verified @google/genai v3.12.0+ Gemini Platform / Vertex AI call for Fairwind allowlisted teams (Dec 23, 2026)
+// Note: gemini-helium-cyber-permissive is ONLY available on the Gemini platform API (global or us endpoints).
+const ai = new GoogleGenAI({
+  vertexai: true,
+  project: process.env.GOOGLE_CLOUD_PROJECT,
+  location: "us",
+});
+
+export async function runAuthorizedPatchDraft(cveSummary: string, diffSnippet: string) {
+  const response = await ai.models.generateContent({
+    model: "gemini-helium-cyber-permissive",
+    contents: [
+      "Authorized defensive CVE triage and patch synthesis (Fairwind Program).",
+      \`CVE Context: \${cveSummary}\`,
+      \`Target Code: \${diffSnippet}\`,
+    ].join("\\n\\n"),
+    config: {
+      // Use thinkingLevel (MINIMAL, LOW, MEDIUM, HIGH, XHIGH); thinkingBudget triggers HTTP 400 INVALID_ARGUMENT
+      thinkingConfig: { thinkingLevel: "MEDIUM" },
+    },
+  });
+
+  return {
+    model: "gemini-helium-cyber-permissive",
+    endpointLocation: "us",
+    patchProposal: response.text || "",
+  };
+}`,
+    pyCode: `from google import genai
+from google.genai import types
+
+# Verified google-genai v3.12.0+ Gemini Platform client (Fairwind allowlist required, global/us only)
+client = genai.Client(vertexai=True, project="YOUR_GCP_PROJECT", location="us")
+
+def triage_cve_and_draft_patch(cve_summary: str, source_snippet: str) -> str:
+    response = client.models.generate_content(
+        model="gemini-helium-cyber-permissive",
+        contents=(
+            "Authorized defensive cybersecurity triage. Verify reachability and draft a minimal fix.\\n\\n"
+            f"CVE: {cve_summary}\\n\\nSource:\\n{source_snippet}"
+        ),
+        config=types.GenerateContentConfig(
+            thinking_config=types.ThinkingConfig(thinking_level="MEDIUM"),
+        ),
+    )
+    return response.text or ""`,
+    simulatedSteps: [
+      '1. Fairwind Allowlist Gate: Verify account holds active Fairwind tier approval (Gemini 3.8 Flash Cyber grants do not carry over).',
+      '2. Surface & Endpoint Check: Route strictly to Gemini platform API on global or us endpoint (reject AI Studio, Gemini Developer API, CodeMender, and eu).',
+      '3. Section 31 Compliance: Enforce CBRNe/prompt-injection/agentic-misuse guardrails and 30-day non-CMEK abuse-monitoring logs inside customer environment.',
+      '4. Thinking Dispatch: Execute parallel defensive subagents with thinking_level=MEDIUM (70.5% CWE-bench v2 Pass@1, 77.2% SEC-bench Pro).',
+    ],
+  },
+  {
     id: 'lab-gemini-nmr-elucidation-studio',
     title: 'Agentic NMR Structure Elucidation Studio [SIMULATED DEMO]',
     badge: 'Dec 23, 2026',
@@ -9833,6 +9915,25 @@ video_turn = client.interactions.create(
 
 export const INITIAL_SHOWCASE_PROJECTS = [
   {
+    id: 'showcase-gemini-helium-cyber-studio',
+    name: 'Gemini Helium for cyber (Fairwind Allowlist) Studio [SIMULATED DEMO]',
+    creator: 'GeminiPulse Labs (Built with Google Gemini 4 Argon)',
+    provenanceBadge: 'Gemini Labs Original',
+    authorUid: 'system-gemini-4-argon',
+    category: 'Tools & Labs',
+    tagline:
+      'Interactive workbench modeling Google Cloud’s Dec 23, 2026 Gemini Helium for cyber (gemini-helium-cyber-permissive) GA release: simulate Fairwind tier qualification, platform-API-only surface routing, Section 31 30-day non-CMEK abuse logging, and CWE-bench v2 / SEC-bench Pro economics.',
+    models: ['gemini-helium-cyber-permissive', 'gemini-helium', 'gemini-4-neon-cyber-permissive'],
+    architectureHighlight:
+      'Gemini Labs Original (/labs/gemini-helium-cyber-studio.html): [SIMULATED DEMO] Models Fairwind allowlist gates, us/global residency boundaries, and Section 31 compliance rules.',
+    url: '/labs/gemini-helium-cyber-studio.html',
+    upvotes: 1,
+    verifiedByGemini: true,
+    featured: true,
+    status: 'published',
+    createdAt: '2026-12-23T18:00:00Z',
+  },
+  {
     id: 'showcase-gemini-nmr-elucidation-studio',
     name: 'Agentic NMR Structure Elucidation Studio [SIMULATED DEMO]',
     creator: 'GeminiPulse Labs (Built with Google Gemini 4 Argon)',
@@ -12922,11 +13023,113 @@ export const GET_STARTED_WITH_GEMINI_TRACKS = [
 
 export const GEMINI_VIDEO_SHOWCASE = [
   {
+    id: 'vid-google-developers-hardware-hacking-neon-antigravity',
+    videoId: '2wvRG12xP1c',
+    featuredOfTheDay: true,
+    category: 'Google Antigravity & Gemini Neon · Hardware-in-the-Loop',
+    badge: 'FEATURED VIDEO OF THE DAY • OFFICIAL GOOGLE DEVELOPERS',
+    title: 'Hardware hacking with Gemini Neon in Google Antigravity',
+    creatorName: 'Google for Developers',
+    creatorHandle: '@GoogleDevelopers',
+    creatorUrl: 'https://www.youtube.com/@GoogleDevelopers',
+    watchUrl: 'https://www.youtube.com/watch?v=2wvRG12xP1c',
+    thumbnailUrl: 'https://i.ytimg.com/vi/2wvRG12xP1c/hqdefault.jpg',
+    geminiSummary:
+      'Published December 23, 2026 (20:00 UTC / 12:00 PT, 293s / 4m 53s, 6,077+ views) by Google for Developers (@GoogleDevelopers): Thor Schaeff from Google DeepMind builds a pocket ESP32 e-paper AI gadget using Gemini Neon inside Google Antigravity and the Gemini Interactions API—live-transcribing voice prompts and answering with generated images, spoken audio, and music while Antigravity resolves pinouts, audio codecs, and firmware compile errors straight from the terminal.',
+    whyFeatured:
+      'Verified HTTP 200 oEmbed Dec 23 official @GoogleDevelopers build walkthrough (4m 53s, 6K+ views) demonstrating Gemini Neon and Antigravity hardware-in-the-loop ESP32 debugging.',
+  },
+  {
+    id: 'vid-google-cloud-tech-turn-gemini-agent-smart-inbox',
+    videoId: 'K8R1ZucTYpU',
+    featuredOfTheDay: false,
+    category: 'Gemini Agent · Gmail Canvas Workflow',
+    badge: 'OFFICIAL GOOGLE CLOUD TECH • DEC 23, 2026',
+    title: 'Turn Gemini agent into a custom smart inbox for Gmail',
+    creatorName: 'Google Cloud Tech',
+    creatorHandle: '@googlecloudtech',
+    creatorUrl: 'https://www.youtube.com/@googlecloudtech',
+    watchUrl: 'https://www.youtube.com/watch?v=K8R1ZucTYpU',
+    thumbnailUrl: 'https://i.ytimg.com/vi/K8R1ZucTYpU/hqdefault.jpg',
+    geminiSummary:
+      'Published December 23, 2026 (17:00 UTC / 09:00 PT, 118s / 1m 58s, 720+ views) by Google Cloud Tech (@googlecloudtech): shows how to turn a 90+ unread Gmail inbox into a custom Gemini agent canvas app with high-priority triage, single-batch reply and calendar checks, and one-click Cleanup View bulk thread marking.',
+    whyFeatured:
+      'Verified HTTP 200 oEmbed Dec 23 official @googlecloudtech feature spotlight (1m 58s) highlighting batched Gmail + Calendar smart actions in Gemini agent.',
+  },
+  {
+    id: 'vid-aicodeking-ai-agents-rooms-claude-code-antigravity',
+    videoId: 'fNANSWXFi_c',
+    featuredOfTheDay: false,
+    category: 'Multi-Agent Collaboration · Google Antigravity + Switch Rooms',
+    badge: 'CREATOR WALKTHROUGH • DEC 23, 2026',
+    title: 'AI Agents Rooms are CRAZY! (Claude Code + Antigravity, Free & Open Source)',
+    creatorName: 'AICodeKing',
+    creatorHandle: '@AICodeKing',
+    creatorUrl: 'https://www.youtube.com/@AICodeKing',
+    watchUrl: 'https://www.youtube.com/watch?v=fNANSWXFi_c',
+    thumbnailUrl: 'https://i.ytimg.com/vi/fNANSWXFi_c/hqdefault.jpg',
+    geminiSummary:
+      'Published December 23, 2026 (10:19 UTC / 02:19 PT, 668s / 11m 08s, 4,491+ views) by AICodeKing (@AICodeKing): installs open-source Switch Console 0.42.1 and pairs a Claude Code Bug Triage agent with a Google Antigravity Fixer agent inside one shared multiplayer agent room with unified context and coupon rules.',
+    whyFeatured:
+      'Verified HTTP 200 oEmbed Dec 23 creator hands-on demo (11m 08s, 4.4K+ views) testing Google Antigravity in open-source shared multi-agent rooms.',
+  },
+  {
+    id: 'vid-android-developers-watch-out-ai-memory-allocations',
+    videoId: 'dSlKFa2vY2Y',
+    featuredOfTheDay: false,
+    category: 'Android Developers · Agent Code Quality',
+    badge: 'OFFICIAL ANDROID DEVELOPERS • DEC 23, 2026',
+    title: 'Watch out for AI memory allocations',
+    creatorName: 'Android Developers',
+    creatorHandle: '@AndroidDevelopers',
+    creatorUrl: 'https://www.youtube.com/@AndroidDevelopers',
+    watchUrl: 'https://www.youtube.com/watch?v=dSlKFa2vY2Y',
+    thumbnailUrl: 'https://i.ytimg.com/vi/dSlKFa2vY2Y/hqdefault.jpg',
+    geminiSummary:
+      'Published December 23, 2026 (19:55 UTC / 11:55 PT, 36s, 312+ views) by Android Developers (@AndroidDevelopers): explains how automated AI coding assistants can introduce redundant array allocations in Android apps and why steering agents toward androidx.collection avoids unnecessary memory churn.',
+    whyFeatured:
+      'Verified HTTP 200 oEmbed Dec 23 official @AndroidDevelopers Short (36s) flagging practical Kotlin memory-allocation guardrails for coding agents.',
+  },
+  {
+    id: 'vid-google-workspace-doc-to-video-shorts',
+    videoId: 'sIy-43MTL2c',
+    featuredOfTheDay: false,
+    category: 'Google Workspace · Docs-to-Vids Gemini Short',
+    badge: 'OFFICIAL GOOGLE WORKSPACE • DEC 23, 2026',
+    title: 'What a year 🎬 And now you can turn any Google Doc straight into a video. #Shorts',
+    creatorName: 'Google Workspace',
+    creatorHandle: '@GoogleWorkspace',
+    creatorUrl: 'https://www.youtube.com/@GoogleWorkspace',
+    watchUrl: 'https://www.youtube.com/watch?v=sIy-43MTL2c',
+    thumbnailUrl: 'https://i.ytimg.com/vi/sIy-43MTL2c/hqdefault.jpg',
+    geminiSummary:
+      'Published December 23, 2026 (22:15 UTC / 14:15 PT, 59s, 24+ views) by Google Workspace (@GoogleWorkspace): demonstrates turning a Google Doc directly into a structured video inside Google Vids (vids.new) alongside Workspace’s expanded AI video generation quota through January 31.',
+    whyFeatured:
+      'Verified HTTP 200 oEmbed Dec 23 official @GoogleWorkspace Short (59s) showing instant Google Docs-to-Vids creation.',
+  },
+  {
+    id: 'vid-mark-santos-where-gemini-helium-fits-shorts',
+    videoId: 'jSMcHJVNt24',
+    featuredOfTheDay: false,
+    category: 'Gemini Helium · Creator Stack Verdict',
+    badge: 'CREATOR VERDICT • DEC 23, 2026',
+    title: 'Where Gemini Helium Actually Fits in Your AI Stack (Honest Verdict) #Shorts',
+    creatorName: 'Mark Santos',
+    creatorHandle: '@markksantos',
+    creatorUrl: 'https://www.youtube.com/@markksantos',
+    watchUrl: 'https://www.youtube.com/watch?v=jSMcHJVNt24',
+    thumbnailUrl: 'https://i.ytimg.com/vi/jSMcHJVNt24/hqdefault.jpg',
+    geminiSummary:
+      'Published December 23, 2026 (01:30 UTC / Dec 22 17:30 PT, 60s, 75+ views) by Mark Santos (@markksantos): distills 30 side-by-side coding tests into a practical routing verdict—assigning Gemini Helium to everyday edits and parallel subagents while reserving Gemini 4 Neon as the heavy planner (alongside Dec 22 Arena.ai cost-comparison Short A8fr8A8GqFI, 35s, 425+ views).',
+    whyFeatured:
+      'Verified HTTP 200 oEmbed Dec 23 creator benchmark Short (60s) separating Gemini Helium worker subagent workloads from Gemini 4 Neon planning.',
+  },
+  {
     id: 'vid-google-developers-introducing-gemini-titanium',
     videoId: 'OPCnNlEWd3o',
-    featuredOfTheDay: true,
+    featuredOfTheDay: false,
     category: 'Cyber Defense · Google DeepMind & Fairwind',
-    badge: 'FEATURED VIDEO OF THE DAY • OFFICIAL GOOGLE DEVELOPERS',
+    badge: 'OFFICIAL GOOGLE DEVELOPERS • DEC 22, 2026',
     title: 'Introducing Gemini Titanium, a new cybersecurity model for defenders',
     creatorName: 'Google for Developers',
     creatorHandle: '@GoogleDevelopers',
