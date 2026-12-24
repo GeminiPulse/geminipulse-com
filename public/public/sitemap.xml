@@ -2,31 +2,43 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://geminipulse.com/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://geminipulse.com/prototypes/look-j-3d-celestial-navigator.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.98</priority>
   </url>
   <url>
     <loc>https://geminipulse.com/articles/index.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.99</priority>
   </url>
   <url>
     <loc>https://geminipulse.com/changelog.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.88</priority>
   </url>
   <url>
     <loc>https://geminipulse.com/articles/gemini-4-neon-day-0-empirical-field-test.html</loc>
     <lastmod>2026-11-18</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.98</priority>
+  </url>
+  <url>
+    <loc>https://geminipulse.com/articles/antigravity-cli-1-6-4-app-v2-43-1-governance-security.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.98</priority>
+  </url>
+  <url>
+    <loc>https://geminipulse.com/articles/antigravity-apps-holiday-cloud-run.html</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.98</priority>
   </url>
@@ -56,18 +68,6 @@
   </url>
   <url>
     <loc>https://geminipulse.com/articles/deepmind-security-oversight-agent-neuro-symbolic.html</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.98</priority>
-  </url>
-  <url>
-    <loc>https://geminipulse.com/articles/antigravity-cli-v1-6-2-parallel-tools-security-rewind.html</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.98</priority>
-  </url>
-  <url>
-    <loc>https://geminipulse.com/articles/gemini-post-training-melvin-johnson.html</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.98</priority>

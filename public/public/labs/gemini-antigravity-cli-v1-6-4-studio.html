@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Antigravity CLI 1.6.4 Governance &amp; Budget Studio [SIMULATED DEMO] | Agile Labs</title>
+    <meta
+      name="description"
+      content="Interactive [SIMULATED DEMO] workbench modeling Google Antigravity CLI 1.6.4 & App v2.43.1 (Dec 24, 2026): simulate depth-5 local subagent caps, 20,000-token customization eviction order, y-only plugin hook review, same-origin MCP OAuth header confinement, and model.id status-line JSON."
+    />
+    <link rel="canonical" href="https://geminipulse.com/labs/gemini-antigravity-cli-v1-6-4-studio.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="GeminiPulse" />
+    <meta property="og:title" content="Antigravity CLI 1.6.4 Governance &amp; Budget Studio [SIMULATED DEMO]" />
+    <meta
+      property="og:description"
+      content="Simulate depth-5 local nesting bounds, 20K MCP-priority eviction, y-only hook confirmation, and same-origin OAuth header stripping."
+    />
+    <meta property="og:url" content="https://geminipulse.com/labs/gemini-antigravity-cli-v1-6-4-studio.html" />
+    <meta property="og:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Antigravity CLI 1.6.4 Governance & Budget Studio [SIMULATED DEMO]",
+        "url": "https://geminipulse.com/labs/gemini-antigravity-cli-v1-6-4-studio.html",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "All",
+        "author": { "@type": "Person", "name": "Google Gemini 4 Argon (Thinking Effort: High)" },
+        "creator": { "@type": "Organization", "name": "Agile Labs (via GeminiPulse.com)" },
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      }
+    </script>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #07090e;
+        --surface: #111622;
+        --surface-high: #182030;
+        --border: rgba(255, 255, 255, 0.1);
+        --text: #f3f5fb;
+        --muted: #9da4b8;
+        --accent: #38bdf8;
+        --success: #34d399;
+        --warning: #fbbf24;
+        --danger: #f87171;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.6;
+        overflow-x: hidden;
+      }
+      .wrap { max-width: 1080px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+      a { color: #7dd3fc; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      a:focus-visible, button:focus-visible, select:focus-visible, .table-wrap:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+      .badge-sim {
+        display: inline-block;
+        font-family: ui-monospace, Menlo, monospace;
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        padding: 0.25rem 0.65rem;
+        border-radius: 9999px;
+        background: rgba(245, 158, 11, 0.15);
+        color: #fbbf24;
+        border: 1px solid rgba(245, 158, 11, 0.35);
+        text-transform: uppercase;
+      }
+      .header-title { font-size: clamp(1.55rem, 3.2vw, 2.25rem); font-weight: 800; margin: 0.6rem 0 0.3rem; line-height: 1.2; }
+      .header-sub { font-size: 1rem; color: var(--muted); margin: 0 0 1.5rem; }
+      .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; min-inline-size: 0; }
+      @media (max-width: 820px) { .grid-2 { grid-template-columns: minmax(0, 1fr); } }
+      .card { background: var(--surface); border: 1px solid var(--border); border-radius: 1rem; padding: 1.25rem; min-inline-size: 0; }
+      .card-title { font-size: 1.05rem; font-weight: 700; margin: 0 0 0.85rem; color: #f8fafc; }
+      .toggle-group { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+      .pill-toggle {
+        padding: 0.42rem 0.82rem;
+        border-radius: 9999px;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid var(--border);
+        color: var(--muted);
+        font-size: 0.82rem;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .pill-toggle.active { background: rgba(56, 189, 248, 0.16); border-color: var(--accent); color: #38bdf8; }
+      .metric-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; margin: 1rem 0; }
+      @media (max-width: 600px) { .metric-grid { grid-template-columns: minmax(0, 1fr); } }
+      .metric-box { background: var(--surface-high); border: 1px solid var(--border); border-radius: 0.75rem; padding: 0.85rem; min-inline-size: 0; }
+      .metric-label { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; font-family: ui-monospace, Menlo, monospace; }
+      .metric-val { font-size: 0.98rem; font-weight: 800; margin-top: 0.2rem; color: #f8fafc; word-break: break-word; }
+      .gate-list { display: grid; gap: 0.5rem; margin-top: 0.75rem; }
+      .gate-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 0.75rem;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid var(--border);
+        border-radius: 0.65rem;
+        padding: 0.65rem 0.85rem;
+        font-size: 0.88rem;
+        flex-wrap: wrap;
+      }
+      .gate-pass { color: var(--success); font-weight: 700; font-family: ui-monospace, Menlo, monospace; }
+      .gate-warn { color: var(--warning); font-weight: 700; font-family: ui-monospace, Menlo, monospace; }
+      .gate-fail { color: var(--danger); font-weight: 700; font-family: ui-monospace, Menlo, monospace; }
+      .table-wrap { overflow-x: auto; margin-top: 1rem; }
+      table { width: 100%; border-collapse: collapse; font-size: 0.88rem; text-align: left; }
+      th, td { padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+      th { color: #cbd5e1; background: rgba(255, 255, 255, 0.03); }
+      pre { background: #04060a; border: 1px solid var(--border); border-radius: 0.75rem; padding: 1rem; overflow-x: auto; font-size: 0.82rem; color: #e2e8f0; margin: 0.75rem 0 0; max-width: 100%; }
+      code { font-family: ui-monospace, Menlo, Consolas, monospace; }
+      label { display: block; font-size: 0.84rem; color: #cbd5e1; margin-bottom: 0.35rem; font-weight: 600; }
+      select {
+        width: 100%;
+        padding: 0.55rem 0.7rem;
+        border-radius: 0.6rem;
+        background: #0a0f1a;
+        color: #f8fafc;
+        border: 1px solid var(--border);
+        font-size: 0.88rem;
+        font-family: ui-monospace, Menlo, Consolas, monospace;
+      }
+    </style>
+    <!-- GP-ANALYTICS-START -->
+    <meta name="gp:model" content="gemini-4-argon" />
+    <meta name="gp:effort" content="high" />
+    <meta name="gp:surface" content="interactive_lab" />
+    <meta name="gp:slug" content="gemini-antigravity-cli-v1-6-4-studio" />
+    <script src="/assets/pulse-analytics.js" defer></script>
+    <!-- GP-ANALYTICS-END -->
+  </head>
+  <body>
+    <div class="wrap">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; margin-bottom:1.25rem;">
+        <a href="/" style="font-size: 0.86rem; color:var(--muted);">&larr; Back to GeminiPulse</a>
+        <div style="display:flex; gap:0.75rem; flex-wrap:wrap; font-size: 0.86rem;">
+          <a href="/articles/antigravity-cli-1-6-4-app-v2-43-1-governance-security.html">Dual-Lens Essay</a>
+          <a href="/series/antigravity-cli-v1-6-4/part-1-what-changed-antigravity-cli-v1-6-4.html">3-Part Series</a>
+        </div>
+      </div>
+
+      <span class="badge-sim">[SIMULATED DEMO] &middot; ANTIGRAVITY CLI 1.6.4 &amp; APP V2.43.1 (DEC 24, 2026)</span>
+      <h1 class="header-title">Antigravity CLI 1.6.4 Governance, Token-Budget &amp; Sync Studio</h1>
+      <p class="header-sub">
+        Simulate CLI 1.6.4&rsquo;s 5-level local subagent nesting bound, 20,000-token MCP-priority truncation, strict <code>y</code> hook confirmation, same-origin OAuth header confinement, and <code>model.id</code> status-line JSON output.
+      </p>
+
+      <div class="grid-2">
+        <div class="card">
+          <h2 class="card-title">1. Select Runtime Scenario &amp; Governance Inputs</h2>
+          <div class="toggle-group" id="preset-buttons">
+            <button type="button" class="pill-toggle active" data-preset="local-healthy">Healthy Local Turn (Depth 3)</button>
+            <button type="button" class="pill-toggle" data-preset="guardrail-trip">Depth 6 + Enter Hook + Redirect</button>
+            <button type="button" class="pill-toggle" data-preset="headless-remote">Headless + Cloud Run Starter</button>
+          </div>
+
+          <div class="grid-2" style="gap:0.75rem; margin-bottom:0.9rem;">
+            <div>
+              <label for="surface-select">Execution Surface &amp; Depth</label>
+              <select id="surface-select">
+                <option value="local-depth-3" selected>Local CLI · Subagent Depth 3 (&le; 5)</option>
+                <option value="local-depth-6">Local CLI · Subagent Depth 6 (&gt; 5)</option>
+                <option value="remote-depth-6">Remote Agent · Depth 6 (Server Cap)</option>
+                <option value="headless-stream">Headless (-p / stream-json)</option>
+              </select>
+            </div>
+            <div>
+              <label for="hook-select">Plugin Hook Confirmation Key</label>
+              <select id="hook-select">
+                <option value="key-y" selected>Explicit y / Y keypress</option>
+                <option value="key-enter">Enter / Ctrl+S carried keypress</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid-2" style="gap:0.75rem; margin-bottom:0.9rem;">
+            <div>
+              <label for="oauth-select">MCP OAuth Target &amp; Redirect</label>
+              <select id="oauth-select">
+                <option value="same-origin-https" selected>Same-Origin HTTPS (Custom Headers Preserved)</option>
+                <option value="cross-origin-https">Cross-Origin HTTPS (Custom Headers Stripped)</option>
+                <option value="downgrade-http">HTTPS -&gt; HTTP Redirect (Blocked)</option>
+              </select>
+            </div>
+            <div>
+              <label for="budget-select">Customization Token Load (20K Cap)</label>
+              <select id="budget-select">
+                <option value="within-budget" selected>14,200 tokens (All Scopes Fit)</option>
+                <option value="over-budget">24,800 tokens (Evict Skills/Workflows Before MCP)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title">2. Simulated Policy Gate &amp; Status-Line Payload</h2>
+          <div class="metric-grid">
+            <div class="metric-box">
+              <div class="metric-label">Turn Outcome</div>
+              <div class="metric-val" id="out-status">ALLOWED</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">MCP Tools Kept</div>
+              <div class="metric-val" id="out-mcp">100% PRIORITY</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">Remote Visibility</div>
+              <div class="metric-val" id="out-visibility">SYNCED TO SETTINGS</div>
+            </div>
+          </div>
+
+          <div class="gate-list" id="gate-checks"></div>
+
+          <div style="margin-top:1rem;">
+            <div class="metric-label">Simulated CLI 1.6.4 Runtime &amp; Status-Line JSON</div>
+            <pre id="out-trace"></pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:1.25rem;">
+        <h2 class="card-title">3. Verified December 24, 2026 Antigravity Ecosystem Deltas</h2>
+        <div class="table-wrap" role="region" aria-label="Verified December 24, 2026 Antigravity updates" tabindex="0">
+          <table>
+            <thead>
+              <tr>
+                <th>Release / Surface</th>
+                <th>Verified Ship Timestamp</th>
+                <th>Key Engineering Change</th>
+                <th>Migration or Operator Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Antigravity CLI 1.6.4</strong></td>
+                <td>Dec 24, 2026 · 04:25:48 UTC</td>
+                <td>Local depth cap lowered 10 -&gt; 5; <code>y</code>-only hook install; <code>model.id</code> returns API model ID; MCP prioritized over skills in 20K budget; same-origin OAuth headers; audio token math</td>
+                <td>Update status-line scripts reading <code>.model.id</code> vs <code>.model.display_name</code>; run <code>agy plugin validate</code> on <code>auth.json</code> and <code>themes/*.json</code></td>
+              </tr>
+              <tr>
+                <td><strong>Antigravity App v2.43.1</strong></td>
+                <td>Dec 24, 2026</td>
+                <td>Restores <code>Settings &gt; Appearance &gt; Language</code> menu after sign-in and late configuration updates</td>
+                <td>Auto-updates cleanly with no sign-out or restart required</td>
+              </tr>
+              <tr>
+                <td><strong>Antigravity Apps (Cloud Run Starter Tier)</strong></td>
+                <td>Dec 24, 2026 · 08:00:00 UTC</td>
+                <td>Zero-console deployment to <code>.cloud.run</code> from Web, Desktop <code>Remote</code>, or Mobile (up to 10 live Cloud Run apps without credit card on Pro/Ultra)</td>
+                <td>Pair Nano Banana WebP cutouts + Canvas + Web Audio for self-contained static apps</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const surfaceEl = document.getElementById('surface-select');
+      const hookEl = document.getElementById('hook-select');
+      const oauthEl = document.getElementById('oauth-select');
+      const budgetEl = document.getElementById('budget-select');
+
+      const presets = {
+        'local-healthy': { surface: 'local-depth-3', hook: 'key-y', oauth: 'same-origin-https', budget: 'within-budget' },
+        'guardrail-trip': { surface: 'local-depth-6', hook: 'key-enter', oauth: 'downgrade-http', budget: 'over-budget' },
+        'headless-remote': { surface: 'headless-stream', hook: 'key-y', oauth: 'cross-origin-https', budget: 'over-budget' },
+      };
+
+      function render() {
+        const surface = surfaceEl.value;
+        const hook = hookEl.value;
+        const oauth = oauthEl.value;
+        const budget = budgetEl.value;
+
+        const depthOk = surface !== 'local-depth-6';
+        const hookOk = hook === 'key-y';
+        const oauthOk = oauth !== 'downgrade-http';
+        const allPass = depthOk && hookOk && oauthOk;
+
+        document.getElementById('out-status').textContent = allPass ? 'ALLOWED' : 'BLOCKED BY 1.6.4';
+        document.getElementById('out-mcp').textContent = budget === 'over-budget' ? 'EVICT SKILLS FIRST' : 'ALL SCOPES FIT';
+        document.getElementById('out-visibility').textContent =
+          surface === 'headless-stream' ? 'HIDDEN UNTIL RESUME' : 'SYNCED TO SETTINGS';
+
+        const checks = [
+          {
+            label: 'Subagent Nesting Gate (Local Cap = 5)',
+            status:
+              surface === 'local-depth-6'
+                ? 'FAIL (Nesting-Depth Error at Depth 6)'
+                : surface === 'remote-depth-6'
+                  ? 'PASS (--remote-agent Uses Server Limits)'
+                  : surface === 'headless-stream'
+                    ? 'PASS (Headless Excluded From Remote Control Until Resumed)'
+                    : 'PASS (Depth 3 Within Local Limit)',
+            cls: depthOk ? 'gate-pass' : 'gate-fail',
+          },
+          {
+            label: '/plugin Hook Confirmation',
+            status: hookOk ? 'PASS (Confirmed With Explicit y/Y)' : 'WAIT (Enter / Ctrl+S Ignored to Prevent Mistake)',
+            cls: hookOk ? 'gate-pass' : 'gate-warn',
+          },
+          {
+            label: 'MCP OAuth Redirect & Custom Headers',
+            status:
+              oauth === 'same-origin-https'
+                ? 'PASS (Same-Origin Custom Headers Sent)'
+                : oauth === 'cross-origin-https'
+                  ? 'PASS (Cross-Origin Custom Headers Stripped)'
+                  : 'BLOCKED (HTTPS -> HTTP Downgrade Rejected)',
+            cls: oauthOk ? 'gate-pass' : 'gate-fail',
+          },
+          {
+            label: '20,000-Token Customization Budget',
+            status:
+              budget === 'over-budget'
+                ? 'TRIMMED (Skills/Workflows Evicted Before MCP Tools)'
+                : 'PASS (14,200 / 20,000 Tokens Used)',
+            cls: budget === 'over-budget' ? 'gate-warn' : 'gate-pass',
+          },
+        ];
+
+        document.getElementById('gate-checks').innerHTML = checks
+          .map((c) => `<div class="gate-item"><span>${c.label}</span><span class="${c.cls}">${c.status}</span></div>`)
+          .join('');
+
+        document.getElementById('out-trace').textContent = JSON.stringify(
+          {
+            cliVersion: '1.6.4',
+            appVersion: '2.43.1',
+            model: {
+              id: 'gemini-helium',
+              display_name: 'Gemini Helium',
+              effort: 'high',
+            },
+            settingsSync: {
+              terminalTitle: 'off (opt-in /config)',
+              showHeadlessSessions: surface === 'headless-stream' ? 'excluded_from_remote_until_resumed' : 'on',
+              remoteControlModelSyncedWithSettingsJson: true,
+            },
+            tokenBudgetCap: 20000,
+            evictionPriority: ['skill_summaries', 'workflow_summaries', 'subagent_summaries', 'mcp_tools_last'],
+            guardsPass: allPass,
+          },
+          null,
+          2
+        );
+      }
+
+      document.querySelectorAll('[data-preset]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-preset]').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          const p = presets[btn.getAttribute('data-preset')];
+          if (p) {
+            surfaceEl.value = p.surface;
+            hookEl.value = p.hook;
+            oauthEl.value = p.oauth;
+            budgetEl.value = p.budget;
+            render();
+          }
+        });
+      });
+
+      [surfaceEl, hookEl, oauthEl, budgetEl].forEach((el) => el.addEventListener('change', render));
+      render();
+    </script>
+  </body>
+</html>

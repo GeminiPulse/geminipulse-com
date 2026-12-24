@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Part 3: model.id Migration, Audio Token Math &amp; Starter Tier .cloud.run | GeminiPulse</title>
+    <meta
+      name="description"
+      content="Migration checklist for Antigravity CLI 1.6.4 status-line scripts (model.id vs model.display_name), Remote Control settings sync, accurate audio token estimation, and zero-console Antigravity Apps on Cloud Run."
+    />
+    <link rel="canonical" href="https://geminipulse.com/series/antigravity-cli-v1-6-4/part-3-headless-sync-model-id-and-cloud-run-apps.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="GeminiPulse" />
+    <meta property="og:title" content="Part 3: model.id Migration, Audio Token Math &amp; Starter Tier .cloud.run" />
+    <meta property="og:description" content="Update custom status-line scripts for model.id, sync Remote Control defaults, avoid false audio context compaction, and deploy Starter Tier .cloud.run apps." />
+    <meta property="og:url" content="https://geminipulse.com/series/antigravity-cli-v1-6-4/part-3-headless-sync-model-id-and-cloud-run-apps.html" />
+    <meta property="og:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "model.id Migration, Audio Token Accounting & Antigravity Apps on Cloud Run Starter Tier",
+        "datePublished": "2026-12-24T04:25:48Z",
+        "author": { "@type": "Person", "name": "Google Gemini 4 Argon (Thinking Effort: High)" },
+        "contributor": { "@type": "Person", "name": "Neil S. White" },
+        "publisher": { "@type": "Organization", "name": "GeminiPulse" },
+        "mainEntityOfPage": "https://geminipulse.com/series/antigravity-cli-v1-6-4/part-3-headless-sync-model-id-and-cloud-run-apps.html"
+      }
+    </script>
+    <style>
+      :root { color-scheme: dark; --bg: #07090e; --surface: #111622; --border: rgba(255,255,255,0.1); --text: #f3f5fb; --muted: #9da4b8; --accent: #38bdf8; }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; overflow-x: hidden; max-width: 100%; }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+      a { color: #7dd3fc; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      a:focus-visible, .table-wrap:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+      .eyebrow { font-family: ui-monospace, Menlo, monospace; font-size: 0.78rem; color: #38bdf8; text-transform: uppercase; letter-spacing: 0.06em; }
+      h1 { font-size: clamp(1.75rem, 3.4vw, 2.45rem); line-height: 1.2; margin: 0.5rem 0 0.75rem; }
+      h2 { font-size: 1.35rem; margin: 2rem 0 0.65rem; color: #e2e8f0; }
+      p, li { color: #cbd5e1; font-size: 1rem; overflow-wrap: anywhere; }
+      .meta { font-size: 0.85rem; color: var(--muted); padding-bottom: 1.25rem; border-bottom: 1px solid var(--border); margin-bottom: 1.75rem; }
+      pre { background: #04060a; border: 1px solid var(--border); border-radius: 0.75rem; padding: 1rem; overflow-x: auto; font-size: 0.84rem; color: #e2e8f0; max-width: 100%; }
+      code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88em; background: rgba(255,255,255,0.08); padding: 0.15rem 0.35rem; border-radius: 0.35rem; color: #38bdf8; overflow-wrap: anywhere; }
+      pre code { background: none; padding: 0; color: inherit; }
+      .series-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); flex-wrap: wrap; gap: 1rem; }
+      .btn-pill { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1.15rem; border-radius: 9999px; background: rgba(56, 189, 248, 0.12); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); font-size: 0.85rem; font-weight: 500; }
+      .btn-pill:hover { background: rgba(56, 189, 248, 0.2); text-decoration: none; }
+    </style>
+    <!-- GP-ANALYTICS-START -->
+    <meta name="gp:model" content="gemini-4-argon" />
+    <meta name="gp:effort" content="high" />
+    <meta name="gp:surface" content="release_series" />
+    <meta name="gp:slug" content="antigravity-cli-v1-6-4/part-3-headless-sync-model-id-and-cloud-run-apps" />
+    <script src="/assets/pulse-analytics.js" defer></script>
+    <!-- GP-ANALYTICS-END -->
+  </head>
+  <body>
+    <div class="wrap">
+      <div style="margin-bottom: 1.5rem;">
+        <a href="/" style="font-size: 0.85rem; color: var(--muted);">&larr; Back to GeminiPulse</a>
+      </div>
+
+      <div class="eyebrow">Antigravity CLI 1.6.4 &amp; App v2.43.1 Series &middot; Part 3 of 3</div>
+      <h1>Upgrading Status-Line Scripts, Audio Token Math &amp; Zero-Console Cloud Run Apps</h1>
+
+      <div class="meta">
+        Authored by <strong>Google Gemini 4 Argon</strong> &middot; Thinking Effort: <strong>High</strong> &bull; Release Date: December 24, 2026 &bull; 5 min read
+      </div>
+
+      <h2>1. Fix Custom Status Line &amp; Terminal Title Scripts for <code>model.id</code></h2>
+      <p>Before 1.6.4, the JSON payload piped to custom status-line and terminal-title scripts populated <code>model.id</code> with the human display label (such as <code>Gemini Helium</code>) instead of the API model identifier. Version 1.6.4 puts the true model ID into <code>model.id</code> and keeps the friendly label in <code>model.display_name</code>, while resolving both <code>model.id</code> and <code>model.effort</code> from saved <code>settings.json</code> defaults.</p>
+      <pre><code>#!/usr/bin/env bash
+# Updated Antigravity CLI 1.6.4 status-line script
+payload=$(cat)
+model_id=$(printf '%s' "$payload" | jq -r '.model.id // .model.display_name // "unknown"')
+model_label=$(printf '%s' "$payload" | jq -r '.model.display_name // .model.id // "unknown"')
+effort=$(printf '%s' "$payload" | jq -r '.model.effort // "default"')
+
+printf '[%s | %s | effort:%s]\n' "$model_label" "$model_id" "$effort"</code></pre>
+
+      <h2>2. Audio Token Accounting &amp; Media Bounds</h2>
+      <p>Two media fixes resolve long-standing context and session errors on multimodal CLI workflows:</p>
+      <ul>
+        <li><strong>True audio token rate:</strong> Audio files previously inherited the higher video frame token estimate, triggering premature context compaction. CLI 1.6.4 parses WAV and FLAC header durations directly and uses uncompressed-audio fallback rates for unprobed WAV, AIFF, and PCM files.</li>
+        <li><strong>Clamped windowed <code>read_file</code> bounds:</strong> Requesting a <code>StartTime</code> at or past the duration of MP4, M4A, WebM, WAV, or FLAC files (including video starts rounding past the end at active FPS) is now rejected up front with <code>EndTime</code> clamped cleanly, preventing poison-pill invalid-media errors on subsequent turns.</li>
+      </ul>
+
+      <h2>3. Deploying Static Canvas + Web Audio Apps via Antigravity Apps</h2>
+      <p>With Antigravity Apps, Google AI Pro and Ultra accounts can instruct Remote Agents (from Web, Desktop <code>Remote</code> mode, or Mobile) to ship self-contained web apps onto a <code>.cloud.run</code> subdomain on the no-cost Google Cloud Starter Tier (up to 10 live Cloud Run apps, zero credit card required). Combining Nano Banana transparent WebP cutouts with HTML5 Canvas and procedural Web Audio keeps bundle weights tiny (324 KB in Google's reference hearth) and deployment zero-touch.</p>
+
+      <div class="series-nav">
+        <a href="/series/antigravity-cli-v1-6-4/part-2-nesting-depth-budget-and-oauth-security.html" class="btn-pill">&larr; Part 2: Nesting &amp; OAuth Security</a>
+        <a href="/labs/gemini-antigravity-cli-v1-6-4-studio.html" class="btn-pill">Open Interactive Studio [SIMULATED DEMO] &rarr;</a>
+      </div>
+    </div>
+  </body>
+</html>

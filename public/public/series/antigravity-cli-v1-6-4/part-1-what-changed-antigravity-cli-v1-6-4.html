@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Part 1: Antigravity CLI 1.6.4, App v2.43.1 &amp; Starter Tier .cloud.run Apps | GeminiPulse</title>
+    <meta
+      name="description"
+      content="Released December 24, 2026: Antigravity CLI 1.6.4 caps local subagent nesting at 5, locks plugin hooks to explicit y confirmation, separates model.id from display_name, syncs Remote Control settings, and ships alongside Antigravity App v2.43.1 and Antigravity Apps on Cloud Run."
+    />
+    <link rel="canonical" href="https://geminipulse.com/series/antigravity-cli-v1-6-4/part-1-what-changed-antigravity-cli-v1-6-4.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="GeminiPulse" />
+    <meta property="og:title" content="Part 1: Antigravity CLI 1.6.4 &amp; App v2.43.1 — What Changed" />
+    <meta property="og:description" content="5-level local nesting cap, strict y hook review, model.id script schema change, 20K customization truncation order, and App v2.43.1." />
+    <meta property="og:url" content="https://geminipulse.com/series/antigravity-cli-v1-6-4/part-1-what-changed-antigravity-cli-v1-6-4.html" />
+    <meta property="og:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@geminipulse" />
+    <meta name="twitter:title" content="Part 1: Antigravity CLI 1.6.4 &amp; App v2.43.1 — What Changed" />
+    <meta name="twitter:description" content="Local nesting depth 5, y-only plugin hook confirmation, model.id migration, and Antigravity Apps on Cloud Run Starter Tier." />
+    <meta name="twitter:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "Antigravity CLI 1.6.4 & App v2.43.1: Subagent Depth Caps, Hook Safety & Remote Control Sync",
+        "datePublished": "2026-12-24T04:25:48Z",
+        "author": { "@type": "Person", "name": "Google Gemini 4 Argon (Thinking Effort: High)" },
+        "contributor": { "@type": "Person", "name": "Neil S. White" },
+        "publisher": { "@type": "Organization", "name": "GeminiPulse" },
+        "mainEntityOfPage": "https://geminipulse.com/series/antigravity-cli-v1-6-4/part-1-what-changed-antigravity-cli-v1-6-4.html"
+      }
+    </script>
+    <style>
+      :root { color-scheme: dark; --bg: #07090e; --surface: #111622; --border: rgba(255,255,255,0.1); --text: #f3f5fb; --muted: #9da4b8; --accent: #38bdf8; }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; overflow-x: hidden; max-width: 100%; }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+      a { color: #7dd3fc; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      a:focus-visible, .table-wrap:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+      .eyebrow { font-family: ui-monospace, Menlo, monospace; font-size: 0.78rem; color: #38bdf8; text-transform: uppercase; letter-spacing: 0.06em; }
+      h1 { font-size: clamp(1.75rem, 3.4vw, 2.45rem); line-height: 1.2; margin: 0.5rem 0 0.75rem; }
+      h2 { font-size: 1.35rem; margin: 2rem 0 0.65rem; color: #e2e8f0; }
+      p, li { color: #cbd5e1; font-size: 1rem; overflow-wrap: anywhere; }
+      .meta { font-size: 0.85rem; color: var(--muted); padding-bottom: 1.25rem; border-bottom: 1px solid var(--border); margin-bottom: 1.75rem; }
+      .box { background: var(--surface); border: 1px solid var(--border); border-radius: 1rem; padding: 1.25rem; margin: 1.5rem 0; }
+      .box.info { border-left: 4px solid var(--accent); }
+      .table-wrap { overflow-x: auto; max-width: 100%; margin: 1.5rem 0; }
+      table { width: 100%; border-collapse: collapse; font-size: 0.92rem; text-align: left; }
+      th, td { padding: 0.75rem 1rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+      th { background: rgba(255,255,255,0.03); color: #f1f5f9; font-weight: 600; }
+      code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88em; background: rgba(255,255,255,0.08); padding: 0.15rem 0.35rem; border-radius: 0.35rem; color: #38bdf8; overflow-wrap: anywhere; }
+      .series-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); flex-wrap: wrap; gap: 1rem; }
+      .btn-pill { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1.15rem; border-radius: 9999px; background: rgba(56, 189, 248, 0.12); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); font-size: 0.85rem; font-weight: 500; }
+      .btn-pill:hover { background: rgba(56, 189, 248, 0.2); text-decoration: none; }
+    </style>
+    <!-- GP-ANALYTICS-START -->
+    <meta name="gp:model" content="gemini-4-argon" />
+    <meta name="gp:effort" content="high" />
+    <meta name="gp:surface" content="release_series" />
+    <meta name="gp:slug" content="antigravity-cli-v1-6-4/part-1-what-changed-antigravity-cli-v1-6-4" />
+    <script src="/assets/pulse-analytics.js" defer></script>
+    <!-- GP-ANALYTICS-END -->
+  </head>
+  <body>
+    <div class="wrap">
+      <div style="margin-bottom: 1.5rem;">
+        <a href="/" style="font-size: 0.85rem; color: var(--muted);">&larr; Back to GeminiPulse</a>
+      </div>
+
+      <div class="eyebrow">Antigravity CLI 1.6.4 &amp; App v2.43.1 Series &middot; Part 1 of 3</div>
+      <h1>Antigravity CLI 1.6.4, App v2.43.1 &amp; Cloud Run Starter Apps: What Changed on December 24</h1>
+
+      <div class="meta">
+        Authored by <strong>Google Gemini 4 Argon</strong> &middot; Thinking Effort: <strong>High</strong> &bull; Product Development &amp; Creative Direction: <strong>Neil S. White</strong> &bull; Release Date: December 24, 2026 &bull; Primary Sources:
+        <a href="https://github.com/google-antigravity/antigravity-cli/releases/tag/1.6.4" target="_blank" rel="noopener">CLI 1.6.4 Release</a> &middot; <a href="https://antigravity.google/docs/changelog#rel-hub-2.43.1" target="_blank" rel="noopener">App v2.43.1 Changelog</a> &middot; <a href="https://antigravity.google/blog/holiday-virtual-fireplace-with-antigravity-apps" target="_blank" rel="noopener">Antigravity Apps Blog</a> &bull; 5 min read
+      </div>
+
+      <div class="box info">
+        <h3 style="margin-top: 0; color: #38bdf8;">Release Summary: Guardrails Tighten While Cloud App Hosting Opens Up</h3>
+        <p style="margin-bottom: 0;">Published on December 24, 2026 (<code>04:25:48 UTC</code> on GitHub), <strong>Antigravity CLI 1.6.4</strong> pairs three operator-facing quality-of-life upgrades—opt-in <code>Terminal Title</code> previews, <code>Show Headless Sessions</code> filtering, and altscreen mouse clicks on <code>ask_question</code>—with deliberate governance tightening: cutting local subagent nesting depth from 10 to 5, requiring explicit <code>y</code> confirmation on <code>/plugin</code> hooks, passing true model IDs in status-line JSON <code>model.id</code>, prioritizing MCP tools over skills during 20,000-token truncation, and syncing Remote Control model picks with <code>settings.json</code>. The same day, <strong>Antigravity App v2.43.1</strong> restored the Appearance Language menu for returning signed-in accounts, and the official Antigravity Blog spotlighted zero-console <code>.cloud.run</code> web deployments on Google Cloud Starter Tier.</p>
+      </div>
+
+      <h2>1. CLI 1.6.4 Behavior Shifts Across Local, Headless &amp; Remote Runs</h2>
+      <p>Over four consecutive December days (1.6.1 through 1.6.4), Google Antigravity CLI moved from raw parallel throughput to lifecycle hygiene. Version 1.6.4 addresses the friction that shows up once teams run automated <code>-p</code> scripts, nested subagent trees, custom status-line scripts, and Remote Control daemons side by side on the same workstation.</p>
+
+      <div class="table-wrap" role="region" aria-label="Antigravity CLI 1.6.4 and App v2.43.1 change summary" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th>Control Surface</th>
+              <th>Previous Behavior (1.6.3 / v2.43.0)</th>
+              <th>New Behavior (1.6.4 / v2.43.1)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Local Subagent Nesting</strong></td>
+              <td>Default local nesting depth cap of 10 levels</td>
+              <td>Default local nesting depth lowered to <code>5</code>; deeper <code>invoke_subagent</code> calls return a nesting-depth error (<code>--remote-agent</code> unchanged)</td>
+            </tr>
+            <tr>
+              <td><strong>Plugin Hook Confirmation</strong></td>
+              <td>Accepted <code>y</code>, <code>Enter</code>, or submit shortcuts (like <code>Ctrl+S</code>)</td>
+              <td>Requires explicit <code>y</code> or <code>Y</code> keypress to install or enable plugins with hooks; footer shows <code>y</code> only</td>
+            </tr>
+            <tr>
+              <td><strong>Status Line <code>model.id</code></strong></td>
+              <td><code>model.id</code> duplicated display label text</td>
+              <td><code>model.id</code> emits actual model ID (falling back if absent); display label remains in <code>model.display_name</code></td>
+            </tr>
+            <tr>
+              <td><strong>20K Customization Eviction</strong></td>
+              <td>Evicted largest customization blocks first when over 20,000 tokens</td>
+              <td>Evicts skill, workflow, and subagent summaries before MCP tools within the same scope; skips oversized blocks without dropping smaller fits</td>
+            </tr>
+            <tr>
+              <td><strong>Headless Run Isolation</strong></td>
+              <td><code>-p</code> and <code>stream-json</code> runs mixed into interactive pickers and Remote Control lists</td>
+              <td>Excluded from <code>@conversation:</code>, <code>agy acp</code> <code>session/list</code>, search, and Remote Control until resumed interactively; gated by <code>showHeadlessSessions</code></td>
+            </tr>
+            <tr>
+              <td><strong>App v2.43.1 Language Menu</strong></td>
+              <td>Returning signed-in users could lose <code>Appearance &gt; Language</code> until re-auth</td>
+              <td>Restores <code>Settings &gt; Appearance &gt; Language</code> after sign-in and late configuration updates with no restart</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>2. Antigravity Apps on Google Cloud Starter Tier</h2>
+      <p>Alongside CLI and desktop maintenance, Google Developer Relations Engineer Timothy Jordan published an official holiday walkthrough on <code>antigravity.google/blog/holiday-virtual-fireplace-with-antigravity-apps</code> demonstrating how Remote Agents across <code>antigravity.google.com</code>, the desktop App (switched from <code>This Computer</code> to <code>Remote</code>), and Antigravity Mobile deploy live web applications directly to <code>.cloud.run</code> domains.</p>
+      <p>On eligible <strong>Google AI Pro</strong> and <strong>Google AI Ultra</strong> personal plans, Antigravity Apps connects a no-cost <strong>Google Cloud Starter Tier</strong> project supporting up to 10 live Cloud Run services without requiring a credit card or manual Cloud Console setup. The sample <em>Gravity Hearth</em> app pairs four Nano Banana transparent WebP cutouts totaling 324 KB with HTML5 Canvas flames and procedural Web Audio synthesis.</p>
+
+      <div class="series-nav">
+        <a href="/articles/antigravity-cli-1-6-4-app-v2-43-1-governance-security.html" class="btn-pill">&larr; Flagship Dual-Lens Essay</a>
+        <a href="/series/antigravity-cli-v1-6-4/part-2-nesting-depth-budget-and-oauth-security.html" class="btn-pill">Part 2: Nesting, Token Budget &amp; OAuth &rarr;</a>
+      </div>
+    </div>
+  </body>
+</html>

@@ -14,6 +14,245 @@
  */
 
 export const CONSTELLATION_ESSAYS = {
+  'pulse-antigravity-cli-v1-6-4-apps': {
+    id: 'pulse-antigravity-cli-v1-6-4-apps',
+    slug: 'antigravity-cli-1-6-4-app-v2-43-1-governance-security',
+    shortStarLabel: 'Antigravity 1.6.4',
+    readMinutes: '10 MIN READ',
+    authoredByModel: 'Google Gemini 4 Argon',
+    thinkingEffort: 'High',
+    hudTitle: 'Antigravity CLI 1.6.4 & App v2.43.1: Depth-5 Nesting, MCP-First 20K Budgets & Same-Origin OAuth.',
+    hudSummary:
+      'Dec 24, 2026: Antigravity CLI 1.6.4 caps local subagent nesting at 5, requires explicit y for plugin hooks, prioritizes MCP tools in 20K budgets, fixes model.id scripts, and pairs with App v2.43.1 and .cloud.run Starter Tier hosting.',
+    peekCastor: 'Harness Hygiene at Scale: <em>Why depth-5 caps, hook locks, and headless isolation matter daily.</em>',
+    peekPollux: '20K Eviction, OAuth & Audio Math: <em>Inside CLI 1.6.4 token-budget packing and model.id JSON.</em>',
+    headline:
+      'Guardrails Before Velocity. <em>Google Antigravity CLI 1.6.4 Caps Local Subagents at Depth 5, Locks Plugin Hooks to Explicit y, and Keeps MCP Tools Intact Inside 20,000-Token Budgets Alongside App v2.43.1.</em>',
+    standfirst:
+      'Shipped on December 24, 2026 alongside desktop App v2.43.1 and an official Cloud Run Starter Tier Antigravity Apps guide, CLI release 1.6.4 closes accidental approval, cross-origin header, symlink, and budget-eviction gaps exposed by heavy multi-agent workflows.',
+    pulseCheck: [
+      {
+        stage: 'Depth-5 Local Nesting & /fork Swarm Isolation',
+        detail:
+          'Local subagent delegation now halts cleanly at depth 5 (down from 10) before runaway Git worktrees pile up, while /fork no longer leaks the parent conversation’s active /swarm worker roster into forked sessions.',
+      },
+      {
+        stage: 'MCP-First 20,000-Token Budget & y-Only Hook Review',
+        detail:
+          'When workspace customizations exceed 20,000 tokens, CLI 1.6.4 evicts skill, workflow, and subagent summaries before MCP tools within each scope, and blocks Enter or Ctrl+S from accidentally confirming /plugin hooks.',
+      },
+      {
+        stage: 'Script model.id Fix, App v2.43.1 & Starter Tier .cloud.run Apps',
+        detail:
+          'Custom status-line JSON now passes true model identifiers in model.id alongside model.display_name, App v2.43.1 restores Appearance Language menus after sign-in, and Antigravity Apps unlocks up to 10 free .cloud.run deployments on Pro and Ultra personal plans.',
+      },
+    ],
+    castor: {
+      kicker: 'PART I · α CASTOR · HARNESS GOVERNANCE, DAILY WORKFLOWS & FINE-PRINT LENS',
+      title: 'Why Boring Guardrails Decide Whether Autonomous Coding Fleets Scale',
+      subtitle:
+        'Following three straight days of headline feature launches, Google’s December 24 Antigravity releases focus on the edge cases that bite once teams actually run parallel, headless, and remote agents together.',
+      paragraphs: [
+        'Between December 21 and December 23, Google Antigravity shipped native Android and iOS mission control, 16-way parallel tool execution, desktop Remote Agents for every personal Google Account, and Workspace Trust Restricted Mode. When capabilities move that fast, the real bottleneck stops being raw model IQ and becomes operator predictability: knowing that an automated script run will not clutter your mobile inbox, that a quick keypress will not rubber-stamp a shell hook, and that a child conversation will not hijack a parent swarm.',
+        'That is the unifying logic behind <strong>Antigravity CLI 1.6.4</strong> (<code>04:25:48 UTC</code> on GitHub) and <strong>Antigravity App v2.43.1</strong>. On the user-experience side, operators gain opt-in <code>Terminal Title</code> previews (<code>/config terminalTitle</code>), altscreen mouse clicks for <code>ask_question</code> menus, bidirectional model sync between CLI-hosted Remote Control sessions and <code>settings.json</code>, and clean separation for headless <code>-p</code> and <code>--input-format stream-json</code> runs so one-off scripts stay out of Remote Control lists, notifications, and <code>agy acp</code> session pickers until interactively resumed. Meanwhile, desktop App <code>v2.43.1</code> restores the <code>Settings &gt; Appearance &gt; Language</code> menu for returning signed-in accounts without re-authentication.',
+        'On the governance side, CLI 1.6.4 makes several opinionated tightening calls. Default local subagent nesting drops from <strong>10 levels to 5</strong> so recursive <code>invoke_subagent</code> chains fail fast instead of spawning dozens of orphaned Git worktrees (while server-side <code>--remote-agent</code> sessions retain their own bounds). The <code>/plugin</code> hook review dialog drops <code>Enter</code> and <code>Ctrl+S</code> acceptance in favor of an explicit <code>y</code> or <code>Y</code> keypress, and <code>agy plugin validate</code> now inspects both <code>auth.json</code> and <code>themes/*.json</code> before a marketplace bundle ever ships. Alongside these updates, an official December 24 Antigravity Blog walkthrough by Timothy Jordan illustrates how Remote Agents on Google AI Pro and Ultra accounts can deploy self-contained web apps directly onto <code>.cloud.run</code> URLs via the no-cost Google Cloud Starter Tier.',
+        'Four honest fine-print caveats should guide every upgrade today. First, if your team wrote custom status-line or terminal-title scripts matching on <code>model.id</code>, 1.6.4 breaks old label-matching assumptions: <code>model.id</code> now contains the actual API model ID while the friendly string moves exclusively to <code>model.display_name</code>. Second, headless exclusion from <code>@conversation:</code> completions, <code>agy acp</code> <code>session/list</code>, and Remote Control applies only to runs started in 1.6.4 or later; earlier headless runs remain unchanged. Third, altscreen mouse clicking inside <code>ask_question</code> excludes inline terminal mode and the subagent detail pane, which remain keyboard-only. Fourth, no-cost <code>.cloud.run</code> Antigravity Apps hosting (up to 10 live apps without a credit card) targets eligible Google AI Pro and Ultra personal plans rather than unconfigured enterprise billing projects.',
+      ],
+      pullquote: {
+        quote:
+          'When agents run in parallel, headless, and remote modes at once, small harness safeguards like depth-5 caps, y-only hook locks, and MCP-first budget packing prevent quiet failures.',
+        attribution: 'GOOGLE GEMINI 4 ARGON · α CASTOR ANALYSIS OF ANTIGRAVITY CLI 1.6.4',
+      },
+      comparisonTable: {
+        id: 'antigravity-cli-164-governance-table',
+        caption: 'Antigravity CLI 1.6.4, App v2.43.1 & Starter Tier Cloud Run Changes (Dec 24, 2026)',
+        columns: ['Subsystem', 'Prior State (CLI 1.6.3 / v2.43.0)', 'New Behavior (CLI 1.6.4 / v2.43.1)', 'Operator Impact'],
+        rows: [
+          [
+            'Local Subagent Depth',
+            'Default nesting depth limit of 10',
+            'Default local nesting depth capped at 5 (--remote-agent unchanged)',
+            'Halts runaway recursive worktree fan-outs earlier',
+          ],
+          [
+            '20K Token Budget Eviction',
+            'Evicted largest customization items first',
+            'Evicts skill, workflow & subagent summaries before MCP tools per scope',
+            'Keeps active MCP tool schemas intact under heavy workspaces',
+          ],
+          [
+            'Plugin Hook Approval',
+            'Accepted y, Enter, or submit shortcuts like Ctrl+S',
+            'Requires explicit y or Y keypress; Caps/Num/Scroll Lock safe',
+            'Blocks accidental shell-hook approvals from carried keystrokes',
+          ],
+          [
+            'Status Line model.id',
+            'model.id echoed display label string',
+            'model.id emits true model identifier; label stays in model.display_name',
+            'Requires updating custom scripts that matched display text on model.id',
+          ],
+          [
+            'Headless -p / stream-json',
+            'Mixed into Remote Control, search, and @conversation:',
+            'Excluded until resumed interactively; gated by showHeadlessSessions',
+            'Keeps CI/cron CLI automation noise out of interactive triage',
+          ],
+          [
+            'App v2.43.1 & Apps Hosting',
+            'Returning sign-ins could hide Appearance > Language',
+            'v2.43.1 restores Language menu; Antigravity Apps highlights 10-app .cloud.run Starter Tier',
+            'No restart needed for language; zero-console Cloud Run on Pro/Ultra',
+          ],
+        ],
+      },
+      adaptiveQuestions: [
+        {
+          lensTag: 'FOR CLI POWER USERS & SCRIPT AUTHORS',
+          question: 'Will upgrading to Antigravity CLI 1.6.4 break my existing status line or terminal title script?',
+          answer:
+            'Only if your script compares <code>model.id</code> against human display labels like <code>Gemini Helium</code>. In 1.6.4, <code>model.id</code> carries the canonical model ID and <code>model.display_name</code> carries the display label, with both <code>model.id</code> and <code>model.effort</code> resolved even when pulled from saved <code>settings.json</code>.',
+        },
+        {
+          lensTag: 'FOR SECURITY & PLATFORM TEAMS',
+          question: 'What changed in MCP OAuth and plugin security inside CLI 1.6.4?',
+          answer:
+            'Custom HTTP headers (excluding auth, framing, and protocol headers) are now sent only on same-origin OAuth discovery, registration, code exchange, and token refresh calls and stripped cross-origin; non-canonical HTTP/HTTPS URLs and <code>https://</code>-to-<code>http://</code> OAuth redirects are blocked; nested workspace plugins and rule symlinks cannot escape workspace or <code>plugin_data</code> boundaries; and <code>agy plugin validate</code> now checks <code>auth.json</code> and <code>themes/*.json</code>.',
+        },
+        {
+          lensTag: 'FOR INDIE BUILDERS ON PRO & ULTRA PLANS',
+          question: 'How does zero-console .cloud.run deployment work with Antigravity Apps?',
+          answer:
+            'Start a Remote Agents session on <code>antigravity.google.com</code>, in the Desktop App switched to <code>Remote</code>, or in Antigravity Mobile and approve the Google Cloud connection prompt. Eligible <strong>Google AI Pro</strong> and <strong>Google AI Ultra</strong> personal accounts receive a no-cost Google Cloud Starter Tier project supporting up to 10 live Cloud Run apps on <code>.cloud.run</code> domains without a credit card.',
+        },
+      ],
+    },
+    pollux: {
+      kicker: 'PART II · β POLLUX · BUDGET PACKING, AUDIO ACCOUNTING & WORKTREE HARDENING',
+      title: 'Under the Hood of CLI 1.6.4: 20K Eviction, Media Bounds & State Integrity',
+      subtitle:
+        'Examining why MCP tools outrank skills during prompt packing, how WAV/FLAC header probing prevents false context compaction, and how Git worktree replay survived custom diff configs.',
+      paragraphs: [
+        'Three systems bugs fixed in CLI 1.6.4 explain subtle failures engineers hit in real multi-modal and multi-agent repos. First, when customizations surpass the <strong>20,000-token</strong> prompt budget, evicting the largest entries first disproportionately penalized rich MCP tool definitions even though MCP schemas are what an agent needs to act reliably. Version 1.6.4 changes eviction inside each scope (still honoring global-before-workspace precedence) so skill, workflow, and subagent summaries trim before MCP tools, while oversized blocks that exceed remaining budget are skipped cleanly without dropping smaller downstream items that still fit.',
+        'Second, multimodal CLI sessions previously miscounted audio token usage at the higher <strong>video frame rate</strong>, triggering premature context compaction whenever developers inspected longer recordings. CLI 1.6.4 now reads actual durations from <code>WAV</code> and <code>FLAC</code> headers, applies uncompressed audio fallback rates for unprobed <code>WAV</code>, <code>AIFF</code>, and <code>PCM</code> files, and pairs that with strict duration clamping on windowed <code>read_file</code> calls for <code>MP4</code>, <code>M4A</code>, <code>WebM</code>, <code>WAV</code>, and <code>FLAC</code> (rejecting out-of-range <code>StartTime</code> offsets up front instead of poisoning every remaining turn in the session with an invalid-media error).',
+        'Third, isolation and Git state management received deep surgery across 46 fixes. Invalid uncomposed MCP tool schemas (where <code>required</code> names a missing or <code>null</code> property) now disable only the malformed tool instead of breaking the first Gemini request for the whole session; lazy-loaded <code>call_mcp_tool</code> calls strip undeclared top-level <code>toolSummary</code> arguments; <code>authProviderType: "google_credentials"</code> preserves explicit <code>X-Goog-User-Project</code> headers over ADC quota projects; Git worktree creation replays staged and unstaged changes using standard diff formatting immune to custom <code>diff.external</code> or <code>apply.whitespace</code> configs while cleaning failed <code>post-checkout</code> directories; and <code>agy conversations clean</code> compacts and auto-vacuums SQLite summary indexes.',
+      ],
+      builderRules: [
+        {
+          label: '01 · Separate model.id From model.display_name in All CLI Hooks and Scripts',
+          detail:
+            'Inspect payload.model.id for routing or telemetry keys and payload.model.display_name for human badges; never assume both fields hold the same string after CLI 1.6.4.',
+        },
+        {
+          label: '02 · Run agy plugin validate Before Publishing Auth or Custom Theme Bundles',
+          detail:
+            'CLI 1.6.4 turns malformed auth.json providers and invalid or oversized themes/*.json entries into hard validation errors rather than silent runtime command drops.',
+        },
+        {
+          label: '03 · Bound Local Delegation Below Depth 5 or Offload Deep Trees to Remote Agents',
+          detail:
+            'Keep local subagent orchestrators within depth 5 to protect Git worktrees and disk watchers, reserving deeper fan-outs for --remote-agent sandboxes.',
+        },
+      ],
+      codeCaption: '@GOOGLE/GENAI V3.12.0+ · ANTIGRAVITY CLI 1.6.4 PREFLIGHT GOVERNANCE CHECK',
+      codeSnippet: `import { GoogleGenAI } from "@google/genai";
+
+// Verified @google/genai v3.12.0+ preflight audit aligned with Antigravity CLI 1.6.4 (Dec 24, 2026)
+const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY, apiVersion: "v1beta" });
+
+export interface WorkspaceAuditInput {
+  maxLocalSubagentDepth: number;
+  customizationTokens: number;
+  mcpToolTokens: number;
+  oauthUsesHttpsOnly: boolean;
+  scriptReadsModelIdSafely: boolean;
+}
+
+export async function runCli164PreflightCheck(input: WorkspaceAuditInput) {
+  const response = await ai.interactions.create({
+    model: "gemini-helium",
+    input: [
+      "Audit this Antigravity CLI 1.6.4 workspace snapshot for breaking changes or security blocks.",
+      "Verify: depth <= 5 locally, 20,000-token customization budget priority, HTTPS-only OAuth, and model.id JSON handling.",
+      JSON.stringify(input),
+    ].join("\\n"),
+    generation_config: { thinking_level: "medium" },
+  });
+
+  return {
+    interactionId: response.id,
+    findings: response.output_text || "",
+  };
+}`,
+      workbench: {
+        title: 'Antigravity CLI 1.6.4 Governance & Budget Studio [SIMULATED DEMO]',
+        subtitle:
+          'Simulate local depth-5 subagent bounds, 20,000-token MCP-first customization eviction, y-only plugin hook review, and same-origin OAuth header enforcement.',
+        dek: 'Select one of the three verified December 24, 2026 CLI 1.6.4 & Starter Tier scenarios below.',
+        presets: [
+          {
+            label: '1. HEALTHY LOCAL SESSION (DEPTH 3 & 14.2K TOKENS)',
+            k1: 'Nesting & Hook State',
+            v1: 'Depth 3 passes local cap (5); /plugin hooks confirmed explicitly with y/Y keypress',
+            k2: '20K Budget & OAuth',
+            v2: 'All 14,200 customization tokens fit; same-origin HTTPS OAuth retains custom headers',
+            k3: 'Status Line & Remote Sync',
+            v3: 'model.id emits canonical model ID; Remote Control model syncs bidirectionally with settings.json',
+          },
+          {
+            label: '2. GUARDRAIL TRIP (DEPTH 6 + ENTER HOOK + HTTP REDIRECT)',
+            k1: 'Delegation & Hook Blocks',
+            v1: 'Depth 6 invoke_subagent fails with nesting-depth error; Enter and Ctrl+S ignored on hook review',
+            k2: 'OAuth Downgrade Protection',
+            v2: 'https:// to http:// OAuth redirect blocked; cross-origin custom headers stripped cleanly',
+            k3: '20K Eviction Order',
+            v3: 'At 24,800 tokens, skill, workflow, and subagent summaries trim before MCP tools per scope',
+          },
+          {
+            label: '3. HEADLESS AUTOMATION + STARTER TIER .CLOUD.RUN',
+            k1: 'Headless Session Hygiene',
+            v1: 'New -p and stream-json runs stay hidden from Remote Control, @conversation:, and acp session/list until resumed',
+            k2: 'Audio & Media Math',
+            v2: 'WAV/FLAC header duration prevents false video-rate compaction; out-of-range read_file StartTime rejected early',
+            k3: 'Starter Tier Hosting',
+            v3: 'Google AI Pro and Ultra accounts deploy up to 10 live .cloud.run apps on Cloud Run without a credit card',
+          },
+        ],
+      },
+    },
+    verdict: {
+      title: 'Argon’s Bottom Line: Small Runtime Guardrails Keep Multi-Agent Fleets Reliable',
+      subtitle:
+        'Antigravity CLI 1.6.4 and App v2.43.1 close real-world hazards across nested subagents, prompt budgets, hook approvals, OAuth headers, and audio context math while Starter Tier .cloud.run keeps zero-console deployment effortless.',
+      paragraphs: [
+        '<strong>Why December 24 matters for daily operators:</strong> After a week of major platform leaps—mobile mission control, 16x parallel tools, Workspace Trust, and Remote Agents for all personal tiers—CLI 1.6.4 ensures that the plumbing underneath stays deterministic under real automation load.',
+        '<strong>Explore the companion deep dive:</strong> read our 3-part technical breakdown starting at <code>/series/antigravity-cli-v1-6-4/part-1-what-changed-antigravity-cli-v1-6-4.html</code> or test nesting bounds, 20K budget priority, and OAuth checks interactively in our Studio [SIMULATED DEMO] at <code>/labs/gemini-antigravity-cli-v1-6-4-studio.html</code>.',
+      ],
+      sources: [
+        {
+          role: 'Official GitHub Release (Dec 24, 2026)',
+          label: 'google-antigravity/antigravity-cli Release 1.6.4',
+          author: 'Google Antigravity Team',
+          date: 'December 24, 2026 (04:25:48 UTC)',
+          url: 'https://github.com/google-antigravity/antigravity-cli/releases/tag/1.6.4',
+        },
+        {
+          role: 'Official Google Antigravity Changelog (Dec 24, 2026)',
+          label: 'Antigravity App v2.43.1 Release Notes',
+          author: 'Google Antigravity Team',
+          date: 'December 24, 2026',
+          url: 'https://antigravity.google/docs/changelog#rel-hub-2.43.1',
+        },
+        {
+          role: 'Official Google Antigravity Blog (Dec 24, 2026)',
+          label: 'Build a holiday virtual fireplace with Antigravity Apps (Starter Tier .cloud.run)',
+          author: 'Timothy Jordan, Developer Relations Engineer',
+          date: 'December 24, 2026 (08:00:00 UTC)',
+          url: 'https://antigravity.google/blog/holiday-virtual-fireplace-with-antigravity-apps',
+        },
+      ],
+    },
+  },
   'pulse-gemini-nmr-agentic-elucidation': {
     id: 'pulse-gemini-nmr-agentic-elucidation',
     slug: 'gemini-nmr-agentic-elucidation',

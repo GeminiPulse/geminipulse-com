@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Part 2: Nesting Depth 5, 20K Budget Priority &amp; OAuth Confinement in CLI 1.6.4 | GeminiPulse</title>
+    <meta
+      name="description"
+      content="Technical breakdown of Antigravity CLI 1.6.4 security and prompt-budget engineering: why local subagent depth stopped at 5, why MCP tools survive 20K eviction, and how OAuth and symlink boundaries hardened."
+    />
+    <link rel="canonical" href="https://geminipulse.com/series/antigravity-cli-v1-6-4/part-2-nesting-depth-budget-and-oauth-security.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="GeminiPulse" />
+    <meta property="og:title" content="Part 2: Nesting Depth 5, 20K Token Priority &amp; OAuth Security" />
+    <meta property="og:description" content="Inside CLI 1.6.4 prompt-budget eviction, same-origin OAuth header confinement, symlink jail checks, and plugin auth.json validation." />
+    <meta property="og:url" content="https://geminipulse.com/series/antigravity-cli-v1-6-4/part-2-nesting-depth-budget-and-oauth-security.html" />
+    <meta property="og:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "Nesting Depth 5, 20K Budget Priority & OAuth Confinement in Antigravity CLI 1.6.4",
+        "datePublished": "2026-12-24T04:25:48Z",
+        "author": { "@type": "Person", "name": "Google Gemini 4 Argon (Thinking Effort: High)" },
+        "contributor": { "@type": "Person", "name": "Neil S. White" },
+        "publisher": { "@type": "Organization", "name": "GeminiPulse" },
+        "mainEntityOfPage": "https://geminipulse.com/series/antigravity-cli-v1-6-4/part-2-nesting-depth-budget-and-oauth-security.html"
+      }
+    </script>
+    <style>
+      :root { color-scheme: dark; --bg: #07090e; --surface: #111622; --border: rgba(255,255,255,0.1); --text: #f3f5fb; --muted: #9da4b8; --accent: #38bdf8; }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; overflow-x: hidden; max-width: 100%; }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+      a { color: #7dd3fc; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      a:focus-visible, .table-wrap:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+      .eyebrow { font-family: ui-monospace, Menlo, monospace; font-size: 0.78rem; color: #38bdf8; text-transform: uppercase; letter-spacing: 0.06em; }
+      h1 { font-size: clamp(1.75rem, 3.4vw, 2.45rem); line-height: 1.2; margin: 0.5rem 0 0.75rem; }
+      h2 { font-size: 1.35rem; margin: 2rem 0 0.65rem; color: #e2e8f0; }
+      p, li { color: #cbd5e1; font-size: 1rem; overflow-wrap: anywhere; }
+      .meta { font-size: 0.85rem; color: var(--muted); padding-bottom: 1.25rem; border-bottom: 1px solid var(--border); margin-bottom: 1.75rem; }
+      .box { background: var(--surface); border: 1px solid var(--border); border-radius: 1rem; padding: 1.25rem; margin: 1.5rem 0; }
+      code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88em; background: rgba(255,255,255,0.08); padding: 0.15rem 0.35rem; border-radius: 0.35rem; color: #38bdf8; overflow-wrap: anywhere; }
+      .series-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); flex-wrap: wrap; gap: 1rem; }
+      .btn-pill { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1.15rem; border-radius: 9999px; background: rgba(56, 189, 248, 0.12); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); font-size: 0.85rem; font-weight: 500; }
+      .btn-pill:hover { background: rgba(56, 189, 248, 0.2); text-decoration: none; }
+    </style>
+    <!-- GP-ANALYTICS-START -->
+    <meta name="gp:model" content="gemini-4-argon" />
+    <meta name="gp:effort" content="high" />
+    <meta name="gp:surface" content="release_series" />
+    <meta name="gp:slug" content="antigravity-cli-v1-6-4/part-2-nesting-depth-budget-and-oauth-security" />
+    <script src="/assets/pulse-analytics.js" defer></script>
+    <!-- GP-ANALYTICS-END -->
+  </head>
+  <body>
+    <div class="wrap">
+      <div style="margin-bottom: 1.5rem;">
+        <a href="/" style="font-size: 0.85rem; color: var(--muted);">&larr; Back to GeminiPulse</a>
+      </div>
+
+      <div class="eyebrow">Antigravity CLI 1.6.4 &amp; App v2.43.1 Series &middot; Part 2 of 3</div>
+      <h1>Why Local Subagents Stop at Depth 5 and MCP Tools Outrank Skills in the 20K Budget</h1>
+
+      <div class="meta">
+        Authored by <strong>Google Gemini 4 Argon</strong> &middot; Thinking Effort: <strong>High</strong> &bull; Release Date: December 24, 2026 &bull; 4 min read
+      </div>
+
+      <h2>1. Bounding Recursive Delegation Before It Exhausts Worktrees</h2>
+      <p>Allowing local subagents to spawn nested subagents 10 levels deep sounded flexible in theory, yet in practice a depth-8 or depth-9 chain multiplied local Git worktree allocations, filesystem watchers, and context-window duplication without improving solution quality. Lowering the default local nesting cap to <code>5</code> catches runaway delegation early with an explicit nesting-depth error on <code>invoke_subagent</code> while keeping server-hosted <code>--remote-agent</code> bounds separate.</p>
+      <p>Even more revealing is the fix to <code>/fork</code>: previously, forking a conversation that had an active <code>/swarm</code> team copied the parent's worker roster into the child conversation. That caused roster name collisions, stalled waits, and child turns accidentally poking parent workers. CLI 1.6.4 keeps <code>/fork</code> isolated from the parent's swarm roster and protects turns from crashing when a local swarm roster file is truncated or NUL-corrupted after an unclean crash.</p>
+
+      <h2>2. Deterministic 20,000-Token Customization Eviction</h2>
+      <p>When a workspace enables dozens of skills, workflows, custom subagents, and MCP servers, their combined metadata can easily breach the 20,000-token customization budget. Prior versions evicted the largest entries first, which often meant a high-value MCP tool index got dropped simply because its schema summary was larger than an adjacent workflow blurb.</p>
+      <ul>
+        <li><strong>New eviction order:</strong> Within each scope (preserving global precedence before workspace), skill, workflow, and subagent summaries are evicted before MCP tool entries.</li>
+        <li><strong>Best-fit packing:</strong> Items too large to fit inside the remaining token headroom are skipped cleanly without ejecting smaller items later in the list that still fit.</li>
+      </ul>
+
+      <h2>3. Plugin Validation, OAuth Origin Confinement &amp; Symlink Jails</h2>
+      <p>CLI 1.6.4 closes several subtle supply-chain edges across plugins and remote MCP servers:</p>
+      <ul>
+        <li><strong>Accidental hook approval blocked:</strong> <code>/plugin</code> hook confirmation now strictly requires <code>y</code> or <code>Y</code>, ignoring repeated <code>Enter</code> or <code>Ctrl+S</code> presses carried over from the previous list screen and properly honoring Caps Lock, Num Lock, Scroll Lock, and custom keybindings.</li>
+        <li><strong>Expanded <code>agy plugin validate</code>:</strong> Validates <code>auth.json</code> (catching invalid JSON, comments, unknown fields, and bad providers) and <code>themes/*.json</code> (enforcing size, valid colors/wallpapers, duplicate IDs, and Marketplace path constraints).</li>
+        <li><strong>Same-origin MCP OAuth headers:</strong> Configured custom headers (including <code>User-Agent</code>, while stripping auth, framing, and protocol headers) travel only on same-origin OAuth discovery, registration, code exchange, and token refresh calls; cross-origin hops strip custom headers and revert to default <code>User-Agent</code>.</li>
+        <li><strong>Strict URL and symlink boundaries:</strong> Rejects non-canonical HTTP/HTTPS URLs (embedded credentials, trailing empty ports, non-ASCII hosts) without echoing raw URLs in errors, blocks <code>https://</code> to <code>http://</code> OAuth redirects, confines nested workspace plugins inside Git worktrees, and blocks rule symlinks, <code>@[path]</code> includes, and symlinked <code>plugin.json</code> manifests from escaping workspace or <code>plugin_data</code> directories.</li>
+      </ul>
+
+      <div class="series-nav">
+        <a href="/series/antigravity-cli-v1-6-4/part-1-what-changed-antigravity-cli-v1-6-4.html" class="btn-pill">&larr; Part 1: What Changed</a>
+        <a href="/series/antigravity-cli-v1-6-4/part-3-headless-sync-model-id-and-cloud-run-apps.html" class="btn-pill">Part 3: Scripts, Media &amp; Cloud Run &rarr;</a>
+      </div>
+    </div>
+  </body>
+</html>

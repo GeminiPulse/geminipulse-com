@@ -24,6 +24,40 @@ export const PULSE_INTELLIGENCE_FEED = [
     labLabel: 'Neon Studio [DEMO] →',
   },
   {
+    id: 'pulse-antigravity-cli-v1-6-4-apps',
+    title: 'Google Ships Antigravity CLI 1.6.4 & App v2.43.1: Depth-5 Local Nesting, y-Only Hook Locks, MCP-Priority 20K Budgets & Same-Origin OAuth',
+    tldr: 'Released December 24, 2026 across GitHub (google-antigravity/antigravity-cli 1.6.4 at 04:25 UTC) and Antigravity Changelog (v2.43.1): caps local subagent nesting at 5, locks /plugin hook confirmation strictly to explicit y/Y keypresses, switches status-line model.id to actual model IDs, prioritizes MCP tools over skill/workflow summaries in 20,000-token truncation, isolates unresumed headless (-p/stream-json) runs, enforces same-origin MCP OAuth headers and symlink confinement, and restores Appearance > Language in App v2.43.1.',
+    summary:
+      'Published December 24, 2026 on GitHub (google-antigravity/antigravity-cli release 1.6.4, 04:25:48 UTC) alongside Antigravity App v2.43.1 (antigravity.google/docs/changelog#rel-hub-2.43.1): tightens local agent governance, budget packing, and remote/CLI synchronization across 15 enhancements and 46 fixes. Lowers default local subagent nesting depth from 10 to 5 (--remote-agent keeps server limits), requires explicit y or Y on /plugin hook review instead of accepting Enter or Ctrl+S, updates status-line and terminal-title JSON so model.id reports the real model identifier while model.display_name retains the label, and adds opt-in Terminal Title (/config terminalTitle) plus Show Headless Sessions (showHeadlessSessions) while excluding unresumed -p and stream-json runs from @conversation:, agy acp session/list, search, and Remote Control until resumed interactively. When workspace customizations exceed 20,000 tokens, CLI 1.6.4 now evicts skill, workflow, and subagent summaries before MCP tools within each scope; syncs CLI-hosted Remote Control model choices with settings.json; expands agy plugin validate to auth.json and themes/*.json; strips custom MCP OAuth headers cross-origin and blocks https-to-http redirects; confines nested rule/plugin symlinks; prevents /fork from copying active /swarm rosters; and fixes audio token estimation (WAV/FLAC headers instead of video frame rates), read_file media end-bounds, Kitty flowchart caps, tmux alternate-screen detection, and Windows registry cleanup, while App v2.43.1 restores Settings > Appearance > Language for returning signed-in accounts.',
+    category: 'Gemini Developer CLIs & SDKs',
+    tag: 'Antigravity CLI 1.6.4 & App v2.43.1',
+    modelBadge: 'Antigravity CLI 1.6.4',
+    impactScore: '9.6 / 10',
+    date: '2026-12-24T04:25:48Z',
+    sourceLabel: 'GitHub Official Release: google-antigravity/antigravity-cli 1.6.4 & Antigravity v2.43.1 (Dec 24, 2026)',
+    sourceUrl: 'https://github.com/google-antigravity/antigravity-cli/releases/tag/1.6.4',
+    groundedBy: 'Official GitHub Release 1.6.4 (2026-12-24T04:25:48Z) & Antigravity Changelog v2.43.1',
+    seriesUrl: '/series/antigravity-cli-v1-6-4/part-1-what-changed-antigravity-cli-v1-6-4.html',
+    seriesLabel: '3-Part Series →',
+    labUrl: '/labs/gemini-antigravity-cli-v1-6-4-studio.html',
+    labLabel: 'CLI 1.6.4 Studio [DEMO] →',
+  },
+  {
+    id: 'pulse-antigravity-apps-holiday-cloud-run',
+    title: 'Google Demonstrates Zero-Console .cloud.run Web App Hosting With Antigravity Apps & Google Cloud Starter Tier',
+    tldr: 'Published December 24, 2026 (08:00 UTC) on the Official Google Antigravity Blog: shows how Google AI Pro and Ultra personal plans deploy self-contained interactive web apps (such as Gravity Hearth on gravity-hearth.cloud.run) directly from Remote Agents across Web, Desktop Remote mode, and Mobile using Google Cloud Starter Tier—supporting up to 10 live Cloud Run apps with .cloud.run domains and no credit card required.',
+    summary:
+      'Published December 24, 2026 (08:00:00 UTC) on antigravity.google/blog/holiday-virtual-fireplace-with-antigravity-apps by Developer Relations Engineer Timothy Jordan: highlights Antigravity Apps deployment from Remote Agents across antigravity.google.com, Antigravity App (switching This Computer to Remote), and Antigravity Mobile with zero manual plugin configuration or Cloud Console setup. Eligible Google AI Pro and Google AI Ultra personal accounts connect to a no-cost Google Cloud Starter Tier project offering up to 10 live apps on Cloud Run with .cloud.run domains and no credit card required (alongside standard billed Google Cloud projects). The reference Gravity Hearth implementation pairs four Nano Banana transparent WebP cutouts totaling 324 KB with a full-bleed HTML5 Canvas particle engine and procedural Web Audio API fireplace crackle (zero MP3 downloads), launched via five customizable antigravity://open deep-link starter themes.',
+    category: 'Google Antigravity & Workspace AI',
+    tag: 'Antigravity Apps + Cloud Run',
+    modelBadge: 'Antigravity Apps',
+    impactScore: '9.3 / 10',
+    date: '2026-12-24T08:00:00Z',
+    sourceLabel: 'Official Google Antigravity Blog: Build a holiday virtual fireplace with Antigravity Apps (Dec 24, 2026)',
+    sourceUrl: 'https://antigravity.google/blog/holiday-virtual-fireplace-with-antigravity-apps',
+    groundedBy: 'Official Google Antigravity Blog & /docs/apps (2026-12-24T08:00:00Z)',
+  },
+  {
     id: 'pulse-gemini-nmr-agentic-elucidation',
     title: 'Google Research Unveils Chemically Grounded Agentic NMR Structure Elucidation: 95% Top-1 & 100% Top-3 via Gemini 4 Argon + Antigravity /teamwork',
     tldr: 'Published December 23, 2026 (15:21 UTC) on Google Research Blog alongside arXiv:2612.28288: combines 25 hard RDKit chemistry gates, MMFF94s + NMRNet 3D forward simulation (0.101–0.168 ppm 1H MAE), Hungarian peak alignment, MCS diagonal parity auditing, and Antigravity /teamwork (Gemini 4 Argon) to reach 95.0% (19/20) Top-1 and 100.0% (20/20) Top-3 exact match (0.98 Mean Morgan Tanimoto) on blind 1D NMR spectra without database lookup—outperforming standalone Gemini 4 Neon (80.0%), Claude Opus 5.5 Max (75.0%), Gemini 4 Carbon (75.0%), and GPT-6-Astra Max (55.0%) while proving in a 2x2 ablation that unverified multi-agent teams drop from 50.0% to 35.0%.',
@@ -5679,6 +5713,70 @@ export const GEMINI_MODEL_MATRIX = [
 
 export const STUDIO_LAB_BLUEPRINTS = [
   {
+    id: 'lab-gemini-antigravity-cli-v1-6-4-studio',
+    title: 'Antigravity CLI 1.6.4 Governance, Token-Budget & Sync Studio [SIMULATED DEMO]',
+    badge: 'Dec 24, 2026',
+    model: 'gemini-helium',
+    href: '/labs/gemini-antigravity-cli-v1-6-4-studio.html',
+    description:
+      'Interactive workbench modeling Google Antigravity CLI 1.6.4 & App v2.43.1 (Dec 24, 2026): simulate depth-5 local subagent nesting bounds, 20,000-token MCP-priority customization truncation, strict y-only /plugin hook confirmation, same-origin OAuth header confinement, and model.id status-line JSON.',
+    prompt:
+      'Audit an Antigravity CLI 1.6.4 local workspace for depth-5 subagent nesting compliance, 20,000-token MCP tool preservation, same-origin OAuth rules, and status-line model.id migration.',
+    tsCode: `import { GoogleGenAI } from "@google/genai";
+
+// Verified @google/genai v3.12.0+ preflight audit aligned with Antigravity CLI 1.6.4 (Dec 24, 2026)
+const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY, apiVersion: "v1beta" });
+
+export interface CliGovernanceSnapshot {
+  localNestingDepth: number;
+  customizationTokens: number;
+  oauthTargetUrl: string;
+  usesModelIdField: boolean;
+}
+
+export async function auditCli164Governance(snapshot: CliGovernanceSnapshot) {
+  const interaction = await ai.interactions.create({
+    model: "gemini-helium",
+    input: [
+      "Audit an Antigravity CLI 1.6.4 configuration against Dec 24 guardrails.",
+      "Rules: local depth <= 5, MCP tools kept ahead of skills in 20K budget, HTTPS-only OAuth, model.id holds model identifier.",
+      JSON.stringify(snapshot),
+    ].join("\\n"),
+    generation_config: { thinking_level: "medium" },
+  });
+
+  return {
+    interactionId: interaction.id,
+    auditNotes: interaction.output_text || "",
+  };
+}`,
+    pyCode: `from google import genai
+from google.genai import types
+
+# Verified google-genai v3.12.0+ governance audit for Antigravity CLI 1.6.4 (Dec 24, 2026)
+client = genai.Client()
+
+def audit_cli_164_policy(summary: str) -> str:
+    response = client.models.generate_content(
+        model="gemini-helium",
+        contents=(
+            "Check this Antigravity CLI 1.6.4 workspace against depth-5 nesting, "
+            "20K MCP-priority eviction, y-only hook approval, and same-origin OAuth:\\n\\n"
+            f"{summary}"
+        ),
+        config=types.GenerateContentConfig(
+            thinking_config=types.ThinkingConfig(thinking_level="medium"),
+        ),
+    )
+    return response.text or ""`,
+    simulatedSteps: [
+      '1. Nesting & Fork Isolation: Enforce default depth 5 on local invoke_subagent calls and isolate /fork from active /swarm rosters.',
+      '2. 20K Customization Budget: Evict skill, workflow, and subagent summaries before MCP tools within each scope.',
+      '3. Plugin & OAuth Gate: Require explicit y/Y on hook prompts, validate auth.json + themes/*.json, and strip custom headers cross-origin.',
+      '4. Script & Remote Sync: Emit model.id + model.display_name in status-line JSON and sync CLI Remote Control picks with settings.json.',
+    ],
+  },
+  {
     id: 'lab-gemini-helium-cyber-studio',
     title: 'Gemini Helium for cyber (Fairwind Allowlist) Studio [SIMULATED DEMO]',
     badge: 'Dec 23, 2026',
@@ -9915,6 +10013,25 @@ video_turn = client.interactions.create(
 
 export const INITIAL_SHOWCASE_PROJECTS = [
   {
+    id: 'showcase-gemini-antigravity-cli-v1-6-4-studio',
+    name: 'Antigravity CLI 1.6.4 Governance & Token-Budget Studio [SIMULATED DEMO]',
+    creator: 'GeminiPulse Labs (Built with Google Gemini 4 Argon)',
+    provenanceBadge: 'Gemini Labs Original',
+    authorUid: 'system-gemini-4-argon',
+    category: 'Tools & Labs',
+    tagline:
+      'Interactive workbench modeling Google Antigravity CLI 1.6.4 & App v2.43.1 (Dec 24, 2026): simulate depth-5 local subagent caps, 20,000-token MCP-priority truncation, strict y-only plugin hook review, same-origin OAuth header confinement, and model.id status-line migration.',
+    models: ['gemini-helium', 'gemini-4-neon', 'gemini-3.8-flash'],
+    architectureHighlight:
+      'Gemini Labs Original (/labs/gemini-antigravity-cli-v1-6-4-studio.html): [SIMULATED DEMO] Models CLI 1.6.4 runtime safety gates, prompt-budget eviction order, and Remote Control settings sync.',
+    url: '/labs/gemini-antigravity-cli-v1-6-4-studio.html',
+    upvotes: 1,
+    verifiedByGemini: true,
+    featured: true,
+    status: 'published',
+    createdAt: '2026-12-24T04:25:48Z',
+  },
+  {
     id: 'showcase-gemini-helium-cyber-studio',
     name: 'Gemini Helium for cyber (Fairwind Allowlist) Studio [SIMULATED DEMO]',
     creator: 'GeminiPulse Labs (Built with Google Gemini 4 Argon)',
@@ -13023,11 +13140,28 @@ export const GET_STARTED_WITH_GEMINI_TRACKS = [
 
 export const GEMINI_VIDEO_SHOWCASE = [
   {
+    id: 'vid-google-cloud-tech-antigravity-first-year-3x',
+    videoId: 'dQ6nggaS1fc',
+    featuredOfTheDay: true,
+    category: 'Google Antigravity & Harness Engineering · The Google Cloud Show',
+    badge: 'FEATURED VIDEO OF THE DAY • OFFICIAL GOOGLE CLOUD TECH',
+    title: "Same model, 3x better: Inside Google Antigravity's first year",
+    creatorName: 'Google Cloud Tech',
+    creatorHandle: '@googlecloudtech',
+    creatorUrl: 'https://www.youtube.com/@googlecloudtech',
+    watchUrl: 'https://www.youtube.com/watch?v=dQ6nggaS1fc',
+    thumbnailUrl: 'https://i.ytimg.com/vi/dQ6nggaS1fc/hqdefault.jpg',
+    geminiSummary:
+      'Published December 24, 2026 (00:00 UTC / Dec 23 16:00 PT, 691s / 11m 31s, 17,865+ views) by Google Cloud Tech (@googlecloudtech): Alex Astrum and Smitha Kolan break down why running Gemini 4 Neon inside Google Antigravity triples SWE-sweep performance from 12.8% to 39%—covering harness context engineering, Neon-planner plus Hydrogen-executor routing (2.5x faster), /swarm and /teamwork fleets, 6 IDE integrations plus CLI ACP and local Gemma 4 on LiteRT, and enterprise VPC-SC/IAM guardrails.',
+    whyFeatured:
+      'Verified HTTP 200 oEmbed Dec 24 official @googlecloudtech flagship deep dive (11m 31s, 17.8K+ views) quantifying the 3x Antigravity harness multiplier (12.8% to 39% SWE-sweep) on identical Gemini 4 Neon weights.',
+  },
+  {
     id: 'vid-google-developers-hardware-hacking-neon-antigravity',
     videoId: '2wvRG12xP1c',
-    featuredOfTheDay: true,
+    featuredOfTheDay: false,
     category: 'Google Antigravity & Gemini Neon · Hardware-in-the-Loop',
-    badge: 'FEATURED VIDEO OF THE DAY • OFFICIAL GOOGLE DEVELOPERS',
+    badge: 'OFFICIAL GOOGLE DEVELOPERS • DEC 23, 2026',
     title: 'Hardware hacking with Gemini Neon in Google Antigravity',
     creatorName: 'Google for Developers',
     creatorHandle: '@GoogleDevelopers',
