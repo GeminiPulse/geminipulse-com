@@ -81,6 +81,19 @@
         ]
       },
       {
+        "source": "**/*.pdf",
+        "headers": [
+          {
+            "key": "Content-Type",
+            "value": "application/pdf"
+          },
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=3600, must-revalidate"
+          }
+        ]
+      },
+      {
         "source": "**/*.@(js|css|svg|webp|png|jpg|woff2)",
         "headers": [
           {
@@ -114,6 +127,10 @@
       {
         "source": "/partners",
         "destination": "/partners.html"
+      },
+      {
+        "source": "/model-guide",
+        "destination": "/guides/gemini-model-usage-guide.html"
       },
       {
         "source": "/workbench",

@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "build:model-pdf": "node scripts/build-model-guide-pdf.mjs",
     "validate:data": "node scripts/validate-data.mjs",
     "sync:constellation": "node scripts/sync-constellation.mjs",
     "sync:changelog": "node scripts/sync-changelog.mjs",

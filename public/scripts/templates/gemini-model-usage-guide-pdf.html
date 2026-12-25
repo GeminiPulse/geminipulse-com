@@ -1,0 +1,1249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>GeminiPulse Living Model Usage Guide (December 24, 2026)</title>
+<style>
+  @page {
+    size: letter portrait;
+    margin: 0;
+  }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  :root {
+    --paper: #FAF9F5;
+    --surface: #FFFFFF;
+    --ink: #0F172A;
+    --ink-soft: #334155;
+    --muted: #64748B;
+    --border: #E2E8F0;
+    --castor: #0284C7;
+    --castor-tint: #E0F2FE;
+    --neon: #7C3AED;
+    --neon-tint: #EDE9FE;
+    --pollux: #D97706;
+    --pollux-tint: #FEF3C7;
+    --teal: #0F766E;
+    --teal-tint: #CCFBF1;
+    --serif: Georgia, "Times New Roman", serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+  body {
+    font-family: var(--sans);
+    background: #FFFFFF;
+    color: var(--ink);
+    line-height: 1.42;
+    font-size: 9.5pt;
+  }
+  svg {
+    font-family: var(--sans);
+  }
+  .page {
+    width: 8.5in;
+    height: 11in;
+    padding: 0.44in 0.48in 0.40in 0.48in;
+    background: var(--paper);
+    position: relative;
+    overflow: hidden;
+    page-break-after: always;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .page:last-child {
+    page-break-after: auto;
+  }
+
+  /* Branded Top Masthead */
+  .brand-strip {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 9px;
+    margin-bottom: 10px;
+    border-bottom: 1.5px solid #CBD5E1;
+  }
+  .brand-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .brand-word {
+    font-family: var(--serif);
+    font-size: 13pt;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: var(--ink);
+  }
+  .brand-domain {
+    font-family: var(--mono);
+    font-size: 7.4pt;
+    font-weight: 700;
+    color: var(--castor);
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+  }
+  .provenance-chip {
+    font-family: var(--mono);
+    font-size: 7pt;
+    font-weight: 700;
+    color: #5B21B6;
+    background: var(--neon-tint);
+    border: 1px solid #C4B5FD;
+    padding: 3.5px 9px;
+    border-radius: 999px;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .hero-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1.5px solid var(--border);
+  }
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 7.2pt;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--castor);
+    margin-bottom: 4px;
+  }
+  h1 {
+    font-family: var(--serif);
+    font-size: 20.5pt;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    color: var(--ink);
+    margin-bottom: 5px;
+  }
+  .subtitle {
+    font-size: 9.2pt;
+    color: var(--ink-soft);
+    max-width: 5.25in;
+    line-height: 1.4;
+  }
+
+  /* Section Label */
+  .section-label {
+    font-family: var(--mono);
+    font-size: 7.6pt;
+    font-weight: 800;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: #475569;
+    margin-bottom: 7px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .section-label::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: #CBD5E1;
+  }
+
+  /* 3 Model Cards */
+  .model-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 11px;
+  }
+  .model-card {
+    background: var(--surface);
+    border-radius: 11px;
+    padding: 12px 12px 11px 12px;
+    border: 1.4px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .model-card.helium { border-top: 4.5px solid var(--castor); }
+  .model-card.neon { border-top: 4.5px solid var(--neon); }
+  .model-card.carbon { border-top: 4.5px solid var(--ink); }
+
+  .card-head {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 8px;
+  }
+  .elem-tile {
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    flex-shrink: 0;
+    position: relative;
+  }
+  .elem-num {
+    font-family: var(--mono);
+    font-size: 6.2pt;
+    font-weight: 700;
+    position: absolute;
+    top: 2.5px;
+    left: 4.5px;
+    opacity: 0.88;
+  }
+  .elem-sym {
+    font-size: 13.5pt;
+    line-height: 1;
+    margin-top: 4px;
+  }
+  .helium .elem-tile { background: var(--castor-tint); color: #0369A1; }
+  .neon .elem-tile { background: var(--neon-tint); color: #6D28D9; }
+  .carbon .elem-tile { background: var(--ink); color: #F8FAFC; }
+
+  .card-title-wrap h2 {
+    font-size: 11.4pt;
+    font-weight: 800;
+    color: var(--ink);
+    line-height: 1.12;
+  }
+  .role-tag {
+    font-size: 7.4pt;
+    font-weight: 700;
+    color: #475569;
+  }
+  .helium .role-tag { color: #0369A1; }
+  .neon .role-tag { color: #6D28D9; }
+
+  .analogy {
+    font-size: 8.3pt;
+    color: #1E293B;
+    font-weight: 500;
+    margin-bottom: 8px;
+    min-height: 34px;
+    line-height: 1.34;
+  }
+
+  .meters {
+    display: flex;
+    flex-direction: column;
+    gap: 4.5px;
+    margin-bottom: 8px;
+    padding: 7px 0;
+    border-top: 1px solid #F1F5F9;
+    border-bottom: 1px solid #F1F5F9;
+  }
+  .meter-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 7.3pt;
+    color: #475569;
+    font-weight: 600;
+  }
+  .dots {
+    display: flex;
+    gap: 3px;
+  }
+  .dot {
+    width: 12px;
+    height: 5.5px;
+    border-radius: 3px;
+    background: #E2E8F0;
+  }
+  .helium .dot.on { background: var(--castor); }
+  .neon .dot.on { background: var(--neon); }
+  .carbon .dot.on { background: var(--ink); }
+  .dot.cost.on { background: var(--pollux); }
+
+  .best-list {
+    list-style: none;
+    font-size: 7.9pt;
+    color: var(--ink-soft);
+    margin-bottom: 8px;
+  }
+  .best-list li {
+    padding-left: 11px;
+    position: relative;
+    margin-bottom: 3px;
+    line-height: 1.3;
+  }
+  .best-list li::before {
+    content: "•";
+    position: absolute;
+    left: 0;
+    font-weight: 900;
+    color: var(--muted);
+  }
+  .price-foot {
+    font-family: var(--mono);
+    font-size: 7pt;
+    color: #475569;
+    padding-top: 6px;
+    border-top: 1px dashed var(--border);
+    line-height: 1.36;
+  }
+  .price-foot strong { color: var(--ink); }
+
+  /* Orchestrator Strip */
+  .orchestrator-card {
+    background: var(--surface);
+    border: 1.4px solid #CBD5E1;
+    border-left: 5px solid #0D9488;
+    border-radius: 11px;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+  .orch-text { flex: 1.15; }
+  .orch-eyebrow {
+    font-family: var(--mono);
+    font-size: 6.8pt;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 2px;
+  }
+  .orch-text h3 {
+    font-size: 10.6pt;
+    font-weight: 800;
+    color: var(--ink);
+    margin-bottom: 3px;
+  }
+  .orch-text p {
+    font-size: 8.1pt;
+    color: var(--ink-soft);
+    line-height: 1.35;
+  }
+
+  .flow-wrap {
+    background: var(--surface);
+    border: 1.4px solid var(--border);
+    border-radius: 11px;
+    padding: 10px 12px 8px 12px;
+  }
+
+  /* Page 2 & 3 Headers */
+  .p-subhead {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1.8px solid #CBD5E1;
+  }
+  .p-subhead h2 {
+    font-family: var(--serif);
+    font-size: 14.8pt;
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: -0.015em;
+    white-space: nowrap;
+  }
+  .p-subhead-meta {
+    font-family: var(--mono);
+    font-size: 7pt;
+    font-weight: 700;
+    color: #5B21B6;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  /* Deflation Panel */
+  .panel {
+    background: var(--surface);
+    border: 1.4px solid var(--border);
+    border-radius: 11px;
+    padding: 11px 13px;
+  }
+  .panel-lead {
+    font-size: 8.4pt;
+    color: var(--ink-soft);
+    margin-bottom: 8px;
+    line-height: 1.38;
+  }
+  .deflation-highlights {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid #F1F5F9;
+  }
+  .dh-item {
+    font-size: 7.6pt;
+    color: var(--ink-soft);
+    line-height: 1.32;
+  }
+  .dh-item strong {
+    display: block;
+    font-size: 8pt;
+    color: var(--ink);
+    margin-bottom: 1.5px;
+  }
+
+  /* 6-Pillar Rubric */
+  .rubric-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 9px;
+  }
+  .rubric-pillar {
+    background: #F8FAFC;
+    border-radius: 8px;
+    padding: 7.5px 9px;
+    border-left: 3.5px solid var(--castor);
+  }
+  .rubric-pillar.p-cost { border-left-color: var(--pollux); }
+  .rubric-pillar.p-trust { border-left-color: var(--neon); }
+  .rubric-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 2px;
+  }
+  .rubric-name {
+    font-size: 7.9pt;
+    font-weight: 800;
+    color: var(--ink);
+  }
+  .rubric-wt {
+    font-family: var(--mono);
+    font-size: 7pt;
+    font-weight: 800;
+    color: var(--castor);
+  }
+  .rubric-pillar.p-cost .rubric-wt { color: #B45309; }
+  .rubric-pillar.p-trust .rubric-wt { color: #6D28D9; }
+  .rubric-desc {
+    font-size: 7.3pt;
+    color: #475569;
+    line-height: 1.28;
+  }
+
+  /* Tables */
+  .table-card {
+    background: var(--surface);
+    border: 1.4px solid var(--border);
+    border-radius: 11px;
+    overflow: hidden;
+  }
+  table.gp-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 7.8pt;
+  }
+  table.gp-table th {
+    background: #F1F5F9;
+    color: var(--ink-soft);
+    text-align: left;
+    font-family: var(--mono);
+    font-size: 6.8pt;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 6.5px 9px;
+    border-bottom: 1.4px solid #CBD5E1;
+  }
+  table.gp-table td {
+    padding: 6px 9px;
+    border-bottom: 1px solid #F1F5F9;
+    color: #1E293B;
+    vertical-align: middle;
+  }
+  table.gp-table tr:last-child td { border-bottom: none; }
+  .mono-cell {
+    font-family: var(--mono);
+    font-size: 7.3pt;
+    font-weight: 700;
+  }
+  .pick-he { color: #0369A1; font-weight: 800; }
+  .pick-ne { color: #6D28D9; font-weight: 800; }
+  .pick-ca { color: #0F172A; font-weight: 800; }
+  .pick-or { color: #0F766E; font-weight: 800; }
+  .pick-fl { color: #B45309; font-weight: 800; }
+
+  /* Effort Gears 5-col */
+  .gears-5 {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 7px;
+    margin-top: 6px;
+  }
+  .gear-box {
+    background: #F8FAFC;
+    border-radius: 8px;
+    padding: 7px 8px;
+    border-top: 3px solid #94A3B8;
+  }
+  .gear-box.g0 { border-top-color: #10B981; }
+  .gear-box.g1 { border-top-color: #38BDF8; }
+  .gear-box.g2 { border-top-color: #0284C7; }
+  .gear-box.g3 { border-top-color: #7C3AED; }
+  .gear-box.g4 { border-top-color: #0F172A; }
+  .gear-t {
+    font-size: 8pt;
+    font-weight: 800;
+    color: var(--ink);
+    margin-bottom: 2px;
+  }
+  .gear-d {
+    font-size: 7.1pt;
+    color: var(--ink-soft);
+    line-height: 1.28;
+  }
+
+  /* Specialized Grid Page 3 */
+  .spec-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+  }
+  .spec-card {
+    background: var(--surface);
+    border: 1.3px solid var(--border);
+    border-radius: 9px;
+    padding: 8px 9px;
+  }
+  .spec-kicker {
+    font-family: var(--mono);
+    font-size: 6.4pt;
+    font-weight: 800;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--castor);
+    margin-bottom: 2px;
+  }
+  .spec-card h4 {
+    font-size: 8.6pt;
+    font-weight: 800;
+    color: var(--ink);
+    margin-bottom: 2px;
+  }
+  .spec-price {
+    font-family: var(--mono);
+    font-size: 7pt;
+    font-weight: 700;
+    color: #B45309;
+    margin-bottom: 3px;
+  }
+  .spec-desc {
+    font-size: 7.2pt;
+    color: var(--ink-soft);
+    line-height: 1.28;
+  }
+
+  /* Bottom 2 Columns Page 3 */
+  .bottom-split {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 11px;
+  }
+  .info-card {
+    background: var(--surface);
+    border: 1.4px solid var(--border);
+    border-radius: 11px;
+    padding: 10px 12px;
+  }
+  .info-card.habits { border-top: 4px solid var(--castor); }
+  .info-card.calendar { border-top: 4px solid var(--pollux); }
+  .subcard-title {
+    font-size: 9.2pt;
+    font-weight: 800;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+  .habit-item {
+    font-size: 7.7pt;
+    color: var(--ink-soft);
+    margin-bottom: 5.5px;
+    line-height: 1.33;
+  }
+  .habit-item:last-child { margin-bottom: 0; }
+  .habit-item strong { color: var(--ink); }
+  code.cmd {
+    font-family: var(--mono);
+    font-size: 7.2pt;
+    background: #F1F5F9;
+    color: #0369A1;
+    padding: 1px 4px;
+    border-radius: 4px;
+    font-weight: 700;
+  }
+
+  .model-id-sub {
+    display: block;
+    font-family: var(--mono);
+    font-size: 6.7pt;
+    font-weight: 600;
+    color: var(--muted);
+    margin-top: 1px;
+  }
+  /* Footer */
+  .page-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    font-family: var(--mono);
+    font-size: 6.6pt;
+    color: var(--muted);
+    padding-top: 7px;
+    border-top: 1px solid var(--border);
+  }
+  .page-footer span:last-child {
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .page-footer strong { color: #334155; }
+</style>
+</head>
+<body>
+
+<!-- ==================== PAGE 1 ==================== -->
+<div class="page">
+
+  <div>
+    <div class="brand-strip">
+      <div class="brand-left">
+        <svg width="24" height="24" viewBox="0 0 1024 1024" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <line x1="393.3" y1="196.7" x2="393.3" y2="827.3" stroke="#0284C7" stroke-width="94.1" stroke-linecap="butt"/>
+          <line x1="630.7" y1="196.7" x2="630.7" y2="827.3" stroke="#D97706" stroke-width="94.1" stroke-linecap="butt"/>
+          <path d="M251 181 C383.2 237 640.8 237 773 181" stroke="#7C3AED" stroke-width="56" stroke-linecap="round"/>
+          <path d="M251 843 C383.2 787 640.8 787 773 843" stroke="#7C3AED" stroke-width="56" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-word">GEMINIPULSE</span>
+        <span class="brand-domain">geminipulse.com/model-guide</span>
+      </div>
+      <div class="provenance-chip">Created by Gemini 4 Neon (Extra High) · Dec 24, 2026</div>
+    </div>
+
+    <div class="hero-bar">
+      <div>
+        <div class="eyebrow">Living Beginner Visual Guide · Edition 2026.12.24 · Updated Every Release</div>
+        <h1>Which Gemini Model Should I Pick?</h1>
+        <p class="subtitle">
+          Google now names its core models after chemical elements. Every core model reads text, images, PDFs, audio, and video across a <strong>1-million-token</strong> window. The real difference is <strong>speed, accuracy discipline, and how deeply it pauses to think</strong>.
+        </p>
+      </div>
+
+      <!-- Periodic Trio Graphic -->
+      <svg width="168" height="76" viewBox="0 0 168 76" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="2" y="8" width="49" height="60" rx="9" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.8"/>
+        <text x="8" y="20" fill="#0369A1" font-size="7.5" font-weight="800">2 · NEW</text>
+        <text x="26.5" y="44" text-anchor="middle" fill="#0369A1" font-size="19" font-weight="900">He</text>
+        <text x="26.5" y="59" text-anchor="middle" fill="#0369A1" font-size="6.8" font-weight="800">FASTEST</text>
+
+        <rect x="59.5" y="4" width="49" height="64" rx="9" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.8"/>
+        <text x="65.5" y="16" fill="#6D28D9" font-size="7.5" font-weight="800">10</text>
+        <text x="84" y="42" text-anchor="middle" fill="#6D28D9" font-size="19" font-weight="900">Ne</text>
+        <text x="84" y="59" text-anchor="middle" fill="#6D28D9" font-size="6.8" font-weight="800">BALANCED</text>
+
+        <rect x="117" y="8" width="49" height="60" rx="9" fill="#0F172A" stroke="#0F172A" stroke-width="1.8"/>
+        <text x="123" y="20" fill="#94A3B8" font-size="7.5" font-weight="800">6</text>
+        <text x="141.5" y="44" text-anchor="middle" fill="#FFFFFF" font-size="20" font-weight="900">C</text>
+        <text x="141.5" y="59" text-anchor="middle" fill="#CBD5E1" font-size="6.8" font-weight="800">DEEPEST</text>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Section 1: 3 Core Models -->
+  <div>
+    <div class="section-label">1. Meet the 3 Current Core Gemini Models (December 24, 2026)</div>
+    <div class="model-grid">
+
+      <!-- Helium -->
+      <div class="model-card helium">
+        <div>
+          <div class="card-head">
+            <div class="elem-tile">
+              <span class="elem-num">2</span>
+              <span class="elem-sym">He</span>
+            </div>
+            <div class="card-title-wrap">
+              <h2>Gemini Helium</h2>
+              <div class="role-tag">NEW Dec 18 · Fast Daily Driver</div>
+            </div>
+          </div>
+          <p class="analogy">Replaces Hydrogen at the same price, yet finishes up to 2x faster using 40%+ fewer output words.</p>
+
+          <div class="meters">
+            <div class="meter-row">
+              <span>Speed</span>
+              <div class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span></div>
+            </div>
+            <div class="meter-row">
+              <span>Brainpower</span>
+              <div class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span></div>
+            </div>
+            <div class="meter-row">
+              <span>Real Task Cost</span>
+              <div class="dots"><span class="dot cost on"></span><span class="dot cost"></span><span class="dot cost"></span><span class="dot cost"></span><span class="dot cost"></span></div>
+            </div>
+          </div>
+
+          <ul class="best-list">
+            <li>Everyday coding, UI edits &amp; tests</li>
+            <li>Parallel subagents &amp; fast swarms</li>
+            <li>Emails, blog drafts &amp; Workspace</li>
+            <li>Auto video &amp; page-image PDFs</li>
+          </ul>
+        </div>
+        <div class="price-foot">
+          <strong>$1.50</strong> / <strong>$7.50</strong> (1M) · Free &amp; Paid<br>
+          AA Index: <strong>55</strong> (XHigh) · 5 Gears
+        </div>
+      </div>
+
+      <!-- Neon -->
+      <div class="model-card neon">
+        <div>
+          <div class="card-head">
+            <div class="elem-tile">
+              <span class="elem-num">10</span>
+              <span class="elem-sym">Ne</span>
+            </div>
+            <div class="card-title-wrap">
+              <h2>Gemini 4 Neon</h2>
+              <div class="role-tag">Accurate All-Rounder</div>
+            </div>
+          </div>
+          <p class="analogy">Your detail-obsessed specialist: matches Carbon's benchmark ceiling for 25% less per token.</p>
+
+          <div class="meters">
+            <div class="meter-row">
+              <span>Speed</span>
+              <div class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span></div>
+            </div>
+            <div class="meter-row">
+              <span>Brainpower</span>
+              <div class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span></div>
+            </div>
+            <div class="meter-row">
+              <span>Real Task Cost</span>
+              <div class="dots"><span class="dot cost on"></span><span class="dot cost on"></span><span class="dot cost on"></span><span class="dot cost"></span><span class="dot cost"></span></div>
+            </div>
+          </div>
+
+          <ul class="best-list">
+            <li>Financial, tax &amp; legal PDFs (99.2% honest)</li>
+            <li>Multi-file app features in one pass</li>
+            <li>Client audits &amp; strict rule following</li>
+            <li>Low hallucination (0.09% misaligned)</li>
+          </ul>
+        </div>
+        <div class="price-foot">
+          <strong>$3.00</strong> in / <strong>$15.00</strong> out (1M) · Paid<br>
+          AA Index: <strong>59</strong> (XHigh) · 4 Gears
+        </div>
+      </div>
+
+      <!-- Carbon -->
+      <div class="model-card carbon">
+        <div>
+          <div class="card-head">
+            <div class="elem-tile">
+              <span class="elem-num">6</span>
+              <span class="elem-sym">C</span>
+            </div>
+            <div class="card-title-wrap">
+              <h2>Gemini 4 Carbon</h2>
+              <div class="role-tag">Deepest Heavyweight</div>
+            </div>
+          </div>
+          <p class="analogy">Your senior architect &amp; detective: takes longer to test hypotheses and catch tricky blind spots.</p>
+
+          <div class="meters">
+            <div class="meter-row">
+              <span>Speed</span>
+              <div class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+            </div>
+            <div class="meter-row">
+              <span>Brainpower</span>
+              <div class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span></div>
+            </div>
+            <div class="meter-row">
+              <span>Real Task Cost</span>
+              <div class="dots"><span class="dot cost on"></span><span class="dot cost on"></span><span class="dot cost on"></span><span class="dot cost on"></span><span class="dot cost on"></span></div>
+            </div>
+          </div>
+
+          <ul class="best-list">
+            <li>Go/no-go business &amp; strategy research</li>
+            <li>Stubborn multi-subsystem root bugs</li>
+            <li>Deep architecture &amp; security reviews</li>
+            <li>"Senior Editor" pass over draft work</li>
+          </ul>
+        </div>
+        <div class="price-foot">
+          <strong>$4.00</strong> in / <strong>$20.00</strong> out (1M) · Paid<br>
+          AA Index: <strong>59</strong> (High) · 3 Gears
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Section 2: Orchestrator -->
+  <div>
+    <div class="section-label">2. Automatic Mode: Antigravity Orchestrator</div>
+    <div class="orchestrator-card">
+      <div class="orch-text">
+        <div class="orch-eyebrow">Smart Multi-Model Pairing</div>
+        <h3>Not Sure Which One to Pick? Turn On Orchestrator</h3>
+        <p>
+          Inside Google Antigravity, <strong>Orchestrator</strong> lets a deep planner (<strong>Carbon</strong> or <strong>Neon</strong>) map out the hard structure, then hands fast file editing, commands, and tests to <strong>Helium</strong> automatically. In Google's tests, this cuts quota burn by <strong>~24%</strong> and finishes <strong>~19% faster</strong>.
+        </p>
+      </div>
+      <svg width="286" height="58" viewBox="0 0 286 58" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="2" y="6" width="84" height="46" rx="8" fill="#0F172A"/>
+        <text x="44" y="25" text-anchor="middle" fill="#F8FAFC" font-size="8.4" font-weight="800">Carbon / Neon</text>
+        <text x="44" y="39" text-anchor="middle" fill="#94A3B8" font-size="7.3" font-weight="600">Plans Strategy</text>
+
+        <path d="M92 29H115" stroke="#0D9488" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M110 24L116 29L110 34" stroke="#0D9488" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+        <rect x="121" y="6" width="76" height="46" rx="8" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.5"/>
+        <text x="159" y="25" text-anchor="middle" fill="#0369A1" font-size="8.5" font-weight="800">Helium</text>
+        <text x="159" y="39" text-anchor="middle" fill="#0369A1" font-size="7.3" font-weight="600">Builds Fast</text>
+
+        <path d="M203 29H223" stroke="#0D9488" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M218 24L224 29L218 34" stroke="#0D9488" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+        <rect x="229" y="6" width="55" height="46" rx="8" fill="#CCFBF1" stroke="#0D9488" stroke-width="1.5"/>
+        <text x="256.5" y="25" text-anchor="middle" fill="#0F766E" font-size="9" font-weight="900">-24%</text>
+        <text x="256.5" y="39" text-anchor="middle" fill="#0F766E" font-size="7.1" font-weight="700">Quota</text>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Section 3: 5-Second Visual Decision Map -->
+  <div>
+    <div class="section-label">3. Pick Your Model in 5 Seconds</div>
+    <div class="flow-wrap">
+      <svg width="100%" height="140" viewBox="0 0 700 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="220" y="2" width="260" height="30" rx="15" fill="#0F172A"/>
+        <text x="350" y="21" text-anchor="middle" fill="#FFFFFF" font-size="10.2" font-weight="800">START: What are you working on today?</text>
+
+        <path d="M350 32V50" stroke="#94A3B8" stroke-width="1.8"/>
+        <path d="M84 50H616" stroke="#94A3B8" stroke-width="1.8"/>
+        <path d="M84 50V66" stroke="#0284C7" stroke-width="2"/>
+        <path d="M261 50V66" stroke="#7C3AED" stroke-width="2"/>
+        <path d="M439 50V66" stroke="#0F172A" stroke-width="2"/>
+        <path d="M616 50V66" stroke="#0D9488" stroke-width="2"/>
+
+        <rect x="4" y="66" width="160" height="70" rx="9" fill="#F0F9FF" stroke="#0284C7" stroke-width="1.5"/>
+        <text x="84" y="83" text-anchor="middle" fill="#334155" font-size="8.2" font-weight="700">Everyday writing, site</text>
+        <text x="84" y="95" text-anchor="middle" fill="#334155" font-size="8.2" font-weight="700">edits, or fast coding?</text>
+        <text x="84" y="116" text-anchor="middle" fill="#0369A1" font-size="9.8" font-weight="900">Helium (Med / High)</text>
+        <text x="84" y="129" text-anchor="middle" fill="#64748B" font-size="7.3" font-weight="600">Fastest &amp; best daily value</text>
+
+        <rect x="181" y="66" width="160" height="70" rx="9" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.5"/>
+        <text x="261" y="83" text-anchor="middle" fill="#334155" font-size="8.2" font-weight="700">Tax PDFs, client audits,</text>
+        <text x="261" y="95" text-anchor="middle" fill="#334155" font-size="8.2" font-weight="700">or multi-file builds?</text>
+        <text x="261" y="116" text-anchor="middle" fill="#6D28D9" font-size="9.8" font-weight="900">Neon (High / XHigh)</text>
+        <text x="261" y="129" text-anchor="middle" fill="#64748B" font-size="7.3" font-weight="600">99.2% honesty &amp; precision</text>
+
+        <rect x="359" y="66" width="160" height="70" rx="9" fill="#F8FAFC" stroke="#0F172A" stroke-width="1.5"/>
+        <text x="439" y="83" text-anchor="middle" fill="#334155" font-size="8.2" font-weight="700">Big strategy, security,</text>
+        <text x="439" y="95" text-anchor="middle" fill="#334155" font-size="8.2" font-weight="700">or a stubborn bug?</text>
+        <text x="439" y="116" text-anchor="middle" fill="#0F172A" font-size="9.8" font-weight="900">Carbon (High)</text>
+        <text x="439" y="129" text-anchor="middle" fill="#64748B" font-size="7.3" font-weight="600">Deepest senior reviewer</text>
+
+        <rect x="536" y="66" width="160" height="70" rx="9" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.5"/>
+        <text x="616" y="83" text-anchor="middle" fill="#334155" font-size="8.2" font-weight="700">Building an app</text>
+        <text x="616" y="95" text-anchor="middle" fill="#334155" font-size="8.2" font-weight="700">from start to finish?</text>
+        <text x="616" y="116" text-anchor="middle" fill="#0F766E" font-size="9.8" font-weight="900">Orchestrator</text>
+        <text x="616" y="129" text-anchor="middle" fill="#64748B" font-size="7.3" font-weight="600">Auto-routes plan &amp; build</text>
+      </svg>
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <span><strong>GeminiPulse.com</strong> · Living Model Guide · Authored by Google Gemini 4 Neon (Extra High) · Dec 24, 2026</span>
+    <span>Page 1 of 3</span>
+  </div>
+</div>
+
+<!-- ==================== PAGE 2 ==================== -->
+<div class="page">
+
+  <div class="p-subhead">
+    <h2>Smarter for Less &amp; Our 6-Pillar Standard</h2>
+    <span class="p-subhead-meta">GeminiPulse Living Standard · Page 2</span>
+  </div>
+
+  <!-- Section 4: The Intelligence Deflation Curve -->
+  <div>
+    <div class="section-label">4. The Big Trend: Newer Models Are Smarter AND Cheaper</div>
+    <div class="panel">
+      <p class="panel-lead">
+        One of the most surprising shifts in late 2026 is <strong>intelligence deflation</strong>: Google keeps releasing newer models that <strong>beat older flagship models on real benchmarks while costing far less per completed job</strong>, both through lower token prices and tighter, less wordy answers.
+      </p>
+
+      <!-- Custom Visual Comparison SVG Chart -->
+      <svg width="100%" height="142" viewBox="0 0 704 142" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Headers -->
+        <text x="8" y="14" fill="#64748B" font-size="7.6" font-weight="800">MODEL GENERATION</text>
+        <text x="195" y="14" fill="#0369A1" font-size="7.6" font-weight="800">INTELLIGENCE (AA INDEX v5.1)</text>
+        <text x="445" y="14" fill="#B45309" font-size="7.6" font-weight="800">STANDARD OUTPUT COST / 1M</text>
+        <text x="628" y="14" fill="#0F766E" font-size="7.6" font-weight="800">VALUE SHIFT</text>
+        <line x1="6" y1="21" x2="698" y2="21" stroke="#E2E8F0" stroke-width="1"/>
+
+        <!-- Row 1: Argon (Oct, Retired) -->
+        <text x="8" y="40" fill="#64748B" font-size="8.4" font-weight="700">Gemini 4 Argon (Oct, Retired)</text>
+        <rect x="195" y="30" width="169" height="13" rx="4" fill="#CBD5E1"/>
+        <text x="371" y="40" fill="#475569" font-size="8.2" font-weight="800">50</text>
+        <rect x="445" y="30" width="144" height="13" rx="4" fill="#FDE68A"/>
+        <text x="595" y="40" fill="#92400E" font-size="8" font-weight="800">$20*</text>
+        <text x="628" y="40" fill="#64748B" font-size="7.6" font-weight="700">Baseline</text>
+
+        <!-- Row 2: Carbon (Nov) -->
+        <text x="8" y="66" fill="#0F172A" font-size="8.4" font-weight="800">Gemini 4 Carbon (Nov 10)</text>
+        <rect x="195" y="56" width="200" height="13" rx="4" fill="#0F172A"/>
+        <text x="402" y="66" fill="#0F172A" font-size="8.2" font-weight="800">59</text>
+        <rect x="445" y="56" width="144" height="13" rx="4" fill="#F59E0B"/>
+        <text x="595" y="66" fill="#92400E" font-size="8" font-weight="800">$20</text>
+        <text x="628" y="66" fill="#475569" font-size="7.6" font-weight="700">Peak Ceiling</text>
+
+        <!-- Row 3: Neon XHigh (Nov 18) -->
+        <text x="8" y="92" fill="#6D28D9" font-size="8.4" font-weight="800">Gemini 4 Neon (Nov 18)</text>
+        <rect x="195" y="82" width="200" height="13" rx="4" fill="#7C3AED"/>
+        <text x="402" y="92" fill="#6D28D9" font-size="8.2" font-weight="800">59</text>
+        <rect x="445" y="82" width="108" height="13" rx="4" fill="#A78BFA"/>
+        <text x="559" y="92" fill="#6D28D9" font-size="8" font-weight="800">$15</text>
+        <text x="628" y="92" fill="#6D28D9" font-size="7.6" font-weight="800">-25% Price</text>
+
+        <!-- Row 4: Hydrogen (Nov 12) -->
+        <text x="8" y="116" fill="#64748B" font-size="8.4" font-weight="700">Gemini 4 Hydrogen (Nov 12)</text>
+        <rect x="195" y="106" width="169" height="13" rx="4" fill="#94A3B8"/>
+        <text x="371" y="116" fill="#475569" font-size="8.2" font-weight="800">50</text>
+        <rect x="445" y="106" width="54" height="13" rx="4" fill="#93C5FD"/>
+        <text x="505" y="116" fill="#0369A1" font-size="8" font-weight="800">$7.50</text>
+        <text x="628" y="116" fill="#64748B" font-size="7.6" font-weight="700">Superseded</text>
+
+        <!-- Row 5: Helium (Dec 18) -->
+        <rect x="2" y="123" width="700" height="19" rx="5" fill="#E0F2FE"/>
+        <text x="8" y="136" fill="#0369A1" font-size="8.5" font-weight="900">Gemini Helium (Dec 18 · NEW)</text>
+        <rect x="195" y="126" width="186" height="13" rx="4" fill="#0284C7"/>
+        <text x="388" y="136" fill="#0369A1" font-size="8.3" font-weight="900">55 (+5)</text>
+        <rect x="445" y="126" width="54" height="13" rx="4" fill="#0D9488"/>
+        <text x="505" y="136" fill="#0F766E" font-size="8" font-weight="900">$7.50</text>
+        <text x="628" y="136" fill="#0F766E" font-size="7.6" font-weight="900">-40% Tokens!</text>
+      </svg>
+
+      <div class="deflation-highlights">
+        <div class="dh-item">
+          <strong>Helium Beats Hydrogen &amp; Argon</strong>
+          Scores 55 vs. 50 at $1.50/$7.50 (62.5% under Carbon's rate) and cuts live coding bills 20% to 30% via concise outputs.
+        </div>
+        <div class="dh-item">
+          <strong>Neon Matches Carbon for 25% Less</strong>
+          Hits Carbon's 59 Intelligence ceiling at $3/$15 while slashing developer under-service by 43% and hitting 99.2% honesty.
+        </div>
+        <div class="dh-item">
+          <strong>Media &amp; Routing Dropped Too</strong>
+          Transcribe 1 cut speech cost 37% ($0.0032/min), Omni 1.2 Flash cut video 30% ($0.07/s), and Decision 2 charges $0 output.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 5: The 6-Pillar Standard & Current Scorecard -->
+  <div>
+    <div class="section-label">5. The 6-Pillar GeminiPulse Standard (How We Judge Every New Release)</div>
+    <div class="rubric-grid">
+      <div class="rubric-pillar p-cost">
+        <div class="rubric-head"><span class="rubric-name">1. Real Cost per Task</span><span class="rubric-wt">25%</span></div>
+        <div class="rubric-desc">List input/output/cached rate times actual output verbosity (concise models win).</div>
+      </div>
+      <div class="rubric-pillar">
+        <div class="rubric-head"><span class="rubric-name">2. Intelligence Ceiling</span><span class="rubric-wt">20%</span></div>
+        <div class="rubric-desc">Artificial Analysis Intelligence Index v5.1+ across default and XHigh gears.</div>
+      </div>
+      <div class="rubric-pillar p-trust">
+        <div class="rubric-head"><span class="rubric-name">3. Honesty &amp; Trust</span><span class="rubric-wt">20%</span></div>
+        <div class="rubric-desc">Low hallucination, honesty pass rate, low shortcut rate, and fewer reverts.</div>
+      </div>
+      <div class="rubric-pillar">
+        <div class="rubric-head"><span class="rubric-name">4. Speed &amp; Latency</span><span class="rubric-wt">15%</span></div>
+        <div class="rubric-desc">Tokens/sec, turn duration, and time-to-first-token on live interactive work.</div>
+      </div>
+      <div class="rubric-pillar p-trust">
+        <div class="rubric-head"><span class="rubric-name">5. Agentic Execution</span><span class="rubric-wt">15%</span></div>
+        <div class="rubric-desc">Terminal-Bench, multi-file coding accuracy, and parallel subagent stability.</div>
+      </div>
+      <div class="rubric-pillar p-cost">
+        <div class="rubric-head"><span class="rubric-name">6. Context &amp; Controls</span><span class="rubric-wt">5%</span></div>
+        <div class="rubric-desc">1M unified context, thinking gears, auto video/PDF handling, and API access.</div>
+      </div>
+    </div>
+
+    <div class="table-card">
+      <table class="gp-table">
+        <thead>
+          <tr>
+            <th style="width: 24%;">Active Text / Agent Model</th>
+            <th style="width: 17%;">In / Out (1M)</th>
+            <th style="width: 12%;">Cached In</th>
+            <th style="width: 13%;">AA Index</th>
+            <th style="width: 16%;">Thinking Gears</th>
+            <th style="width: 18%;">Dec 24 Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="pick-he">Gemini Helium<span class="model-id-sub">gemini-helium</span></td>
+            <td class="mono-cell">$1.50 / $7.50</td>
+            <td class="mono-cell">$0.075</td>
+            <td class="mono-cell">55 (XHigh)</td>
+            <td>5 (Min to XHigh)</td>
+            <td><strong>New Daily Default</strong></td>
+          </tr>
+          <tr>
+            <td class="pick-ne">Gemini 4 Neon<span class="model-id-sub">gemini-4-neon</span></td>
+            <td class="mono-cell">$3.00 / $15.00</td>
+            <td class="mono-cell">$0.15</td>
+            <td class="mono-cell">59 (XHigh)</td>
+            <td>4 (Low to XHigh)</td>
+            <td><strong>Accuracy Leader</strong></td>
+          </tr>
+          <tr>
+            <td class="pick-ca">Gemini 4 Carbon<span class="model-id-sub">gemini-4-carbon</span></td>
+            <td class="mono-cell">$4.00 / $20.00</td>
+            <td class="mono-cell">$0.20</td>
+            <td class="mono-cell">59 (High)</td>
+            <td>3 (Low to High)</td>
+            <td><strong>Flagship Deep</strong></td>
+          </tr>
+          <tr>
+            <td class="pick-fl">Gemini 3.8 Flash<span class="model-id-sub">gemini-3.8-flash</span></td>
+            <td class="mono-cell">$0.75 / $3.75*</td>
+            <td class="mono-cell">$0.038*</td>
+            <td class="mono-cell">Fast Tier</td>
+            <td>Configurable</td>
+            <td>Intro ends Dec 31</td>
+          </tr>
+          <tr>
+            <td class="pick-fl">Gemini 3.5 Flash-Lite<span class="model-id-sub">gemini-3.5-flash-lite</span></td>
+            <td class="mono-cell">$0.30 / $2.50</td>
+            <td class="mono-cell">$0.015</td>
+            <td class="mono-cell">Ultra-Fast</td>
+            <td>Lightweight</td>
+            <td>Bulk / Sub-Second</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Section 6: Effort Gears -->
+  <div>
+    <div class="section-label">6. How Effort Gears Work (Model = Engine Size · Effort = Double-Check Time)</div>
+    <div class="panel">
+      <div class="gears-5">
+        <div class="gear-box g0">
+          <div class="gear-t">Minimal</div>
+          <div class="gear-d">Restored on <strong>Helium</strong>. Near-zero thinking for instant extraction &amp; routing.</div>
+        </div>
+        <div class="gear-box g1">
+          <div class="gear-t">Low</div>
+          <div class="gear-d">Fast replies with minimal notes. Great for quick rewrites &amp; formatting.</div>
+        </div>
+        <div class="gear-box g2">
+          <div class="gear-t">Medium</div>
+          <div class="gear-d">Best daily default. Organizes steps cleanly without wasting output tokens.</div>
+        </div>
+        <div class="gear-box g3">
+          <div class="gear-t">High</div>
+          <div class="gear-d">Checks edge cases, math &amp; multi-step rules. Ideal for client-ready work.</div>
+        </div>
+        <div class="gear-box g4">
+          <div class="gear-t">XHigh</div>
+          <div class="gear-d">On <strong>Helium &amp; Neon</strong>: maximum checking. Often beats a bigger model on Low!</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <span>*Argon retired Dec 15 (auto-routes to Carbon $4/$20). 3.8 Flash moves to $1.50/$7.50 on Jan 1, 2027.</span>
+    <span>Page 2 of 3</span>
+  </div>
+</div>
+
+<!-- ==================== PAGE 3 ==================== -->
+<div class="page">
+
+  <div class="p-subhead">
+    <h2>Task Cheat Sheet, Specialized Models &amp; Key Dates</h2>
+    <span class="p-subhead-meta">GeminiPulse Living Standard · Page 3</span>
+  </div>
+
+  <!-- Section 7: Beginner Task Cheat Sheet -->
+  <div>
+    <div class="section-label">7. Real-Life Beginner Cheat Sheet (What To Pick Today)</div>
+    <div class="table-card">
+      <table class="gp-table">
+        <thead>
+          <tr>
+            <th style="width: 38%;">What You Are Trying To Do</th>
+            <th style="width: 24%;">Best Pick Today</th>
+            <th style="width: 38%;">Why This Wins</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Emails, blog posts, summaries &amp; brainstorming</td>
+            <td class="pick-he">Helium · Medium</td>
+            <td>Clean prose in seconds without paying for heavy scratchpad tokens.</td>
+          </tr>
+          <tr>
+            <td>Daily website styling, UI tweaks &amp; routine coding</td>
+            <td class="pick-he">Helium · High</td>
+            <td>2x faster turns, 40% fewer developer reverts, and 1.2% shortcut rate.</td>
+          </tr>
+          <tr>
+            <td>Building a full website or multi-page app</td>
+            <td class="pick-or">Orchestrator (Neon/Carbon)</td>
+            <td>Big brain plans the blueprint; Helium builds and verifies fast.</td>
+          </tr>
+          <tr>
+            <td>Bank statements, tax PDFs &amp; spreadsheet audits</td>
+            <td class="pick-ne">Neon · High</td>
+            <td>99.2% honesty pass rate and tiny 0.09% misaligned-action rate.</td>
+          </tr>
+          <tr>
+            <td>Multi-file feature sprints &amp; branded proposals</td>
+            <td class="pick-ne">Neon · High or XHigh</td>
+            <td>Completes 70% to 95% of complex edits cleanly in a single pass.</td>
+          </tr>
+          <tr>
+            <td>Business viability research &amp; architecture tradeoffs</td>
+            <td class="pick-ca">Carbon · High</td>
+            <td>Stress-tests assumptions deeply instead of acting like a "yes-man."</td>
+          </tr>
+          <tr>
+            <td>High-volume classification, filtering &amp; UI routing</td>
+            <td class="pick-fl">Decision 2 / Flash-Lite</td>
+            <td>Decision 2 charges $0 output ($0.10/1M in) at 120 to 170 ms latency.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Section 8: Beyond Chat (Specialized Models) -->
+  <div>
+    <div class="section-label">8. Beyond Chat: Specialized Gemini Models (New in Dec 2026)</div>
+    <div class="spec-grid">
+      <div class="spec-card">
+        <div class="spec-kicker">Routing · Dec 15</div>
+        <h4>Decision 2</h4>
+        <div class="spec-price">$0.10/1M in · $0 out</div>
+        <div class="spec-desc">#1 Decision Index (79). Returns calibrated scores in 120 to 170 ms. Cuts UI token cost 12x.</div>
+      </div>
+      <div class="spec-card">
+        <div class="spec-kicker">Images · Dec 8</div>
+        <h4>Nano Banana 3</h4>
+        <div class="spec-price">$0.0336 / 1K image</div>
+        <div class="spec-desc">Transparent PNGs, 3 to 6 layers, editable SVGs, hard masks, and 8K upscaling.</div>
+      </div>
+      <div class="spec-card">
+        <div class="spec-kicker">Music · Dec 15</div>
+        <h4>Lyria 4</h4>
+        <div class="spec-price">$0.10 / request turn</div>
+        <div class="spec-desc">48 kHz stereo full songs (45s to 5m), single-stem swaps &amp; SynthID + C2PA tags.</div>
+      </div>
+      <div class="spec-card">
+        <div class="spec-kicker">Voice/Cam · Dec 16</div>
+        <h4>Live Duplex 1</h4>
+        <div class="spec-price">$0.09/m · $0.105/m AV</div>
+        <div class="spec-desc">#1 Speech-to-Speech. Sees, listens &amp; speaks at once for live screen coaching.</div>
+      </div>
+      <div class="spec-card">
+        <div class="spec-kicker">Speech · Dec 10</div>
+        <h4>Transcribe 1</h4>
+        <div class="spec-price">$0.0032 / min (-37%)</div>
+        <div class="spec-desc">#1 streaming ASR. 8-hour audio, 93 languages, 8-speaker labels &amp; 1,000 custom terms.</div>
+      </div>
+      <div class="spec-card">
+        <div class="spec-kicker">Video · Nov 5</div>
+        <h4>Omni 1.2 Flash</h4>
+        <div class="spec-price">$0.07 / sec (-30%)</div>
+        <div class="spec-desc">15-second generative video clips, multi-turn editing &amp; draft-to-4K upscaling.</div>
+      </div>
+      <div class="spec-card">
+        <div class="spec-kicker">Cyber · Dec 16 &amp; 23</div>
+        <h4>Titanium &amp; He Cyber</h4>
+        <div class="spec-price">$6/$30 · $1.50/$7.50</div>
+        <div class="spec-desc">Vetted Fairwind cyber defense. Titanium hit 92.2% SEC-bench; Helium Cyber handles triage.</div>
+      </div>
+      <div class="spec-card">
+        <div class="spec-kicker">Open · Dec 3 &amp; 17</div>
+        <h4>Gemma 4 &amp; Health</h4>
+        <div class="spec-price">Open Weights / Local</div>
+        <div class="spec-desc">Self-hostable Gemma 4, MedGemma 2 (86.3% MedAgentBench) &amp; EmbeddingGemma Biomed.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 9: Smart Habits + Living Update Calendar -->
+  <div>
+    <div class="section-label">9. Credit-Saving Habits &amp; Retirement / Pricing Calendar</div>
+    <div class="bottom-split">
+      <div class="info-card habits">
+        <div class="subcard-title">3 Habits That Save Quota Every Week</div>
+        <div class="habit-item">
+          <strong>1. Draft Cheap, Review Smart:</strong> Let <strong>Helium</strong> or <strong>Neon (Medium)</strong> gather pages, grab screenshots, and write the first draft. Then switch that <em>same chat</em> to <strong>Carbon (High)</strong> for one focused "Senior Editor" check.
+        </div>
+        <div class="habit-item">
+          <strong>2. Use 3 Built-In Power Commands:</strong> Type <code class="cmd">/grill-me</code> so the AI interviews you on missing details first, <code class="cmd">/boost</code> for deep multi-angle research, or <code class="cmd">/goal</code> for overnight tasks so it finishes every checklist step.
+        </div>
+        <div class="habit-item">
+          <strong>3. Watch Verbosity on XHigh:</strong> Extra High is awesome for planning and complex reasoning, yet simple single-shot UI tweaks can sometimes get over-engineered. Match the gear to the job and keep <strong>95% context caching</strong> working for you.
+        </div>
+      </div>
+
+      <div class="info-card calendar">
+        <div class="subcard-title">Retired Models &amp; Upcoming Dates</div>
+        <div class="habit-item">
+          <strong>Dec 1, 2026:</strong> Legacy <em>Gemini 2.5 Pro &amp; Flash</em> began auto-routing to <em>3.8 Flash</em> and <em>3.5 Flash-Lite</em>. <em>Carbon</em> moved to standard $4/$20 pricing.
+        </div>
+        <div class="habit-item">
+          <strong>Dec 15, 2026:</strong> <em>Gemini 4 Argon</em> retired from AI Studio and auto-routes to <em>Carbon</em>. Switch old Argon workflows to <strong>Neon</strong> or <strong>Helium</strong>.
+        </div>
+        <div class="habit-item">
+          <strong>Dec 18, 2026:</strong> <strong>Gemini Helium</strong> replaced <em>Hydrogen</em> at the exact same $1.50/$7.50 price with 40%+ fewer output tokens.
+        </div>
+        <div class="habit-item">
+          <strong>Dec 31 &amp; Jan 12, 2027:</strong> <em>3.8 Flash</em> intro pricing ($0.75/$3.75) ends Dec 31 (moving to $1.50/$7.50 Jan 1, making <strong>Helium</strong> the easy upgrade). On Jan 12, Gemini 4 caching moves to a guaranteed 5-min TTL (95% read discount, 1.25x writes; opt out on one-offs via <code class="cmd">cache_control: off</code>).
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <span><strong>GeminiPulse.com</strong> · Creative Direction: Neil S. White · Created by Gemini 4 Neon (Extra High)</span>
+    <span>Edition 2026.12.24 · Page 3 of 3</span>
+  </div>
+</div>
+
+</body>
+</html>

@@ -47,6 +47,7 @@ const MIME_TYPES = {
   '.webp': 'image/webp',
   '.ico': 'image/x-icon',
   '.woff2': 'font/woff2',
+  '.pdf': 'application/pdf',
 };
 
 const REWRITES = new Map([
@@ -54,6 +55,7 @@ const REWRITES = new Map([
   ['/changelog', '/changelog.html'],
   ['/partners', '/partners.html'],
   ['/workbench', '/workbench.html'],
+  ['/model-guide', '/guides/gemini-model-usage-guide.html'],
 ]);
 
 const REDIRECTS = new Map([

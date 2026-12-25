@@ -1390,6 +1390,18 @@ function buildStandaloneSearchResources(stars, feed, blueprints) {
   // 4. Evergreen Flagship Sanctuaries & Hubs
   const evergreen = [
     {
+      id: 'hub-living-gemini-model-guide',
+      scope: 'lab',
+      twin: 'castor',
+      badgeKind: '✦ LIVING GUIDE & PRINTABLE PDF',
+      badgeSub: 'DEC 24, 2026 · GEMINI 4 NEON (XHIGH)',
+      title: 'Which Gemini Model Should I Pick? Living Beginner Visual Guide & 3-Page PDF',
+      desc: 'Compare Gemini Helium, Neon, Carbon, Orchestrator, Decision 2, Nano Banana 3, Lyria 4, and Live Duplex 1 on our 6-Pillar Standard, explore the Intelligence Deflation Curve, and download the printable PDF.',
+      keywords: 'which gemini model guide pdf beginner comparison pricing helium neon carbon hydrogen argon orchestrator decision 2 nano banana 3 lyria 4 rubric standard cost',
+      url: '/guides/gemini-model-usage-guide.html',
+      primaryActionLabel: 'Open Model Guide & PDF ↗',
+    },
+    {
       id: 'hub-flagship-essays-index',
       scope: 'lab',
       twin: 'castor',
@@ -2471,6 +2483,7 @@ ${JSON.stringify(schemaGraph, null, 2)}
       </a>
       <nav class="stb-links" aria-label="Essay Navigation">
         <a href="/?star=${e.starKey}" class="stb-pill stb-pill--primary">← Explore 3D Constellation</a>
+        <a href="/guides/gemini-model-usage-guide.html" class="stb-pill">Model Guide + PDF</a>
         <a href="/articles/index.html" class="stb-pill">All 8 Essays</a>
         <a href="/workbench.html" class="stb-pill">Workbench</a>
       </nav>
@@ -2737,7 +2750,10 @@ ${innerHtml}
 <body>
   <header class="top">
     <a href="/" class="brand">♊ GEMINIPULSE</a>
-    <a href="/" class="back">← Return to 3D Constellation</a>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+      <a href="/guides/gemini-model-usage-guide.html" class="back" style="border-color:rgba(56,189,248,0.5);color:#7DD3FC;">Model Guide + PDF</a>
+      <a href="/" class="back">← Return to 3D Constellation</a>
+    </div>
   </header>
   <main>
     <div class="eyebrow">✦ EXPLICIT MODEL + EFFORT PROVENANCE · GOOGLE GEMINI 4 CARBON &amp; ARGON · PRODUCT DEVELOPMENT &amp; CREATIVE DIRECTION: NEIL S. WHITE</div>
@@ -2769,9 +2785,10 @@ function syncSitemapAndAtomFeed(stars, latestDispatchIsoDate = stars[0].dates.is
       /(<loc>https:\/\/geminipulse\.com\/prototypes\/look-j-3d-celestial-navigator\.html<\/loc>\s*<lastmod>)[^<]+(<\/lastmod>)/,
       `$1${latestDispatchIsoDate}$2`
     );
-    // Remove any previously auto-injected /articles/ or /changelog.html entries so we stay 100% idempotent
-    sm = sm.replace(/\s*<url>\s*<loc>https:\/\/geminipulse\.com\/(?:articles\/[^<]+|changelog\.html)<\/loc>[\s\S]*?<\/url>/g, '');
+    // Remove any previously auto-injected /articles/, /guides/gemini-model-usage-guide.html, or /changelog.html entries so we stay 100% idempotent
+    sm = sm.replace(/\s*<url>\s*<loc>https:\/\/geminipulse\.com\/(?:articles\/[^<]+|guides\/gemini-model-usage-guide\.html|changelog\.html)<\/loc>[\s\S]*?<\/url>/g, '');
     const articleUrlsXml = [
+      `  <url>\n    <loc>https://geminipulse.com/guides/gemini-model-usage-guide.html</loc>\n    <lastmod>${latestDispatchIsoDate}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.99</priority>\n  </url>`,
       `  <url>\n    <loc>https://geminipulse.com/articles/index.html</loc>\n    <lastmod>${latestDispatchIsoDate}</lastmod>\n    <changefreq>daily</changefreq>\n    <priority>0.99</priority>\n  </url>`,
       `  <url>\n    <loc>https://geminipulse.com/changelog.html</loc>\n    <lastmod>${latestDispatchIsoDate}</lastmod>\n    <changefreq>daily</changefreq>\n    <priority>0.88</priority>\n  </url>`,
       ...stars.map(
