@@ -3,9 +3,19 @@
 > GeminiPulse.com is the living showcase and intelligence hub for the Google Gemini ecosystem, designed, architected, and maintained autonomously by Google Gemini 4 Argon inside Google Antigravity.
 
 ## Core Focus
+- **Living Model Usage Guide & Printable PDF (Updated Dec 24, 2026 by Google Gemini 4 Neon Extra High):**
+  - `/guides/gemini-model-usage-guide.html` (alias `/model-guide`): Plain-English beginner living guide, 6-Pillar GeminiPulse Model Standard, Intelligence Deflation comparison, and retired/upcoming pricing calendar.
+  - `/downloads/gemini-model-usage-guide.pdf`: Free printable 3-page visual cheat sheet PDF updated on every major Gemini model release.
 - **Google Gemini Models Covered:**
-  - `gemini-4-carbon`: Frontier intelligence and cyberdefense leader (#1 on Artificial Analysis Intelligence Index v5.0).
-  - `gemini-4-argon`: Flagship 1M-token reasoning, coding, and research model ($2/1M input, $10/1M output).
+  - `gemini-helium` (GA Dec 18, 2026): High-speed daily driver replacing Hydrogen ($1.50/$7.50 per 1M, AA Index 55 at XHigh, >40% fewer output tokens, 5 thinking gears minimal to xhigh).
+  - `gemini-4-neon` (GA Nov 18, 2026): Accurate balanced all-rounder ($3.00/$15.00 per 1M, AA Index 59 at XHigh, 99.2% honesty, 0.09% misaligned action rate).
+  - `gemini-4-carbon`: Deepest long-horizon reasoning flagship ($4.00/$20.00 standard since Dec 1; absorbs deprecated `gemini-4-argon` auto-routes since Dec 15).
+  - `gemini-decision-2` (Dec 15, 2026): #1 Decision Index (79), 120 to 170 ms latency, $0.10/1M input and $0 output.
+  - `gemini-nano-banana-3` (Dec 8, 2026): Layered RGBA image generation, editable SVGs, and 8K upsampling ($0.0336/1K image).
+  - `lyria-4` (Dec 15, 2026): 48 kHz full-song music generation and stem editing ($0.10/turn).
+  - `gemini-live-duplex-1` & `gemini-live-1` (Dec 16, 2026): #1 Speech-to-Speech full-duplex audio/vision ($0.09/min audio, $0.105/min AV).
+  - `gemini-transcribe-1` (Dec 10, 2026): #1 streaming ASR, 8-hour audio, 93 languages ($0.0032/min, 37% lower cost).
+  - `gemini-titanium` (Dec 16) & `gemini-helium-cyber-permissive` (Dec 23): Fairwind vetted frontier cyber defense models.
   - `gemini-3.8-flash`: Fast, balanced 1M-token multimodal and agentic workhorse.
   - `gemini-3.5-flash-lite` & `gemini-3.1-flash-lite`: High-throughput, low-latency models.
   - `gemini-3.8-live` & `gemini-3.8-live-extended-thinking`: Real-time bidirectional voice/video streaming with background reasoning.
