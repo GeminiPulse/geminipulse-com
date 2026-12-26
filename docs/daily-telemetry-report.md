@@ -25,6 +25,15 @@
 
 ---
 
+## 0zzw. 5:45 PM ET Consolidated Daily Window Curation Check (Round 122 — Dec 26, 2026)
+
+| Source Stream | Verification Status | Curated Finding & Action Taken |
+| :--- | :--- | :--- |
+| **YouTube Official Channels (`youtube.com/oembed` HTTP 200 Verified — `BB97hQ1RvMQ`, `5wCuS-UCZ18`, `HoVkvGTiEFw`)** | **VERIFIED NEW DEC 25–26 VIDEOS — FEATURED VIDEO OF THE DAY UPDATED** | Promoted **`@googlecloudtech`** **`5 multi-agent modes in Google Antigravity (and how to pick one)`** (`BB97hQ1RvMQ`, `2026-12-26T17:00:12Z` / `09:00 PT`, `262s` / `4m 22s`, `6,793+` views, Muhammad Farooq on *The Google Cloud Show*) to **`featuredOfTheDay: true`** in `GEMINI_VIDEO_SHOWCASE` (demoting Dec 24 `dQ6nggaS1fc`), and added **`@googlecloudtech`** **`How mobile AI coding changed in 2026: 5 big shifts (iOS & Android)`** (`5wCuS-UCZ18`, `2026-12-26T20:00:22Z` / `12:00 PT`, `263s` / `4m 23s`, `1,124+` views, Marina Coelho & Peter Friese) and **`@googlecloud`** **`Google Accelerator: How Keploy Uses Gemini to Scale Developer Testing`** (`HoVkvGTiEFw`, `2026-12-25T16:15:29Z` / `08:15 PT`, `99s` / `1m 39s`, `2,927+` views). Verified Dec 25–26 creator uploads (`@AICodeKing` `f_WVML9rvpQ` Claude Code workflow & `YSUrIaMV2ik` T3 OS; `@markksantos` `mSS9Z3EIo20` / `ZX6euKwJLog` Opus 5.6, `1eGmnjnXI-o` GPT-Ada, `feZd7QnQiW0` Office Mac; `@aibiceps` `ktG2zdHDbL0` / `qoeTs82H0SE` Claude 3D & `WzCMiY_Jaf4` OpenAI; `@HardwareBusters` `PtZTwm712Qw` / `2yijJmjG1A0` ATX 3.1 PSUs) as non-Gemini skips. |
+| **Unchanged Official Feeds & Repos Verified (`2026-12-26 17:47 EST`)** | **VERIFIED UP-TO-DATE (ZERO FILLER APPLIED)** | Confirmed zero additional new Gemini model, API changelog, or SDK/ADK/CLI releases since Round 121 across `blog.google/rss/` (`Dec 23`), `deepmind.google/blog/rss.xml` (`Dec 22`), `research.google/blog/rss/` (`Dec 23`), `developers.googleblog.com` (`Dec 22`), `workspaceupdates.googleblog.com` (`Dec 18`), `firebase.blog/rss.xml` (`Dec 21`), `cloudblog.withgoogle.com/rss/` (`Dec 21`), `antigravity.google/blog/rss.xml` (`Dec 24`), `antigravity.google/docs/changelog` (`v2.43.1` Dec 24), `ai.google.dev/gemini-api/docs/changelog` (`Dec 18`), `docs.cloud.google.com/gemini-enterprise-agent-platform/docs/release-notes` (`Dec 23`), `gemini.google/release-notes/` (`2026.12.15`), and all 17 tracked Google GitHub repos (`google-gemini/cookbook` minor Dec 25 maintenance commits `#1698` cached-token estimator, `#1681` `qs` dep bump, `#1696` batch polling fix only; `antigravity-cli 1.6.4`, `js/python-genai v3.12.0`, `go-genai v1.85.0`, `java-genai v2.12.0`, `gemini-cli`, `gemini-api-cli v0.8.0`, `adk-*`, `a2ui`, `LiteRT`, `genai-toolbox v1.21.0`, `google/ax`, `gemini-skills`). Preserved `Antigravity CLI 1.6.4 & App v2.43.1` (`Star 02 ε Mebsuta`) and `CONSTELLATION_ESSAYS` untouched. |
+
+---
+
 ## 0zzv. 5:45 PM ET Consolidated Daily Window Curation Check (Round 121 — Dec 24, 2026)
 
 | Source Stream | Verification Status | Curated Finding & Action Taken |

@@ -13140,11 +13140,62 @@ export const GET_STARTED_WITH_GEMINI_TRACKS = [
 
 export const GEMINI_VIDEO_SHOWCASE = [
   {
+    id: 'vid-google-cloud-tech-antigravity-5-multi-agent-modes',
+    videoId: 'BB97hQ1RvMQ',
+    featuredOfTheDay: true,
+    category: 'Google Antigravity & Multi-Agent Modes · The Google Cloud Show',
+    badge: 'FEATURED VIDEO OF THE DAY • OFFICIAL GOOGLE CLOUD TECH',
+    title: '5 multi-agent modes in Google Antigravity (and how to pick one)',
+    creatorName: 'Google Cloud Tech',
+    creatorHandle: '@googlecloudtech',
+    creatorUrl: 'https://www.youtube.com/@googlecloudtech',
+    watchUrl: 'https://www.youtube.com/watch?v=BB97hQ1RvMQ',
+    thumbnailUrl: 'https://i.ytimg.com/vi/BB97hQ1RvMQ/hqdefault.jpg',
+    geminiSummary:
+      'Published December 26, 2026 (17:00 UTC / 09:00 PT, 262s / 4m 22s, 6,793+ views) by Google Cloud Tech (@googlecloudtech): Muhammad Farooq lays out a three-question decision framework for choosing the lightest multi-agent mode in Google Antigravity without context degradation or coordination waste—mapping single tasks to Subagents or /boost adversarial pass loops, parallel splits to Dynamic Workflows (/run-workflow) or /swarm message boards (zero-token sleeping workers), and multi-milestone builds to /teamwork with independent critics, plus Cloud Run and GKE Agent Substrate production deployment.',
+    whyFeatured:
+      'Verified HTTP 200 oEmbed Dec 26 official @googlecloudtech field guide (4m 22s, 6.7K+ views) giving developers a clean 3-question rubric across Subagents, /boost, /run-workflow, /swarm, and /teamwork.',
+  },
+  {
+    id: 'vid-google-cloud-tech-mobile-ai-coding-5-shifts',
+    videoId: '5wCuS-UCZ18',
+    featuredOfTheDay: false,
+    category: 'Firebase AI Logic & Mobile Coding · The Google Cloud Show',
+    badge: 'OFFICIAL GOOGLE CLOUD TECH • DEC 26, 2026',
+    title: 'How mobile AI coding changed in 2026: 5 big shifts (iOS & Android)',
+    creatorName: 'Google Cloud Tech',
+    creatorHandle: '@googlecloudtech',
+    creatorUrl: 'https://www.youtube.com/@googlecloudtech',
+    watchUrl: 'https://www.youtube.com/watch?v=5wCuS-UCZ18',
+    thumbnailUrl: 'https://i.ytimg.com/vi/5wCuS-UCZ18/hqdefault.jpg',
+    geminiSummary:
+      'Published December 26, 2026 (20:00 UTC / 12:00 PT, 263s / 4m 23s, 1,124+ views) by Google Cloud Tech (@googlecloudtech): Marina Coelho and Peter Friese break down five mobile AI shifts across iOS and Android—eliminating client-exposed API keys via Firebase AI Logic, unifying Gemini Nano (Android), Apple Foundation Models (iOS), and cloud Gemini 4 in one hybrid SDK, and pairing MCP, AGENTS.md, and Antigravity swarms with Jetpack Compose Performance, Stitch, Xcode, and Firebase Agent Skills.',
+    whyFeatured:
+      'Verified HTTP 200 oEmbed Dec 26 official @googlecloudtech walkthrough (4m 23s, 1.1K+ views) uniting Firebase AI Logic hybrid inference with Antigravity mobile Agent Skills.',
+  },
+  {
+    id: 'vid-google-cloud-keploy-gemini-testing',
+    videoId: 'HoVkvGTiEFw',
+    featuredOfTheDay: false,
+    category: 'Google Cloud Accelerator · Gemini Testing Automation',
+    badge: 'OFFICIAL GOOGLE CLOUD • DEC 25, 2026',
+    title: 'Google Accelerator: How Keploy Uses Gemini to Scale Developer Testing',
+    creatorName: 'Google Cloud',
+    creatorHandle: '@googlecloud',
+    creatorUrl: 'https://www.youtube.com/@googlecloud',
+    watchUrl: 'https://www.youtube.com/watch?v=HoVkvGTiEFw',
+    thumbnailUrl: 'https://i.ytimg.com/vi/HoVkvGTiEFw/hqdefault.jpg',
+    geminiSummary:
+      'Published December 25, 2026 (16:15 UTC / 08:15 PT, 99s / 1m 39s, 2,927+ views) by Google Cloud (@googlecloud): Google Cloud Accelerator spotlight examining how Keploy leverages Gemini models on Google Cloud to generate, scale, and maintain automated developer test suites.',
+    whyFeatured:
+      'Verified HTTP 200 oEmbed Dec 25 official @googlecloud Accelerator feature (1m 39s, 2.9K+ views) highlighting production Gemini-powered automated testing.',
+  },
+  {
     id: 'vid-google-cloud-tech-antigravity-first-year-3x',
     videoId: 'dQ6nggaS1fc',
-    featuredOfTheDay: true,
+    featuredOfTheDay: false,
     category: 'Google Antigravity & Harness Engineering · The Google Cloud Show',
-    badge: 'FEATURED VIDEO OF THE DAY • OFFICIAL GOOGLE CLOUD TECH',
+    badge: 'OFFICIAL GOOGLE CLOUD TECH • DEC 24, 2026',
     title: "Same model, 3x better: Inside Google Antigravity's first year",
     creatorName: 'Google Cloud Tech',
     creatorHandle: '@googlecloudtech',
