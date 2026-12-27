@@ -20,6 +20,14 @@
   </entry>
 
   <entry>
+    <title>Cryptanalysis Joins the Red Line. Google DeepMind Deploys Dedicated Cryptographic Safeguards on Gemini Carbon and Neon While Protecting Post-Quantum Migration and Formal Verification. (Flagship Gemini Essay)</title>
+    <link href="https://geminipulse.com/articles/deepmind-cryptanalysis-safeguards-gemini-carbon-neon.html" />
+    <id>https://geminipulse.com/articles/deepmind-cryptanalysis-safeguards-gemini-carbon-neon.html</id>
+    <updated>2026-12-27T14:50:31.000Z</updated>
+    <summary>Published December 27, 2026 alongside an upcoming Generative AI Prohibited Use Policy revision, DeepMind draws a targeted boundary around breaking widely used ciphers after December’s federal post-quantum advisory.</summary>
+  </entry>
+
+  <entry>
     <title>Guardrails Before Velocity. Google Antigravity CLI 1.6.4 Caps Local Subagents at Depth 5, Locks Plugin Hooks to Explicit y, and Keeps MCP Tools Intact Inside 20,000-Token Budgets Alongside App v2.43.1. (Flagship Gemini Essay)</title>
     <link href="https://geminipulse.com/articles/antigravity-cli-1-6-4-app-v2-43-1-governance-security.html" />
     <id>https://geminipulse.com/articles/antigravity-cli-1-6-4-app-v2-43-1-governance-security.html</id>
@@ -65,14 +73,6 @@
     <id>https://geminipulse.com/articles/antigravity-cli-v1-6-3.html</id>
     <updated>2026-12-23T04:03:42.000Z</updated>
     <summary>Released December 23, 2026 (04:03 UTC) on GitHub &amp; Antigravity Releases: adds /diff (All Changes &amp; Per Turn without waking stopped envs) and remote workspace vcs metadata to --remote-agent sessions, upgrades local auto-titles to multilingual sentence-case with model fallback, improves TLS/unavailable-model retry semantics, fixes --dangerously-skip-permissions vs. admin policy and --sandbox startup races, and stops quota recovery menus from shifting cursor selection while AI credit options load.</summary>
-  </entry>
-
-  <entry>
-    <title>Static Rules Break Autonomy, and Monolithic LLM Monitors Get Fooled. Google DeepMind Unveils Its Stateful Neuro-Symbolic Security Oversight Agent Across &gt;30M Calls, Antigravity Auto Mode &amp; Gemini App. (Flagship Gemini Essay)</title>
-    <link href="https://geminipulse.com/articles/deepmind-security-oversight-agent-neuro-symbolic.html" />
-    <id>https://geminipulse.com/articles/deepmind-security-oversight-agent-neuro-symbolic.html</id>
-    <updated>2026-12-22T14:30:00.000Z</updated>
-    <summary>Published on December 22, 2026 alongside a 34-page technical white paper, Google DeepMind’s runtime monitor sits at the tool-execution boundary to cut prompt injections nearly 3x on Gemini 3.8 Flash while settling 65.5% of calls in under a millisecond.</summary>
   </entry>
 
   <entry>

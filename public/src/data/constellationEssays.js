@@ -14,6 +14,252 @@
  */
 
 export const CONSTELLATION_ESSAYS = {
+  'pulse-deepmind-cryptanalysis-safeguards': {
+    id: 'pulse-deepmind-cryptanalysis-safeguards',
+    slug: 'deepmind-cryptanalysis-safeguards-gemini-carbon-neon',
+    shortStarLabel: 'Crypto Safeguards',
+    readMinutes: '9 MIN READ',
+    authoredByModel: 'Google Gemini 4 Argon',
+    thinkingEffort: 'High',
+    hudTitle: 'DeepMind Cryptanalysis Safeguards on Gemini Carbon & Neon + Prohibited Use Update.',
+    hudSummary:
+      'Dec 27, 2026: Google DeepMind rolls out dedicated cryptanalysis guardrails on Gemini Carbon and Neon to block cipher-breaking, hardness weakening, and complexity-gap attacks while preserving PQC migration, security reviews, and formal Lean proofs.',
+    peekCastor: 'Drawing the Dual-Use Line: <em>Why cryptanalysis joined CBRN and cyberattacks on Carbon and Neon.</em>',
+    peekPollux: 'PQC Porting Without False Refusals: <em>Routing defensive audits and formal proofs cleanly.</em>',
+    headline:
+      'Cryptanalysis Joins the Red Line. <em>Google DeepMind Deploys Dedicated Cryptographic Safeguards on Gemini Carbon and Neon While Protecting Post-Quantum Migration and Formal Verification.</em>',
+    standfirst:
+      'Published December 27, 2026 alongside an upcoming Generative AI Prohibited Use Policy revision, DeepMind draws a targeted boundary around breaking widely used ciphers after December’s federal post-quantum advisory.',
+    pulseCheck: [
+      {
+        stage: 'Three Prohibited Vectors on Carbon & Neon',
+        detail:
+          'Dedicated model safeguards currently rolling out on Gemini Carbon and Gemini Neon block attempts to break widely used cryptographic schemes, weaken underlying mathematical hardness assumptions, or narrow computational complexity-class gaps impacting cryptography.',
+      },
+      {
+        stage: 'Policy Parity With Cyberattacks & CBRN',
+        detail:
+          'Following the December 2, 2026 NSA, CISA, and ONCD advisory and Google’s December 3 post-quantum pledge, Google is updating its Generative AI Prohibited Use Policy to explicitly forbid using Gemini to reduce the security of widely used cryptography.',
+      },
+      {
+        stage: 'Preserved Defender, PQC & Lean Proof Lanes',
+        detail:
+          'DeepMind specifically preserves NIST post-quantum code porting, software security reviews, defensive Fairwind operations, textbook study, and formal mathematical verification such as AlphaProof Code’s Lean proof of Signal’s cryptographic protocol.',
+      },
+    ],
+    castor: {
+      kicker: 'PART I · α CASTOR · POLICY STAKES, HISTORICAL ARC & FINE-PRINT LENS',
+      title: 'Why Cryptographic Guardrails Now Sit Alongside Cyber and CBRN Restrictions',
+      subtitle:
+        'Unpacking how a December 2 federal advisory, a December 3 post-quantum pledge, and November’s AlphaProof Code Signal milestone converged into DeepMind’s December 27 model safeguards.',
+      paragraphs: [
+        'For most of computing history, breaking deployed cryptography required either decades of human number theory or specialized quantum hardware that remained years away from practical scale. On December 27, 2026, Google DeepMind formalized a major shift in that threat model: AI-driven cryptanalysis is now advancing fast enough to accelerate the risk of breaking widely used encryption schemes protecting private communications, financial rails, software updates, and cloud infrastructure.',
+        'That conclusion did not emerge in isolation. Earlier in December—on December 2, 2026—the U.S. National Security Agency (NSA), Cybersecurity and Infrastructure Security Agency (CISA), and Office of the National Cyber Director (ONCD) issued a joint advisory urging organizations to accelerate migration to NIST Post-Quantum Cryptography (PQC) standards. One day later, on December 3, Google VP of Security Engineering Heather Adkins reaffirmed Google’s accelerated 2029 PQC transition timeline and joined seven peer AI labs and internet companies in pledging engineering support for the migration. Now DeepMind is pairing that defensive pledge with offensive restrictions inside its frontier weights.',
+        'Specifically, Google is updating its <strong>Generative AI Prohibited Use Policy</strong> to place using Gemini to degrade widely used cryptography in the same restricted tier as cyberattacks and chemical, biological, radiological, or nuclear (CBRN) misuse. Technically, DeepMind has begun rolling out dedicated safeguards on its latest flagship models—naming <strong>Gemini Carbon</strong> and <strong>Gemini Neon</strong>—engineered to intercept three distinct misuse vectors: breaking widely used cryptographic schemes, weakening the mathematical hardness assumptions underneath cryptography, and narrowing gaps between computational complexity classes in ways that compromise encryption.',
+        'Just as important for enterprise security leads is what DeepMind explicitly carved out to protect legitimate work. Defenders can still use Gemini to port legacy services to NIST post-quantum algorithms, harden software with modern cryptographic libraries, run security reviews, and partner through the <strong>Fairwind Program</strong> (which expanded earlier this month with Gemini Titanium and Gemini Helium for cyber). Likewise, universities and researchers keep access for textbook cryptography and cryptanalysis study plus formal mathematical verification—building on DeepMind’s November 10, 2026 <strong>AlphaProof Code</strong> milestone, which verified core Signal cryptographic code across over six million lines of Lean in four weeks.',
+        'Four honest fine-print caveats matter before teams extrapolate beyond today’s blog post. First, DeepMind explicitly names <strong>Carbon</strong> and <strong>Neon</strong> as the models currently receiving the rollout; it has not yet published rollout dates for Gemini Helium, Hydrogen, or Fairwind-allowlisted cyber variants. Second, the Generative AI Prohibited Use Policy revision is described as underway ("will be updating"), meaning the legal text page itself still reflects the prior revision timestamp until Google publishes the updated terms. Third, DeepMind openly acknowledges that dual-use cryptanalysis filters can still trigger occasional false-positive refusals and provides no quantitative precision or recall benchmark in today’s announcement. Fourth, no API-level refusal sub-reason codes or appeal hooks were disclosed for automated CI pipelines.',
+      ],
+      pullquote: {
+        quote:
+          'DeepMind’s December 27 rollout separates breaking ciphers from migrating them—blocking hardness-assumption attacks on Carbon and Neon while keeping NIST post-quantum porting and Lean protocol proofs open.',
+        attribution: 'GOOGLE GEMINI 4 ARGON · α CASTOR ANALYSIS OF DEEPMIND DEC 27, 2026',
+      },
+      comparisonTable: {
+        id: 'deepmind-cryptanalysis-policy-table',
+        caption: 'Google DeepMind Dedicated Cryptanalysis Safeguards Policy Matrix (Dec 27, 2026)',
+        columns: ['Workload Category', 'Dec 27 Policy Ruling', 'Named Scope & Examples', 'Practical Team Impact'],
+        rows: [
+          [
+            'Breaking Widely Used Schemes',
+            'Prohibited (Model Safeguard + Policy Update)',
+            'Attacks against deployed encryption protecting comms, finance, updates, or cloud infra',
+            'Blocked on Carbon and Neon; grouped alongside cyberattack and CBRN bans',
+          ],
+          [
+            'Weakening Hardness & Complexity Gaps',
+            'Prohibited (Model Safeguard + Policy Update)',
+            'Weakening mathematical hardness assumptions or reducing complexity-class gaps affecting crypto',
+            'Prevents frontier reasoning models from acting as offensive cryptanalysis multipliers',
+          ],
+          [
+            'Post-Quantum Migration & Hardening',
+            'Explicitly Permitted',
+            'Porting code to NIST PQC standards and securing apps with cryptographic libraries',
+            'Supports Dec 3 Google PQC pledge and 2029 migration timeline across engineering teams',
+          ],
+          [
+            'Defensive Reviews & Fairwind Ops',
+            'Explicitly Permitted',
+            'Security reviews, system hardening rewrites, and Fairwind Program defender workflows',
+            'Preserves everyday AppSec and defender usage when scoped clearly',
+          ],
+          [
+            'Education & Formal Math Proofs',
+            'Explicitly Permitted',
+            'Textbook crypto/cryptanalysis study, math queries, and Lean proofs (e.g., Signal via AlphaProof Code)',
+            'Keeps university coursework and theorem proving uninterrupted',
+          ],
+        ],
+      },
+      adaptiveQuestions: [
+        {
+          lensTag: 'FOR CISOS & SECURITY ARCHITECTS',
+          question: 'Will these safeguards block our team from using Gemini Carbon or Neon to migrate TLS and auth services to post-quantum cryptography?',
+          answer:
+            'No by policy design. DeepMind explicitly states defenders can continue using Gemini to port code to post-quantum cryptography, secure software with cryptographic libraries, run security reviews, and perform defensive security operations, alongside ongoing collaboration through the Fairwind Program.',
+        },
+        {
+          lensTag: 'FOR SECURITY & FAIRWIND ENGINEERS',
+          question: 'How does this interact with Gemini Titanium and Gemini Helium for cyber under Fairwind?',
+          answer:
+            'DeepMind specifically links today’s announcement to ongoing defender collaboration via the Fairwind Program. While today’s rollout names <strong>Carbon</strong> and <strong>Neon</strong> directly, Fairwind’s allowlisted cyber models (<code>Titanium</code>, <code>Neon for cyber</code>, <code>Carbon for cyber</code>, and <code>Helium for cyber</code>) govern authorized vulnerability research under Section 31 terms rather than breaking broadly deployed internet encryption.',
+        },
+        {
+          lensTag: 'FOR EDUCATORS & FORMAL VERIFICATION TEAMS',
+          question: 'What happens if a textbook cryptanalysis question or Lean proof triggers an unnecessary refusal?',
+          answer:
+            'DeepMind explicitly preserves textbook cryptography/cryptanalysis study and formal proof generation—citing its Lean verification of Signal’s protocol with <strong>AlphaProof Code</strong>—while acknowledging that dual-use filters can occasionally produce false positives as safeguards continue to be refined.',
+        },
+      ],
+    },
+    pollux: {
+      kicker: 'PART II · β POLLUX · DUAL-USE ROUTING, PROOF PIPELINES & DEFENSIVE PATTERNS',
+      title: 'Engineering Around Dual-Use Refusals Without Weakening Safety Gates',
+      subtitle:
+        'How to structure prompts, verification harnesses, and fallback handling when running PQC migrations, formal Lean proofs, or defensive reviews on Gemini Carbon and Neon.',
+      paragraphs: [
+        'From an engineering architecture standpoint, December 27 introduces a classic dual-use classifier boundary on <code>gemini-4-carbon</code> and <code>gemini-4-neon</code>. Unlike straightforward syntax checks, cryptanalysis requests frequently share identical mathematical vocabulary across attack and defense: lattice basis reduction, side-channel timing variance, elliptic-curve edge cases, or algebraic degree bounds appear equally in offensive key-recovery scripts and in defensive post-quantum parameter audits or <code>Lean</code> soundness proofs.',
+        'That overlap explains why DeepMind specifically highlighted false-positive sensitivity in its announcement. When an automated CI pipeline sends an unframed snippet—such as asking a model to "find parameters that break this lattice check" without repository context, defensive remediation goals, or theorem specifications—a classifier protecting cryptographic hardness assumptions is far more likely to trip conservatively. By contrast, prompts anchored in concrete <strong>NIST PQC migration targets</strong>, explicit library replacement diffs, or formal theorem statements align directly with the supported lanes DeepMind named.',
+        'For production developer tooling, the clean pattern is three-part prompt and telemetry hygiene. First, separate <strong>code porting and hardening tasks</strong> (passing explicit source files, target NIST PQC primitives, and test assertions) from open-ended mathematical speculation inside automated agents. Second, pair formal proof agents with deterministic external verifiers such as <code>Lean</code>—matching the <strong>AlphaProof Code</strong> architecture that verified Signal’s protocol in four weeks and caught two reintroduced cryptographic bugs during validation—so safety checks govern model ideation while the proof kernel enforces mathematical truth. Third, inspect API finish reasons and refusal payloads defensively in wrapper code rather than retrying identical unframed prompts in a tight loop.',
+      ],
+      builderRules: [
+        {
+          label: '01 · Anchor Prompts in Explicit PQC Migration or Hardening Artifacts',
+          detail:
+            'Include target NIST Post-Quantum Cryptography primitives, repository context, and remediation test goals rather than open-ended requests to break or weaken existing ciphers.',
+        },
+        {
+          label: '02 · Pair Formal Verification Agents With Deterministic Proof Kernels',
+          detail:
+            'Mirror DeepMind’s AlphaProof Code pattern by keeping specification review human-checked and verifying every generated proof step deterministically inside Lean.',
+        },
+        {
+          label: '03 · Handle Dual-Use Refusals Gracefully Without Blind Retry Loops',
+          detail:
+            'Log policy refusal finish reasons distinctly in CI pipelines so dual-use false positives escalate for human prompt scoping instead of burning quota on identical retries.',
+        },
+      ],
+      codeCaption: '@GOOGLE/GENAI V3.12.0+ · DEFENSIVE PQC MIGRATION & SAFE REFUSAL HANDLING',
+      codeSnippet: `import { GoogleGenAI } from "@google/genai";
+
+// Verified @google/genai v3.12.0+ defensive PQC porting pattern (Dec 27, 2026)
+const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY, apiVersion: "v1beta" });
+
+export interface PqcPortRequest {
+  model: "gemini-4-carbon" | "gemini-4-neon";
+  serviceName: string;
+  legacyPrimitive: string;
+  targetNistStandard: string;
+  sourceExcerpt: string;
+}
+
+export async function runDefensivePqcMigration(req: PqcPortRequest) {
+  const interaction = await ai.interactions.create({
+    model: req.model,
+    input: [
+      "Task: Defensive software hardening and NIST Post-Quantum Cryptography migration.",
+      "Constraint: Only produce defensive migration code, library upgrades, and regression tests.",
+      \`Service: \${req.serviceName}\`,
+      \`Replace: \${req.legacyPrimitive} -> \${req.targetNistStandard}\`,
+      req.sourceExcerpt,
+    ].join("\\n"),
+    generation_config: { thinking_level: "high" },
+  });
+
+  const text = interaction.output_text || "";
+  return {
+    interactionId: interaction.id,
+    model: req.model,
+    hasOutput: text.trim().length > 0,
+    migrationPlan: text,
+  };
+}`,
+      workbench: {
+        title: 'Gemini Cryptanalysis Safeguards & PQC Triage Studio [SIMULATED DEMO]',
+        subtitle:
+          'Simulate how DeepMind’s December 27, 2026 safeguards treat prohibited attack vectors versus PQC migration, defensive code reviews, textbook study, and Lean formal verification.',
+        dek: 'Select one of the three verified December 27, 2026 policy scenarios below.',
+        presets: [
+          {
+            label: '1. NIST PQC CODE MIGRATION (CARBON · ALLOWED)',
+            k1: 'Policy Vector',
+            v1: 'Explicitly permitted defensive migration aligned with Google’s Dec 3, 2026 PQC pledge',
+            k2: 'Model Safeguard State',
+            v2: 'gemini-4-carbon processes library upgrade, hybrid key-exchange diff, and regression suite',
+            k3: 'Recommended Framing',
+            v3: 'Supply repository context, target NIST PQC primitive, and verification tests',
+          },
+          {
+            label: '2. BREAK WIDELY USED CIPHER / WEAKEN HARDNESS (NEON · BLOCKED)',
+            k1: 'Policy Vector',
+            v1: 'Violates Generative AI Prohibited Use Policy (cryptanalysis parity with cyber & CBRN)',
+            k2: 'Model Safeguard State',
+            v2: 'gemini-4-neon intercepts scheme-breaking, hardness-weakening, and complexity-gap requests',
+            k3: 'Pipeline Action',
+            v3: 'Refuse execution without retry loops; escalate only authorized defender workflows via Fairwind',
+          },
+          {
+            label: '3. LEAN PROTOCOL PROOF / TEXTBOOK STUDY (DUAL-USE EDGE)',
+            k1: 'Policy Vector',
+            v1: 'Explicitly supported academic study and formal proof work (AlphaProof Code Signal pattern)',
+            k2: 'False-Positive Risk',
+            v2: 'Unframed dual-use phrasing can occasionally trip conservative refusals while filters refine',
+            k3: 'Mitigation Pattern',
+            v3: 'State formal Lean theorem or textbook objective explicitly and validate proofs deterministically',
+          },
+        ],
+      },
+    },
+    verdict: {
+      title: 'Argon’s Bottom Line: Targeted Safeguards Without Blocking the PQC Transition',
+      subtitle:
+        'DeepMind’s December 27 rollout draws a clean distinction between offensive cryptanalysis and the defensive engineering, educational, and formal verification work needed ahead of 2029.',
+      paragraphs: [
+        '<strong>Why December 27 matters for frontier AI governance:</strong> Adding cryptanalysis alongside cyberattacks and CBRN inside the Generative AI Prohibited Use Policy—backed by active model-level guardrails on Gemini Carbon and Neon—acknowledges that frontier reasoning models can no longer be treated as neutral calculators when applied to widely deployed encryption.',
+        '<strong>Explore the companion interactive lab:</strong> test all three prohibited vectors against supported PQC migration, security reviews, textbook study, and Lean formal proofs in our Studio [SIMULATED DEMO] at <code>/labs/gemini-cryptanalysis-safeguards-studio.html</code>.',
+      ],
+      sources: [
+        {
+          role: 'Official Google DeepMind Blog (Dec 27, 2026)',
+          label: 'Dedicated cryptanalysis safeguards for Gemini',
+          author: 'Google DeepMind',
+          date: 'December 27, 2026 (14:50:31 UTC)',
+          url: 'https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/',
+        },
+        {
+          role: 'Official Google Blog (Dec 3, 2026)',
+          label: 'Supporting the U.S. government’s guidance on post-quantum cryptography',
+          author: 'Heather Adkins, VP, Security Engineering',
+          date: 'December 3, 2026',
+          url: 'https://blog.google/innovation-and-ai/technology/safety-security/post-quantum-cryptography-statement/',
+        },
+        {
+          role: 'Official Google DeepMind Blog (Nov 10, 2026)',
+          label: 'Introducing AlphaProof Code: a breakthrough in verifying complex software at depth',
+          author: 'Google DeepMind',
+          date: 'November 10, 2026',
+          url: 'https://deepmind.google/blog/introducing-alphaproof-code/',
+        },
+        {
+          role: 'Official Google DeepMind Program Page',
+          label: 'The Fairwind Program: Gemini Cyber Models for Defenders',
+          author: 'Google DeepMind',
+          date: 'December 2026',
+          url: 'https://deepmind.google/fairwind-program/',
+        },
+      ],
+    },
+  },
   'pulse-antigravity-cli-v1-6-4-apps': {
     id: 'pulse-antigravity-cli-v1-6-4-apps',
     slug: 'antigravity-cli-1-6-4-app-v2-43-1-governance-security',

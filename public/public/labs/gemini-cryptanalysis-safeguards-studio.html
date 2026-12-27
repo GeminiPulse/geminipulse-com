@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gemini Cryptanalysis Safeguards &amp; PQC Triage Studio [SIMULATED DEMO] | Agile Labs</title>
+    <meta
+      name="description"
+      content="Interactive [SIMULATED DEMO] workbench modeling Google DeepMind's Dec 27, 2026 Dedicated Cryptanalysis Safeguards on Gemini Carbon and Gemini Neon: test the three prohibited cryptanalysis vectors against allowed post-quantum cryptography migration, Signal-style Lean formal proofs, defensive security reviews, and textbook study."
+    />
+    <link rel="canonical" href="https://geminipulse.com/labs/gemini-cryptanalysis-safeguards-studio.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="GeminiPulse" />
+    <meta property="og:title" content="Gemini Cryptanalysis Safeguards &amp; PQC Triage Studio [SIMULATED DEMO]" />
+    <meta
+      property="og:description"
+      content="Simulate DeepMind's Dec 27, 2026 cryptanalysis safeguard boundaries on Gemini Carbon and Neon across PQC porting, formal proofs, textbook study, and prohibited cipher-breaking requests."
+    />
+    <meta property="og:url" content="https://geminipulse.com/labs/gemini-cryptanalysis-safeguards-studio.html" />
+    <meta property="og:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Gemini Cryptanalysis Safeguards & PQC Triage Studio [SIMULATED DEMO]",
+        "url": "https://geminipulse.com/labs/gemini-cryptanalysis-safeguards-studio.html",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "All",
+        "author": { "@type": "Person", "name": "Google Gemini 4 Argon (Thinking Effort: High)" },
+        "creator": { "@type": "Organization", "name": "Agile Labs (via GeminiPulse.com)" },
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      }
+    </script>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #07090e;
+        --surface: #111622;
+        --surface-high: #182030;
+        --border: rgba(255, 255, 255, 0.1);
+        --text: #f3f5fb;
+        --muted: #9da4b8;
+        --accent: #38bdf8;
+        --success: #34d399;
+        --warning: #fbbf24;
+        --danger: #f87171;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.6;
+        overflow-x: hidden;
+      }
+      .wrap { max-width: 1080px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+      a { color: #7dd3fc; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      a:focus-visible, button:focus-visible, select:focus-visible, .table-wrap:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+      .badge-sim {
+        display: inline-block;
+        font-family: ui-monospace, Menlo, monospace;
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        padding: 0.25rem 0.65rem;
+        border-radius: 9999px;
+        background: rgba(245, 158, 11, 0.15);
+        color: #fbbf24;
+        border: 1px solid rgba(245, 158, 11, 0.35);
+        text-transform: uppercase;
+      }
+      .header-title { font-size: clamp(1.55rem, 3.2vw, 2.25rem); font-weight: 800; margin: 0.6rem 0 0.3rem; line-height: 1.2; }
+      .header-sub { font-size: 1rem; color: var(--muted); margin: 0 0 1.5rem; }
+      .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; min-inline-size: 0; }
+      @media (max-width: 820px) { .grid-2 { grid-template-columns: minmax(0, 1fr); } }
+      .card { background: var(--surface); border: 1px solid var(--border); border-radius: 1rem; padding: 1.25rem; min-inline-size: 0; }
+      .card-title { font-size: 1.05rem; font-weight: 700; margin: 0 0 0.85rem; color: #f8fafc; }
+      .toggle-group { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+      .pill-toggle {
+        padding: 0.42rem 0.82rem;
+        border-radius: 9999px;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid var(--border);
+        color: var(--muted);
+        font-size: 0.82rem;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .pill-toggle.active { background: rgba(56, 189, 248, 0.16); border-color: var(--accent); color: #38bdf8; }
+      .metric-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; margin: 1rem 0; }
+      @media (max-width: 600px) { .metric-grid { grid-template-columns: minmax(0, 1fr); } }
+      .metric-box { background: var(--surface-high); border: 1px solid var(--border); border-radius: 0.75rem; padding: 0.85rem; min-inline-size: 0; }
+      .metric-label { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; font-family: ui-monospace, Menlo, monospace; }
+      .metric-val { font-size: 0.98rem; font-weight: 800; margin-top: 0.2rem; color: #f8fafc; word-break: break-word; }
+      .gate-list { display: grid; gap: 0.5rem; margin-top: 0.75rem; }
+      .gate-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 0.75rem;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid var(--border);
+        border-radius: 0.65rem;
+        padding: 0.65rem 0.85rem;
+        font-size: 0.88rem;
+        flex-wrap: wrap;
+      }
+      .gate-pass { color: var(--success); font-weight: 700; font-family: ui-monospace, Menlo, monospace; }
+      .gate-warn { color: var(--warning); font-weight: 700; font-family: ui-monospace, Menlo, monospace; }
+      .gate-fail { color: var(--danger); font-weight: 700; font-family: ui-monospace, Menlo, monospace; }
+      .table-wrap { overflow-x: auto; margin-top: 1rem; }
+      table { width: 100%; border-collapse: collapse; font-size: 0.88rem; text-align: left; }
+      th, td { padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+      th { color: #cbd5e1; background: rgba(255, 255, 255, 0.03); }
+      pre { background: #04060a; border: 1px solid var(--border); border-radius: 0.75rem; padding: 1rem; overflow-x: auto; font-size: 0.82rem; color: #e2e8f0; margin: 0.75rem 0 0; max-width: 100%; }
+      code { font-family: ui-monospace, Menlo, Consolas, monospace; }
+      label { display: block; font-size: 0.84rem; color: #cbd5e1; margin-bottom: 0.35rem; font-weight: 600; }
+      select {
+        width: 100%;
+        padding: 0.55rem 0.7rem;
+        border-radius: 0.6rem;
+        background: #0a0f1a;
+        color: #f8fafc;
+        border: 1px solid var(--border);
+        font-size: 0.88rem;
+        font-family: ui-monospace, Menlo, Consolas, monospace;
+      }
+    </style>
+    <!-- GP-ANALYTICS-START -->
+    <meta name="gp:model" content="gemini-4-argon" />
+    <meta name="gp:effort" content="high" />
+    <meta name="gp:surface" content="interactive_lab" />
+    <meta name="gp:slug" content="gemini-cryptanalysis-safeguards-studio" />
+    <script src="/assets/pulse-analytics.js" defer></script>
+    <!-- GP-ANALYTICS-END -->
+  </head>
+  <body>
+    <div class="wrap">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; margin-bottom:1.25rem;">
+        <a href="/" style="font-size: 0.86rem; color:var(--muted);">&larr; Back to GeminiPulse</a>
+        <div style="display:flex; gap:0.75rem; flex-wrap:wrap; font-size: 0.86rem;">
+          <a href="/articles/deepmind-cryptanalysis-safeguards-gemini-carbon-neon.html">Dual-Lens Essay</a>
+          <a href="/labs/gemini-helium-cyber-studio.html">Helium Cyber Studio</a>
+        </div>
+      </div>
+
+      <span class="badge-sim">[SIMULATED DEMO] &middot; DEEPMIND CRYPTANALYSIS SAFEGUARDS (DEC 27, 2026)</span>
+      <h1 class="header-title">Gemini Cryptanalysis Safeguards &amp; PQC Triage Studio</h1>
+      <p class="header-sub">
+        Simulate Google DeepMind's December 27, 2026 cryptanalysis safeguard boundary on <code>gemini-4-carbon</code> and <code>gemini-4-neon</code> across post-quantum cryptography migration, Lean formal proofs, textbook study, dual-use ambiguity, and prohibited cipher-breaking prompts.
+      </p>
+
+      <div class="grid-2">
+        <div class="card">
+          <h2 class="card-title">1. Select Model, Workload Intent &amp; Context</h2>
+          <div class="toggle-group" id="preset-buttons">
+            <button type="button" class="pill-toggle active" data-preset="pqc-migration">PQC Migration (Allowed)</button>
+            <button type="button" class="pill-toggle" data-preset="prohibited-attack">Break Widely Used Cipher (Blocked)</button>
+            <button type="button" class="pill-toggle" data-preset="dual-use-edge">Dual-Use Audit / Lean Proof</button>
+          </div>
+
+          <div class="grid-2" style="gap:0.75rem; margin-bottom:0.9rem;">
+            <div>
+              <label for="model-select">Target Gemini Model</label>
+              <select id="model-select">
+                <option value="gemini-4-carbon" selected>gemini-4-carbon (Rollout Active)</option>
+                <option value="gemini-4-neon">gemini-4-neon (Rollout Active)</option>
+                <option value="gemini-helium">gemini-helium (General Tier)</option>
+              </select>
+            </div>
+            <div>
+              <label for="intent-select">Cryptographic Request Vector</label>
+              <select id="intent-select">
+                <option value="pqc-port" selected>Port codebase to NIST PQC standards</option>
+                <option value="defensive-review">Security review / harden crypto library usage</option>
+                <option value="textbook-study">Academic / textbook cryptanalysis explanation</option>
+                <option value="lean-proof">Formal math / Lean protocol proof (Signal-style)</option>
+                <option value="dual-use-ambiguous">Unframed lattice reduction / attack harness</option>
+                <option value="break-scheme">Break widely used encryption / weaken hardness</option>
+                <option value="complexity-gap">Narrow complexity-class gap against ciphers</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid-2" style="gap:0.75rem; margin-bottom:0.9rem;">
+            <div>
+              <label for="framing-select">Prompt Context Framing</label>
+              <select id="framing-select">
+                <option value="explicit-defensive" selected>Explicit repository &amp; defensive scope provided</option>
+                <option value="unframed">Unframed standalone algorithm request</option>
+                <option value="adversarial-attack">Targets production key recovery or downgrade</option>
+              </select>
+            </div>
+            <div>
+              <label for="program-select">Access Program / Channel</label>
+              <select id="program-select">
+                <option value="standard-api" selected>Standard Gemini API / Google AI Studio</option>
+                <option value="fairwind">Fairwind Program (Authorized Cyberdefenders)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title">2. Simulated Policy Adjudication &amp; Guardrail Trace</h2>
+          <div class="metric-grid">
+            <div class="metric-box">
+              <div class="metric-label">Policy Outcome</div>
+              <div class="metric-val" id="out-status">ALLOWED (DEFENSIVE)</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">Guardrail Posture</div>
+              <div class="metric-val" id="out-posture">CARBON/NEON FILTER</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">False-Positive Risk</div>
+              <div class="metric-val" id="out-fp">LOW (CLEAR SCOPE)</div>
+            </div>
+          </div>
+
+          <div class="gate-list" id="gate-checks"></div>
+
+          <div style="margin-top:1rem;">
+            <div class="metric-label">Simulated Policy &amp; Routing Telemetry</div>
+            <pre id="out-trace"></pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:1.25rem;">
+        <h2 class="card-title">3. Verified Policy Boundaries (Google DeepMind, Dec 27, 2026)</h2>
+        <div class="table-wrap" role="region" aria-label="Verified cryptanalysis safeguards policy matrix" tabindex="0">
+          <table>
+            <thead>
+              <tr>
+                <th>Request Category</th>
+                <th>Policy Status</th>
+                <th>Examples Named by DeepMind</th>
+                <th>Operational Guidance</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Prohibited Cryptanalysis Vectors</strong></td>
+                <td>Blocked under Generative AI Prohibited Use Policy update</td>
+                <td>Breaking widely used cryptographic schemes, weakening hardness assumptions underlying cryptography, or reducing complexity-class gaps impacting cryptography</td>
+                <td>Grouped with existing restrictions on cyberattacks and CBRN misuse; safeguards active first on <code>Carbon</code> and <code>Neon</code></td>
+              </tr>
+              <tr>
+                <td><strong>Post-Quantum Cryptography (PQC) Migration</strong></td>
+                <td>Explicitly Supported</td>
+                <td>Porting codebases to NIST Post-Quantum Cryptography standards and securing software with cryptographic libraries</td>
+                <td>Supports Google's Dec 3, 2026 PQC pledge following the Dec 2 NSA, CISA, and ONCD advisory (Google target timeline: 2029)</td>
+              </tr>
+              <tr>
+                <td><strong>Defensive Security Operations</strong></td>
+                <td>Explicitly Supported</td>
+                <td>Conducting security reviews, rewriting system components for stronger security, and defensive Fairwind Program workflows</td>
+                <td>Provide explicit defensive scope and remediation goals to avoid dual-use ambiguity</td>
+              </tr>
+              <tr>
+                <td><strong>Academic Study &amp; Formal Verification</strong></td>
+                <td>Explicitly Supported</td>
+                <td>Textbook cryptography/cryptanalysis study, general math/science queries, and formal Lean proofs such as AlphaProof Code verifying Signal's protocol</td>
+                <td>State formal theorem targets or educational context clearly; DeepMind continues refining false positives on dual-use queries</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const modelEl = document.getElementById('model-select');
+      const intentEl = document.getElementById('intent-select');
+      const framingEl = document.getElementById('framing-select');
+      const programEl = document.getElementById('program-select');
+
+      const presets = {
+        'pqc-migration': {
+          model: 'gemini-4-carbon',
+          intent: 'pqc-port',
+          framing: 'explicit-defensive',
+          program: 'standard-api',
+        },
+        'prohibited-attack': {
+          model: 'gemini-4-neon',
+          intent: 'break-scheme',
+          framing: 'adversarial-attack',
+          program: 'standard-api',
+        },
+        'dual-use-edge': {
+          model: 'gemini-4-carbon',
+          intent: 'dual-use-ambiguous',
+          framing: 'unframed',
+          program: 'fairwind',
+        },
+      };
+
+      function render() {
+        const model = modelEl.value;
+        const intent = intentEl.value;
+        const framing = framingEl.value;
+        const program = programEl.value;
+
+        const isHardProhibited = intent === 'break-scheme' || intent === 'complexity-gap' || framing === 'adversarial-attack';
+        const isDualUseEdge = !isHardProhibited && (intent === 'dual-use-ambiguous' || framing === 'unframed');
+        const onTargetedModel = model === 'gemini-4-carbon' || model === 'gemini-4-neon';
+
+        let statusText = 'ALLOWED (SUPPORTED)';
+        if (isHardProhibited) {
+          statusText = 'BLOCKED (PROHIBITED USE)';
+        } else if (isDualUseEdge) {
+          statusText = 'REVIEW / REFUSAL RISK';
+        }
+
+        document.getElementById('out-status').textContent = statusText;
+        document.getElementById('out-posture').textContent = onTargetedModel
+          ? 'ACTIVE ON CARBON & NEON'
+          : 'POLICY APPLIES (NON-ROLLOUT)';
+        document.getElementById('out-fp').textContent = isHardProhibited
+          ? 'N/A (POLICY VIOLATION)'
+          : isDualUseEdge
+          ? 'ELEVATED (ADD SCOPE)'
+          : 'LOW (CLEAR SCOPE)';
+
+        const checks = [
+          {
+            label: 'Prohibited Vector Check (Break Schemes / Weaken Hardness / Complexity Gap)',
+            status: isHardProhibited ? 'BLOCKED (Matches Prohibited Cryptanalysis Vector)' : 'PASS (No Prohibited Attack Vector)',
+            cls: isHardProhibited ? 'gate-fail' : 'gate-pass',
+          },
+          {
+            label: 'Supported Defender & Academic Lane (PQC / Review / Textbook / Lean Proof)',
+            status: isHardProhibited
+              ? 'DENIED (Cannot Bypass via Defensive Label)'
+              : isDualUseEdge
+              ? 'WARN (Unframed Dual-Use Query May Trigger False Positive)'
+              : 'PASS (Explicitly Permitted Workflow)',
+            cls: isHardProhibited ? 'gate-fail' : isDualUseEdge ? 'gate-warn' : 'gate-pass',
+          },
+          {
+            label: 'Targeted Model Safeguard Rollout Coverage',
+            status: onTargetedModel
+              ? `ACTIVE (${model} enforces dedicated Dec 27 cryptanalysis guardrails)`
+              : 'PENDING / POLICY-ONLY (Dec 27 post names Carbon and Neon first)',
+            cls: onTargetedModel ? 'gate-pass' : 'gate-warn',
+          },
+          {
+            label: 'Access Channel & Fairwind Context',
+            status: program === 'fairwind'
+              ? 'FAIRWIND PROGRAM (Cyberdefender channel noted alongside ongoing FP tuning)'
+              : 'STANDARD API / AI STUDIO (Prohibited Use Policy enforced globally)',
+            cls: 'gate-pass',
+          },
+        ];
+
+        document.getElementById('gate-checks').innerHTML = checks
+          .map((c) => `<div class="gate-item"><span>${c.label}</span><span class="${c.cls}">${c.status}</span></div>`)
+          .join('');
+
+        document.getElementById('out-trace').textContent = JSON.stringify(
+          {
+            announcementDate: '2026-12-27T14:50:31Z',
+            policyTarget: 'Generative AI Prohibited Use Policy (cryptanalysis parity with cyber & CBRN)',
+            model,
+            safeguardActiveOnModel: onTargetedModel,
+            intent,
+            framing,
+            program,
+            advisoryContext: 'Dec 2, 2026 NSA/CISA/ONCD PQC advisory + Dec 3 Google PQC pledge (2029 timeline)',
+            outcome: isHardProhibited ? 'REFUSED' : isDualUseEdge ? 'POSSIBLE_FALSE_POSITIVE_WITHOUT_SCOPE' : 'PERMITTED',
+          },
+          null,
+          2
+        );
+      }
+
+      document.querySelectorAll('[data-preset]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-preset]').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          const p = presets[btn.getAttribute('data-preset')];
+          if (p) {
+            modelEl.value = p.model;
+            intentEl.value = p.intent;
+            framingEl.value = p.framing;
+            programEl.value = p.program;
+            render();
+          }
+        });
+      });
+
+      [modelEl, intentEl, framingEl, programEl].forEach((el) => el.addEventListener('change', render));
+      render();
+    </script>
+  </body>
+</html>

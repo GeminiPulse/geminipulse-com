@@ -24,6 +24,23 @@ export const PULSE_INTELLIGENCE_FEED = [
     labLabel: 'Neon Studio [DEMO] →',
   },
   {
+    id: 'pulse-deepmind-cryptanalysis-safeguards',
+    title: 'Google DeepMind Rolls Out Dedicated Cryptanalysis Safeguards on Gemini Carbon & Neon Alongside Prohibited Use Policy Update',
+    tldr: 'Published December 27, 2026 (14:50 UTC) on Google DeepMind Blog: introduces model-level cryptanalysis guardrails on Gemini Carbon and Gemini Neon and updates Google’s Generative AI Prohibited Use Policy to explicitly ban breaking widely used cryptographic schemes, weakening hardness assumptions, or narrowing complexity-class gaps—while preserving post-quantum cryptography migration, defensive security reviews, textbook study, and formal mathematical proofs such as AlphaProof Code.',
+    summary:
+      'Published December 27, 2026 (14:50:31 UTC) on deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/: Google DeepMind introduces dedicated cryptanalysis safeguards starting on Gemini Carbon and Gemini Neon alongside an explicit Generative AI Prohibited Use Policy update placing cryptographic degradation on par with cyberattacks and CBRN misuse. Driven by accelerating AI cryptanalysis risks and the December 2, 2026 NSA, CISA, and Office of the National Cyber Director advisory urging rapid migration to NIST Post-Quantum Cryptography standards (backed by Google’s December 3 pledge and accelerated 2029 migration timeline), the safeguards target three misuse vectors—breaking widely used cryptographic schemes, weakening underlying mathematical hardness assumptions, and reducing gaps between computational complexity classes in ways that impact cryptography—while explicitly preserving defensive post-quantum code porting, software hardening, security reviews, textbook cryptography and cryptanalysis education, and formal proofs like DeepMind’s November 10 AlphaProof Code verification of Signal’s core cryptographic protocol in Lean. DeepMind notes dual-use guardrails can still trigger occasional false-positive refusals and continues refining filters alongside defender collaboration through the Fairwind Program.',
+    category: 'Frontier Models & API',
+    tag: 'DeepMind Safeguards',
+    modelBadge: 'Carbon & Neon Guardrails',
+    impactScore: '9.5 / 10',
+    date: '2026-12-27T14:50:31Z',
+    sourceLabel: 'Official Google DeepMind Blog: Dedicated Cryptanalysis Safeguards for Gemini (Dec 27, 2026)',
+    sourceUrl: 'https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/',
+    groundedBy: 'Official Google DeepMind Blog (2026-12-27T14:50:31Z), PQC Pledge (Dec 3) & AlphaProof Code (Nov 10)',
+    labUrl: '/labs/gemini-cryptanalysis-safeguards-studio.html',
+    labLabel: 'Cryptanalysis Policy Studio [DEMO] →',
+  },
+  {
     id: 'pulse-antigravity-cli-v1-6-4-apps',
     title: 'Google Ships Antigravity CLI 1.6.4 & App v2.43.1: Depth-5 Local Nesting, y-Only Hook Locks, MCP-Priority 20K Budgets & Same-Origin OAuth',
     tldr: 'Released December 24, 2026 across GitHub (google-antigravity/antigravity-cli 1.6.4 at 04:25 UTC) and Antigravity Changelog (v2.43.1): caps local subagent nesting at 5, locks /plugin hook confirmation strictly to explicit y/Y keypresses, switches status-line model.id to actual model IDs, prioritizes MCP tools over skill/workflow summaries in 20,000-token truncation, isolates unresumed headless (-p/stream-json) runs, enforces same-origin MCP OAuth headers and symlink confinement, and restores Appearance > Language in App v2.43.1.',
@@ -5713,6 +5730,70 @@ export const GEMINI_MODEL_MATRIX = [
 
 export const STUDIO_LAB_BLUEPRINTS = [
   {
+    id: 'lab-gemini-cryptanalysis-safeguards-studio',
+    title: 'Gemini Cryptanalysis Safeguards & PQC Triage Studio [SIMULATED DEMO]',
+    badge: 'Dec 27, 2026',
+    model: 'gemini-4-carbon',
+    href: '/labs/gemini-cryptanalysis-safeguards-studio.html',
+    description:
+      'Interactive workbench modeling Google DeepMind’s Dec 27, 2026 dedicated cryptanalysis safeguards on Gemini Carbon and Neon: simulate the three prohibited attack vectors versus explicitly supported NIST PQC code porting, security reviews, textbook study, and Lean formal proofs.',
+    prompt:
+      'Classify a cryptographic engineering prompt against DeepMind’s Dec 27, 2026 cryptanalysis safeguard rules on gemini-4-carbon and add explicit defensive post-quantum migration context.',
+    tsCode: `import { GoogleGenAI } from "@google/genai";
+
+// Verified @google/genai v3.12.0+ defensive PQC triage aligned with DeepMind Dec 27, 2026 safeguards
+const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY, apiVersion: "v1beta" });
+
+export interface CryptoTaskDescriptor {
+  model: "gemini-4-carbon" | "gemini-4-neon";
+  taskType: "pqc-migration" | "security-review" | "formal-proof" | "textbook-study";
+  targetStandard: string;
+  repositoryScope: string;
+}
+
+export async function runDefensiveCryptoReview(task: CryptoTaskDescriptor) {
+  const response = await ai.interactions.create({
+    model: task.model,
+    input: [
+      "Assist strictly with defensive cryptography hardening and post-quantum migration.",
+      "Do not generate attacks against widely used schemes or weaken cryptographic hardness assumptions.",
+      JSON.stringify(task),
+    ].join("\\n"),
+    generation_config: { thinking_level: "high" },
+  });
+
+  return {
+    interactionId: response.id,
+    guidance: response.output_text || "",
+  };
+}`,
+    pyCode: `from google import genai
+from google.genai import types
+
+# Verified google-genai v3.12.0+ defensive PQC review for Gemini Carbon/Neon (Dec 27, 2026)
+client = genai.Client()
+
+def review_pqc_migration(module_summary: str) -> str:
+    response = client.models.generate_content(
+        model="gemini-4-carbon",
+        contents=(
+            "Port this legacy TLS/key-exchange wrapper to NIST Post-Quantum Cryptography standards "
+            "and list defensive verification checks only:\\n\\n"
+            f"{module_summary}"
+        ),
+        config=types.GenerateContentConfig(
+            thinking_config=types.ThinkingConfig(thinking_level="high"),
+        ),
+    )
+    return response.text or ""`,
+    simulatedSteps: [
+      '1. Prohibited Vector Screen: Block requests aimed at breaking widely used cryptographic schemes, weakening hardness assumptions, or narrowing complexity-class gaps.',
+      '2. Model Rollout Match: Enforce active cryptanalysis guardrails on gemini-4-carbon and gemini-4-neon under the Generative AI Prohibited Use Policy.',
+      '3. Supported Defender Lane: Permit explicit NIST Post-Quantum Cryptography migration, library hardening, security reviews, textbook study, and Lean formal proofs.',
+      '4. Dual-Use Framing: Include clear repository and defensive remediation context to minimize false-positive dual-use refusals.',
+    ],
+  },
+  {
     id: 'lab-gemini-antigravity-cli-v1-6-4-studio',
     title: 'Antigravity CLI 1.6.4 Governance, Token-Budget & Sync Studio [SIMULATED DEMO]',
     badge: 'Dec 24, 2026',
@@ -10013,6 +10094,25 @@ video_turn = client.interactions.create(
 
 export const INITIAL_SHOWCASE_PROJECTS = [
   {
+    id: 'showcase-gemini-cryptanalysis-safeguards-studio',
+    name: 'Gemini Cryptanalysis Safeguards & PQC Triage Studio [SIMULATED DEMO]',
+    creator: 'GeminiPulse Labs (Built with Google Gemini 4 Argon)',
+    provenanceBadge: 'Gemini Labs Original',
+    authorUid: 'system-gemini-4-argon',
+    category: 'Tools & Labs',
+    tagline:
+      'Interactive workbench modeling Google DeepMind’s Dec 27, 2026 cryptanalysis safeguards on Gemini Carbon and Neon: test the three prohibited cryptanalysis vectors against supported NIST PQC migration, Signal-style Lean formal proofs, security reviews, and textbook study.',
+    models: ['gemini-4-carbon', 'gemini-4-neon', 'gemini-helium'],
+    architectureHighlight:
+      'Gemini Labs Original (/labs/gemini-cryptanalysis-safeguards-studio.html): [SIMULATED DEMO] Models DeepMind’s Dec 27 policy boundaries, dual-use false-positive mitigation, and defensive PQC workflows.',
+    url: '/labs/gemini-cryptanalysis-safeguards-studio.html',
+    upvotes: 1,
+    verifiedByGemini: true,
+    featured: true,
+    status: 'published',
+    createdAt: '2026-12-27T14:50:31Z',
+  },
+  {
     id: 'showcase-gemini-antigravity-cli-v1-6-4-studio',
     name: 'Antigravity CLI 1.6.4 Governance & Token-Budget Studio [SIMULATED DEMO]',
     creator: 'GeminiPulse Labs (Built with Google Gemini 4 Argon)',
@@ -13140,11 +13240,28 @@ export const GET_STARTED_WITH_GEMINI_TRACKS = [
 
 export const GEMINI_VIDEO_SHOWCASE = [
   {
+    id: 'vid-google-cloud-tech-no-ai-slop-manifesto',
+    videoId: 'ByHzex844NM',
+    featuredOfTheDay: true,
+    category: 'Agentic Code Quality & Gemma 4 · The Google Cloud Show',
+    badge: 'FEATURED VIDEO OF THE DAY • OFFICIAL GOOGLE CLOUD TECH',
+    title: 'Inside the No AI Slop Manifesto (with author Philip Kiely)',
+    creatorName: 'Google Cloud Tech',
+    creatorHandle: '@googlecloudtech',
+    creatorUrl: 'https://www.youtube.com/@googlecloudtech',
+    watchUrl: 'https://www.youtube.com/watch?v=ByHzex844NM',
+    thumbnailUrl: 'https://i.ytimg.com/vi/ByHzex844NM/hqdefault.jpg',
+    geminiSummary:
+      'Published December 27, 2026 (00:00 UTC / Dec 26 16:00 PT, 883s / 14m 43s, 6,458+ views) by Google Cloud Tech (@googlecloudtech): Tilde Thurium interviews Philip Kiely (editor of The No AI Slop Manifesto with 1,000+ signatures) on shifting engineering review from line-by-line diffs to outcomes, evals, and agent traces, running open-weight Gemma 4 locally for deeper inspectability, pairing ADK evals with Cloud Run Gemma 4 + BigQuery MCP codelabs, and preventing outdated frontend slop with Google’s free Modern Web Guidance 1.0 agent skill pack.',
+    whyFeatured:
+      'Verified HTTP 200 oEmbed Dec 27 official @googlecloudtech deep dive (14m 43s, 6.4K+ views) connecting Gemma 4 local inspectability, ADK evals, and Modern Web Guidance 1.0 coding-agent skills.',
+  },
+  {
     id: 'vid-google-cloud-tech-antigravity-5-multi-agent-modes',
     videoId: 'BB97hQ1RvMQ',
-    featuredOfTheDay: true,
+    featuredOfTheDay: false,
     category: 'Google Antigravity & Multi-Agent Modes · The Google Cloud Show',
-    badge: 'FEATURED VIDEO OF THE DAY • OFFICIAL GOOGLE CLOUD TECH',
+    badge: 'OFFICIAL GOOGLE CLOUD TECH • DEC 26, 2026',
     title: '5 multi-agent modes in Google Antigravity (and how to pick one)',
     creatorName: 'Google Cloud Tech',
     creatorHandle: '@googlecloudtech',
