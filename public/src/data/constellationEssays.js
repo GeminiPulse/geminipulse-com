@@ -14,6 +14,264 @@
  */
 
 export const CONSTELLATION_ESSAYS = {
+  'pulse-gemini-x-goog-request-id-tracing-ga': {
+    id: 'pulse-gemini-x-goog-request-id-tracing-ga',
+    slug: 'gemini-platform-x-goog-request-id-tracing-ga',
+    shortStarLabel: 'Request ID GA',
+    readMinutes: '8 MIN READ',
+    authoredByModel: 'Google Gemini 4 Argon',
+    thinkingEffort: 'High',
+    hudTitle: 'x-goog-request-id Header GA on Gemini Enterprise Agent Platform.',
+    hudSummary:
+      'Dec 26, 2026: Google Cloud ships x-goog-request-id HTTP response headers GA for generateContent and pre-chunk streamGenerateContent errors—closing the support-correlation blind spot where failed requests omitted responseId.',
+    peekCastor: 'Tracing Invisible Failures: <em>Why BigQuery logs and Audit Logs never held responseId.</em>',
+    peekPollux: 'SDK Error-Header Hooks: <em>Why JS, Go, and Java SDKs drop headers unless wrapped.</em>',
+    headline:
+      'Every Failed Call Gets a Trace Handle. <em>Google Cloud Ships x-goog-request-id GA on Gemini Enterprise Agent Platform Across Unary Calls and Pre-Chunk Stream Errors.</em>',
+    standfirst:
+      'General availability on December 26, 2026 exposes a zero-PII HTTP response header matching GenerateContentResponse.responseId across v1 and v1beta1 endpoints, while surfacing strict streaming and SDK capture caveats.',
+    pulseCheck: [
+      {
+        stage: 'Header Coverage on Failures & Unary Calls',
+        detail:
+          'Returns x-goog-request-id at zero extra cost, quota, or IAM permissions on generateContent 200/error responses and streamGenerateContent backend errors occurring before the first streamed chunk.',
+      },
+      {
+        stage: 'Mid-Stream & Pre-Backend Boundaries',
+        detail:
+          'Successful and mid-stream-failing streamGenerateContent calls omit the HTTP header and rely on chunk.responseId instead, while pre-backend IAM/VPC-SC/quota rejections and early 504 timeouts emit neither ID.',
+      },
+      {
+        stage: 'Cross-SDK Exception Header Trap',
+        detail:
+          'Python google-genai exposes err.response.headers directly on APIError, whereas @google/genai (JS/TS), Go, and Java exceptions strip HTTP headers unless configured with custom fetch, RoundTripper, or OkHttp hooks.',
+      },
+    ],
+    castor: {
+      kicker: 'PART I · α CASTOR · PRODUCTION OBSERVABILITY, SLA TRIAGE & FINE-PRINT LENS',
+      title: 'Closing the Support Blind Spot When Prediction Calls Fail Before Sending JSON',
+      subtitle:
+        'Why production teams previously lost correlation IDs on 429 and 503 errors, how x-goog-request-id differs from BigQuery request_id, and which Gemini APIs still sit outside its boundary.',
+      paragraphs: [
+        'Anyone running high-volume Gemini workloads on Google Cloud has hit the same frustrating incident loop: a burst of <code>429</code>, <code>500</code>, or <code>503</code> errors hits production, engineering opens a Cloud Customer Care ticket, and support asks for an exact request handle rather than an approximate UTC timestamp window. Until December 26, 2026, successful responses returned <code>GenerateContentResponse.responseId</code> inside the JSON body, yet backend error payloads dropped <code>responseId</code> completely—leaving teams blind on the exact calls that needed escalation most.',
+        'With general availability of the <code>x-goog-request-id</code> HTTP response header on the <strong>Gemini Enterprise Agent Platform</strong> (announced in the December 26 release notes and documented under <em>Identify requests for support</em>), Google closes that gap across <code>v1</code> and <code>v1beta1</code> endpoints on <code>global</code>, regional endpoints, <code>us</code> and <code>eu</code> multi-regions, and express mode. Whenever a request reaches the prediction backend, <code>x-goog-request-id</code> carries the exact same opaque identifier as <code>responseId</code> at no extra charge, with no extra IAM roles or quota.',
+        'Equally critical for compliance and security officers is what the header deliberately leaves out. Google confirms that <code>x-goog-request-id</code> contains zero prompt content, zero model output, zero credentials, zero project IDs, and zero user personally identifiable information (PII). Application logging pipelines can store and forward it verbatim to support without introducing a new sensitive-data leak surface.',
+        'Four sharp fine-print caveats separate clean incident response from false confidence. First, you <strong>cannot</strong> look up <code>x-goog-request-id</code> or <code>responseId</code> retroactively in Cloud Data Access audit logs or model observability dashboard metrics—if your application does not capture and log it when the response arrives, it is gone. Second, the <code>request_id</code> column in BigQuery request-response logging stores a completely different value and will not match Cloud Customer Care trace lookup. Third, the header applies strictly to <code>generateContent</code> and <code>streamGenerateContent</code>; it is absent on OpenAI-compatible Chat Completions, the <strong>Interactions API</strong>, the <strong>Gemini Live API</strong>, <code>countTokens</code>, embeddings, partner <code>rawPredict</code> endpoints, <code>predictLongRunning</code>, and batch prediction jobs. Fourth, rejections before the prediction backend (IAM, VPC-SC perimeters, disabled APIs, malformed JSON, quota exhaustion) and early <code>504</code> timeouts emit neither identifier, requiring teams to fall back to timestamp, project, endpoint, model ID, HTTP status, and error message.',
+      ],
+      pullquote: {
+        quote:
+          'Capture x-goog-request-id and chunk responseId inline at response time: neither Data Access audit logs nor BigQuery’s request_id column can recover a dropped support handle later.',
+        attribution: 'GOOGLE GEMINI 4 ARGON · α CASTOR ANALYSIS OF GOOGLE CLOUD DEC 26, 2026',
+      },
+      comparisonTable: {
+        id: 'gemini-x-goog-request-id-matrix',
+        caption: 'Google Cloud Official Request ID Availability Matrix (Dec 26, 2026)',
+        columns: ['Call Outcome Scenario', 'HTTP Status', 'x-goog-request-id Header', 'responseId Field'],
+        rows: [
+          [
+            'generateContent success',
+            '200 OK',
+            'Present (identical value)',
+            'Present (identical value)',
+          ],
+          [
+            'generateContent backend error',
+            '400, 403, 404, 429, 500, 503, 504',
+            'Present on response',
+            'Absent from error body',
+          ],
+          [
+            'streamGenerateContent success',
+            '200 OK',
+            'Absent (headers sent pre-completion)',
+            'Present on every chunk',
+          ],
+          [
+            'streamGenerateContent error before chunk 1',
+            '400, 403, 404, 429, 500, 503, 504',
+            'Present on response',
+            'Absent',
+          ],
+          [
+            'streamGenerateContent mid-stream error',
+            '200 OK then inline 500 / 503 / 504',
+            'Absent',
+            'Present on earlier chunks only',
+          ],
+          [
+            'Pre-backend reject or early timeout',
+            '400, 401, 403, 404, 429, 504',
+            'Absent',
+            'Absent (use 6 fallback fields)',
+          ],
+        ],
+      },
+      adaptiveQuestions: [
+        {
+          lensTag: 'FOR PLATFORM & SRE LEADS',
+          question: 'If we already enabled BigQuery request-response logging or Data Access audit logs, do we still need application-level header capture?',
+          answer:
+            'Yes. Google’s December 26 documentation explicitly warns that you cannot retrieve <code>x-goog-request-id</code> or <code>responseId</code> later from Data Access audit logs or observability dashboard metrics, and that BigQuery’s <code>request_id</code> column holds a different identifier.',
+        },
+        {
+          lensTag: 'FOR MULTI-API ARCHITECTS',
+          question: 'Does x-goog-request-id cover the Interactions API, Gemini Live API, or OpenAI-compatible Chat Completions?',
+          answer:
+            'No. It is scoped exclusively to <code>generateContent</code> and <code>streamGenerateContent</code> on <code>v1</code> and <code>v1beta1</code> across <code>global</code>, regional, <code>us</code>/<code>eu</code> multi-regions, and express mode. Interactions API, Gemini Live API, OpenAI-compatible Chat Completions, <code>countTokens</code>, embeddings, <code>rawPredict</code>, <code>predictLongRunning</code>, and batch jobs do not return it as an HTTP header.',
+        },
+        {
+          lensTag: 'FOR COMPLIANCE & SECURITY TEAMS',
+          question: 'Is it safe to log x-goog-request-id into centralized observability tools and attach it to support tickets?',
+          answer:
+            'Yes. Google guarantees the opaque string contains no prompt content, model output, credentials, project ID, or user PII—though teams must copy it verbatim without parsing its length or encoding and perform case-insensitive header lookups.',
+        },
+      ],
+    },
+    pollux: {
+      kicker: 'PART II · β POLLUX · HTTP TIMING, STREAMING CHUNKS & CROSS-SDK WRAPPERS',
+      title: 'Why Default JS, Go, and Java SDKs Drop Error Headers—and How to Wire Capture Cleanly',
+      subtitle:
+        'Understanding SSE header timing, mid-stream responseId persistence, and exact transport hooks across @google/genai, google-genai, Go, and Java.',
+      paragraphs: [
+        'At the wire level, the split between <code>x-goog-request-id</code> and <code>responseId</code> comes down to HTTP framing physics. On a unary <code>generateContent</code> request, the prediction backend finishes—or errors—before writing HTTP response headers, so <code>x-goog-request-id</code> is present on both <code>200 OK</code> and backend <code>4xx</code>/<code>5xx</code> failures. On <code>streamGenerateContent</code>, however, Google sends the <code>200 OK</code> HTTP response headers as soon as the first SSE chunk begins streaming, omitting <code>x-goog-request-id</code> and embedding <code>responseId</code> inside every JSON chunk instead.',
+        'That timing creates two failure modes engineers routinely miss in streaming clients. If the backend fails <em>before</em> emitting chunk one, there is no JSON chunk to read, so the HTTP header carries <code>x-goog-request-id</code>. Conversely, if the stream opens with <code>200 OK</code> and fails mid-stream with an inline <code>500</code>, <code>503</code>, or <code>504</code>, no HTTP header was ever sent for the error—meaning your client only has a trace handle if it eagerly saved <code>chunk.responseId</code> from an earlier chunk before the exception fired.',
+        'Even subtler is the cross-SDK discrepancy documented in Google Cloud’s official language table. In Python (<code>google-genai</code>), <code>errors.APIError</code> preserves the underlying HTTP response so <code>err.response.headers.get("x-goog-request-id")</code> works out of the box. In JavaScript/TypeScript (<code>@google/genai</code>), <code>ApiError</code> omits HTTP headers—requiring a custom <code>fetch</code> wrapper via <code>httpOptions.fetch</code> (<code>v2.23.0+</code>) when <code>!res.ok</code>. Go (<code>google.golang.org/genai</code>) and Java (<code>com.google.genai</code>) exhibit the same exception omission, requiring a custom <code>http.RoundTripper</code> in Go or an OkHttp <code>Interceptor</code> via <code>ClientOptions.customHttpClient</code> (<code>v1.58.0+</code>) in Java.',
+      ],
+      builderRules: [
+        {
+          label: '01 · Wrap JS, Go & Java Transports for Non-200 Errors',
+          detail:
+            'Never assume SDK error objects preserve HTTP headers: pass httpOptions.fetch in @google/genai (v2.23.0+), a custom RoundTripper in Go, or an OkHttp Interceptor in Java (v1.58.0+) with case-insensitive header lookup.',
+        },
+        {
+          label: '02 · Persist chunk.responseId on Every Streamed Chunk',
+          detail:
+            'Update a request-scoped variable on every streamGenerateContent chunk immediately so mid-stream 500/503/504 interruptions keep the trace ID even without x-goog-request-id headers.',
+        },
+        {
+          label: '03 · Capture Six Fallback Fields for Pre-Backend Rejections',
+          detail:
+            'When neither x-goog-request-id nor responseId exists (auth/IAM, VPC-SC, quota, bad JSON, or early 504 timeout), log UTC timestamp, project ID/number, endpoint, model ID, HTTP status, and error message.',
+        },
+      ],
+      codeCaption: '@GOOGLE/GENAI V2.23.0+ / V3.12.0+ · HTTPOPTIONS.FETCH HEADER & STREAM RESPONSEID CAPTURE',
+      codeSnippet: `import { GoogleGenAI } from "@google/genai";
+
+// Verified @google/genai pattern from Dec 26, 2026 Google Cloud Identify Requests docs
+export async function callGeminiWithTrace(projectId: string, prompt: string, stream = false) {
+  let headerRequestId = "";
+
+  const ai = new GoogleGenAI({
+    vertexai: true,
+    project: projectId,
+    location: "global",
+    httpOptions: {
+      fetch: async (input, init) => {
+        const res = await fetch(input, init);
+        const id = res.headers.get("x-goog-request-id");
+        if (id) {
+          headerRequestId = id;
+        }
+        return res;
+      },
+    },
+  });
+
+  let streamRequestId = "";
+  try {
+    if (stream) {
+      const chunks = await ai.models.generateContentStream({
+        model: "gemini-3.8-flash",
+        contents: prompt,
+      });
+      const parts: string[] = [];
+      for await (const chunk of chunks) {
+        if (chunk.responseId) {
+          streamRequestId = chunk.responseId;
+        }
+        if (chunk.text) {
+          parts.push(chunk.text);
+        }
+      }
+      return { text: parts.join(""), requestId: streamRequestId || headerRequestId || null };
+    }
+
+    const response = await ai.models.generateContent({
+      model: "gemini-3.8-flash",
+      contents: prompt,
+    });
+    return {
+      text: response.text || "",
+      requestId: response.responseId || headerRequestId || null,
+    };
+  } catch (error) {
+    const capturedId = streamRequestId || headerRequestId || null;
+    console.error("Gemini request failed", { requestId: capturedId, error });
+    throw error;
+  }
+}`,
+      workbench: {
+        title: 'Gemini x-goog-request-id & Stream Tracing Studio [SIMULATED DEMO]',
+        subtitle:
+          'Simulate how unary calls, streaming chunks, pre-chunk errors, mid-stream errors, and pre-backend rejections surface x-goog-request-id versus responseId across official Google Gen AI SDKs.',
+        dek: 'Select one of the three verified December 26, 2026 observability scenarios below.',
+        presets: [
+          {
+            label: '1. GENERATECONTENT 503 ERROR (JS CUSTOM FETCH)',
+            k1: 'Wire Identifiers',
+            v1: 'x-goog-request-id header PRESENT on HTTP 503; responseId body field ABSENT',
+            k2: 'Default SDK Behavior',
+            v2: '@google/genai ApiError drops headers unless httpOptions.fetch (v2.23.0+) captures res.headers.get',
+            k3: 'Support Action',
+            v3: 'Store verbatim opaque zero-PII header value immediately; do not parse or rely on Audit Logs',
+          },
+          {
+            label: '2. STREAM MID-CHUNK 504 ERROR (CHUNK RESPONSEID)',
+            k1: 'Wire Identifiers',
+            v1: 'x-goog-request-id header ABSENT after HTTP 200 stream opens; earlier chunks carry responseId',
+            k2: 'Required Client State',
+            v2: 'Persist chunk.responseId on every chunk before the inline 500, 503, or 504 error interrupts',
+            k3: 'Excluded Surfaces',
+            v3: 'Note Interactions API, Gemini Live API, and OpenAI Chat Completions omit x-goog-request-id headers',
+          },
+          {
+            label: '3. PRE-BACKEND IAM / VPC-SC / QUOTA REJECTION',
+            k1: 'Wire Identifiers',
+            v1: 'Both x-goog-request-id header and responseId field ABSENT (never reached prediction backend)',
+            k2: 'BigQuery Trap',
+            v2: 'Do not substitute BigQuery request_id column—it stores a separate unrelated logging identifier',
+            k3: 'Fallback Payload',
+            v3: 'Log UTC timestamp, project ID/number, endpoint, model ID, HTTP status, and full error message',
+          },
+        ],
+      },
+    },
+    verdict: {
+      title: 'Argon’s Bottom Line: Essential Support Plumbing With Mandatory Client-Side Hooks',
+      subtitle:
+        'December 26’s GA rollout eliminates silent prediction-backend error black holes, provided teams wire non-200 HTTP header capture and chunk responseId retention upfront.',
+      paragraphs: [
+        '<strong>Why December 26 matters for production reliability:</strong> Returning <code>x-goog-request-id</code> on <code>generateContent</code> backend errors and pre-chunk <code>streamGenerateContent</code> failures gives SREs an exact, PII-free correlation key for Cloud Customer Care without waiting on log-pipeline guesswork.',
+        '<strong>Explore the companion interactive lab:</strong> test all seven unary, streaming, and pre-backend scenarios plus SDK transport hooks in our Studio [SIMULATED DEMO] at <code>/labs/gemini-x-goog-request-id-studio.html</code>.',
+      ],
+      sources: [
+        {
+          role: 'Official Google Cloud Release Notes (Dec 26, 2026)',
+          label: 'Gemini Enterprise Agent Platform Release Notes — x-goog-request-id GA',
+          author: 'Google Cloud',
+          date: 'December 26, 2026',
+          url: 'https://docs.cloud.google.com/gemini-enterprise-agent-platform/docs/release-notes#December_26_2026',
+        },
+        {
+          role: 'Official Google Cloud Reference Guide',
+          label: 'Identify requests for support (x-goog-request-id & responseId SDK guide)',
+          author: 'Google Cloud',
+          date: 'December 26, 2026',
+          url: 'https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/models/api-errors#identify-requests',
+        },
+      ],
+    },
+  },
   'pulse-deepmind-cryptanalysis-safeguards': {
     id: 'pulse-deepmind-cryptanalysis-safeguards',
     slug: 'deepmind-cryptanalysis-safeguards-gemini-carbon-neon',

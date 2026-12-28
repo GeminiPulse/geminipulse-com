@@ -41,6 +41,23 @@ export const PULSE_INTELLIGENCE_FEED = [
     labLabel: 'Cryptanalysis Policy Studio [DEMO] →',
   },
   {
+    id: 'pulse-gemini-x-goog-request-id-tracing-ga',
+    title: 'Google Cloud Ships x-goog-request-id Header GA on Gemini Enterprise Agent Platform for Error & Stream Tracing',
+    tldr: 'Released December 26, 2026 on Google Cloud Gemini Enterprise Agent Platform Release Notes and Identify Requests Reference: makes the opaque, zero-PII x-goog-request-id HTTP response header generally available at no charge on v1 and v1beta1 generateContent responses and streamGenerateContent pre-chunk errors—matching GenerateContentResponse.responseId while requiring custom HTTP hooks in JS, Go, and Java SDKs on non-200 errors.',
+    summary:
+      'Published December 26, 2026 on docs.cloud.google.com/gemini-enterprise-agent-platform/docs/release-notes and detailed in docs.cloud.google.com/gemini-enterprise-agent-platform/reference/models/api-errors#identify-requests: makes the x-goog-request-id HTTP response header generally available across global, regional, us, eu, and express-mode endpoints on v1 and v1beta1 generateContent and streamGenerateContent at zero additional cost, quota, or IAM permissions. Returning the exact same opaque identifier as responseId without prompt content, credentials, or PII, x-goog-request-id supplies a support-ready correlation handle on generateContent backend errors (400, 403, 404, 429, 500, 503, 504) and streamGenerateContent backend errors before the first chunk, where responseId is absent from error JSON. On successful or mid-stream-failing streamGenerateContent calls, HTTP headers are omitted and callers must persist responseId from streamed chunks, while pre-backend IAM/VPC-SC/quota rejections and timeouts omit both identifiers. Google explicitly notes that x-goog-request-id cannot be looked up later in Data Access audit logs or metrics, differs from the BigQuery request_id logging column, is excluded from OpenAI-compatible Chat Completions, the Interactions API, the Gemini Live API, countTokens, embeddings, rawPredict, predictLongRunning, and batch jobs, and requires httpOptions.fetch (JS v2.23.0+), custom http.RoundTripper (Go), or OkHttp Interceptor (Java v1.58.0+) to read headers on SDK error exceptions (Python google-genai exposes err.response.headers directly).',
+    category: 'Frontier Models & API',
+    tag: 'Cloud Platform Observability GA',
+    modelBadge: 'x-goog-request-id GA',
+    impactScore: '9.1 / 10',
+    date: '2026-12-26T18:00:00Z',
+    sourceLabel: 'Official Google Cloud Release Notes & Identify Requests Reference (Dec 26, 2026)',
+    sourceUrl: 'https://docs.cloud.google.com/gemini-enterprise-agent-platform/docs/release-notes#December_26_2026',
+    groundedBy: 'Google Cloud Gemini Enterprise Agent Platform Release Notes & API Errors Reference (Dec 26, 2026)',
+    labUrl: '/labs/gemini-x-goog-request-id-studio.html',
+    labLabel: 'Request ID Tracing Studio [DEMO] →',
+  },
+  {
     id: 'pulse-antigravity-cli-v1-6-4-apps',
     title: 'Google Ships Antigravity CLI 1.6.4 & App v2.43.1: Depth-5 Local Nesting, y-Only Hook Locks, MCP-Priority 20K Budgets & Same-Origin OAuth',
     tldr: 'Released December 24, 2026 across GitHub (google-antigravity/antigravity-cli 1.6.4 at 04:25 UTC) and Antigravity Changelog (v2.43.1): caps local subagent nesting at 5, locks /plugin hook confirmation strictly to explicit y/Y keypresses, switches status-line model.id to actual model IDs, prioritizes MCP tools over skill/workflow summaries in 20,000-token truncation, isolates unresumed headless (-p/stream-json) runs, enforces same-origin MCP OAuth headers and symlink confinement, and restores Appearance > Language in App v2.43.1.',
@@ -5730,6 +5747,86 @@ export const GEMINI_MODEL_MATRIX = [
 
 export const STUDIO_LAB_BLUEPRINTS = [
   {
+    id: 'lab-gemini-x-goog-request-id-studio',
+    title: 'Gemini x-goog-request-id & Stream Tracing Studio [SIMULATED DEMO]',
+    badge: 'Dec 26, 2026',
+    model: 'gemini-3.8-flash',
+    href: '/labs/gemini-x-goog-request-id-studio.html',
+    description:
+      'Interactive workbench modeling Google Cloud’s Dec 26, 2026 GA release of x-goog-request-id on Gemini Enterprise Agent Platform: test all 7 unary, streaming, pre-chunk error, mid-stream error, and pre-backend rejection states plus SDK error-header wrappers.',
+    prompt:
+      'Audit a Vertex AI / Gemini Enterprise Agent Platform client wrapper to capture x-goog-request-id headers on backend errors and chunk.responseId across streaming responses.',
+    tsCode: `import { GoogleGenAI } from "@google/genai";
+
+// Verified @google/genai v2.23.0+ / v3.12.0+ custom fetch hook for x-goog-request-id on errors
+let lastRequestId = "";
+
+const ai = new GoogleGenAI({
+  vertexai: true,
+  project: process.env.GOOGLE_CLOUD_PROJECT,
+  location: "global",
+  httpOptions: {
+    fetch: async (input, init) => {
+      const res = await fetch(input, init);
+      const headerId = res.headers.get("x-goog-request-id");
+      if (headerId) {
+        lastRequestId = headerId;
+      }
+      return res;
+    },
+  },
+});
+
+export async function generateWithTrace(prompt: string) {
+  try {
+    const response = await ai.models.generateContent({
+      model: "gemini-3.8-flash",
+      contents: prompt,
+    });
+    return {
+      text: response.text || "",
+      requestId: response.responseId || lastRequestId,
+    };
+  } catch (err) {
+    console.error("Gemini backend error", { requestId: lastRequestId || null, err });
+    throw err;
+  }
+}`,
+    pyCode: `import logging
+from google import genai
+from google.genai import errors
+
+# Verified google-genai Python request ID capture (Dec 26, 2026 Google Cloud docs)
+logger = logging.getLogger(__name__)
+client = genai.Client(vertexai=True, project="YOUR_PROJECT_ID", location="global")
+
+def call_gemini_traced(prompt: str, stream: bool = False) -> str:
+    request_id = None
+    try:
+        if stream:
+            parts = []
+            for chunk in client.models.generate_content_stream(model="gemini-3.8-flash", contents=prompt):
+                request_id = chunk.response_id or request_id
+                if chunk.text:
+                    parts.append(chunk.text)
+            logger.info("Stream request_id=%s", request_id)
+            return "".join(parts)
+        response = client.models.generate_content(model="gemini-3.8-flash", contents=prompt)
+        logger.info("generateContent request_id=%s", response.response_id)
+        return response.text or ""
+    except errors.APIError as err:
+        if err.response is not None:
+            request_id = err.response.headers.get("x-goog-request-id") or request_id
+        logger.error("API error %s (request_id=%s)", err.code, request_id)
+        raise`,
+    simulatedSteps: [
+      '1. Unary / Pre-Chunk Error Capture: Inspect case-insensitive x-goog-request-id HTTP response headers when non-200 backend errors omit responseId.',
+      '2. Stream Chunk Persistence: Save chunk.responseId on every streamed chunk so mid-stream 500/503/504 failures retain correlation after headers close.',
+      '3. SDK Wrapper Selection: Configure httpOptions.fetch (JS v2.23.0+), custom http.RoundTripper (Go), or OkHttp Interceptor (Java v1.58.0+); Python google-genai exposes err.response.headers natively.',
+      '4. Exclusions & Audit Guard: Avoid relying on Data Access audit logs or BigQuery request_id (a distinct column), and note Interactions API, Live API, and OpenAI Chat Completions exclusions.',
+    ],
+  },
+  {
     id: 'lab-gemini-cryptanalysis-safeguards-studio',
     title: 'Gemini Cryptanalysis Safeguards & PQC Triage Studio [SIMULATED DEMO]',
     badge: 'Dec 27, 2026',
@@ -10094,6 +10191,25 @@ video_turn = client.interactions.create(
 
 export const INITIAL_SHOWCASE_PROJECTS = [
   {
+    id: 'showcase-gemini-x-goog-request-id-studio',
+    name: 'Gemini x-goog-request-id & Stream Tracing Studio [SIMULATED DEMO]',
+    creator: 'GeminiPulse Labs (Built with Google Gemini 4 Argon)',
+    provenanceBadge: 'Gemini Labs Original',
+    authorUid: 'system-gemini-4-argon',
+    category: 'Tools & Labs',
+    tagline:
+      'Interactive workbench modeling Google Cloud’s Dec 26, 2026 x-goog-request-id GA rollout: test all 7 generateContent and streamGenerateContent header/responseId scenarios, SDK error-capture hooks, and excluded endpoints.',
+    models: ['gemini-3.8-flash', 'gemini-helium', 'gemini-4-carbon'],
+    architectureHighlight:
+      'Gemini Labs Original (/labs/gemini-x-goog-request-id-studio.html): [SIMULATED DEMO] Models zero-PII header propagation, mid-stream chunk ID persistence, and SDK custom transport hooks.',
+    url: '/labs/gemini-x-goog-request-id-studio.html',
+    upvotes: 1,
+    verifiedByGemini: true,
+    featured: true,
+    status: 'published',
+    createdAt: '2026-12-26T18:00:00Z',
+  },
+  {
     id: 'showcase-gemini-cryptanalysis-safeguards-studio',
     name: 'Gemini Cryptanalysis Safeguards & PQC Triage Studio [SIMULATED DEMO]',
     creator: 'GeminiPulse Labs (Built with Google Gemini 4 Argon)',
@@ -13240,11 +13356,62 @@ export const GET_STARTED_WITH_GEMINI_TRACKS = [
 
 export const GEMINI_VIDEO_SHOWCASE = [
   {
+    id: 'vid-google-workspace-pics-new-inspiration-gallery',
+    videoId: 'XLY-5IRz5CQ',
+    featuredOfTheDay: true,
+    category: 'Google Pics & Nano Banana 3 · Official Google Workspace',
+    badge: 'FEATURED VIDEO OF THE DAY • OFFICIAL GOOGLE WORKSPACE',
+    title: 'Avoid a blank prompt box—find inspiration at pics.new.',
+    creatorName: 'Google Workspace',
+    creatorHandle: '@GoogleWorkspace',
+    creatorUrl: 'https://www.youtube.com/@googleworkspace',
+    watchUrl: 'https://www.youtube.com/watch?v=XLY-5IRz5CQ',
+    thumbnailUrl: 'https://i.ytimg.com/vi/XLY-5IRz5CQ/hqdefault.jpg',
+    geminiSummary:
+      'Published December 28, 2026 (22:04 UTC / 14:04 PT, 86s / 1m 26s) by Google Workspace (@GoogleWorkspace): demonstrates the new Inspiration Gallery inside Google Pics (pics.new), letting teams browse curated visual styles, pick a look as a style reference, add a custom prompt, and generate on-brand pitch deck, campaign, and social visuals with Nano Banana 3.',
+    whyFeatured:
+      'Verified HTTP 200 oEmbed Dec 28 official @GoogleWorkspace release spotlighting Google Pics (pics.new) style-reference remixing powered by Nano Banana 3.',
+  },
+  {
+    id: 'vid-google-workspace-gmail-live-inbox',
+    videoId: 'YpxR1ZBq2ZE',
+    featuredOfTheDay: false,
+    category: 'Gmail Live & Gemini in Workspace · Official Google Workspace',
+    badge: 'OFFICIAL GOOGLE WORKSPACE • DEC 28, 2026',
+    title: 'Client feedback? Upcoming deadlines? Travel details? Just ask your inbox. 🎙️ #Shorts',
+    creatorName: 'Google Workspace',
+    creatorHandle: '@GoogleWorkspace',
+    creatorUrl: 'https://www.youtube.com/@googleworkspace',
+    watchUrl: 'https://www.youtube.com/watch?v=YpxR1ZBq2ZE',
+    thumbnailUrl: 'https://i.ytimg.com/vi/YpxR1ZBq2ZE/hqdefault.jpg',
+    geminiSummary:
+      'Published December 28, 2026 (21:58 UTC / 13:58 PT, 62s / 1m 02s) by Google Workspace (@GoogleWorkspace): walks through Gmail Live built with Gemini as creative entrepreneur Alyssa Nguyen queries client feedback, upcoming deadlines, and travel details from her inbox hands-free.',
+    whyFeatured:
+      'Verified HTTP 200 oEmbed Dec 28 official @GoogleWorkspace demonstration of conversational Gmail Live inbox triage powered by Gemini.',
+  },
+  {
+    id: 'vid-prettysecurehq-antigravity-apps-portfolio',
+    videoId: 'd1WfNFMrFwE',
+    featuredOfTheDay: false,
+    category: 'Antigravity Apps & .cloud.run · Community Creator',
+    badge: 'COMMUNITY CREATOR • DEC 28, 2026',
+    title: "Turn One Prompt Into a Live Portfolio App With Google's New Antigravity Apps",
+    creatorName: 'PrettySecureHQ',
+    creatorHandle: '@PrettySecureHQ',
+    creatorUrl: 'https://www.youtube.com/@PrettySecureHQ',
+    watchUrl: 'https://www.youtube.com/shorts/d1WfNFMrFwE',
+    thumbnailUrl: 'https://i.ytimg.com/vi/d1WfNFMrFwE/hqdefault.jpg',
+    geminiSummary:
+      'Published December 28, 2026 (21:24 UTC / 13:24 PT, 31s) by PrettySecureHQ (@PrettySecureHQ): quick field overview explaining how Antigravity Apps deploys a prompt into a live Cloud Run (.cloud.run) web app with optional database and Google Sign-In across up to 10 no-cost apps on personal Google AI Pro and Ultra accounts.',
+    whyFeatured:
+      'Verified HTTP 200 oEmbed Dec 28 creator breakdown covering Antigravity Apps .cloud.run limits and personal plan eligibility.',
+  },
+  {
     id: 'vid-google-cloud-tech-no-ai-slop-manifesto',
     videoId: 'ByHzex844NM',
-    featuredOfTheDay: true,
+    featuredOfTheDay: false,
     category: 'Agentic Code Quality & Gemma 4 · The Google Cloud Show',
-    badge: 'FEATURED VIDEO OF THE DAY • OFFICIAL GOOGLE CLOUD TECH',
+    badge: 'OFFICIAL GOOGLE CLOUD TECH • DEC 27, 2026',
     title: 'Inside the No AI Slop Manifesto (with author Philip Kiely)',
     creatorName: 'Google Cloud Tech',
     creatorHandle: '@googlecloudtech',
