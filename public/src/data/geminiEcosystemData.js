@@ -24,6 +24,38 @@ export const PULSE_INTELLIGENCE_FEED = [
     labLabel: 'Neon Studio [DEMO] →',
   },
   {
+    id: 'pulse-antigravity-cli-v1-6-5',
+    title: 'Google Ships Antigravity CLI 1.6.5: Gemini API Thought-Signature Replay, model.quota_bucket, Atomic MCP Cache & Remote Control Standby',
+    tldr: 'Released December 29, 2026 (03:24 UTC) on GitHub (google-antigravity/antigravity-cli 1.6.5): fixes direct Gemini Developer API sessions dropping prior-turn thinking when thought signatures attach only to tool calls, adds model.quota_bucket to status-line JSON, makes concurrent MCP schema/instruction caching atomic inside the 20K budget with agy-node to node fallback, accepts unquoted /swarm mentions, speeds up -p/stream-json streaming, and arbitrates concurrent persistent Remote Control hosts with --hub priority across 59 enhancements and fixes.',
+    summary:
+      'Published December 29, 2026 (03:24:10 UTC) on GitHub (google-antigravity/antigravity-cli release 1.6.5): resolves subtle reliability traps across direct Gemini Developer API reasoning, concurrent CLI startups, quota observability, and persistent Remote Control sessions. Direct Gemini API key sessions (GEMINI_API_KEY with modelProvider: "gemini", agy acp API key runs, and gemini-api:// URLs) now preserve prior-turn thinking by default even when a turn attaches its thought signature solely to a tool call or omits it (while keeping unsigned thinking omitted when supportsThinking is disabled). Custom status-line and terminal-title scripts gain model.quota_bucket, pointing directly to the tightest enabled quota bucket with a remaining fraction for the selected model (breaking ties by soonest future reset and resolving Orchestrator planner models). Concurrent standalone CLI startups now write cached MCP tool schemas and instructions atomically so server instructions are never dropped or forced into eager loading against the 20,000-token customization budget, and bare agy-node MCP server commands fall back cleanly to node on PATH. Adds unquoted /swarm placeholder mentions (@mention, @name), unpaced -p and --input-format stream-json burst streaming, cached /resume filtering, PreToolUse empty denial attribution, app=antigravity-cli local OAuth redirects, email-less OAuth/WIF/ADC /usage quota refreshes, headless mode for agy usage/models/agents, exit-code separation on agy -p "/plugin install", --hub standby arbitration across multiple persistent Remote Control hosts, live /model propagation on /r/ Remote Control links, /skills and /rewind inside Agent View, .heic/.heif image attachments, Unix /dev/tty detachment for ! shell commands, and TERM_PROGRAM-first terminal graphics detection.',
+    category: 'Gemini Developer CLIs & SDKs',
+    tag: 'Antigravity CLI 1.6.5',
+    modelBadge: 'Antigravity CLI 1.6.5',
+    impactScore: '9.6 / 10',
+    date: '2026-12-29T03:24:10Z',
+    sourceLabel: 'GitHub Official Release: google-antigravity/antigravity-cli 1.6.5 (Dec 29, 2026)',
+    sourceUrl: 'https://github.com/google-antigravity/antigravity-cli/releases/tag/1.6.5',
+    groundedBy: 'Official GitHub Release 1.6.5 (2026-12-29T03:24:10Z)',
+    labUrl: '/labs/gemini-antigravity-cli-v1-6-5-studio.html',
+    labLabel: 'CLI 1.6.5 Studio [DEMO] →',
+  },
+  {
+    id: 'pulse-google-gemini-test-env-security-disclosure',
+    title: 'Google Discloses Dec 24–25 Standalone Test-Env Intrusion Involving Gemini 4 Hydrogen & Carbon Code, Citing Anti-Distillation & SAIF',
+    tldr: 'Published December 29, 2026 (14:00 UTC) on Google Official Blog (Safety & Security): discloses a Dec 24 to Dec 25 cyber intrusion into a standalone cloud testing environment via an employee credential vulnerability where an attacker obtained copies of code from versions of Gemini 4 Hydrogen and Gemini 4 Carbon—confirming zero model tampering, zero insider involvement, zero customer/user/training data exposure, and no access to unreleased next-generation models.',
+    summary:
+      'Published December 29, 2026 (14:00:00 UTC) on blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/: Google publicly discloses an external cyber intrusion detected on December 24 and 25, 2026 inside a standalone cloud testing environment hosting Gemini models. Exploiting a vulnerability involving an employee credential, the attacker obtained copies of code from versions of two widely available models—Gemini 4 Hydrogen and Gemini 4 Carbon—before Google security teams blocked access. Google confirms there are no signs of model tampering, insider involvement, or unauthorized access to customer, user, or training data, and no indication that the perpetrator accessed any other models including unreleased next-generation offerings, while products and operations continue operating normally alongside an active law enforcement investigation. Placing the incident in the broader pattern of attempts to access, distill, or exfiltrate AI model code across the industry, Google highlights its layered Secure AI Framework (SAIF) controls combining automated detection, anti-distillation sampling, and rapid account enforcement.',
+    category: 'Frontier Models & API',
+    tag: 'Google Security & SAIF',
+    modelBadge: 'SAIF & Anti-Distillation',
+    impactScore: '9.4 / 10',
+    date: '2026-12-29T14:00:00Z',
+    sourceLabel: 'Official Google Blog: Unauthorized exfiltration from a testing environment (Dec 29, 2026)',
+    sourceUrl: 'https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/',
+    groundedBy: 'Official Google Blog Safety & Security Disclosure (2026-12-29T14:00:00Z)',
+  },
+  {
     id: 'pulse-deepmind-cryptanalysis-safeguards',
     title: 'Google DeepMind Rolls Out Dedicated Cryptanalysis Safeguards on Gemini Carbon & Neon Alongside Prohibited Use Policy Update',
     tldr: 'Published December 27, 2026 (14:50 UTC) on Google DeepMind Blog: introduces model-level cryptanalysis guardrails on Gemini Carbon and Gemini Neon and updates Google’s Generative AI Prohibited Use Policy to explicitly ban breaking widely used cryptographic schemes, weakening hardness assumptions, or narrowing complexity-class gaps—while preserving post-quantum cryptography migration, defensive security reviews, textbook study, and formal mathematical proofs such as AlphaProof Code.',
@@ -5747,6 +5779,75 @@ export const GEMINI_MODEL_MATRIX = [
 
 export const STUDIO_LAB_BLUEPRINTS = [
   {
+    id: 'lab-gemini-antigravity-cli-v1-6-5-studio',
+    title: 'Antigravity CLI 1.6.5 Thought-Signature, Quota-Bucket & MCP Cache Studio [SIMULATED DEMO]',
+    badge: 'Dec 29, 2026',
+    model: 'gemini-helium',
+    href: '/labs/gemini-antigravity-cli-v1-6-5-studio.html',
+    description:
+      'Interactive workbench modeling Google Antigravity CLI 1.6.5 (Dec 29, 2026): simulate direct GEMINI_API_KEY tool-call thought-signature replay, atomic MCP schema/instruction caching inside the 20,000-token budget, model.quota_bucket tightest-bucket selection, and --hub Remote Control standby arbitration.',
+    prompt:
+      'Verify multi-turn Gemini Developer API tool-call thought-signature replay, atomic MCP instruction caching, and model.quota_bucket status-line handling for Antigravity CLI 1.6.5.',
+    tsCode: `import { GoogleGenAI, Type } from "@google/genai";
+
+// Verified @google/genai v3.12.0 tool-call turn preserving thought signatures
+const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
+
+export async function runSignedToolTurn(contents: Array<{ role: string; parts: Array<Record<string, unknown>> }>) {
+  const response = await ai.models.generateContent({
+    model: "gemini-helium",
+    contents,
+    config: {
+      thinkingConfig: { thinkingLevel: "HIGH" },
+      tools: [
+        {
+          functionDeclarations: [
+            {
+              name: "read_quota_bucket",
+              description: "Inspect tightest quota bucket from CLI 1.6.5 status-line JSON.",
+              parameters: {
+                type: Type.OBJECT,
+                properties: {
+                  bucketKey: { type: Type.STRING },
+                },
+                required: ["bucketKey"],
+              },
+            },
+          ],
+        },
+      ],
+    },
+  });
+
+  // Preserve candidate parts verbatim so tool-call thoughtSignature tokens survive next-turn replay
+  const modelParts = response.candidates?.[0]?.content?.parts || [];
+  return { text: response.text || "", modelParts };
+}`,
+    pyCode: `import os
+from google import genai
+from google.genai import types
+
+# Verified google-genai v3.12.0 multi-turn tool-call replay preserving thought parts
+client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
+
+def run_signed_tool_turn(history: list[types.Content]):
+    response = client.models.generate_content(
+        model="gemini-helium",
+        contents=history,
+        config=types.GenerateContentConfig(
+            thinking_config=types.ThinkingConfig(thinking_level="HIGH"),
+        ),
+    )
+    candidate = response.candidates[0] if response.candidates else None
+    return candidate.content if candidate else None`,
+    simulatedSteps: [
+      '1. Direct Gemini Thinking Replay: Preserve prior-turn thinking on GEMINI_API_KEY, agy acp, and gemini-api:// turns even when thoughtSignature attaches solely to a tool call.',
+      '2. Atomic MCP Cache & Fallback: Write tool schemas and server instructions atomically across concurrent CLIs and resolve bare agy-node commands via node on PATH.',
+      '3. Tightest model.quota_bucket: Compute governing quota key from remaining fraction (soonest-reset tie-breaker; Orchestrator resolves planner model).',
+      '4. Remote Control Standby: Arbitrate shared app-data hosts so --hub (then newest process) holds the connection while older hosts wait in standby.',
+    ],
+  },
+  {
     id: 'lab-gemini-x-goog-request-id-studio',
     title: 'Gemini x-goog-request-id & Stream Tracing Studio [SIMULATED DEMO]',
     badge: 'Dec 26, 2026',
@@ -10190,6 +10291,25 @@ video_turn = client.interactions.create(
 ];
 
 export const INITIAL_SHOWCASE_PROJECTS = [
+  {
+    id: 'showcase-gemini-antigravity-cli-v1-6-5-studio',
+    name: 'Antigravity CLI 1.6.5 Thought-Signature, Quota-Bucket & MCP Cache Studio [SIMULATED DEMO]',
+    creator: 'GeminiPulse Labs (Built with Google Gemini 4 Argon)',
+    provenanceBadge: 'Gemini Labs Original',
+    authorUid: 'system-gemini-4-argon',
+    category: 'Tools & Labs',
+    tagline:
+      'Interactive workbench modeling Google Antigravity CLI 1.6.5 (Dec 29, 2026): simulate direct GEMINI_API_KEY tool-call thought-signature preservation, atomic MCP schema/instruction caching, model.quota_bucket telemetry, and --hub Remote Control standby.',
+    models: ['gemini-helium', 'gemini-4-neon', 'gemini-3.8-flash'],
+    architectureHighlight:
+      'Gemini Labs Original (/labs/gemini-antigravity-cli-v1-6-5-studio.html): [SIMULATED DEMO] Models CLI 1.6.5 thinking replay, atomic 20K MCP budget caching, and Remote Control lock arbitration.',
+    url: '/labs/gemini-antigravity-cli-v1-6-5-studio.html',
+    upvotes: 1,
+    verifiedByGemini: true,
+    featured: true,
+    status: 'published',
+    createdAt: '2026-12-29T03:24:10Z',
+  },
   {
     id: 'showcase-gemini-x-goog-request-id-studio',
     name: 'Gemini x-goog-request-id & Stream Tracing Studio [SIMULATED DEMO]',

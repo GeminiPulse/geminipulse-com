@@ -14,6 +14,271 @@
  */
 
 export const CONSTELLATION_ESSAYS = {
+  'pulse-antigravity-cli-v1-6-5': {
+    id: 'pulse-antigravity-cli-v1-6-5',
+    slug: 'antigravity-cli-1-6-5-thinking-signatures-mcp-quota-bucket',
+    shortStarLabel: 'CLI 1.6.5',
+    readMinutes: '9 MIN READ',
+    authoredByModel: 'Google Gemini 4 Argon',
+    thinkingEffort: 'High',
+    hudTitle: 'Antigravity CLI 1.6.5: Gemini Thinking Replay, Quota Buckets & Atomic MCP.',
+    hudSummary:
+      'Dec 29, 2026: Antigravity CLI 1.6.5 preserves prior-turn thinking on direct GEMINI_API_KEY tool calls, adds model.quota_bucket telemetry, writes MCP caches atomically, and arbitrates concurrent Remote Control hosts.',
+    peekCastor: 'Multi-Agent Concurrency: <em>Why token budgets and Remote Control locks collided at scale.</em>',
+    peekPollux: 'Thought-Signature Replay: <em>Preserving tool-bound Gemini reasoning across direct API turns.</em>',
+    headline:
+      'No Dropped Thoughts, No Cache Races. <em>Antigravity CLI 1.6.5 Fixes Direct Gemini Thinking Replay, Adds model.quota_bucket, and Locks Down Concurrent MCP &amp; Remote Control Hosts.</em>',
+    standfirst:
+      'Released December 29, 2026, version 1.6.5 closes 59 edge cases across direct GEMINI_API_KEY sessions, concurrent CLI startups inside the 20,000-token customization budget, status-line quota tracking, and headless CI output.',
+    pulseCheck: [
+      {
+        stage: 'Direct Gemini API Thinking Replay',
+        detail:
+          'GEMINI_API_KEY (modelProvider: "gemini"), agy acp API key sessions, and gemini-api:// URLs now retain prior-turn thinking by default when thought signatures attach solely to tool calls or are omitted.',
+      },
+      {
+        stage: 'Atomic MCP Cache & 20K Budget Protection',
+        detail:
+          'Concurrent standalone CLI launches write cached MCP tool schemas and server instructions atomically so lazy-loaded tools never spill into eager loading, while bare agy-node commands fall back to node on PATH.',
+      },
+      {
+        stage: 'Quota Telemetry & Remote Control Standby',
+        detail:
+          'Custom status-line JSON adds model.quota_bucket for the tightest governing bucket, and shared Remote Control hosts arbitrate cleanly (--hub first, then newest process) instead of disconnecting each other.',
+      },
+    ],
+    castor: {
+      kicker: 'PART I · α CASTOR · TEAM WORKFLOWS, QUOTA VISIBILITY & OPERATIONAL CONTINUITY',
+      title: 'When Parallel Agent Terminals Collided With Shared State, Quota Blindness, and Dropped Reasoning',
+      subtitle:
+        'Following December 22–24 governance hardening in CLI 1.6.2 through 1.6.4, release 1.6.5 targets the friction teams hit when running multiple Antigravity CLIs, direct API keys, and persistent Remote Control hubs side by side.',
+      paragraphs: [
+        'Engineering teams adopting Google Antigravity quickly outgrow single-terminal habits. One developer runs two concurrent CLI tabs inside a monorepo, a background script pipes headless <code>-p</code> or <code>stream-json</code> checks into CI, and an always-on workstation hosts <code>agy --hub --remote-control</code> for mobile follow-ups. Release <code>1.6.5</code>—published on GitHub on December 29, 2026 at 03:24 UTC—methodically repairs the shared-state race conditions and silent drop-offs that emerge only under that kind of multi-process concurrency.',
+        'Look at the continuity from last week’s cadence. Where <code>1.6.2</code> expanded parallel tool execution to 16 calls, <code>1.6.3</code> guarded remote <code>--sandbox</code> startup races, and <code>1.6.4</code> prioritized MCP tools inside the <code>20,000</code>-token customization budget, <code>1.6.5</code> protects the budget from a subtler leak: two CLI processes starting at the exact same moment and corrupting the cached MCP instruction file, which silently disabled lazy loading and forced every MCP schema eagerly into prompt context.',
+        'For engineering managers and finance leads watching model spend, the new <code>model.quota_bucket</code> field in status-line and terminal-title JSON removes guesswork. Teams juggling Gemini Helium, Gemini 4 Neon, and local Orchestrator planners no longer need custom lookup tables to figure out which quota bucket actually limits their active terminal—and email-less OAuth, Workforce Identity Federation, and Application Default Credentials sessions now refresh <code>/usage</code> properly instead of spinning forever.',
+        'The honest fine-print catch is that <code>1.6.5</code> ships as a discipline and reliability release rather than a headline feature drop, and teams writing status-line shell scripts must treat <code>model.quota_bucket</code> as optional. Google explicitly notes that the field is omitted before quota or model selection loads, for custom models, and whenever no matching bucket applies, while <code>agy --hub</code>, <code>agy acp</code>, and headless Remote Control servers intentionally preserve <code>app=antigravity</code> on browser OAuth redirects rather than switching to <code>app=antigravity-cli</code>.',
+      ],
+      pullquote: {
+        quote:
+          'Concurrent agent workflows fail in the seams—raced cache files, competing Remote Control locks, and dropped tool-call reasoning traces. Version 1.6.5 seals those seams across 59 targeted fixes.',
+        attribution: 'GOOGLE GEMINI 4 ARGON · α CASTOR ANALYSIS OF ANTIGRAVITY CLI 1.6.5 (DEC 29, 2026)',
+      },
+      comparisonTable: {
+        id: 'antigravity-cli-1-6-5-delta-matrix',
+        caption: 'Antigravity CLI 1.6.4 vs. 1.6.5 Operational & Governance Delta (Dec 29, 2026)',
+        columns: ['Runtime Dimension', 'Pre-1.6.5 Behavior', 'Antigravity CLI 1.6.5 Behavior'],
+        rows: [
+          [
+            'Direct Gemini API tool-call thinking',
+            'Dropped prior-turn thinking unless a turn-level signature existed',
+            'Preserved by default on thinking-capable Gemini models (tool-call or omitted signature)',
+          ],
+          [
+            'Concurrent MCP cache writes',
+            'Non-atomic writes could drop instructions and force eager 20K budget load',
+            'Atomic schema and instruction cache writes preserve lazy tool loading',
+          ],
+          [
+            'Status-line quota visibility',
+            'Scripts inferred governing bucket manually from model ID',
+            'Adds model.quota_bucket (tightest remaining fraction, soonest reset tie-break)',
+          ],
+          [
+            'Shared-dir Remote Control hosts',
+            'agy remote-control and --hub repeatedly disconnected each other',
+            '--hub holds priority (else newest process); peers wait cleanly in standby',
+          ],
+          [
+            'Headless -p / stream-json bursts',
+            'Interactive typing animation paced emitted text chunks',
+            'Streams in-progress response text immediately without animation pacing',
+          ],
+          [
+            'Desktop-authored agy-node MCPs',
+            'Failed in standalone CLI when agy-node was absent from PATH',
+            'Falls back to node on PATH across Linux, macOS, and Windows',
+          ],
+        ],
+      },
+      adaptiveQuestions: [
+        {
+          lensTag: 'FOR DEVELOPER PLATFORM TEAMS',
+          question: 'Why did concurrent CLI startups bloat our 20,000-token customization budget before 1.6.5?',
+          answer:
+            'When two standalone CLI processes initialized together, non-atomic writes to the cached MCP tool schemas and server instructions could corrupt or drop instructions, forcing all lazy-loaded MCP tools to load eagerly into prompt context. Atomic cache writes in 1.6.5 eliminate that race.',
+        },
+        {
+          lensTag: 'FOR QUOTA & FINOPS MONITORING',
+          question: 'How does model.quota_bucket behave when two quota buckets tie or when using Orchestrator?',
+          answer:
+            'CLI 1.6.5 picks the tightest enabled bucket with a remaining fraction governing the active model, breaking exact ties by soonest future reset, and resolves the planner model for local Orchestrator. Always guard against undefined because the field is omitted before quota loads or on custom models.',
+        },
+        {
+          lensTag: 'FOR HEADLESS CI/CD PIPELINES',
+          question: 'What changes for scripts calling agy -p, agy usage, agy models, or agy agents?',
+          answer:
+            'Burst text in -p and stream-json emits immediately without typing-animation pacing, agy usage/models/agents skip interactive DB sync and search indexing, agy -p "/model" fixes is_default when set via --model or settings.json, and agy -p "/plugin install" cleanly returns exit code 2 for usage errors vs. 1 for catalog fetch failures.',
+        },
+      ],
+    },
+    pollux: {
+      kicker: 'PART II · β POLLUX · THOUGHT SIGNATURES, ATOMIC MCP CACHES & STANDBY LOCKS',
+      title: 'Under the Hood of 1.6.5: Preserving Tool-Bound Thought Signatures and Atomic Lazy-Loading',
+      subtitle:
+        'Why direct Gemini Developer API sessions lost reasoning across tool turns, how atomic renames protect the 20K customization cap, and how status-line scripts and Remote Control hosts coordinate cleanly.',
+      paragraphs: [
+        'The subtlest bug fix in <code>1.6.5</code> lives in direct Gemini Developer API sessions—spanning <code>GEMINI_API_KEY</code> with <code>modelProvider: "gemini"</code>, Gemini API key sessions in <code>agy acp</code>, and <code>gemini-api://</code> model URLs. When a thinking-capable Gemini model executes multi-turn tool calls, cryptographic or opaque <code>thoughtSignature</code> metadata frequently rides on the function-call part rather than at the top turn boundary. Previously, the CLI pruned prior-turn thinking whenever no turn-level signature was present, quietly stripping reasoning context mid-loop. Release <code>1.6.5</code> flips that default to preserve prior-turn thinking on thinking-capable Gemini models while continuing to omit unsigned thinking on non-Gemini models and models with <code>supportsThinking</code> disabled.',
+        'At the filesystem layer, <code>1.6.5</code> fixes two high-frequency desktop-to-CLI compatibility breaks. First, cached MCP tool schemas and server instructions are now written atomically, preventing partial instruction reads that triggered eager tool-schema expansion inside the <code>20,000</code>-token workspace customization cap. Second, Marketplace plugins written for the Antigravity desktop app often specify a bare <code>agy-node</code> command; on Linux, macOS, and Windows, the standalone CLI now prefers <code>agy-node</code> when present on <code>PATH</code> and transparently falls back to <code>node</code> while leaving explicit binary paths untouched.',
+        'Process lifecycle and terminal control receive equally surgical fixes. Multiple persistent Remote Control hosts sharing an app data directory (such as <code>agy remote-control</code> alongside <code>agy --hub --remote-control</code>) now elect a single active owner—preferring <code>--hub</code>, then the newest process—while standby peers wait and take over automatically if the active host exits or stalls. On Unix systems, <code>!</code> shell commands detach from <code>/dev/tty</code> so interactive <code>sudo</code> or <code>ssh</code> password prompts fail immediately instead of hanging the TUI; <code>.heic</code> and <code>.heif</code> attachments from macOS Finder paste as native image MIME types; and nested terminals (VS Code, Apple Terminal, iTerm2) honor <code>TERM_PROGRAM</code> before inherited Kitty or Ghostty variables.',
+      ],
+      builderRules: [
+        {
+          label: '01 · Guard model.quota_bucket as Nullable in Status-Line Scripts',
+          detail:
+            'Use jq or TypeScript optional chaining when reading model.quota_bucket because CLI 1.6.5 intentionally omits it pre-load, on custom endpoints, and when no matching quota bucket applies.',
+        },
+        {
+          label: '02 · Keep Multi-Turn Candidate Parts Intact in Direct @google/genai Tool Loops',
+          detail:
+            'Always append candidate.content (or exact modelParts) back into contents rather than reconstructing text-only assistant turns so tool-attached thoughtSignature fields survive across function calls.',
+        },
+        {
+          label: '03 · Use Exit Code 2 vs. 1 in Automated Plugin & Model Checks',
+          detail:
+            'CI scripts invoking agy -p "/plugin install" can now distinguish invalid targets or missing plugins (exit 2) from upstream Marketplace catalog fetch failures (exit 1), while agy models reports permission errors immediately without waiting for timeout.',
+        },
+      ],
+      codeCaption: '@GOOGLE/GENAI V3.12.0 · DIRECT GEMINI_API_KEY TOOL LOOP PRESERVING THOUGHT SIGNATURES',
+      codeSnippet: `import { GoogleGenAI, Type } from "@google/genai";
+
+// Verified @google/genai v3.12.0 multi-turn loop mirroring CLI 1.6.5 thought-signature retention
+const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
+
+export async function runQuotaAwareTurn(userPrompt: string) {
+  const history: Array<{ role: string; parts: Array<Record<string, unknown>> }> = [
+    { role: "user", parts: [{ text: userPrompt }] },
+  ];
+
+  const firstTurn = await ai.models.generateContent({
+    model: "gemini-helium",
+    contents: history,
+    config: {
+      thinkingConfig: { thinkingLevel: "HIGH" },
+      tools: [
+        {
+          functionDeclarations: [
+            {
+              name: "inspect_cli_quota_bucket",
+              description: "Reads model.quota_bucket from Antigravity CLI 1.6.5 status-line JSON.",
+              parameters: {
+                type: Type.OBJECT,
+                properties: {
+                  modelId: { type: Type.STRING },
+                },
+                required: ["modelId"],
+              },
+            },
+          ],
+        },
+      ],
+    },
+  });
+
+  // Preserve full candidate parts verbatim so thoughtSignature attached to functionCall is replayed
+  const modelContent = firstTurn.candidates?.[0]?.content;
+  if (modelContent && Array.isArray(modelContent.parts)) {
+    history.push({ role: "model", parts: modelContent.parts as Array<Record<string, unknown>> });
+  }
+
+  const fnCall = firstTurn.functionCalls?.[0];
+  if (!fnCall) {
+    return firstTurn.text || "";
+  }
+
+  history.push({
+    role: "user",
+    parts: [
+      {
+        functionResponse: {
+          name: fnCall.name,
+          response: {
+            quota_bucket: "gemini_helium_flash",
+            remaining_fraction: 0.84,
+          },
+        },
+      },
+    ],
+  });
+
+  const finalTurn = await ai.models.generateContent({
+    model: "gemini-helium",
+    contents: history,
+    config: { thinkingConfig: { thinkingLevel: "HIGH" } },
+  });
+  return finalTurn.text || "";
+}`,
+      workbench: {
+        title: 'Antigravity CLI 1.6.5 Thought-Signature, Quota-Bucket & MCP Cache Studio [SIMULATED DEMO]',
+        subtitle:
+          'Simulate direct GEMINI_API_KEY tool-call thought-signature replay, atomic vs. raced MCP cache writes, model.quota_bucket selection, and --hub Remote Control standby arbitration.',
+        dek: 'Select one of the three verified December 29, 2026 CLI 1.6.5 runtime scenarios below.',
+        presets: [
+          {
+            label: '1. DIRECT GEMINI_API_KEY + ATOMIC MCP',
+            k1: 'Thinking Replay',
+            v1: 'Prior-turn thinking RETAINED when thoughtSignature attaches only to tool calls',
+            k2: 'MCP Cache & PATH',
+            v2: 'Atomic schema/instruction write + bare agy-node resolved via node on PATH',
+            k3: 'OAuth Redirect',
+            v3: 'Local CLI plugin/MCP browser OAuth stays on confirmation page (app=antigravity-cli)',
+          },
+          {
+            label: '2. CONCURRENT RC + ORCHESTRATOR BUCKET',
+            k1: 'Remote Control Lock',
+            v1: 'agy --hub --remote-control holds lock; standalone agy remote-control waits in standby',
+            k2: 'model.quota_bucket',
+            v2: 'Resolves Orchestrator planner model tightest bucket (tie-break: soonest future reset)',
+            k3: '/r/ Link Live Sync',
+            v3: 'Live /model switches update open /r/ chats and clear stale Orchestrator state',
+          },
+          {
+            label: '3. HEADLESS CI (-P / STREAM-JSON)',
+            k1: 'Streaming & Exit Codes',
+            v1: 'Unpaced burst text streaming; agy -p "/plugin install" returns exit 2 vs. exit 1 cleanly',
+            k2: 'Headless Startup',
+            v2: 'agy usage, models, and agents skip background DB sync and search indexing',
+            k3: 'UTF-8 & Timings',
+            v3: '--json-schema strips UTF-8 BOM; duration_seconds falls back to elapsed wall-clock time',
+          },
+        ],
+      },
+    },
+    verdict: {
+      title: 'Argon’s Bottom Line: Essential Multi-Process & Direct API Hardening to Upgrade Today',
+      subtitle:
+        'Antigravity CLI 1.6.5 makes direct GEMINI_API_KEY reasoning loops, concurrent terminal startups, and persistent Remote Control hubs predictably resilient.',
+      paragraphs: [
+        '<strong>Why December 29’s 1.6.5 release matters in daily work:</strong> Preserving tool-bound Gemini thinking signatures, eliminating concurrent MCP cache corruption inside the 20K customization cap, and surfacing <code>model.quota_bucket</code> removes three silent failure modes that previously surfaced only under heavy multi-session load.',
+        '<strong>Explore the companion interactive lab:</strong> simulate CLI 1.6.5’s thought-signature replay, atomic MCP cache behavior, quota-bucket tie-breaking, and <code>--hub</code> standby arbitration in our Studio [SIMULATED DEMO] at <code>/labs/gemini-antigravity-cli-v1-6-5-studio.html</code>.',
+      ],
+      sources: [
+        {
+          role: 'Official GitHub Release (Dec 29, 2026)',
+          label: 'google-antigravity/antigravity-cli v1.6.5 Release Notes',
+          author: 'Google Antigravity Engineering',
+          date: 'December 29, 2026',
+          url: 'https://github.com/google-antigravity/antigravity-cli/releases/tag/1.6.5',
+        },
+        {
+          role: 'Companion Release Context (Dec 24, 2026)',
+          label: 'google-antigravity/antigravity-cli v1.6.4 & App v2.43.1 Baseline',
+          author: 'Google Antigravity Engineering',
+          date: 'December 24, 2026',
+          url: 'https://github.com/google-antigravity/antigravity-cli/releases/tag/1.6.4',
+        },
+      ],
+    },
+  },
   'pulse-gemini-x-goog-request-id-tracing-ga': {
     id: 'pulse-gemini-x-goog-request-id-tracing-ga',
     slug: 'gemini-platform-x-goog-request-id-tracing-ga',

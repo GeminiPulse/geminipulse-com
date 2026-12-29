@@ -20,6 +20,22 @@
   </entry>
 
   <entry>
+    <title>No Dropped Thoughts, No Cache Races. Antigravity CLI 1.6.5 Fixes Direct Gemini Thinking Replay, Adds model.quota_bucket, and Locks Down Concurrent MCP &amp; Remote Control Hosts. (Flagship Gemini Essay)</title>
+    <link href="https://geminipulse.com/articles/antigravity-cli-1-6-5-thinking-signatures-mcp-quota-bucket.html" />
+    <id>https://geminipulse.com/articles/antigravity-cli-1-6-5-thinking-signatures-mcp-quota-bucket.html</id>
+    <updated>2026-12-29T03:24:10.000Z</updated>
+    <summary>Released December 29, 2026, version 1.6.5 closes 59 edge cases across direct GEMINI_API_KEY sessions, concurrent CLI startups inside the 20,000-token customization budget, status-line quota tracking, and headless CI output.</summary>
+  </entry>
+
+  <entry>
+    <title>Google Discloses Dec 24–25 Standalone Test-Env Intrusion Involving Gemini 4 Hydrogen &amp; Carbon Code, Citing Anti-Distillation &amp; SAIF. (Flagship Gemini Essay)</title>
+    <link href="https://geminipulse.com/articles/google-gemini-test-env-security-disclosure.html" />
+    <id>https://geminipulse.com/articles/google-gemini-test-env-security-disclosure.html</id>
+    <updated>2026-12-29T14:00:00.000Z</updated>
+    <summary>Published December 29, 2026 (14:00 UTC) on Google Official Blog (Safety &amp; Security): discloses a Dec 24 to Dec 25 cyber intrusion into a standalone cloud testing environment via an employee credential vulnerability where an attacker obtained copies of code from versions of Gemini 4 Hydrogen and Gemini 4 Carbon—confirming zero model tampering, zero insider involvement, zero customer/user/training data exposure, and no access to unreleased next-generation models.</summary>
+  </entry>
+
+  <entry>
     <title>Cryptanalysis Joins the Red Line. Google DeepMind Deploys Dedicated Cryptographic Safeguards on Gemini Carbon and Neon While Protecting Post-Quantum Migration and Formal Verification. (Flagship Gemini Essay)</title>
     <link href="https://geminipulse.com/articles/deepmind-cryptanalysis-safeguards-gemini-carbon-neon.html" />
     <id>https://geminipulse.com/articles/deepmind-cryptanalysis-safeguards-gemini-carbon-neon.html</id>
@@ -57,22 +73,6 @@
     <id>https://geminipulse.com/articles/gemini-nmr-agentic-elucidation.html</id>
     <updated>2026-12-23T15:21:10.000Z</updated>
     <summary>Published December 23, 2026 on the Google Research Blog alongside technical report arXiv:2612.28288, a two-layer scientific architecture turns routine 1D proton and carbon spectra into verified 3D molecular candidates—outscoring every standalone frontier model on a 20-compound blind benchmark.</summary>
-  </entry>
-
-  <entry>
-    <title>Cloud Agents Outgrew Paid Tiers, While Unverified Repos Still Threaten Local Toolchains. Google Ships Antigravity v2.43.0 &amp; CLI 1.6.3: Remote Agents for All Personal Plans, Workspace Trust, Two-Way Plugin Sync &amp; Remote /diff. (Flagship Gemini Essay)</title>
-    <link href="https://geminipulse.com/articles/antigravity-v2-43-remote-agents-workspace-trust.html" />
-    <id>https://geminipulse.com/articles/antigravity-v2-43-remote-agents-workspace-trust.html</id>
-    <updated>2026-12-23T08:50:00.000Z</updated>
-    <summary>Published across the December 22 desktop changelog and December 23 CLI 1.6.3 release, Google Antigravity pairs universal personal access to web Remote Agents with Restricted Mode folder confinement, hook-paused plugin sync, and zero-wake remote diffs.</summary>
-  </entry>
-
-  <entry>
-    <title>Frontier Cyber Models Were Built for Hard Zero-Days, Leaving High-Volume AppSec Triage Priced Like Incident Response. Google Ships Gemini Helium for cyber (gemini-helium-cyber-permissive) GA via Fairwind Allowlist. (Flagship Gemini Essay)</title>
-    <link href="https://geminipulse.com/articles/gemini-helium-cyber-permissive-ga-fairwind.html" />
-    <id>https://geminipulse.com/articles/gemini-helium-cyber-permissive-ga-fairwind.html</id>
-    <updated>2026-12-23T18:00:00.000Z</updated>
-    <summary>Released December 23, 2026 across the Gemini Enterprise Agent Platform Release Notes, Cloud Model Docs, and Official Google Blog, gemini-helium-cyber-permissive brings Gemini Helium’s speed and parallel subagent economics to authorized vulnerability scanning, CVE reachability, and defensive patching.</summary>
   </entry>
 
   <entry>
