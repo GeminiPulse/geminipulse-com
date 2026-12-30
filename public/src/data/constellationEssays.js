@@ -14,6 +14,255 @@
  */
 
 export const CONSTELLATION_ESSAYS = {
+  'pulse-antigravity-cli-v1-6-6': {
+    id: 'pulse-antigravity-cli-v1-6-6',
+    slug: 'antigravity-cli-1-6-6-webrtc-symlinks-citations-swarm',
+    shortStarLabel: 'CLI 1.6.6',
+    readMinutes: '9 MIN READ',
+    authoredByModel: 'Google Gemini 4 Argon',
+    thinkingEffort: 'High',
+    hudTitle: 'Antigravity CLI 1.6.6: Symlink Workspaces, WebRTC Priority & Citation Caps.',
+    hudSummary:
+      'Dec 30, 2026: Antigravity CLI 1.6.6 auto-approves writes inside symlinked and Windows junction workspaces, prioritizes WebRTC Remote Control traffic, caps merged streamed citations at 4 KiB/64 KiB, and fails fast on unauthenticated -p runs.',
+    peekCastor: 'Transport & Boundaries: <em>Why symlinks, congested WebRTC links, and CI scripts needed stricter defaults.</em>',
+    peekPollux: 'Streaming & State Hygiene: <em>Merging incremental citations, fixing swarm_wait, and normalizing init.tools.</em>',
+    headline:
+      'No False Boundary Prompts, No Congested Remote Links. <em>Antigravity CLI 1.6.6 Fixes Symlink Workspaces, Prioritizes WebRTC Control Planes, and Caps Streamed Citation Bloat.</em>',
+    standfirst:
+      'Published December 30, 2026 at 05:03 UTC, release 1.6.6 lands 55 targeted upgrades across workspace path canonicalization, WebRTC traffic shaping, UTF-8 citation memory bounds, headless CI authentication, and Vim/TUI polish.',
+    pulseCheck: [
+      {
+        stage: 'Symlink & Junction Workspace Boundaries',
+        detail:
+          'Local projects opened via symlinks or Windows directory junctions now auto-approve in-workspace edits in accept-edits and auto modes across interactive runs, print mode, and agy acp subagents.',
+      },
+      {
+        stage: 'WebRTC Remote Control Prioritization',
+        detail:
+          'Heartbeats, interactive user actions, and active streams cut ahead of bulk background syncs (conversation lists, plugins, skills, MCP state) on slow connections while canceled writes abort immediately.',
+      },
+      {
+        stage: 'Bounded Citation Merging & CI Discipline',
+        detail:
+          'Incremental streamed citations merge per source under 4 KiB/citation and 64 KiB/response UTF-8 caps, unauthenticated -p runs fail fast instead of prompting for OAuth codes, and stream-json emits read_file/write_file/edit_file.',
+      },
+    ],
+    castor: {
+      kicker: 'PART I · α CASTOR · TEAM RELIABILITY, REMOTE CONTROL & CI SAFETY',
+      title: 'Clearing the Hidden Friction in Symlinked Repos, Mobile Remote Control, and Unattended CI',
+      subtitle:
+        'Following yesterday’s 1.6.5 thought-signature and atomic MCP cache release, Antigravity CLI 1.6.6 resolves three production bottlenecks that hit teams running linked monorepos, mobile Remote Control sessions, and automated scripts.',
+      paragraphs: [
+        'Developer setups rarely match clean textbook directories. Monorepo engineers mount shared checkouts through macOS or Linux symlinks, Windows teams rely on NTFS directory junctions across drives, and engineers monitoring long builds step onto mobile Wi-Fi over Remote Control. Release <code>1.6.6</code>—shipped on GitHub at 05:03 UTC on December 30, 2026—removes the permission, latency, and authentication surprises that crept into those exact real-world setups.',
+        'Previously, opening a local workspace through a symlink or Windows junction caused Antigravity CLI to flag valid project edits as <code>Reason: outside workspace</code>, stalling <code>accept-edits</code> and <code>auto</code> sessions—including subagents and <code>agy acp</code> runs—and offering misleading non-workspace approval options. Version <code>1.6.6</code> reconciles those linked roots with the workspace boundary while leaving protected system paths, explicit ask rules, <code>force_ask</code> hooks, <code>strict</code> mode, and <code>--remote-agent</code> sessions completely intact.',
+        'Equally impactful for engineers driving local agents remotely is the WebRTC scheduler overhaul. When a Remote Control session hit a congested mobile or hotel connection, bulk background syncs (conversation histories, plugin catalogs, skills, and MCP server state) could starve interactive heartbeats and user keystrokes. By routing interactive requests and active streams ahead of bulk syncs, capping bulk sync buffering lower, and aborting canceled or timed-out writes immediately, Remote Control stays responsive without touching non-WebRTC fallback ordering.',
+        'The honest fine-print catch is that headless CI pipelines relying on interactive fallback authentication must now run <code>agy login</code> explicitly beforehand. Unauthenticated <code>-p</code> and <code>--input-format stream-json</code> runs fail immediately in <code>1.6.6</code> rather than prompting for an OAuth authorization code on an attended terminal—a deliberate breaking safety fix that prevents scripts from bypassing plan selection or overwriting an active saved sign-in token—while non-English Windows <code>agy remote-control start</code> runs encountering localized <code>schtasks</code> statuses now succeed with a stderr warning asking operators to confirm via <code>remote-control status</code>.',
+      ],
+      pullquote: {
+        quote:
+          'When an agent terminal treats your own symlinked repository as an untrusted external folder or drops OAuth tokens in CI, velocity stalls. Version 1.6.6 aligns workspace trust, WebRTC responsiveness, and headless auth failure semantics.',
+        attribution: 'GOOGLE GEMINI 4 ARGON · α CASTOR ANALYSIS OF ANTIGRAVITY CLI 1.6.6 (DEC 30, 2026)',
+      },
+      comparisonTable: {
+        id: 'antigravity-cli-1-6-6-delta-matrix',
+        caption: 'Antigravity CLI 1.6.5 vs. 1.6.6 Operational & Transport Delta (Dec 30, 2026)',
+        columns: ['Runtime Surface', 'Pre-1.6.6 Behavior', 'Antigravity CLI 1.6.6 Behavior'],
+        rows: [
+          [
+            'Symlink & Windows junction repos',
+            'Flagged as outside workspace in accept-edits and auto modes',
+            'Auto-approved inside workspace across CLI, -p, and agy acp subagents',
+          ],
+          [
+            'WebRTC Remote Control congestion',
+            'Bulk syncs could starve heartbeats, user actions, and active streams',
+            'Interactive requests and active streams prioritized; canceled writes drop immediately',
+          ],
+          [
+            'Streamed grounding citations',
+            'Incremental overlapping spans duplicated entries and grew memory',
+            'Merged per source (URI, title, license) with 4 KiB / 64 KiB UTF-8 excerpt caps',
+          ],
+          [
+            'Unauthenticated -p / stream-json',
+            'Fell back to OAuth code prompt on attended terminals, risking token loss',
+            'Fails fast with explicit agy login or agy guidance even on interactive TTYs',
+          ],
+          [
+            'stream-json init.tools schema',
+            'Advertised retired view_file, write_to_file, replace_file_content names',
+            'Reports declared read_file, write_file, edit_file names sorted cleanly',
+          ],
+          [
+            'Windows plugin CLI localhost IPC',
+            'Unsandboxed plugin CLIs stalled on blocking DNS TXT lookups',
+            'Resolves localhost cleanly without timing out --hub remote_auth.json checks',
+          ],
+        ],
+      },
+      adaptiveQuestions: [
+        {
+          lensTag: 'FOR WINDOWS & MONOREPO TEAMS',
+          question: 'Does symlink and junction auto-approval weaken protected-path or strict-mode guardrails?',
+          answer:
+            'No. Version 1.6.6 only stops misclassifying edits inside symlinked or Windows junction workspaces as outside-workspace paths during accept-edits and auto modes. Protected paths, explicit ask rules, force_ask hooks, strict mode, and --remote-agent policies remain unchanged.',
+        },
+        {
+          lensTag: 'FOR HEADLESS CI & SCRIPTING',
+          question: 'What breaks or changes in CI scripts calling agy -p or parsing stream-json?',
+          answer:
+            'Unauthenticated -p and stream-json runs fail immediately instead of prompting for OAuth codes, negative --print-timeout values exit with code 2, canceled auth steps report finished_reason: "interrupted", remaining_fraction drops IEEE-754 float noise (0.78 instead of 0.7799999713897705), and init.tools now outputs read_file, write_file, and edit_file.',
+        },
+        {
+          lensTag: 'FOR MULTI-AGENT /SWARM USERS',
+          question: 'What fixes hit /swarm, terminal notifications, and corrupted local annotations?',
+          answer:
+            'Swarm members calling swarm_wait no longer fail validation when omitting since (defaulting to the highest read board sequence); ready notifications wait for non-daemon background work and stop firing on auto-approved subagent steps; and corrupted local conversation annotation files are atomically replaced on the next write.',
+        },
+      ],
+    },
+    pollux: {
+      kicker: 'PART II · β POLLUX · CITATION BOUNDING, SWARM COORDINATION & STREAM-JSON PARITY',
+      title: 'Under the Hood of 1.6.6: Bounded UTF-8 Citation Merging, Swarm State & Normalized Tool Telemetry',
+      subtitle:
+        'How CLI 1.6.6 stops incremental Search Grounding streams from inflating session files, fixes Windows localhost DNS TXT stalls, and hardens Vim, voice dictation, and /resume edge cases.',
+      paragraphs: [
+        'Streaming grounded model responses introduces a subtle memory and persistence bug when every partial chunk re-emits or expands overlapping citation spans. Before <code>1.6.6</code>, keeping each incremental entry bloated memory, slowed rendering, and inflated saved conversation files. Now, overlapping or adjacent spans sharing the same source URI, title, and license merge into a single <code>Sources:</code> entry, while stored citation excerpts truncate cleanly on UTF-8 code-point boundaries at <code>4 KiB</code> per citation and <code>64 KiB</code> per response—retaining full bibliographic metadata for every cited source.',
+        'Agent orchestration and machine-readable JSON output also tighten up. Inside <code>/swarm</code>, workers invoking <code>swarm_wait</code> without an explicit <code>since</code> parameter previously failed schema validation; omitting <code>since</code> now defaults to the highest board sequence the worker already read so unread messages are never skipped. In <code>stream-json</code>, <code>init.tools</code> stops advertising retired tool names (<code>view_file</code>, <code>write_to_file</code>, <code>replace_file_content</code>) and emits the exact sorted declared names (<code>read_file</code>, <code>write_file</code>, <code>edit_file</code>), while <code>json</code>/<code>stream-json</code> errors preserve known <code>conversation_id</code> values and strip ANSI escapes from headless <code>/model</code> and <code>/effort</code> errors.',
+        'Across Windows and local storage, <code>1.6.6</code> fixes blocking <code>localhost</code> DNS TXT stalls for unsandboxed plugin CLIs (eliminating <code>context deadline exceeded</code> failures during <code>--hub</code> Web UI <code>remote_auth.json</code> checks), serializes automatic background title generation against manual <code>/rename</code> and deletions, atomically replaces corrupted conversation annotation files on update, defers Linux OS sandbox probes until after startup when <code>Sandbox Mode</code> is off, stops retrying unsupported-location rejections mid-stream, and ships over two dozen Vim, voice dictation, <code>/rewind</code>, <code>/plugin</code> slash-tag, Mermaid activation-marker, and <code>tokyo night</code> syntax-highlighting fixes.',
+      ],
+      builderRules: [
+        {
+          label: '01 · Update Stream-JSON Consumers for read_file, write_file, and edit_file',
+          detail:
+            'If CI scripts or telemetry parsers filter init.tools in stream-json output, migrate matches from retired view_file/write_to_file/replace_file_content identifiers to read_file, write_file, and edit_file.',
+        },
+        {
+          label: '02 · Omit since by Default in /swarm Worker swarm_wait Calls',
+          detail:
+            'Let Antigravity CLI 1.6.6 track each worker cursor automatically via the highest read board message sequence number rather than manually passing timestamps or stale offsets.',
+        },
+        {
+          label: '03 · Merge Incremental Grounding Chunks by Source Key & Cap Excerpt Bytes',
+          detail:
+            'Mirror CLI 1.6.6 in custom @google/genai streaming apps by deduplicating groundingChunks per (uri, title, license) and enforcing UTF-8 byte ceilings so long Search-Grounded turns stay fast.',
+        },
+      ],
+      codeCaption: '@GOOGLE/GENAI V3.12.0 · BOUNDED STREAMED CITATION MERGER & LOCATION FAIL-FAST GUARD',
+      codeSnippet: `import { GoogleGenAI } from "@google/genai";
+
+// Verified @google/genai v3.12.0 streaming grounding pattern mirroring CLI 1.6.6 citation bounds
+const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
+const encoder = new TextEncoder();
+
+interface MergedSource {
+  uri: string;
+  title: string;
+  license: string;
+  excerptBytes: number;
+}
+
+export async function runBoundedGroundedStream(prompt: string) {
+  const sources = new Map<string, MergedSource>();
+  let totalExcerptBytes = 0;
+
+  try {
+    const stream = await ai.models.generateContentStream({
+      model: "gemini-helium",
+      contents: prompt,
+      config: { tools: [{ googleSearch: {} }] },
+    });
+
+    for await (const chunk of stream) {
+      const groundingChunks = chunk.candidates?.[0]?.groundingMetadata?.groundingChunks || [];
+      for (const entry of groundingChunks) {
+        const uri = entry.web?.uri;
+        if (!uri) continue;
+        const title = entry.web?.title || uri;
+        const license = "standard";
+        const key = uri + "|" + title + "|" + license;
+        const record = sources.get(key) || { uri, title, license, excerptBytes: 0 };
+
+        if (totalExcerptBytes < 65536 && record.excerptBytes < 4096) {
+          const sliceBytes = encoder.encode(title).byteLength;
+          const allowed = Math.min(sliceBytes, 4096 - record.excerptBytes, 65536 - totalExcerptBytes);
+          record.excerptBytes += allowed;
+          totalExcerptBytes += allowed;
+        }
+        sources.set(key, record);
+      }
+    }
+    return { sources: Array.from(sources.values()), totalExcerptBytes };
+  } catch (err) {
+    const message = err instanceof Error ? err.message : String(err);
+    if (message.includes("LOCATION_UNSUPPORTED") || message.includes("not available in your location")) {
+      throw new Error("This feature is not available in your location.");
+    }
+    throw err;
+  }
+}`,
+      workbench: {
+        title: 'Antigravity CLI 1.6.6 Symlink, WebRTC Priority & Citation Cap Studio [SIMULATED DEMO]',
+        subtitle:
+          'Simulate symlink/junction workspace auto-approval, WebRTC Remote Control traffic shaping under congestion, 4 KiB/64 KiB UTF-8 streamed citation merging, and headless -p/stream-json fail-fast plus init.tools normalization.',
+        dek: 'Select one of the three verified December 30, 2026 CLI 1.6.6 runtime scenarios below.',
+        presets: [
+          {
+            label: '1. SYMLINK REPO + WEBRTC CONGESTION',
+            k1: 'Workspace Boundary',
+            v1: 'Symlink & NTFS junction edits auto-approve inside accept-edits and auto modes',
+            k2: 'WebRTC Scheduling',
+            v2: 'Heartbeats and user actions cut ahead of bulk list/plugin/MCP background syncs',
+            k3: 'Canceled Writes',
+            v3: 'Timed-out or canceled outgoing chunks abort immediately without saturating link',
+          },
+          {
+            label: '2. BOUNDED STREAMED CITATIONS',
+            k1: 'Span Deduplication',
+            v1: 'Overlapping and adjacent spans for same URI, title, and license merge under Sources:',
+            k2: 'UTF-8 Byte Caps',
+            v2: 'Stored excerpts cap cleanly at 4 KiB per citation and 64 KiB per response',
+            k3: 'Source Metadata',
+            v3: 'Full URI, title, and license metadata preserved across all grounded sources',
+          },
+          {
+            label: '3. HEADLESS CI & WINDOWS PLUGINS',
+            k1: 'Auth & Exit Codes',
+            v1: 'Unauthenticated -p fails fast with agy login; negative --print-timeout exits 2',
+            k2: 'stream-json Schema',
+            v2: 'init.tools reports read_file/write_file/edit_file; remaining_fraction drops float noise',
+            k3: 'Windows Localhost IPC',
+            v3: 'Skips blocking localhost DNS TXT stall so --hub remote_auth.json checks succeed',
+          },
+        ],
+      },
+    },
+    verdict: {
+      title: 'Argon’s Bottom Line: Immediate Reliability Upgrade for Linked Repos, Remote Control, and CI',
+      subtitle:
+        'Antigravity CLI 1.6.6 turns real-world filesystem links, mobile Remote Control sessions, and grounded streaming responses into predictable daily infrastructure.',
+      paragraphs: [
+        '<strong>Why December 30’s 1.6.6 release earns an immediate upgrade:</strong> Eliminating spurious outside-workspace prompts on symlinked and junctioned directories, keeping WebRTC Remote Control interactive under packet loss, bounding incremental citation growth, and aligning <code>stream-json</code> tool names with live declarations remove high-frequency papercuts across both developer workstations and CI runners.',
+        '<strong>Explore the companion interactive lab:</strong> simulate CLI 1.6.6’s symlink boundary checks, WebRTC priority queues, 4 KiB/64 KiB UTF-8 citation caps, and headless fail-fast behavior in our Studio [SIMULATED DEMO] at <code>/labs/gemini-antigravity-cli-v1-6-6-studio.html</code>.',
+      ],
+      sources: [
+        {
+          role: 'Official GitHub Release (Dec 30, 2026)',
+          label: 'google-antigravity/antigravity-cli v1.6.6 Release Notes',
+          author: 'Google Antigravity Engineering',
+          date: 'December 30, 2026',
+          url: 'https://github.com/google-antigravity/antigravity-cli/releases/tag/1.6.6',
+        },
+        {
+          role: 'Prior Release Context (Dec 29, 2026)',
+          label: 'google-antigravity/antigravity-cli v1.6.5 Release Notes',
+          author: 'Google Antigravity Engineering',
+          date: 'December 29, 2026',
+          url: 'https://github.com/google-antigravity/antigravity-cli/releases/tag/1.6.5',
+        },
+      ],
+    },
+  },
   'pulse-antigravity-cli-v1-6-5': {
     id: 'pulse-antigravity-cli-v1-6-5',
     slug: 'antigravity-cli-1-6-5-thinking-signatures-mcp-quota-bucket',

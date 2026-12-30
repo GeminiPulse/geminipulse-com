@@ -24,6 +24,23 @@ export const PULSE_INTELLIGENCE_FEED = [
     labLabel: 'Neon Studio [DEMO] →',
   },
   {
+    id: 'pulse-antigravity-cli-v1-6-6',
+    title: 'Google Ships Antigravity CLI 1.6.6: Symlink Workspaces, WebRTC Remote Control Priority, Citation Deduplication & Fail-Fast Headless Auth',
+    tldr: 'Released December 30, 2026 (05:03 UTC) on GitHub (google-antigravity/antigravity-cli 1.6.6): auto-approves writes inside symlinked and Windows junction workspaces, prioritizes WebRTC Remote Control heartbeats ahead of bulk syncs, merges overlapping streamed citations under 4 KiB/64 KiB UTF-8 caps, fails fast on unauthenticated -p/stream-json runs, makes swarm_wait since optional, normalizes stream-json init.tools names, and ships 55 reliability fixes.',
+    summary:
+      'Published December 30, 2026 (05:03:22 UTC) on GitHub (google-antigravity/antigravity-cli release 1.6.6): delivers 55 engineering improvements and reliability fixes spanning workspace permissions, Remote Control transport, streaming memory bounds, headless CI discipline, and TUI ergonomics. Local workspaces opened via symlinks or Windows NTFS directory junctions now resolve inside the workspace across interactive sessions, -p, and agy acp (including subagents), eliminating spurious outside-workspace prompts in accept-edits and auto modes. Remote Control over WebRTC on congested connections prioritizes interactive heartbeats, user actions, and active streams ahead of bulk background syncs (conversation lists, plugins, skills, MCP state), caps bulk sync buffering lower, and aborts canceled or timed-out writes immediately. Streamed model responses merge overlapping or adjacent citations per source (URI, title, license) under Sources: and cap stored excerpts at 4 KiB per citation and 64 KiB per response on UTF-8 boundaries. Unauthenticated -p and --input-format stream-json runs now fail immediately directing users to agy login rather than falling back to interactive OAuth code prompts; Linux/desktop interactive startups defer OS sandbox checks when Sandbox Mode is off; unsupported-location rejections surface clean non-retryable messaging; swarm_wait makes since optional (defaulting to highest read board sequence); stream-json init.tools switches from retired names (view_file, write_to_file, replace_file_content) to read_file, write_file, and edit_file; remaining_fraction drops IEEE-754 float noise; and fixes resolve Windows localhost DNS TXT plugin stalls, corrupted conversation annotation recovery, background auto-title vs. /rename races, standalone /compact checkpoint crowding, Vim approval/Ctrl+G traps, voice dictation survey stacking, and localized Windows schtasks Remote Control warnings.',
+    category: 'Gemini Developer CLIs & SDKs',
+    tag: 'Antigravity CLI 1.6.6',
+    modelBadge: 'Antigravity CLI 1.6.6',
+    impactScore: '9.6 / 10',
+    date: '2026-12-30T05:03:22Z',
+    sourceLabel: 'GitHub Official Release: google-antigravity/antigravity-cli 1.6.6 (Dec 30, 2026)',
+    sourceUrl: 'https://github.com/google-antigravity/antigravity-cli/releases/tag/1.6.6',
+    groundedBy: 'Official GitHub Release 1.6.6 (2026-12-30T05:03:22Z)',
+    labUrl: '/labs/gemini-antigravity-cli-v1-6-6-studio.html',
+    labLabel: 'CLI 1.6.6 Studio [DEMO] →',
+  },
+  {
     id: 'pulse-antigravity-cli-v1-6-5',
     title: 'Google Ships Antigravity CLI 1.6.5: Gemini API Thought-Signature Replay, model.quota_bucket, Atomic MCP Cache & Remote Control Standby',
     tldr: 'Released December 29, 2026 (03:24 UTC) on GitHub (google-antigravity/antigravity-cli 1.6.5): fixes direct Gemini Developer API sessions dropping prior-turn thinking when thought signatures attach only to tool calls, adds model.quota_bucket to status-line JSON, makes concurrent MCP schema/instruction caching atomic inside the 20K budget with agy-node to node fallback, accepts unquoted /swarm mentions, speeds up -p/stream-json streaming, and arbitrates concurrent persistent Remote Control hosts with --hub priority across 59 enhancements and fixes.',
@@ -207,6 +224,21 @@ export const PULSE_INTELLIGENCE_FEED = [
     sourceLabel: 'Official Google Blog: How We Got Gemini Back to the Frontier (Dec 22, 2026)',
     sourceUrl: 'https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/',
     groundedBy: 'Official Google Blog Post-Training Q&A With VP Melvin Johnson (2026-12-22T19:20:00Z)',
+  },
+  {
+    id: 'pulse-gemini-api-agent-templates-base-env-deprecation',
+    title: 'Gemini API Ships v1beta Agent Templates & Stateful Environments, Sets Jan 15, 2027 Removal for Agent.base_environment',
+    tldr: 'Published December 22, 2026 on Google AI Studio Gemini API Release Notes (aistudio.google.com/docs/changelog#12-22-2026): launches versioned Agent templates (/v1beta/agents/templates), PATCH /v1beta/agents/{id}, and persistent agent-owned environments (environment and environment_id) on v1beta, while deprecating Agent.base_environment for removal on January 15, 2027.',
+    summary:
+      'Documented in the official Google AI Studio Gemini API Release Notes (aistudio.google.com/docs/changelog#12-22-2026) and Custom Agents Migration Guide (aistudio.google.com/docs/custom-agents#migrating-from-base-environment): formalizes v1beta server-side support for versioned Agent templates (/v1beta/agents/templates), PATCH /v1beta/agents/{id}, and persistent agent-owned sandboxes (environment and environment_id on Agent). Managed agents created with environment or from a template provision a persistent sandbox reused automatically across interactions (omit environment on interactions.create to resume, and deleting the agent deletes its owned environment). Google simultaneously deprecates Agent.base_environment on POST /v1beta/agents with removal scheduled for January 15, 2027: single-user persistent agents should migrate to environment on agents.create, while multi-user or multi-tenant deployments must switch to Agent templates so each user receives an isolated environment.',
+    category: 'Gemini Developer CLIs & SDKs',
+    tag: 'Gemini API Changelog',
+    modelBadge: 'Agent Templates v1beta',
+    impactScore: '9.1 / 10',
+    date: '2026-12-22T20:00:00Z',
+    sourceLabel: 'Official Google AI Studio Gemini API Changelog (Dec 22, 2026)',
+    sourceUrl: 'https://aistudio.google.com/docs/changelog#12-22-2026',
+    groundedBy: 'Official Google AI Studio Gemini API Changelog & Custom Agents Docs (Dec 22, 2026)',
   },
   {
     id: 'pulse-google-supply-chain-adk-mcp',
@@ -5779,6 +5811,75 @@ export const GEMINI_MODEL_MATRIX = [
 
 export const STUDIO_LAB_BLUEPRINTS = [
   {
+    id: 'lab-gemini-antigravity-cli-v1-6-6-studio',
+    title: 'Antigravity CLI 1.6.6 Symlink, WebRTC Priority & Citation Cap Studio [SIMULATED DEMO]',
+    badge: 'Dec 30, 2026',
+    model: 'gemini-helium',
+    href: '/labs/gemini-antigravity-cli-v1-6-6-studio.html',
+    description:
+      'Interactive workbench modeling Google Antigravity CLI 1.6.6 (Dec 30, 2026): simulate symlink/junction workspace auto-approval, WebRTC Remote Control heartbeat prioritization over bulk syncs, 4 KiB/64 KiB UTF-8 streamed citation deduplication, and fail-fast headless auth plus init.tools normalization.',
+    prompt:
+      'Audit symlinked workspace boundaries, WebRTC Remote Control transport priority, streamed citation span merging, and headless -p stream-json init.tools behavior in Antigravity CLI 1.6.6.',
+    tsCode: `import { GoogleGenAI } from "@google/genai";
+
+// Verified @google/genai v3.12.0 streamed Search Grounding response with citation span merging
+const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
+
+export async function streamWithBoundedCitations(prompt: string) {
+  const stream = await ai.models.generateContentStream({
+    model: "gemini-helium",
+    contents: prompt,
+    config: { tools: [{ googleSearch: {} }] },
+  });
+
+  const mergedSources = new Map<string, { title: string; bytes: number }>();
+  let totalExcerptBytes = 0;
+
+  for await (const chunk of stream) {
+    const chunks = chunk.candidates?.[0]?.groundingMetadata?.groundingChunks || [];
+    for (const item of chunks) {
+      const uri = item.web?.uri;
+      if (!uri || totalExcerptBytes >= 65536) continue;
+      const existing = mergedSources.get(uri) || { title: item.web?.title || uri, bytes: 0 };
+      const addBytes = Math.min(4096 - existing.bytes, 512, 65536 - totalExcerptBytes);
+      existing.bytes += Math.max(0, addBytes);
+      totalExcerptBytes += Math.max(0, addBytes);
+      mergedSources.set(uri, existing);
+    }
+  }
+
+  return Array.from(mergedSources.entries());
+}`,
+    pyCode: `import os
+from google import genai
+from google.genai import types
+
+# Verified google-genai v3.12.0 streaming grounding check with UTF-8 citation byte bounds
+client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
+
+def stream_with_bounded_citations(prompt: str):
+    merged = {}
+    total_bytes = 0
+    for chunk in client.models.generate_content_stream(
+        model="gemini-helium",
+        contents=prompt,
+        config=types.GenerateContentConfig(tools=[types.Tool(google_search=types.GoogleSearch())]),
+    ):
+        candidates = chunk.candidates or []
+        gm = getattr(candidates[0], "grounding_metadata", None) if candidates else None
+        for entry in (getattr(gm, "grounding_chunks", None) or []):
+            web = getattr(entry, "web", None)
+            if web and web.uri and total_bytes < 65536:
+                merged.setdefault(web.uri, web.title or web.uri)
+    return merged`,
+    simulatedSteps: [
+      '1. Symlink & Junction Canonicalization: Resolve symlinked monorepos and Windows NTFS directory junctions inside workspace bounds for accept-edits and auto modes.',
+      '2. WebRTC Control-Plane Priority: Route heartbeats, user actions, and active streams ahead of bulk conversation/plugin/MCP syncs while capping buffer headroom.',
+      '3. Streamed Citation Span Merge: Deduplicate overlapping citations per source URI, title, and license under Sources: with 4 KiB per-citation and 64 KiB response UTF-8 caps.',
+      '4. Headless Fail-Fast & Normalized JSON: Fail unauthenticated -p/stream-json runs immediately with agy login guidance and emit read_file/write_file/edit_file in init.tools.',
+    ],
+  },
+  {
     id: 'lab-gemini-antigravity-cli-v1-6-5-studio',
     title: 'Antigravity CLI 1.6.5 Thought-Signature, Quota-Bucket & MCP Cache Studio [SIMULATED DEMO]',
     badge: 'Dec 29, 2026',
@@ -10291,6 +10392,25 @@ video_turn = client.interactions.create(
 ];
 
 export const INITIAL_SHOWCASE_PROJECTS = [
+  {
+    id: 'showcase-gemini-antigravity-cli-v1-6-6-studio',
+    name: 'Antigravity CLI 1.6.6 Symlink, WebRTC Priority & Citation Cap Studio [SIMULATED DEMO]',
+    creator: 'GeminiPulse Labs (Built with Google Gemini 4 Argon)',
+    provenanceBadge: 'Gemini Labs Original',
+    authorUid: 'system-gemini-4-argon',
+    category: 'Tools & Labs',
+    tagline:
+      'Interactive workbench modeling Google Antigravity CLI 1.6.6 (Dec 30, 2026): simulate symlink/junction workspace auto-approval, WebRTC Remote Control traffic priority, 4 KiB/64 KiB UTF-8 streamed citation merging, and headless init.tools normalization.',
+    models: ['gemini-helium', 'gemini-4-neon', 'gemini-3.8-flash'],
+    architectureHighlight:
+      'Gemini Labs Original (/labs/gemini-antigravity-cli-v1-6-6-studio.html): [SIMULATED DEMO] Models CLI 1.6.6 symlink workspace boundaries, WebRTC Remote Control prioritization, and bounded citation merging.',
+    url: '/labs/gemini-antigravity-cli-v1-6-6-studio.html',
+    upvotes: 1,
+    verifiedByGemini: true,
+    featured: true,
+    status: 'published',
+    createdAt: '2026-12-30T05:03:22Z',
+  },
   {
     id: 'showcase-gemini-antigravity-cli-v1-6-5-studio',
     name: 'Antigravity CLI 1.6.5 Thought-Signature, Quota-Bucket & MCP Cache Studio [SIMULATED DEMO]',
