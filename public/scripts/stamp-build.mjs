@@ -4,6 +4,7 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { validateData } from './validate-data.mjs';
 import { syncConstellation } from './sync-constellation.mjs';
+import { syncLlms } from './sync-llms.mjs';
 import { syncChangelog } from './sync-changelog.mjs';
 import { syncAnalytics } from './sync-analytics.mjs';
 
@@ -55,6 +56,9 @@ await validateData();
 
 // 2. Auto-sync all 8 Constellation Stars, HUD Briefs, Flagship Essays (/articles/*), sitemap.xml, feed.xml & ⌘K Search
 await syncConstellation();
+
+// 2b. Auto-generate dynamic code-synced /llms.txt for AI search & citation engines
+await syncLlms();
 
 // 3. Auto-sync the public Engineering & Oversight Changelog (/changelog.html)
 await syncChangelog(meta);

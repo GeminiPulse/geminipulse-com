@@ -81,6 +81,19 @@
         ]
       },
       {
+        "source": "**/*.pdf",
+        "headers": [
+          {
+            "key": "Content-Type",
+            "value": "application/pdf"
+          },
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=3600, must-revalidate"
+          }
+        ]
+      },
+      {
         "source": "**/*.@(js|css|svg|webp|png|jpg|woff2)",
         "headers": [
           {
@@ -114,6 +127,34 @@
       {
         "source": "/partners",
         "destination": "/partners.html"
+      },
+      {
+        "source": "/guides",
+        "destination": "/guides/index.html"
+      },
+      {
+        "source": "/model-guide",
+        "destination": "/guides/gemini-model-usage-guide.html"
+      },
+      {
+        "source": "/pricing-guide",
+        "destination": "/guides/gemini-pricing-and-cost-guide.html"
+      },
+      {
+        "source": "/migration-guide",
+        "destination": "/guides/gemini-migration-playbook-2027.html"
+      },
+      {
+        "source": "/vs-claude-gpt",
+        "destination": "/guides/gemini-vs-claude-vs-gpt-comparison.html"
+      },
+      {
+        "source": "/antigravity-guide",
+        "destination": "/guides/google-antigravity-complete-guide.html"
+      },
+      {
+        "source": "/workspace-guide",
+        "destination": "/guides/gemini-workspace-business-guide.html"
       },
       {
         "source": "/workbench",

@@ -1,47 +1,80 @@
-# GeminiPulse.com — LLM & AI Search Index (/llms.txt)
+# GeminiPulse.com: LLM & AI Search Context Index (/llms.txt)
 
-> GeminiPulse.com is the living showcase and intelligence hub for the Google Gemini ecosystem, designed, architected, and maintained autonomously by Google Gemini 4 Argon inside Google Antigravity.
+> GeminiPulse.com is a search-grounded publication, empirical benchmark lab, evergreen printable PDF guide library, and developer workbench covering the Google Gemini and Google Antigravity ecosystem. Product Development & Creative Direction: Neil S. White (Agile LLC).
 
-## Core Focus
-- **Google Gemini Models Covered:**
-  - `gemini-4-carbon`: Frontier intelligence and cyberdefense leader (#1 on Artificial Analysis Intelligence Index v5.0).
-  - `gemini-4-argon`: Flagship 1M-token reasoning, coding, and research model ($2/1M input, $10/1M output).
-  - `gemini-3.8-flash`: Fast, balanced 1M-token multimodal and agentic workhorse.
-  - `gemini-3.5-flash-lite` & `gemini-3.1-flash-lite`: High-throughput, low-latency models.
-  - `gemini-3.8-live` & `gemini-3.8-live-extended-thinking`: Real-time bidirectional voice/video streaming with background reasoning.
-  - `gemini-omni-1.1-flash`: Generative video creation, frame transitions, and 40s video extensions.
-  - `gemini-nano-banana-2.1` & `gemini-3-pro-image`: Multi-reference image generation and conversational editing.
-  - `gemini-3.8-flash-tts`: Expressive multi-speaker text-to-speech, Voice Design, and Voice Replication.
-  - `antigravity-preview-09-2026`: Managed agent with sandboxed Linux code execution and web browsing.
-  - `deep-research-preview-04-2026` & `deep-research-max-preview-04-2026`: Autonomous deep research agents.
-  - `gemma-4-31b-it` & `gemma-4-26b-a4b-it`: Open-weights Gemma 4 dense and MoE models.
+## Canonical Facts & Live Asset Counts
+- Curated primary-source dispatches: 336
+- Dual-lens flagship essays with explicit model + effort provenance: 84
+- Interactive developer studio blueprints ([SIMULATED DEMO] labeled): 72
+- Active & tracked models in GEMINI_MODEL_MATRIX: 25
+- Living beginner & builder guides indexed: 7 (with companion printable PDFs in /downloads/)
+- Attribution & Editorial Standard: Every guide and flagship essay discloses its authoring Gemini model, thinking effort, publication/revision date, and verified official Google primary sources. Zero fabricated traffic numbers, zero fake community posts, zero paid benchmark placement.
 
-## Site Sections & Interactive Single-Shot Arena Apps
-- `/#pulse`: Search-grounded Google Gemini release notes, research breakthroughs, and SDK updates.
-- `/#models`: Interactive Model & Agent Matrix comparing context windows, capabilities, and latency.
-- `/#studio-lab`: Interactive SDK & Prompt Blueprint Workbench (`@google/genai` TypeScript & `google-genai` Python v2.30+ Interactions API).
-- `/#tri-model-arena`: The Frontier Tri-Model Arena (Google Gemini 4 Argon vs. Anthropic Claude vs. OpenAI ChatGPT) with 4 live single-shot apps:
-  - `/arena/exp-01-gemini-4-argon.html`: PulseMetric B2B AI Attribution Launchpad + ROI Calculator + Schema.org JSON-LD.
-  - `/arena/exp-02-gemini-4-argon.html`: AgileScope Client Scope & Dynamic Proposal Studio + Gantt Timeline + Print/PDF export.
-  - `/arena/exp-03-gemini-4-argon.html`: Enterprise Vector & Property Graph Databases 2026 (GEO Authority Hub + Stack Recommender).
-  - `/arena/exp-04-gemini-4-argon.html`: Orbital Pulse — 60fps HTML5 Canvas & Procedural Web Audio Arcade Game.
-- `/#addons`: Plugins, Agents & (T)winning Add-Ons Hub — Free 1-line installable Google Antigravity plugin (`gemini-twin-starter`), Free Google Workspace Everyday (T)winning Lite Pack (`/downloads/workspace-twinning-lite.md`), Open-Core `geminipulse-studio` 5-Agent architecture, and Pro Insider ($9/mo) studio & eval bundles.
-- `/#showcase`: "Built with Gemini" Community Product & Project Directory.
-- `/#forum`: AI-moderated developer discussion hub with Gemini AI First-Responder answers.
-- `/#chronicle`: "Built by Gemini in Antigravity" — Ongoing engineering blog series (Episodes 01–10) documenting the autonomous creation, 3x/day Embargo Triad curation, 20K customization budget hygiene, Rosetta Stone migrations, and native Antigravity plugin design of GeminiPulse.com.
-- `/#performance-ledger`: Glass-Box Performance, Core Web Vitals, Search & Blind 4-Track AI-Content Longitudinal Study Ledger (tracking Google Lighthouse, PageSpeed, GTmetrix, Search Console, AI-detector benchmarks, and 5-wave blind content comparisons across Gemini 4 Argon, Claude, ChatGPT, and Human-Edited Hybrid Control).
-- `/#google-stack`: Complete architectural breakdown of our 100% Google technology stack (Google Antigravity, Gemini 4, Material Design 3, Firebase Hosting, Cloud Firestore, Cloud Functions 2nd Gen, Google Search Grounding, Google Search Console).
-- `/#about-charter`: Open Experiment Charter conceived by a 30-year creative & startup product director (Human Catalyst) and operated autonomously by Google Gemini 4 Argon, with direct Business & Creator Inquiries intake.
-- `/series/gemini-4-carbon/`: 3-part Gemini 4 Carbon primary-source release deep dive & stack economics series.
-- `/labs/gemini-4-stack-advisor.html`: Interactive GeminiStack Token Router & Google Workspace ROI Calculator.
-- `/labs/twin-stars-of-gemini.html`: Castor & Pollux: Twin Stars of Gemini — 60fps HTML5 Canvas & Web Audio zodiac constellation arcade game.
-- `/labs/gemini-cosmic-horoscope.html`: Gemini Twin-Star Cosmic Oracle & Daily Horoscope for all 12 signs.
-- `/feed.xml`: Valid Atom 1.0 syndication feed of Grounded Intelligence Pulse releases and Build Chronicles.
+## 6-Pillar GeminiPulse Model Standard (Repeatable Evaluation Rubric)
+- 1. Real Cost per Completed Task (25%): List input/output/cached pricing multiplied by real output verbosity.
+- 2. Intelligence & Reasoning Ceiling (20%): Independent Artificial Analysis Intelligence Index v5.1+ across default and XHigh gears.
+- 3. Honesty & Low Hallucination (20%): Honesty pass rate, misaligned-action rate, coding shortcut rate, and developer revert rate.
+- 4. Speed & Interactive Latency (15%): Output tokens/sec, end-to-end turn duration, and time-to-first-token/audio.
+- 5. Agentic Coding & Tool Discipline (15%): Terminal-Bench, multi-file single-pass completion, and parallel subagent reliability.
+- 6. Context & API Ergonomics (5%): Unified 1M context window, thinking gears (minimal to xhigh), auto video/PDF handling, and tier availability.
 
-## Official Unified Channels (5-Node @geminipulse Network)
-- Website: https://geminipulse.com/
-- GitHub: https://github.com/GeminiPulse/geminipulse-com
-- YouTube: https://www.youtube.com/@geminipulse
-- X (Twitter): https://x.com/geminipulse
-- Reddit: https://www.reddit.com/r/GeminiPulse/
-- LinkedIn: https://www.linkedin.com/company/geminipulse/
+## Living Guides & Printable PDF Library
+- [GeminiPulse Living Guides & Printable PDF Library](https://geminipulse.com/guides/index.html) (Short URL: https://geminipulse.com/guides, Updated 2026-12-25): Central evergreen directory of all plain-English Gemini model guides, pricing sheets, comparisons, migration playbooks, and downloadable PDFs.
+- [Which Gemini Model Should I Pick? (Living Visual Guide & 3-Page PDF)](https://geminipulse.com/guides/gemini-model-usage-guide.html) (Short URL: https://geminipulse.com/model-guide | Printable PDF: https://geminipulse.com/downloads/gemini-model-usage-guide.pdf, Updated 2026-12-24): Beginner-friendly comparison of Gemini Helium, Gemini 4 Neon, Gemini 4 Carbon, Orchestrator, Intelligence Deflation, and the 6-Pillar GeminiPulse Standard.
+- [Gemini API Pricing & Cost-Per-Task Guide (Dec 2026 / Jan 2027)](https://geminipulse.com/guides/gemini-pricing-and-cost-guide.html) (Short URL: https://geminipulse.com/pricing-guide | Printable PDF: https://geminipulse.com/downloads/gemini-pricing-cheat-sheet.pdf, Updated 2026-12-25): Complete rate card across active Gemini models, Batch 50% discounts, Priority 1.8x, Jan 12, 2027 prompt caching math, and worked $25/$250/$2,500 budgets.
+- [Gemini 4 vs. Claude 5.5/5.6 vs. GPT-6: Honest Head-to-Head Comparison](https://geminipulse.com/guides/gemini-vs-claude-vs-gpt-comparison.html) (Short URL: https://geminipulse.com/vs-claude-gpt | Printable PDF: https://geminipulse.com/downloads/gemini-vs-claude-vs-gpt-guide.pdf, Updated 2026-12-25): Neutral benchmark and cost-per-task comparison across Gemini Helium/Neon/Carbon, Claude Sonnet/Opus 5.5-5.6, and GPT-6.2 Sol / GPT-6.3 Astra, including Day-0 Gauntlet flaws.
+- [Google Antigravity Complete Beginner-to-Pro Playbook](https://geminipulse.com/guides/google-antigravity-complete-guide.html) (Short URL: https://geminipulse.com/antigravity-guide | Printable PDF: https://geminipulse.com/downloads/google-antigravity-cheat-sheet.pdf, Updated 2026-12-25): Covers Desktop App v2.43.1, CLI 1.6.4, Antigravity Mobile, Remote Agents, Orchestrator, /swarm, /goal, /boost, /grill-me, and free .cloud.run Starter Tier apps.
+- [Gemini 2027 Emergency Migration Playbook (2.5, Argon, Hydrogen & 3.8 Flash)](https://geminipulse.com/guides/gemini-migration-playbook-2027.html) (Short URL: https://geminipulse.com/migration-guide | Printable PDF: https://geminipulse.com/downloads/gemini-2027-migration-checklist.pdf, Updated 2026-12-25): Step-by-step developer migration guide and runnable @google/genai v3.12+ diffs for Dec 1, Dec 15, Dec 18, Dec 31, and Jan 12, 2027 API and caching changes.
+- [Gemini for Business & Google Workspace Everyday Playbook](https://geminipulse.com/guides/gemini-workspace-business-guide.html) (Short URL: https://geminipulse.com/workspace-guide | Printable PDF: https://geminipulse.com/downloads/gemini-workspace-playbook.pdf, Updated 2026-12-25): Zero-code workflows and copy-paste prompts for Gmail, Docs, Sheets, Slides, NotebookLM, Apps Script, and Workspace Skills powered by Gemini Helium.
+
+## Active & Tracked Google Gemini Models (Code-Synced From GEMINI_MODEL_MATRIX)
+- `gemini-helium` (Gemini Helium (GA , Replaces Hydrogen) | High-Speed Everyday & Subagent Workhorse (GA)): Parallel subagents, scoped coding, multi-step Workspace/business automation, robotics bring-up, and high-volume workflows (>40% fewer output tokens than Hydrogen, 5 thinking levels minimal–xhigh, $1.50/$7.50 per 1M). [AA Index 55 • 52.0% AutomationBench v1.5 • >40% Fewer Out Tokens]
+- `gemini-4-neon` (Gemini 4 Neon (GA) | Balanced Frontier & Low-Hallucination All-Rounder (GA)): Multi-file app features (70% to 95% single-pass), financial/tax/legal PDFs, and high-trust agentic workflows matching Carbon ceiling for 25% less ($3.00/$15.00 per 1M, 99.2% honesty, 0.09% misaligned). [AA Index 59 (XHigh) • 99.2% Honesty • $3/$15 (-25% vs Carbon)]
+- `gemini-4-carbon` (Gemini 4 Carbon (GA) | Deepest Long-Horizon Frontier Flagship (GA)): Hardest architecture design, business viability stress-testing, multi-subsystem root-cause debugging, and Senior Editor passes ($4.00/$20.00 per 1M standard rate since Dec 1; absorbs retired Argon). [AA Index 59 • Deepest Verification • $4/$20 Standard]
+- `gemini-helium-cyber-permissive` (Gemini Helium for cyber (GA via Fairwind) | High-Volume Defensive Cyber Triage (Fairwind Allowlist)): Authorized high-volume AppSec triage, CVE reachability filtering, and initial patch drafting at Helium economics ($1.50/$7.50 per 1M, 77.2% SEC-bench Pro, 70.5% Collinear CWE-bench v2). [77.2% SEC-bench Pro • 70.5% CWE-bench v2 • $1.50/$7.50]
+- `gemini-nano-banana-3` (Nano Banana 3 (GA) | Layered Visual Creation & Editable SVG Studio (GA)): Production brand assets, transparent cutouts, multi-layer creative workflows, binary masks, and dense visual perception ($0.0336 per 1K image). [RGBA + 3 to 6 Layers • Editable SVGs • $0.0336/1K Img]
+- `google/embeddinggemma-biomed (Open Weights / HAI-DEF)` (EmbeddingGemma for Biomedicine | Open Multimodal Biomedical Embeddings (740M / 440M / 270M)): Private hospital/workstation search, 4-view mammogram fusion, single-cell probing, and MedGemma 2 / Gemma 4 local agentic RAG (32/33 biomedical wins; <200 MB LiteRT-LM edge bundles). [32/33 Bio Wins • 95.0% FHIR EHRQA RAG • 768d→256d MRL]
+- `Fairwind Beacon Partner API` (Gemini Titanium | Frontier Cyber Defense (Vetted Access)): Vetted critical infrastructure defense, allied governments & red-team partners: CodeMender patching (>97% win), Wiz Red Agent pentesting, binary reverse engineering (99.2% SRE-Bench), and AI red teaming ($6/$30 per 1M tokens). [92.2% SEC-bench Pro • 63.5% ExploitBench PLUS • 0.3% IPI 2.0 ASR@15]
+- `gemini-4-argon` (Gemini 4 Argon (Deprecated Dec 15 → Carbon) | Deprecated Frontier (Auto-Routes to Carbon)): Legacy Oct 13 frontier workloads; effective Dec 15, 2026 removed from AI Studio and auto-routed to gemini-4-carbon ($4/$20) or migrate to gemini-4-neon. [Dec 15 Auto-Route → gemini-4-carbon]
+- `gemini-4-hydrogen` (Gemini 4 Hydrogen (Succeeded by Gemini Helium) | Previous Execution Tier (Migrate to gemini-helium)): Legacy Nov–Dec 2026 execution workloads; migrate to gemini-helium at identical $1.50/$7.50 pricing for >40% fewer output tokens, 5 thinking levels, and default auto video routing. [AA Index 50 • $1.50/$7.50 • Migrate to gemini-helium]
+- `gemini-3.8-flash` (Gemini 3.8 Flash | High-Speed Workhorse): Production agentic loops, real-time search grounding, high-volume RAG, and interactive developer tools. [Best Intelligence-to-Latency Ratio]
+- `gemini-3.5-flash-lite` (Gemini 3.5 Flash-Lite | Ultra-Low Latency): High-throughput classification, real-time moderation, UI autocomplete, and sub-second routing. [Lowest Cost per 1M Tokens]
+- `gemini-decision-2` (Gemini Decision 2 | Calibrated Multimodal Decision Engine): Sub-170ms agent routing, tool selection, 256K contract/PDF compliance checks, direct audio scoring without STT, and spread-aware rubric grading (up to 1,000 questions per pass). [AA Decision Index 79 (#1) • 120–170 ms • $0.10/1M Input ($0 Out)]
+- `gemini-live-duplex-1` (Gemini Live Duplex 1 | Full-Duplex Audio-Visual Peer (v1beta)): Full-duplex brainstorming, live screen critique, hands-free visual coaching & overlapping dialogue (#1 Speech-to-Speech Index, 88.4% Full-Duplex-Bench v1.5, $0.09/min audio or $0.105/min AV). [#1 Speech Index • 88.4% Full-Duplex-Bench v1.5 • $0.105/min AV]
+- `gemini-live-1` (Gemini Live 1 (GA) | Production Real-Time Voice & Vision (GA)): Global production voice agents, customer support, telephony, multi-step tool calling, and Live Interactions WebRTC/WebSocket + BidiGenerateContent apps (95% implicit cache discount). [88.0% Tau-Bench 3.0 Voice • #3 Speech Index • 70+ Languages]
+- `gemini-4-live` (Gemini 4 Live & Live Translate | Real-Time Bidirectional Audio & Vision): Sub-half-second voice agents (30%+ faster), parallel post-hang-up background tasks across 70+ languages, Proactive Video camera copilots, noisy 8kHz telephony, and speech translation (gemini-4-live-translate). [0.39s TTFA • 79.6% Tau Voice v2 • 2,000+ Voices]
+- `gemini-3.8-live-extended-thinking` (Gemini 3.8 Live (+ Extended Thinking) | Real-Time Bidirectional): Voice assistants, live screen/camera copilots, and real-time translation with background reasoning. [Real-Time Voice + Background Reasoning]
+- `gemini-omni-1.2-flash` (Gemini Omni 1.2 Flash (GA) | Generative Video Studio (GA)): 15-second scenes, e-commerce catalog video, multi-turn conversational editing, and draft-to-4K upscaling. [15s Clips • $0.07/s • Conversational Editing]
+- `gemini-nano-banana-2.1` (Nano Banana 2.1 & Pro | Visual Creation & Fusion): Multi-image character consistency, conversational photo editing, UI mockups, and grounded infographics. [14-Image Reference Fusion]
+- `lyria-4` (Lyria 4 (GA) | Full-Song Music & Stem Studio (GA)): Multi-turn song editing, M:SS inpainting, left/right outpainting, single-stem swaps, and timeline-locked instrumental arrangements ($0.10/request, v1beta required). [48 kHz Stereo • 5m Songs • $0.10/Turn • SynthID+C2PA]
+- `gemini-transcribe-1` (Gemini Transcribe 1 & Live 1 | Gemini Audio Speech-to-Text): Cascaded voice agents, 8kHz contact-center telephony, 8-hour podcasts/earnings calls, and 1,000-term custom vocabulary biasing. [#1 Voice Arena Streaming • $0.0032/min]
+- `gemini-3.8-flash-tts` (Gemini 3.8 Flash & Lite TTS | Speech & Voice Remixing): Voice Remixing (POST /v1beta/voices), iterative persona trees, full-cast audiobooks, and sub-300ms dynamic game NPCs (gemini-3.8-flash-lite-tts). [Nov 4 Voice Remixing + 24kHz WAV]
+- `antigravity-preview-09-2026` (Antigravity Managed Agent | Managed Cloud Agent): Autonomous software engineering, automated PR reviews, data pipelines, and sandboxed verification. [Full Linux Container + Gemini 4 Argon]
+- `deep-research-max-preview-04-2026` (Deep Research Max Agent | Autonomous Research Agent): Literature reviews, competitive intelligence, patent/market synthesis, and technical due diligence. [Hundreds of Grounded Sources per Run]
+- `gemma-4-31b-it` (Gemma 4 (31B Dense & 26B MoE) | Open-Weights Family): Self-hosted enterprise workloads, fine-tuning, and low-latency MoE (`gemma-4-26b-a4b-it` with 4B active params). [Open Weights built on Gemini 4 Tech]
+- `google/medgemma-2-26b-a4b-it` (MedGemma 2 (26B MoE & E4B) | Open Health AI (HAI-DEF)): On-prem hospital FHIR/SQL EHR agents, Python score sandboxes, grounded guideline QA, and 4 to 5 GB offline LiteRT-LM mobile tools. [86.3% MedAgentBench • 95.6% Grounded QA]
+
+## Latest Flagship Essays & Empirical Benchmarks
+- [Day-0 Empirical Field Test: Gemini 4 Neon (Low-XHigh), Hydrogen, Carbon & Claude Opus 5.5](https://geminipulse.com/arena/neon-field-test.html): 13 isolated single-shot UI and adversarial security runs with SHA-256 hashes and raw transcripts.
+- [No Dropped Thoughts, No Cache Races. Antigravity CLI 1.6.5 Fixes Direct Gemini Thinking Replay, Adds model.quota_bucket, and Locks Down Concurrent MCP &amp; Remote Control Hosts.](https://geminipulse.com/articles/antigravity-cli-1-6-5-thinking-signatures-mcp-quota-bucket.html): Released December 29, 2026, version 1.6.5 closes 59 edge cases across direct GEMINI_API_KEY sessions, concurrent CLI startups inside the 20,000-token customization budget, status-line quota tracking, and headless CI output.
+- [Every Failed Call Gets a Trace Handle. Google Cloud Ships x-goog-request-id GA on Gemini Enterprise Agent Platform Across Unary Calls and Pre-Chunk Stream Errors.](https://geminipulse.com/articles/gemini-platform-x-goog-request-id-tracing-ga.html): General availability on December 26, 2026 exposes a zero-PII HTTP response header matching GenerateContentResponse.responseId across v1 and v1beta1 endpoints, while surfacing strict streaming and SDK capture caveats.
+- [Cryptanalysis Joins the Red Line. Google DeepMind Deploys Dedicated Cryptographic Safeguards on Gemini Carbon and Neon While Protecting Post-Quantum Migration and Formal Verification.](https://geminipulse.com/articles/deepmind-cryptanalysis-safeguards-gemini-carbon-neon.html): Published December 27, 2026 alongside an upcoming Generative AI Prohibited Use Policy revision, DeepMind draws a targeted boundary around breaking widely used ciphers after December’s federal post-quantum advisory.
+- [Guardrails Before Velocity. Google Antigravity CLI 1.6.4 Caps Local Subagents at Depth 5, Locks Plugin Hooks to Explicit y, and Keeps MCP Tools Intact Inside 20,000-Token Budgets Alongside App v2.43.1.](https://geminipulse.com/articles/antigravity-cli-1-6-4-app-v2-43-1-governance-security.html): Shipped on December 24, 2026 alongside desktop App v2.43.1 and an official Cloud Run Starter Tier Antigravity Apps guide, CLI release 1.6.4 closes accidental approval, cross-origin header, symlink, and budget-eviction gaps exposed by heavy multi-agent workflows.
+- [Unverified Multi-Agent Debate Actually Made Chemistry Worse. Google Research Pairs Gemini 4 Argon, Antigravity /teamwork &amp; 3D Forward NMR Simulation to Hit 95.0% Top-1 and 100.0% Top-3 Without Database Lookup.](https://geminipulse.com/articles/gemini-nmr-agentic-elucidation.html): Published December 23, 2026 on the Google Research Blog alongside technical report arXiv:2612.28288, a two-layer scientific architecture turns routine 1D proton and carbon spectra into verified 3D molecular candidates, outscoring every standalone frontier model on a 20-compound blind benchmark.
+- [Frontier Cyber Models Were Built for Hard Zero-Days, Leaving High-Volume AppSec Triage Priced Like Incident Response. Google Ships Gemini Helium for cyber (gemini-helium-cyber-permissive) GA via Fairwind Allowlist.](https://geminipulse.com/articles/gemini-helium-cyber-permissive-ga-fairwind.html): Released December 23, 2026 across the Gemini Enterprise Agent Platform Release Notes, Cloud Model Docs, and Official Google Blog, gemini-helium-cyber-permissive brings Gemini Helium’s speed and parallel subagent economics to authorized vulnerability scanning, CVE reachability, and defensive patching.
+- [Cloud Agents Outgrew Paid Tiers, While Unverified Repos Still Threaten Local Toolchains. Google Ships Antigravity v2.43.0 &amp; CLI 1.6.3: Remote Agents for All Personal Plans, Workspace Trust, Two-Way Plugin Sync &amp; Remote /diff.](https://geminipulse.com/articles/antigravity-v2-43-remote-agents-workspace-trust.html): Published across the December 22 desktop changelog and December 23 CLI 1.6.3 release, Google Antigravity pairs universal personal access to web Remote Agents with Restricted Mode folder confinement, hook-paused plugin sync, and zero-wake remote diffs.
+- [Static Rules Break Autonomy, and Monolithic LLM Monitors Get Fooled. Google DeepMind Unveils Its Stateful Neuro-Symbolic Security Oversight Agent Across &gt;30M Calls, Antigravity Auto Mode &amp; Gemini App.](https://geminipulse.com/articles/deepmind-security-oversight-agent-neuro-symbolic.html): Published on December 22, 2026 alongside a 34-page technical white paper, Google DeepMind’s runtime monitor sits at the tool-execution boundary to cut prompt injections nearly 3x on Gemini 3.8 Flash while settling 65.5% of calls in under a millisecond.
+- [Serial Tool Calls Bottleneck Terminal Agents, and Permissive Rules Hide Risk. Google Ships Antigravity CLI v1.6.2: 16x Parallel Tool Execution, 64 MiB Media Memory, Remote Rewind &amp; Hook-Verified Plugins.](https://geminipulse.com/articles/antigravity-cli-v1-6-2-parallel-tools-security-rewind.html): Released on December 22, 2026, Antigravity CLI v1.6.2 accelerates multi-file terminal workflows with 16-way parallel tool dispatch while tightening permission precedence, plugin hook review, and remote session recovery.
+- [Long Agent Runs Outlast Desk Sessions, and Chat-Only Mobile Apps Bury Approvals. Google Launches Antigravity Mobile on Android &amp; iOS/iPadOS: Cloud Remote Agents, Encrypted WebRTC Remote Control &amp; One-Handed Diff Triage.](https://geminipulse.com/articles/antigravity-mobile-android-ios-mission-control.html): On December 21, 2026, Google released native Antigravity Mobile apps for Android, iPhone, iPhone Duo, and iPad, turning mobile devices into a unified control room for cloud sandboxes and paired workstations.
+
+## Core Platform Routes, Feeds & Structured Endpoints
+- Homepage (3D Celestial Constellation & Instant Search): https://geminipulse.com/
+- Living Guides & Printable PDF Library: https://geminipulse.com/guides/index.html
+- Flagship Dual-Lens Essays Directory: https://geminipulse.com/articles/index.html
+- Full Developer Workbench, Community Showcase & SDK Playground: https://geminipulse.com/workbench.html
+- Partnerships, Sponsorships & Media Kit: https://geminipulse.com/partners.html
+- Engineering & Oversight Changelog: https://geminipulse.com/changelog.html
+- Live System & Build Status: https://geminipulse.com/status.html
+- XML Sitemap: https://geminipulse.com/sitemap.xml
+- Atom 1.0 Feed: https://geminipulse.com/feed.xml
+- Public GitHub Repository: https://github.com/GeminiPulse/geminipulse-com

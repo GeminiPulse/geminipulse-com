@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>GeminiPulse Gemini for Business &amp; Google Workspace Playbook (December 25, 2026)</title>
+<style>
+  @page {
+    size: letter portrait;
+    margin: 0;
+  }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  :root {
+    --paper: #FAF9F5;
+    --surface: #FFFFFF;
+    --ink: #0F172A;
+    --ink-soft: #334155;
+    --muted: #64748B;
+    --border: #E2E8F0;
+    --castor: #0284C7;
+    --castor-tint: #E0F2FE;
+    --neon: #7C3AED;
+    --neon-tint: #EDE9FE;
+    --pollux: #D97706;
+    --pollux-tint: #FEF3C7;
+    --teal: #0F766E;
+    --teal-tint: #CCFBF1;
+    --serif: Georgia, "Times New Roman", serif;
+    --sans: Helvetica, Arial, sans-serif;
+    --mono: Menlo, Monaco, Consolas, "Courier New", monospace;
+  }
+  body {
+    font-family: var(--sans);
+    background: #FFFFFF;
+    color: var(--ink);
+    line-height: 1.38;
+    font-size: 9pt;
+  }
+  svg {
+    font-family: var(--sans);
+  }
+  .page {
+    width: 8.5in;
+    height: 11in;
+    padding: 0.42in 0.46in 0.38in 0.46in;
+    background: var(--paper);
+    position: relative;
+    overflow: hidden;
+    page-break-after: always;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .page:last-child {
+    page-break-after: auto;
+  }
+
+  /* Branded Top Masthead */
+  .brand-strip {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 8px;
+    margin-bottom: 9px;
+    border-bottom: 1.5px solid #CBD5E1;
+  }
+  .brand-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .brand-word {
+    font-family: var(--serif);
+    font-size: 12.8pt;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: var(--ink);
+  }
+  .brand-domain {
+    font-family: var(--mono);
+    font-size: 7.2pt;
+    font-weight: 700;
+    color: var(--castor);
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+  .provenance-chip {
+    font-family: var(--mono);
+    font-size: 6.7pt;
+    font-weight: 700;
+    color: #5B21B6;
+    background: var(--neon-tint);
+    border: 1px solid #C4B5FD;
+    padding: 3px 8px;
+    border-radius: 999px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .hero-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 14px;
+    padding-bottom: 9px;
+    border-bottom: 1.5px solid var(--border);
+  }
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 7pt;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 4px;
+  }
+  h1 {
+    font-family: var(--serif);
+    font-size: 19.5pt;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    color: var(--ink);
+    margin-bottom: 5px;
+  }
+  .subtitle {
+    font-size: 8.8pt;
+    color: var(--ink-soft);
+    max-width: 5.15in;
+    line-height: 1.38;
+  }
+
+  /* Section Label */
+  .section-label {
+    font-family: var(--mono);
+    font-size: 7.4pt;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #475569;
+    margin-bottom: 7px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .section-label::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: #CBD5E1;
+  }
+
+  /* Helium Rollout Strip */
+  .rollout-strip {
+    background: var(--surface);
+    border: 1.3px solid #CBD5E1;
+    border-left: 5px solid var(--castor);
+    border-radius: 10px;
+    padding: 9px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .rollout-copy { flex: 1; }
+  .rollout-kicker {
+    font-family: var(--mono);
+    font-size: 6.6pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--castor);
+    margin-bottom: 2px;
+  }
+  .rollout-copy h3 {
+    font-size: 9.8pt;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 2px;
+  }
+  .rollout-copy p {
+    font-size: 7.9pt;
+    color: var(--ink-soft);
+    line-height: 1.34;
+  }
+  .rollout-badge {
+    background: var(--castor-tint);
+    border: 1px solid #7DD3FC;
+    border-radius: 8px;
+    padding: 7px 10px;
+    text-align: center;
+    flex-shrink: 0;
+  }
+  .rollout-badge strong {
+    display: block;
+    font-family: var(--mono);
+    font-size: 9.2pt;
+    color: #0369A1;
+  }
+  .rollout-badge span {
+    font-size: 6.9pt;
+    color: #0369A1;
+    font-weight: 700;
+  }
+
+  /* 6 Zero-Code Workflow Grid */
+  .wf-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 9px;
+  }
+  .wf-card {
+    background: var(--surface);
+    border: 1.3px solid var(--border);
+    border-top: 4px solid var(--castor);
+    border-radius: 10px;
+    padding: 9px 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .wf-card.t-docs { border-top-color: #2563EB; }
+  .wf-card.t-sheets { border-top-color: var(--teal); }
+  .wf-card.t-slides { border-top-color: var(--pollux); }
+  .wf-card.t-nb { border-top-color: var(--neon); }
+  .wf-card.t-script { border-top-color: #059669; }
+
+  .wf-tag {
+    font-family: var(--mono);
+    font-size: 6.4pt;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #0369A1;
+    margin-bottom: 2px;
+  }
+  .wf-card.t-docs .wf-tag { color: #1D4ED8; }
+  .wf-card.t-sheets .wf-tag { color: var(--teal); }
+  .wf-card.t-slides .wf-tag { color: #B45309; }
+  .wf-card.t-nb .wf-tag { color: #6D28D9; }
+  .wf-card.t-script .wf-tag { color: #047857; }
+
+  .wf-card h2 {
+    font-size: 9.3pt;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.18;
+    margin-bottom: 4px;
+  }
+  .wf-card p {
+    font-size: 7.6pt;
+    color: var(--ink-soft);
+    line-height: 1.32;
+    margin-bottom: 5px;
+  }
+  .wf-win {
+    font-family: var(--mono);
+    font-size: 6.7pt;
+    color: #475569;
+    padding-top: 5px;
+    border-top: 1px dashed var(--border);
+    line-height: 1.3;
+  }
+  .wf-win strong { color: var(--ink); }
+
+  /* Tables */
+  .table-card {
+    background: var(--surface);
+    border: 1.3px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  table.gp-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 7.7pt;
+  }
+  table.gp-table th {
+    background: #F1F5F9;
+    color: var(--ink-soft);
+    text-align: left;
+    font-family: var(--mono);
+    font-size: 6.6pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 6px 8px;
+    border-bottom: 1.3px solid #CBD5E1;
+  }
+  table.gp-table td {
+    padding: 6px 8px;
+    border-bottom: 1px solid #F1F5F9;
+    color: #1E293B;
+    vertical-align: top;
+    line-height: 1.32;
+  }
+  table.gp-table tr:last-child td { border-bottom: none; }
+  table.gp-table td.pick-ws { color: #0369A1; font-weight: 700; }
+  table.gp-table td.pick-ag { color: #6D28D9; font-weight: 700; }
+  table.gp-table td.pick-pro { color: #0F766E; font-weight: 700; }
+  table.gp-table td.pick-ul { color: #B45309; font-weight: 700; }
+  .sub-meta {
+    display: block;
+    font-family: var(--mono);
+    font-size: 6.6pt;
+    color: var(--muted);
+    margin-top: 1px;
+  }
+
+  /* Page 2 Header */
+  .p-subhead {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    padding-bottom: 7px;
+    border-bottom: 1.8px solid #CBD5E1;
+  }
+  .p-subhead h2 {
+    font-family: var(--serif);
+    font-size: 13.8pt;
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: -0.015em;
+    white-space: nowrap;
+  }
+  .p-subhead-meta {
+    font-family: var(--mono);
+    font-size: 6.9pt;
+    font-weight: 700;
+    color: #5B21B6;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    white-space: nowrap;
+  }
+
+  /* 6 Copy-Paste Prompt Cards on Page 2 */
+  .prompt-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+  .p-card {
+    background: var(--surface);
+    border: 1.2px solid var(--border);
+    border-left: 4px solid var(--pollux);
+    border-radius: 9px;
+    padding: 8px 10px;
+  }
+  .p-card.c-blue { border-left-color: var(--castor); }
+  .p-card.c-teal { border-left-color: var(--teal); }
+  .p-card.c-neon { border-left-color: var(--neon); }
+  .p-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 6px;
+    margin-bottom: 3px;
+  }
+  .p-title {
+    font-size: 8.3pt;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .p-tool {
+    font-family: var(--mono);
+    font-size: 6.4pt;
+    font-weight: 700;
+    color: #B45309;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .p-card.c-blue .p-tool { color: #0369A1; }
+  .p-card.c-teal .p-tool { color: #0F766E; }
+  .p-card.c-neon .p-tool { color: #6D28D9; }
+  .p-text {
+    font-family: var(--mono);
+    font-size: 6.8pt;
+    color: #334155;
+    line-height: 1.34;
+    background: #F8FAFC;
+    border-radius: 5px;
+    padding: 5px 6.5px;
+  }
+
+  /* Habits Strip */
+  .habits-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 9px;
+  }
+  .habit-card {
+    background: var(--surface);
+    border: 1.3px solid var(--border);
+    border-top: 3.5px solid var(--teal);
+    border-radius: 9px;
+    padding: 8px 10px;
+  }
+  .habit-card.h2 { border-top-color: var(--neon); }
+  .habit-card.h3 { border-top-color: var(--pollux); }
+  .habit-card h3 {
+    font-size: 8.3pt;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 3px;
+  }
+  .habit-card p {
+    font-size: 7.4pt;
+    color: var(--ink-soft);
+    line-height: 1.33;
+  }
+
+  code.tag {
+    font-family: var(--mono);
+    font-size: 6.9pt;
+    background: #F1F5F9;
+    color: #0369A1;
+    padding: 1px 3.5px;
+    border-radius: 3px;
+    font-weight: 700;
+  }
+
+  /* Footer */
+  .page-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    font-family: var(--mono);
+    font-size: 6.1pt;
+    color: var(--muted);
+    padding-top: 6px;
+    border-top: 1px solid var(--border);
+  }
+  .page-footer span:last-child {
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .page-footer strong { color: #334155; }
+</style>
+</head>
+<body>
+
+<!-- ==================== PAGE 1 ==================== -->
+<div class="page">
+
+  <div>
+    <div class="brand-strip">
+      <div class="brand-left">
+        <svg width="22" height="22" viewBox="0 0 1024 1024" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <line x1="393.3" y1="196.7" x2="393.3" y2="827.3" stroke="#0284C7" stroke-width="94.1" stroke-linecap="butt"/>
+          <line x1="630.7" y1="196.7" x2="630.7" y2="827.3" stroke="#D97706" stroke-width="94.1" stroke-linecap="butt"/>
+          <path d="M251 181 C383.2 237 640.8 237 773 181" stroke="#7C3AED" stroke-width="56" stroke-linecap="round"/>
+          <path d="M251 843 C383.2 787 640.8 787 773 843" stroke="#7C3AED" stroke-width="56" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-word">GEMINIPULSE</span>
+        <span class="brand-domain">geminipulse.com/workspace-guide</span>
+      </div>
+      <div class="provenance-chip">Created by Gemini 4 Neon (Extra High) · Dec 25, 2026</div>
+    </div>
+
+    <div class="hero-bar">
+      <div>
+        <div class="eyebrow">Living Business &amp; Workspace Playbook · Edition 2026.12.25 · Zero Code Required</div>
+        <h1>Gemini for Business &amp; Google Workspace</h1>
+        <p class="subtitle">
+          A practical, no-terminal cheat sheet for founders, ops leads, and non-coders. Since Google rolled out <strong>Gemini Helium</strong> across Workspace on December 18, 2026, your everyday inbox, Drive folders, spreadsheets, decks, and notebooks now run faster with 40%+ tighter outputs.
+        </p>
+      </div>
+
+      <svg width="166" height="70" viewBox="0 0 166 70" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="1" y="2" width="164" height="66" rx="9" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3"/>
+        <text x="83" y="17" text-anchor="middle" fill="#0369A1" font-size="7.3" font-weight="800">POWERED BY GEMINI HELIUM</text>
+        <rect x="9" y="24" width="46" height="16" rx="4" fill="#E0F2FE"/>
+        <text x="32" y="34.5" text-anchor="middle" fill="#0369A1" font-size="7" font-weight="700">Gmail</text>
+        <rect x="60" y="24" width="46" height="16" rx="4" fill="#DBEAFE"/>
+        <text x="83" y="34.5" text-anchor="middle" fill="#1D4ED8" font-size="7" font-weight="700">Docs</text>
+        <rect x="111" y="24" width="46" height="16" rx="4" fill="#CCFBF1"/>
+        <text x="134" y="34.5" text-anchor="middle" fill="#0F766E" font-size="7" font-weight="700">Sheets</text>
+        <rect x="9" y="45" width="46" height="16" rx="4" fill="#FEF3C7"/>
+        <text x="32" y="55.5" text-anchor="middle" fill="#B45309" font-size="7" font-weight="700">Slides</text>
+        <rect x="60" y="45" width="46" height="16" rx="4" fill="#EDE9FE"/>
+        <text x="83" y="55.5" text-anchor="middle" fill="#6D28D9" font-size="7" font-weight="700">Notebook</text>
+        <rect x="111" y="45" width="46" height="16" rx="4" fill="#DCFCE7"/>
+        <text x="134" y="55.5" text-anchor="middle" fill="#047857" font-size="7" font-weight="700">Script</text>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Section 1: Dec 18 Helium Rollout -->
+  <div>
+    <div class="section-label">1. What Changed on December 18, 2026 (Gemini Helium Rollout)</div>
+    <div class="rollout-strip">
+      <div class="rollout-copy">
+        <div class="rollout-kicker">Automatic Upgrade Across Your Browser Tabs</div>
+        <h3>Faster Turns, Tighter Drafts, and a Unified Agents Hub</h3>
+        <p>
+          <strong>Gemini Helium</strong> now powers Google Workspace (Docs, Sheets, Slides, Apps Script), serves as the default engine for the Gemini agent in the Gemini app, and runs AI Mode in Google Search for Pro &amp; Ultra subscribers. On the same day, Google Chat launched a dedicated <strong>Agents</strong> section uniting the Gemini agent and coworker Team minis.
+        </p>
+      </div>
+      <div class="rollout-badge">
+        <strong>&gt;40% Less Fluff</strong>
+        <span>Faster daily turns</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 2: Six Zero-Code Workflows -->
+  <div>
+    <div class="section-label">2. Six Zero-Code Business Workflows (No Terminal, No Coding)</div>
+    <div class="wf-grid">
+
+      <div class="wf-card">
+        <div>
+          <div class="wf-tag">01 · Gmail + Gemini Agent</div>
+          <h2>Smart Inbox Automation</h2>
+          <p>Turn the Gemini agent into a no-code Smart Inbox that sorts unread client mail by renewal risk, summarizes open asks, and stages polite drafts for review.</p>
+        </div>
+        <div class="wf-win"><strong>ROI:</strong> Cuts daily inbox triage and follow-up writing in half.</div>
+      </div>
+
+      <div class="wf-card t-docs">
+        <div>
+          <div class="wf-tag">02 · Google Docs + Vids</div>
+          <h2>@Folder Briefs &amp; Doc-to-Video</h2>
+          <p>Type <code class="tag">@Folder</code> in Docs to synthesize proposals with exact filename citations. Convert finished Docs straight into narrated videos (216 Vids voices; 25 free AI videos through Jan 31).</p>
+        </div>
+        <div class="wf-win"><strong>ROI:</strong> Turns hours of manual reading into cited briefs &amp; training clips.</div>
+      </div>
+
+      <div class="wf-card t-sheets">
+        <div>
+          <div class="wf-tag">03 · Google Sheets</div>
+          <h2>Clean 1,000+ Messy Rows</h2>
+          <p>Standardize inconsistent vendor names from bank or CRM exports, write formulas in plain English, flag likely duplicates, and generate category pivot summaries.</p>
+        </div>
+        <div class="wf-win"><strong>ROI:</strong> Zero fragile regex formulas for monthly expense cleanups.</div>
+      </div>
+
+      <div class="wf-card t-slides">
+        <div>
+          <div class="wf-tag">04 · Slides + Nano Banana 3</div>
+          <h2>Transparent Visuals &amp; Decks</h2>
+          <p>Pair Slides outlines with <strong>Nano Banana 3</strong> to create clean transparent-background RGBA PNG graphics and editable SVGs that fit any slide theme.</p>
+        </div>
+        <div class="wf-win"><strong>ROI:</strong> Crisp executive visuals with zero manual background erasing.</div>
+      </div>
+
+      <div class="wf-card t-nb">
+        <div>
+          <div class="wf-tag">05 · NotebookLM &amp; Notebook</div>
+          <h2>Source-Locked Research</h2>
+          <p>Upload dozens of PDFs and transcripts (up to 600 sources in Gemini Notebook) with Web Search turned off (93% fewer hallucinations), plus Interactive Audio Overviews and study visuals.</p>
+        </div>
+        <div class="wf-win"><strong>ROI:</strong> Zero outside hallucination on contracts, board packets &amp; research.</div>
+      </div>
+
+      <div class="wf-card t-script">
+        <div>
+          <div class="wf-tag">06 · Apps Script + Skills</div>
+          <h2>Weekly Recurring Ops</h2>
+          <p>Use plain English inside the Apps Script side panel (<code class="tag">script.new</code>) and live-synced Workspace Skills to automate Friday status drafts, invoice logs, and CRM trackers.</p>
+        </div>
+        <div class="wf-win"><strong>ROI:</strong> Block-by-block diffs &amp; 1-click error fixes with zero JS study.</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Section 3: Google AI Plans -->
+  <div>
+    <div class="section-label">3. Google AI Plans for Individuals, Small Businesses &amp; Teams (Dec 25, 2026)</div>
+    <div class="table-card">
+      <table class="gp-table">
+        <thead>
+          <tr>
+            <th style="width: 23%;">Plan Tier</th>
+            <th style="width: 22%;">Best Fit</th>
+            <th style="width: 55%;">Key Verified Capabilities &amp; Business Controls</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="pick-ws">Free Personal<span class="sub-meta">$0 / month</span></td>
+            <td>Individual starters</td>
+            <td>Gemini app (Helium default), core NotebookLM research &amp; Audio Overviews, and free Remote Agents web preview in Google Antigravity (opened Dec 22).</td>
+          </tr>
+          <tr>
+            <td class="pick-pro">Google AI Pro<span class="sub-meta">$19.99 / month</span></td>
+            <td>Solo founders &amp; creators</td>
+            <td>Includes <strong>Gemini 4 Carbon &amp; Neon</strong> in Antigravity, Helium in Search AI Mode, expanded NotebookLM, plus up to <strong>10 free live .cloud.run apps</strong> (zero credit card).</td>
+          </tr>
+          <tr>
+            <td class="pick-ul">Google AI Ultra<span class="sub-meta">Flagship Consumer</span></td>
+            <td>Studios &amp; heavy builders</td>
+            <td>Paid subscribers doubled since Gemini 4 launched. Top quotas plus <strong>Google Flow</strong> multi-shot video agent (with Lyria 4), <strong>Project Genie 4</strong>, and 10 free <code class="tag">.cloud.run</code> apps.</td>
+          </tr>
+          <tr>
+            <td class="pick-ag">Workspace Business &amp; Enterprise<span class="sub-meta">Starter · Standard · Plus</span></td>
+            <td>Companies &amp; agencies</td>
+            <td>Org-wide Gemini across Gmail, Docs, Sheets, Slides, Vids &amp; Chat Agents. <strong>Workspace data excluded from model training</strong> without permission; direct SSO into Antigravity Team plans.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <span><strong>GeminiPulse.com</strong> · Living Workspace Playbook · Created by Google Gemini 4 Neon (Extra High / XHigh) · Dec 25, 2026</span>
+    <span>Page 1 of 2</span>
+  </div>
+</div>
+
+<!-- ==================== PAGE 2 ==================== -->
+<div class="page">
+
+  <div class="p-subhead">
+    <h2>Prompt Kit &amp; Workspace-to-Antigravity Map</h2>
+    <span class="p-subhead-meta">GeminiPulse Living Standard · Page 2</span>
+  </div>
+
+  <!-- Section 4: 6 Copy-Paste Prompts -->
+  <div>
+    <div class="section-label">4. The 5-Minute Copy-Paste Prompt Kit (6 Plain-English Business Prompts)</div>
+    <div class="prompt-grid">
+
+      <div class="p-card c-blue">
+        <div class="p-head">
+          <span class="p-title">1. Founders: Board Brief</span>
+          <span class="p-tool">Google Docs @Folder</span>
+        </div>
+        <div class="p-text">Read every memo in @Q4_Leadership_Folder. Write a 1-page executive brief with Wins, Risks, Budget Variances, and Decisions Needed This Week. Cite filename and page for every figure; mark missing terms [UNSPECIFIED IN SOURCE].</div>
+      </div>
+
+      <div class="p-card">
+        <div class="p-head">
+          <span class="p-title">2. Sales: Smart Inbox Triage</span>
+          <span class="p-tool">Gmail Gemini Agent</span>
+        </div>
+        <div class="p-text">Scan unread client threads from the last 5 business days. Group into (1) Renewal or Closing Risk, (2) Questions Waiting on Me, and (3) Low-Priority Updates. Summarize Buckets 1 and 2 in two bullets and stage polite follow-up drafts.</div>
+      </div>
+
+      <div class="p-card c-teal">
+        <div class="p-head">
+          <span class="p-title">3. Finance: 1,000-Row Cleanup</span>
+          <span class="p-tool">Google Sheets</span>
+        </div>
+        <div class="p-text">Inspect columns A through G. Build a clean derived summary tab that normalizes vendor names in Column B to parent companies, assigns expense categories, flags matching amounts within 3 days as [CHECK DUPLICATE], and totals spend.</div>
+      </div>
+
+      <div class="p-card c-teal">
+        <div class="p-head">
+          <span class="p-title">4. Operations: Weekly Status Email</span>
+          <span class="p-tool">Apps Script Side Panel</span>
+        </div>
+        <div class="p-text">Write an Apps Script for this Tracker sheet. Every Friday at 8:00 AM, read rows marked In Progress or Blocked, group by Owner, count Blocked items at the top, and save a clean Gmail draft to our Settings tab list for my approval.</div>
+      </div>
+
+      <div class="p-card">
+        <div class="p-head">
+          <span class="p-title">5. Marketing: Deck + Visuals</span>
+          <span class="p-tool">Slides + Nano Banana 3</span>
+        </div>
+        <div class="p-text">Turn @Product_Launch_Brief into an 8-slide pitch outline with headlines, three short bullets, and 45-second speaker notes. For slides 2, 4, and 6, write Nano Banana 3 prompts for transparent-background RGBA PNG diagrams.</div>
+      </div>
+
+      <div class="p-card c-neon">
+        <div class="p-head">
+          <span class="p-title">6. Meeting Prep: Risk Briefing</span>
+          <span class="p-tool">NotebookLM / Notebook</span>
+        </div>
+        <div class="p-text">Keep Web Search OFF and rely strictly on uploaded PDFs and transcripts. List the 3 biggest document disagreements, 5 tough questions we may face, and an Audio Overview steering note focusing hosts on timeline and budget quotes.</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Section 5: Stay in Workspace vs Graduate to Antigravity -->
+  <div>
+    <div class="section-label">5. Decision Matrix: When to Stay in Workspace vs. Graduate to Antigravity</div>
+    <div class="table-card">
+      <table class="gp-table">
+        <thead>
+          <tr>
+            <th style="width: 39%;">Business Task or Project</th>
+            <th style="width: 24%;">Best Home Today</th>
+            <th style="width: 37%;">Why This Choice Saves Time</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Daily email triage, proposals, executive briefs &amp; pitch decks</td>
+            <td class="pick-ws">Stay in Workspace</td>
+            <td>Helium runs directly inside shared Drive folders, comments, and live version history.</td>
+          </tr>
+          <tr>
+            <td>Source-locked PDF reading, policy prep &amp; commute briefings</td>
+            <td class="pick-ws">Stay in NotebookLM</td>
+            <td>Web-Search-Off lock eliminates outside guesses while generating Audio Overviews fast.</td>
+          </tr>
+          <tr>
+            <td>Cleaning 1,000+ rows or sending scheduled Sheet email digests</td>
+            <td class="pick-ws">Stay in Sheets + Script</td>
+            <td>Plain-English side panels automate weekly ops without hosting external infrastructure.</td>
+          </tr>
+          <tr>
+            <td>Launching a branded client portal, estimator, or custom web app</td>
+            <td class="pick-ag">Move to Antigravity</td>
+            <td>Remote Agents publish live interactive apps to up to 10 free <code class="tag">.cloud.run</code> URLs on Pro/Ultra.</td>
+          </tr>
+          <tr>
+            <td>Multi-page website overhauls or high-stakes multi-file audits</td>
+            <td class="pick-ag">Move to Antigravity</td>
+            <td>Orchestrator (Neon/Carbon + Helium) verifies edits across files with 99.2% Neon honesty.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Section 6: 3 Everyday Accuracy & ROI Habits -->
+  <div>
+    <div class="section-label">6. Three Zero-Code Habits That Double Accuracy &amp; Team ROI</div>
+    <div class="habits-grid">
+      <div class="habit-card">
+        <h3>1. Always Anchor Your Files</h3>
+        <p>Never ask open-ended business questions when you own the source files. Use <code class="tag">@Folder</code> in Docs or toggle Web Search OFF in NotebookLM and require <code class="tag">[UNSPECIFIED IN SOURCE]</code> flags.</p>
+      </div>
+      <div class="habit-card h2">
+        <h3>2. Keep Human Approval In-Loop</h3>
+        <p>When automating Gmail or Apps Script, instruct Gemini to save Gmail drafts or write to a new derived tab first. Verify two cycles before flipping any task to unattended auto-send.</p>
+      </div>
+      <div class="habit-card h3">
+        <h3>3. Prototype Free Before Buying SaaS</h3>
+        <p>When a spreadsheet outgrows tabs, open Antigravity Remote Agents with your Pro, Ultra, or Workspace login and publish a lightweight internal tool on a free <code class="tag">.cloud.run</code> link first.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <span><strong>GeminiPulse.com</strong> · Creative Direction: Neil S. White · Created by Google Gemini 4 Neon (Extra High / XHigh)</span>
+    <span>Edition 2026.12.25 · Page 2 of 2</span>
+  </div>
+</div>
+
+</body>
+</html>

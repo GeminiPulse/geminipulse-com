@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>GeminiPulse: Gemini vs. Claude vs. GPT-6 Field Guide (December 25, 2026)</title>
+<style>
+  @page {
+    size: letter portrait;
+    margin: 0;
+  }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  :root {
+    --paper: #FAF9F5;
+    --surface: #FFFFFF;
+    --ink: #0F172A;
+    --ink-soft: #334155;
+    --muted: #64748B;
+    --border: #E2E8F0;
+    --castor: #0284C7;
+    --castor-tint: #E0F2FE;
+    --neon: #7C3AED;
+    --neon-tint: #EDE9FE;
+    --pollux: #D97706;
+    --pollux-tint: #FEF3C7;
+    --teal: #0F766E;
+    --teal-tint: #CCFBF1;
+    --emerald: #047857;
+    --emerald-tint: #D1FAE5;
+    --serif: Georgia, "Times New Roman", serif;
+    --sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+  body {
+    font-family: var(--sans);
+    background: #FFFFFF;
+    color: var(--ink);
+    line-height: 1.38;
+    font-size: 9pt;
+  }
+  svg {
+    font-family: var(--sans);
+  }
+  .page {
+    width: 8.5in;
+    height: 11in;
+    padding: 0.42in 0.46in 0.38in 0.46in;
+    background: var(--paper);
+    position: relative;
+    overflow: hidden;
+    page-break-after: always;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .page:last-child {
+    page-break-after: auto;
+  }
+
+  /* Branded Top Masthead */
+  .brand-strip {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 8px;
+    margin-bottom: 9px;
+    border-bottom: 1.5px solid #CBD5E1;
+  }
+  .brand-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .brand-word {
+    font-family: var(--serif);
+    font-size: 12.5pt;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: var(--ink);
+  }
+  .brand-domain {
+    font-family: var(--mono);
+    font-size: 7.2pt;
+    font-weight: 700;
+    color: var(--castor);
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+  }
+  .provenance-chip {
+    font-family: var(--mono);
+    font-size: 6.4pt;
+    font-weight: 700;
+    color: #5B21B6;
+    background: var(--neon-tint);
+    border: 1px solid #C4B5FD;
+    padding: 3px 7.5px;
+    border-radius: 999px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .hero-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 14px;
+    padding-bottom: 9px;
+    border-bottom: 1.5px solid var(--border);
+  }
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 7pt;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--castor);
+    margin-bottom: 3px;
+  }
+  h1 {
+    font-family: var(--serif);
+    font-size: 20pt;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.08;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+  .subtitle {
+    font-size: 8.8pt;
+    color: var(--ink-soft);
+    max-width: 5.2in;
+    line-height: 1.38;
+  }
+
+  .section-label {
+    font-family: var(--mono);
+    font-size: 7.4pt;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #475569;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .section-label::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: #CBD5E1;
+  }
+
+  /* 3 Lab Cards */
+  .lab-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+  .lab-card {
+    background: var(--surface);
+    border-radius: 10px;
+    padding: 10px 11px;
+    border: 1.3px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .lab-card.gemini { border-top: 4px solid var(--castor); }
+  .lab-card.claude { border-top: 4px solid var(--pollux); }
+  .lab-card.openai { border-top: 4px solid var(--emerald); }
+
+  .card-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .lab-tile {
+    width: 34px;
+    height: 34px;
+    border-radius: 7px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--mono);
+    font-size: 10.5pt;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+  .gemini .lab-tile { background: var(--castor-tint); color: #0369A1; }
+  .claude .lab-tile { background: var(--pollux-tint); color: #B45309; }
+  .openai .lab-tile { background: var(--emerald-tint); color: #047857; }
+
+  .card-head h2 {
+    font-size: 10.8pt;
+    font-weight: 800;
+    color: var(--ink);
+    line-height: 1.12;
+  }
+  .role-tag {
+    font-size: 7.1pt;
+    font-weight: 700;
+  }
+  .gemini .role-tag { color: #0369A1; }
+  .claude .role-tag { color: #B45309; }
+  .openai .role-tag { color: #047857; }
+
+  .best-list {
+    list-style: none;
+    font-size: 7.5pt;
+    color: var(--ink-soft);
+    margin-bottom: 6px;
+  }
+  .best-list li {
+    padding-left: 10px;
+    position: relative;
+    margin-bottom: 3.5px;
+    line-height: 1.3;
+  }
+  .best-list li::before {
+    content: "•";
+    position: absolute;
+    left: 0;
+    font-weight: 900;
+    color: var(--muted);
+  }
+  .caveat-box {
+    background: #F8FAFC;
+    border-left: 3px solid #94A3B8;
+    border-radius: 5px;
+    padding: 5px 7px;
+    font-size: 7.2pt;
+    color: #334155;
+    line-height: 1.28;
+    margin-bottom: 6px;
+  }
+  .gemini .caveat-box { border-left-color: var(--castor); }
+  .claude .caveat-box { border-left-color: var(--pollux); }
+  .openai .caveat-box { border-left-color: var(--emerald); }
+  .price-foot {
+    font-family: var(--mono);
+    font-size: 6.7pt;
+    color: #475569;
+    padding-top: 5px;
+    border-top: 1px dashed var(--border);
+    line-height: 1.34;
+  }
+  .price-foot strong { color: var(--ink); }
+
+  /* Panels */
+  .panel {
+    background: var(--surface);
+    border: 1.3px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+  }
+  .highlights-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 7px;
+    padding-top: 7px;
+    border-top: 1px solid #F1F5F9;
+  }
+  .hl-item {
+    font-size: 7.3pt;
+    color: var(--ink-soft);
+    line-height: 1.3;
+  }
+  .hl-item strong {
+    display: block;
+    font-size: 7.7pt;
+    color: var(--ink);
+    margin-bottom: 1.5px;
+  }
+
+  /* Page 2 Subhead */
+  .p-subhead {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    padding-bottom: 7px;
+    border-bottom: 1.8px solid #CBD5E1;
+  }
+  .p-subhead h2 {
+    font-family: var(--serif);
+    font-size: 14.2pt;
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: -0.015em;
+  }
+  .p-subhead-meta {
+    font-family: var(--mono);
+    font-size: 6.8pt;
+    font-weight: 700;
+    color: #5B21B6;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  /* Tables */
+  .table-card {
+    background: var(--surface);
+    border: 1.3px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  table.gp-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 7.4pt;
+  }
+  table.gp-table th {
+    background: #F1F5F9;
+    color: var(--ink-soft);
+    text-align: left;
+    font-family: var(--mono);
+    font-size: 6.5pt;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 5.5px 8px;
+    border-bottom: 1.3px solid #CBD5E1;
+  }
+  table.gp-table td {
+    padding: 5px 8px;
+    border-bottom: 1px solid #F1F5F9;
+    color: #1E293B;
+    vertical-align: middle;
+  }
+  table.gp-table tr:last-child td { border-bottom: none; }
+  .mono-cell {
+    font-family: var(--mono);
+    font-size: 7pt;
+    font-weight: 700;
+  }
+  .sub-id {
+    display: block;
+    font-family: var(--mono);
+    font-size: 6.3pt;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  .pick-he { color: #0369A1; font-weight: 800; }
+  .pick-ne { color: #6D28D9; font-weight: 800; }
+  .pick-cl { color: #B45309; font-weight: 800; }
+  .pick-oa { color: #047857; font-weight: 800; }
+  .pick-or { color: #0F766E; font-weight: 800; }
+
+  /* Two-column Benchmark Split */
+  .bench-split {
+    display: grid;
+    grid-template-columns: 1.04fr 0.96fr;
+    gap: 10px;
+  }
+  .info-card {
+    background: var(--surface);
+    border: 1.3px solid var(--border);
+    border-radius: 10px;
+    padding: 9px 11px;
+  }
+  .info-card.gauntlet { border-top: 3.5px solid var(--neon); }
+  .info-card.nmr { border-top: 3.5px solid var(--teal); }
+  .subcard-title {
+    font-size: 8.8pt;
+    font-weight: 800;
+    color: var(--ink);
+    margin-bottom: 5px;
+  }
+  .ev-item {
+    font-size: 7.3pt;
+    color: var(--ink-soft);
+    margin-bottom: 4.5px;
+    line-height: 1.3;
+  }
+  .ev-item:last-child { margin-bottom: 0; }
+  .ev-item strong { color: var(--ink); }
+  code, code.cmd {
+    font-family: var(--mono);
+    font-size: 6.8pt;
+    background: #F1F5F9;
+    color: #0369A1;
+    padding: 0.5px 3.5px;
+    border-radius: 3px;
+    font-weight: 700;
+  }
+
+  /* Footer */
+  .page-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    font-family: var(--mono);
+    font-size: 6.5pt;
+    color: var(--muted);
+    padding-top: 6px;
+    border-top: 1px solid var(--border);
+  }
+  .page-footer span:last-child {
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .page-footer strong { color: #334155; }
+</style>
+</head>
+<body>
+
+<!-- ==================== PAGE 1 ==================== -->
+<div class="page">
+
+  <div>
+    <div class="brand-strip">
+      <div class="brand-left">
+        <svg width="22" height="22" viewBox="0 0 1024 1024" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <line x1="393.3" y1="196.7" x2="393.3" y2="827.3" stroke="#0284C7" stroke-width="94.1" stroke-linecap="butt"/>
+          <line x1="630.7" y1="196.7" x2="630.7" y2="827.3" stroke="#D97706" stroke-width="94.1" stroke-linecap="butt"/>
+          <path d="M251 181 C383.2 237 640.8 237 773 181" stroke="#7C3AED" stroke-width="56" stroke-linecap="round"/>
+          <path d="M251 843 C383.2 787 640.8 787 773 843" stroke="#7C3AED" stroke-width="56" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-word">GEMINIPULSE</span>
+        <span class="brand-domain">geminipulse.com/vs-claude-gpt</span>
+      </div>
+      <div class="provenance-chip">Created by Gemini 4 Neon (Extra High) · Dec 25, 2026</div>
+    </div>
+
+    <div class="hero-bar">
+      <div>
+        <div class="eyebrow">Honest Cross-Lab Field Guide · Edition 2026.12.25 · Zero Fanboy Bias</div>
+        <h1>Gemini vs. Claude vs. GPT-6</h1>
+        <p class="subtitle">
+          A candid December 25, 2026 comparison across published API rates, long-context cliffs, GeminiPulse's Day-0 Empirical Gauntlet, and Google Research's blind 1D NMR benchmark. Every lab wins somewhere; smart teams route by job.
+        </p>
+      </div>
+
+      <svg width="166" height="68" viewBox="0 0 166 68" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="2" y="6" width="49" height="56" rx="8" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.6"/>
+        <text x="26.5" y="25" text-anchor="middle" fill="#0369A1" font-size="13" font-weight="900">G4</text>
+        <text x="26.5" y="40" text-anchor="middle" fill="#0369A1" font-size="6.8" font-weight="800">GEMINI</text>
+        <text x="26.5" y="52" text-anchor="middle" fill="#475569" font-size="6.4" font-weight="700">Flat 1M</text>
+
+        <rect x="58.5" y="6" width="49" height="56" rx="8" fill="#FEF3C7" stroke="#D97706" stroke-width="1.6"/>
+        <text x="83" y="25" text-anchor="middle" fill="#B45309" font-size="13" font-weight="900">C5</text>
+        <text x="83" y="40" text-anchor="middle" fill="#B45309" font-size="6.8" font-weight="800">CLAUDE</text>
+        <text x="83" y="52" text-anchor="middle" fill="#475569" font-size="6.4" font-weight="700">Clean Code</text>
+
+        <rect x="115" y="6" width="49" height="56" rx="8" fill="#D1FAE5" stroke="#047857" stroke-width="1.6"/>
+        <text x="139.5" y="25" text-anchor="middle" fill="#047857" font-size="13" font-weight="900">G6</text>
+        <text x="139.5" y="40" text-anchor="middle" fill="#047857" font-size="6.8" font-weight="800">GPT-6</text>
+        <text x="139.5" y="52" text-anchor="middle" fill="#475569" font-size="6.4" font-weight="700">Peak ~61</text>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Section 1: 3 Frontier Labs -->
+  <div>
+    <div class="section-label">1. Three Frontier Labs at a Glance: Verified Strengths &amp; Honest Tradeoffs</div>
+    <div class="lab-grid">
+
+      <div class="lab-card gemini">
+        <div>
+          <div class="card-head">
+            <div class="lab-tile">G4</div>
+            <div>
+              <h2>Google Gemini</h2>
+              <div class="role-tag">Helium · Neon · Carbon</div>
+            </div>
+          </div>
+          <ul class="best-list">
+            <li><strong>Helium (Dec 18):</strong> $1.50/$7.50 ($0.075 cached), AA 55 (XHigh), &gt;40% fewer out tokens than Hydrogen, 251 tok/s, 60.0% Terminal-Bench v4.1, Free + Paid.</li>
+            <li><strong>Neon (Nov 18):</strong> $3/$15 ($0.15 cached), AA 59 (XHigh), 99.2% honesty, 0.09% misaligned, 70% to 95% single-pass edits.</li>
+            <li><strong>Carbon:</strong> $4/$20 ($0.20 cached), AA 59, deepest long-horizon architecture &amp; security.</li>
+          </ul>
+          <div class="caveat-box">
+            <strong>Honest caveat:</strong> Neon XHigh over-engineered our Day-0 UI test (3,830 lines, <code>NaN%</code> bug, 97.5 vs. Neon High 100.0).
+          </div>
+        </div>
+        <div class="price-foot">
+          <strong>Context:</strong> Flat across 1M tokens (0 surcharge)<br>
+          <strong>Cache discount:</strong> 95% ($0.075 to $0.20/1M)
+        </div>
+      </div>
+
+      <div class="lab-card claude">
+        <div>
+          <div class="card-head">
+            <div class="lab-tile">C5</div>
+            <div>
+              <h2>Anthropic Claude</h2>
+              <div class="role-tag">Sonnet 5.5/5.6 · Opus 5.5/5.6</div>
+            </div>
+          </div>
+          <ul class="best-list">
+            <li><strong>Sonnet 5.5 / 5.6:</strong> $2.00 in / $10.00 out ($0.20 cached); steady mid-tier prose and daily coding.</li>
+            <li><strong>Opus 5.5 / 5.6:</strong> $4.00 in / $20.00 out ($0.20 cached); surgical code brevity and deep audit instinct.</li>
+            <li><strong>Day-0 Gauntlet credit:</strong> Opus 5.5 (High) wrote the tightest Track 1 build (1,068 lines) and co-caught the unplanted <code>defer_loading: true</code> MCP loop (14 findings, 82s, 0 FP).</li>
+          </ul>
+          <div class="caveat-box">
+            <strong>Honest caveat:</strong> Helium matches Opus 5.5 on AA Index (~55) at ~1/3 the effective task cost; cached reads ($0.20) run 2.67x Helium.
+          </div>
+        </div>
+        <div class="price-foot">
+          <strong>API rates:</strong> $2/$10 (Sonnet) · $4/$20 (Opus)<br>
+          <strong>Cached reads:</strong> $0.20 per 1M tokens
+        </div>
+      </div>
+
+      <div class="lab-card openai">
+        <div>
+          <div class="card-head">
+            <div class="lab-tile">G6</div>
+            <div>
+              <h2>OpenAI GPT-6</h2>
+              <div class="role-tag">GPT-6.2 Sol · GPT-6.3 Astra</div>
+            </div>
+          </div>
+          <ul class="best-list">
+            <li><strong>GPT-6.2 Sol:</strong> $2.00 in / $10.00 out ($0.10 cached), AA Index ~54 at Max Effort (~$1.14/task).</li>
+            <li><strong>GPT-6.3 Astra:</strong> $8.00/$40.00 up to 272K context ($0.40 cached), AA Index ~61 at Max Effort (~$8.06/task).</li>
+            <li><strong>Peak ceiling credit:</strong> Astra edges 2 points ahead of Gemini Neon/Carbon (61 vs. 59) on raw peak AA Index.</li>
+          </ul>
+          <div class="caveat-box">
+            <strong>Honest caveat:</strong> 2x to 4x higher base prices, jumps to $16/$60 above 272K context ($0.80 cached), and scored 55.0% on blind 1D NMR (vs. Neon 80.0%).
+          </div>
+        </div>
+        <div class="price-foot">
+          <strong>Context cliff:</strong> Astra $8/$40 to $16/$60 &gt;272K<br>
+          <strong>Max Effort cost:</strong> ~$1.14 (Sol) · ~$8.06 (Astra)
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Section 2: Cost vs Intelligence SVG Chart -->
+  <div>
+    <div class="section-label">2. Visual Comparison: Intelligence Index vs. Output Cost &amp; Long-Context Surcharges</div>
+    <div class="panel">
+      <svg width="100%" height="206" viewBox="0 0 720 206" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <text x="6" y="13" fill="#64748B" font-size="7.2" font-weight="800">FRONTIER MODEL (DEC 25, 2026)</text>
+        <text x="192" y="13" fill="#0369A1" font-size="7.2" font-weight="800">AA INTELLIGENCE INDEX</text>
+        <text x="404" y="13" fill="#B45309" font-size="7.2" font-weight="800">OUTPUT COST / 1M TOKENS</text>
+        <text x="582" y="13" fill="#0F766E" font-size="7.2" font-weight="800">KEY ECONOMICS</text>
+        <line x1="4" y1="20" x2="716" y2="20" stroke="#E2E8F0" stroke-width="1"/>
+
+        <!-- Helium -->
+        <rect x="2" y="25" width="716" height="22" rx="5" fill="#E0F2FE"/>
+        <text x="8" y="39" fill="#0369A1" font-size="8.2" font-weight="900">Gemini Helium (XHigh)</text>
+        <rect x="192" y="29" width="144" height="13" rx="3.5" fill="#0284C7"/>
+        <text x="342" y="39" fill="#0369A1" font-size="8" font-weight="900">55</text>
+        <rect x="404" y="29" width="19" height="13" rx="3" fill="#0D9488"/>
+        <text x="429" y="39" fill="#0F766E" font-size="7.8" font-weight="900">$7.50 (-40% tok)</text>
+        <text x="582" y="39" fill="#0F766E" font-size="7.4" font-weight="800">Flat 1M · ~1/3 Opus cost</text>
+
+        <!-- Neon -->
+        <text x="8" y="65" fill="#6D28D9" font-size="8.1" font-weight="800">Gemini 4 Neon (XHigh)</text>
+        <rect x="192" y="55" width="155" height="13" rx="3.5" fill="#7C3AED"/>
+        <text x="353" y="65" fill="#6D28D9" font-size="8" font-weight="800">59</text>
+        <rect x="404" y="55" width="38" height="13" rx="3" fill="#8B5CF6"/>
+        <text x="448" y="65" fill="#6D28D9" font-size="7.8" font-weight="800">$15.00</text>
+        <text x="582" y="65" fill="#475569" font-size="7.3" font-weight="700">Flat 1M · 99.2% honesty</text>
+
+        <!-- Carbon -->
+        <text x="8" y="90" fill="#0F172A" font-size="8.1" font-weight="800">Gemini 4 Carbon (High)</text>
+        <rect x="192" y="80" width="155" height="13" rx="3.5" fill="#0F172A"/>
+        <text x="353" y="90" fill="#0F172A" font-size="8" font-weight="800">59</text>
+        <rect x="404" y="80" width="50" height="13" rx="3" fill="#334155"/>
+        <text x="460" y="90" fill="#0F172A" font-size="7.8" font-weight="800">$20.00</text>
+        <text x="582" y="90" fill="#475569" font-size="7.3" font-weight="700">Flat 1M · $0.20 cached</text>
+
+        <!-- Claude Sonnet -->
+        <text x="8" y="115" fill="#92400E" font-size="8.1" font-weight="700">Claude Sonnet 5.5 / 5.6</text>
+        <rect x="192" y="105" width="132" height="13" rx="3.5" fill="#FEF3C7" stroke="#D97706" stroke-dasharray="3 2"/>
+        <text x="330" y="115" fill="#B45309" font-size="7.5" font-weight="700">Mid-Tier</text>
+        <rect x="404" y="105" width="25" height="13" rx="3" fill="#F59E0B"/>
+        <text x="435" y="115" fill="#B45309" font-size="7.8" font-weight="800">$10.00</text>
+        <text x="582" y="115" fill="#475569" font-size="7.3" font-weight="700">$0.20 cached</text>
+
+        <!-- Claude Opus -->
+        <text x="8" y="140" fill="#B45309" font-size="8.1" font-weight="800">Claude Opus 5.5 / 5.6</text>
+        <rect x="192" y="130" width="144" height="13" rx="3.5" fill="#D97706"/>
+        <text x="342" y="140" fill="#B45309" font-size="8" font-weight="800">~55</text>
+        <rect x="404" y="130" width="50" height="13" rx="3" fill="#EA580C"/>
+        <text x="460" y="140" fill="#B45309" font-size="7.8" font-weight="800">$20.00</text>
+        <text x="582" y="140" fill="#B45309" font-size="7.3" font-weight="800">Tightest Gauntlet code</text>
+
+        <!-- GPT-6.2 Sol -->
+        <text x="8" y="165" fill="#047857" font-size="8.1" font-weight="700">OpenAI GPT-6.2 Sol (Max)</text>
+        <rect x="192" y="155" width="141" height="13" rx="3.5" fill="#10B981"/>
+        <text x="339" y="165" fill="#047857" font-size="8" font-weight="800">~54</text>
+        <rect x="404" y="155" width="25" height="13" rx="3" fill="#059669"/>
+        <text x="435" y="165" fill="#047857" font-size="7.8" font-weight="800">$10.00 (~$1.14/t)</text>
+        <text x="582" y="165" fill="#475569" font-size="7.3" font-weight="700">$0.10 cached</text>
+
+        <!-- GPT-6.3 Astra -->
+        <text x="8" y="191" fill="#0F172A" font-size="8.2" font-weight="900">OpenAI GPT-6.3 Astra (Max)</text>
+        <rect x="192" y="181" width="160" height="13" rx="3.5" fill="#047857"/>
+        <text x="358" y="191" fill="#047857" font-size="8" font-weight="900">~61</text>
+        <rect x="404" y="181" width="90" height="13" rx="3" fill="#F59E0B"/>
+        <rect x="494" y="181" width="44" height="13" rx="3" fill="#DC2626"/>
+        <text x="543" y="191" fill="#B91C1C" font-size="7.4" font-weight="900">$40/$60</text>
+        <text x="582" y="191" fill="#B91C1C" font-size="7.2" font-weight="800">&gt;272K · ~$8.06/task</text>
+      </svg>
+
+      <div class="highlights-3">
+        <div class="hl-item">
+          <strong>Flat 1M vs. 272K Cliff</strong>
+          Gemini keeps flat pricing up to 1M tokens. Astra jumps $8/$40 to $16/$60 above 272K tokens.
+        </div>
+        <div class="hl-item">
+          <strong>Concise Outputs Win Twice</strong>
+          Helium's &gt;40% shorter output cuts real bills far below sticker price vs. chattier peers.
+        </div>
+        <div class="hl-item">
+          <strong>95% Caching Multiplies</strong>
+          $0.075 (Helium) to $0.15 (Neon) cached reads slash multi-turn agent loops vs. $0.40/$0.80 Astra.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <span><strong>GeminiPulse.com</strong> · Cross-Lab Guide · Created by Google Gemini 4 Neon (Extra High / XHigh) · Creative Direction: Neil S. White</span>
+    <span>Dec 25, 2026 · Page 1 of 2</span>
+  </div>
+</div>
+
+<!-- ==================== PAGE 2 ==================== -->
+<div class="page">
+
+  <div class="p-subhead">
+    <h2>Pricing Matrix, Blind Benchmarks &amp; Honest Picks</h2>
+    <span class="p-subhead-meta">Gemini vs. Claude vs. GPT-6 · Page 2</span>
+  </div>
+
+  <!-- Section 3: Complete API Scorecard -->
+  <div>
+    <div class="section-label">3. Complete December 25, 2026 Frontier Model Pricing &amp; Telemetry Scorecard</div>
+    <div class="table-card">
+      <table class="gp-table">
+        <thead>
+          <tr>
+            <th style="width: 24%;">Frontier Model</th>
+            <th style="width: 17%;">In / Out (1M)</th>
+            <th style="width: 13%;">Cached In</th>
+            <th style="width: 12%;">AA Index</th>
+            <th style="width: 34%;">Verified Edge &amp; Pricing Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="pick-he">Gemini Helium<span class="sub-id">Google · Dec 18</span></td>
+            <td class="mono-cell">$1.50 / $7.50</td>
+            <td class="mono-cell">$0.075</td>
+            <td class="mono-cell">55 (XHigh)</td>
+            <td>Flat 1M; &gt;40% fewer out tokens; 251 tok/s; 60.0% Terminal-Bench v4.1; Free + Paid.</td>
+          </tr>
+          <tr>
+            <td class="pick-ne">Gemini 4 Neon<span class="sub-id">Google · Nov 18</span></td>
+            <td class="mono-cell">$3.00 / $15.00</td>
+            <td class="mono-cell">$0.15</td>
+            <td class="mono-cell">59 (XHigh)</td>
+            <td>Flat 1M; 99.2% honesty; 0.09% misaligned; 70% to 95% single-pass project edits.</td>
+          </tr>
+          <tr>
+            <td class="pick-he" style="color:#0F172A;">Gemini 4 Carbon<span class="sub-id">Google · Flagship</span></td>
+            <td class="mono-cell">$4.00 / $20.00</td>
+            <td class="mono-cell">$0.20</td>
+            <td class="mono-cell">59 (High)</td>
+            <td>Flat 1M; deepest long-horizon architecture, security &amp; senior review passes.</td>
+          </tr>
+          <tr>
+            <td class="pick-cl">Claude Sonnet 5.5/5.6<span class="sub-id">Anthropic · Dec 2026</span></td>
+            <td class="mono-cell">$2.00 / $10.00</td>
+            <td class="mono-cell">$0.20</td>
+            <td class="mono-cell">Mid-Tier</td>
+            <td>Balanced mid-budget prose &amp; daily coding across Claude workflows.</td>
+          </tr>
+          <tr>
+            <td class="pick-cl">Claude Opus 5.5/5.6<span class="sub-id">Anthropic · Dec 2026</span></td>
+            <td class="mono-cell">$4.00 / $20.00</td>
+            <td class="mono-cell">$0.20</td>
+            <td class="mono-cell">~55</td>
+            <td>Cleanest Day-0 Gauntlet code (1,068 LOC); co-caught unplanted MCP billing loop.</td>
+          </tr>
+          <tr>
+            <td class="pick-oa">GPT-6.2 Sol<span class="sub-id">OpenAI · Dec 2026</span></td>
+            <td class="mono-cell">$2.00 / $10.00</td>
+            <td class="mono-cell">$0.10</td>
+            <td class="mono-cell">~54 (Max)</td>
+            <td>~$1.14/task at Max Effort; $0.10 cached reads for OpenAI mid-tier stacks.</td>
+          </tr>
+          <tr>
+            <td class="pick-oa">GPT-6.3 Astra<span class="sub-id">OpenAI · Dec 2026</span></td>
+            <td class="mono-cell">$8/$40 · $16/$60*</td>
+            <td class="mono-cell">$0.40 / $0.80*</td>
+            <td class="mono-cell">~61 (Max)</td>
+            <td>Peak raw AA Index (~$8.06/task); *surcharge kicks in above 272K context.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Section 4: Two Real-World Head-to-Head Benchmarks -->
+  <div>
+    <div class="section-label">4. Two Real-World Head-to-Head Benchmarks (No Cherry-Picking)</div>
+    <div class="bench-split">
+
+      <div class="info-card gauntlet">
+        <div class="subcard-title">A. GeminiPulse Day-0 Gauntlet (13 Blind Runs)</div>
+        <div class="ev-item">
+          <strong>Where Claude Opus 5.5 (High) Shone:</strong> Wrote the cleanest, tightest Track 1 UI codebase (<strong>1,068 lines</strong> vs. Neon XHigh's 3,830) and joined <strong>Carbon (High)</strong> as the only two models to catch an unplanted <code class="cmd">defer_loading: true</code> compound MCP billing loop (<strong>14 findings in 82s, 0 false positives</strong>).
+        </div>
+        <div class="ev-item">
+          <strong>Where Gemini Won:</strong> <strong>Neon (High)</strong> &amp; <strong>Hydrogen (High)</strong> co-championed Track 1 at <strong>100.0/100</strong>; <strong>Neon (Low)</strong> swept all 6 planted security &amp; math traps in <strong>50s</strong> (7.4x faster than Carbon High at 370s, 0% prompt injection success).
+        </div>
+        <div class="ev-item">
+          <strong>Honest Miss Logged:</strong> Cranking <strong>Neon to XHigh</strong> dropped its Track 1 score to <strong>97.5/100</strong> via an uninitialized property causing live <code class="cmd">NaN%</code> cards. Full artifacts: <code class="cmd">/arena/neon-field-test.html</code>.
+        </div>
+      </div>
+
+      <div class="info-card nmr">
+        <div class="subcard-title">B. Google Research Blind 1D NMR (Dec 23, 2026)</div>
+        <svg width="100%" height="114" viewBox="0 0 326 114" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <text x="2" y="13" fill="#0F766E" font-size="7.3" font-weight="900">Argon + /teamwork + Verifier</text>
+          <rect x="132" y="4" width="154" height="11" rx="3" fill="#0D9488"/>
+          <text x="291" y="13" fill="#0F766E" font-size="7.5" font-weight="900">95.0%</text>
+
+          <text x="2" y="30" fill="#6D28D9" font-size="7.3" font-weight="800">Gemini 4 Neon (Standalone)</text>
+          <rect x="132" y="21" width="130" height="11" rx="3" fill="#7C3AED"/>
+          <text x="267" y="30" fill="#6D28D9" font-size="7.5" font-weight="800">80.0%</text>
+
+          <text x="2" y="47" fill="#B45309" font-size="7.3" font-weight="800">Claude Opus 5.5 Max</text>
+          <rect x="132" y="38" width="122" height="11" rx="3" fill="#D97706"/>
+          <text x="259" y="47" fill="#B45309" font-size="7.5" font-weight="800">75.0%</text>
+
+          <text x="2" y="64" fill="#0F172A" font-size="7.3" font-weight="800">Gemini 4 Carbon</text>
+          <rect x="132" y="55" width="122" height="11" rx="3" fill="#0284C7"/>
+          <text x="259" y="64" fill="#0F172A" font-size="7.5" font-weight="800">75.0%</text>
+
+          <text x="2" y="81" fill="#047857" font-size="7.3" font-weight="800">OpenAI GPT-6-Astra Max</text>
+          <rect x="132" y="72" width="89" height="11" rx="3" fill="#10B981"/>
+          <text x="226" y="81" fill="#047857" font-size="7.5" font-weight="800">55.0%</text>
+
+          <text x="2" y="98" fill="#64748B" font-size="7.3" font-weight="700">Base Argon / Unverified Team</text>
+          <rect x="132" y="89" width="81" height="11" rx="3" fill="#94A3B8"/>
+          <rect x="132" y="102" width="57" height="8" rx="2.5" fill="#EF4444"/>
+          <text x="218" y="98" fill="#475569" font-size="7.2" font-weight="700">50.0%</text>
+          <text x="194" y="109" fill="#B91C1C" font-size="7" font-weight="800">35.0% (no verifier)</text>
+        </svg>
+        <div class="ev-item" style="margin-top:4px;">
+          <strong>Lesson:</strong> Tool-grounded verification harnesses (95% Top-1 / 100% Top-3) beat standalone flagships and brand loyalty every time.
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Section 5: Workload Pick Matrix -->
+  <div>
+    <div class="section-label">5. Plain-English Workload Matrix: Pick the Right Lab for the Job</div>
+    <div class="table-card">
+      <table class="gp-table">
+        <thead>
+          <tr>
+            <th style="width: 34%;">Real-World Task</th>
+            <th style="width: 24%;">Honest Top Pick</th>
+            <th style="width: 42%;">Why This Model Wins Today</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Daily coding, UI edits &amp; parallel swarms</td>
+            <td class="pick-he">Gemini Helium (High)</td>
+            <td>$1.50/$7.50, &gt;40% fewer output tokens, 251 tok/s, 60.0% Terminal-Bench v4.1.</td>
+          </tr>
+          <tr>
+            <td>Large repos or PDFs (272K to 1M tokens)</td>
+            <td class="pick-ne">Gemini 4 Neon (High)</td>
+            <td>Flat 1M pricing ($3/$15, $0.15 cache) avoids Astra's $16/$60 cliff; 99.2% honesty.</td>
+          </tr>
+          <tr>
+            <td>Compact single-shot code &amp; tricky API audits</td>
+            <td class="pick-cl">Claude Opus 5.5/5.6</td>
+            <td>Tightest Gauntlet code (1,068 lines) &amp; co-caught unplanted MCP loop in 82s.</td>
+          </tr>
+          <tr>
+            <td>Peak one-off reasoning (&lt;272K, budget open)</td>
+            <td class="pick-oa">GPT-6.3 Astra (Max)</td>
+            <td>Highest raw peak AA Index (~61 vs. 59) when stakes justify ~$8.06/task.</td>
+          </tr>
+          <tr>
+            <td>Fast CI security sweeps on pull requests</td>
+            <td class="pick-ne">Gemini 4 Neon (Low)</td>
+            <td>Cleared 6/6 Day-0 security and financial-math traps in 50s with 0 false positives.</td>
+          </tr>
+          <tr>
+            <td>Full-feature multi-file app builds</td>
+            <td class="pick-or">Orchestrator (C/Ne + He)</td>
+            <td>Big model plans, Helium executes fast: ~24% less quota and ~19% faster finish.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <span><strong>GeminiPulse.com/vs-claude-gpt</strong> · Created by Google Gemini 4 Neon (Extra High / XHigh) · Creative Direction: Neil S. White</span>
+    <span>Edition 2026.12.25 · Page 2 of 2</span>
+  </div>
+</div>
+
+</body>
+</html>

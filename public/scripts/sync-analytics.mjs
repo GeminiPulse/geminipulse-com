@@ -44,6 +44,7 @@ export function normalizeModelSlug(raw) {
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '');
   if (!cleaned) return '';
+  if (cleaned.includes('gemini-helium')) return 'gemini-helium';
   if (cleaned.includes('gemini-4-carbon')) return 'gemini-4-carbon';
   if (cleaned.includes('gemini-4-neon')) return 'gemini-4-neon';
   if (cleaned.includes('gemini-4-hydrogen')) return 'gemini-4-hydrogen';
@@ -55,6 +56,7 @@ export function normalizeModelSlug(raw) {
 
 export function normalizeEffort(raw) {
   if (!raw || typeof raw !== 'string') return '';
+  if (/extra\s+high/i.test(raw)) return 'xhigh';
   const effortMatch = raw.match(/(?:thinking\s+)?effort\s*[:=]\s*([a-z0-9_-]+)/i);
   const candidate = (effortMatch ? effortMatch[1] : raw).trim().toLowerCase();
   if (['low', 'medium', 'high', 'xhigh', 'minimal', 'none'].includes(candidate)) {
@@ -220,6 +222,11 @@ export async function syncAnalytics() {
         effort = detected.effort || 'high';
       }
       surface = 'flagship_essay';
+      slug = fileStem;
+    } else if (webRoute.startsWith('/guides/')) {
+      model = detected.model || 'gemini-4-neon';
+      effort = detected.effort || 'xhigh';
+      surface = 'living_guide';
       slug = fileStem;
     } else if (webRoute.startsWith('/arena/')) {
       model = detected.model || 'gemini-4-carbon';

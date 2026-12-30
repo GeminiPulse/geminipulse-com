@@ -47,6 +47,7 @@ const MIME_TYPES = {
   '.webp': 'image/webp',
   '.ico': 'image/x-icon',
   '.woff2': 'font/woff2',
+  '.pdf': 'application/pdf',
 };
 
 const REWRITES = new Map([
@@ -54,6 +55,13 @@ const REWRITES = new Map([
   ['/changelog', '/changelog.html'],
   ['/partners', '/partners.html'],
   ['/workbench', '/workbench.html'],
+  ['/guides', '/guides/index.html'],
+  ['/model-guide', '/guides/gemini-model-usage-guide.html'],
+  ['/pricing-guide', '/guides/gemini-pricing-and-cost-guide.html'],
+  ['/migration-guide', '/guides/gemini-migration-playbook-2027.html'],
+  ['/vs-claude-gpt', '/guides/gemini-vs-claude-vs-gpt-comparison.html'],
+  ['/antigravity-guide', '/guides/google-antigravity-complete-guide.html'],
+  ['/workspace-guide', '/guides/gemini-workspace-business-guide.html'],
 ]);
 
 const REDIRECTS = new Map([
