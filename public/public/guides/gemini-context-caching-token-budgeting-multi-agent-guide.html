@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="text-scale" content="scale" />
+  <title>Structured Context Caching, Token Budgeting, and Multi-Agent Workflow Design in Gemini (January 2027 Guide) | GeminiPulse</title>
+  <meta name="description" content="A practical January 2027 engineering guide to Gemini 4 implicit context caching, the Jan 12 paid cache-write change, exact prompt prefix ordering, token budgeting with count_tokens, structured outputs, and multi-agent ADK workflows." />
+  <link rel="canonical" href="https://geminipulse.com/guides/gemini-context-caching-token-budgeting-multi-agent-guide.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="GeminiPulse" />
+  <meta property="og:title" content="Structured Context Caching, Token Budgeting, and Multi-Agent Workflow Design in Gemini (January 2027)" />
+  <meta property="og:description" content="How to design cache-friendly Gemini 4 prompts, budget tokens ahead of the Jan 1 and Jan 12, 2027 pricing updates, and architect reliable multi-agent ADK workflows using verified Google documentation." />
+  <meta property="og:url" content="https://geminipulse.com/guides/gemini-context-caching-token-budgeting-multi-agent-guide.html" />
+  <meta property="og:image" content="https://geminipulse.com/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Structured Context Caching, Token Budgeting, and Multi-Agent Design in Gemini (2027)" />
+  <meta name="twitter:description" content="Practical Gemini 4 caching rules, prompt serialization order, token counting, structured outputs, and multi-agent architecture grounded in official Google docs." />
+  <link rel="icon" type="image/svg+xml" href="/gemini-sparkle.svg" />
+  <link rel="alternate" type="application/atom+xml" title="GeminiPulse Atom Feed" href="/feed.xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" /></noscript>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Structured Context Caching, Token Budgeting, and Multi-Agent Workflow Design in Gemini (January 2027 Guide)",
+      "description": "A practical January 2027 engineering guide to Gemini 4 implicit context caching, the Jan 12 paid cache-write change, exact prompt prefix ordering, token budgeting with count_tokens, structured outputs, and multi-agent ADK workflows.",
+      "datePublished": "2026-12-26",
+      "dateModified": "2026-12-26",
+      "url": "https://geminipulse.com/guides/gemini-context-caching-token-budgeting-multi-agent-guide.html",
+      "proficiencyLevel": "Intermediate to Advanced",
+      "author": {
+        "@type": "Organization",
+        "name": "GeminiPulse Editorial Team"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "GeminiPulse.com",
+        "url": "https://geminipulse.com/"
+      },
+      "citation": [
+        "https://aistudio.google.com/docs/caching",
+        "https://aistudio.google.com/docs/tokens",
+        "https://aistudio.google.com/docs/structured-output",
+        "https://aistudio.google.com/docs/pricing",
+        "https://aistudio.google.com/docs/batch-api",
+        "https://aistudio.google.com/docs/decisions-api",
+        "https://aistudio.google.com/docs/interactions-overview",
+        "https://aistudio.google.com/docs/function-calling",
+        "https://aistudio.google.com/docs/thinking",
+        "https://docs.cloud.google.com/gemini/platform/models/capabilities/context-caching",
+        "https://docs.cloud.google.com/gemini/platform/models/capabilities/get-token-count",
+        "https://adk.dev/context/caching/",
+        "https://adk.dev/workflows/",
+        "https://cloud.google.com/blog/topics/developers-practitioners/designing-better-loops-how-to-build-reliable-guardrails-for-multi-agent-coding",
+        "https://developers.googleblog.com/check-what-your-ai-agents-do-before-they-do-it-with-semantic-governance-policies/"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "GeminiPulse", "item": "https://geminipulse.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Articles & Guides", "item": "https://geminipulse.com/articles/" },
+        { "@type": "ListItem", "position": 3, "name": "Gemini Caching, Tokens & Multi-Agent Guide", "item": "https://geminipulse.com/guides/gemini-context-caching-token-budgeting-multi-agent-guide.html" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What changes for Gemini 4 context caching on January 12, 2027?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Starting January 12, 2027, Gemini 4 models charge 1.25x your service tier base input rate for new cache writes while providing a default minimum 5-minute TTL for the 95% read discount (0.05x). Single-turn requests that will not reuse their prefix can opt out of new cache writes with cache_control set to mode off."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How many prefix reuses break even after paid cache writes begin?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Based on Google's published 1.25x write multiplier and 0.05x cached-read multiplier, two requests sharing the same prefix cost 1.30x base input compared to 2.00x uncached, saving 35%. Break-even occurs on the very first cache hit (N = 2)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does changing response_format JSON Schema invalidate the prompt cache on Gemini 4?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "According to Google's prompt serialization documentation, Gemini 4 injects the JSON schema right before the latest user turn in Step 4, keeping Steps 1 through 3 and earlier conversation turns cached even when the schema changes."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where should ContextCacheConfig be placed in an ADK multi-agent application?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Place ContextCacheConfig on the top-level App wrapper around your root coordinator agent so the shared immutable prefix covers the full multi-agent workflow rather than an isolated sub-agent."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg-light: #F8FAFC;
+      --bg-dark: #0B0F17;
+      --surface-light: #FFFFFF;
+      --surface-dark: #111827;
+      --surface-alt-light: #F1F5F9;
+      --surface-alt-dark: #172033;
+      --ink-light: #0F172A;
+      --ink-dark: #F1F5F9;
+      --muted-light: #475569;
+      --muted-dark: #A8B5C8;
+      --border-light: #CBD5E1;
+      --border-dark: #334155;
+      --accent-light: #1D4ED8;
+      --accent-dark: #7EB8FF;
+      --accent-bg-light: #EFF6FF;
+      --accent-bg-dark: #172554;
+      --violet-light: #6D28D9;
+      --violet-dark: #C4B5FD;
+      --amber-light: #92400E;
+      --amber-dark: #FCD34D;
+      --amber-bg-light: #FFFBEB;
+      --amber-bg-dark: #2A1F0A;
+      --green-light: #065F46;
+      --green-dark: #6EE7B7;
+      --green-bg-light: #ECFDF5;
+      --green-bg-dark: #06281E;
+      --code-bg-light: #0F172A;
+      --code-bg-dark: #020617;
+      --code-ink: #E2E8F0;
+
+      --bg: var(--bg-light);
+      --surface: var(--surface-light);
+      --surface-alt: var(--surface-alt-light);
+      --ink: var(--ink-light);
+      --muted: var(--muted-light);
+      --border: var(--border-light);
+      --accent: var(--accent-light);
+      --accent-bg: var(--accent-bg-light);
+      --violet: var(--violet-light);
+      --amber: var(--amber-light);
+      --amber-bg: var(--amber-bg-light);
+      --green: var(--green-light);
+      --green-bg: var(--green-bg-light);
+      --code-bg: var(--code-bg-light);
+
+      --serif: "Cormorant Garamond", Georgia, serif;
+      --sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --radius: 12px;
+      --max-w: 1120px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: var(--bg-dark);
+        --surface: var(--surface-dark);
+        --surface-alt: var(--surface-alt-dark);
+        --ink: var(--ink-dark);
+        --muted: var(--muted-dark);
+        --border: var(--border-dark);
+        --accent: var(--accent-dark);
+        --accent-bg: var(--accent-bg-dark);
+        --violet: var(--violet-dark);
+        --amber: var(--amber-dark);
+        --amber-bg: var(--amber-bg-dark);
+        --green: var(--green-dark);
+        --green-bg: var(--green-bg-dark);
+        --code-bg: var(--code-bg-dark);
+      }
+    }
+
+    :root[data-theme="light"] {
+      color-scheme: light;
+      --bg: var(--bg-light);
+      --surface: var(--surface-light);
+      --surface-alt: var(--surface-alt-light);
+      --ink: var(--ink-light);
+      --muted: var(--muted-light);
+      --border: var(--border-light);
+      --accent: var(--accent-light);
+      --accent-bg: var(--accent-bg-light);
+      --violet: var(--violet-light);
+      --amber: var(--amber-light);
+      --amber-bg: var(--amber-bg-light);
+      --green: var(--green-light);
+      --green-bg: var(--green-bg-light);
+      --code-bg: var(--code-bg-light);
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: var(--bg-dark);
+      --surface: var(--surface-dark);
+      --surface-alt: var(--surface-alt-dark);
+      --ink: var(--ink-dark);
+      --muted: var(--muted-dark);
+      --border: var(--border-dark);
+      --accent: var(--accent-dark);
+      --accent-bg: var(--accent-bg-dark);
+      --violet: var(--violet-dark);
+      --amber: var(--amber-dark);
+      --amber-bg: var(--amber-bg-dark);
+      --green: var(--green-dark);
+      --green-bg: var(--green-bg-dark);
+      --code-bg: var(--code-bg-dark);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 1rem;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .skip-link {
+      position: absolute;
+      inset-block-start: -100px;
+      inset-inline-start: 16px;
+      background: var(--accent);
+      color: #FFFFFF;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      text-decoration: none;
+      z-index: 1000;
+    }
+    :root[data-theme="dark"] .skip-link { color: #0B0F17; }
+    .skip-link:focus { inset-block-start: 16px; }
+
+    :focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    header.topbar {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 40;
+      background: var(--surface);
+      border-block-end: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-inline-size: var(--max-w);
+      margin-inline: auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: -0.01em;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+    .nav-links a:hover { color: var(--accent); text-decoration: underline; }
+    .theme-btn {
+      background: var(--surface-alt);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font: 600 0.85rem/1 var(--sans);
+      cursor: pointer;
+    }
+    .theme-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    .layout {
+      max-inline-size: var(--max-w);
+      margin-inline: auto;
+      padding: 36px 20px 72px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 40px;
+    }
+    @media (min-width: 980px) {
+      .layout {
+        grid-template-columns: 230px minmax(0, 1fr);
+        align-items: start;
+      }
+      aside.toc {
+        position: sticky;
+        inset-block-start: 78px;
+      }
+    }
+
+    aside.toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+    aside.toc h2 {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin: 0 0 12px;
+      font-family: var(--sans);
+    }
+    aside.toc ol {
+      margin: 0;
+      padding-inline-start: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.88rem;
+    }
+    aside.toc a { color: var(--ink); text-decoration: none; }
+    aside.toc a:hover { color: var(--accent); text-decoration: underline; }
+
+    article { min-inline-size: 0; max-inline-size: 76ch; }
+    .eyebrow {
+      display: inline-block;
+      font: 700 0.76rem/1 var(--mono);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-bg);
+      border: 1px solid var(--accent);
+      border-radius: 6px;
+      padding: 5px 10px;
+      margin-block-end: 16px;
+    }
+    h1 {
+      font-family: var(--serif);
+      font-size: clamp(2.15rem, 4.4vw, 3.1rem);
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      margin: 0 0 18px;
+      font-weight: 700;
+    }
+    .lede {
+      font-size: 1.15rem;
+      color: var(--muted);
+      line-height: 1.6;
+      margin: 0 0 22px;
+    }
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 22px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      padding-block: 12px;
+      border-block: 1px solid var(--border);
+      margin-block-end: 28px;
+    }
+    h2 {
+      font-family: var(--serif);
+      font-size: clamp(1.65rem, 2.8vw, 2.15rem);
+      line-height: 1.18;
+      margin: 44px 0 14px;
+      padding-block-start: 8px;
+      border-block-start: 1px solid var(--border);
+    }
+    h3 {
+      font-family: var(--sans);
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin: 26px 0 10px;
+    }
+    p { margin: 0 0 16px; }
+    ul, ol { margin: 0 0 18px; padding-inline-start: 22px; }
+    li { margin-block-end: 8px; }
+    a { color: var(--accent); text-underline-offset: 3px; }
+
+    code {
+      font-family: var(--mono);
+      font-size: 0.88em;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 1px 6px;
+    }
+    pre {
+      background: var(--code-bg);
+      color: var(--code-ink);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      overflow-x: auto;
+      font: 400 0.86rem/1.6 var(--mono);
+      margin: 18px 0 22px;
+    }
+    pre code {
+      background: none;
+      border: 0;
+      padding: 0;
+      color: inherit;
+      font-size: inherit;
+    }
+
+    .callout {
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin: 24px 0;
+      border: 1px solid var(--border);
+      border-inline-start: 4px solid var(--accent);
+      background: var(--accent-bg);
+    }
+    .callout.warn {
+      border-inline-start-color: var(--amber);
+      background: var(--amber-bg);
+    }
+    .callout.good {
+      border-inline-start-color: var(--green);
+      background: var(--green-bg);
+    }
+    .callout-title {
+      font-weight: 700;
+      margin: 0 0 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    figure.diagram-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin: 26px 0;
+    }
+    figure.diagram-card svg {
+      display: block;
+      inline-size: 100%;
+      block-size: auto;
+    }
+    figure.diagram-card figcaption {
+      margin-block-start: 12px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .table-wrapper {
+      overflow-x: auto;
+      max-inline-size: 100%;
+      margin: 18px 0 26px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      container-type: inline-size;
+    }
+    table {
+      inline-size: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 0.92rem;
+    }
+    caption {
+      text-align: start;
+      font-weight: 700;
+      padding: 14px 16px 10px;
+      font-size: 0.95rem;
+      color: var(--ink);
+      background: var(--surface-alt);
+      border-block-end: 1px solid var(--border);
+    }
+    thead th {
+      text-align: start;
+      padding: 11px 14px;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      background: var(--surface-alt);
+      border-block-end: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    tbody th, tbody td {
+      padding: 11px 14px;
+      border-block-end: 1px solid var(--border);
+      vertical-align: top;
+    }
+    tbody tr:last-child th, tbody tr:last-child td { border-block-end: 0; }
+    tbody th { font-weight: 600; text-align: start; }
+    td.num, th.num { font-family: var(--mono); text-align: end; white-space: nowrap; }
+
+    @container (width < 580px) {
+      table, thead, tbody, tr, th, td { display: block; }
+      thead { display: none; }
+      tbody tr {
+        padding: 12px 14px;
+        border-block-end: 1px solid var(--border);
+      }
+      tbody th, tbody td {
+        border: 0;
+        padding: 4px 0;
+        text-align: start;
+      }
+      tbody td.num { text-align: start; }
+      tbody td[data-label]::before {
+        content: attr(data-label) ": ";
+        font-weight: 600;
+        color: var(--muted);
+        font-family: var(--sans);
+      }
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin: 20px 0 26px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+    .card h3 { margin-block-start: 0; font-size: 1rem; }
+
+    footer.site-footer {
+      border-block-start: 1px solid var(--border);
+      background: var(--surface);
+      padding: 28px 20px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .footer-inner {
+      max-inline-size: var(--max-w);
+      margin-inline: auto;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px 24px;
+    }
+
+    @media (forced-colors: active) {
+      .callout, figure.diagram-card, .card, aside.toc, .table-wrapper {
+        border: 1px solid CanvasText;
+      }
+    }
+  </style>
+  <!-- GP-ANALYTICS-START -->
+  <meta name="gp:model" content="geminipulse-editorial-team" />
+  <meta name="gp:effort" content="high" />
+  <meta name="gp:surface" content="static_page" />
+  <meta name="gp:slug" content="gemini-context-caching-token-budgeting-multi-agent-guide" />
+  <script src="/assets/pulse-analytics.js" defer></script>
+  <!-- GP-ANALYTICS-END -->
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to guide content</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/">
+        <img src="/gemini-sparkle.svg" alt="" width="22" height="22" />
+        <span>GeminiPulse</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="/">Home</a>
+        <a href="/articles/">Articles</a>
+        <a href="/guides/gemini-canvas-deep-research-notebooklm-workflows-2027.html">Small-Business Guide</a>
+        <a href="/changelog.html">Changelog</a>
+        <a href="/status.html">Status</a>
+        <button type="button" class="theme-btn" id="themeToggle" aria-pressed="false">Dark theme</button>
+      </nav>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="toc" aria-label="On this page">
+      <h2>On this page</h2>
+      <ol>
+        <li><a href="#jan-2027-inflection">Two January 2027 billing dates</a></li>
+        <li><a href="#pricing-reference">Verified Standard pricing table</a></li>
+        <li><a href="#prompt-order">Gemini 4 prompt prefix order</a></li>
+        <li><a href="#breakeven-math">Cache write break-even math</a></li>
+        <li><a href="#token-budgeting">Token budgeting &amp; opt-out code</a></li>
+        <li><a href="#structured-outputs">Structured outputs vs. Decision 2</a></li>
+        <li><a href="#multi-agent">Multi-agent ADK workflows</a></li>
+        <li><a href="#guardrails">Pre-launch audit checklist</a></li>
+        <li><a href="#sources">Official sources</a></li>
+      </ol>
+    </aside>
+
+    <main id="main-content">
+      <article>
+        <span class="eyebrow">Developer Pillar Guide · January 2027</span>
+        <h1>Structured Context Caching, Token Budgeting, and Multi-Agent Workflow Design in Gemini</h1>
+        <p class="lede">
+          Two pricing and caching changes take effect in the first two weeks of January 2027.
+          Here is the practical engineering playbook for structuring cache-safe Gemini 4 prompts,
+          controlling token spend with live telemetry, pairing structured outputs with zero-output
+          decision gates, and wiring multi-agent systems without prefix thrashing.
+        </p>
+
+        <div class="meta-row">
+          <span><strong>Published:</strong> December 26, 2026</span>
+          <span><strong>Docs verified:</strong> December 26, 2026 (live HTTP 200)</span>
+          <span><strong>Audience:</strong> API &amp; ADK engineers</span>
+          <span><strong>Zero fabricated benchmarks</strong></span>
+        </div>
+
+        <section id="jan-2027-inflection">
+          <h2>1. Two January 2027 billing dates every team should plan around</h2>
+          <p>
+            If your production service calls the Gemini API directly or orchestrates agents through
+            the Google Agent Development Kit (ADK), two documented transitions land within twelve days
+            of each other in January 2027. Both are published directly on
+            <a href="https://aistudio.google.com/docs/pricing">Gemini Developer API pricing</a> and
+            <a href="https://aistudio.google.com/docs/caching">Gemini Context Caching docs</a>:
+          </p>
+          <ul>
+            <li>
+              <strong>January 1, 2027 (Gemini 3.8 Flash rate transition):</strong>
+              Promotional Standard-tier pricing for <code>gemini-3.8-flash</code> ends on December 31, 2026.
+              On January 1, 2027, input moves from $0.75 to $1.50 per 1M tokens, output (including thinking tokens)
+              moves from $3.75 to $7.50 per 1M tokens, cached reads move from $0.075 to $0.15 per 1M tokens, and
+              explicit cache storage moves from $0.50 to $1.00 per 1M tokens per hour.
+            </li>
+            <li>
+              <strong>January 12, 2027 (Gemini 4 paid cache writes &amp; 5-minute TTL):</strong>
+              All Gemini 4 models support <strong>implicit caching only</strong> with a 4,096-token minimum prefix.
+              Beginning January 12, 2027, tokens written to cache are billed at <strong>1.25x</strong> your service
+              tier base input rate in exchange for a more predictable default minimum <strong>5-minute TTL</strong>
+              at the existing <strong>95% read discount (0.05x)</strong>. Batch API jobs are currently exempt and
+              continue using free implicit caching with no cache-write surcharge.
+            </li>
+          </ul>
+
+          <div class="callout warn">
+            <p class="callout-title">Key action before January 12, 2027</p>
+            <p style="margin:0;">
+              Audit every single-turn batch classifier, one-off document summarizer, and dynamic-prefix endpoint
+              running on Gemini 4. If a prompt prefix will never repeat within 5 minutes, pass
+              <code>cache_control={"mode": "off"}</code> (Python) or <code>cache_control: { mode: "off" }</code>
+              (JavaScript) on each request so you pay 1.0x base input instead of 1.25x while still allowing reads
+              of prefixes already cached.
+            </p>
+          </div>
+        </section>
+
+        <section id="pricing-reference">
+          <h2>2. Verified Standard-tier pricing reference</h2>
+          <p>
+            Every figure below is transcribed verbatim from Google's live
+            <a href="https://aistudio.google.com/docs/pricing">Gemini Developer API pricing page</a>
+            (Standard tier, USD per 1M tokens, retrieved December 26, 2026). Always verify regional,
+            Flex, Batch, or Priority rates against the live documentation before committing production budgets.
+          </p>
+
+          <div class="table-wrapper" role="region" aria-labelledby="pricing-table-caption" tabindex="0">
+            <table>
+              <caption id="pricing-table-caption">Standard-tier Gemini API pricing (USD per 1M tokens, verified Dec 26, 2026)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Model ID</th>
+                  <th scope="col">Free tier</th>
+                  <th scope="col" class="num">Input</th>
+                  <th scope="col" class="num">Output (incl. thinking)</th>
+                  <th scope="col" class="num">Cached read</th>
+                  <th scope="col">Caching mode</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row"><code>gemini-4-carbon</code></th>
+                  <td data-label="Free tier">Not available</td>
+                  <td data-label="Input" class="num">$4.00</td>
+                  <td data-label="Output (incl. thinking)" class="num">$20.00</td>
+                  <td data-label="Cached read" class="num">$0.20</td>
+                  <td data-label="Caching mode">Implicit only (4,096 min)</td>
+                </tr>
+                <tr>
+                  <th scope="row"><code>gemini-4-neon</code></th>
+                  <td data-label="Free tier">Not available</td>
+                  <td data-label="Input" class="num">$3.00</td>
+                  <td data-label="Output (incl. thinking)" class="num">$15.00</td>
+                  <td data-label="Cached read" class="num">$0.15</td>
+                  <td data-label="Caching mode">Implicit only (4,096 min)</td>
+                </tr>
+                <tr>
+                  <th scope="row"><code>gemini-helium</code></th>
+                  <td data-label="Free tier">Free of charge</td>
+                  <td data-label="Input" class="num">$1.50</td>
+                  <td data-label="Output (incl. thinking)" class="num">$7.50</td>
+                  <td data-label="Cached read" class="num">$0.075</td>
+                  <td data-label="Caching mode">Implicit only (4,096 min)</td>
+                </tr>
+                <tr>
+                  <th scope="row"><code>gemini-4-hydrogen</code></th>
+                  <td data-label="Free tier">Free of charge</td>
+                  <td data-label="Input" class="num">$1.50</td>
+                  <td data-label="Output (incl. thinking)" class="num">$7.50</td>
+                  <td data-label="Cached read" class="num">$0.075</td>
+                  <td data-label="Caching mode">Implicit only (4,096 min)</td>
+                </tr>
+                <tr>
+                  <th scope="row"><code>gemini-3.8-flash</code> (through Dec 31, 2026)</th>
+                  <td data-label="Free tier">Free of charge</td>
+                  <td data-label="Input" class="num">$0.75</td>
+                  <td data-label="Output (incl. thinking)" class="num">$3.75</td>
+                  <td data-label="Cached read" class="num">$0.075</td>
+                  <td data-label="Caching mode">Implicit (90%) + explicit ($0.50/hr)</td>
+                </tr>
+                <tr>
+                  <th scope="row"><code>gemini-3.8-flash</code> (from Jan 1, 2027)</th>
+                  <td data-label="Free tier">Free of charge</td>
+                  <td data-label="Input" class="num">$1.50</td>
+                  <td data-label="Output (incl. thinking)" class="num">$7.50</td>
+                  <td data-label="Cached read" class="num">$0.15</td>
+                  <td data-label="Caching mode">Implicit (90%) + explicit ($1.00/hr)</td>
+                </tr>
+                <tr>
+                  <th scope="row"><code>gemini-decision-2</code></th>
+                  <td data-label="Free tier">Free of charge</td>
+                  <td data-label="Input" class="num">$0.10</td>
+                  <td data-label="Output (incl. thinking)" class="num">$0.00 (0 out)</td>
+                  <td data-label="Cached read" class="num">N/A</td>
+                  <td data-label="Caching mode">Shared input billed once per batch</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            Notice how <code>gemini-helium</code> and <code>gemini-4-hydrogen</code> share the same Standard input
+            ($1.50) and output ($7.50) rates as post-January 1 <code>gemini-3.8-flash</code>, while offering a
+            <strong>95% implicit cache read discount ($0.075)</strong> instead of 90% ($0.15) with zero hourly
+            storage fee. Grounding with Google Search or Google Maps shares a 5,000 free monthly request pool across
+            Gemini 3 and newer models, billed at $14 per 1,000 requests thereafter (daily cap of 1,500 on Search
+            grounding per the pricing table).
+          </p>
+        </section>
+
+        <section id="prompt-order">
+          <h2>3. How Gemini 4 orders every request (and how to stop breaking your cache)</h2>
+          <p>
+            Implicit context caching matches your tokenized request strictly from the very first token onward.
+            The first token that changes invalidates every cached token downstream of it. Google documents the exact
+            four-part serialization order Gemini 4 applies before matching the cache
+            (<a href="https://aistudio.google.com/docs/caching">Context caching docs</a>):
+          </p>
+
+          <figure class="diagram-card">
+            <svg viewBox="0 0 760 280" role="img" aria-labelledby="svg-prefix-title svg-prefix-desc">
+              <title id="svg-prefix-title">Gemini 4 four-part prompt serialization order and cache boundary</title>
+              <desc id="svg-prefix-desc">Diagram showing four ordered blocks from top to bottom. Steps 1, 2, and 3 form the stable cached prefix zone covering model configuration, sorted tool declarations, and developer system_instruction. Step 4 holds conversation history, the injected response_format JSON schema, grounding metadata, and the latest user input.</desc>
+              <rect x="0" y="0" width="760" height="280" rx="10" fill="#FFFFFF" />
+              <!-- Stable zone bracket -->
+              <rect x="16" y="16" width="538" height="248" rx="8" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2" />
+              <text x="32" y="40" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700" fill="#1E3A8A">STABLE PREFIX ZONE (Keep identical across turns for 0.05x reads)</text>
+
+              <!-- Step 1 -->
+              <rect x="32" y="56" width="160" height="148" rx="6" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.5" />
+              <text x="44" y="78" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#1D4ED8">STEP 1</text>
+              <text x="44" y="98" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">Model Config</text>
+              <text x="44" y="118" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="#334155">thinking_level</text>
+              <text x="44" y="135" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="#334155">JSON mode flag</text>
+              <text x="44" y="152" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="#334155">code_execution</text>
+              <text x="44" y="169" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="#334155">google_search</text>
+              <text x="44" y="186" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="#334155">url_context</text>
+
+              <!-- Arrow 1->2 -->
+              <path d="M192 130 L206 130" stroke="#1D4ED8" stroke-width="2" />
+              <polygon points="206,125 214,130 206,135" fill="#1D4ED8" />
+
+              <!-- Step 2 -->
+              <rect x="214" y="56" width="168" height="148" rx="6" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.5" />
+              <text x="226" y="78" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#1D4ED8">STEP 2</text>
+              <text x="226" y="98" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">Tool Declarations</text>
+              <text x="226" y="118" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="#334155">Built-in tools first</text>
+              <text x="226" y="135" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="#334155">Deferred (sorted A-Z)</text>
+              <text x="226" y="152" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="#334155">Custom functions</text>
+              <text x="226" y="169" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="#334155">Non-deferred MCP</text>
+              <text x="226" y="186" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600" fill="#92400E">Before system prompt!</text>
+
+              <!-- Arrow 2->3 -->
+              <path d="M382 130 L396 130" stroke="#1D4ED8" stroke-width="2" />
+              <polygon points="396,125 404,130 396,135" fill="#1D4ED8" />
+
+              <!-- Step 3 -->
+              <rect x="404" y="56" width="134" height="148" rx="6" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.5" />
+              <text x="416" y="78" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#1D4ED8">STEP 3</text>
+              <text x="416" y="98" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">System Prompt</text>
+              <text x="416" y="118" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="#334155">system_instruction</text>
+              <text x="416" y="138" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="#334155">Stable policies &amp;</text>
+              <text x="416" y="155" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="#334155">domain manuals</text>
+              <text x="416" y="180" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600" fill="#065F46">No timestamps!</text>
+
+              <text x="32" y="232" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" fill="#1E3A8A">Minimum cache floor on Gemini 4: 4,096 tokens. Entries live in RAM (up to 24 hr best-effort) or encrypted SSD (up to 12 hr, zero storage fee).</text>
+              <text x="32" y="249" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" fill="#1E3A8A">ZDR-approved projects use RAM-only caching. Setting store=False on Interactions API still allows implicit caching.</text>
+
+              <!-- Volatile zone -->
+              <rect x="570" y="16" width="174" height="248" rx="8" fill="#FFFBEB" stroke="#92400E" stroke-width="2" stroke-dasharray="6 4" />
+              <text x="584" y="40" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700" fill="#92400E">VOLATILE TAIL</text>
+
+              <rect x="584" y="56" width="146" height="148" rx="6" fill="#FFFFFF" stroke="#92400E" stroke-width="1.5" />
+              <text x="596" y="78" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#92400E">STEP 4</text>
+              <text x="596" y="98" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">Turns &amp; Schema</text>
+              <text x="596" y="118" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="#334155">Older turns first</text>
+              <text x="596" y="135" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="#334155">Injected JSON schema</text>
+              <text x="596" y="152" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="#334155">Time &amp; location ctx</text>
+              <text x="596" y="169" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="#334155">Latest user input</text>
+              <text x="596" y="188" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600" fill="#065F46">Safe to change</text>
+
+              <text x="584" y="232" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="#92400E">Put user IDs, dates,</text>
+              <text x="584" y="248" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="#92400E">and dynamic vars here.</text>
+
+              <!-- Connector 3->4 -->
+              <path d="M554 130 L570 130" stroke="#92400E" stroke-width="2" />
+            </svg>
+            <figcaption>
+              Figure 1: Gemini 4's documented four-part serialization order. Changing a tool definition in Step 2 or a timestamp inside Step 3 invalidates everything after it; changing your <code>response_format</code> JSON schema in Step 4 leaves Steps 1 through 3 cached.
+            </figcaption>
+          </figure>
+
+          <div class="table-wrapper" role="region" aria-labelledby="serialization-table-caption" tabindex="0">
+            <table>
+              <caption id="serialization-table-caption">Semantic summary of Gemini 4 prompt serialization order and cache impact</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Order</th>
+                  <th scope="col">Contents</th>
+                  <th scope="col">Common cache-busting mistake</th>
+                  <th scope="col">Recommended fix</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Step 1</th>
+                  <td data-label="Contents"><code>thinking_level</code>, JSON mode toggle, built-in server tools (<code>code_execution</code>, <code>google_search</code>, <code>url_context</code>)</td>
+                  <td data-label="Common cache-busting mistake">Toggling <code>thinking_level</code> on every minor retry</td>
+                  <td data-label="Recommended fix">Keep a stable tier per agent role; route quick checks to a dedicated model call</td>
+                </tr>
+                <tr>
+                  <th scope="row">Step 2</th>
+                  <td data-label="Contents">Built-in tools, sorted deferred tools (<code>defer_loading: true</code>), custom functions, non-deferred MCP tools</td>
+                  <td data-label="Common cache-busting mistake">Reordering or dynamically injecting non-deferred functions mid-session</td>
+                  <td data-label="Recommended fix">Freeze core tool arrays; use <code>defer_loading: true</code> for rare tools (alphabetically sorted by server)</td>
+                </tr>
+                <tr>
+                  <th scope="row">Step 3</th>
+                  <td data-label="Contents">Developer <code>system_instruction</code> and static reference manuals</td>
+                  <td data-label="Common cache-busting mistake">Embedding <code>new Date().toISOString()</code>, request UUIDs, or tenant IDs in the system prompt</td>
+                  <td data-label="Recommended fix">Move all per-request variables into the user turn (Step 4)</td>
+                </tr>
+                <tr>
+                  <th scope="row">Step 4</th>
+                  <td data-label="Contents">History (oldest first), injected <code>response_format</code> JSON schema, grounding time/location, latest user message</td>
+                  <td data-label="Common cache-busting mistake">Rewriting earlier conversation messages instead of appending</td>
+                  <td data-label="Recommended fix">Append-only turns; iterate on JSON schemas freely without breaking Steps 1 through 3</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="breakeven-math">
+          <h2>4. Derived break-even math for January 12, 2027 paid cache writes</h2>
+          <p>
+            No benchmark guesses are needed to evaluate the January 12, 2027 pricing formula.
+            Using Google's published multipliers directly (<strong>1.25x</strong> base input for a cold cache write,
+            <strong>0.05x</strong> base input for each cached read within the 5-minute TTL, and <strong>1.00x</strong>
+            when cache writes are turned off), total prefix cost for <em>N</em> requests sharing an identical prefix is:
+            <code>1.25 + 0.05 * (N - 1)</code> versus <code>1.00 * N</code> uncached.
+          </p>
+
+          <figure class="diagram-card">
+            <svg viewBox="0 0 760 286" role="img" aria-labelledby="svg-breakeven-title svg-breakeven-desc">
+              <title id="svg-breakeven-title">Cumulative prefix input cost multiplier comparing uncached baseline vs Jan 12 2027 caching</title>
+              <desc id="svg-breakeven-desc">Zero-baseline grouped horizontal bar chart showing derived input token cost multipliers from 0 to 10x for 1, 2, 5, and 10 identical-prefix requests within the 5-minute TTL. At N equals 1, caching costs 1.25x vs 1.00x uncached (25 percent higher). At N equals 2, caching costs 1.30x vs 2.00x uncached (35 percent savings). At N equals 5, caching costs 1.45x vs 5.00x (71 percent savings). At N equals 10, caching costs 1.70x vs 10.00x (83 percent savings).</desc>
+              <rect x="0" y="0" width="760" height="286" rx="10" fill="#FFFFFF" />
+              <text x="24" y="28" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="700" fill="#0F172A">Derived Prefix Cost Multiplier (Base Input Units, Zero Baseline)</text>
+
+              <!-- Legend -->
+              <rect x="24" y="42" width="14" height="14" fill="#94A3B8" stroke="#334155" stroke-width="1" />
+              <text x="44" y="53" font-family="Plus Jakarta Sans, sans-serif" font-size="12" fill="#334155">No Cache Write (1.00x per request)</text>
+              <rect x="280" y="42" width="14" height="14" fill="#1D4ED8" stroke="#1E3A8A" stroke-width="1" />
+              <text x="300" y="53" font-family="Plus Jakarta Sans, sans-serif" font-size="12" fill="#1E3A8A">Jan 12 Cache (1.25x write + 0.05x read)</text>
+
+              <!-- Axis gridlines: x=150 is 0, x=650 is 10.0 (50px per unit) -->
+              <line x1="150" y1="70" x2="150" y2="246" stroke="#334155" stroke-width="1.5" />
+              <line x1="250" y1="70" x2="250" y2="246" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="3 3" />
+              <line x1="350" y1="70" x2="350" y2="246" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="3 3" />
+              <line x1="450" y1="70" x2="450" y2="246" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="3 3" />
+              <line x1="550" y1="70" x2="550" y2="246" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="3 3" />
+              <line x1="650" y1="70" x2="650" y2="246" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="3 3" />
+
+              <text x="150" y="266" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#475569">0.0x</text>
+              <text x="250" y="266" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#475569">2.0x</text>
+              <text x="350" y="266" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#475569">4.0x</text>
+              <text x="450" y="266" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#475569">6.0x</text>
+              <text x="550" y="266" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#475569">8.0x</text>
+              <text x="650" y="266" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#475569">10.0x</text>
+
+              <!-- N = 1 -->
+              <text x="138" y="96" text-anchor="end" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" fill="#0F172A">N = 1 (cold)</text>
+              <rect x="150" y="76" width="50" height="16" fill="#94A3B8" stroke="#334155" stroke-width="1" />
+              <text x="206" y="88" font-family="JetBrains Mono, monospace" font-size="11" fill="#334155">1.00x</text>
+              <rect x="150" y="95" width="62.5" height="16" fill="#B45309" stroke="#78350F" stroke-width="1" />
+              <text x="218" y="107" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#92400E">1.25x (+25% cost)</text>
+
+              <!-- N = 2 -->
+              <text x="138" y="140" text-anchor="end" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" fill="#0F172A">N = 2 (1 hit)</text>
+              <rect x="150" y="120" width="100" height="16" fill="#94A3B8" stroke="#334155" stroke-width="1" />
+              <text x="256" y="132" font-family="JetBrains Mono, monospace" font-size="11" fill="#334155">2.00x</text>
+              <rect x="150" y="139" width="65" height="16" fill="#1D4ED8" stroke="#1E3A8A" stroke-width="1" />
+              <text x="221" y="151" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#1E3A8A">1.30x (-35%)</text>
+
+              <!-- N = 5 -->
+              <text x="138" y="184" text-anchor="end" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" fill="#0F172A">N = 5 (4 hits)</text>
+              <rect x="150" y="164" width="250" height="16" fill="#94A3B8" stroke="#334155" stroke-width="1" />
+              <text x="406" y="176" font-family="JetBrains Mono, monospace" font-size="11" fill="#334155">5.00x</text>
+              <rect x="150" y="183" width="72.5" height="16" fill="#1D4ED8" stroke="#1E3A8A" stroke-width="1" />
+              <text x="228" y="195" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#1E3A8A">1.45x (-71%)</text>
+
+              <!-- N = 10 -->
+              <text x="138" y="228" text-anchor="end" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" fill="#0F172A">N = 10 (9 hits)</text>
+              <rect x="150" y="208" width="500" height="16" fill="#94A3B8" stroke="#334155" stroke-width="1" />
+              <text x="656" y="220" font-family="JetBrains Mono, monospace" font-size="11" fill="#334155">10.00x</text>
+              <rect x="150" y="227" width="85" height="16" fill="#1D4ED8" stroke="#1E3A8A" stroke-width="1" />
+              <text x="241" y="239" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#1E3A8A">1.70x (-83%)</text>
+            </svg>
+            <figcaption>
+              Figure 2: Pure arithmetic derived from Google's documented January 12, 2027 multipliers (1.25x write, 0.05x read, 1.00x uncached opt-out). Amber marks the single-call penalty; blue marks net savings. Zero external benchmarks assumed.
+            </figcaption>
+          </figure>
+
+          <div class="table-wrapper" role="region" aria-labelledby="breakeven-table-caption" tabindex="0">
+            <table>
+              <caption id="breakeven-table-caption">Derived cumulative prefix cost comparison (identical prefix within 5-minute TTL)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Requests sharing prefix (N)</th>
+                  <th scope="col" class="num">Uncached (1.00x * N)</th>
+                  <th scope="col" class="num">Jan 12 cache (1.25 + 0.05 * (N-1))</th>
+                  <th scope="col" class="num">Net delta</th>
+                  <th scope="col">Recommendation</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">N = 1 (single-turn unique)</th>
+                  <td data-label="Uncached" class="num">1.00x</td>
+                  <td data-label="Jan 12 cache" class="num">1.25x</td>
+                  <td data-label="Net delta" class="num">+25.0% cost</td>
+                  <td data-label="Recommendation">Set <code>cache_control: {"mode": "off"}</code></td>
+                </tr>
+                <tr>
+                  <th scope="row">N = 2 (1 cache hit)</th>
+                  <td data-label="Uncached" class="num">2.00x</td>
+                  <td data-label="Jan 12 cache" class="num">1.30x</td>
+                  <td data-label="Net delta" class="num">-35.0% savings</td>
+                  <td data-label="Recommendation">Keep default caching enabled</td>
+                </tr>
+                <tr>
+                  <th scope="row">N = 5 (4 cache hits)</th>
+                  <td data-label="Uncached" class="num">5.00x</td>
+                  <td data-label="Jan 12 cache" class="num">1.45x</td>
+                  <td data-label="Net delta" class="num">-71.0% savings</td>
+                  <td data-label="Recommendation">Keep default caching enabled</td>
+                </tr>
+                <tr>
+                  <th scope="row">N = 10 (9 cache hits)</th>
+                  <td data-label="Uncached" class="num">10.00x</td>
+                  <td data-label="Jan 12 cache" class="num">1.70x</td>
+                  <td data-label="Net delta" class="num">-83.0% savings</td>
+                  <td data-label="Recommendation">Keep default caching enabled</td>
+                </tr>
+                <tr>
+                  <th scope="row">N = 20 (19 cache hits)</th>
+                  <td data-label="Uncached" class="num">20.00x</td>
+                  <td data-label="Jan 12 cache" class="num">2.20x</td>
+                  <td data-label="Net delta" class="num">-89.0% savings</td>
+                  <td data-label="Recommendation">Keep default caching enabled</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            The practical takeaway is crisp: <strong>you only need one reuse inside the 5-minute TTL to save 35%</strong>.
+            The only workload harmed by the January 12 default is a truly unique single-turn prompt over 4,096 tokens
+            that never repeats within five minutes (and is not routed through the Batch API).
+          </p>
+        </section>
+
+        <section id="token-budgeting">
+          <h2>5. Token budgeting with <code>count_tokens</code>, <code>usage</code>, and <code>cache_control</code></h2>
+          <p>
+            Google's <a href="https://aistudio.google.com/docs/tokens">token counting guide</a> states a practical
+            estimation baseline of roughly 4 characters per token (about 60 to 80 English words per 100 tokens).
+            For production cost controls, replace character heuristics with two exact API checks:
+          </p>
+          <ol>
+            <li><strong>Preflight with <code>count_tokens</code>:</strong> verify input size before dispatching expensive calls, especially when attaching PDFs, audio, or long repository context.</li>
+            <li><strong>Postflight with <code>interaction.usage</code>:</strong> log all six documented usage counters per tenant and workflow step: <code>total_input_tokens</code>, <code>total_output_tokens</code>, <code>total_thought_tokens</code>, <code>total_cached_tokens</code>, <code>total_tool_use_tokens</code>, and <code>total_tokens</code>.</li>
+          </ol>
+
+          <h3>Checking implicit cache hit rates (Python SDK)</h3>
+          <pre><code>from google import genai
+
+client = genai.Client()
+
+# Preflight token check before sending a large request
+preflight = client.models.count_tokens(
+    model="gemini-helium",
+    contents=shared_manual,
+)
+print(f"Preflight prefix tokens: {preflight.total_tokens}")
+
+# Multi-turn / repeated prefix: keep caching enabled (default)
+res = client.interactions.create(
+    model="gemini-4-neon",
+    system_instruction="Answer policy questions concisely using only the manual.",
+    input=f"{shared_manual}\n\nQuestion: {user_question}",
+)
+
+cached = res.usage.total_cached_tokens or 0
+total_in = res.usage.total_input_tokens or 1
+thought = res.usage.total_thought_tokens or 0
+print(f"Cache hit rate: {cached / total_in:.1%} | Thought tokens: {thought}")</code></pre>
+
+          <h3>Opting out of cache writes for unique single-turn calls (Python &amp; JavaScript)</h3>
+          <p>
+            On the Interactions API, <code>cache_control</code> is input-only and is <strong>not</strong> stored or
+            inherited across <code>previous_interaction_id</code> turns. Pass it explicitly on every turn where you
+            want to suppress new cache writes (source: <a href="https://aistudio.google.com/docs/caching">caching docs</a>):
+          </p>
+          <pre><code>// JavaScript (@google/genai)
+import { GoogleGenAI } from "@google/genai";
+
+const ai = new GoogleGenAI({});
+
+const summary = await ai.interactions.create({
+  model: "gemini-4-neon",
+  input: `Summarize this unique customer upload once:\n\n${uniqueDoc}`,
+  cache_control: { mode: "off" }, // Pays 1.0x input instead of 1.25x on Jan 12+
+});</code></pre>
+
+          <div class="callout good">
+            <p class="callout-title">Batch API shortcut for offline pipelines</p>
+            <p style="margin:0;">
+              If a job does not need real-time answers (nightly audits, archive tagging, report drafting), submit it
+              through the <a href="https://aistudio.google.com/docs/batch-api">Batch API</a> for a 50% cost reduction
+              and continued exemption from January 12 cache-write charges.
+            </p>
+          </div>
+        </section>
+
+        <section id="structured-outputs">
+          <h2>6. Structured outputs vs. zero-output-token <code>gemini-decision-2</code> gates</h2>
+          <p>
+            Teams often burn expensive output and thinking tokens forcing a frontier reasoning model to emit JSON for
+            a simple yes/no triage check. Google's <a href="https://aistudio.google.com/docs/structured-output">Structured Outputs docs</a>
+            now split those jobs cleanly:
+          </p>
+          <div class="grid-2">
+            <div class="card">
+              <h3>Use Structured Outputs (Pydantic / Zod)</h3>
+              <p style="margin:0;">
+                Best when extracting typed entities, multi-field forms, ordered steps, or tool payloads that require
+                generative synthesis. Because Gemini 4 injects the JSON schema in Step 4, iterating on field names does
+                not bust your Step 1 through Step 3 prefix cache.
+              </p>
+            </div>
+            <div class="card">
+              <h3>Use <code>gemini-decision-2</code> (Decisions API)</h3>
+              <p style="margin:0;">
+                Best for binary gates, single-select routing, and calibrated rubric scores across text, images, video,
+                audio, or PDFs. Shared input tokens ($0.10 per 1M Standard) are billed once per batch and produce
+                <strong>zero output tokens</strong>.
+              </p>
+            </div>
+          </div>
+          <p>
+            Reference: <a href="https://aistudio.google.com/docs/decisions-api">Decisions API docs</a> and
+            <a href="https://cloud.google.com/blog/topics/developers-practitioners/decision-models-in-adk">Decision models in ADK</a>.
+          </p>
+        </section>
+
+        <section id="multi-agent">
+          <h2>7. Multi-agent workflow design with ADK &amp; prefix boundaries</h2>
+          <p>
+            The <a href="https://adk.dev/workflows/">ADK workflows documentation</a> divides multi-agent architectures
+            into three practical patterns: <strong>hierarchical coordinator delegation</strong>,
+            <strong>deterministic template workflows</strong> (sequential, parallel, loop), and
+            <strong>graph-based dynamic workflows</strong>. In every pattern, the single highest-leverage caching
+            rule comes straight from <a href="https://adk.dev/context/caching/">ADK's Model Context Caching guide</a>:
+            <strong>configure <code>ContextCacheConfig</code> on the root <code>App</code> wrapper</strong>, not
+            inside individual sub-agents.
+          </p>
+          <pre><code>from google.adk import Agent
+from google.adk.apps.app import App
+from google.adk.agents.context_cache_config import ContextCacheConfig
+
+coordinator = Agent(
+    name="ops_coordinator",
+    model="gemini-helium",
+    description="Routes verified work across research and compliance sub-agents.",
+    instruction="Keep instructions static. Read dynamic ticket fields from session state.",
+)
+
+app = App(
+    name="gemini-ops-workflow",
+    root_agent=coordinator,
+    context_cache_config=ContextCacheConfig(
+        min_tokens=4096,    # Matches Gemini 4's documented implicit floor
+        ttl_seconds=600,    # 10-minute operational window
+        cache_intervals=5,
+    ),
+)</code></pre>
+          <p>
+            When serving an ADK app behind FastAPI or a custom Cloud Run container, export the configured
+            <code>app</code> instance explicitly rather than letting the server auto-wrap a bare agent, or your
+            <code>ContextCacheConfig</code> will be silently omitted.
+          </p>
+          <p>
+            For multi-tenant SaaS backends, isolate cache keys and sessions per tenant authorization boundary, and
+            pair agent loops with hard exit limits and deterministic pre-execution checks. See Google Cloud's guides on
+            <a href="https://cloud.google.com/blog/topics/developers-practitioners/designing-better-loops-how-to-build-reliable-guardrails-for-multi-agent-coding">reliable guardrails for multi-agent loops</a>
+            and <a href="https://developers.googleblog.com/check-what-your-ai-agents-do-before-they-do-it-with-semantic-governance-policies/">semantic governance policies before tool execution</a>.
+          </p>
+        </section>
+
+        <section id="guardrails">
+          <h2>8. Pre-launch engineering audit checklist</h2>
+          <ul>
+            <li>Strip timestamps, request IDs, and per-user strings out of <code>system_instruction</code> (Step 3) and pass them in the user message (Step 4).</li>
+            <li>Freeze non-deferred tool lists across turns; place infrequent MCP tools behind <code>defer_loading: true</code>.</li>
+            <li>Verify every unique, one-shot Gemini 4 endpoint sets <code>cache_control: { mode: "off" }</code> before January 12, 2027.</li>
+            <li>Re-run unit economics for any workflow still referencing <code>gemini-3.8-flash</code> after its January 1, 2027 promotional rate ends; compare against <code>gemini-helium</code> and <code>gemini-4-hydrogen</code> (same $1.50/$7.50 base, 95% cache read discount).</li>
+            <li>Log <code>total_thought_tokens</code> alongside <code>total_output_tokens</code> so thinking budgets never surprise finance.</li>
+            <li>Route simple classification and safety gates through <code>gemini-decision-2</code> (0 output tokens) before escalating to <code>gemini-4-neon</code> or <code>gemini-4-carbon</code>.</li>
+            <li>Enforce bounded loop counts and deterministic checks (unit tests, schema validation, permission gates) before any multi-agent write action.</li>
+            <li>Verify whether your production project requires approved zero data retention (ZDR), which keeps implicit caching in RAM only instead of encrypted SSD.</li>
+          </ul>
+        </section>
+
+        <section id="sources">
+          <h2>9. Verified official sources</h2>
+          <p>All external citations below returned HTTP 200 on December 26, 2026:</p>
+          <ul>
+            <li><a href="https://aistudio.google.com/docs/caching">Gemini API: Context caching (incl. Jan 12, 2027 update &amp; prompt ordering)</a></li>
+            <li><a href="https://aistudio.google.com/docs/tokens">Gemini API: Understand and count tokens</a></li>
+            <li><a href="https://aistudio.google.com/docs/pricing">Gemini Developer API pricing</a></li>
+            <li><a href="https://aistudio.google.com/docs/structured-output">Gemini API: Structured outputs</a></li>
+            <li><a href="https://aistudio.google.com/docs/decisions-api">Gemini API: Decisions API (<code>gemini-decision-2</code>)</a></li>
+            <li><a href="https://aistudio.google.com/docs/batch-api">Gemini API: Batch API</a></li>
+            <li><a href="https://aistudio.google.com/docs/interactions-overview">Gemini API: Interactions API overview</a></li>
+            <li><a href="https://aistudio.google.com/docs/function-calling">Gemini API: Function calling</a></li>
+            <li><a href="https://aistudio.google.com/docs/thinking">Gemini API: Thinking configuration</a></li>
+            <li><a href="https://docs.cloud.google.com/gemini/platform/models/capabilities/context-caching">Google Cloud: Context caching overview</a></li>
+            <li><a href="https://docs.cloud.google.com/gemini/platform/models/capabilities/get-token-count">Google Cloud: Use the Count Tokens API</a></li>
+            <li><a href="https://adk.dev/context/caching/">Agent Development Kit (ADK): Model context caching</a></li>
+            <li><a href="https://adk.dev/workflows/">Agent Development Kit (ADK): Multi-agent workflows</a></li>
+            <li><a href="https://cloud.google.com/blog/topics/developers-practitioners/decision-models-in-adk">Google Cloud Blog: Decision models in ADK</a></li>
+            <li><a href="https://cloud.google.com/blog/topics/developers-practitioners/designing-better-loops-how-to-build-reliable-guardrails-for-multi-agent-coding">Google Cloud Blog: Reliable guardrails for multi-agent coding loops</a></li>
+            <li><a href="https://developers.googleblog.com/check-what-your-ai-agents-do-before-they-do-it-with-semantic-governance-policies/">Google Developers Blog: Semantic governance policies</a></li>
+          </ul>
+        </section>
+      </article>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>GeminiPulse.com · Gemini developer &amp; workflow editorial coverage</span>
+      <span><a href="/">Home</a> · <a href="/articles/">Articles</a> · <a href="/changelog.html">Changelog</a> · <a href="/status.html">Status</a></span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const btn = document.getElementById("themeToggle");
+      const root = document.documentElement;
+      const stored = localStorage.getItem("gp-guide-theme");
+      const mq = window.matchMedia("(prefers-color-scheme: dark)");
+
+      function effectiveTheme() {
+        return root.getAttribute("data-theme") || (mq.matches ? "dark" : "light");
+      }
+
+      function syncLabel() {
+        const isDark = effectiveTheme() === "dark";
+        btn.setAttribute("aria-pressed", String(isDark));
+        btn.textContent = isDark ? "Light theme" : "Dark theme";
+      }
+
+      if (stored === "light" || stored === "dark") {
+        root.setAttribute("data-theme", stored);
+      }
+      syncLabel();
+
+      btn.addEventListener("click", () => {
+        const next = effectiveTheme() === "dark" ? "light" : "dark";
+        root.setAttribute("data-theme", next);
+        localStorage.setItem("gp-guide-theme", next);
+        syncLabel();
+      });
+
+      mq.addEventListener("change", () => {
+        if (!localStorage.getItem("gp-guide-theme")) syncLabel();
+      });
+    })();
+  </script>
+</body>
+</html>
