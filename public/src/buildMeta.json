@@ -1,10 +1,10 @@
 {
-  "buildId": "v2.0.192",
-  "buildNumber": 192,
+  "buildId": "v2.0.194",
+  "buildNumber": 194,
   "branch": "feat/living-gemini-model-usage-guide-dec-2026",
-  "parentSha": "8e1529c",
-  "builtAtUtc": "2026-12-25T02:08:56.862Z",
-  "builtAtEdt": "Dec 24, 2026, 21:08:56 EST",
+  "parentSha": "5257177",
+  "builtAtUtc": "2026-12-30T01:26:20.993Z",
+  "builtAtEdt": "Dec 29, 2026, 20:26:20 EST",
   "ga4MeasurementId": "G-1BWMQWZJQ5 (Active Sitewide — Static + SPA, Model/Effort Provenance, Bot-Filtered)",
   "lighthouseDesktop": "100 / 100 / 100 / 100",
   "lighthouseMobile": "99 / 100 / 100 / 100"

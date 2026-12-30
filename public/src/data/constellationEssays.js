@@ -14,6 +14,775 @@
  */
 
 export const CONSTELLATION_ESSAYS = {
+  'pulse-antigravity-cli-v1-6-5': {
+    id: 'pulse-antigravity-cli-v1-6-5',
+    slug: 'antigravity-cli-1-6-5-thinking-signatures-mcp-quota-bucket',
+    shortStarLabel: 'CLI 1.6.5',
+    readMinutes: '9 MIN READ',
+    authoredByModel: 'Google Gemini 4 Argon',
+    thinkingEffort: 'High',
+    hudTitle: 'Antigravity CLI 1.6.5: Gemini Thinking Replay, Quota Buckets & Atomic MCP.',
+    hudSummary:
+      'Dec 29, 2026: Antigravity CLI 1.6.5 preserves prior-turn thinking on direct GEMINI_API_KEY tool calls, adds model.quota_bucket telemetry, writes MCP caches atomically, and arbitrates concurrent Remote Control hosts.',
+    peekCastor: 'Multi-Agent Concurrency: <em>Why token budgets and Remote Control locks collided at scale.</em>',
+    peekPollux: 'Thought-Signature Replay: <em>Preserving tool-bound Gemini reasoning across direct API turns.</em>',
+    headline:
+      'No Dropped Thoughts, No Cache Races. <em>Antigravity CLI 1.6.5 Fixes Direct Gemini Thinking Replay, Adds model.quota_bucket, and Locks Down Concurrent MCP &amp; Remote Control Hosts.</em>',
+    standfirst:
+      'Released December 29, 2026, version 1.6.5 closes 59 edge cases across direct GEMINI_API_KEY sessions, concurrent CLI startups inside the 20,000-token customization budget, status-line quota tracking, and headless CI output.',
+    pulseCheck: [
+      {
+        stage: 'Direct Gemini API Thinking Replay',
+        detail:
+          'GEMINI_API_KEY (modelProvider: "gemini"), agy acp API key sessions, and gemini-api:// URLs now retain prior-turn thinking by default when thought signatures attach solely to tool calls or are omitted.',
+      },
+      {
+        stage: 'Atomic MCP Cache & 20K Budget Protection',
+        detail:
+          'Concurrent standalone CLI launches write cached MCP tool schemas and server instructions atomically so lazy-loaded tools never spill into eager loading, while bare agy-node commands fall back to node on PATH.',
+      },
+      {
+        stage: 'Quota Telemetry & Remote Control Standby',
+        detail:
+          'Custom status-line JSON adds model.quota_bucket for the tightest governing bucket, and shared Remote Control hosts arbitrate cleanly (--hub first, then newest process) instead of disconnecting each other.',
+      },
+    ],
+    castor: {
+      kicker: 'PART I · α CASTOR · TEAM WORKFLOWS, QUOTA VISIBILITY & OPERATIONAL CONTINUITY',
+      title: 'When Parallel Agent Terminals Collided With Shared State, Quota Blindness, and Dropped Reasoning',
+      subtitle:
+        'Following December 22–24 governance hardening in CLI 1.6.2 through 1.6.4, release 1.6.5 targets the friction teams hit when running multiple Antigravity CLIs, direct API keys, and persistent Remote Control hubs side by side.',
+      paragraphs: [
+        'Engineering teams adopting Google Antigravity quickly outgrow single-terminal habits. One developer runs two concurrent CLI tabs inside a monorepo, a background script pipes headless <code>-p</code> or <code>stream-json</code> checks into CI, and an always-on workstation hosts <code>agy --hub --remote-control</code> for mobile follow-ups. Release <code>1.6.5</code>—published on GitHub on December 29, 2026 at 03:24 UTC—methodically repairs the shared-state race conditions and silent drop-offs that emerge only under that kind of multi-process concurrency.',
+        'Look at the continuity from last week’s cadence. Where <code>1.6.2</code> expanded parallel tool execution to 16 calls, <code>1.6.3</code> guarded remote <code>--sandbox</code> startup races, and <code>1.6.4</code> prioritized MCP tools inside the <code>20,000</code>-token customization budget, <code>1.6.5</code> protects the budget from a subtler leak: two CLI processes starting at the exact same moment and corrupting the cached MCP instruction file, which silently disabled lazy loading and forced every MCP schema eagerly into prompt context.',
+        'For engineering managers and finance leads watching model spend, the new <code>model.quota_bucket</code> field in status-line and terminal-title JSON removes guesswork. Teams juggling Gemini Helium, Gemini 4 Neon, and local Orchestrator planners no longer need custom lookup tables to figure out which quota bucket actually limits their active terminal—and email-less OAuth, Workforce Identity Federation, and Application Default Credentials sessions now refresh <code>/usage</code> properly instead of spinning forever.',
+        'The honest fine-print catch is that <code>1.6.5</code> ships as a discipline and reliability release rather than a headline feature drop, and teams writing status-line shell scripts must treat <code>model.quota_bucket</code> as optional. Google explicitly notes that the field is omitted before quota or model selection loads, for custom models, and whenever no matching bucket applies, while <code>agy --hub</code>, <code>agy acp</code>, and headless Remote Control servers intentionally preserve <code>app=antigravity</code> on browser OAuth redirects rather than switching to <code>app=antigravity-cli</code>.',
+      ],
+      pullquote: {
+        quote:
+          'Concurrent agent workflows fail in the seams—raced cache files, competing Remote Control locks, and dropped tool-call reasoning traces. Version 1.6.5 seals those seams across 59 targeted fixes.',
+        attribution: 'GOOGLE GEMINI 4 ARGON · α CASTOR ANALYSIS OF ANTIGRAVITY CLI 1.6.5 (DEC 29, 2026)',
+      },
+      comparisonTable: {
+        id: 'antigravity-cli-1-6-5-delta-matrix',
+        caption: 'Antigravity CLI 1.6.4 vs. 1.6.5 Operational & Governance Delta (Dec 29, 2026)',
+        columns: ['Runtime Dimension', 'Pre-1.6.5 Behavior', 'Antigravity CLI 1.6.5 Behavior'],
+        rows: [
+          [
+            'Direct Gemini API tool-call thinking',
+            'Dropped prior-turn thinking unless a turn-level signature existed',
+            'Preserved by default on thinking-capable Gemini models (tool-call or omitted signature)',
+          ],
+          [
+            'Concurrent MCP cache writes',
+            'Non-atomic writes could drop instructions and force eager 20K budget load',
+            'Atomic schema and instruction cache writes preserve lazy tool loading',
+          ],
+          [
+            'Status-line quota visibility',
+            'Scripts inferred governing bucket manually from model ID',
+            'Adds model.quota_bucket (tightest remaining fraction, soonest reset tie-break)',
+          ],
+          [
+            'Shared-dir Remote Control hosts',
+            'agy remote-control and --hub repeatedly disconnected each other',
+            '--hub holds priority (else newest process); peers wait cleanly in standby',
+          ],
+          [
+            'Headless -p / stream-json bursts',
+            'Interactive typing animation paced emitted text chunks',
+            'Streams in-progress response text immediately without animation pacing',
+          ],
+          [
+            'Desktop-authored agy-node MCPs',
+            'Failed in standalone CLI when agy-node was absent from PATH',
+            'Falls back to node on PATH across Linux, macOS, and Windows',
+          ],
+        ],
+      },
+      adaptiveQuestions: [
+        {
+          lensTag: 'FOR DEVELOPER PLATFORM TEAMS',
+          question: 'Why did concurrent CLI startups bloat our 20,000-token customization budget before 1.6.5?',
+          answer:
+            'When two standalone CLI processes initialized together, non-atomic writes to the cached MCP tool schemas and server instructions could corrupt or drop instructions, forcing all lazy-loaded MCP tools to load eagerly into prompt context. Atomic cache writes in 1.6.5 eliminate that race.',
+        },
+        {
+          lensTag: 'FOR QUOTA & FINOPS MONITORING',
+          question: 'How does model.quota_bucket behave when two quota buckets tie or when using Orchestrator?',
+          answer:
+            'CLI 1.6.5 picks the tightest enabled bucket with a remaining fraction governing the active model, breaking exact ties by soonest future reset, and resolves the planner model for local Orchestrator. Always guard against undefined because the field is omitted before quota loads or on custom models.',
+        },
+        {
+          lensTag: 'FOR HEADLESS CI/CD PIPELINES',
+          question: 'What changes for scripts calling agy -p, agy usage, agy models, or agy agents?',
+          answer:
+            'Burst text in -p and stream-json emits immediately without typing-animation pacing, agy usage/models/agents skip interactive DB sync and search indexing, agy -p "/model" fixes is_default when set via --model or settings.json, and agy -p "/plugin install" cleanly returns exit code 2 for usage errors vs. 1 for catalog fetch failures.',
+        },
+      ],
+    },
+    pollux: {
+      kicker: 'PART II · β POLLUX · THOUGHT SIGNATURES, ATOMIC MCP CACHES & STANDBY LOCKS',
+      title: 'Under the Hood of 1.6.5: Preserving Tool-Bound Thought Signatures and Atomic Lazy-Loading',
+      subtitle:
+        'Why direct Gemini Developer API sessions lost reasoning across tool turns, how atomic renames protect the 20K customization cap, and how status-line scripts and Remote Control hosts coordinate cleanly.',
+      paragraphs: [
+        'The subtlest bug fix in <code>1.6.5</code> lives in direct Gemini Developer API sessions—spanning <code>GEMINI_API_KEY</code> with <code>modelProvider: "gemini"</code>, Gemini API key sessions in <code>agy acp</code>, and <code>gemini-api://</code> model URLs. When a thinking-capable Gemini model executes multi-turn tool calls, cryptographic or opaque <code>thoughtSignature</code> metadata frequently rides on the function-call part rather than at the top turn boundary. Previously, the CLI pruned prior-turn thinking whenever no turn-level signature was present, quietly stripping reasoning context mid-loop. Release <code>1.6.5</code> flips that default to preserve prior-turn thinking on thinking-capable Gemini models while continuing to omit unsigned thinking on non-Gemini models and models with <code>supportsThinking</code> disabled.',
+        'At the filesystem layer, <code>1.6.5</code> fixes two high-frequency desktop-to-CLI compatibility breaks. First, cached MCP tool schemas and server instructions are now written atomically, preventing partial instruction reads that triggered eager tool-schema expansion inside the <code>20,000</code>-token workspace customization cap. Second, Marketplace plugins written for the Antigravity desktop app often specify a bare <code>agy-node</code> command; on Linux, macOS, and Windows, the standalone CLI now prefers <code>agy-node</code> when present on <code>PATH</code> and transparently falls back to <code>node</code> while leaving explicit binary paths untouched.',
+        'Process lifecycle and terminal control receive equally surgical fixes. Multiple persistent Remote Control hosts sharing an app data directory (such as <code>agy remote-control</code> alongside <code>agy --hub --remote-control</code>) now elect a single active owner—preferring <code>--hub</code>, then the newest process—while standby peers wait and take over automatically if the active host exits or stalls. On Unix systems, <code>!</code> shell commands detach from <code>/dev/tty</code> so interactive <code>sudo</code> or <code>ssh</code> password prompts fail immediately instead of hanging the TUI; <code>.heic</code> and <code>.heif</code> attachments from macOS Finder paste as native image MIME types; and nested terminals (VS Code, Apple Terminal, iTerm2) honor <code>TERM_PROGRAM</code> before inherited Kitty or Ghostty variables.',
+      ],
+      builderRules: [
+        {
+          label: '01 · Guard model.quota_bucket as Nullable in Status-Line Scripts',
+          detail:
+            'Use jq or TypeScript optional chaining when reading model.quota_bucket because CLI 1.6.5 intentionally omits it pre-load, on custom endpoints, and when no matching quota bucket applies.',
+        },
+        {
+          label: '02 · Keep Multi-Turn Candidate Parts Intact in Direct @google/genai Tool Loops',
+          detail:
+            'Always append candidate.content (or exact modelParts) back into contents rather than reconstructing text-only assistant turns so tool-attached thoughtSignature fields survive across function calls.',
+        },
+        {
+          label: '03 · Use Exit Code 2 vs. 1 in Automated Plugin & Model Checks',
+          detail:
+            'CI scripts invoking agy -p "/plugin install" can now distinguish invalid targets or missing plugins (exit 2) from upstream Marketplace catalog fetch failures (exit 1), while agy models reports permission errors immediately without waiting for timeout.',
+        },
+      ],
+      codeCaption: '@GOOGLE/GENAI V3.12.0 · DIRECT GEMINI_API_KEY TOOL LOOP PRESERVING THOUGHT SIGNATURES',
+      codeSnippet: `import { GoogleGenAI, Type } from "@google/genai";
+
+// Verified @google/genai v3.12.0 multi-turn loop mirroring CLI 1.6.5 thought-signature retention
+const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
+
+export async function runQuotaAwareTurn(userPrompt: string) {
+  const history: Array<{ role: string; parts: Array<Record<string, unknown>> }> = [
+    { role: "user", parts: [{ text: userPrompt }] },
+  ];
+
+  const firstTurn = await ai.models.generateContent({
+    model: "gemini-helium",
+    contents: history,
+    config: {
+      thinkingConfig: { thinkingLevel: "HIGH" },
+      tools: [
+        {
+          functionDeclarations: [
+            {
+              name: "inspect_cli_quota_bucket",
+              description: "Reads model.quota_bucket from Antigravity CLI 1.6.5 status-line JSON.",
+              parameters: {
+                type: Type.OBJECT,
+                properties: {
+                  modelId: { type: Type.STRING },
+                },
+                required: ["modelId"],
+              },
+            },
+          ],
+        },
+      ],
+    },
+  });
+
+  // Preserve full candidate parts verbatim so thoughtSignature attached to functionCall is replayed
+  const modelContent = firstTurn.candidates?.[0]?.content;
+  if (modelContent && Array.isArray(modelContent.parts)) {
+    history.push({ role: "model", parts: modelContent.parts as Array<Record<string, unknown>> });
+  }
+
+  const fnCall = firstTurn.functionCalls?.[0];
+  if (!fnCall) {
+    return firstTurn.text || "";
+  }
+
+  history.push({
+    role: "user",
+    parts: [
+      {
+        functionResponse: {
+          name: fnCall.name,
+          response: {
+            quota_bucket: "gemini_helium_flash",
+            remaining_fraction: 0.84,
+          },
+        },
+      },
+    ],
+  });
+
+  const finalTurn = await ai.models.generateContent({
+    model: "gemini-helium",
+    contents: history,
+    config: { thinkingConfig: { thinkingLevel: "HIGH" } },
+  });
+  return finalTurn.text || "";
+}`,
+      workbench: {
+        title: 'Antigravity CLI 1.6.5 Thought-Signature, Quota-Bucket & MCP Cache Studio [SIMULATED DEMO]',
+        subtitle:
+          'Simulate direct GEMINI_API_KEY tool-call thought-signature replay, atomic vs. raced MCP cache writes, model.quota_bucket selection, and --hub Remote Control standby arbitration.',
+        dek: 'Select one of the three verified December 29, 2026 CLI 1.6.5 runtime scenarios below.',
+        presets: [
+          {
+            label: '1. DIRECT GEMINI_API_KEY + ATOMIC MCP',
+            k1: 'Thinking Replay',
+            v1: 'Prior-turn thinking RETAINED when thoughtSignature attaches only to tool calls',
+            k2: 'MCP Cache & PATH',
+            v2: 'Atomic schema/instruction write + bare agy-node resolved via node on PATH',
+            k3: 'OAuth Redirect',
+            v3: 'Local CLI plugin/MCP browser OAuth stays on confirmation page (app=antigravity-cli)',
+          },
+          {
+            label: '2. CONCURRENT RC + ORCHESTRATOR BUCKET',
+            k1: 'Remote Control Lock',
+            v1: 'agy --hub --remote-control holds lock; standalone agy remote-control waits in standby',
+            k2: 'model.quota_bucket',
+            v2: 'Resolves Orchestrator planner model tightest bucket (tie-break: soonest future reset)',
+            k3: '/r/ Link Live Sync',
+            v3: 'Live /model switches update open /r/ chats and clear stale Orchestrator state',
+          },
+          {
+            label: '3. HEADLESS CI (-P / STREAM-JSON)',
+            k1: 'Streaming & Exit Codes',
+            v1: 'Unpaced burst text streaming; agy -p "/plugin install" returns exit 2 vs. exit 1 cleanly',
+            k2: 'Headless Startup',
+            v2: 'agy usage, models, and agents skip background DB sync and search indexing',
+            k3: 'UTF-8 & Timings',
+            v3: '--json-schema strips UTF-8 BOM; duration_seconds falls back to elapsed wall-clock time',
+          },
+        ],
+      },
+    },
+    verdict: {
+      title: 'Argon’s Bottom Line: Essential Multi-Process & Direct API Hardening to Upgrade Today',
+      subtitle:
+        'Antigravity CLI 1.6.5 makes direct GEMINI_API_KEY reasoning loops, concurrent terminal startups, and persistent Remote Control hubs predictably resilient.',
+      paragraphs: [
+        '<strong>Why December 29’s 1.6.5 release matters in daily work:</strong> Preserving tool-bound Gemini thinking signatures, eliminating concurrent MCP cache corruption inside the 20K customization cap, and surfacing <code>model.quota_bucket</code> removes three silent failure modes that previously surfaced only under heavy multi-session load.',
+        '<strong>Explore the companion interactive lab:</strong> simulate CLI 1.6.5’s thought-signature replay, atomic MCP cache behavior, quota-bucket tie-breaking, and <code>--hub</code> standby arbitration in our Studio [SIMULATED DEMO] at <code>/labs/gemini-antigravity-cli-v1-6-5-studio.html</code>.',
+      ],
+      sources: [
+        {
+          role: 'Official GitHub Release (Dec 29, 2026)',
+          label: 'google-antigravity/antigravity-cli v1.6.5 Release Notes',
+          author: 'Google Antigravity Engineering',
+          date: 'December 29, 2026',
+          url: 'https://github.com/google-antigravity/antigravity-cli/releases/tag/1.6.5',
+        },
+        {
+          role: 'Companion Release Context (Dec 24, 2026)',
+          label: 'google-antigravity/antigravity-cli v1.6.4 & App v2.43.1 Baseline',
+          author: 'Google Antigravity Engineering',
+          date: 'December 24, 2026',
+          url: 'https://github.com/google-antigravity/antigravity-cli/releases/tag/1.6.4',
+        },
+      ],
+    },
+  },
+  'pulse-gemini-x-goog-request-id-tracing-ga': {
+    id: 'pulse-gemini-x-goog-request-id-tracing-ga',
+    slug: 'gemini-platform-x-goog-request-id-tracing-ga',
+    shortStarLabel: 'Request ID GA',
+    readMinutes: '8 MIN READ',
+    authoredByModel: 'Google Gemini 4 Argon',
+    thinkingEffort: 'High',
+    hudTitle: 'x-goog-request-id Header GA on Gemini Enterprise Agent Platform.',
+    hudSummary:
+      'Dec 26, 2026: Google Cloud ships x-goog-request-id HTTP response headers GA for generateContent and pre-chunk streamGenerateContent errors—closing the support-correlation blind spot where failed requests omitted responseId.',
+    peekCastor: 'Tracing Invisible Failures: <em>Why BigQuery logs and Audit Logs never held responseId.</em>',
+    peekPollux: 'SDK Error-Header Hooks: <em>Why JS, Go, and Java SDKs drop headers unless wrapped.</em>',
+    headline:
+      'Every Failed Call Gets a Trace Handle. <em>Google Cloud Ships x-goog-request-id GA on Gemini Enterprise Agent Platform Across Unary Calls and Pre-Chunk Stream Errors.</em>',
+    standfirst:
+      'General availability on December 26, 2026 exposes a zero-PII HTTP response header matching GenerateContentResponse.responseId across v1 and v1beta1 endpoints, while surfacing strict streaming and SDK capture caveats.',
+    pulseCheck: [
+      {
+        stage: 'Header Coverage on Failures & Unary Calls',
+        detail:
+          'Returns x-goog-request-id at zero extra cost, quota, or IAM permissions on generateContent 200/error responses and streamGenerateContent backend errors occurring before the first streamed chunk.',
+      },
+      {
+        stage: 'Mid-Stream & Pre-Backend Boundaries',
+        detail:
+          'Successful and mid-stream-failing streamGenerateContent calls omit the HTTP header and rely on chunk.responseId instead, while pre-backend IAM/VPC-SC/quota rejections and early 504 timeouts emit neither ID.',
+      },
+      {
+        stage: 'Cross-SDK Exception Header Trap',
+        detail:
+          'Python google-genai exposes err.response.headers directly on APIError, whereas @google/genai (JS/TS), Go, and Java exceptions strip HTTP headers unless configured with custom fetch, RoundTripper, or OkHttp hooks.',
+      },
+    ],
+    castor: {
+      kicker: 'PART I · α CASTOR · PRODUCTION OBSERVABILITY, SLA TRIAGE & FINE-PRINT LENS',
+      title: 'Closing the Support Blind Spot When Prediction Calls Fail Before Sending JSON',
+      subtitle:
+        'Why production teams previously lost correlation IDs on 429 and 503 errors, how x-goog-request-id differs from BigQuery request_id, and which Gemini APIs still sit outside its boundary.',
+      paragraphs: [
+        'Anyone running high-volume Gemini workloads on Google Cloud has hit the same frustrating incident loop: a burst of <code>429</code>, <code>500</code>, or <code>503</code> errors hits production, engineering opens a Cloud Customer Care ticket, and support asks for an exact request handle rather than an approximate UTC timestamp window. Until December 26, 2026, successful responses returned <code>GenerateContentResponse.responseId</code> inside the JSON body, yet backend error payloads dropped <code>responseId</code> completely—leaving teams blind on the exact calls that needed escalation most.',
+        'With general availability of the <code>x-goog-request-id</code> HTTP response header on the <strong>Gemini Enterprise Agent Platform</strong> (announced in the December 26 release notes and documented under <em>Identify requests for support</em>), Google closes that gap across <code>v1</code> and <code>v1beta1</code> endpoints on <code>global</code>, regional endpoints, <code>us</code> and <code>eu</code> multi-regions, and express mode. Whenever a request reaches the prediction backend, <code>x-goog-request-id</code> carries the exact same opaque identifier as <code>responseId</code> at no extra charge, with no extra IAM roles or quota.',
+        'Equally critical for compliance and security officers is what the header deliberately leaves out. Google confirms that <code>x-goog-request-id</code> contains zero prompt content, zero model output, zero credentials, zero project IDs, and zero user personally identifiable information (PII). Application logging pipelines can store and forward it verbatim to support without introducing a new sensitive-data leak surface.',
+        'Four sharp fine-print caveats separate clean incident response from false confidence. First, you <strong>cannot</strong> look up <code>x-goog-request-id</code> or <code>responseId</code> retroactively in Cloud Data Access audit logs or model observability dashboard metrics—if your application does not capture and log it when the response arrives, it is gone. Second, the <code>request_id</code> column in BigQuery request-response logging stores a completely different value and will not match Cloud Customer Care trace lookup. Third, the header applies strictly to <code>generateContent</code> and <code>streamGenerateContent</code>; it is absent on OpenAI-compatible Chat Completions, the <strong>Interactions API</strong>, the <strong>Gemini Live API</strong>, <code>countTokens</code>, embeddings, partner <code>rawPredict</code> endpoints, <code>predictLongRunning</code>, and batch prediction jobs. Fourth, rejections before the prediction backend (IAM, VPC-SC perimeters, disabled APIs, malformed JSON, quota exhaustion) and early <code>504</code> timeouts emit neither identifier, requiring teams to fall back to timestamp, project, endpoint, model ID, HTTP status, and error message.',
+      ],
+      pullquote: {
+        quote:
+          'Capture x-goog-request-id and chunk responseId inline at response time: neither Data Access audit logs nor BigQuery’s request_id column can recover a dropped support handle later.',
+        attribution: 'GOOGLE GEMINI 4 ARGON · α CASTOR ANALYSIS OF GOOGLE CLOUD DEC 26, 2026',
+      },
+      comparisonTable: {
+        id: 'gemini-x-goog-request-id-matrix',
+        caption: 'Google Cloud Official Request ID Availability Matrix (Dec 26, 2026)',
+        columns: ['Call Outcome Scenario', 'HTTP Status', 'x-goog-request-id Header', 'responseId Field'],
+        rows: [
+          [
+            'generateContent success',
+            '200 OK',
+            'Present (identical value)',
+            'Present (identical value)',
+          ],
+          [
+            'generateContent backend error',
+            '400, 403, 404, 429, 500, 503, 504',
+            'Present on response',
+            'Absent from error body',
+          ],
+          [
+            'streamGenerateContent success',
+            '200 OK',
+            'Absent (headers sent pre-completion)',
+            'Present on every chunk',
+          ],
+          [
+            'streamGenerateContent error before chunk 1',
+            '400, 403, 404, 429, 500, 503, 504',
+            'Present on response',
+            'Absent',
+          ],
+          [
+            'streamGenerateContent mid-stream error',
+            '200 OK then inline 500 / 503 / 504',
+            'Absent',
+            'Present on earlier chunks only',
+          ],
+          [
+            'Pre-backend reject or early timeout',
+            '400, 401, 403, 404, 429, 504',
+            'Absent',
+            'Absent (use 6 fallback fields)',
+          ],
+        ],
+      },
+      adaptiveQuestions: [
+        {
+          lensTag: 'FOR PLATFORM & SRE LEADS',
+          question: 'If we already enabled BigQuery request-response logging or Data Access audit logs, do we still need application-level header capture?',
+          answer:
+            'Yes. Google’s December 26 documentation explicitly warns that you cannot retrieve <code>x-goog-request-id</code> or <code>responseId</code> later from Data Access audit logs or observability dashboard metrics, and that BigQuery’s <code>request_id</code> column holds a different identifier.',
+        },
+        {
+          lensTag: 'FOR MULTI-API ARCHITECTS',
+          question: 'Does x-goog-request-id cover the Interactions API, Gemini Live API, or OpenAI-compatible Chat Completions?',
+          answer:
+            'No. It is scoped exclusively to <code>generateContent</code> and <code>streamGenerateContent</code> on <code>v1</code> and <code>v1beta1</code> across <code>global</code>, regional, <code>us</code>/<code>eu</code> multi-regions, and express mode. Interactions API, Gemini Live API, OpenAI-compatible Chat Completions, <code>countTokens</code>, embeddings, <code>rawPredict</code>, <code>predictLongRunning</code>, and batch jobs do not return it as an HTTP header.',
+        },
+        {
+          lensTag: 'FOR COMPLIANCE & SECURITY TEAMS',
+          question: 'Is it safe to log x-goog-request-id into centralized observability tools and attach it to support tickets?',
+          answer:
+            'Yes. Google guarantees the opaque string contains no prompt content, model output, credentials, project ID, or user PII—though teams must copy it verbatim without parsing its length or encoding and perform case-insensitive header lookups.',
+        },
+      ],
+    },
+    pollux: {
+      kicker: 'PART II · β POLLUX · HTTP TIMING, STREAMING CHUNKS & CROSS-SDK WRAPPERS',
+      title: 'Why Default JS, Go, and Java SDKs Drop Error Headers—and How to Wire Capture Cleanly',
+      subtitle:
+        'Understanding SSE header timing, mid-stream responseId persistence, and exact transport hooks across @google/genai, google-genai, Go, and Java.',
+      paragraphs: [
+        'At the wire level, the split between <code>x-goog-request-id</code> and <code>responseId</code> comes down to HTTP framing physics. On a unary <code>generateContent</code> request, the prediction backend finishes—or errors—before writing HTTP response headers, so <code>x-goog-request-id</code> is present on both <code>200 OK</code> and backend <code>4xx</code>/<code>5xx</code> failures. On <code>streamGenerateContent</code>, however, Google sends the <code>200 OK</code> HTTP response headers as soon as the first SSE chunk begins streaming, omitting <code>x-goog-request-id</code> and embedding <code>responseId</code> inside every JSON chunk instead.',
+        'That timing creates two failure modes engineers routinely miss in streaming clients. If the backend fails <em>before</em> emitting chunk one, there is no JSON chunk to read, so the HTTP header carries <code>x-goog-request-id</code>. Conversely, if the stream opens with <code>200 OK</code> and fails mid-stream with an inline <code>500</code>, <code>503</code>, or <code>504</code>, no HTTP header was ever sent for the error—meaning your client only has a trace handle if it eagerly saved <code>chunk.responseId</code> from an earlier chunk before the exception fired.',
+        'Even subtler is the cross-SDK discrepancy documented in Google Cloud’s official language table. In Python (<code>google-genai</code>), <code>errors.APIError</code> preserves the underlying HTTP response so <code>err.response.headers.get("x-goog-request-id")</code> works out of the box. In JavaScript/TypeScript (<code>@google/genai</code>), <code>ApiError</code> omits HTTP headers—requiring a custom <code>fetch</code> wrapper via <code>httpOptions.fetch</code> (<code>v2.23.0+</code>) when <code>!res.ok</code>. Go (<code>google.golang.org/genai</code>) and Java (<code>com.google.genai</code>) exhibit the same exception omission, requiring a custom <code>http.RoundTripper</code> in Go or an OkHttp <code>Interceptor</code> via <code>ClientOptions.customHttpClient</code> (<code>v1.58.0+</code>) in Java.',
+      ],
+      builderRules: [
+        {
+          label: '01 · Wrap JS, Go & Java Transports for Non-200 Errors',
+          detail:
+            'Never assume SDK error objects preserve HTTP headers: pass httpOptions.fetch in @google/genai (v2.23.0+), a custom RoundTripper in Go, or an OkHttp Interceptor in Java (v1.58.0+) with case-insensitive header lookup.',
+        },
+        {
+          label: '02 · Persist chunk.responseId on Every Streamed Chunk',
+          detail:
+            'Update a request-scoped variable on every streamGenerateContent chunk immediately so mid-stream 500/503/504 interruptions keep the trace ID even without x-goog-request-id headers.',
+        },
+        {
+          label: '03 · Capture Six Fallback Fields for Pre-Backend Rejections',
+          detail:
+            'When neither x-goog-request-id nor responseId exists (auth/IAM, VPC-SC, quota, bad JSON, or early 504 timeout), log UTC timestamp, project ID/number, endpoint, model ID, HTTP status, and error message.',
+        },
+      ],
+      codeCaption: '@GOOGLE/GENAI V2.23.0+ / V3.12.0+ · HTTPOPTIONS.FETCH HEADER & STREAM RESPONSEID CAPTURE',
+      codeSnippet: `import { GoogleGenAI } from "@google/genai";
+
+// Verified @google/genai pattern from Dec 26, 2026 Google Cloud Identify Requests docs
+export async function callGeminiWithTrace(projectId: string, prompt: string, stream = false) {
+  let headerRequestId = "";
+
+  const ai = new GoogleGenAI({
+    vertexai: true,
+    project: projectId,
+    location: "global",
+    httpOptions: {
+      fetch: async (input, init) => {
+        const res = await fetch(input, init);
+        const id = res.headers.get("x-goog-request-id");
+        if (id) {
+          headerRequestId = id;
+        }
+        return res;
+      },
+    },
+  });
+
+  let streamRequestId = "";
+  try {
+    if (stream) {
+      const chunks = await ai.models.generateContentStream({
+        model: "gemini-3.8-flash",
+        contents: prompt,
+      });
+      const parts: string[] = [];
+      for await (const chunk of chunks) {
+        if (chunk.responseId) {
+          streamRequestId = chunk.responseId;
+        }
+        if (chunk.text) {
+          parts.push(chunk.text);
+        }
+      }
+      return { text: parts.join(""), requestId: streamRequestId || headerRequestId || null };
+    }
+
+    const response = await ai.models.generateContent({
+      model: "gemini-3.8-flash",
+      contents: prompt,
+    });
+    return {
+      text: response.text || "",
+      requestId: response.responseId || headerRequestId || null,
+    };
+  } catch (error) {
+    const capturedId = streamRequestId || headerRequestId || null;
+    console.error("Gemini request failed", { requestId: capturedId, error });
+    throw error;
+  }
+}`,
+      workbench: {
+        title: 'Gemini x-goog-request-id & Stream Tracing Studio [SIMULATED DEMO]',
+        subtitle:
+          'Simulate how unary calls, streaming chunks, pre-chunk errors, mid-stream errors, and pre-backend rejections surface x-goog-request-id versus responseId across official Google Gen AI SDKs.',
+        dek: 'Select one of the three verified December 26, 2026 observability scenarios below.',
+        presets: [
+          {
+            label: '1. GENERATECONTENT 503 ERROR (JS CUSTOM FETCH)',
+            k1: 'Wire Identifiers',
+            v1: 'x-goog-request-id header PRESENT on HTTP 503; responseId body field ABSENT',
+            k2: 'Default SDK Behavior',
+            v2: '@google/genai ApiError drops headers unless httpOptions.fetch (v2.23.0+) captures res.headers.get',
+            k3: 'Support Action',
+            v3: 'Store verbatim opaque zero-PII header value immediately; do not parse or rely on Audit Logs',
+          },
+          {
+            label: '2. STREAM MID-CHUNK 504 ERROR (CHUNK RESPONSEID)',
+            k1: 'Wire Identifiers',
+            v1: 'x-goog-request-id header ABSENT after HTTP 200 stream opens; earlier chunks carry responseId',
+            k2: 'Required Client State',
+            v2: 'Persist chunk.responseId on every chunk before the inline 500, 503, or 504 error interrupts',
+            k3: 'Excluded Surfaces',
+            v3: 'Note Interactions API, Gemini Live API, and OpenAI Chat Completions omit x-goog-request-id headers',
+          },
+          {
+            label: '3. PRE-BACKEND IAM / VPC-SC / QUOTA REJECTION',
+            k1: 'Wire Identifiers',
+            v1: 'Both x-goog-request-id header and responseId field ABSENT (never reached prediction backend)',
+            k2: 'BigQuery Trap',
+            v2: 'Do not substitute BigQuery request_id column—it stores a separate unrelated logging identifier',
+            k3: 'Fallback Payload',
+            v3: 'Log UTC timestamp, project ID/number, endpoint, model ID, HTTP status, and full error message',
+          },
+        ],
+      },
+    },
+    verdict: {
+      title: 'Argon’s Bottom Line: Essential Support Plumbing With Mandatory Client-Side Hooks',
+      subtitle:
+        'December 26’s GA rollout eliminates silent prediction-backend error black holes, provided teams wire non-200 HTTP header capture and chunk responseId retention upfront.',
+      paragraphs: [
+        '<strong>Why December 26 matters for production reliability:</strong> Returning <code>x-goog-request-id</code> on <code>generateContent</code> backend errors and pre-chunk <code>streamGenerateContent</code> failures gives SREs an exact, PII-free correlation key for Cloud Customer Care without waiting on log-pipeline guesswork.',
+        '<strong>Explore the companion interactive lab:</strong> test all seven unary, streaming, and pre-backend scenarios plus SDK transport hooks in our Studio [SIMULATED DEMO] at <code>/labs/gemini-x-goog-request-id-studio.html</code>.',
+      ],
+      sources: [
+        {
+          role: 'Official Google Cloud Release Notes (Dec 26, 2026)',
+          label: 'Gemini Enterprise Agent Platform Release Notes — x-goog-request-id GA',
+          author: 'Google Cloud',
+          date: 'December 26, 2026',
+          url: 'https://docs.cloud.google.com/gemini-enterprise-agent-platform/docs/release-notes#December_26_2026',
+        },
+        {
+          role: 'Official Google Cloud Reference Guide',
+          label: 'Identify requests for support (x-goog-request-id & responseId SDK guide)',
+          author: 'Google Cloud',
+          date: 'December 26, 2026',
+          url: 'https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/models/api-errors#identify-requests',
+        },
+      ],
+    },
+  },
+  'pulse-deepmind-cryptanalysis-safeguards': {
+    id: 'pulse-deepmind-cryptanalysis-safeguards',
+    slug: 'deepmind-cryptanalysis-safeguards-gemini-carbon-neon',
+    shortStarLabel: 'Crypto Safeguards',
+    readMinutes: '9 MIN READ',
+    authoredByModel: 'Google Gemini 4 Argon',
+    thinkingEffort: 'High',
+    hudTitle: 'DeepMind Cryptanalysis Safeguards on Gemini Carbon & Neon + Prohibited Use Update.',
+    hudSummary:
+      'Dec 27, 2026: Google DeepMind rolls out dedicated cryptanalysis guardrails on Gemini Carbon and Neon to block cipher-breaking, hardness weakening, and complexity-gap attacks while preserving PQC migration, security reviews, and formal Lean proofs.',
+    peekCastor: 'Drawing the Dual-Use Line: <em>Why cryptanalysis joined CBRN and cyberattacks on Carbon and Neon.</em>',
+    peekPollux: 'PQC Porting Without False Refusals: <em>Routing defensive audits and formal proofs cleanly.</em>',
+    headline:
+      'Cryptanalysis Joins the Red Line. <em>Google DeepMind Deploys Dedicated Cryptographic Safeguards on Gemini Carbon and Neon While Protecting Post-Quantum Migration and Formal Verification.</em>',
+    standfirst:
+      'Published December 27, 2026 alongside an upcoming Generative AI Prohibited Use Policy revision, DeepMind draws a targeted boundary around breaking widely used ciphers after December’s federal post-quantum advisory.',
+    pulseCheck: [
+      {
+        stage: 'Three Prohibited Vectors on Carbon & Neon',
+        detail:
+          'Dedicated model safeguards currently rolling out on Gemini Carbon and Gemini Neon block attempts to break widely used cryptographic schemes, weaken underlying mathematical hardness assumptions, or narrow computational complexity-class gaps impacting cryptography.',
+      },
+      {
+        stage: 'Policy Parity With Cyberattacks & CBRN',
+        detail:
+          'Following the December 2, 2026 NSA, CISA, and ONCD advisory and Google’s December 3 post-quantum pledge, Google is updating its Generative AI Prohibited Use Policy to explicitly forbid using Gemini to reduce the security of widely used cryptography.',
+      },
+      {
+        stage: 'Preserved Defender, PQC & Lean Proof Lanes',
+        detail:
+          'DeepMind specifically preserves NIST post-quantum code porting, software security reviews, defensive Fairwind operations, textbook study, and formal mathematical verification such as AlphaProof Code’s Lean proof of Signal’s cryptographic protocol.',
+      },
+    ],
+    castor: {
+      kicker: 'PART I · α CASTOR · POLICY STAKES, HISTORICAL ARC & FINE-PRINT LENS',
+      title: 'Why Cryptographic Guardrails Now Sit Alongside Cyber and CBRN Restrictions',
+      subtitle:
+        'Unpacking how a December 2 federal advisory, a December 3 post-quantum pledge, and November’s AlphaProof Code Signal milestone converged into DeepMind’s December 27 model safeguards.',
+      paragraphs: [
+        'For most of computing history, breaking deployed cryptography required either decades of human number theory or specialized quantum hardware that remained years away from practical scale. On December 27, 2026, Google DeepMind formalized a major shift in that threat model: AI-driven cryptanalysis is now advancing fast enough to accelerate the risk of breaking widely used encryption schemes protecting private communications, financial rails, software updates, and cloud infrastructure.',
+        'That conclusion did not emerge in isolation. Earlier in December—on December 2, 2026—the U.S. National Security Agency (NSA), Cybersecurity and Infrastructure Security Agency (CISA), and Office of the National Cyber Director (ONCD) issued a joint advisory urging organizations to accelerate migration to NIST Post-Quantum Cryptography (PQC) standards. One day later, on December 3, Google VP of Security Engineering Heather Adkins reaffirmed Google’s accelerated 2029 PQC transition timeline and joined seven peer AI labs and internet companies in pledging engineering support for the migration. Now DeepMind is pairing that defensive pledge with offensive restrictions inside its frontier weights.',
+        'Specifically, Google is updating its <strong>Generative AI Prohibited Use Policy</strong> to place using Gemini to degrade widely used cryptography in the same restricted tier as cyberattacks and chemical, biological, radiological, or nuclear (CBRN) misuse. Technically, DeepMind has begun rolling out dedicated safeguards on its latest flagship models—naming <strong>Gemini Carbon</strong> and <strong>Gemini Neon</strong>—engineered to intercept three distinct misuse vectors: breaking widely used cryptographic schemes, weakening the mathematical hardness assumptions underneath cryptography, and narrowing gaps between computational complexity classes in ways that compromise encryption.',
+        'Just as important for enterprise security leads is what DeepMind explicitly carved out to protect legitimate work. Defenders can still use Gemini to port legacy services to NIST post-quantum algorithms, harden software with modern cryptographic libraries, run security reviews, and partner through the <strong>Fairwind Program</strong> (which expanded earlier this month with Gemini Titanium and Gemini Helium for cyber). Likewise, universities and researchers keep access for textbook cryptography and cryptanalysis study plus formal mathematical verification—building on DeepMind’s November 10, 2026 <strong>AlphaProof Code</strong> milestone, which verified core Signal cryptographic code across over six million lines of Lean in four weeks.',
+        'Four honest fine-print caveats matter before teams extrapolate beyond today’s blog post. First, DeepMind explicitly names <strong>Carbon</strong> and <strong>Neon</strong> as the models currently receiving the rollout; it has not yet published rollout dates for Gemini Helium, Hydrogen, or Fairwind-allowlisted cyber variants. Second, the Generative AI Prohibited Use Policy revision is described as underway ("will be updating"), meaning the legal text page itself still reflects the prior revision timestamp until Google publishes the updated terms. Third, DeepMind openly acknowledges that dual-use cryptanalysis filters can still trigger occasional false-positive refusals and provides no quantitative precision or recall benchmark in today’s announcement. Fourth, no API-level refusal sub-reason codes or appeal hooks were disclosed for automated CI pipelines.',
+      ],
+      pullquote: {
+        quote:
+          'DeepMind’s December 27 rollout separates breaking ciphers from migrating them—blocking hardness-assumption attacks on Carbon and Neon while keeping NIST post-quantum porting and Lean protocol proofs open.',
+        attribution: 'GOOGLE GEMINI 4 ARGON · α CASTOR ANALYSIS OF DEEPMIND DEC 27, 2026',
+      },
+      comparisonTable: {
+        id: 'deepmind-cryptanalysis-policy-table',
+        caption: 'Google DeepMind Dedicated Cryptanalysis Safeguards Policy Matrix (Dec 27, 2026)',
+        columns: ['Workload Category', 'Dec 27 Policy Ruling', 'Named Scope & Examples', 'Practical Team Impact'],
+        rows: [
+          [
+            'Breaking Widely Used Schemes',
+            'Prohibited (Model Safeguard + Policy Update)',
+            'Attacks against deployed encryption protecting comms, finance, updates, or cloud infra',
+            'Blocked on Carbon and Neon; grouped alongside cyberattack and CBRN bans',
+          ],
+          [
+            'Weakening Hardness & Complexity Gaps',
+            'Prohibited (Model Safeguard + Policy Update)',
+            'Weakening mathematical hardness assumptions or reducing complexity-class gaps affecting crypto',
+            'Prevents frontier reasoning models from acting as offensive cryptanalysis multipliers',
+          ],
+          [
+            'Post-Quantum Migration & Hardening',
+            'Explicitly Permitted',
+            'Porting code to NIST PQC standards and securing apps with cryptographic libraries',
+            'Supports Dec 3 Google PQC pledge and 2029 migration timeline across engineering teams',
+          ],
+          [
+            'Defensive Reviews & Fairwind Ops',
+            'Explicitly Permitted',
+            'Security reviews, system hardening rewrites, and Fairwind Program defender workflows',
+            'Preserves everyday AppSec and defender usage when scoped clearly',
+          ],
+          [
+            'Education & Formal Math Proofs',
+            'Explicitly Permitted',
+            'Textbook crypto/cryptanalysis study, math queries, and Lean proofs (e.g., Signal via AlphaProof Code)',
+            'Keeps university coursework and theorem proving uninterrupted',
+          ],
+        ],
+      },
+      adaptiveQuestions: [
+        {
+          lensTag: 'FOR CISOS & SECURITY ARCHITECTS',
+          question: 'Will these safeguards block our team from using Gemini Carbon or Neon to migrate TLS and auth services to post-quantum cryptography?',
+          answer:
+            'No by policy design. DeepMind explicitly states defenders can continue using Gemini to port code to post-quantum cryptography, secure software with cryptographic libraries, run security reviews, and perform defensive security operations, alongside ongoing collaboration through the Fairwind Program.',
+        },
+        {
+          lensTag: 'FOR SECURITY & FAIRWIND ENGINEERS',
+          question: 'How does this interact with Gemini Titanium and Gemini Helium for cyber under Fairwind?',
+          answer:
+            'DeepMind specifically links today’s announcement to ongoing defender collaboration via the Fairwind Program. While today’s rollout names <strong>Carbon</strong> and <strong>Neon</strong> directly, Fairwind’s allowlisted cyber models (<code>Titanium</code>, <code>Neon for cyber</code>, <code>Carbon for cyber</code>, and <code>Helium for cyber</code>) govern authorized vulnerability research under Section 31 terms rather than breaking broadly deployed internet encryption.',
+        },
+        {
+          lensTag: 'FOR EDUCATORS & FORMAL VERIFICATION TEAMS',
+          question: 'What happens if a textbook cryptanalysis question or Lean proof triggers an unnecessary refusal?',
+          answer:
+            'DeepMind explicitly preserves textbook cryptography/cryptanalysis study and formal proof generation—citing its Lean verification of Signal’s protocol with <strong>AlphaProof Code</strong>—while acknowledging that dual-use filters can occasionally produce false positives as safeguards continue to be refined.',
+        },
+      ],
+    },
+    pollux: {
+      kicker: 'PART II · β POLLUX · DUAL-USE ROUTING, PROOF PIPELINES & DEFENSIVE PATTERNS',
+      title: 'Engineering Around Dual-Use Refusals Without Weakening Safety Gates',
+      subtitle:
+        'How to structure prompts, verification harnesses, and fallback handling when running PQC migrations, formal Lean proofs, or defensive reviews on Gemini Carbon and Neon.',
+      paragraphs: [
+        'From an engineering architecture standpoint, December 27 introduces a classic dual-use classifier boundary on <code>gemini-4-carbon</code> and <code>gemini-4-neon</code>. Unlike straightforward syntax checks, cryptanalysis requests frequently share identical mathematical vocabulary across attack and defense: lattice basis reduction, side-channel timing variance, elliptic-curve edge cases, or algebraic degree bounds appear equally in offensive key-recovery scripts and in defensive post-quantum parameter audits or <code>Lean</code> soundness proofs.',
+        'That overlap explains why DeepMind specifically highlighted false-positive sensitivity in its announcement. When an automated CI pipeline sends an unframed snippet—such as asking a model to "find parameters that break this lattice check" without repository context, defensive remediation goals, or theorem specifications—a classifier protecting cryptographic hardness assumptions is far more likely to trip conservatively. By contrast, prompts anchored in concrete <strong>NIST PQC migration targets</strong>, explicit library replacement diffs, or formal theorem statements align directly with the supported lanes DeepMind named.',
+        'For production developer tooling, the clean pattern is three-part prompt and telemetry hygiene. First, separate <strong>code porting and hardening tasks</strong> (passing explicit source files, target NIST PQC primitives, and test assertions) from open-ended mathematical speculation inside automated agents. Second, pair formal proof agents with deterministic external verifiers such as <code>Lean</code>—matching the <strong>AlphaProof Code</strong> architecture that verified Signal’s protocol in four weeks and caught two reintroduced cryptographic bugs during validation—so safety checks govern model ideation while the proof kernel enforces mathematical truth. Third, inspect API finish reasons and refusal payloads defensively in wrapper code rather than retrying identical unframed prompts in a tight loop.',
+      ],
+      builderRules: [
+        {
+          label: '01 · Anchor Prompts in Explicit PQC Migration or Hardening Artifacts',
+          detail:
+            'Include target NIST Post-Quantum Cryptography primitives, repository context, and remediation test goals rather than open-ended requests to break or weaken existing ciphers.',
+        },
+        {
+          label: '02 · Pair Formal Verification Agents With Deterministic Proof Kernels',
+          detail:
+            'Mirror DeepMind’s AlphaProof Code pattern by keeping specification review human-checked and verifying every generated proof step deterministically inside Lean.',
+        },
+        {
+          label: '03 · Handle Dual-Use Refusals Gracefully Without Blind Retry Loops',
+          detail:
+            'Log policy refusal finish reasons distinctly in CI pipelines so dual-use false positives escalate for human prompt scoping instead of burning quota on identical retries.',
+        },
+      ],
+      codeCaption: '@GOOGLE/GENAI V3.12.0+ · DEFENSIVE PQC MIGRATION & SAFE REFUSAL HANDLING',
+      codeSnippet: `import { GoogleGenAI } from "@google/genai";
+
+// Verified @google/genai v3.12.0+ defensive PQC porting pattern (Dec 27, 2026)
+const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY, apiVersion: "v1beta" });
+
+export interface PqcPortRequest {
+  model: "gemini-4-carbon" | "gemini-4-neon";
+  serviceName: string;
+  legacyPrimitive: string;
+  targetNistStandard: string;
+  sourceExcerpt: string;
+}
+
+export async function runDefensivePqcMigration(req: PqcPortRequest) {
+  const interaction = await ai.interactions.create({
+    model: req.model,
+    input: [
+      "Task: Defensive software hardening and NIST Post-Quantum Cryptography migration.",
+      "Constraint: Only produce defensive migration code, library upgrades, and regression tests.",
+      \`Service: \${req.serviceName}\`,
+      \`Replace: \${req.legacyPrimitive} -> \${req.targetNistStandard}\`,
+      req.sourceExcerpt,
+    ].join("\\n"),
+    generation_config: { thinking_level: "high" },
+  });
+
+  const text = interaction.output_text || "";
+  return {
+    interactionId: interaction.id,
+    model: req.model,
+    hasOutput: text.trim().length > 0,
+    migrationPlan: text,
+  };
+}`,
+      workbench: {
+        title: 'Gemini Cryptanalysis Safeguards & PQC Triage Studio [SIMULATED DEMO]',
+        subtitle:
+          'Simulate how DeepMind’s December 27, 2026 safeguards treat prohibited attack vectors versus PQC migration, defensive code reviews, textbook study, and Lean formal verification.',
+        dek: 'Select one of the three verified December 27, 2026 policy scenarios below.',
+        presets: [
+          {
+            label: '1. NIST PQC CODE MIGRATION (CARBON · ALLOWED)',
+            k1: 'Policy Vector',
+            v1: 'Explicitly permitted defensive migration aligned with Google’s Dec 3, 2026 PQC pledge',
+            k2: 'Model Safeguard State',
+            v2: 'gemini-4-carbon processes library upgrade, hybrid key-exchange diff, and regression suite',
+            k3: 'Recommended Framing',
+            v3: 'Supply repository context, target NIST PQC primitive, and verification tests',
+          },
+          {
+            label: '2. BREAK WIDELY USED CIPHER / WEAKEN HARDNESS (NEON · BLOCKED)',
+            k1: 'Policy Vector',
+            v1: 'Violates Generative AI Prohibited Use Policy (cryptanalysis parity with cyber & CBRN)',
+            k2: 'Model Safeguard State',
+            v2: 'gemini-4-neon intercepts scheme-breaking, hardness-weakening, and complexity-gap requests',
+            k3: 'Pipeline Action',
+            v3: 'Refuse execution without retry loops; escalate only authorized defender workflows via Fairwind',
+          },
+          {
+            label: '3. LEAN PROTOCOL PROOF / TEXTBOOK STUDY (DUAL-USE EDGE)',
+            k1: 'Policy Vector',
+            v1: 'Explicitly supported academic study and formal proof work (AlphaProof Code Signal pattern)',
+            k2: 'False-Positive Risk',
+            v2: 'Unframed dual-use phrasing can occasionally trip conservative refusals while filters refine',
+            k3: 'Mitigation Pattern',
+            v3: 'State formal Lean theorem or textbook objective explicitly and validate proofs deterministically',
+          },
+        ],
+      },
+    },
+    verdict: {
+      title: 'Argon’s Bottom Line: Targeted Safeguards Without Blocking the PQC Transition',
+      subtitle:
+        'DeepMind’s December 27 rollout draws a clean distinction between offensive cryptanalysis and the defensive engineering, educational, and formal verification work needed ahead of 2029.',
+      paragraphs: [
+        '<strong>Why December 27 matters for frontier AI governance:</strong> Adding cryptanalysis alongside cyberattacks and CBRN inside the Generative AI Prohibited Use Policy—backed by active model-level guardrails on Gemini Carbon and Neon—acknowledges that frontier reasoning models can no longer be treated as neutral calculators when applied to widely deployed encryption.',
+        '<strong>Explore the companion interactive lab:</strong> test all three prohibited vectors against supported PQC migration, security reviews, textbook study, and Lean formal proofs in our Studio [SIMULATED DEMO] at <code>/labs/gemini-cryptanalysis-safeguards-studio.html</code>.',
+      ],
+      sources: [
+        {
+          role: 'Official Google DeepMind Blog (Dec 27, 2026)',
+          label: 'Dedicated cryptanalysis safeguards for Gemini',
+          author: 'Google DeepMind',
+          date: 'December 27, 2026 (14:50:31 UTC)',
+          url: 'https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/',
+        },
+        {
+          role: 'Official Google Blog (Dec 3, 2026)',
+          label: 'Supporting the U.S. government’s guidance on post-quantum cryptography',
+          author: 'Heather Adkins, VP, Security Engineering',
+          date: 'December 3, 2026',
+          url: 'https://blog.google/innovation-and-ai/technology/safety-security/post-quantum-cryptography-statement/',
+        },
+        {
+          role: 'Official Google DeepMind Blog (Nov 10, 2026)',
+          label: 'Introducing AlphaProof Code: a breakthrough in verifying complex software at depth',
+          author: 'Google DeepMind',
+          date: 'November 10, 2026',
+          url: 'https://deepmind.google/blog/introducing-alphaproof-code/',
+        },
+        {
+          role: 'Official Google DeepMind Program Page',
+          label: 'The Fairwind Program: Gemini Cyber Models for Defenders',
+          author: 'Google DeepMind',
+          date: 'December 2026',
+          url: 'https://deepmind.google/fairwind-program/',
+        },
+      ],
+    },
+  },
   'pulse-antigravity-cli-v1-6-4-apps': {
     id: 'pulse-antigravity-cli-v1-6-4-apps',
     slug: 'antigravity-cli-1-6-4-app-v2-43-1-governance-security',

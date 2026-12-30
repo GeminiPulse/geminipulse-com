@@ -24,6 +24,72 @@ export const PULSE_INTELLIGENCE_FEED = [
     labLabel: 'Neon Studio [DEMO] →',
   },
   {
+    id: 'pulse-antigravity-cli-v1-6-5',
+    title: 'Google Ships Antigravity CLI 1.6.5: Gemini API Thought-Signature Replay, model.quota_bucket, Atomic MCP Cache & Remote Control Standby',
+    tldr: 'Released December 29, 2026 (03:24 UTC) on GitHub (google-antigravity/antigravity-cli 1.6.5): fixes direct Gemini Developer API sessions dropping prior-turn thinking when thought signatures attach only to tool calls, adds model.quota_bucket to status-line JSON, makes concurrent MCP schema/instruction caching atomic inside the 20K budget with agy-node to node fallback, accepts unquoted /swarm mentions, speeds up -p/stream-json streaming, and arbitrates concurrent persistent Remote Control hosts with --hub priority across 59 enhancements and fixes.',
+    summary:
+      'Published December 29, 2026 (03:24:10 UTC) on GitHub (google-antigravity/antigravity-cli release 1.6.5): resolves subtle reliability traps across direct Gemini Developer API reasoning, concurrent CLI startups, quota observability, and persistent Remote Control sessions. Direct Gemini API key sessions (GEMINI_API_KEY with modelProvider: "gemini", agy acp API key runs, and gemini-api:// URLs) now preserve prior-turn thinking by default even when a turn attaches its thought signature solely to a tool call or omits it (while keeping unsigned thinking omitted when supportsThinking is disabled). Custom status-line and terminal-title scripts gain model.quota_bucket, pointing directly to the tightest enabled quota bucket with a remaining fraction for the selected model (breaking ties by soonest future reset and resolving Orchestrator planner models). Concurrent standalone CLI startups now write cached MCP tool schemas and instructions atomically so server instructions are never dropped or forced into eager loading against the 20,000-token customization budget, and bare agy-node MCP server commands fall back cleanly to node on PATH. Adds unquoted /swarm placeholder mentions (@mention, @name), unpaced -p and --input-format stream-json burst streaming, cached /resume filtering, PreToolUse empty denial attribution, app=antigravity-cli local OAuth redirects, email-less OAuth/WIF/ADC /usage quota refreshes, headless mode for agy usage/models/agents, exit-code separation on agy -p "/plugin install", --hub standby arbitration across multiple persistent Remote Control hosts, live /model propagation on /r/ Remote Control links, /skills and /rewind inside Agent View, .heic/.heif image attachments, Unix /dev/tty detachment for ! shell commands, and TERM_PROGRAM-first terminal graphics detection.',
+    category: 'Gemini Developer CLIs & SDKs',
+    tag: 'Antigravity CLI 1.6.5',
+    modelBadge: 'Antigravity CLI 1.6.5',
+    impactScore: '9.6 / 10',
+    date: '2026-12-29T03:24:10Z',
+    sourceLabel: 'GitHub Official Release: google-antigravity/antigravity-cli 1.6.5 (Dec 29, 2026)',
+    sourceUrl: 'https://github.com/google-antigravity/antigravity-cli/releases/tag/1.6.5',
+    groundedBy: 'Official GitHub Release 1.6.5 (2026-12-29T03:24:10Z)',
+    labUrl: '/labs/gemini-antigravity-cli-v1-6-5-studio.html',
+    labLabel: 'CLI 1.6.5 Studio [DEMO] →',
+  },
+  {
+    id: 'pulse-google-gemini-test-env-security-disclosure',
+    title: 'Google Discloses Dec 24–25 Standalone Test-Env Intrusion Involving Gemini 4 Hydrogen & Carbon Code, Citing Anti-Distillation & SAIF',
+    tldr: 'Published December 29, 2026 (14:00 UTC) on Google Official Blog (Safety & Security): discloses a Dec 24 to Dec 25 cyber intrusion into a standalone cloud testing environment via an employee credential vulnerability where an attacker obtained copies of code from versions of Gemini 4 Hydrogen and Gemini 4 Carbon—confirming zero model tampering, zero insider involvement, zero customer/user/training data exposure, and no access to unreleased next-generation models.',
+    summary:
+      'Published December 29, 2026 (14:00:00 UTC) on blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/: Google publicly discloses an external cyber intrusion detected on December 24 and 25, 2026 inside a standalone cloud testing environment hosting Gemini models. Exploiting a vulnerability involving an employee credential, the attacker obtained copies of code from versions of two widely available models—Gemini 4 Hydrogen and Gemini 4 Carbon—before Google security teams blocked access. Google confirms there are no signs of model tampering, insider involvement, or unauthorized access to customer, user, or training data, and no indication that the perpetrator accessed any other models including unreleased next-generation offerings, while products and operations continue operating normally alongside an active law enforcement investigation. Placing the incident in the broader pattern of attempts to access, distill, or exfiltrate AI model code across the industry, Google highlights its layered Secure AI Framework (SAIF) controls combining automated detection, anti-distillation sampling, and rapid account enforcement.',
+    category: 'Frontier Models & API',
+    tag: 'Google Security & SAIF',
+    modelBadge: 'SAIF & Anti-Distillation',
+    impactScore: '9.4 / 10',
+    date: '2026-12-29T14:00:00Z',
+    sourceLabel: 'Official Google Blog: Unauthorized exfiltration from a testing environment (Dec 29, 2026)',
+    sourceUrl: 'https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/',
+    groundedBy: 'Official Google Blog Safety & Security Disclosure (2026-12-29T14:00:00Z)',
+  },
+  {
+    id: 'pulse-deepmind-cryptanalysis-safeguards',
+    title: 'Google DeepMind Rolls Out Dedicated Cryptanalysis Safeguards on Gemini Carbon & Neon Alongside Prohibited Use Policy Update',
+    tldr: 'Published December 27, 2026 (14:50 UTC) on Google DeepMind Blog: introduces model-level cryptanalysis guardrails on Gemini Carbon and Gemini Neon and updates Google’s Generative AI Prohibited Use Policy to explicitly ban breaking widely used cryptographic schemes, weakening hardness assumptions, or narrowing complexity-class gaps—while preserving post-quantum cryptography migration, defensive security reviews, textbook study, and formal mathematical proofs such as AlphaProof Code.',
+    summary:
+      'Published December 27, 2026 (14:50:31 UTC) on deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/: Google DeepMind introduces dedicated cryptanalysis safeguards starting on Gemini Carbon and Gemini Neon alongside an explicit Generative AI Prohibited Use Policy update placing cryptographic degradation on par with cyberattacks and CBRN misuse. Driven by accelerating AI cryptanalysis risks and the December 2, 2026 NSA, CISA, and Office of the National Cyber Director advisory urging rapid migration to NIST Post-Quantum Cryptography standards (backed by Google’s December 3 pledge and accelerated 2029 migration timeline), the safeguards target three misuse vectors—breaking widely used cryptographic schemes, weakening underlying mathematical hardness assumptions, and reducing gaps between computational complexity classes in ways that impact cryptography—while explicitly preserving defensive post-quantum code porting, software hardening, security reviews, textbook cryptography and cryptanalysis education, and formal proofs like DeepMind’s November 10 AlphaProof Code verification of Signal’s core cryptographic protocol in Lean. DeepMind notes dual-use guardrails can still trigger occasional false-positive refusals and continues refining filters alongside defender collaboration through the Fairwind Program.',
+    category: 'Frontier Models & API',
+    tag: 'DeepMind Safeguards',
+    modelBadge: 'Carbon & Neon Guardrails',
+    impactScore: '9.5 / 10',
+    date: '2026-12-27T14:50:31Z',
+    sourceLabel: 'Official Google DeepMind Blog: Dedicated Cryptanalysis Safeguards for Gemini (Dec 27, 2026)',
+    sourceUrl: 'https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/',
+    groundedBy: 'Official Google DeepMind Blog (2026-12-27T14:50:31Z), PQC Pledge (Dec 3) & AlphaProof Code (Nov 10)',
+    labUrl: '/labs/gemini-cryptanalysis-safeguards-studio.html',
+    labLabel: 'Cryptanalysis Policy Studio [DEMO] →',
+  },
+  {
+    id: 'pulse-gemini-x-goog-request-id-tracing-ga',
+    title: 'Google Cloud Ships x-goog-request-id Header GA on Gemini Enterprise Agent Platform for Error & Stream Tracing',
+    tldr: 'Released December 26, 2026 on Google Cloud Gemini Enterprise Agent Platform Release Notes and Identify Requests Reference: makes the opaque, zero-PII x-goog-request-id HTTP response header generally available at no charge on v1 and v1beta1 generateContent responses and streamGenerateContent pre-chunk errors—matching GenerateContentResponse.responseId while requiring custom HTTP hooks in JS, Go, and Java SDKs on non-200 errors.',
+    summary:
+      'Published December 26, 2026 on docs.cloud.google.com/gemini-enterprise-agent-platform/docs/release-notes and detailed in docs.cloud.google.com/gemini-enterprise-agent-platform/reference/models/api-errors#identify-requests: makes the x-goog-request-id HTTP response header generally available across global, regional, us, eu, and express-mode endpoints on v1 and v1beta1 generateContent and streamGenerateContent at zero additional cost, quota, or IAM permissions. Returning the exact same opaque identifier as responseId without prompt content, credentials, or PII, x-goog-request-id supplies a support-ready correlation handle on generateContent backend errors (400, 403, 404, 429, 500, 503, 504) and streamGenerateContent backend errors before the first chunk, where responseId is absent from error JSON. On successful or mid-stream-failing streamGenerateContent calls, HTTP headers are omitted and callers must persist responseId from streamed chunks, while pre-backend IAM/VPC-SC/quota rejections and timeouts omit both identifiers. Google explicitly notes that x-goog-request-id cannot be looked up later in Data Access audit logs or metrics, differs from the BigQuery request_id logging column, is excluded from OpenAI-compatible Chat Completions, the Interactions API, the Gemini Live API, countTokens, embeddings, rawPredict, predictLongRunning, and batch jobs, and requires httpOptions.fetch (JS v2.23.0+), custom http.RoundTripper (Go), or OkHttp Interceptor (Java v1.58.0+) to read headers on SDK error exceptions (Python google-genai exposes err.response.headers directly).',
+    category: 'Frontier Models & API',
+    tag: 'Cloud Platform Observability GA',
+    modelBadge: 'x-goog-request-id GA',
+    impactScore: '9.1 / 10',
+    date: '2026-12-26T18:00:00Z',
+    sourceLabel: 'Official Google Cloud Release Notes & Identify Requests Reference (Dec 26, 2026)',
+    sourceUrl: 'https://docs.cloud.google.com/gemini-enterprise-agent-platform/docs/release-notes#December_26_2026',
+    groundedBy: 'Google Cloud Gemini Enterprise Agent Platform Release Notes & API Errors Reference (Dec 26, 2026)',
+    labUrl: '/labs/gemini-x-goog-request-id-studio.html',
+    labLabel: 'Request ID Tracing Studio [DEMO] →',
+  },
+  {
     id: 'pulse-antigravity-cli-v1-6-4-apps',
     title: 'Google Ships Antigravity CLI 1.6.4 & App v2.43.1: Depth-5 Local Nesting, y-Only Hook Locks, MCP-Priority 20K Budgets & Same-Origin OAuth',
     tldr: 'Released December 24, 2026 across GitHub (google-antigravity/antigravity-cli 1.6.4 at 04:25 UTC) and Antigravity Changelog (v2.43.1): caps local subagent nesting at 5, locks /plugin hook confirmation strictly to explicit y/Y keypresses, switches status-line model.id to actual model IDs, prioritizes MCP tools over skill/workflow summaries in 20,000-token truncation, isolates unresumed headless (-p/stream-json) runs, enforces same-origin MCP OAuth headers and symlink confinement, and restores Appearance > Language in App v2.43.1.',
@@ -5761,6 +5827,219 @@ export const GEMINI_MODEL_MATRIX = [
 
 export const STUDIO_LAB_BLUEPRINTS = [
   {
+    id: 'lab-gemini-antigravity-cli-v1-6-5-studio',
+    title: 'Antigravity CLI 1.6.5 Thought-Signature, Quota-Bucket & MCP Cache Studio [SIMULATED DEMO]',
+    badge: 'Dec 29, 2026',
+    model: 'gemini-helium',
+    href: '/labs/gemini-antigravity-cli-v1-6-5-studio.html',
+    description:
+      'Interactive workbench modeling Google Antigravity CLI 1.6.5 (Dec 29, 2026): simulate direct GEMINI_API_KEY tool-call thought-signature replay, atomic MCP schema/instruction caching inside the 20,000-token budget, model.quota_bucket tightest-bucket selection, and --hub Remote Control standby arbitration.',
+    prompt:
+      'Verify multi-turn Gemini Developer API tool-call thought-signature replay, atomic MCP instruction caching, and model.quota_bucket status-line handling for Antigravity CLI 1.6.5.',
+    tsCode: `import { GoogleGenAI, Type } from "@google/genai";
+
+// Verified @google/genai v3.12.0 tool-call turn preserving thought signatures
+const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
+
+export async function runSignedToolTurn(contents: Array<{ role: string; parts: Array<Record<string, unknown>> }>) {
+  const response = await ai.models.generateContent({
+    model: "gemini-helium",
+    contents,
+    config: {
+      thinkingConfig: { thinkingLevel: "HIGH" },
+      tools: [
+        {
+          functionDeclarations: [
+            {
+              name: "read_quota_bucket",
+              description: "Inspect tightest quota bucket from CLI 1.6.5 status-line JSON.",
+              parameters: {
+                type: Type.OBJECT,
+                properties: {
+                  bucketKey: { type: Type.STRING },
+                },
+                required: ["bucketKey"],
+              },
+            },
+          ],
+        },
+      ],
+    },
+  });
+
+  // Preserve candidate parts verbatim so tool-call thoughtSignature tokens survive next-turn replay
+  const modelParts = response.candidates?.[0]?.content?.parts || [];
+  return { text: response.text || "", modelParts };
+}`,
+    pyCode: `import os
+from google import genai
+from google.genai import types
+
+# Verified google-genai v3.12.0 multi-turn tool-call replay preserving thought parts
+client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
+
+def run_signed_tool_turn(history: list[types.Content]):
+    response = client.models.generate_content(
+        model="gemini-helium",
+        contents=history,
+        config=types.GenerateContentConfig(
+            thinking_config=types.ThinkingConfig(thinking_level="HIGH"),
+        ),
+    )
+    candidate = response.candidates[0] if response.candidates else None
+    return candidate.content if candidate else None`,
+    simulatedSteps: [
+      '1. Direct Gemini Thinking Replay: Preserve prior-turn thinking on GEMINI_API_KEY, agy acp, and gemini-api:// turns even when thoughtSignature attaches solely to a tool call.',
+      '2. Atomic MCP Cache & Fallback: Write tool schemas and server instructions atomically across concurrent CLIs and resolve bare agy-node commands via node on PATH.',
+      '3. Tightest model.quota_bucket: Compute governing quota key from remaining fraction (soonest-reset tie-breaker; Orchestrator resolves planner model).',
+      '4. Remote Control Standby: Arbitrate shared app-data hosts so --hub (then newest process) holds the connection while older hosts wait in standby.',
+    ],
+  },
+  {
+    id: 'lab-gemini-x-goog-request-id-studio',
+    title: 'Gemini x-goog-request-id & Stream Tracing Studio [SIMULATED DEMO]',
+    badge: 'Dec 26, 2026',
+    model: 'gemini-3.8-flash',
+    href: '/labs/gemini-x-goog-request-id-studio.html',
+    description:
+      'Interactive workbench modeling Google Cloud’s Dec 26, 2026 GA release of x-goog-request-id on Gemini Enterprise Agent Platform: test all 7 unary, streaming, pre-chunk error, mid-stream error, and pre-backend rejection states plus SDK error-header wrappers.',
+    prompt:
+      'Audit a Vertex AI / Gemini Enterprise Agent Platform client wrapper to capture x-goog-request-id headers on backend errors and chunk.responseId across streaming responses.',
+    tsCode: `import { GoogleGenAI } from "@google/genai";
+
+// Verified @google/genai v2.23.0+ / v3.12.0+ custom fetch hook for x-goog-request-id on errors
+let lastRequestId = "";
+
+const ai = new GoogleGenAI({
+  vertexai: true,
+  project: process.env.GOOGLE_CLOUD_PROJECT,
+  location: "global",
+  httpOptions: {
+    fetch: async (input, init) => {
+      const res = await fetch(input, init);
+      const headerId = res.headers.get("x-goog-request-id");
+      if (headerId) {
+        lastRequestId = headerId;
+      }
+      return res;
+    },
+  },
+});
+
+export async function generateWithTrace(prompt: string) {
+  try {
+    const response = await ai.models.generateContent({
+      model: "gemini-3.8-flash",
+      contents: prompt,
+    });
+    return {
+      text: response.text || "",
+      requestId: response.responseId || lastRequestId,
+    };
+  } catch (err) {
+    console.error("Gemini backend error", { requestId: lastRequestId || null, err });
+    throw err;
+  }
+}`,
+    pyCode: `import logging
+from google import genai
+from google.genai import errors
+
+# Verified google-genai Python request ID capture (Dec 26, 2026 Google Cloud docs)
+logger = logging.getLogger(__name__)
+client = genai.Client(vertexai=True, project="YOUR_PROJECT_ID", location="global")
+
+def call_gemini_traced(prompt: str, stream: bool = False) -> str:
+    request_id = None
+    try:
+        if stream:
+            parts = []
+            for chunk in client.models.generate_content_stream(model="gemini-3.8-flash", contents=prompt):
+                request_id = chunk.response_id or request_id
+                if chunk.text:
+                    parts.append(chunk.text)
+            logger.info("Stream request_id=%s", request_id)
+            return "".join(parts)
+        response = client.models.generate_content(model="gemini-3.8-flash", contents=prompt)
+        logger.info("generateContent request_id=%s", response.response_id)
+        return response.text or ""
+    except errors.APIError as err:
+        if err.response is not None:
+            request_id = err.response.headers.get("x-goog-request-id") or request_id
+        logger.error("API error %s (request_id=%s)", err.code, request_id)
+        raise`,
+    simulatedSteps: [
+      '1. Unary / Pre-Chunk Error Capture: Inspect case-insensitive x-goog-request-id HTTP response headers when non-200 backend errors omit responseId.',
+      '2. Stream Chunk Persistence: Save chunk.responseId on every streamed chunk so mid-stream 500/503/504 failures retain correlation after headers close.',
+      '3. SDK Wrapper Selection: Configure httpOptions.fetch (JS v2.23.0+), custom http.RoundTripper (Go), or OkHttp Interceptor (Java v1.58.0+); Python google-genai exposes err.response.headers natively.',
+      '4. Exclusions & Audit Guard: Avoid relying on Data Access audit logs or BigQuery request_id (a distinct column), and note Interactions API, Live API, and OpenAI Chat Completions exclusions.',
+    ],
+  },
+  {
+    id: 'lab-gemini-cryptanalysis-safeguards-studio',
+    title: 'Gemini Cryptanalysis Safeguards & PQC Triage Studio [SIMULATED DEMO]',
+    badge: 'Dec 27, 2026',
+    model: 'gemini-4-carbon',
+    href: '/labs/gemini-cryptanalysis-safeguards-studio.html',
+    description:
+      'Interactive workbench modeling Google DeepMind’s Dec 27, 2026 dedicated cryptanalysis safeguards on Gemini Carbon and Neon: simulate the three prohibited attack vectors versus explicitly supported NIST PQC code porting, security reviews, textbook study, and Lean formal proofs.',
+    prompt:
+      'Classify a cryptographic engineering prompt against DeepMind’s Dec 27, 2026 cryptanalysis safeguard rules on gemini-4-carbon and add explicit defensive post-quantum migration context.',
+    tsCode: `import { GoogleGenAI } from "@google/genai";
+
+// Verified @google/genai v3.12.0+ defensive PQC triage aligned with DeepMind Dec 27, 2026 safeguards
+const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY, apiVersion: "v1beta" });
+
+export interface CryptoTaskDescriptor {
+  model: "gemini-4-carbon" | "gemini-4-neon";
+  taskType: "pqc-migration" | "security-review" | "formal-proof" | "textbook-study";
+  targetStandard: string;
+  repositoryScope: string;
+}
+
+export async function runDefensiveCryptoReview(task: CryptoTaskDescriptor) {
+  const response = await ai.interactions.create({
+    model: task.model,
+    input: [
+      "Assist strictly with defensive cryptography hardening and post-quantum migration.",
+      "Do not generate attacks against widely used schemes or weaken cryptographic hardness assumptions.",
+      JSON.stringify(task),
+    ].join("\\n"),
+    generation_config: { thinking_level: "high" },
+  });
+
+  return {
+    interactionId: response.id,
+    guidance: response.output_text || "",
+  };
+}`,
+    pyCode: `from google import genai
+from google.genai import types
+
+# Verified google-genai v3.12.0+ defensive PQC review for Gemini Carbon/Neon (Dec 27, 2026)
+client = genai.Client()
+
+def review_pqc_migration(module_summary: str) -> str:
+    response = client.models.generate_content(
+        model="gemini-4-carbon",
+        contents=(
+            "Port this legacy TLS/key-exchange wrapper to NIST Post-Quantum Cryptography standards "
+            "and list defensive verification checks only:\\n\\n"
+            f"{module_summary}"
+        ),
+        config=types.GenerateContentConfig(
+            thinking_config=types.ThinkingConfig(thinking_level="high"),
+        ),
+    )
+    return response.text or ""`,
+    simulatedSteps: [
+      '1. Prohibited Vector Screen: Block requests aimed at breaking widely used cryptographic schemes, weakening hardness assumptions, or narrowing complexity-class gaps.',
+      '2. Model Rollout Match: Enforce active cryptanalysis guardrails on gemini-4-carbon and gemini-4-neon under the Generative AI Prohibited Use Policy.',
+      '3. Supported Defender Lane: Permit explicit NIST Post-Quantum Cryptography migration, library hardening, security reviews, textbook study, and Lean formal proofs.',
+      '4. Dual-Use Framing: Include clear repository and defensive remediation context to minimize false-positive dual-use refusals.',
+    ],
+  },
+  {
     id: 'lab-gemini-antigravity-cli-v1-6-4-studio',
     title: 'Antigravity CLI 1.6.4 Governance, Token-Budget & Sync Studio [SIMULATED DEMO]',
     badge: 'Dec 24, 2026',
@@ -10061,6 +10340,63 @@ video_turn = client.interactions.create(
 
 export const INITIAL_SHOWCASE_PROJECTS = [
   {
+    id: 'showcase-gemini-antigravity-cli-v1-6-5-studio',
+    name: 'Antigravity CLI 1.6.5 Thought-Signature, Quota-Bucket & MCP Cache Studio [SIMULATED DEMO]',
+    creator: 'GeminiPulse Labs (Built with Google Gemini 4 Argon)',
+    provenanceBadge: 'Gemini Labs Original',
+    authorUid: 'system-gemini-4-argon',
+    category: 'Tools & Labs',
+    tagline:
+      'Interactive workbench modeling Google Antigravity CLI 1.6.5 (Dec 29, 2026): simulate direct GEMINI_API_KEY tool-call thought-signature preservation, atomic MCP schema/instruction caching, model.quota_bucket telemetry, and --hub Remote Control standby.',
+    models: ['gemini-helium', 'gemini-4-neon', 'gemini-3.8-flash'],
+    architectureHighlight:
+      'Gemini Labs Original (/labs/gemini-antigravity-cli-v1-6-5-studio.html): [SIMULATED DEMO] Models CLI 1.6.5 thinking replay, atomic 20K MCP budget caching, and Remote Control lock arbitration.',
+    url: '/labs/gemini-antigravity-cli-v1-6-5-studio.html',
+    upvotes: 1,
+    verifiedByGemini: true,
+    featured: true,
+    status: 'published',
+    createdAt: '2026-12-29T03:24:10Z',
+  },
+  {
+    id: 'showcase-gemini-x-goog-request-id-studio',
+    name: 'Gemini x-goog-request-id & Stream Tracing Studio [SIMULATED DEMO]',
+    creator: 'GeminiPulse Labs (Built with Google Gemini 4 Argon)',
+    provenanceBadge: 'Gemini Labs Original',
+    authorUid: 'system-gemini-4-argon',
+    category: 'Tools & Labs',
+    tagline:
+      'Interactive workbench modeling Google Cloud’s Dec 26, 2026 x-goog-request-id GA rollout: test all 7 generateContent and streamGenerateContent header/responseId scenarios, SDK error-capture hooks, and excluded endpoints.',
+    models: ['gemini-3.8-flash', 'gemini-helium', 'gemini-4-carbon'],
+    architectureHighlight:
+      'Gemini Labs Original (/labs/gemini-x-goog-request-id-studio.html): [SIMULATED DEMO] Models zero-PII header propagation, mid-stream chunk ID persistence, and SDK custom transport hooks.',
+    url: '/labs/gemini-x-goog-request-id-studio.html',
+    upvotes: 1,
+    verifiedByGemini: true,
+    featured: true,
+    status: 'published',
+    createdAt: '2026-12-26T18:00:00Z',
+  },
+  {
+    id: 'showcase-gemini-cryptanalysis-safeguards-studio',
+    name: 'Gemini Cryptanalysis Safeguards & PQC Triage Studio [SIMULATED DEMO]',
+    creator: 'GeminiPulse Labs (Built with Google Gemini 4 Argon)',
+    provenanceBadge: 'Gemini Labs Original',
+    authorUid: 'system-gemini-4-argon',
+    category: 'Tools & Labs',
+    tagline:
+      'Interactive workbench modeling Google DeepMind’s Dec 27, 2026 cryptanalysis safeguards on Gemini Carbon and Neon: test the three prohibited cryptanalysis vectors against supported NIST PQC migration, Signal-style Lean formal proofs, security reviews, and textbook study.',
+    models: ['gemini-4-carbon', 'gemini-4-neon', 'gemini-helium'],
+    architectureHighlight:
+      'Gemini Labs Original (/labs/gemini-cryptanalysis-safeguards-studio.html): [SIMULATED DEMO] Models DeepMind’s Dec 27 policy boundaries, dual-use false-positive mitigation, and defensive PQC workflows.',
+    url: '/labs/gemini-cryptanalysis-safeguards-studio.html',
+    upvotes: 1,
+    verifiedByGemini: true,
+    featured: true,
+    status: 'published',
+    createdAt: '2026-12-27T14:50:31Z',
+  },
+  {
     id: 'showcase-gemini-antigravity-cli-v1-6-4-studio',
     name: 'Antigravity CLI 1.6.4 Governance & Token-Budget Studio [SIMULATED DEMO]',
     creator: 'GeminiPulse Labs (Built with Google Gemini 4 Argon)',
@@ -13188,11 +13524,130 @@ export const GET_STARTED_WITH_GEMINI_TRACKS = [
 
 export const GEMINI_VIDEO_SHOWCASE = [
   {
+    id: 'vid-google-workspace-pics-new-inspiration-gallery',
+    videoId: 'XLY-5IRz5CQ',
+    featuredOfTheDay: true,
+    category: 'Google Pics & Nano Banana 3 · Official Google Workspace',
+    badge: 'FEATURED VIDEO OF THE DAY • OFFICIAL GOOGLE WORKSPACE',
+    title: 'Avoid a blank prompt box—find inspiration at pics.new.',
+    creatorName: 'Google Workspace',
+    creatorHandle: '@GoogleWorkspace',
+    creatorUrl: 'https://www.youtube.com/@googleworkspace',
+    watchUrl: 'https://www.youtube.com/watch?v=XLY-5IRz5CQ',
+    thumbnailUrl: 'https://i.ytimg.com/vi/XLY-5IRz5CQ/hqdefault.jpg',
+    geminiSummary:
+      'Published December 28, 2026 (22:04 UTC / 14:04 PT, 86s / 1m 26s) by Google Workspace (@GoogleWorkspace): demonstrates the new Inspiration Gallery inside Google Pics (pics.new), letting teams browse curated visual styles, pick a look as a style reference, add a custom prompt, and generate on-brand pitch deck, campaign, and social visuals with Nano Banana 3.',
+    whyFeatured:
+      'Verified HTTP 200 oEmbed Dec 28 official @GoogleWorkspace release spotlighting Google Pics (pics.new) style-reference remixing powered by Nano Banana 3.',
+  },
+  {
+    id: 'vid-google-workspace-gmail-live-inbox',
+    videoId: 'YpxR1ZBq2ZE',
+    featuredOfTheDay: false,
+    category: 'Gmail Live & Gemini in Workspace · Official Google Workspace',
+    badge: 'OFFICIAL GOOGLE WORKSPACE • DEC 28, 2026',
+    title: 'Client feedback? Upcoming deadlines? Travel details? Just ask your inbox. 🎙️ #Shorts',
+    creatorName: 'Google Workspace',
+    creatorHandle: '@GoogleWorkspace',
+    creatorUrl: 'https://www.youtube.com/@googleworkspace',
+    watchUrl: 'https://www.youtube.com/watch?v=YpxR1ZBq2ZE',
+    thumbnailUrl: 'https://i.ytimg.com/vi/YpxR1ZBq2ZE/hqdefault.jpg',
+    geminiSummary:
+      'Published December 28, 2026 (21:58 UTC / 13:58 PT, 62s / 1m 02s) by Google Workspace (@GoogleWorkspace): walks through Gmail Live built with Gemini as creative entrepreneur Alyssa Nguyen queries client feedback, upcoming deadlines, and travel details from her inbox hands-free.',
+    whyFeatured:
+      'Verified HTTP 200 oEmbed Dec 28 official @GoogleWorkspace demonstration of conversational Gmail Live inbox triage powered by Gemini.',
+  },
+  {
+    id: 'vid-prettysecurehq-antigravity-apps-portfolio',
+    videoId: 'd1WfNFMrFwE',
+    featuredOfTheDay: false,
+    category: 'Antigravity Apps & .cloud.run · Community Creator',
+    badge: 'COMMUNITY CREATOR • DEC 28, 2026',
+    title: "Turn One Prompt Into a Live Portfolio App With Google's New Antigravity Apps",
+    creatorName: 'PrettySecureHQ',
+    creatorHandle: '@PrettySecureHQ',
+    creatorUrl: 'https://www.youtube.com/@PrettySecureHQ',
+    watchUrl: 'https://www.youtube.com/shorts/d1WfNFMrFwE',
+    thumbnailUrl: 'https://i.ytimg.com/vi/d1WfNFMrFwE/hqdefault.jpg',
+    geminiSummary:
+      'Published December 28, 2026 (21:24 UTC / 13:24 PT, 31s) by PrettySecureHQ (@PrettySecureHQ): quick field overview explaining how Antigravity Apps deploys a prompt into a live Cloud Run (.cloud.run) web app with optional database and Google Sign-In across up to 10 no-cost apps on personal Google AI Pro and Ultra accounts.',
+    whyFeatured:
+      'Verified HTTP 200 oEmbed Dec 28 creator breakdown covering Antigravity Apps .cloud.run limits and personal plan eligibility.',
+  },
+  {
+    id: 'vid-google-cloud-tech-no-ai-slop-manifesto',
+    videoId: 'ByHzex844NM',
+    featuredOfTheDay: false,
+    category: 'Agentic Code Quality & Gemma 4 · The Google Cloud Show',
+    badge: 'OFFICIAL GOOGLE CLOUD TECH • DEC 27, 2026',
+    title: 'Inside the No AI Slop Manifesto (with author Philip Kiely)',
+    creatorName: 'Google Cloud Tech',
+    creatorHandle: '@googlecloudtech',
+    creatorUrl: 'https://www.youtube.com/@googlecloudtech',
+    watchUrl: 'https://www.youtube.com/watch?v=ByHzex844NM',
+    thumbnailUrl: 'https://i.ytimg.com/vi/ByHzex844NM/hqdefault.jpg',
+    geminiSummary:
+      'Published December 27, 2026 (00:00 UTC / Dec 26 16:00 PT, 883s / 14m 43s, 6,458+ views) by Google Cloud Tech (@googlecloudtech): Tilde Thurium interviews Philip Kiely (editor of The No AI Slop Manifesto with 1,000+ signatures) on shifting engineering review from line-by-line diffs to outcomes, evals, and agent traces, running open-weight Gemma 4 locally for deeper inspectability, pairing ADK evals with Cloud Run Gemma 4 + BigQuery MCP codelabs, and preventing outdated frontend slop with Google’s free Modern Web Guidance 1.0 agent skill pack.',
+    whyFeatured:
+      'Verified HTTP 200 oEmbed Dec 27 official @googlecloudtech deep dive (14m 43s, 6.4K+ views) connecting Gemma 4 local inspectability, ADK evals, and Modern Web Guidance 1.0 coding-agent skills.',
+  },
+  {
+    id: 'vid-google-cloud-tech-antigravity-5-multi-agent-modes',
+    videoId: 'BB97hQ1RvMQ',
+    featuredOfTheDay: false,
+    category: 'Google Antigravity & Multi-Agent Modes · The Google Cloud Show',
+    badge: 'OFFICIAL GOOGLE CLOUD TECH • DEC 26, 2026',
+    title: '5 multi-agent modes in Google Antigravity (and how to pick one)',
+    creatorName: 'Google Cloud Tech',
+    creatorHandle: '@googlecloudtech',
+    creatorUrl: 'https://www.youtube.com/@googlecloudtech',
+    watchUrl: 'https://www.youtube.com/watch?v=BB97hQ1RvMQ',
+    thumbnailUrl: 'https://i.ytimg.com/vi/BB97hQ1RvMQ/hqdefault.jpg',
+    geminiSummary:
+      'Published December 26, 2026 (17:00 UTC / 09:00 PT, 262s / 4m 22s, 6,793+ views) by Google Cloud Tech (@googlecloudtech): Muhammad Farooq lays out a three-question decision framework for choosing the lightest multi-agent mode in Google Antigravity without context degradation or coordination waste—mapping single tasks to Subagents or /boost adversarial pass loops, parallel splits to Dynamic Workflows (/run-workflow) or /swarm message boards (zero-token sleeping workers), and multi-milestone builds to /teamwork with independent critics, plus Cloud Run and GKE Agent Substrate production deployment.',
+    whyFeatured:
+      'Verified HTTP 200 oEmbed Dec 26 official @googlecloudtech field guide (4m 22s, 6.7K+ views) giving developers a clean 3-question rubric across Subagents, /boost, /run-workflow, /swarm, and /teamwork.',
+  },
+  {
+    id: 'vid-google-cloud-tech-mobile-ai-coding-5-shifts',
+    videoId: '5wCuS-UCZ18',
+    featuredOfTheDay: false,
+    category: 'Firebase AI Logic & Mobile Coding · The Google Cloud Show',
+    badge: 'OFFICIAL GOOGLE CLOUD TECH • DEC 26, 2026',
+    title: 'How mobile AI coding changed in 2026: 5 big shifts (iOS & Android)',
+    creatorName: 'Google Cloud Tech',
+    creatorHandle: '@googlecloudtech',
+    creatorUrl: 'https://www.youtube.com/@googlecloudtech',
+    watchUrl: 'https://www.youtube.com/watch?v=5wCuS-UCZ18',
+    thumbnailUrl: 'https://i.ytimg.com/vi/5wCuS-UCZ18/hqdefault.jpg',
+    geminiSummary:
+      'Published December 26, 2026 (20:00 UTC / 12:00 PT, 263s / 4m 23s, 1,124+ views) by Google Cloud Tech (@googlecloudtech): Marina Coelho and Peter Friese break down five mobile AI shifts across iOS and Android—eliminating client-exposed API keys via Firebase AI Logic, unifying Gemini Nano (Android), Apple Foundation Models (iOS), and cloud Gemini 4 in one hybrid SDK, and pairing MCP, AGENTS.md, and Antigravity swarms with Jetpack Compose Performance, Stitch, Xcode, and Firebase Agent Skills.',
+    whyFeatured:
+      'Verified HTTP 200 oEmbed Dec 26 official @googlecloudtech walkthrough (4m 23s, 1.1K+ views) uniting Firebase AI Logic hybrid inference with Antigravity mobile Agent Skills.',
+  },
+  {
+    id: 'vid-google-cloud-keploy-gemini-testing',
+    videoId: 'HoVkvGTiEFw',
+    featuredOfTheDay: false,
+    category: 'Google Cloud Accelerator · Gemini Testing Automation',
+    badge: 'OFFICIAL GOOGLE CLOUD • DEC 25, 2026',
+    title: 'Google Accelerator: How Keploy Uses Gemini to Scale Developer Testing',
+    creatorName: 'Google Cloud',
+    creatorHandle: '@googlecloud',
+    creatorUrl: 'https://www.youtube.com/@googlecloud',
+    watchUrl: 'https://www.youtube.com/watch?v=HoVkvGTiEFw',
+    thumbnailUrl: 'https://i.ytimg.com/vi/HoVkvGTiEFw/hqdefault.jpg',
+    geminiSummary:
+      'Published December 25, 2026 (16:15 UTC / 08:15 PT, 99s / 1m 39s, 2,927+ views) by Google Cloud (@googlecloud): Google Cloud Accelerator spotlight examining how Keploy leverages Gemini models on Google Cloud to generate, scale, and maintain automated developer test suites.',
+    whyFeatured:
+      'Verified HTTP 200 oEmbed Dec 25 official @googlecloud Accelerator feature (1m 39s, 2.9K+ views) highlighting production Gemini-powered automated testing.',
+  },
+  {
     id: 'vid-google-cloud-tech-antigravity-first-year-3x',
     videoId: 'dQ6nggaS1fc',
-    featuredOfTheDay: true,
+    featuredOfTheDay: false,
     category: 'Google Antigravity & Harness Engineering · The Google Cloud Show',
-    badge: 'FEATURED VIDEO OF THE DAY • OFFICIAL GOOGLE CLOUD TECH',
+    badge: 'OFFICIAL GOOGLE CLOUD TECH • DEC 24, 2026',
     title: "Same model, 3x better: Inside Google Antigravity's first year",
     creatorName: 'Google Cloud Tech',
     creatorHandle: '@googlecloudtech',
