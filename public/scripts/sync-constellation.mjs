@@ -1390,16 +1390,88 @@ function buildStandaloneSearchResources(stars, feed, blueprints) {
   // 4. Evergreen Flagship Sanctuaries & Hubs
   const evergreen = [
     {
+      id: 'hub-guides-pdf-library',
+      scope: 'lab',
+      twin: 'castor',
+      badgeKind: '✦ LIVING GUIDES & PDF LIBRARY',
+      badgeSub: '6 GUIDES · 6 PRINTABLE PDFS',
+      title: 'GeminiPulse Living Guides & Printable PDF Library (Dec 2026)',
+      desc: 'Browse all 6 plain-English evergreen guides and free printable PDFs covering Gemini models, API pricing, Claude/GPT comparisons, Antigravity, 2027 migrations, and Workspace.',
+      keywords: 'guides library pdf downloads printable beginner cheat sheet models pricing migration antigravity workspace comparison',
+      url: '/guides/index.html',
+      primaryActionLabel: 'Open Guides Library ↗',
+    },
+    {
       id: 'hub-living-gemini-model-guide',
       scope: 'lab',
       twin: 'castor',
-      badgeKind: '✦ LIVING GUIDE & PRINTABLE PDF',
+      badgeKind: '✦ LIVING GUIDE & 3-PAGE PDF',
       badgeSub: 'DEC 24, 2026 · GEMINI 4 NEON (XHIGH)',
       title: 'Which Gemini Model Should I Pick? Living Beginner Visual Guide & 3-Page PDF',
       desc: 'Compare Gemini Helium, Neon, Carbon, Orchestrator, Decision 2, Nano Banana 3, Lyria 4, and Live Duplex 1 on our 6-Pillar Standard, explore the Intelligence Deflation Curve, and download the printable PDF.',
       keywords: 'which gemini model guide pdf beginner comparison pricing helium neon carbon hydrogen argon orchestrator decision 2 nano banana 3 lyria 4 rubric standard cost',
       url: '/guides/gemini-model-usage-guide.html',
       primaryActionLabel: 'Open Model Guide & PDF ↗',
+    },
+    {
+      id: 'hub-living-gemini-pricing-guide',
+      scope: 'lab',
+      twin: 'pollux',
+      badgeKind: '✦ LIVING PRICING GUIDE & PDF',
+      badgeSub: 'DEC 25, 2026 · 2-PAGE CFO CHEAT SHEET',
+      title: 'Gemini API Pricing & Cost-Per-Task Guide (Dec 2026 / Jan 2027)',
+      desc: 'Complete Gemini token rate card, Batch 50% discounts, Jan 12 prompt caching math, Dec 31 Flash cutoff, and worked $25, $250, and $2,500 monthly budgets.',
+      keywords: 'gemini pricing cost per million tokens batch caching jan 12 budget calculator helium neon carbon flash lite decision 2 pdf',
+      url: '/guides/gemini-pricing-and-cost-guide.html',
+      primaryActionLabel: 'Open Pricing Guide & PDF ↗',
+    },
+    {
+      id: 'hub-living-gemini-vs-claude-gpt',
+      scope: 'lab',
+      twin: 'castor',
+      badgeKind: '✦ HEAD-TO-HEAD GUIDE & PDF',
+      badgeSub: 'DEC 25, 2026 · 2-PAGE MATRIX PDF',
+      title: 'Gemini 4 vs. Claude 5.5/5.6 vs. GPT-6: Honest Head-to-Head Comparison',
+      desc: 'Unbiased benchmark and cost-per-task comparison across Gemini Helium/Neon/Carbon, Claude Opus/Sonnet 5.5-5.6, and GPT-6.2 Sol / GPT-6.3 Astra.',
+      keywords: 'gemini vs claude vs gpt comparison benchmark opus 5.5 5.6 sonnet gpt 6 astra sol neon helium carbon pdf',
+      url: '/guides/gemini-vs-claude-vs-gpt-comparison.html',
+      primaryActionLabel: 'Open Comparison & PDF ↗',
+    },
+    {
+      id: 'hub-living-antigravity-guide',
+      scope: 'lab',
+      twin: 'pollux',
+      badgeKind: '✦ ANTIGRAVITY PLAYBOOK & PDF',
+      badgeSub: 'DEC 25, 2026 · 2-PAGE CHEAT SHEET',
+      title: 'Google Antigravity Complete Beginner-to-Pro Playbook (Desktop, CLI & Mobile)',
+      desc: 'Master Antigravity v2.43.1, CLI 1.6.4, Mobile Remote Control, Orchestrator, /swarm, /goal, /boost, /grill-me, and 10 free .cloud.run apps.',
+      keywords: 'google antigravity guide tutorial slash commands swarm orchestrator goal boost grill me mobile cli remote agents cloud run pdf',
+      url: '/guides/google-antigravity-complete-guide.html',
+      primaryActionLabel: 'Open Playbook & PDF ↗',
+    },
+    {
+      id: 'hub-living-migration-2027',
+      scope: 'lab',
+      twin: 'pollux',
+      badgeKind: '✦ 2027 MIGRATION PLAYBOOK & PDF',
+      badgeSub: 'DEC 25, 2026 · 2-PAGE CHECKLIST',
+      title: 'Gemini 2027 Migration Playbook: Moving Off 2.5, Argon, Hydrogen & 3.8 Flash',
+      desc: 'Runnable @google/genai v3.12+ migration diffs and deadline checklist for Dec 1, Dec 15, Dec 18, Dec 31, and Jan 12 prompt caching changes.',
+      keywords: 'gemini migration 2027 deprecations argon hydrogen 2.5 flash thinking_level thought_signature cache_control pdf checklist',
+      url: '/guides/gemini-migration-playbook-2027.html',
+      primaryActionLabel: 'Open Migration Guide & PDF ↗',
+    },
+    {
+      id: 'hub-living-workspace-guide',
+      scope: 'lab',
+      twin: 'castor',
+      badgeKind: '✦ WORKSPACE PLAYBOOK & PDF',
+      badgeSub: 'DEC 25, 2026 · 2-PAGE TEAM SHEET',
+      title: 'Gemini for Business & Google Workspace Everyday Playbook',
+      desc: 'Zero-code workflows and copy-paste prompts for Gmail, Docs, Sheets, Slides, NotebookLM, and Apps Script powered by Gemini Helium.',
+      keywords: 'gemini google workspace business gmail docs sheets slides notebooklm prompts roi no code beginners pdf',
+      url: '/guides/gemini-workspace-business-guide.html',
+      primaryActionLabel: 'Open Workspace Guide & PDF ↗',
     },
     {
       id: 'hub-flagship-essays-index',
@@ -2483,7 +2555,7 @@ ${JSON.stringify(schemaGraph, null, 2)}
       </a>
       <nav class="stb-links" aria-label="Essay Navigation">
         <a href="/?star=${e.starKey}" class="stb-pill stb-pill--primary">← Explore 3D Constellation</a>
-        <a href="/guides/gemini-model-usage-guide.html" class="stb-pill">Model Guide + PDF</a>
+        <a href="/guides/index.html" class="stb-pill">Guides + PDFs</a>
         <a href="/articles/index.html" class="stb-pill">All 8 Essays</a>
         <a href="/workbench.html" class="stb-pill">Workbench</a>
       </nav>
@@ -2751,7 +2823,7 @@ ${innerHtml}
   <header class="top">
     <a href="/" class="brand">♊ GEMINIPULSE</a>
     <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
-      <a href="/guides/gemini-model-usage-guide.html" class="back" style="border-color:rgba(56,189,248,0.5);color:#7DD3FC;">Model Guide + PDF</a>
+      <a href="/guides/index.html" class="back" style="border-color:rgba(56,189,248,0.5);color:#7DD3FC;">Guides + PDFs</a>
       <a href="/" class="back">← Return to 3D Constellation</a>
     </div>
   </header>
@@ -2785,10 +2857,22 @@ function syncSitemapAndAtomFeed(stars, latestDispatchIsoDate = stars[0].dates.is
       /(<loc>https:\/\/geminipulse\.com\/prototypes\/look-j-3d-celestial-navigator\.html<\/loc>\s*<lastmod>)[^<]+(<\/lastmod>)/,
       `$1${latestDispatchIsoDate}$2`
     );
-    // Remove any previously auto-injected /articles/, /guides/gemini-model-usage-guide.html, or /changelog.html entries so we stay 100% idempotent
-    sm = sm.replace(/\s*<url>\s*<loc>https:\/\/geminipulse\.com\/(?:articles\/[^<]+|guides\/gemini-model-usage-guide\.html|changelog\.html)<\/loc>[\s\S]*?<\/url>/g, '');
+    // Remove any previously auto-injected /articles/, /guides/*, or /changelog.html entries so we stay 100% idempotent
+    sm = sm.replace(/\s*<url>\s*<loc>https:\/\/geminipulse\.com\/(?:articles\/[^<]+|guides\/[^<]+|changelog\.html)<\/loc>[\s\S]*?<\/url>/g, '');
+    const guideRoutes = [
+      { route: '/guides/index.html', lastmod: '2026-12-25', priority: '0.99' },
+      { route: '/guides/gemini-model-usage-guide.html', lastmod: '2026-12-24', priority: '0.99' },
+      { route: '/guides/gemini-pricing-and-cost-guide.html', lastmod: '2026-12-25', priority: '0.98' },
+      { route: '/guides/gemini-vs-claude-vs-gpt-comparison.html', lastmod: '2026-12-25', priority: '0.98' },
+      { route: '/guides/google-antigravity-complete-guide.html', lastmod: '2026-12-25', priority: '0.98' },
+      { route: '/guides/gemini-migration-playbook-2027.html', lastmod: '2026-12-25', priority: '0.98' },
+      { route: '/guides/gemini-workspace-business-guide.html', lastmod: '2026-12-25', priority: '0.98' },
+    ].filter((g) => existsSync(resolve(staticPublicDir, g.route.slice(1))));
     const articleUrlsXml = [
-      `  <url>\n    <loc>https://geminipulse.com/guides/gemini-model-usage-guide.html</loc>\n    <lastmod>${latestDispatchIsoDate}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.99</priority>\n  </url>`,
+      ...guideRoutes.map(
+        (g) =>
+          `  <url>\n    <loc>https://geminipulse.com${g.route}</loc>\n    <lastmod>${g.lastmod}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>${g.priority}</priority>\n  </url>`
+      ),
       `  <url>\n    <loc>https://geminipulse.com/articles/index.html</loc>\n    <lastmod>${latestDispatchIsoDate}</lastmod>\n    <changefreq>daily</changefreq>\n    <priority>0.99</priority>\n  </url>`,
       `  <url>\n    <loc>https://geminipulse.com/changelog.html</loc>\n    <lastmod>${latestDispatchIsoDate}</lastmod>\n    <changefreq>daily</changefreq>\n    <priority>0.88</priority>\n  </url>`,
       ...stars.map(

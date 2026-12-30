@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>GeminiPulse 2027 Gemini API Migration Checklist (December 25, 2026)</title>
+<style>
+  @page {
+    size: letter portrait;
+    margin: 0;
+  }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  :root {
+    --paper: #FAF9F5;
+    --surface: #FFFFFF;
+    --ink: #0F172A;
+    --ink-soft: #334155;
+    --muted: #64748B;
+    --border: #E2E8F0;
+    --castor: #0284C7;
+    --castor-tint: #E0F2FE;
+    --neon: #7C3AED;
+    --neon-tint: #EDE9FE;
+    --pollux: #D97706;
+    --pollux-tint: #FEF3C7;
+    --teal: #0F766E;
+    --teal-tint: #CCFBF1;
+    --rose: #BE123C;
+    --rose-tint: #FFE4E6;
+    --serif: Georgia, serif;
+    --sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --mono: Menlo, Consolas, "Courier New", monospace;
+  }
+  body {
+    font-family: var(--sans);
+    background: #FFFFFF;
+    color: var(--ink);
+    line-height: 1.36;
+    font-size: 9pt;
+  }
+  svg {
+    font-family: var(--sans);
+  }
+  .page {
+    width: 8.5in;
+    height: 11in;
+    padding: 0.40in 0.46in 0.36in 0.46in;
+    background: var(--paper);
+    position: relative;
+    overflow: hidden;
+    page-break-after: always;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .page:last-child {
+    page-break-after: auto;
+  }
+
+  /* Masthead */
+  .brand-strip {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 8px;
+    margin-bottom: 9px;
+    border-bottom: 1.5px solid #CBD5E1;
+  }
+  .brand-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .brand-word {
+    font-family: var(--serif);
+    font-size: 12pt;
+    font-weight: 700;
+    letter-spacing: 0.13em;
+    color: var(--ink);
+  }
+  .brand-domain {
+    font-family: var(--mono);
+    font-size: 6.7pt;
+    font-weight: 700;
+    color: var(--castor);
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+  .provenance-chip {
+    font-family: var(--mono);
+    font-size: 6.1pt;
+    font-weight: 700;
+    color: #5B21B6;
+    background: var(--neon-tint);
+    border: 1px solid #C4B5FD;
+    padding: 2.5px 7px;
+    border-radius: 999px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .hero-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1.5px solid var(--border);
+  }
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 6.9pt;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--castor);
+    margin-bottom: 3px;
+  }
+  h1 {
+    font-family: var(--serif);
+    font-size: 19pt;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.08;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+  .subtitle {
+    font-size: 8.5pt;
+    color: var(--ink-soft);
+    max-width: 5.4in;
+    line-height: 1.35;
+  }
+  .deadline-box {
+    width: 1.85in;
+    flex-shrink: 0;
+    background: var(--surface);
+    border: 1.3px solid #FECDD3;
+    border-top: 3.5px solid var(--rose);
+    border-radius: 8px;
+    padding: 7px 9px;
+    font-size: 7pt;
+    color: var(--ink-soft);
+    line-height: 1.32;
+  }
+  .deadline-box strong {
+    display: block;
+    font-family: var(--mono);
+    font-size: 7.2pt;
+    color: var(--rose);
+    margin-bottom: 2px;
+  }
+
+  /* Section Label */
+  .section-label {
+    font-family: var(--mono);
+    font-size: 7.2pt;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #475569;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .section-label::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: #CBD5E1;
+  }
+
+  /* Timeline Panel */
+  .panel {
+    background: var(--surface);
+    border: 1.3px solid var(--border);
+    border-radius: 10px;
+    padding: 9px 10px;
+  }
+
+  /* Model Mapping Table */
+  .table-card {
+    background: var(--surface);
+    border: 1.3px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  table.gp-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 7.3pt;
+  }
+  table.gp-table th {
+    background: #F1F5F9;
+    color: var(--ink-soft);
+    text-align: left;
+    font-family: var(--mono);
+    font-size: 6.3pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 5.5px 7px;
+    border-bottom: 1.3px solid #CBD5E1;
+  }
+  table.gp-table td {
+    padding: 5.5px 7px;
+    border-bottom: 1px solid #F1F5F9;
+    color: #1E293B;
+    vertical-align: top;
+    line-height: 1.3;
+  }
+  table.gp-table tr:last-child td { border-bottom: none; }
+  .old-id {
+    font-family: var(--mono);
+    font-size: 7pt;
+    font-weight: 700;
+    color: var(--rose);
+    white-space: nowrap;
+  }
+  .date-cell {
+    font-family: var(--mono);
+    font-size: 6.9pt;
+    font-weight: 700;
+    color: var(--ink-soft);
+    white-space: nowrap;
+  }
+  .new-he { color: #0369A1; font-family: var(--mono); font-size: 7pt; font-weight: 700; }
+  .new-ne { color: #6D28D9; font-family: var(--mono); font-size: 7pt; font-weight: 700; }
+  .new-fl { color: #B45309; font-family: var(--mono); font-size: 7pt; font-weight: 700; }
+  .new-or { color: #0F766E; font-family: var(--mono); font-size: 7pt; font-weight: 700; }
+
+  /* Quick Callout Strip Page 1 */
+  .alert-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  .alert-tile {
+    background: var(--surface);
+    border: 1.2px solid var(--border);
+    border-left: 3.5px solid var(--castor);
+    border-radius: 8px;
+    padding: 7px 9px;
+    font-size: 7.1pt;
+    color: var(--ink-soft);
+    line-height: 1.28;
+  }
+  .alert-tile.rose { border-left-color: var(--rose); }
+  .alert-tile.violet { border-left-color: var(--neon); }
+  .alert-tile strong {
+    display: block;
+    font-size: 7.5pt;
+    color: var(--ink);
+    margin-bottom: 2px;
+  }
+
+  /* Page 2 Subhead */
+  .p-subhead {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    padding-bottom: 7px;
+    border-bottom: 1.6px solid #CBD5E1;
+  }
+  .p-subhead h2 {
+    font-family: var(--serif);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: -0.015em;
+  }
+  .p-subhead-meta {
+    font-family: var(--mono);
+    font-size: 6.8pt;
+    font-weight: 700;
+    color: #5B21B6;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+  }
+
+  /* Code Blocks Page 2 */
+  .code-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+  }
+  .code-box {
+    background: #0F172A;
+    border: 1.2px solid #334155;
+    border-radius: 9px;
+    overflow: hidden;
+  }
+  .code-bar {
+    background: #1E293B;
+    padding: 4.5px 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--mono);
+    font-size: 6.5pt;
+    font-weight: 700;
+    color: #E2E8F0;
+    letter-spacing: 0.03em;
+  }
+  .code-bar span.tag {
+    color: #5EEAD4;
+  }
+  pre.pdf-code {
+    padding: 7px 8px;
+    font-family: var(--mono);
+    font-size: 6.35pt;
+    line-height: 1.46;
+    color: #E2E8F0;
+    white-space: pre;
+  }
+  .cd-line {
+    display: block;
+    margin: 0 -8px;
+    padding: 0 8px;
+  }
+  .cd-del {
+    background: rgba(244, 63, 94, 0.22);
+    color: #FDA4AF;
+  }
+  .cd-add {
+    background: rgba(20, 184, 166, 0.2);
+    color: #99F6E4;
+  }
+  .cd-cmt {
+    color: #94A3B8;
+  }
+
+  /* 10-Step Audit Checklist Grid (2x5) */
+  .check-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6.5px 9px;
+  }
+  .chk-card {
+    background: var(--surface);
+    border: 1.2px solid var(--border);
+    border-radius: 8px;
+    padding: 6.5px 8px;
+    display: flex;
+    gap: 7px;
+    align-items: flex-start;
+  }
+  .chk-box {
+    width: 14px;
+    height: 14px;
+    border: 1.6px solid var(--castor);
+    border-radius: 3px;
+    flex-shrink: 0;
+    margin-top: 1px;
+    background: #F8FAFC;
+  }
+  .chk-card.urg .chk-box { border-color: var(--rose); }
+  .chk-card.warn .chk-box { border-color: var(--pollux); }
+  .chk-card.cac .chk-box { border-color: var(--neon); }
+  .chk-text h4 {
+    font-size: 7.5pt;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 1.5px;
+    line-height: 1.2;
+  }
+  .chk-text p {
+    font-size: 6.8pt;
+    color: var(--ink-soft);
+    line-height: 1.26;
+  }
+  code.cmd {
+    font-family: var(--mono);
+    font-size: 6.5pt;
+    background: #F1F5F9;
+    color: #0369A1;
+    padding: 0.5px 3px;
+    border-radius: 3px;
+    font-weight: 700;
+  }
+
+  /* Signoff Bar */
+  .signoff-bar {
+    background: var(--surface);
+    border: 1.2px solid #CBD5E1;
+    border-radius: 8px;
+    padding: 6.5px 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--mono);
+    font-size: 6.8pt;
+    color: var(--ink-soft);
+  }
+  .signoff-field {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .signoff-line {
+    display: inline-block;
+    width: 1.25in;
+    border-bottom: 1px solid #94A3B8;
+    height: 10px;
+  }
+
+  /* Footer */
+  .page-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--mono);
+    font-size: 6pt;
+    color: var(--muted);
+    padding-top: 6px;
+    border-top: 1px solid var(--border);
+  }
+  .page-footer span:last-child {
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .page-footer strong { color: #334155; }
+</style>
+</head>
+<body>
+
+<!-- ==================== PAGE 1 ==================== -->
+<div class="page">
+
+  <div>
+    <div class="brand-strip">
+      <div class="brand-left">
+        <svg width="22" height="22" viewBox="0 0 1024 1024" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <line x1="393.3" y1="196.7" x2="393.3" y2="827.3" stroke="#0284C7" stroke-width="94.1" stroke-linecap="butt"/>
+          <line x1="630.7" y1="196.7" x2="630.7" y2="827.3" stroke="#D97706" stroke-width="94.1" stroke-linecap="butt"/>
+          <path d="M251 181 C383.2 237 640.8 237 773 181" stroke="#7C3AED" stroke-width="56" stroke-linecap="round"/>
+          <path d="M251 843 C383.2 787 640.8 787 773 843" stroke="#7C3AED" stroke-width="56" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-word">GEMINIPULSE</span>
+        <span class="brand-domain">geminipulse.com/migration-guide</span>
+      </div>
+      <div class="provenance-chip">Created by Google Gemini 4 Neon (XHigh) · Dec 25, 2026</div>
+    </div>
+
+    <div class="hero-bar">
+      <div>
+        <div class="eyebrow">Production Cutover Runbook &amp; Engineering Sign-Off Sheet · Edition 2026.12.25</div>
+        <h1>2027 Gemini API Migration Checklist</h1>
+        <p class="subtitle">
+          Chronological Dec 1, 2026 to Jan 12, 2027 deprecation map, exact old-to-new model targets, runnable <code class="cmd">@google/genai</code> &amp; <code class="cmd">google-genai</code> v3.12+ breaking diffs, and 10 pre-Jan-12 audit checks.
+        </p>
+      </div>
+      <div class="deadline-box">
+        <strong>NEXT 2 DEADLINES</strong>
+        <div><strong>Dec 31:</strong> 3.8 Flash doubles ($0.75 -&gt; $1.50)</div>
+        <div><strong>Jan 12:</strong> Gemini 4 1.25x cache writes</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 1: Timeline SVG -->
+  <div>
+    <div class="section-label">1. Chronological Cutover Timeline (December 1, 2026 to January 12, 2027)</div>
+    <div class="panel">
+      <svg width="100%" height="162" viewBox="0 0 712 162" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <line x1="42" y1="52" x2="670" y2="52" stroke="#CBD5E1" stroke-width="3" stroke-linecap="round"/>
+        <line x1="422" y1="12" x2="422" y2="156" stroke="#0D9488" stroke-width="1.4" stroke-dasharray="3 3"/>
+        <rect x="366" y="4" width="112" height="16" rx="8" fill="#CCFBF1" stroke="#0D9488" stroke-width="1"/>
+        <text x="422" y="14.8" text-anchor="middle" fill="#0F766E" font-size="7.2" font-weight="700">TODAY: DEC 25, 2026</text>
+
+        <!-- Node 1: Dec 1 -->
+        <circle cx="70" cy="52" r="8.5" fill="#FFFFFF" stroke="#0284C7" stroke-width="2.6"/>
+        <text x="70" y="36" text-anchor="middle" fill="#0369A1" font-size="8.2" font-weight="700">DEC 1</text>
+        <rect x="4" y="70" width="132" height="84" rx="7" fill="#F0F9FF" stroke="#7DD3FC" stroke-width="1"/>
+        <text x="12" y="85" fill="#0F172A" font-size="8" font-weight="700">2.5 Auto-Routing</text>
+        <text x="12" y="99" fill="#334155" font-size="7.2">2.5 Pro -&gt; 3.8 Flash</text>
+        <text x="12" y="111" fill="#334155" font-size="7.2">2.5 Flash -&gt; 3.5 Lite</text>
+        <text x="12" y="125" fill="#0369A1" font-size="6.9" font-weight="700">thinking_level req.</text>
+        <text x="12" y="138" fill="#0369A1" font-size="6.9" font-weight="700">thought_signature</text>
+
+        <!-- Node 2: Dec 15 -->
+        <circle cx="212" cy="52" r="8.5" fill="#FFFFFF" stroke="#BE123C" stroke-width="2.6"/>
+        <text x="212" y="36" text-anchor="middle" fill="#BE123C" font-size="8.2" font-weight="700">DEC 15</text>
+        <rect x="146" y="70" width="132" height="84" rx="7" fill="#FFF1F2" stroke="#FDA4AF" stroke-width="1"/>
+        <text x="154" y="85" fill="#0F172A" font-size="8" font-weight="700">Argon Retired</text>
+        <text x="154" y="99" fill="#BE123C" font-size="7.2" font-weight="700">Argon -&gt; Carbon</text>
+        <text x="154" y="111" fill="#BE123C" font-size="7.2">2x jump ($4/$20)</text>
+        <text x="154" y="125" fill="#334155" font-size="6.9">lyria-realtime-exp</text>
+        <text x="154" y="138" fill="#334155" font-size="6.9">shutdown -&gt; lyria-4</text>
+
+        <!-- Node 3: Dec 18 -->
+        <circle cx="354" cy="52" r="8.5" fill="#FFFFFF" stroke="#0F766E" stroke-width="2.6"/>
+        <text x="354" y="36" text-anchor="middle" fill="#0F766E" font-size="8.2" font-weight="700">DEC 18</text>
+        <rect x="288" y="70" width="132" height="84" rx="7" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1"/>
+        <text x="296" y="85" fill="#0F172A" font-size="8" font-weight="700">Helium GA</text>
+        <text x="296" y="99" fill="#334155" font-size="7.2">Replaces Hydrogen</text>
+        <text x="296" y="111" fill="#0F766E" font-size="7.2" font-weight="700">&gt;40% fewer out tok</text>
+        <text x="296" y="125" fill="#334155" font-size="6.9">Same $1.50/$7.50</text>
+        <text x="296" y="138" fill="#0F766E" font-size="6.9" font-weight="700">SDKs v3.12.0 GA</text>
+
+        <!-- Node 4: Dec 31 -->
+        <circle cx="498" cy="52" r="8.5" fill="#FFFFFF" stroke="#D97706" stroke-width="2.6"/>
+        <text x="498" y="36" text-anchor="middle" fill="#B45309" font-size="8.2" font-weight="700">DEC 31</text>
+        <rect x="432" y="70" width="132" height="84" rx="7" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1"/>
+        <text x="440" y="85" fill="#0F172A" font-size="8" font-weight="700">3.8 Flash Intro Ends</text>
+        <text x="440" y="99" fill="#B45309" font-size="7.2">$0.75/$3.75 ends</text>
+        <text x="440" y="111" fill="#B45309" font-size="7.2" font-weight="700">Jan 1: $1.50/$7.50</text>
+        <text x="440" y="125" fill="#334155" font-size="6.9">Ties Helium sticker</text>
+        <text x="440" y="138" fill="#0369A1" font-size="6.9" font-weight="700">Swap -&gt; gemini-helium</text>
+
+        <!-- Node 5: Jan 12 -->
+        <circle cx="640" cy="52" r="8.5" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2.6"/>
+        <text x="640" y="36" text-anchor="middle" fill="#6D28D9" font-size="8.2" font-weight="700">JAN 12, 2027</text>
+        <rect x="574" y="70" width="134" height="84" rx="7" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="1"/>
+        <text x="582" y="85" fill="#0F172A" font-size="8" font-weight="700">Caching Overhaul</text>
+        <text x="582" y="99" fill="#6D28D9" font-size="7.2">5-min TTL guarantee</text>
+        <text x="582" y="111" fill="#BE123C" font-size="7.2" font-weight="700">1.25x cache writes</text>
+        <text x="582" y="125" fill="#0F766E" font-size="6.9">0.05x reads (Batch OK)</text>
+        <text x="582" y="138" fill="#6D28D9" font-size="6.9" font-weight="700">Set mode: "off" 1-turn</text>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Section 2: Exact Model Mapping Table -->
+  <div>
+    <div class="section-label">2. Exact Old-to-New Model Mapping Table (Update Every Pinned Model String)</div>
+    <div class="table-card">
+      <table class="gp-table">
+        <thead>
+          <tr>
+            <th style="width: 19%;">Legacy Model ID</th>
+            <th style="width: 11%;">Date</th>
+            <th style="width: 24%;">Auto / Default Behavior</th>
+            <th style="width: 20%;">Recommended Target</th>
+            <th style="width: 26%;">Price Delta &amp; Code Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="old-id">gemini-2.5-pro</td>
+            <td class="date-cell">Dec 1</td>
+            <td>Auto-routes to <code class="cmd">gemini-3.8-flash</code></td>
+            <td><span class="new-he">gemini-helium</span> or <span class="new-ne">gemini-4-neon</span></td>
+            <td>Swap <code class="cmd">thinking_budget</code> to <code class="cmd">thinking_level</code>; preserve <code class="cmd">thought_signature</code>.</td>
+          </tr>
+          <tr>
+            <td class="old-id">gemini-2.5-flash</td>
+            <td class="date-cell">Dec 1</td>
+            <td>Auto-routes to <code class="cmd">gemini-3.5-flash-lite</code></td>
+            <td><span class="new-fl">gemini-3.5-flash-lite</span> / <span class="new-or">decision-2</span></td>
+            <td>$0.30/$2.50 (Flash-Lite) or $0.10/$0 (Decision 2); remove integer budgets.</td>
+          </tr>
+          <tr>
+            <td class="old-id">gemini-4-argon</td>
+            <td class="date-cell">Dec 15</td>
+            <td>Removed from AI Studio; auto-routes to Carbon ($4/$20)</td>
+            <td><span class="new-ne">gemini-4-neon</span> ($3/$15) or <span class="new-he">gemini-helium</span></td>
+            <td>Stops silent 2x jump vs. $2/$10 Nov intro (-25% on Neon, -62.5% on Helium).</td>
+          </tr>
+          <tr>
+            <td class="old-id">gemini-4-hydrogen</td>
+            <td class="date-cell">Dec 18</td>
+            <td>Superseded by <code class="cmd">gemini-helium</code></td>
+            <td><span class="new-he">gemini-helium</span> ($1.50/$7.50)</td>
+            <td>Same rate with &gt;40% fewer output tokens, -20% to -30% live coding cost.</td>
+          </tr>
+          <tr>
+            <td class="old-id">gemini-3.8-flash</td>
+            <td class="date-cell">Dec 31</td>
+            <td>Intro $0.75/$3.75 ends; doubles to $1.50/$7.50 Jan 1</td>
+            <td><span class="new-he">gemini-helium</span> ($1.50/$7.50)</td>
+            <td>Free intelligence &amp; speed upgrade at identical Jan 1 list price.</td>
+          </tr>
+          <tr>
+            <td class="old-id">lyria-realtime-exp</td>
+            <td class="date-cell">Dec 15</td>
+            <td>Scheduled endpoint shutdown</td>
+            <td><span class="new-or">lyria-4</span> ($0.10/turn)</td>
+            <td>Upgrade to SDK v3.12+ for <code class="cmd">lyria-4</code> Interactions enum &amp; stem edits.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Key Migration Alerts -->
+  <div class="alert-strip">
+    <div class="alert-tile rose">
+      <strong>HTTP 400 Guardrail</strong>
+      Passing legacy integer <code class="cmd">thinking_budget</code> or stripping <code class="cmd">thought_signature</code> in multi-turn tool calls fails validation on Gemini 3.x and 4.
+    </div>
+    <div class="alert-tile violet">
+      <strong>Jan 12 Cache Opt-Out Rule</strong>
+      <code class="cmd">cache_control: { mode: "off" }</code> is per-request (not inherited across turns). Set it on every unique 1-turn call to stay at 1.0x input.
+    </div>
+    <div class="alert-tile">
+      <strong>SDK v3.12.0+ Baseline</strong>
+      Upgrade <code class="cmd">@google/genai</code> and <code class="cmd">google-genai</code> to v3.12.0+ for <code class="cmd">gemini-helium</code>, <code class="cmd">lyria-4</code>, and <code class="cmd">MediaProcessing.AUTO</code>.
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <span><strong>GeminiPulse.com</strong> · 2027 Migration Checklist · Created by Google Gemini 4 Neon (Extra High / XHigh) · Dec 25, 2026</span>
+    <span>Page 1 of 2</span>
+  </div>
+</div>
+
+<!-- ==================== PAGE 2 ==================== -->
+<div class="page">
+
+  <div class="p-subhead">
+    <h2>SDK v3.12+ Code Diffs &amp; 10-Step Audit Checklist</h2>
+    <span class="p-subhead-meta">GeminiPulse Migration Playbook · Page 2</span>
+  </div>
+
+  <!-- Section 3: Compact Before/After Code Reference -->
+  <div>
+    <div class="section-label">3. Breaking Payload Quick Reference: TypeScript &amp; Python (SDK v3.12+)</div>
+    <div class="code-grid">
+
+      <div class="code-box">
+        <div class="code-bar"><span>TypeScript · @google/genai v3.12+</span><span class="tag">BEFORE / AFTER</span></div>
+<pre class="pdf-code"><span class="cd-line cd-cmt">// 1. Model, thinking_level, cache_control &amp; AUTO video</span><span class="cd-line cd-del">- model: "gemini-4-argon", // auto-routes Carbon $4/$20</span><span class="cd-line cd-del">- config: { thinkingConfig: { thinkingBudget: 2048 } }</span><span class="cd-line cd-add">+ const res = await ai.interactions.create({</span><span class="cd-line cd-add">+   model: "gemini-helium", // or "gemini-4-neon"</span><span class="cd-line cd-add">+   cache_control: { mode: "off" }, // unique 1-turn</span><span class="cd-line cd-add">+   generation_config: { thinking_level: "medium" },</span><span class="cd-line cd-add">+   input: [</span><span class="cd-line cd-add">+     { type: "video", uri: clipUri, mime_type: "video/mp4",</span><span class="cd-line cd-add">+       media_processing: MediaProcessing.AUTO },</span><span class="cd-line cd-add">+     { type: "text", text: promptText },</span><span class="cd-line cd-add">+   ],</span><span class="cd-line cd-add">+ });</span><span class="cd-line cd-cmt">// 2. Multi-turn tools: echo raw model parts verbatim</span><span class="cd-line cd-add">+ history.push({ role: "model", parts: modelParts });</span><span class="cd-line cd-cmt">// Or chain via previous_interaction_id on Interactions.</span></pre>
+      </div>
+
+      <div class="code-box">
+        <div class="code-bar"><span>Python · google-genai v3.12+</span><span class="tag">BEFORE / AFTER</span></div>
+<pre class="pdf-code"><span class="cd-line cd-cmt"># pip install "google-genai&gt;=3.12.0"</span><span class="cd-line cd-del">- client.models.generate_content(</span><span class="cd-line cd-del">-   model="gemini-2.5-pro",</span><span class="cd-line cd-del">-   config={"thinking_budget": 2048}, # HTTP 400</span><span class="cd-line cd-del">- )</span><span class="cd-line cd-add">+ payload = {</span><span class="cd-line cd-add">+   "model": "gemini-helium",</span><span class="cd-line cd-add">+   "generation_config": {"thinking_level": "medium"},</span><span class="cd-line cd-add">+   "input": [</span><span class="cd-line cd-add">+     {"type": "video", "uri": video_uri,</span><span class="cd-line cd-add">+      "mime_type": "video/mp4",</span><span class="cd-line cd-add">+      "media_processing": types.MediaProcessing.AUTO},</span><span class="cd-line cd-add">+     {"type": "text", "text": audit_prompt},</span><span class="cd-line cd-add">+   ],</span><span class="cd-line cd-add">+ }</span><span class="cd-line cd-add">+ if not will_reuse: payload["cache_control"] = {"mode": "off"}</span><span class="cd-line cd-add">+ res = client.interactions.create(**payload)</span></pre>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Section 4: 10-Step Pre-Jan-12 Engineering Audit Checklist -->
+  <div>
+    <div class="section-label">4. 10-Step Pre-January 12 Production Audit Checklist (Print &amp; Check Off)</div>
+    <div class="check-grid">
+
+      <div class="chk-card urg">
+        <div class="chk-box"></div>
+        <div class="chk-text">
+          <h4>01. Remove All <code class="cmd">gemini-4-argon</code> Strings</h4>
+          <p>Grep repos, env vars &amp; CI configs. Stop Dec 15 Carbon ($4/$20) auto-route by pointing to <code class="cmd">gemini-4-neon</code> or <code class="cmd">gemini-helium</code>.</p>
+        </div>
+      </div>
+
+      <div class="chk-card warn">
+        <div class="chk-box"></div>
+        <div class="chk-text">
+          <h4>02. Migrate <code class="cmd">gemini-3.8-flash</code> Before Dec 31</h4>
+          <p>Intro $0.75/$3.75 ends Dec 31 ($1.50/$7.50 Jan 1). Swap to <code class="cmd">gemini-helium</code> for a free upgrade (or <code class="cmd">3.5-flash-lite</code> for bulk).</p>
+        </div>
+      </div>
+
+      <div class="chk-card">
+        <div class="chk-box"></div>
+        <div class="chk-text">
+          <h4>03. Upgrade GenAI SDKs to <code class="cmd">v3.12.0+</code></h4>
+          <p>Update <code class="cmd">@google/genai</code> and <code class="cmd">google-genai</code> to v3.12.0+ for typed Helium, Transcribe 1, Lyria 4 &amp; <code class="cmd">MediaProcessing.AUTO</code>.</p>
+        </div>
+      </div>
+
+      <div class="chk-card urg">
+        <div class="chk-box"></div>
+        <div class="chk-text">
+          <h4>04. Replace <code class="cmd">thinking_budget</code> -&gt; <code class="cmd">thinking_level</code></h4>
+          <p>Eliminate integer token budgets (HTTP 400 on newer endpoints). Set string enums: minimal, low, medium, high, or xhigh.</p>
+        </div>
+      </div>
+
+      <div class="chk-card urg">
+        <div class="chk-box"></div>
+        <div class="chk-text">
+          <h4>05. Preserve <code class="cmd">thought_signature</code> in Tool Loops</h4>
+          <p>Echo raw model response parts intact across multi-turn function calls, or migrate loops to stateful <code class="cmd">previous_interaction_id</code>.</p>
+        </div>
+      </div>
+
+      <div class="chk-card cac">
+        <div class="chk-box"></div>
+        <div class="chk-text">
+          <h4>06. Set <code class="cmd">cache_control: { mode: "off" }</code> (1-Turn)</h4>
+          <p>Inject opt-out on every unique non-repeating Gemini 4 call before Jan 12 to avoid paying 1.25x cache write fees with 0% reuse.</p>
+        </div>
+      </div>
+
+      <div class="chk-card cac">
+        <div class="chk-box"></div>
+        <div class="chk-text">
+          <h4>07. Freeze Static Prefix Order on Multi-Turn Caches</h4>
+          <p>Keep <code class="cmd">thinking_level</code>, tools, and <code class="cmd">system_instruction</code> static at token zero; place volatile UUIDs and timestamps last.</p>
+        </div>
+      </div>
+
+      <div class="chk-card">
+        <div class="chk-box"></div>
+        <div class="chk-text">
+          <h4>08. Swap <code class="cmd">gemini-4-hydrogen</code> -&gt; <code class="cmd">gemini-helium</code></h4>
+          <p>Capture &gt;40% fewer output tokens, 20% to 30% cheaper live coding at medium, and restored <code class="cmd">minimal</code> gear at $1.50/$7.50.</p>
+        </div>
+      </div>
+
+      <div class="chk-card">
+        <div class="chk-box"></div>
+        <div class="chk-text">
+          <h4>09. Retire <code class="cmd">lyria-realtime-exp</code> -&gt; <code class="cmd">lyria-4</code></h4>
+          <p>Replace shutdown experimental audio routes with GA <code class="cmd">lyria-4</code> ($0.10/turn) and verify stem-swap request handling.</p>
+        </div>
+      </div>
+
+      <div class="chk-card warn">
+        <div class="chk-box"></div>
+        <div class="chk-text">
+          <h4>10. Verify AUTO Video, PDF Layers &amp; Batch Offloads</h4>
+          <p>Set <code class="cmd">media_processing: "AUTO"</code> (up to 88% video savings), drop redundant <code class="cmd">page_text</code> PDFs, and move offline evals to Batch (50% off).</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Sign-Off Strip -->
+  <div class="signoff-bar">
+    <span class="signoff-field"><strong>Service / Repo:</strong> <span class="signoff-line"></span></span>
+    <span class="signoff-field"><strong>Owner:</strong> <span class="signoff-line"></span></span>
+    <span class="signoff-field"><strong>Verified Date:</strong> <span class="signoff-line" style="width:0.85in;"></span></span>
+  </div>
+
+  <div class="page-footer">
+    <span><strong>GeminiPulse.com</strong> · Product Development &amp; Creative Direction: Neil S. White · Created by Google Gemini 4 Neon (Extra High / XHigh)</span>
+    <span>Edition 2026.12.25 · Page 2 of 2</span>
+  </div>
+</div>
+
+</body>
+</html>
