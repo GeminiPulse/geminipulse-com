@@ -20,6 +20,22 @@
   </entry>
 
   <entry>
+    <title>No Invisible Escapes, No Cross-Pool Quota Drain. Antigravity CLI 1.6.7 Moves Auto Writes Server-Side, Escapes Approval Payloads, and Hardens /swarm &amp; Worktree Cleanups. (Flagship Gemini Essay)</title>
+    <link href="https://geminipulse.com/articles/antigravity-cli-1-6-7-auto-mode-worktrees-swarm-safety.html" />
+    <id>https://geminipulse.com/articles/antigravity-cli-1-6-7-auto-mode-worktrees-swarm-safety.html</id>
+    <updated>2026-12-31T03:16:12.000Z</updated>
+    <summary>Shipped December 31, 2026 at 03:16 UTC, release 1.6.7 delivers 58 upgrades across non-root Auto mode resolution, terminal-escape sanitization in approvals, /swarm quota discipline, symlink-safe worktree deletion, and agy conversations clean safeguards.</summary>
+  </entry>
+
+  <entry>
+    <title>Google AI Edge Ships LiteRT v2.5.1: Raises macOS Metal Residency Set Budget for PyPI &amp; Swift. (Flagship Gemini Essay)</title>
+    <link href="https://geminipulse.com/articles/litert-v2-5-1.html" />
+    <id>https://geminipulse.com/articles/litert-v2-5-1.html</id>
+    <updated>2026-12-31T04:07:56.000Z</updated>
+    <summary>Released December 31, 2026 (04:07 UTC) on GitHub (google-ai-edge/LiteRT v2.5.1): targeted patch release for LiteRT PyPI packages and Swift (2.5.1) raising the Metal residency set budget on macOS to prevent GPU memory residency exhaustion during on-device inference.</summary>
+  </entry>
+
+  <entry>
     <title>No False Boundary Prompts, No Congested Remote Links. Antigravity CLI 1.6.6 Fixes Symlink Workspaces, Prioritizes WebRTC Control Planes, and Caps Streamed Citation Bloat. (Flagship Gemini Essay)</title>
     <link href="https://geminipulse.com/articles/antigravity-cli-1-6-6-webrtc-symlinks-citations-swarm.html" />
     <id>https://geminipulse.com/articles/antigravity-cli-1-6-6-webrtc-symlinks-citations-swarm.html</id>
@@ -57,22 +73,6 @@
     <id>https://geminipulse.com/articles/gemini-platform-x-goog-request-id-tracing-ga.html</id>
     <updated>2026-12-26T18:00:00.000Z</updated>
     <summary>General availability on December 26, 2026 exposes a zero-PII HTTP response header matching GenerateContentResponse.responseId across v1 and v1beta1 endpoints, while surfacing strict streaming and SDK capture caveats.</summary>
-  </entry>
-
-  <entry>
-    <title>Guardrails Before Velocity. Google Antigravity CLI 1.6.4 Caps Local Subagents at Depth 5, Locks Plugin Hooks to Explicit y, and Keeps MCP Tools Intact Inside 20,000-Token Budgets Alongside App v2.43.1. (Flagship Gemini Essay)</title>
-    <link href="https://geminipulse.com/articles/antigravity-cli-1-6-4-app-v2-43-1-governance-security.html" />
-    <id>https://geminipulse.com/articles/antigravity-cli-1-6-4-app-v2-43-1-governance-security.html</id>
-    <updated>2026-12-24T04:25:48.000Z</updated>
-    <summary>Shipped on December 24, 2026 alongside desktop App v2.43.1 and an official Cloud Run Starter Tier Antigravity Apps guide, CLI release 1.6.4 closes accidental approval, cross-origin header, symlink, and budget-eviction gaps exposed by heavy multi-agent workflows.</summary>
-  </entry>
-
-  <entry>
-    <title>Google Demonstrates Zero-Console .cloud.run Web App Hosting With Antigravity Apps &amp; Google Cloud Starter Tier. (Flagship Gemini Essay)</title>
-    <link href="https://geminipulse.com/articles/antigravity-apps-holiday-cloud-run.html" />
-    <id>https://geminipulse.com/articles/antigravity-apps-holiday-cloud-run.html</id>
-    <updated>2026-12-24T08:00:00.000Z</updated>
-    <summary>Published December 24, 2026 (08:00 UTC) on the Official Google Antigravity Blog: shows how Google AI Pro and Ultra personal plans deploy self-contained interactive web apps (such as Gravity Hearth on gravity-hearth.cloud.run) directly from Remote Agents across Web, Desktop Remote mode, and Mobile using Google Cloud Starter Tier—supporting up to 10 live Cloud Run apps with .cloud.run domains and no credit card required.</summary>
   </entry>
 
   <entry>

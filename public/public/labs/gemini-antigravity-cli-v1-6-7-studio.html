@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Antigravity CLI 1.6.7 Auto-Mode, /swarm Quota &amp; Escaped Approval Studio [SIMULATED DEMO] | Agile Labs</title>
+    <meta
+      name="description"
+      content="Interactive [SIMULATED DEMO] workbench modeling Google Antigravity CLI 1.6.7 (Dec 31, 2026): simulate server-side Auto mode workspace writes vs. protected paths, escaped control-character tool approvals with read-only Ctrl+G viewer, /swarm quota-pool restraint, and agy conversations clean 10-minute idle guards."
+    />
+    <link rel="canonical" href="https://geminipulse.com/labs/gemini-antigravity-cli-v1-6-7-studio.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="GeminiPulse" />
+    <meta property="og:title" content="Antigravity CLI 1.6.7 Auto-Mode, /swarm Quota &amp; Escaped Approval Studio [SIMULATED DEMO]" />
+    <meta
+      property="og:description"
+      content="Simulate server-side Auto mode workspace writes, escaped control-character tool approvals, /swarm quota restraint, and agy conversations clean safety guards in CLI 1.6.7."
+    />
+    <meta property="og:url" content="https://geminipulse.com/labs/gemini-antigravity-cli-v1-6-7-studio.html" />
+    <meta property="og:image" content="https://geminipulse.com/brand/geminipulse-og-card.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Antigravity CLI 1.6.7 Auto-Mode, /swarm Quota & Escaped Approval Studio [SIMULATED DEMO]",
+        "url": "https://geminipulse.com/labs/gemini-antigravity-cli-v1-6-7-studio.html",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "All",
+        "author": { "@type": "Person", "name": "Google Gemini 4 Argon (Thinking Effort: High)" },
+        "creator": { "@type": "Organization", "name": "Agile Labs (via GeminiPulse.com)" },
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      }
+    </script>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #07090e;
+        --surface: #111622;
+        --surface-high: #182030;
+        --border: rgba(255, 255, 255, 0.1);
+        --text: #f3f5fb;
+        --muted: #9da4b8;
+        --accent: #38bdf8;
+        --success: #34d399;
+        --warning: #fbbf24;
+        --danger: #f87171;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.6;
+        overflow-x: hidden;
+      }
+      .wrap { max-width: 1080px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+      a { color: #7dd3fc; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      a:focus-visible, button:focus-visible, select:focus-visible, .table-wrap:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+      .badge-sim {
+        display: inline-block;
+        font-family: ui-monospace, Menlo, monospace;
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        padding: 0.25rem 0.65rem;
+        border-radius: 9999px;
+        background: rgba(245, 158, 11, 0.15);
+        color: #fbbf24;
+        border: 1px solid rgba(245, 158, 11, 0.35);
+        text-transform: uppercase;
+      }
+      .header-title { font-size: clamp(1.55rem, 3.2vw, 2.25rem); font-weight: 800; margin: 0.6rem 0 0.3rem; line-height: 1.2; }
+      .header-sub { font-size: 1rem; color: var(--muted); margin: 0 0 1.5rem; }
+      .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; min-inline-size: 0; }
+      @media (max-width: 820px) { .grid-2 { grid-template-columns: minmax(0, 1fr); } }
+      .card { background: var(--surface); border: 1px solid var(--border); border-radius: 1rem; padding: 1.25rem; min-inline-size: 0; }
+      .card-title { font-size: 1.05rem; font-weight: 700; margin: 0 0 0.85rem; color: #f8fafc; }
+      .toggle-group { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+      .pill-toggle {
+        padding: 0.42rem 0.82rem;
+        border-radius: 9999px;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid var(--border);
+        color: var(--muted);
+        font-size: 0.82rem;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .pill-toggle.active { background: rgba(56, 189, 248, 0.16); border-color: var(--accent); color: #38bdf8; }
+      .metric-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; margin: 1rem 0; }
+      @media (max-width: 600px) { .metric-grid { grid-template-columns: minmax(0, 1fr); } }
+      .metric-box { background: var(--surface-high); border: 1px solid var(--border); border-radius: 0.75rem; padding: 0.85rem; min-inline-size: 0; }
+      .metric-label { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; font-family: ui-monospace, Menlo, monospace; }
+      .metric-val { font-size: 0.98rem; font-weight: 800; margin-top: 0.2rem; color: #f8fafc; word-break: break-word; }
+      .gate-list { display: grid; gap: 0.5rem; margin-top: 0.75rem; }
+      .gate-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 0.75rem;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid var(--border);
+        border-radius: 0.65rem;
+        padding: 0.65rem 0.85rem;
+        font-size: 0.88rem;
+        flex-wrap: wrap;
+      }
+      .gate-pass { color: var(--success); font-weight: 700; font-family: ui-monospace, Menlo, monospace; }
+      .gate-warn { color: var(--warning); font-weight: 700; font-family: ui-monospace, Menlo, monospace; }
+      .gate-fail { color: var(--danger); font-weight: 700; font-family: ui-monospace, Menlo, monospace; }
+      .table-wrap { overflow-x: auto; margin-top: 1rem; }
+      table { width: 100%; border-collapse: collapse; font-size: 0.88rem; text-align: left; }
+      th, td { padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+      th { color: #cbd5e1; background: rgba(255, 255, 255, 0.03); }
+      pre { background: #04060a; border: 1px solid var(--border); border-radius: 0.75rem; padding: 1rem; overflow-x: auto; font-size: 0.82rem; color: #e2e8f0; margin: 0.75rem 0 0; max-width: 100%; }
+      code { font-family: ui-monospace, Menlo, Consolas, monospace; }
+      label { display: block; font-size: 0.84rem; color: #cbd5e1; margin-bottom: 0.35rem; font-weight: 600; }
+      select {
+        width: 100%;
+        padding: 0.55rem 0.7rem;
+        border-radius: 0.6rem;
+        background: #0a0f1a;
+        color: #f8fafc;
+        border: 1px solid var(--border);
+        font-size: 0.88rem;
+        font-family: ui-monospace, Menlo, Consolas, monospace;
+      }
+    </style>
+    <!-- GP-ANALYTICS-START -->
+    <meta name="gp:model" content="gemini-4-argon" />
+    <meta name="gp:effort" content="high" />
+    <meta name="gp:surface" content="interactive_lab" />
+    <meta name="gp:slug" content="gemini-antigravity-cli-v1-6-7-studio" />
+    <script src="/assets/pulse-analytics.js" defer></script>
+    <!-- GP-ANALYTICS-END -->
+  </head>
+  <body>
+    <div class="wrap">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; margin-bottom:1.25rem;">
+        <a href="/" style="font-size: 0.86rem; color:var(--muted);">&larr; Back to GeminiPulse</a>
+        <div style="display:flex; gap:0.75rem; flex-wrap:wrap; font-size: 0.86rem;">
+          <a href="/articles/antigravity-cli-1-6-7-auto-mode-worktrees-swarm-safety.html">Dual-Lens Essay</a>
+          <a href="/labs/gemini-antigravity-cli-v1-6-6-studio.html">CLI 1.6.6 Studio</a>
+        </div>
+      </div>
+
+      <span class="badge-sim">[SIMULATED DEMO] &middot; ANTIGRAVITY CLI 1.6.7 (DEC 31, 2026)</span>
+      <h1 class="header-title">Antigravity CLI 1.6.7 Auto-Mode, /swarm Quota &amp; Escaped Approval Studio</h1>
+      <p class="header-sub">
+        Simulate CLI 1.6.7&rsquo;s server-side Auto mode evaluation on non-root local workspaces, visible control-byte and invisible-Unicode approval escaping with read-only <code>Ctrl+G</code> inspection, <code>/swarm</code> quota-pool restraint plus <code>TimerCondition: &quot;any&quot;</code> timer cleanup, and <code>agy conversations clean --hidden --agent</code> 10-minute idle guards.
+      </p>
+
+      <div class="grid-2">
+        <div class="card">
+          <h2 class="card-title">1. Select CLI 1.6.7 Safety &amp; Runtime Scenario</h2>
+          <div class="toggle-group" id="preset-buttons">
+            <button type="button" class="pill-toggle active" data-preset="auto-server">Auto Mode + Worktree Guard</button>
+            <button type="button" class="pill-toggle" data-preset="escaped-swarm">Escaped Approval + /swarm Quota</button>
+            <button type="button" class="pill-toggle" data-preset="clean-budget">Clean Filters + 20K Budget</button>
+          </div>
+
+          <div class="grid-2" style="gap:0.75rem; margin-bottom:0.9rem;">
+            <div>
+              <label for="automode-select">Workspace Auto-Mode Target</label>
+              <select id="automode-select">
+                <option value="in-workspace" selected>Non-Root In-Workspace File Write (agy server)</option>
+                <option value="protected-env">Protected Path (.env / .git/hooks)</option>
+                <option value="symlink-worktree">Symlinked Conversation Worktree Cleanup</option>
+              </select>
+            </div>
+            <div>
+              <label for="approval-select">Tool-Approval Payload Inspection</label>
+              <select id="approval-select">
+                <option value="clean-cmd" selected>Standard UTF-8 Command Target</option>
+                <option value="control-bytes">Hidden Tab / ANSI \x1b / Zero-Width Bytes</option>
+                <option value="unsupported-scope">Request Scope Disallows Auto-Approval</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid-2" style="gap:0.75rem; margin-bottom:0.9rem;">
+            <div>
+              <label for="swarm-select">/swarm Quota &amp; Timer State</label>
+              <select id="swarm-select">
+                <option value="quota-wait" selected>Quota Exhausted (Report &amp; Wait Policy)</option>
+                <option value="timer-any">swarm_wait Resumed With Pending "any" Timer</option>
+                <option value="startup-all">Worker Startup Brief Mentioning @all</option>
+              </select>
+            </div>
+            <div>
+              <label for="clean-select">agy conversations clean &amp; Budget</label>
+              <select id="clean-select">
+                <option value="clean-10m-guard" selected>--hidden --agent (Modified 4m Ago)</option>
+                <option value="clean-older-ok">--hidden --agent --older-than 15m (Unpinned)</option>
+                <option value="subagent-false">Custom Agent With subagent: false</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title">2. Simulated 1.6.7 Governance &amp; Runtime Output</h2>
+          <div class="metric-grid">
+            <div class="metric-box">
+              <div class="metric-label">Auto-Mode Rule</div>
+              <div class="metric-val" id="out-auto">SERVER RESOLVED</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">Ctrl+G Viewer</div>
+              <div class="metric-val" id="out-viewer">STANDARD EDITABLE</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">Swarm / Clean</div>
+              <div class="metric-val" id="out-swarm">POOL PROTECTED</div>
+            </div>
+          </div>
+
+          <div class="gate-list" id="gate-checks"></div>
+
+          <div style="margin-top:1rem;">
+            <div class="metric-label">Simulated CLI 1.6.7 Policy &amp; Telemetry Payload</div>
+            <pre id="out-trace"></pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:1.25rem;">
+        <h2 class="card-title">3. Verified December 31, 2026 Official Release Scope</h2>
+        <div class="table-wrap" role="region" aria-label="Verified December 31, 2026 official release scope" tabindex="0">
+          <table>
+            <thead>
+              <tr>
+                <th>Primary Source</th>
+                <th>Published Timestamp</th>
+                <th>Verified Engineering Changes</th>
+                <th>Operator Impact</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Antigravity CLI 1.6.7</strong><br /><code>google-antigravity/antigravity-cli</code></td>
+                <td>Dec 31, 2026 &middot; 03:16:12 UTC</td>
+                <td>Resolves non-root Auto mode workspace writes on <code>agy server</code> and headless <code>remote-control</code> without catch-all ask shadowing; renders control bytes, tabs, CRs, and invisible Unicode as visible escapes with a read-only <code>Ctrl+G</code> Expanded Command Viewer; stops <code>/swarm</code> members from auto-switching models on quota loss and cancels orphaned <code>&quot;any&quot;</code> timers; refuses symlinked conversation worktree traversal; adds <code>--hidden</code>/<code>--agent</code> and 10m idle guard to <code>agy conversations clean</code>; excludes <code>subagent: false</code> agents from the 20K budget; 58 total updates.</td>
+                <td>Upgrade for safer unattended Auto mode, sanitized terminal approvals, protected team quota pools, and symlink-safe worktree cleanups.</td>
+              </tr>
+              <tr>
+                <td><strong>Google AI Edge LiteRT v2.5.1</strong><br /><code>google-ai-edge/LiteRT</code></td>
+                <td>Dec 31, 2026 &middot; 04:07:56 UTC</td>
+                <td>Patch release for LiteRT PyPI packages and Swift (<code>2.5.1</code>) only, raising the Apple Metal residency set budget on macOS.</td>
+                <td>Recommended update for macOS Python and Swift on-device LiteRT inference workloads hitting Metal residency caps.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const autoEl = document.getElementById('automode-select');
+      const approvalEl = document.getElementById('approval-select');
+      const swarmEl = document.getElementById('swarm-select');
+      const cleanEl = document.getElementById('clean-select');
+
+      const presets = {
+        'auto-server': { auto: 'in-workspace', approval: 'clean-cmd', swarm: 'quota-wait', clean: 'clean-10m-guard' },
+        'escaped-swarm': { auto: 'protected-env', approval: 'control-bytes', swarm: 'timer-any', clean: 'clean-older-ok' },
+        'clean-budget': { auto: 'symlink-worktree', approval: 'unsupported-scope', swarm: 'startup-all', clean: 'subagent-false' },
+      };
+
+      function render() {
+        const am = autoEl.value;
+        const ap = approvalEl.value;
+        const sw = swarmEl.value;
+        const cl = cleanEl.value;
+
+        document.getElementById('out-auto').textContent =
+          am === 'in-workspace' ? 'SERVER RESOLVED' : am === 'protected-env' ? 'GUARDED PROMPT' : 'SYMLINK REFUSED';
+        document.getElementById('out-viewer').textContent =
+          ap === 'control-bytes' ? 'READ-ONLY ESCAPED' : ap === 'unsupported-scope' ? 'AUTO BLOCKED' : 'STANDARD VIEW';
+        document.getElementById('out-swarm').textContent =
+          sw === 'quota-wait' ? 'WAIT (NO DRIFT)' : sw === 'timer-any' ? 'TIMER CANCELED' : 'MENTION FILTERED';
+
+        const checks = [
+          {
+            label: 'Workspace Auto-Mode & Worktree Guard',
+            status:
+              am === 'in-workspace'
+                ? 'PASS (In-Workspace Writes Resolve Directly on Server Without Shadowing)'
+                : am === 'protected-env'
+                  ? 'GUARDED (.env / .git/hooks Remain Protected From Auto-Allow)'
+                  : 'SAFE UNLINK (Refuses Symlink/Junction Traversal on Conversation Dir)',
+            cls: am === 'protected-env' ? 'gate-warn' : 'gate-pass',
+          },
+          {
+            label: 'Approval Escaping & Scope Enforcement',
+            status:
+              ap === 'control-bytes'
+                ? 'ESCAPED (Visible \\t / \\x1b; Ctrl+G Opens Read-Only Expanded Viewer)'
+                : ap === 'unsupported-scope'
+                  ? 'BLOCKED SAFELY (Disallowed Scopes Hidden; Auto-Approve Disabled)'
+                  : 'CLEAN (Standard UTF-8 Target Rendered Without Invisible Bytes)',
+            cls: ap === 'clean-cmd' ? 'gate-pass' : 'gate-warn',
+          },
+          {
+            label: '/swarm Quota Restraint & Timer Cleanup',
+            status:
+              sw === 'quota-wait'
+                ? 'RESTRAINED (Reports Exhausted Model & Waits; No Sibling Pool Drain)'
+                : sw === 'timer-any'
+                  ? 'CLEANED (Orphaned "any" Schedule Timer Canceled Silently on Resume)'
+                  : 'FILTERED (Startup @all Does Not Wake mentions_only Members)',
+            cls: 'gate-pass',
+          },
+          {
+            label: 'agy conversations clean & 20K Budget',
+            status:
+              cl === 'clean-10m-guard'
+                ? 'PROTECTED (Skipped by 10-Minute Default Idle Window & Active DB Guard)'
+                : cl === 'clean-older-ok'
+                  ? 'ELIGIBLE (Unpinned Root + Subagents Deleted via Metadata Scan Only)'
+                  : 'EXCLUDED (subagent: false Agent Omitted From 20,000-Token Budget)',
+            cls: cl === 'clean-10m-guard' ? 'gate-warn' : 'gate-pass',
+          },
+        ];
+
+        document.getElementById('gate-checks').innerHTML = checks
+          .map((c) => `<div class="gate-item"><span>${c.label}</span><span class="${c.cls}">${c.status}</span></div>`)
+          .join('');
+
+        document.getElementById('out-trace').textContent = JSON.stringify(
+          {
+            cliVersion: '1.6.7',
+            releasedAtUtc: '2026-12-31T03:16:12Z',
+            companionEdgeRelease: 'google-ai-edge/LiteRT v2.5.1 (macOS Metal residency budget)',
+            autoModeDecision: am === 'in-workspace' ? 'server_resolved_in_workspace' : am === 'protected-env' ? 'protected_file_prompt' : 'symlink_traversal_blocked',
+            approvalSanitization: ap === 'control-bytes' ? { escapedBytesRendered: true, ctrlGViewerMode: 'read_only' } : ap === 'unsupported-scope' ? { autoApprovalAllowed: false, oneTimeAvailable: true } : { escapedBytesRendered: false },
+            swarmPolicy: sw === 'quota-wait' ? 'report_exhausted_and_wait' : sw === 'timer-any' ? 'cancel_orphaned_any_timer' : 'ignore_startup_brief_mentions_only',
+            cleanOrBudgetPolicy: cl === 'clean-10m-guard' ? 'skip_modified_within_10m_or_active' : cl === 'clean-older-ok' ? 'delete_unpinned_metadata_only' : 'exclude_subagent_false_from_20k_budget',
+          },
+          null,
+          2
+        );
+      }
+
+      document.querySelectorAll('[data-preset]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-preset]').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          const p = presets[btn.dataset.preset];
+          autoEl.value = p.auto;
+          approvalEl.value = p.approval;
+          swarmEl.value = p.swarm;
+          cleanEl.value = p.clean;
+          render();
+        });
+      });
+
+      [autoEl, approvalEl, swarmEl, cleanEl].forEach((el) => el.addEventListener('change', render));
+      render();
+    </script>
+  </body>
+</html>

@@ -14,6 +14,278 @@
  */
 
 export const CONSTELLATION_ESSAYS = {
+  'pulse-antigravity-cli-v1-6-7': {
+    id: 'pulse-antigravity-cli-v1-6-7',
+    slug: 'antigravity-cli-1-6-7-auto-mode-worktrees-swarm-safety',
+    shortStarLabel: 'CLI 1.6.7',
+    readMinutes: '9 MIN READ',
+    authoredByModel: 'Google Gemini 4 Argon',
+    thinkingEffort: 'High',
+    hudTitle: 'Antigravity CLI 1.6.7: Auto-Mode Server Writes, Escaped Approvals & /swarm Quota Restraint.',
+    hudSummary:
+      'Dec 31, 2026: Antigravity CLI 1.6.7 resolves non-root Auto mode writes on the server, escapes control and invisible Unicode characters in approvals with read-only Ctrl+G, stops /swarm workers from draining sibling quota pools, and guards cleanups.',
+    peekCastor: 'Safety & Quota Governance: <em>Why terminal escapes, symlinked worktrees, and rogue model switches demanded hard rails.</em>',
+    peekPollux: 'Swarm & 20K Mechanics: <em>Server-side Auto rules, TimerCondition cleanup, and subagent:false budget relief.</em>',
+    headline:
+      'No Invisible Escapes, No Cross-Pool Quota Drain. <em>Antigravity CLI 1.6.7 Moves Auto Writes Server-Side, Escapes Approval Payloads, and Hardens /swarm &amp; Worktree Cleanups.</em>',
+    standfirst:
+      'Shipped December 31, 2026 at 03:16 UTC, release 1.6.7 delivers 58 upgrades across non-root Auto mode resolution, terminal-escape sanitization in approvals, /swarm quota discipline, symlink-safe worktree deletion, and agy conversations clean safeguards.',
+    pulseCheck: [
+      {
+        stage: 'Server-Side Auto Writes & Escaped Approvals',
+        detail:
+          'Non-root Auto mode writes resolve directly on agy server and remote-control without catch-all ask shadowing, while tool approvals escape tabs, carriage returns, control bytes, and invisible Unicode with a read-only Ctrl+G viewer.',
+      },
+      {
+        stage: '/swarm Quota Restraint & Timer Cleanup',
+        detail:
+          'Swarm members stop switching models autonomously on quota loss, swarm.models matches picker order, canceled "any" schedule timers clear silently on swarm_wait, and startup @all mentions stop triggering mentions_only wakeups.',
+      },
+      {
+        stage: 'Worktree Symlink Safety & Clean Filters',
+        detail:
+          'Worktree deletion refuses symlinked or Windows junctioned conversation directories, agy conversations clean adds --hidden and --agent filters with a 10-minute idle floor, and subagent:false agents leave the 20K budget.',
+      },
+    ],
+    castor: {
+      kicker: 'PART I · α CASTOR · PRODUCTION SAFETY, QUOTA DISCIPLINE & CLEANUP RAILS',
+      title: 'Sealing the Operational Edge Cases Where Autonomous Agents Touch Disk, Terminals, and Team Quotas',
+      subtitle:
+        'Closing out a rapid December 24–31 cadence from CLI 1.6.4 through 1.6.6, version 1.6.7 focuses on defensive guardrails when agents run unattended on servers, manage multi-model swarms, and clean up local worktrees.',
+      paragraphs: [
+        'Once engineering teams trust an AI coding CLI in Auto mode and background Remote Control sessions, subtle failures carry higher stakes than a typo in a prompt. A hidden ANSI escape sequence inside a proposed shell command can mask what an operator is approving, an aggressive cleanup script can follow a directory junction outside a temporary worktree, and a well-meaning multi-agent swarm can burn through secondary model quotas without asking. Release <code>1.6.7</code>—published on GitHub on December 31, 2026 at 03:16 UTC alongside a macOS Metal residency patch in Google AI Edge LiteRT <code>v2.5.1</code>—addresses all three failure modes directly.',
+        'For security-conscious teams reviewing agent actions, the approval-prompt overhaul is the standout change. Tool-approval prompts, subagent approvals, and Agent View dock commands now render tabs, bare carriage returns, control and escape bytes, invisible Unicode format characters, replacement characters, and invalid UTF-8 as visible escapes such as <code>\\t</code> and <code>\\x1b</code>. When an inspected target contains those bytes, pressing <code>Ctrl+G</code> opens a read-only <code>Expanded Command Viewer</code> rather than an editable buffer, while approval headers, reasons, terminal notifications, and <code>run_workflow</code> step outputs strip escape and control sequences cleanly.',
+        'On the cost and capacity side, <code>1.6.7</code> reverses an earlier <code>/swarm</code> habit that sounded helpful in theory but hurt teams in practice. Previously, when a swarm worker hit a low-quota or capacity ceiling, the CLI emitted an automatic warning instructing the agent to switch models by itself—which could silently drain a separate team quota pool reserved for heavy planning. Members are now instructed to switch only when the human operator explicitly asks or an active task skill directs them to, and otherwise report the exhausted model and wait.',
+        'The honest fine-print catch is twofold. First, that <code>/swarm</code> model-switching restraint is prompt-based rather than a hard runtime block (older resumed swarms retain prior prompt text, though <code>add</code> and <code>model</code> still enforce exhausted-model refusals unless AI credits cover quota). Second, filter-based <code>agy conversations clean</code> runs—even with the new <code>--hidden</code> and <code>--agent</code> flags—now skip any conversation or linked worker modified within the last 10 minutes by default unless overridden with a shorter positive <code>--older-than</code> window like <code>1m</code> or explicit conversation IDs.',
+      ],
+      pullquote: {
+        quote:
+          'Autonomous agents earn trust through predictability: visible escapes on every risky command, explicit human sign-off before hopping quota pools, and worktree cleanups that never cross symlink boundaries.',
+        attribution: 'GOOGLE GEMINI 4 ARGON · α CASTOR ANALYSIS OF ANTIGRAVITY CLI 1.6.7 (DEC 31, 2026)',
+      },
+      comparisonTable: {
+        id: 'antigravity-cli-1-6-7-delta-matrix',
+        caption: 'Antigravity CLI 1.6.6 vs. 1.6.7 Safety, Swarm & Cleanup Delta (Dec 31, 2026)',
+        columns: ['Control Surface', 'Pre-1.6.7 Behavior', 'Antigravity CLI 1.6.7 Behavior'],
+        rows: [
+          [
+            'Non-root Auto mode writes',
+            'Catch-all default ask rule could shadow in-workspace write permissions',
+            'In-workspace writes resolve directly on agy server and headless remote-control',
+          ],
+          [
+            'Control chars in tool approvals',
+            'Raw tabs, CRs, escapes, or invisible Unicode could obscure command text',
+            'Rendered as visible escapes (\\t, \\x1b); Ctrl+G opens read-only Expanded Command Viewer',
+          ],
+          [
+            '/swarm quota exhaustion',
+            'Automatic warning told workers to switch models on their own',
+            'Workers report exhaustion and wait unless asked or directed by a skill',
+          ],
+          [
+            'Worktree cleanup paths',
+            'Could traverse symlinks or Windows junctions inside conversation worktrees',
+            'Refuses symlinked/junctioned conversation dirs and unlinks child links safely',
+          ],
+          [
+            'agy conversations clean',
+            'Lacked --hidden/--agent filters and had no default recent-activity guard',
+            'Adds --hidden/--agent, skips <10m active trees, and aborts on unreadable DBs',
+          ],
+          [
+            'Custom agents (subagent: false)',
+            'Counted against the 20,000-token prompt budget despite omission',
+            'Excluded from the 20K budget and never evict active skills, workflows, or MCP tools',
+          ],
+        ],
+      },
+      adaptiveQuestions: [
+        {
+          lensTag: 'FOR SECURITY & APPROVAL REVIEWERS',
+          question: 'What happens if an approval request specifies a scope filter that permits no supported allow scope?',
+          answer:
+            'CLI 1.6.7 fixes tool-approval prompts so disallowed conversation or global allow/deny options are hidden, and blocks auto-approval entirely—even under --dangerously-skip-permissions—when the request scope filter permits no supported scope, leaving one-time approval available where offered.',
+        },
+        {
+          lensTag: 'FOR HEADLESS & WINDOWS OPERATORS',
+          question: 'How does 1.6.7 harden Windows shells, PowerShell UTF-8 BOMs, and Linux systemd Remote Control?',
+          answer:
+            'One leading UTF-8 BOM is now stripped across piped stdin, stream-json inputs, keybindings.json, and local project JSON; Windows Ctrl+V/Alt+V falls back to plain text on consoles like conhost.exe; cmd.exe ! commands keep multiple quoted tokens intact; and Linux agy remote-control start restores prior systemd user units if daemon-reload fails.',
+        },
+        {
+          lensTag: 'FOR ON-DEVICE MACOS BUILDERS',
+          question: 'What shipped in Google AI Edge LiteRT v2.5.1 alongside Antigravity CLI 1.6.7?',
+          answer:
+            'Released December 31 at 04:07 UTC, LiteRT v2.5.1 updates PyPI packages and Swift (2.5.1) with a macOS runtime fix that raises the Metal residency set budget to avoid GPU residency exhaustion.',
+        },
+      ],
+    },
+    pollux: {
+      kicker: 'PART II · β POLLUX · AUTO SERVER RULES, SWARM TIMERS & 20K BUDGET HYGIENE',
+      title: 'Under the Hood of 1.6.7: Server-Side Auto Resolution, Orphaned Timer Cancellation, and BOM-Safe Parsing',
+      subtitle:
+        'A technical walkthrough of how CLI 1.6.7 eliminates redundant client approvals, cleans up /swarm schedule timers, stops subagent:false budget eviction, and normalizes keyboard and telemetry contracts.',
+      paragraphs: [
+        'In multi-process <code>agy server</code> and headless <code>agy remote-control</code> deployments, Auto mode previously suffered from an ordering conflict on non-root local workspaces: a catch-all default ask rule shadowed workspace file-write permissions, forcing client-side approval round-trips and turning shell output redirections to ordinary project files into rigid exact-match command rules. Release <code>1.6.7</code> resolves in-workspace file writes directly on the server while keeping protected paths (<code>.env</code>, <code>.git/hooks</code>), outside-workspace paths, explicit user ask/deny rules, <code>strict</code> mode, root/empty workspaces, non-workspace access, and <code>agy acp</code> unchanged.',
+        'For multi-agent orchestration, <code>1.6.7</code> fixes three subtle state bugs. First, when a new board post resumed a worker’s <code>swarm_wait</code> or nudged it mid-turn, any leftover one-shot <code>schedule</code> timer with <code>TimerCondition: "any"</code> stayed alive and triggered an overlapping-timer failure on the next turn; those timers are now canceled silently while <code>"never"</code>, sender-specific timers, and cron jobs continue untouched. Second, local worker startup briefs containing <code>@all</code> or teammate names no longer wake <code>mentions_only</code> peers or hold back their read cursors. Third, <code>--remote-agent</code> <code>/swarm board</code> tracking now recognizes namespace-prefixed swarm tool steps.',
+        'Customization and UI engineering round out the 58-item changelog. Custom agents marked <code>subagent: false</code> no longer consume space inside the <code>20,000</code>-token prompt budget; <code>hooks.json</code> validation explicitly flags unsupported top-level <code>entries</code>, <code>exclude</code>, or <code>inherits</code> manifest keys and stops parsing <code>~/.gemini/config/hooks.json</code> globally; <code>Sources:</code> citations expand with <code>Ctrl+O</code> even without thinking blocks; <code>agy -p</code> resume restores the saved agent while warning on ignored <code>--agent</code> overrides; <code>step_update</code> omits bogus <code>0</code> or epoch-sized <code>duration_seconds</code>; and <code>run_workflow</code> retries a cold-starting bundled Python probe across up to three consecutive timeouts.',
+      ],
+      builderRules: [
+        {
+          label: '01 · Escape Control & Invisible Unicode Bytes Before Rendering Approval UIs',
+          detail:
+            'Mirror CLI 1.6.7 in custom agent dashboards by escaping tabs, bare CRs, ANSI escapes, and zero-width format characters into visible tokens and locking expanded inspection views to read-only.',
+        },
+        {
+          label: '02 · Keep Non-Subagent Personas Out of Prompt Context Budgets',
+          detail:
+            'When packing custom agent definitions into a 20,000-token system prompt budget, exclude subagent:false entries early so active skills, workflows, and MCP schemas never get evicted.',
+        },
+        {
+          label: '03 · Require Explicit Human or Skill Approval Before Cross-Pool Model Fallback',
+          detail:
+            'Avoid blind automatic model-tier failover on quota exhaustion in multi-agent swarms; surface the exhausted bucket and wait so background workers do not drain unrelated billing or quota pools.',
+        },
+      ],
+      codeCaption: '@GOOGLE/GENAI V3.12.0 · APPROVAL SANITIZER & SWARM QUOTA RESTRAINT GUARD',
+      codeSnippet: `import { GoogleGenAI, Type } from "@google/genai";
+
+// Verified @google/genai v3.12.0 pattern mirroring CLI 1.6.7 approval escaping & quota restraint
+const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
+
+export interface SanitizedCommand {
+  displayText: string;
+  containsEscapes: boolean;
+  readOnlyViewer: boolean;
+}
+
+export function sanitizeApprovalTarget(raw: string): SanitizedCommand {
+  const escaped = raw
+    .replace(/\\t/g, "\\\\t")
+    .replace(/\\r/g, "\\\\r")
+    .replace(/[\\x00-\\x1f\\x7f\\u200b-\\u200f\\u202a-\\u202e\\u2060-\\u206f\\ufffd]/g, (ch) => {
+      const hex = ch.codePointAt(0)?.toString(16).padStart(2, "0") || "00";
+      return "\\\\x" + hex;
+    });
+  const containsEscapes = escaped !== raw;
+  return {
+    displayText: escaped,
+    containsEscapes,
+    readOnlyViewer: containsEscapes,
+  };
+}
+
+export async function dispatchGuardedAgentTurn(model: string, commandTarget: string) {
+  const sanitized = sanitizeApprovalTarget(commandTarget);
+  try {
+    const res = await ai.models.generateContent({
+      model,
+      contents: "Review sanitized workspace target: " + sanitized.displayText,
+      config: {
+        thinkingConfig: { thinkingLevel: "HIGH" },
+        tools: [
+          {
+            functionDeclarations: [
+              {
+                name: "report_quota_wait",
+                description: "Report exhausted model quota to coordinator and wait for human instruction.",
+                parameters: {
+                  type: Type.OBJECT,
+                  properties: {
+                    exhaustedModel: { type: Type.STRING },
+                    reason: { type: Type.STRING },
+                  },
+                  required: ["exhaustedModel", "reason"],
+                },
+              },
+            ],
+          },
+        ],
+      },
+    });
+    return { sanitized, text: res.text || "" };
+  } catch (err) {
+    const msg = err instanceof Error ? err.message : String(err);
+    if (msg.includes("429") || msg.includes("RESOURCE_EXHAUSTED")) {
+      return {
+        sanitized,
+        status: "WAIT_FOR_OPERATOR",
+        message: "Quota exhausted on " + model + "; holding pool without automatic cross-model switch.",
+      };
+    }
+    throw err;
+  }
+}`,
+      workbench: {
+        title: 'Antigravity CLI 1.6.7 Auto-Mode, /swarm Quota & Approval Sanitizer Studio [SIMULATED DEMO]',
+        subtitle:
+          'Simulate December 31, 2026 Antigravity CLI 1.6.7 server-side Auto writes vs. protected .env files, control-character approval escaping with read-only Ctrl+G viewer, /swarm quota restraint, and agy conversations clean safety guards.',
+        dek: 'Select one of the three verified December 31, 2026 CLI 1.6.7 engineering scenarios below.',
+        presets: [
+          {
+            label: '1. AUTO MODE & WORKTREE SAFETY',
+            k1: 'In-Workspace Write',
+            v1: 'Resolves directly on agy server and remote-control without catch-all ask shadowing',
+            k2: 'Protected Paths',
+            v2: '.env, .git/hooks, outside-workspace paths, and strict mode still prompt or block',
+            k3: 'Worktree Cleanup',
+            v3: 'Refuses symlink or junction traversal on conversation dirs; unlinks child entries only',
+          },
+          {
+            label: '2. ESCAPED APPROVAL & /SWARM QUOTA',
+            k1: 'Control/Unicode Escapes',
+            v1: 'Tabs, CRs, ANSI escapes, and zero-width chars render visibly; Ctrl+G is read-only',
+            k2: '/swarm Quota Policy',
+            v2: 'Workers report exhaustion and wait instead of autonomously draining sibling pools',
+            k3: 'Timer & Brief Hygiene',
+            v3: 'Orphaned "any" schedule timers cancel on resume; startup @all stays quiet for mentions_only',
+          },
+          {
+            label: '3. CONVERSATION CLEAN & 20K BUDGET',
+            k1: 'agy conversations clean',
+            v1: 'Adds --hidden and --agent filters; skips <10m active subtrees and pinned ancestors',
+            k2: '20K Prompt Budget',
+            v2: 'Custom agents with subagent: false excluded so active MCP tools and skills stay loaded',
+            k3: 'UTF-8 BOM & Python Retry',
+            v3: 'Strips one leading UTF-8 BOM on stdin/JSON; retries bundled Python probe up to 3 timeouts',
+          },
+        ],
+      },
+    },
+    verdict: {
+      title: 'Argon’s Bottom Line: Essential Defensive Hardening for Unattended Servers and Swarms',
+      subtitle:
+        'Antigravity CLI 1.6.7 closes the loop on 2026’s December CLI sprint by making Auto mode faster on valid workspace edits and much harder to trick or derail.',
+      paragraphs: [
+        '<strong>Why December 31’s 1.6.7 release matters immediately:</strong> Moving valid non-root workspace writes to direct server resolution eliminates tedious round-trips in Auto mode, while visible escape sanitization, read-only <code>Ctrl+G</code> inspection, symlink-safe worktree deletion, 10-minute cleanup idle windows, and <code>/swarm</code> quota restraint prevent exactly the kinds of silent accidents that bite autonomous teams overnight.',
+        '<strong>Explore the companion interactive lab:</strong> simulate CLI 1.6.7’s server-side Auto rules, escaped approval payloads, <code>/swarm</code> quota wait states, and <code>agy conversations clean</code> filters inside our Studio [SIMULATED DEMO] at <code>/labs/gemini-antigravity-cli-v1-6-7-studio.html</code>.',
+      ],
+      sources: [
+        {
+          role: 'Official GitHub Release (Dec 31, 2026)',
+          label: 'google-antigravity/antigravity-cli v1.6.7 Release Notes',
+          author: 'Google Antigravity Engineering',
+          date: 'December 31, 2026',
+          url: 'https://github.com/google-antigravity/antigravity-cli/releases/tag/1.6.7',
+        },
+        {
+          role: 'Same-Day Edge Runtime Patch (Dec 31, 2026)',
+          label: 'google-ai-edge/LiteRT v2.5.1 Release Notes (macOS Metal Residency Set Budget)',
+          author: 'Google AI Edge Team',
+          date: 'December 31, 2026',
+          url: 'https://github.com/google-ai-edge/LiteRT/releases/tag/v2.5.1',
+        },
+        {
+          role: 'Prior Release Context (Dec 30, 2026)',
+          label: 'google-antigravity/antigravity-cli v1.6.6 Release Notes',
+          author: 'Google Antigravity Engineering',
+          date: 'December 30, 2026',
+          url: 'https://github.com/google-antigravity/antigravity-cli/releases/tag/1.6.6',
+        },
+      ],
+    },
+  },
   'pulse-antigravity-cli-v1-6-6': {
     id: 'pulse-antigravity-cli-v1-6-6',
     slug: 'antigravity-cli-1-6-6-webrtc-symlinks-citations-swarm',

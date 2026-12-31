@@ -24,6 +24,38 @@ export const PULSE_INTELLIGENCE_FEED = [
     labLabel: 'Neon Studio [DEMO] →',
   },
   {
+    id: 'pulse-antigravity-cli-v1-6-7',
+    title: 'Google Ships Antigravity CLI 1.6.7: Server-Side Auto Writes, /swarm Quota Restraint, Escaped Approvals & Symlink-Safe Cleanups',
+    tldr: 'Released December 31, 2026 (03:16 UTC) on GitHub (google-antigravity/antigravity-cli 1.6.7): resolves non-root Auto mode workspace writes directly on the server, stops /swarm workers from auto-switching models on quota loss, escapes control/Unicode bytes in tool approvals with a read-only Ctrl+G viewer, prevents symlink traversal during worktree cleanup, adds --hidden/--agent and a 10-minute idle guard to agy conversations clean, excludes subagent:false agents from the 20K budget, and ships 58 total upgrades.',
+    summary:
+      'Published December 31, 2026 (03:16:12 UTC) on GitHub (google-antigravity/antigravity-cli release 1.6.7): delivers 10 major enhancements and 48 reliability and security fixes across workspace execution, multi-agent /swarm coordination, approval sanitization, and local storage hygiene. Auto mode on non-root local workspaces now resolves in-workspace file writes directly on the server (including agy server and headless agy remote-control) without catch-all ask shadowing, while protected paths (.env, .git/hooks) remain guarded. Tool-approval prompts visibly escape tabs, bare carriage returns, control/escape bytes, invisible Unicode format characters, and invalid UTF-8 (opening a read-only Expanded Command Viewer on Ctrl+G) while stripping escapes from headers and notifications. Inside /swarm, members stop switching models autonomously on quota exhaustion (switching only when asked or instructed by a skill), swarm.models follows picker order, canceled "any" schedule timers clean up silently on swarm_wait resume, and startup brief @all/member mentions stop falsely waking mentions_only workers. Worktree cleanup refuses symlinked or Windows junctioned conversation directories, agy conversations clean adds --hidden and --agent filters with a default 10-minute idle window and active-DB protection, custom agents with subagent:false leave the 20,000-token budget, hooks.json diagnostics clarify unsupported path-manifest keys, Sources: Ctrl+O expands without thinking blocks, and fixes harden Windows PowerShell UTF-8 BOMs, cmd.exe quotes, Vim Insert/Visual transitions, and Linux systemd remote-control unit handling.',
+    category: 'Gemini Developer CLIs & SDKs',
+    tag: 'Antigravity CLI 1.6.7',
+    modelBadge: 'Antigravity CLI 1.6.7',
+    impactScore: '9.7 / 10',
+    date: '2026-12-31T03:16:12Z',
+    sourceLabel: 'GitHub Official Release: google-antigravity/antigravity-cli 1.6.7 (Dec 31, 2026)',
+    sourceUrl: 'https://github.com/google-antigravity/antigravity-cli/releases/tag/1.6.7',
+    groundedBy: 'Official GitHub Release 1.6.7 (2026-12-31T03:16:12Z)',
+    labUrl: '/labs/gemini-antigravity-cli-v1-6-7-studio.html',
+    labLabel: 'CLI 1.6.7 Studio [DEMO] →',
+  },
+  {
+    id: 'pulse-litert-v2-5-1',
+    title: 'Google AI Edge Ships LiteRT v2.5.1: Raises macOS Metal Residency Set Budget for PyPI & Swift',
+    tldr: 'Released December 31, 2026 (04:07 UTC) on GitHub (google-ai-edge/LiteRT v2.5.1): targeted patch release for LiteRT PyPI packages and Swift (2.5.1) raising the Metal residency set budget on macOS to prevent GPU memory residency exhaustion during on-device inference.',
+    summary:
+      'Published December 31, 2026 (04:07:56 UTC) on GitHub (google-ai-edge/LiteRT release v2.5.1): ships a targeted patch update for LiteRT Runtime across PyPI Python packages and Swift (2.5.1) only, raising the Apple Metal residency set budget on macOS so larger on-device graphs and Gemma/LiteRT buffers stay resident without allocation failures.',
+    category: 'Edge AI & On-Device Runtime',
+    tag: 'LiteRT v2.5.1',
+    modelBadge: 'LiteRT v2.5.1 (macOS Metal)',
+    impactScore: '8.7 / 10',
+    date: '2026-12-31T04:07:56Z',
+    sourceLabel: 'GitHub Official Release: google-ai-edge/LiteRT v2.5.1 (Dec 31, 2026)',
+    sourceUrl: 'https://github.com/google-ai-edge/LiteRT/releases/tag/v2.5.1',
+    groundedBy: 'Official GitHub Release google-ai-edge/LiteRT v2.5.1 (2026-12-31T04:07:56Z)',
+  },
+  {
     id: 'pulse-antigravity-cli-v1-6-6',
     title: 'Google Ships Antigravity CLI 1.6.6: Symlink Workspaces, WebRTC Remote Control Priority, Citation Deduplication & Fail-Fast Headless Auth',
     tldr: 'Released December 30, 2026 (05:03 UTC) on GitHub (google-antigravity/antigravity-cli 1.6.6): auto-approves writes inside symlinked and Windows junction workspaces, prioritizes WebRTC Remote Control heartbeats ahead of bulk syncs, merges overlapping streamed citations under 4 KiB/64 KiB UTF-8 caps, fails fast on unauthenticated -p/stream-json runs, makes swarm_wait since optional, normalizes stream-json init.tools names, and ships 55 reliability fixes.',
@@ -3440,6 +3472,38 @@ export const PULSE_INTELLIGENCE_FEED = [
     labLabel: 'Neon Studio [DEMO] →',
   },
   {
+    id: 'pulse-antigravity-cli-v1-6-7',
+    title: 'Google Ships Antigravity CLI 1.6.7: Server-Side Auto Writes, /swarm Quota Restraint, Escaped Approvals & Symlink-Safe Cleanups',
+    tldr: 'Released December 31, 2026 (03:16 UTC) on GitHub (google-antigravity/antigravity-cli 1.6.7): resolves non-root Auto mode workspace writes directly on the server, stops /swarm workers from auto-switching models on quota loss, escapes control/Unicode bytes in tool approvals with a read-only Ctrl+G viewer, prevents symlink traversal during worktree cleanup, adds --hidden/--agent and a 10-minute idle guard to agy conversations clean, excludes subagent:false agents from the 20K budget, and ships 58 total upgrades.',
+    summary:
+      'Published December 31, 2026 (03:16:12 UTC) on GitHub (google-antigravity/antigravity-cli release 1.6.7): delivers 10 major enhancements and 48 reliability and security fixes across workspace execution, multi-agent /swarm coordination, approval sanitization, and local storage hygiene. Auto mode on non-root local workspaces now resolves in-workspace file writes directly on the server (including agy server and headless agy remote-control) without catch-all ask shadowing, while protected paths (.env, .git/hooks) remain guarded. Tool-approval prompts visibly escape tabs, bare carriage returns, control/escape bytes, invisible Unicode format characters, and invalid UTF-8 (opening a read-only Expanded Command Viewer on Ctrl+G) while stripping escapes from headers and notifications. Inside /swarm, members stop switching models autonomously on quota exhaustion (switching only when asked or instructed by a skill), swarm.models follows picker order, canceled "any" schedule timers clean up silently on swarm_wait resume, and startup brief @all/member mentions stop falsely waking mentions_only workers. Worktree cleanup refuses symlinked or Windows junctioned conversation directories, agy conversations clean adds --hidden and --agent filters with a default 10-minute idle window and active-DB protection, custom agents with subagent:false leave the 20,000-token budget, hooks.json diagnostics clarify unsupported path-manifest keys, Sources: Ctrl+O expands without thinking blocks, and fixes harden Windows PowerShell UTF-8 BOMs, cmd.exe quotes, Vim Insert/Visual transitions, and Linux systemd remote-control unit handling.',
+    category: 'Gemini Developer CLIs & SDKs',
+    tag: 'Antigravity CLI 1.6.7',
+    modelBadge: 'Antigravity CLI 1.6.7',
+    impactScore: '9.7 / 10',
+    date: '2026-12-31T03:16:12Z',
+    sourceLabel: 'GitHub Official Release: google-antigravity/antigravity-cli 1.6.7 (Dec 31, 2026)',
+    sourceUrl: 'https://github.com/google-antigravity/antigravity-cli/releases/tag/1.6.7',
+    groundedBy: 'Official GitHub Release 1.6.7 (2026-12-31T03:16:12Z)',
+    labUrl: '/labs/gemini-antigravity-cli-v1-6-7-studio.html',
+    labLabel: 'CLI 1.6.7 Studio [DEMO] →',
+  },
+  {
+    id: 'pulse-litert-v2-5-1',
+    title: 'Google AI Edge Ships LiteRT v2.5.1: Raises macOS Metal Residency Set Budget for PyPI & Swift',
+    tldr: 'Released December 31, 2026 (04:07 UTC) on GitHub (google-ai-edge/LiteRT v2.5.1): targeted patch release for LiteRT PyPI packages and Swift (2.5.1) raising the Metal residency set budget on macOS to prevent GPU memory residency exhaustion during on-device inference.',
+    summary:
+      'Published December 31, 2026 (04:07:56 UTC) on GitHub (google-ai-edge/LiteRT release v2.5.1): ships a targeted patch update for LiteRT Runtime across PyPI Python packages and Swift (2.5.1) only, raising the Apple Metal residency set budget on macOS so larger on-device graphs and Gemma/LiteRT buffers stay resident without allocation failures.',
+    category: 'Edge AI & On-Device Runtime',
+    tag: 'LiteRT v2.5.1',
+    modelBadge: 'LiteRT v2.5.1 (macOS Metal)',
+    impactScore: '8.7 / 10',
+    date: '2026-12-31T04:07:56Z',
+    sourceLabel: 'GitHub Official Release: google-ai-edge/LiteRT v2.5.1 (Dec 31, 2026)',
+    sourceUrl: 'https://github.com/google-ai-edge/LiteRT/releases/tag/v2.5.1',
+    groundedBy: 'Official GitHub Release google-ai-edge/LiteRT v2.5.1 (2026-12-31T04:07:56Z)',
+  },
+  {
     id: 'pulse-deepmind-security-oversight-agent',
     title: 'Google DeepMind Unveils Stateful Neuro-Symbolic Security Oversight Agent Across >30M Tool Calls, Antigravity Auto Mode & Gemini App',
     tldr: 'Published December 22, 2026 across Google DeepMind Blog, Google Blog, and a 34-page technical white paper: introduces a drop-in stateful neuro-symbolic runtime monitor at the tool-execution boundary—settling 65.5% of >30M live developer calls without an LLM (<1 ms p50, $0.0014/call avg), tracking cross-turn taint and blind OS pipes in a Temporal Knowledge Graph outside context compaction, cutting Gray Swan IPI Black ASR nearly 3x on Gemini 3.8 Flash (1.287% to 0.445%), beating a purely AI monitor 4x (19.2% vs 76.9%), catching 99.8% of MonitoringBench evasion trajectories, and rolling out in Google Antigravity Auto mode and Gemini app code execution.',
@@ -3969,6 +4033,38 @@ export const PULSE_INTELLIGENCE_FEED = [
     seriesLabel: 'SDK v3.6.1 Blueprint →',
     labUrl: '/labs/gemini-4-neon-studio.html',
     labLabel: 'Neon Studio [DEMO] →',
+  },
+  {
+    id: 'pulse-antigravity-cli-v1-6-7',
+    title: 'Google Ships Antigravity CLI 1.6.7: Server-Side Auto Writes, /swarm Quota Restraint, Escaped Approvals & Symlink-Safe Cleanups',
+    tldr: 'Released December 31, 2026 (03:16 UTC) on GitHub (google-antigravity/antigravity-cli 1.6.7): resolves non-root Auto mode workspace writes directly on the server, stops /swarm workers from auto-switching models on quota loss, escapes control/Unicode bytes in tool approvals with a read-only Ctrl+G viewer, prevents symlink traversal during worktree cleanup, adds --hidden/--agent and a 10-minute idle guard to agy conversations clean, excludes subagent:false agents from the 20K budget, and ships 58 total upgrades.',
+    summary:
+      'Published December 31, 2026 (03:16:12 UTC) on GitHub (google-antigravity/antigravity-cli release 1.6.7): delivers 10 major enhancements and 48 reliability and security fixes across workspace execution, multi-agent /swarm coordination, approval sanitization, and local storage hygiene. Auto mode on non-root local workspaces now resolves in-workspace file writes directly on the server (including agy server and headless agy remote-control) without catch-all ask shadowing, while protected paths (.env, .git/hooks) remain guarded. Tool-approval prompts visibly escape tabs, bare carriage returns, control/escape bytes, invisible Unicode format characters, and invalid UTF-8 (opening a read-only Expanded Command Viewer on Ctrl+G) while stripping escapes from headers and notifications. Inside /swarm, members stop switching models autonomously on quota exhaustion (switching only when asked or instructed by a skill), swarm.models follows picker order, canceled "any" schedule timers clean up silently on swarm_wait resume, and startup brief @all/member mentions stop falsely waking mentions_only workers. Worktree cleanup refuses symlinked or Windows junctioned conversation directories, agy conversations clean adds --hidden and --agent filters with a default 10-minute idle window and active-DB protection, custom agents with subagent:false leave the 20,000-token budget, hooks.json diagnostics clarify unsupported path-manifest keys, Sources: Ctrl+O expands without thinking blocks, and fixes harden Windows PowerShell UTF-8 BOMs, cmd.exe quotes, Vim Insert/Visual transitions, and Linux systemd remote-control unit handling.',
+    category: 'Gemini Developer CLIs & SDKs',
+    tag: 'Antigravity CLI 1.6.7',
+    modelBadge: 'Antigravity CLI 1.6.7',
+    impactScore: '9.7 / 10',
+    date: '2026-12-31T03:16:12Z',
+    sourceLabel: 'GitHub Official Release: google-antigravity/antigravity-cli 1.6.7 (Dec 31, 2026)',
+    sourceUrl: 'https://github.com/google-antigravity/antigravity-cli/releases/tag/1.6.7',
+    groundedBy: 'Official GitHub Release 1.6.7 (2026-12-31T03:16:12Z)',
+    labUrl: '/labs/gemini-antigravity-cli-v1-6-7-studio.html',
+    labLabel: 'CLI 1.6.7 Studio [DEMO] →',
+  },
+  {
+    id: 'pulse-litert-v2-5-1',
+    title: 'Google AI Edge Ships LiteRT v2.5.1: Raises macOS Metal Residency Set Budget for PyPI & Swift',
+    tldr: 'Released December 31, 2026 (04:07 UTC) on GitHub (google-ai-edge/LiteRT v2.5.1): targeted patch release for LiteRT PyPI packages and Swift (2.5.1) raising the Metal residency set budget on macOS to prevent GPU memory residency exhaustion during on-device inference.',
+    summary:
+      'Published December 31, 2026 (04:07:56 UTC) on GitHub (google-ai-edge/LiteRT release v2.5.1): ships a targeted patch update for LiteRT Runtime across PyPI Python packages and Swift (2.5.1) only, raising the Apple Metal residency set budget on macOS so larger on-device graphs and Gemma/LiteRT buffers stay resident without allocation failures.',
+    category: 'Edge AI & On-Device Runtime',
+    tag: 'LiteRT v2.5.1',
+    modelBadge: 'LiteRT v2.5.1 (macOS Metal)',
+    impactScore: '8.7 / 10',
+    date: '2026-12-31T04:07:56Z',
+    sourceLabel: 'GitHub Official Release: google-ai-edge/LiteRT v2.5.1 (Dec 31, 2026)',
+    sourceUrl: 'https://github.com/google-ai-edge/LiteRT/releases/tag/v2.5.1',
+    groundedBy: 'Official GitHub Release google-ai-edge/LiteRT v2.5.1 (2026-12-31T04:07:56Z)',
   },
   {
     id: 'pulse-deepmind-security-oversight-agent',
@@ -5810,6 +5906,91 @@ export const GEMINI_MODEL_MATRIX = [
 ];
 
 export const STUDIO_LAB_BLUEPRINTS = [
+  {
+    id: 'lab-gemini-antigravity-cli-v1-6-7-studio',
+    title: 'Antigravity CLI 1.6.7 Auto-Mode, /swarm Quota & Escaped Approval Studio [SIMULATED DEMO]',
+    badge: 'Dec 31, 2026',
+    model: 'gemini-helium',
+    href: '/labs/gemini-antigravity-cli-v1-6-7-studio.html',
+    description:
+      'Interactive workbench modeling Google Antigravity CLI 1.6.7 (Dec 31, 2026): simulate server-side Auto mode workspace writes vs. protected .env/.git/hooks paths, /swarm quota-pool restraint and TimerCondition "any" timer cleanup, escaped control-character approval sanitization with read-only Ctrl+G viewer, and agy conversations clean --hidden/--agent 10-minute idle guards.',
+    prompt:
+      'Simulate Antigravity CLI 1.6.7 non-root Auto mode server-side workspace writes, /swarm quota restraint, escaped control-character tool approvals, and agy conversations clean safety guards.',
+    tsCode: `import { GoogleGenAI, Type } from "@google/genai";
+
+// Verified @google/genai v3.12.0 tool-approval sanitizer & swarm quota guard mirroring CLI 1.6.7
+const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
+
+export function escapeApprovalPayload(rawTarget: string) {
+  const escaped = rawTarget
+    .replace(/\\t/g, "\\\\t")
+    .replace(/\\r/g, "\\\\r")
+    .replace(/[\\x00-\\x1f\\x7f\\u200b-\\u200f\\u202a-\\u202e\\u2060-\\u206f\\ufffd]/g, (ch) => {
+      const hex = ch.codePointAt(0)?.toString(16).padStart(2, "0") || "00";
+      return "\\\\x" + hex;
+    });
+  return { escaped, readOnlyExpandedViewer: escaped !== rawTarget };
+}
+
+export async function runSwarmQuotaCheck(workerModel: string, targetPath: string) {
+  const preview = escapeApprovalPayload(targetPath);
+  const response = await ai.models.generateContent({
+    model: workerModel,
+    contents: "Verify safe in-workspace patch policy for: " + preview.escaped,
+    config: {
+      thinkingConfig: { thinkingLevel: "HIGH" },
+      tools: [
+        {
+          functionDeclarations: [
+            {
+              name: "report_exhausted_model",
+              description: "Report quota exhaustion and wait instead of auto-switching pools.",
+              parameters: {
+                type: Type.OBJECT,
+                properties: {
+                  model: { type: Type.STRING },
+                  action: { type: Type.STRING },
+                },
+                required: ["model", "action"],
+              },
+            },
+          ],
+        },
+      ],
+    },
+  });
+  return { preview, text: response.text || "" };
+}`,
+    pyCode: `import os
+import re
+from google import genai
+from google.genai import types
+
+# Verified google-genai v3.12.0 approval escaping & quota-restraint check mirroring CLI 1.6.7
+client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
+
+def escape_approval_payload(raw_target: str) -> dict:
+    escaped = raw_target.replace("\\t", "\\\\t").replace("\\r", "\\\\r")
+    escaped = re.sub(r"[\\x00-\\x1f\\x7f\\ufffd]", lambda m: f"\\\\x{ord(m.group(0)):02x}", escaped)
+    return {"escaped": escaped, "read_only_viewer": escaped != raw_target}
+
+def run_swarm_quota_check(worker_model: str, target_path: str) -> dict:
+    preview = escape_approval_payload(target_path)
+    resp = client.models.generate_content(
+        model=worker_model,
+        contents=f"Verify safe in-workspace patch policy for: {preview['escaped']}",
+        config=types.GenerateContentConfig(
+            thinking_config=types.ThinkingConfig(thinking_level="HIGH")
+        ),
+    )
+    return {"preview": preview, "text": resp.text or ""}`,
+    simulatedSteps: [
+      '1. Non-Root Auto Mode Server Evaluation: Resolve in-workspace file writes directly on agy server and remote-control while keeping .env, .git/hooks, and strict mode protected.',
+      '2. Escaped Approval Sanitization: Render tabs, bare carriage returns, control/escape bytes, and invisible Unicode format characters as visible escapes with read-only Ctrl+G Expanded Command Viewer.',
+      '3. /swarm Quota-Pool Restraint & Timer Cleanup: Instruct workers to report quota exhaustion and wait instead of draining sibling pools, cancel stale "any" timers on swarm_wait, and filter startup brief @all wakeups.',
+      '4. Worktree & Conversation Clean Guards: Refuse symlinked conversation worktree traversal on cleanup and protect active/recent (<10m) or pinned subtrees during agy conversations clean --hidden --agent.',
+    ],
+  },
   {
     id: 'lab-gemini-antigravity-cli-v1-6-6-studio',
     title: 'Antigravity CLI 1.6.6 Symlink, WebRTC Priority & Citation Cap Studio [SIMULATED DEMO]',
@@ -10392,6 +10573,25 @@ video_turn = client.interactions.create(
 ];
 
 export const INITIAL_SHOWCASE_PROJECTS = [
+  {
+    id: 'showcase-gemini-antigravity-cli-v1-6-7-studio',
+    name: 'Antigravity CLI 1.6.7 Auto-Mode, /swarm Quota & Escaped Approval Studio [SIMULATED DEMO]',
+    creator: 'GeminiPulse Labs (Built with Google Gemini 4 Argon)',
+    provenanceBadge: 'Gemini Labs Original',
+    authorUid: 'system-gemini-4-argon',
+    category: 'Tools & Labs',
+    tagline:
+      'Interactive workbench modeling Google Antigravity CLI 1.6.7 (Dec 31, 2026): simulate server-side Auto mode workspace writes, /swarm quota-pool restraint, escaped control-character tool approvals with read-only Ctrl+G viewer, and agy conversations clean 10-minute idle guards.',
+    models: ['gemini-helium', 'gemini-4-neon', 'gemini-3.8-flash'],
+    architectureHighlight:
+      'Gemini Labs Original (/labs/gemini-antigravity-cli-v1-6-7-studio.html): [SIMULATED DEMO] Models CLI 1.6.7 Auto mode server writes, escaped approval sanitization, and /swarm quota restraint.',
+    url: '/labs/gemini-antigravity-cli-v1-6-7-studio.html',
+    upvotes: 1,
+    verifiedByGemini: true,
+    featured: true,
+    status: 'published',
+    createdAt: '2026-12-31T03:16:12Z',
+  },
   {
     id: 'showcase-gemini-antigravity-cli-v1-6-6-studio',
     name: 'Antigravity CLI 1.6.6 Symlink, WebRTC Priority & Citation Cap Studio [SIMULATED DEMO]',

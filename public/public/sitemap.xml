@@ -31,6 +31,18 @@
     <priority>0.98</priority>
   </url>
   <url>
+    <loc>https://geminipulse.com/articles/antigravity-cli-1-6-7-auto-mode-worktrees-swarm-safety.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.98</priority>
+  </url>
+  <url>
+    <loc>https://geminipulse.com/articles/litert-v2-5-1.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.98</priority>
+  </url>
+  <url>
     <loc>https://geminipulse.com/articles/antigravity-cli-1-6-6-webrtc-symlinks-citations-swarm.html</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
@@ -57,18 +69,6 @@
   <url>
     <loc>https://geminipulse.com/articles/gemini-platform-x-goog-request-id-tracing-ga.html</loc>
     <lastmod>2026-12-26</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.98</priority>
-  </url>
-  <url>
-    <loc>https://geminipulse.com/articles/antigravity-cli-1-6-4-app-v2-43-1-governance-security.html</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.98</priority>
-  </url>
-  <url>
-    <loc>https://geminipulse.com/articles/antigravity-apps-holiday-cloud-run.html</loc>
-    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.98</priority>
   </url>
